@@ -3,7 +3,6 @@ import {useIntl} from 'react-intl'
 import {useLocation} from 'react-router-dom'
 import {useAuth} from '../../../../../app/modules/auth'
 import {getProfileCompletionAPI} from '../../../../../app/modules/profile/core/_requests'
-import {useThemeMode} from '../../../../partials'
 
 const ToolbarClassic = () => {
   const {companyId} = useAuth()
@@ -11,8 +10,6 @@ const ToolbarClassic = () => {
   const {formatMessage} = useIntl()
   const [status, setStatus] = useState(0)
 
-  const {mode} = useThemeMode()
-  const [showKebabMenu, setShowKebabMenu] = useState(false)
 
   useEffect(() => {
     const getProfileCompletionData = async () => {
