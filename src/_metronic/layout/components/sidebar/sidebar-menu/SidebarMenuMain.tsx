@@ -23,12 +23,20 @@ const SidebarMenuMain = () => {
         title={intl.formatMessage({id: 'Template'})}
         fontIcon='bi-layers'
       />
+
+<SidebarMenuItem
+        to='/activity'
+        icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
+        activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
+        title={intl.formatMessage({id: 'Activity'})}
+        fontIcon='bi-layers'
+      />
   
       <SidebarMenuItem
         to='/settings'
         icon='/media/icons/sidebar/SettingIcon.svg'
         activeIcon='/media/icons/sidebar/SettingActiveIcon.svg'
-        title={intl.formatMessage({id: 'Settings'})}
+        title={intl.formatMessage({id: 'Profile'})}
         fontIcon='bi-layers'
       />
     </>
