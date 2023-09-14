@@ -153,7 +153,8 @@ const ToolbarWrapper = () => {
               </div>
             </Tab>
 
-            {<Tab title={formatMessage({id: 'Billing'})}></Tab>}
+            <Tab title={formatMessage({id: 'Activity'})}></Tab>
+            <Tab title={formatMessage({id: 'Team'})}></Tab>
 
             {/* <Tab
               title={formatMessage({id: 'Team'})}

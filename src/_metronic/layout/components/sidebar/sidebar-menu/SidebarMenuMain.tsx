@@ -17,28 +17,13 @@ const SidebarMenuMain = () => {
         fontIcon='bi-app-indicator'
       />
       <SidebarMenuItem
-        to='/sequence'
+        to='/template'
         icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
         activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
-        title={intl.formatMessage({id: 'Sequence'})}
+        title={intl.formatMessage({id: 'Template'})}
         fontIcon='bi-layers'
       />
-
-      <SidebarMenuItem
-        to='/linkedin-accounts/'
-        icon='/media/icons/sidebar/CompanyPageIcon.svg'
-        activeIcon='/media/icons/sidebar/CompanyPageActiveIcon.svg'
-        title='Linkedin Accounts'
-        fontIcon='bi-layers'
-      />
-
-      <SidebarMenuItem
-        to='/team'
-        icon='/media/icons/sidebar/FounderMarketIcon.svg'
-        activeIcon='/media/icons/sidebar/FounderMarketActiveIcon.svg'
-        title={intl.formatMessage({id: 'Team'})}
-        fontIcon='bi-layers'
-      />
+  
       <SidebarMenuItem
         to='/settings'
         icon='/media/icons/sidebar/SettingIcon.svg'
