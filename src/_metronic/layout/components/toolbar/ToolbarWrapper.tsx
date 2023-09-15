@@ -135,6 +135,7 @@ const ToolbarWrapper = () => {
             activityClassName='bg-primary'
             onClick={(event, tab) => setKey(tab)}
           >
+            {[
             <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
               <PageTitle
                 breadcrumbs={profileBreadCrumbs}
@@ -152,7 +153,7 @@ const ToolbarWrapper = () => {
                 />
               </div>
             </Tab>
-            <Tab title={formatMessage({id: 'Team'})}></Tab>
+            ]}
 
             {/* <Tab
               title={formatMessage({id: 'Team'})}
