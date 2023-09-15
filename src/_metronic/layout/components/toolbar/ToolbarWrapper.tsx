@@ -21,8 +21,9 @@ import {
 } from '../../../../app/modules/profile/core/_constants'
 import {useEffect, useState} from 'react'
 import {useAuth} from '../../../../app/modules/auth'
-import {profileData} from '../../../../app/modules/profile/core/_requests'
+import {getCountry, profileData} from '../../../../app/modules/profile/core/_requests'
 import {toast} from 'react-toastify'
+import { CountryModel } from '../../../../app/modules/profile/core/_models'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -40,7 +41,7 @@ const ToolbarWrapper = () => {
   } = useAuth()
   const [getApiLoading, setApiLoading] = useState(false)
   const [imgName, setImgName] = useState<string>()
-  const [countryOptions,] = useState<any[]>([])
+  const [countryOptions,setcountryOptions] = useState<any[]>([])
 
   // api calling starts
 
@@ -71,16 +72,12 @@ const ToolbarWrapper = () => {
               firstName: data.firstName,
               profileImg: data.profileImage,
             })
-            const communicationData = JSON.parse(data.communication)
             userInitialValues.firstName = data.firstName
             userInitialValues.lastName = data.lastName
             userInitialValues.email = data.email
             userInitialValues.contact = data.contact!
             userInitialValues.country = data.countryId!
-            userInitialValues.designation = data.designation
             userInitialValues.profileImageId = data.profileImageId!
-            userInitialValues.communication.email = communicationData?.email || false
-            userInitialValues.communication.phone = communicationData?.phone || false
           } else if (errors) {
             setApiLoading(false)
             errors.forEach((error: string) => {
@@ -96,6 +93,22 @@ const ToolbarWrapper = () => {
     getProfileInfo()
   }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    const fetchCountry = async () => {
+      const {
+        data: {data: countries},
+      } = await getCountry()
+      const countriesData = countries.map((country: CountryModel) => {
+        return {
+          id: country.countryId,
+          name: country.country_name,
+          value: country.countryId,
+        }
+      })
+      setcountryOptions([...countriesData])
+    }
+    fetchCountry()
+  }, [])
   // api calling ends
 
   if (!config.app?.toolbar?.display) {

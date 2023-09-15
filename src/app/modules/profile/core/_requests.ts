@@ -21,6 +21,7 @@ const AUTH_INVITE = `${API_URL}/auth/invite`
 const BILLING_DATA = `${API_URL}/billing`
 const BILLING_PORTAL = `${API_URL}/billing/access`
 const PENDING_USERS = `${API_URL}/team/pending-invite`
+const COUNTRY_URL = `${API_URL}/country`
 
 export const profileData = (companyId: any) => {
   return axios.get(`${GET_PROFILE_DATA}?companyId=${companyId}`, {
@@ -308,4 +309,10 @@ export const deletePendingInvite = (inviteId: number) => {
       return true
     },
   })
+}
+
+
+// getCountry
+export const getCountry = () => {
+  return axios.get(COUNTRY_URL)
 }

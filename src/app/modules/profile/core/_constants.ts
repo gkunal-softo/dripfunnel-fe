@@ -1034,14 +1034,9 @@ export const teamSizeOptions = [
 export const userInitialValues = {
   firstName: '',
   lastName: '',
-  designation: '',
   email: '',
   contact: '',
   country: '',
-  communication: {
-    email: false,
-    phone: false,
-  },
   profileImageId: '',
 }
 
