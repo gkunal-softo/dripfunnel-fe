@@ -11,7 +11,7 @@ const ErrorsPage = () => (
       {/* <Route path='500' element={<Error500 />} /> */}
       <Route index element={<Error404 />} />
     </Route>
-  </Routes> 
+  </Routes>
 )
 
 export {ErrorsPage}

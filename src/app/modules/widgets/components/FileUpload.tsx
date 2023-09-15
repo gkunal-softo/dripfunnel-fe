@@ -41,8 +41,8 @@ export const FileUpload = ({
       },
       meta: metaData,
       onBeforeFileAdded: (currentFile, files) => {
-        const allowedExtensions = ['png', 'jpg', 'jpeg'];
-        const fileExtension = currentFile.extension.toLowerCase();
+        const allowedExtensions = ['png', 'jpg', 'jpeg']
+        const fileExtension = currentFile.extension.toLowerCase()
 
         if (allowedExtensions.includes(fileExtension)) {
           uppy.info(`Please upload a square image for better compatibility`, 'info', 3000)

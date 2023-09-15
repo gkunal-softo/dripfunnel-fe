@@ -10,7 +10,7 @@ import {WithChildren} from '../../_metronic/helpers'
 import {useAuth} from '../modules/auth'
 import {ToolbarWrapper} from '../../_metronic/layout/components/toolbar'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
-import { Activity } from '../modules/activity/components/Activity'
+import {Activity} from '../modules/activity/components/Activity'
 const PrivateRoutes = () => {
   const {currentUser, storeCompanyId, companyId, newCompany, setRole} = useAuth()
   const [ready, setReady] = useState(false)
@@ -45,7 +45,7 @@ const PrivateRoutes = () => {
       {newCompany ?? companyId ? (
         <Route element={<MasterLayout />}>
           <Route index element={<Navigate to='/dashboard' />} />
-          <Route path='dashboard' element={<DashboardWrapper />} />          
+          <Route path='dashboard' element={<DashboardWrapper />} />
           <Route
             path='settings'
             element={
@@ -54,13 +54,8 @@ const PrivateRoutes = () => {
               </SuspensedView>
             }
           />
-           <Route
-            path='activity'
-            element={
-              <Activity/>
-            }
-          />
-           
+          <Route path='activity' element={<Activity />} />
+
           <Route path='*' element={<ErrorsPage />} />
         </Route>
       ) : (

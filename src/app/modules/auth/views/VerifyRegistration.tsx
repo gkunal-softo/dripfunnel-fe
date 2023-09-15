@@ -21,14 +21,14 @@ export const VerifyRegistration = () => {
         if (success) {
           await saveAuth(token)
           setUserToken(data.token)
-          
+
           navigate('/onboarding/')
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
           })
-            await saveAuth(undefined)
-            navigate('/')
+          await saveAuth(undefined)
+          navigate('/')
         }
       } catch (error) {
         console.error(error)
@@ -43,5 +43,5 @@ export const VerifyRegistration = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  return null;
+  return null
 }

@@ -1,4 +1,4 @@
-import { useState} from 'react'
+import {useState} from 'react'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
 import {acceptInvite, verifyRegister} from '../core/_requests'
@@ -132,7 +132,6 @@ export function Registration() {
   }
 
   const {state} = useLocation() as any
-
 
   const handleAcceptInvite = async (
     values: any,

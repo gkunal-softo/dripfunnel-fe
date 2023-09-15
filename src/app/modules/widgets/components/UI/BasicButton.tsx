@@ -44,7 +44,7 @@ export const BasicButton = ({
       type='button'
       className={`h-${height} ${loading ? 'opacity-50' : ''}  ${hidden ? 'd-none' : ''}
       ${investorCard ? '' : `min-w-${minWidth ? `${minWidth}px` : '150px'} `}
-      btn custom-button-property ${customClass} w-${width} ${darkTheme && "basicDark"}`}
+      btn custom-button-property ${customClass} w-${width} ${darkTheme && 'basicDark'}`}
       style={{
         backgroundColor: color,
         border,
