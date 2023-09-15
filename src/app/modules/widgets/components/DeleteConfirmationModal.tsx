@@ -1,7 +1,7 @@
-import React, { Dispatch, SetStateAction } from 'react'
-import { Modal } from 'react-bootstrap'
-import { useIntl } from 'react-intl'
-import { BasicButton } from './UI/BasicButton'
+import React, {Dispatch, SetStateAction} from 'react'
+import {Modal} from 'react-bootstrap'
+import {useIntl} from 'react-intl'
+import {BasicButton} from './UI/BasicButton'
 import {useAuth} from '../../auth'
 
 export const DeleteConfirmationModal = ({
@@ -14,7 +14,7 @@ export const DeleteConfirmationModal = ({
   id,
   formik,
   companyFolderContentId,
-        activeContentId
+  activeContentId,
 }: {
   showDeleteModal: boolean
   setDeleteShowModal: Dispatch<SetStateAction<boolean>>
@@ -23,12 +23,12 @@ export const DeleteConfirmationModal = ({
   handleDelete?: any
   deleteLoading?: boolean
   id?: any
-  formik?:any
-  companyFolderContentId?:any
-        activeContentId?:any
+  formik?: any
+  companyFolderContentId?: any
+  activeContentId?: any
 }) => {
-  const { formatMessage } = useIntl()
-const{companyId}=useAuth()
+  const {formatMessage} = useIntl()
+  const {companyId} = useAuth()
   return (
     <Modal
       show={showDeleteModal}
@@ -37,7 +37,7 @@ const{companyId}=useAuth()
       centered
     >
       <Modal.Header closeButton>
-        <h2>{formatMessage({ id: headingMessage })}</h2>
+        <h2>{formatMessage({id: headingMessage})}</h2>
       </Modal.Header>
       <Modal.Body>
         <p>
@@ -63,9 +63,9 @@ const{companyId}=useAuth()
         {headingMessage === 'Remove Image' && (
           <BasicButton
             height='44px'
-            border='1px solid #FF0000' 
-            color='#FF0000' 
-            textColor='white' 
+            border='1px solid #FF0000'
+            color='#FF0000'
+            textColor='white'
             padding='12px 24px'
             onClick={() => {
               handleDelete(formik)
@@ -85,10 +85,10 @@ const{companyId}=useAuth()
             textColor='white'
             padding='12px 24px'
             onClick={() => {
-              if(activeContentId===companyFolderContentId){
-              handleDelete(id,+companyId!)}
-              else{
-                handleDelete(id) 
+              if (activeContentId === companyFolderContentId) {
+                handleDelete(id, +companyId!)
+              } else {
+                handleDelete(id)
               }
             }}
             buttonText='Confirm Delete'

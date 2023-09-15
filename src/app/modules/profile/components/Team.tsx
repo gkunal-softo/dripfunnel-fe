@@ -227,7 +227,9 @@ export const Team = ({
                               {user.firstName} {user.lastName}
                             </div>
                           </td>
-                          <td className='min-w-175px'>{user.roleId.length > 0 ? RolesName[user.roleId[0]] : '-'}</td>
+                          <td className='min-w-175px'>
+                            {user.roleId.length > 0 ? RolesName[user.roleId[0]] : '-'}
+                          </td>
                           <td className='min-w-250px'>{user.email}</td>
                           <td className='min-w-175px'>
                             {/* {user.updatedAt

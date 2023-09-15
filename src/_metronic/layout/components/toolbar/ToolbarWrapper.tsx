@@ -40,7 +40,7 @@ const ToolbarWrapper = () => {
   } = useAuth()
   const [getApiLoading, setApiLoading] = useState(false)
   const [imgName, setImgName] = useState<string>()
-  const [countryOptions,] = useState<any[]>([])
+  const [countryOptions] = useState<any[]>([])
 
   // api calling starts
 
@@ -135,26 +135,25 @@ const ToolbarWrapper = () => {
             activityClassName='bg-primary'
             onClick={(event, tab) => setKey(tab)}
           >
-            <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-              <PageTitle
-                breadcrumbs={profileBreadCrumbs}
-                description={formatMessage({id: 'Settings'})}
-              >
-                {formatMessage({id: 'Settings'})}
-              </PageTitle>
-              <div className='mt-4 '>
-                <User
-                  key={key}
-                  getApiLoading={getApiLoading}
-                  setImgName={setImgName}
-                  imgName={imgName}
-                  countryOptions={countryOptions}
-                />
-              </div>
-            </Tab>
-
-            <Tab title={formatMessage({id: 'Activity'})}></Tab>
-            <Tab title={formatMessage({id: 'Team'})}></Tab>
+            {[
+              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
+                <PageTitle
+                  breadcrumbs={profileBreadCrumbs}
+                  description={formatMessage({id: 'Settings'})}
+                >
+                  {formatMessage({id: 'Settings'})}
+                </PageTitle>
+                <div className='mt-4 '>
+                  <User
+                    key={key}
+                    getApiLoading={getApiLoading}
+                    setImgName={setImgName}
+                    imgName={imgName}
+                    countryOptions={countryOptions}
+                  />
+                </div>
+              </Tab>,
+            ]}
 
             {/* <Tab
               title={formatMessage({id: 'Team'})}

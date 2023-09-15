@@ -50,11 +50,10 @@ export const Quill = ({
 
   const insertCustomText = useCallback(() => {
     const range = quill?.getSelection()
-    if(range){
+    if (range) {
       quill?.insertText(range?.index, 'Custom text')
       quill?.setSelection(range?.index + 1, 0)
     }
-  
   }, [quill])
 
   useEffect(() => {

@@ -18,7 +18,7 @@ export const GeneralConfirmationModal = ({
   description: string
   handleConfirm: any
   generalLoading: boolean
-  buttonText:string
+  buttonText: string
 }) => {
   const {formatMessage} = useIntl()
 

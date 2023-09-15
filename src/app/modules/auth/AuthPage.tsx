@@ -4,12 +4,12 @@ import {ForgotPassword} from './views/ForgotPassword'
 import {Login} from './views/Login'
 import {AuthLayout} from './AuthLayout'
 import {ResetPassword} from './views/ResetPassword'
-import { ErrorsPage } from '../errors/ErrorsPage'
+import {ErrorsPage} from '../errors/ErrorsPage'
 
 const AuthPage = () => (
   <Routes>
     <Route element={<AuthLayout />}>
-      <Route  path='login' element={<Login />} />
+      <Route path='login' element={<Login />} />
       <Route path='registration' element={<Registration />} />
       <Route path='forgot-password' element={<ForgotPassword />} />
       <Route path='reset-password/:token' element={<ResetPassword />} />
