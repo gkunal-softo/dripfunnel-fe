@@ -49,7 +49,7 @@ const PageTitle = () => {
       {/* end::Title */}
 
       {pageBreadcrumbs &&
-        pageBreadcrumbs.length > 0 &&
+        pageBreadcrumbs?.length > 0 &&
         config.app?.pageTitle &&
         config.app?.pageTitle?.breadCrumb && (
           <>

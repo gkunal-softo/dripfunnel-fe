@@ -591,7 +591,7 @@ export const EmailIntegration = ({
                                         onClick={(e) => {
                                           SendTestEmail(e, 'postmark')
                                         }}
-                                        disabled={formik.values.serverToken?false:true}
+                                        disabled={formik.values.serverToken ? false : true}
                                       >
                                         {formatMessage({id: 'Send Test Email'})}
                                       </button>
@@ -707,7 +707,7 @@ export const EmailIntegration = ({
                                         onClick={(e) => {
                                           SendTestEmail(e, 'sendgrid')
                                         }}
-                                        disabled={formik.values.apiKey?false:true}
+                                        disabled={formik.values.apiKey ? false : true}
                                       >
                                         {formatMessage({id: 'Send Test Email'})}
                                       </button>
@@ -878,7 +878,15 @@ export const EmailIntegration = ({
                                         onClick={(e) => {
                                           SendTestEmail(e, 'smtp')
                                         }}
-                                        disabled={formik.values.server&&formik.values.username&&formik.values.password&&formik.values.encryption&&formik.values.port?false:true}
+                                        disabled={
+                                          formik.values.server &&
+                                          formik.values.username &&
+                                          formik.values.password &&
+                                          formik.values.encryption &&
+                                          formik.values.port
+                                            ? false
+                                            : true
+                                        }
                                       >
                                         {formatMessage({id: 'Send Test Email'})}
                                       </button>

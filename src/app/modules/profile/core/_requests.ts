@@ -311,7 +311,6 @@ export const deletePendingInvite = (inviteId: number) => {
   })
 }
 
-
 // getCountry
 export const getCountry = () => {
   return axios.get(COUNTRY_URL)

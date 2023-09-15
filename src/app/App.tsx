@@ -116,13 +116,13 @@ const App = () => {
         <I18nProvider>
           <LayoutProvider>
             <AuthInit>
-                  <Outlet />
-                  <MasterInit />
-                  <BillingAccessModal
-                    showBillingAccessModal={showBillingAccessModal}
-                    setShowBillingAccessModal={setShowBillingAccessModal}
-                    billingPortalUrl={billingPortalUrl}
-                  />
+              <Outlet />
+              <MasterInit />
+              <BillingAccessModal
+                showBillingAccessModal={showBillingAccessModal}
+                setShowBillingAccessModal={setShowBillingAccessModal}
+                billingPortalUrl={billingPortalUrl}
+              />
             </AuthInit>
           </LayoutProvider>
         </I18nProvider>
