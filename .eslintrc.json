@@ -14,7 +14,13 @@
     "sourceType": "module"
   },
   "plugins": ["@typescript-eslint", "react"],
+  "settings": {
+    "react": {
+      "version": "detect" // or specify your React version, e.g., "16.13.1"
+    }
+  },
   "rules": {
-    "@typescript-eslint/ban-ts-comment": "off"
+    "@typescript-eslint/ban-ts-comment": "off",
+    "@typescript-eslint/no-explicit-any":"off"
   }
 }
