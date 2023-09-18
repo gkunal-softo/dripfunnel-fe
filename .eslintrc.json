@@ -16,7 +16,7 @@
   "plugins": ["@typescript-eslint", "react"],
   "settings": {
     "react": {
-      "version": "detect" // or specify your React version, e.g., "16.13.1"
+      "version": "detect" 
     }
   },
   "rules": {
