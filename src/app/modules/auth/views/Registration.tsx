@@ -212,9 +212,7 @@ export function Registration() {
                 {/* end::Separator */}
               </div>
 
-              {errorsArray?.map((error: string) => (
-                <CustomToast status={error} />
-              ))}
+              {errorsArray?.map((error: string) => <CustomToast status={error} />)}
 
               <div className='d-md-flex flex-md-row d-flex flex-column'>
                 <TextInput

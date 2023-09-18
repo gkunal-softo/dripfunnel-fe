@@ -143,9 +143,7 @@ export function Login() {
                 </div>
                 {/* begin::Heading */}
 
-                {errorsArray?.map((error: string) => (
-                  <CustomToast status={error} />
-                ))}
+                {errorsArray?.map((error: string) => <CustomToast status={error} />)}
 
                 {/* begin::Form group */}
                 <TextInput

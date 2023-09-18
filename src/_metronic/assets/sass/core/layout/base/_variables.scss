@@ -36,7 +36,8 @@ $app-main-margin-x: null !default;
 $app-main-margin-x-mobile: null !default;
 
 // Wrapper
-$app-wrapper-transition: margin-left $app-general-transition-duration $app-general-transition-timing,
+$app-wrapper-transition:
+  margin-left $app-general-transition-duration $app-general-transition-timing,
   margin-right $app-general-transition-duration $app-general-transition-timing;
 $app-wrapper-bg-color: null !default;
 $app-wrapper-bg-color-dark: null !default;
@@ -668,7 +669,8 @@ $app-aside-minimize-gap-bottom: 0px !default;
 $app-aside-minimize-gap-bottom-mobile: 0px !default;
 
 // Footer
-$app-footer-transition: left $app-general-transition-duration $app-general-transition-timing,
+$app-footer-transition:
+  left $app-general-transition-duration $app-general-transition-timing,
   right $app-general-transition-duration $app-general-transition-timing;
 $app-footer-height: 70px !default;
 $app-footer-height-mobile: 70px !default;

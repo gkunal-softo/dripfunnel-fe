@@ -85,9 +85,7 @@ export function ForgotPassword() {
           </div>
 
           {/* begin::Title */}
-          {errorsArray?.map((error: string) => (
-            <CustomToast status={error} />
-          ))}
+          {errorsArray?.map((error: string) => <CustomToast status={error} />)}
           {formik.status && <CustomToast status={formik.status} />}
 
           <TextInput
