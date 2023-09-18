@@ -23,9 +23,9 @@ const BILLING_PORTAL = `${API_URL}/billing/access`
 const PENDING_USERS = `${API_URL}/team/pending-invite`
 const COUNTRY_URL = `${API_URL}/country`
 
-export const profileData = (companyId: any) => {
+export const profileData = (companyId: number) => {
   return axios.get(`${GET_PROFILE_DATA}?companyId=${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -39,7 +39,7 @@ export const createEmailPreferences = (preference: string, companyId: number) =>
       companyId,
     },
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -48,7 +48,7 @@ export const createEmailPreferences = (preference: string, companyId: number) =>
 
 export const getEmailPreferences = (companyId: number) => {
   return axios.get(`${API_URL}/email-preferences/${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -63,7 +63,7 @@ export const createLocale = (key: string, value: string, companyId: number) => {
       companyId,
     },
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -72,7 +72,7 @@ export const createLocale = (key: string, value: string, companyId: number) => {
 
 export const getLocale = () => {
   return axios.get(`${API_URL}/user-meta`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -80,7 +80,7 @@ export const getLocale = () => {
 
 export const companyData = (companyId: number) => {
   return axios.get(`${GET_COMPANY_DATA}/${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -88,7 +88,7 @@ export const companyData = (companyId: number) => {
 
 export const updateProfileInfo = (profileData: ProfileType) => {
   return axios.put(UPDATE_PROFILE_DATA, profileData, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -96,7 +96,7 @@ export const updateProfileInfo = (profileData: ProfileType) => {
 
 export const updateCompanyProfile = (data: any) => {
   return axios.put(UPDATE_COMPANY_DATA, data, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -104,7 +104,7 @@ export const updateCompanyProfile = (data: any) => {
 
 export const getReferralData = () => {
   return axios.get(GET_REFERRAL_DATA, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -115,7 +115,7 @@ export const putPaypalReferralEmail = (data: {paypalEmail: string | undefined}) 
     UPDATE_PAYPAL_EMAIL,
     {paypalEmail: data.paypalEmail},
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -124,7 +124,7 @@ export const putPaypalReferralEmail = (data: {paypalEmail: string | undefined}) 
 
 export const getTotalReferralEarning = () => {
   return axios.get(TOTAL_REFERRAL_EARNING, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -132,7 +132,7 @@ export const getTotalReferralEarning = () => {
 
 export const createSenderProfileInfo = (data: any) => {
   return axios.post(SENDER_PROFILE_INFO, data, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -140,7 +140,7 @@ export const createSenderProfileInfo = (data: any) => {
 
 export const getMailInfo = (companyId: number | undefined) => {
   return axios.get(`${SENDER_PROFILE_INFO}/${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -151,7 +151,7 @@ export const createSendgridMail = (companyId: number | undefined, data: any) => 
     SENDER_PROFILE_INFO,
     {companyId, sendgrid: data},
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -163,7 +163,7 @@ export const createCustomSmtpMail = (companyId: number | undefined, data: any) =
     SENDER_PROFILE_INFO,
     {companyId, smtp: data},
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -176,7 +176,7 @@ export const createPostmarkMail = (companyId: number | undefined, data: any) => 
     postmark: data,
   }
   return axios.post(SENDER_PROFILE_INFO, payload, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -184,7 +184,7 @@ export const createPostmarkMail = (companyId: number | undefined, data: any) => 
 
 export const updateIsActive = (companyId: number | undefined, data: any) => {
   return axios.put(`${SENDER_PROFILE_INFO}/${companyId}`, data, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -196,7 +196,7 @@ export const getProfileCompletionAPI = (companyId: number) => {
 
 export const getBccTrackingData = (companyId: number | undefined) => {
   return axios.get(`${BCC_TRACKING_DATA}/${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -204,7 +204,7 @@ export const getBccTrackingData = (companyId: number | undefined) => {
 
 export const getUserList = (companyId: number | undefined) => {
   return axios.get(`${USERS_DATA}/${companyId}/users`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -218,7 +218,7 @@ export const updateTransferOwnership = (
     TRANSFER_OWNERSHIP,
     {companyId, userId},
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -227,7 +227,7 @@ export const updateTransferOwnership = (
 
 export const addUser = (data: any) => {
   return axios.post(AUTH_INVITE, data, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -235,7 +235,7 @@ export const addUser = (data: any) => {
 
 export const deleteUser = (companyId: number | undefined, userId: number) => {
   return axios.delete(`${USERS_DATA}/${companyId}/users/${userId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -243,7 +243,7 @@ export const deleteUser = (companyId: number | undefined, userId: number) => {
 
 export const getUser = (companyId: number | undefined, userId: number) => {
   return axios.get(`${USERS_DATA}/${companyId}/users/${userId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -251,7 +251,7 @@ export const getUser = (companyId: number | undefined, userId: number) => {
 
 export const editUser = (userId: number | undefined, data: any) => {
   return axios.put(`${USERS_DATA}/users/${userId}`, data, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -262,7 +262,7 @@ export const sendTestMail = (companyId: number | undefined, mailType: string) =>
     `${SENDER_PROFILE_INFO}/test/${companyId}`,
     {mailType},
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -271,14 +271,14 @@ export const sendTestMail = (companyId: number | undefined, mailType: string) =>
 
 export const getBillingData = (companyId: number | undefined) => {
   return axios.get(`${BILLING_DATA}/${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
 }
 export const getBillingAccess = (companyId: number | undefined) => {
   return axios.get(`${BILLING_PORTAL}/${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -289,7 +289,7 @@ export const updateBillingAccess = (companyId: number | undefined, chargebeePlan
     `${BILLING_DATA}/${companyId}`,
     {chargebeePlanId},
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -297,7 +297,7 @@ export const updateBillingAccess = (companyId: number | undefined, chargebeePlan
 }
 export const getPendingUsers = (companyId: number) => {
   return axios.get(`${PENDING_USERS}/${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -305,7 +305,7 @@ export const getPendingUsers = (companyId: number) => {
 
 export const deletePendingInvite = (inviteId: number) => {
   return axios.delete(`${PENDING_USERS}/delete/${inviteId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
