@@ -37,7 +37,7 @@ export const Layout = () => {
       {/* begin::Body */}
       <div className='align-items-md-center col-12 d-md-flex flex-md-column justify-content-md-between'>
         <div className='founder-create-logo d-flex justify-content-center mb-8'>
-          <img src={toAbsoluteUrl('/media/auth/founderCrateLogo.svg')} alt='Logo' />
+          <img src={toAbsoluteUrl('/media/logos/DripFunnelLogo.svg')} alt='Logo' />
         </div>
         {/* begin::Form */}
         <div
@@ -54,10 +54,10 @@ export const Layout = () => {
 
           {/* begin::Links */}
           <div className='d-md-flex flex-md-row fw-semibold text-gray-500 fs-base justify-content-md-between w-100 d-flex flex-column align-items-center'>
-            <p
-              className='text-gray-500 m-0'
-              dangerouslySetInnerHTML={{__html: formatMessage({id: '2023 &copy; Foundercrate'})}}
-            />
+            <p className='text-gray-500 m-0'>
+              {new Date().getFullYear()}
+              {formatMessage({id: ' © DripFunnel'})}
+            </p>
             <div className='d-flex'>
               <Link to='/terms-of-use' className='me-4 text-gray-500'>
                 {formatMessage({id: 'Terms of use'})}

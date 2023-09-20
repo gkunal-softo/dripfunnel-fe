@@ -1481,5 +1481,8 @@
   "Total Views": "Total Views",
   "Total Time Spent": "Total Time Spent",
   "download dummy csv file": "download dummy csv file",
-  "Logout": "Logout"
+
+  "Logout": "Logout",
+  "Sign In to DripFunnel":"Sign In to DripFunnel",
+  "Sign Up to DripFunnel":"Sign Up to DripFunnel"
 }
