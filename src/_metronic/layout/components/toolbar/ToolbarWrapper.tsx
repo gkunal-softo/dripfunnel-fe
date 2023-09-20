@@ -3,27 +3,31 @@ import {PageTitle, ToolbarType, useLayout} from '../../core'
 import {Toolbar} from './Toolbar'
 import {PageTitleWrapper} from './page-title'
 import {useLocation} from 'react-router-dom'
-// import {KTSVG, toAbsoluteUrl} from '../../../helpers'
 import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
 import 'react-best-tabs/dist/index.css'
 import {User} from '../../../../app/modules/profile/components/User'
-// import {Billing} from '../../../../app/modules/profile/components/Billing'
-// import {Team} from '../../../../app/modules/profile/components/Team'
-// import {EmailIntegration} from '../../../../app/modules/profile/components/EmailIntegration'
-// import {Locale} from '../../../../app/modules/profile/components/Locale'
-// import {NotificationPreferences} from '../../../../app/modules/profile/components/NotificationPreferences'
-// import {Referral} from '../../../../app/modules/profile/components/Referral'
-
+import {Billing} from '../../../../app/modules/profile/components/Billing'
+import {Locale} from '../../../../app/modules/profile/components/Locale'
+import {Referral} from '../../../../app/modules/profile/components/Referral'
+import {getCompanyMetaIdType} from '../../../../app/modules/profile/core/_models'
 import {
   profileBreadCrumbs,
   userInitialValues,
+  localeInitialValues,
 } from '../../../../app/modules/profile/core/_constants'
 import {useEffect, useState} from 'react'
 import {useAuth} from '../../../../app/modules/auth'
-import {getCountry, profileData} from '../../../../app/modules/profile/core/_requests'
+import {
+  getCountry,
+  getLocale,
+  profileData,
+  getReferralData,
+  getTotalReferralEarning,
+} from '../../../../app/modules/profile/core/_requests'
 import {toast} from 'react-toastify'
 import {CountryModel} from '../../../../app/modules/profile/core/_models'
+import useGetBillingData from '../../../../app/hooks/useGetBillingData'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -38,11 +42,18 @@ const ToolbarWrapper = () => {
     setSelected,
     setCurrencyBill,
     billingData,
+    selected,
+    setBillingData,
   } = useAuth()
   const [getApiLoading, setApiLoading] = useState(false)
   const [imgName, setImgName] = useState<string>()
   const [countryOptions, setcountryOptions] = useState<any[]>([])
-
+  const [getLocaleApiLoading, setGetLocaleApiLoading] = useState(false)
+  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData(companyId!)
+  const [referral, setReferral] = useState<string>()
+  const [paypalId, setPaypalId] = useState<string>()
+  const [totalEarning, setTotalEarning] = useState<string>()
+  const [totalReferred, setTotalReferred] = useState<string>()
   // api calling starts
 
   //Billing API Call
@@ -111,6 +122,84 @@ const ToolbarWrapper = () => {
   }, [])
   // api calling ends
 
+  useEffect(() => {
+    const getCompanyMeta = async () => {
+      try {
+        if (companyId) {
+          setGetLocaleApiLoading(true)
+          const {
+            data: {success, data, errors},
+          } = await getLocale()
+          if (success) {
+            setGetLocaleApiLoading(false)
+            data.map(({key, value}: getCompanyMetaIdType) => {
+              return (localeInitialValues[key] = value)
+            })
+            return null
+          } else {
+            setGetLocaleApiLoading(false)
+            errors.forEach((error: string) => {
+              toast.error(formatMessage({id: error}))
+            })
+          }
+        }
+      } catch (err) {
+        setGetLocaleApiLoading(false)
+        console.log(err)
+      }
+    }
+    getCompanyMeta()
+  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const getReferral = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getReferralData()
+      if (success) {
+        setReferral(data.referCode)
+        setPaypalId(data.paypalEmail)
+      } else {
+        errors?.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  const totalReferralEarning = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getTotalReferralEarning()
+      if (success) {
+        setTotalEarning(data.earnings)
+        setTotalReferred(data.totalReferred)
+      } else {
+        errors?.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  useEffect(() => {
+    getReferral()
+    totalReferralEarning()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const getBillingDetails = async () => {
+      const result = await getBillingDetailsAPI()
+      setBillingData(result.output)
+    }
+    if (companyId) {
+      getBillingDetails()
+    }
+  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!config.app?.toolbar?.display) {
     return null
   }
@@ -119,7 +208,6 @@ const ToolbarWrapper = () => {
     config.app?.toolbar?.layout,
     config.app?.pageTitle?.display
   )
-
   return (
     <div id='kt_app_toolbar' className={clsx('app-toolbar pt-4')}>
       <div
@@ -148,69 +236,43 @@ const ToolbarWrapper = () => {
             activityClassName='bg-primary'
             onClick={(event, tab) => setKey(tab)}
           >
-            {[
-              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-                <PageTitle
-                  breadcrumbs={profileBreadCrumbs}
-                  description={formatMessage({id: 'Settings'})}
-                >
-                  {formatMessage({id: 'Settings'})}
-                </PageTitle>
-                <div className='mt-4 '>
-                  <User
+            <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
+              <PageTitle
+                breadcrumbs={profileBreadCrumbs}
+                description={formatMessage({id: 'Settings'})}
+              >
+                {formatMessage({id: 'Settings'})}
+              </PageTitle>
+              <div className='mt-4 '>
+                <User
+                  key={key}
+                  getApiLoading={getApiLoading}
+                  setImgName={setImgName}
+                  imgName={imgName}
+                  countryOptions={countryOptions}
+                />
+              </div>
+            </Tab>
+
+            {
+              <Tab title={formatMessage({id: 'Billing'})} className={`mr-3 mt-2`}>
+                <div className='mt-4'>
+                  <Billing
                     key={key}
-                    getApiLoading={getApiLoading}
-                    setImgName={setImgName}
-                    imgName={imgName}
-                    countryOptions={countryOptions}
+                    billingData={billingData}
+                    selected={selected}
+                    onAccessBillingPortal={onAccessBillingPortal}
                   />
                 </div>
-              </Tab>,
-            ]}
+              </Tab>
+            }
 
-            {/* <Tab
-              title={formatMessage({id: 'Team'})}
-              className={`mr-3 mt-2`}
-            >
-              <div className='mt-4'>
-                <Team
-                  key={key}
-                  userList={userList}
-                  pendingUserList={pendingUsersList}
-                  getUserList={getUsersList}
-                  getPendingUsers={getPendingUserList}
-                />
-              </div>
-            </Tab> */}
-            {/* <Tab title={formatMessage({id: 'Email Integration'})} className='mr-3 mt-2'>
-              <div className='mt-4'>
-                <EmailIntegration
-                  key={key}
-                  companyId={companyId}
-                  getMailInformation={getMailInformation}
-                  customsmtpRadio={customsmtpRadio}
-                  foundercrateRadio={foundercrateRadio}
-                  sendgridRadio={sendgridRadio}
-                  postmarkRadio={postmarkRadio}
-                  emailSignature={emailSignature}
-                />
-              </div>
-            </Tab> */}
-            {/* <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
+            <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
               <div className='mt-4'>
                 <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
               </div>
             </Tab>
-            <Tab title={formatMessage({id: 'Notification Preferences'})} className='mr-3 mt-2'>
-              <div className='mt-4'>
-                <NotificationPreferences
-                  key={key}
-                  getPreferences={getPreferences}
-                  setGetPreferences={setGetPreferences}
-                  getPreferencesApiLoading={getPreferencesApiLoading}
-                />
-              </div>
-            </Tab>
+
             <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
               <div className='mt-4'>
                 <Referral
@@ -222,7 +284,7 @@ const ToolbarWrapper = () => {
                   setPaypalId={setPaypalId}
                 />
               </div>
-            </Tab> */}
+            </Tab>
           </Tabs>
         )}
       </div>
