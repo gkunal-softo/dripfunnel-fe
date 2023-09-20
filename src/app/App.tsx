@@ -9,7 +9,7 @@ import {getLocaleData} from '../_metronic/partials/layout/core/_requests'
 import axios from 'axios'
 import useAxiosResponse from './modules/widgets/components/General/useAxiosResponse'
 import {BillingAccessModal} from './modules/profile/views/BillingAccessModal'
-import { BillingModal } from './modules/onboarding/views/BillingModal'
+import {BillingModal} from './modules/onboarding/views/BillingModal'
 import useGetBillingData from './hooks/useGetBillingData'
 import {plans} from './modules/onboarding/core/_constants'
 
