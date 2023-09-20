@@ -5,7 +5,7 @@ const GET_NOTIFICATIONS = `${API_URL}/notifications`
 const GET_LOCALE = `${API_URL}/user-meta`
 export const getNotifications = (companyId: number | undefined) => {
   return axios.get(`${GET_NOTIFICATIONS}/${companyId}`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })
@@ -13,7 +13,7 @@ export const getNotifications = (companyId: number | undefined) => {
 
 export const getAllNotifications = (companyId: number | undefined) => {
   return axios.get(`${GET_NOTIFICATIONS}/${companyId}/?all=true`, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })

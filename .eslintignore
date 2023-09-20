@@ -1,0 +1,5 @@
+node_modules
+src/_metronic/assets
+src/_metronic/helpers
+src/_metronic/partials
+rtl.config.js
