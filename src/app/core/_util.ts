@@ -1,5 +1,4 @@
-// export const serialize = function (obj:any) {
-
+// export const serialize = function (obj: any) {
 //   const str = []
 //   for (const p in obj)
 //     if (obj.hasOwnProperty(p) && !!obj[p]) {
