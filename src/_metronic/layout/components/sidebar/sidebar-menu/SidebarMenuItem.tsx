@@ -4,7 +4,7 @@ import {Link} from 'react-router-dom'
 import {useLocation} from 'react-router'
 import {checkIsActive, KTSVG, WithChildren} from '../../../../helpers'
 import {useLayout} from '../../../core'
-
+import '../../../styles/sidebar.scss'
 type Props = {
   to: string
   title: string
@@ -51,7 +51,9 @@ const SidebarMenuItem: FC<Props & WithChildren> = ({
         {fontIcon && app?.sidebar?.default?.menu?.iconType === 'font' && (
           <i className={clsx('bi fs-3', fontIcon)}></i>
         )}
-        <span className='menu-title'>{title}</span>
+        <span id={isActive ? 'text_active_tab_color' : 'text_color'} className='menu-title'>
+          {title}
+        </span>
       </Link>
       {children}
     </div>

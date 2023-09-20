@@ -18,7 +18,7 @@ const SidebarFooter = () => {
       id='kt_app_sidebar_footer'
     >
       <button
-        className='border border-primary btn text-primary font-size-13 font-weight-400 height-36 d-flex align-items-center justify-content-center px-3'
+        className='border border-white btn text-white font-size-13 font-weight-400 height-36 d-flex align-items-center justify-content-center px-3'
         onClick={handleLogout}
       >
         {formatMessage({id: 'Logout'})}

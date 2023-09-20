@@ -40,22 +40,6 @@
     background-size: contain;
     background-repeat: no-repeat;
   }
-  .app-sidebar-menu {
-    .app-sidebar-wrapper {
-      .menu {
-        .menu-item {
-          .menu-link {
-            .menu-title {
-              color: black;
-              &:hover {
-                color: gray;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
 
   .app-sidebar {
     background-color: #fff;
