@@ -44,8 +44,7 @@ const PrivateRoutes = () => {
       {/* Redirect to Dashboard after success login/registartion */}
       {newCompany ?? companyId ? (
         <Route element={<MasterLayout />}>
-          <Route index element={<Navigate to='/dashboard' />} />
-          <Route path='dashboard' element={<DashboardWrapper />} />
+          <Route index element={<Navigate to='/campaigns' />} />
           <Route
             path='settings'
             element={
