@@ -1,5 +1,5 @@
 import {useEffect} from 'react'
-import {Link, Outlet, useLocation} from 'react-router-dom'
+import {Outlet, useLocation} from 'react-router-dom'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers/AssetHelpers'
 import {useIntl} from 'react-intl'
 
