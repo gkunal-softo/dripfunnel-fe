@@ -25,12 +25,12 @@ import {
   getReferralData,
   getTotalReferralEarning,
   getUserList,
-  getPendingUsers
+  getPendingUsers,
 } from '../../../../app/modules/profile/core/_requests'
 import {toast} from 'react-toastify'
 import {CountryModel} from '../../../../app/modules/profile/core/_models'
 import useGetBillingData from '../../../../app/hooks/useGetBillingData'
-import { Team } from '../../../../app/modules/profile/components/Team'
+import {Team} from '../../../../app/modules/profile/components/Team'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -315,10 +315,7 @@ const ToolbarWrapper = () => {
                 </div>
               </Tab>
             }
-             <Tab
-              title={formatMessage({id: 'Team'})}
-              className={`mr-3 mt-2`}
-            >
+            <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
               <div className='mt-4'>
                 <Team
                   key={key}
