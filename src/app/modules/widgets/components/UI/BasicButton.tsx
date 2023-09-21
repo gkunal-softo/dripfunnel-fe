@@ -18,7 +18,7 @@ export const BasicButton = ({
   investorCard,
   hidden,
   darkTheme,
-  btnColor
+  btnColor,
 }: {
   buttonText?: string
   height?: string
@@ -37,7 +37,7 @@ export const BasicButton = ({
   investorCard?: boolean
   hidden?: boolean
   darkTheme?: boolean
-  btnColor?:string
+  btnColor?: string
 }) => {
   const {formatMessage} = useIntl()
   return (
