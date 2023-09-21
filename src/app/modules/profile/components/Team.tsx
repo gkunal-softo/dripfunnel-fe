@@ -137,7 +137,7 @@ export const Team = ({
             <div className='row mt-3'>
               <div className='col-12'>
                 <button
-                  className='btn btn-primary font-size-13 custom-button'
+                  className='btn btn_bg_color text-white font-size-13 custom-button'
                   onClick={() => {
                     setAddModal(true)
                     setFlag(false)

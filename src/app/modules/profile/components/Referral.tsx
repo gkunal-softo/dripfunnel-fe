@@ -270,6 +270,7 @@ export function Referral({
                           minWidth={80}
                           padding='8px 24px'
                           onClick={addPaypalEmail}
+                          btnColor='btn_bg_color'
                         />
                       </div>
                     </div>
