@@ -11,6 +11,7 @@ import {useAuth} from '../modules/auth'
 import {ToolbarWrapper} from '../../_metronic/layout/components/toolbar'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
+import {Template} from '../modules/template/components/Template'
 const PrivateRoutes = () => {
   const {currentUser, storeCompanyId, companyId, newCompany, setRole} = useAuth()
   const [ready, setReady] = useState(false)
@@ -54,6 +55,9 @@ const PrivateRoutes = () => {
               </SuspensedView>
             }
           />
+
+          <Route path='template' element={<Template />} />
+
           <Route path='activity' element={<Activity />} />
 
           <Route path='*' element={<ErrorsPage />} />
