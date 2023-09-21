@@ -92,3 +92,12 @@ export type LocaleValueType = {
   timeFormat: string
   timestampFormat: string
 }
+
+export interface CountryModel {
+  countryId: number
+  country_code: string
+  country_name: string
+  createdAt: string
+  phone_code: string
+  updatedAt: string
+}

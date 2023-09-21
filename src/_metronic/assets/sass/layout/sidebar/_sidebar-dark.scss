@@ -330,7 +330,9 @@
 
   .tox.tox-tinymce-aux .tox-toolbar__overflow {
     background-color: #181c32;
-    box-shadow: 0 0 2px 0 var(--kt-input-border-color), 0 0 2px var(--kt-input-border-color);
+    box-shadow:
+      0 0 2px 0 var(--kt-input-border-color),
+      0 0 2px var(--kt-input-border-color);
   }
 
   .mce-content-body {

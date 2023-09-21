@@ -132,7 +132,7 @@ export function Login() {
                 {/* begin::Heading */}
                 <div className='text-center mb-10'>
                   <h1 className='text-dark fw-bolder mb-3'>
-                    {formatMessage({id: 'Sign In to Foundercrate'})}
+                    {formatMessage({id: 'Sign In to DripFunnel'})}
                   </h1>
                   <div className='text-gray-500 text-center fw-bold fs-4'>
                     {formatMessage({id: 'New Here?'})}{' '}
@@ -143,9 +143,7 @@ export function Login() {
                 </div>
                 {/* begin::Heading */}
 
-                {errorsArray?.map((error: string) => (
-                  <CustomToast status={error} />
-                ))}
+                {errorsArray?.map((error: string) => <CustomToast status={error} />)}
 
                 {/* begin::Form group */}
                 <TextInput

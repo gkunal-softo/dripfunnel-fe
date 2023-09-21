@@ -9,6 +9,9 @@ import {getLocaleData} from '../_metronic/partials/layout/core/_requests'
 import axios from 'axios'
 import useAxiosResponse from './modules/widgets/components/General/useAxiosResponse'
 import {BillingAccessModal} from './modules/profile/views/BillingAccessModal'
+import {BillingModal} from './modules/onboarding/views/BillingModal'
+import useGetBillingData from './hooks/useGetBillingData'
+import {plans} from './modules/onboarding/core/_constants'
 
 const App = () => {
   const {
@@ -17,8 +20,14 @@ const App = () => {
     setShowBillingAccessModal,
     billingPortalUrl,
     userToken,
+    setShowBillingModal,
+    showBillingModal,
+    currencyBill,
+    selected,
+    currentState,
   } = useAuth()
   const [status, setStatus] = useState(true)
+  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData(companyId!)
 
   const I18N_CONFIG_KEY = process.env.REACT_APP_I18N_CONFIG_KEY || 'i18nConfig'
   const Locale = async () => {
@@ -118,6 +127,18 @@ const App = () => {
             <AuthInit>
               <Outlet />
               <MasterInit />
+              <BillingModal
+                setModalShow={setShowBillingModal}
+                modalShow={showBillingModal}
+                currencyBill={currencyBill}
+                selected={selected}
+                currentState={currentState}
+                plans={plans}
+                upgrade={true}
+                companyId={companyId}
+                getBillingDetails={getBillingDetailsAPI}
+                onAccessBillingPortal={onAccessBillingPortal}
+              />
               <BillingAccessModal
                 showBillingAccessModal={showBillingAccessModal}
                 setShowBillingAccessModal={setShowBillingAccessModal}

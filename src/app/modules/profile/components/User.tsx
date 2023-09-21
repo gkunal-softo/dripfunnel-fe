@@ -9,14 +9,13 @@ import {SelectInput} from '../../widgets/components/Input/SelectInput'
 import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {profileData, updateProfileInfo} from '../core/_requests'
 import {FileUpload} from '../../widgets/components/FileUpload'
-import {designationOptions, userInitialValues} from '../core/_constants'
+import {userInitialValues} from '../core/_constants'
 import {useAuth} from '../../auth'
 import {ChangePasswordModal} from '../../auth/components/ChangePasswordModal'
 import {forgotPassword} from '../../auth/core/_requests'
 import {DisplayImage} from '../../widgets/components/General/DisplayImage'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 
 export function User({
@@ -60,10 +59,6 @@ export function User({
     country: Yup.string()
       .required(formatMessage({id: 'Country is required'}))
       .nullable(),
-    communication: Yup.object().shape({
-      email: Yup.bool(),
-      phone: Yup.bool(),
-    }),
   })
 
   const onSubmit = async (values: any) => {
@@ -85,16 +80,12 @@ export function User({
               profileImg: data.profileImage,
             })
             setImgName(data.profileImage)
-            const communicationData = JSON.parse(data.communication)
             userInitialValues.firstName = data.firstName
             userInitialValues.lastName = data.lastName
             userInitialValues.email = data.email
             userInitialValues.contact = data.contact!
             userInitialValues.country = data.countryId!
-            userInitialValues.designation = data.designation
             userInitialValues.profileImageId = data.profileImageId!
-            userInitialValues.communication.email = communicationData?.email || false
-            userInitialValues.communication.phone = communicationData?.phone || false
           } else if (errors) {
             errors.forEach((error: string) => {
               toast.error(formatMessage({id: error}))
@@ -206,16 +197,6 @@ export function User({
                         width={5}
                         isStarRequired={true}
                       />
-                      <SelectInput
-                        label={formatMessage({id: 'Position'})}
-                        fieldName={'designation'}
-                        placeholder={formatMessage({id: 'Select your Position'})}
-                        formik={formik}
-                        toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.POSITION'})}
-                        options={designationOptions}
-                        margin='me-6'
-                        width={5}
-                      />
                       <TextInput
                         fieldType={'email'}
                         fieldName={'email'}
@@ -247,33 +228,6 @@ export function User({
                         width={5}
                         margin={'me-6'}
                       />
-                      <div className='d-md-flex flex-md-column'>
-                        <div className='d-inline-block form-label mb-md-5  text-dark font-size-13'>
-                          {formatMessage({id: 'Communication'})}{' '}
-                          <ToolTipUI
-                            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.COMMUNICATION'})}
-                          />
-                        </div>
-                        <div className='d-md-flex'>
-                          <TextInput
-                            fieldName={'communication.email'}
-                            formik={formik}
-                            customText={formatMessage({id: 'Email'})}
-                            placeholder=''
-                            fieldType={'checkbox'}
-                            isCheckbox={true}
-                            margin={'me-20 pe-15'}
-                          />
-                          <TextInput
-                            fieldName={'communication.phone'}
-                            formik={formik}
-                            customText={formatMessage({id: 'Phone'})}
-                            placeholder=''
-                            fieldType={'checkbox'}
-                            isCheckbox={true}
-                          />
-                        </div>
-                      </div>
                     </div>
                     <div className='d-md-flex justify-content-end button-margin me-10'>
                       <div className='d-grid mb-10 me-3 '>
