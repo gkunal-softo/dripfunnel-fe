@@ -1,24 +1,29 @@
 import {useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
-import {Table} from 'react-bootstrap'
+import {Form, Table} from 'react-bootstrap'
 import '../styles/_activity.scss'
 import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 // @ts-ignore
 import Slider from 'rc-slider'
 import 'rc-slider/assets/index.css'
 import {handleRender} from '../../wizards/components/TooltipSlider'
+import {values} from 'lodash'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 
 export function Activity() {
   const {formatMessage} = useIntl()
-  const range = useRef(0)
   const perdaylimit = 40
-
+  const rangeArr = [
+    {rangeId: 5, range: '5'},
+    {rangeId: 10, range: '10'},
+  ]
+  const range = useRef(5)
   const [lowerLimitValue, setLowerLimitValue] = useState(0)
-  const [upperLimitValue, setUpperLimitValue] = useState(40)
+  const [upperLimitValue, setUpperLimitValue] = useState(5)
   const lower = useRef(0)
-  const upper = useRef(40)
+  const upper = useRef(5)
   const lowerLimit = useRef(0)
-  const upperLimit = useRef(20)
+  const upperLimit = useRef(5)
 
   const [connectionlowerLimitValue, setConnectionLowerLimitValue] = useState(0)
   const [connectionUpperLimitValue, setConnectionUpperLimitValue] = useState(40)
@@ -60,7 +65,10 @@ export function Activity() {
       if (endorsementsUpper.current !== endorsementsUpperLimit.current && range.current !== 0) {
         endorsementsLowerLimit.current = endorsementsUpper.current - range.current
         endorsementsUpperLimit.current = endorsementsUpper.current
-      } else if (endorsementsUpper.current !== endorsementsLowerLimit.current && range.current !== 0) {
+      } else if (
+        endorsementsUpper.current !== endorsementsLowerLimit.current &&
+        range.current !== 0
+      ) {
         endorsementsUpperLimit.current = endorsementsLower.current + range.current
         endorsementsLowerLimit.current = endorsementsLower.current
       } else {
@@ -160,54 +168,54 @@ export function Activity() {
     }
   }
 
-  const handleChange = () => {
+  const defaultRange = [0, 5]; // Initial range values
+  const handleChange = (e:any) => {
+    console.log(e)
+    lower.current = e[0]
+    upper.current = e[1]
+    console.log('lower:= ', lower.current, ' upper:= ', upper.current, ' range:= ', range.current)
+    console.log('lowerlimit:= ', lowerLimit.current, ' upperlimit:= ', upperLimit.current, ' range:= ', range.current)
+  
     if (upper.current <= perdaylimit) {
-      if (upper.current !== upperLimit.current && range.current !== 0) {
-        lowerLimit.current = upper.current - range.current
-        upperLimit.current = upper.current
-      } else if (lower.current !== lowerLimit.current && range.current !== 0) {
-        upperLimit.current = lower.current + range.current
-        lowerLimit.current = lower.current
-      } else {
-        lowerLimit.current = lower.current
-        upperLimit.current = upper.current
-      }
-      setLowerLimitValue(upperLimit.current - range.current)
-      setUpperLimitValue(upperLimit.current)
-      if (range.current === 0) {
-        setLowerLimitValue(lower.current)
+      if(upperLimit.current!==upper.current){
+        console.log("hiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii")
+        upperLimit.current = upper.current;
+        lowerLimit.current = upper.current-range.current
         setUpperLimitValue(upper.current)
+        setLowerLimitValue(upper.current-range.current)
+      }else if(lowerLimit.current!==lower.current){
+        upperLimit.current = lower.current+range.current;
+        lowerLimit.current = lower.current
+        console.log("heloooooooooooooooooo")
+        setLowerLimitValue(lower.current)
+        setUpperLimitValue(lower.current+range.current)
+       
       }
     }
   }
-
-  const rangeArr = [
-    {rangeId: 5, range: '5'},
-    {rangeId: 7, range: '7'},
-    {rangeId: 10, range: '10'},
-  ]
 
   const handleOnChangeRange = (rangeValue: any) => {
     range.current = rangeValue
     lower.current = lowerLimit.current
     upper.current = upperLimit.current
-    connectionLower.current = connectionLowerLimit.current
-    connectionUpper.current = connectionUpperLimit.current
-    likesLower.current = likesLowerLimit.current
-    likesUpper.current = likesUpperLimit.current
-    commentsLower.current = commentsLowerLimit.current
-    commentsUpper.current = commentsUpperLimit.current
-    messageLower.current = messageLowerLimit.current
-    messageUpper.current = messageUpperLimit.current
-    endorsementsUpper.current = endorsementsUpperLimit.current
-    endorsementsLower.current = endorsementsLowerLimit.current
-    handleChange()
-    handleConnectionRequestChange()
-    handlePostLikesChange()
-    handleCommentsChange()
-    handleMessageChange()
-    handleEndorsementsChange()
+    // connectionLower.current = connectionLowerLimit.current
+    // connectionUpper.current = connectionUpperLimit.current
+    // likesLower.current = likesLowerLimit.current
+    // likesUpper.current = likesUpperLimit.current
+    // commentsLower.current = commentsLowerLimit.current
+    // commentsUpper.current = commentsUpperLimit.current
+    // messageLower.current = messageLowerLimit.current
+    // messageUpper.current = messageUpperLimit.current
+    // endorsementsUpper.current = endorsementsUpperLimit.current
+    // endorsementsLower.current = endorsementsLowerLimit.current
+    // handleChange()
+    // handleConnectionRequestChange()
+    // handlePostLikesChange()
+    // handleCommentsChange()
+    // handleMessageChange()
+    // handleEndorsementsChange()
   }
+
 
   return (
     <>
@@ -218,13 +226,15 @@ export function Activity() {
         {formatMessage({id: 'Activity'})}
       </PageTitle>
       <div className='d-md-flex flex-md-row d-flex flex-column'>
-        <div className='settings-profile-container w-md-50'>
+        <div className='settings-profile-container activity-control'>
           <div className='card row'>
             <div className='card-body'>
               <div className='d-md-flex justify-content-between'>
                 <div>
                   <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
                     {formatMessage({id: "Today's Usage"})}
+                    "lower:= " {lowerLimitValue}
+                    "upper:= " {upperLimitValue}
                   </h1>
                 </div>
                 <div>
@@ -235,10 +245,6 @@ export function Activity() {
                     onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
                     value={range.current}
                   >
-                    {' '}
-                    <option value={0} key={0} selected>
-                      Select a Range
-                    </option>
                     {rangeArr &&
                       rangeArr?.map(({rangeId, range}: any) => (
                         <option value={rangeId} key={rangeId}>
@@ -258,17 +264,31 @@ export function Activity() {
                         <Slider
                           range
                           allowCross={false}
-                          defaultValue={[lowerLimit.current, upperLimit.current]}
+                          defaultValue={defaultRange}
                           min={0}
                           max={75}
                           onChange={(e: any) => {
-                            lower.current = e[0]
-                            upper.current = e[1]
-                            handleChange()
+                            // console.log("==========================")
+                            // console.log(e)
+                            // console.log("==========================")
+                            // lower.current = e[0]+1
+                            // upper.current = e[1]
+                            handleChange(e)
                           }}
                           handleRender={handleRender}
                           value={[lowerLimitValue, upperLimitValue]}
+                          pushable={true}
                         />{' '}
+                        {/* <Slider
+                          range
+                          min={0}
+                          max={100}
+                          value={value}
+                          onChange={handleSliderChange}
+                          handleRender={handleRender}
+                          pushable={10}
+                          allowCross={false}
+                        /> */}
                       </td>
                       <td>75</td>
                     </tr>
@@ -301,10 +321,7 @@ export function Activity() {
                         <Slider
                           range
                           allowCross={false}
-                          defaultValue={[
-                            likesLowerLimit.current,
-                            likesUpperLimit.current,
-                          ]}
+                          defaultValue={[likesLowerLimit.current, likesUpperLimit.current]}
                           min={0}
                           max={75}
                           onChange={(e: any) => {
@@ -325,10 +342,7 @@ export function Activity() {
                         <Slider
                           range
                           allowCross={false}
-                          defaultValue={[
-                            commentsLowerLimit.current,
-                            commentsUpperLimit.current,
-                          ]}
+                          defaultValue={[commentsLowerLimit.current, commentsUpperLimit.current]}
                           min={0}
                           max={75}
                           onChange={(e: any) => {
@@ -345,13 +359,10 @@ export function Activity() {
                     <tr className='table-tbody-row'>
                       <td>{formatMessage({id: 'Messages'})}</td>
                       <td className='w-50 pt-5'>
-                      <Slider
+                        <Slider
                           range
                           allowCross={false}
-                          defaultValue={[
-                            messageLowerLimit.current,
-                            messageUpperLimit.current,
-                          ]}
+                          defaultValue={[messageLowerLimit.current, messageUpperLimit.current]}
                           min={0}
                           max={75}
                           onChange={(e: any) => {
@@ -381,7 +392,7 @@ export function Activity() {
                           onChange={(e: any) => {
                             endorsementsLower.current = e[0]
                             endorsementsUpper.current = e[1]
-                           handleEndorsementsChange()
+                            handleEndorsementsChange()
                           }}
                           handleRender={handleRender}
                           value={[endorsementslowerLimitValue, endorsementsUpperLimitValue]}
@@ -391,6 +402,33 @@ export function Activity() {
                     </tr>
                   </tbody>
                 </Table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className='settings-profile-container profile-shield'>
+          <div className='card row'>
+            <div className='card-body'>
+              <div>
+                <div>
+                  {' '}
+                  <img
+                    alt='Logo'
+                    src={toAbsoluteUrl('/media/logos/default-dark.svg')}
+                    className='h-50px h-lg-100px w-md-100'
+                  />
+                </div>
+                <div className='mt-5'>
+                  <div className='d-flex justify-content-between'>
+                    <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
+                      {formatMessage({id: 'LinkedIn Profile Shield'})}
+                    </h1>{' '}
+                    <Form.Check type='switch' id='custom-switch' />
+                  </div>
+                  <div>
+                    <p> {formatMessage({id: 'Advanced safety feature that ensures gradual growth of your LinkedIn Performance and may adjust your daily connecting and messaging limits in order to avoid your account from being flagged by Linkedin for excessive activity.'})}</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
