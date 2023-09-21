@@ -15,7 +15,7 @@ import {ActivityLog} from '../modules/activity/components/ActivityLog'
 
 
 const PrivateRoutes = () => {
-  const {currentUser, storeCompanyId, companyId, newCompany, setRole} = useAuth()
+  const {currentUser, storeCompanyId, companyId, setRole} = useAuth()
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -41,7 +41,6 @@ const PrivateRoutes = () => {
       }
     }
   }, [companyId, currentUser]) // eslint-disable-line
-console.log({newCompany}, {companyId})
   return ready ? (
     <Routes>
       {/* Redirect to Dashboard after success login/registartion */}
