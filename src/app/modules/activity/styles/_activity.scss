@@ -5,9 +5,8 @@
 
   .card {
     width: 100%;
-    height: 634px;
     border-radius: 4px;
-
+    min-height: 100%;
     .card-body {
       margin-bottom: 10px;
       table {
@@ -27,5 +26,34 @@
         }
       }
     }
+    .recent-activity{
+      background-color: #f5f8fa;
+    }
   }
+}
+
+.timeline-line {
+  display: block;
+  content: " ";
+  justify-content: center;
+  position: absolute;
+  z-index: 0;
+  left: 15px;
+  height: 100%;
+  top: 0;
+  bottom: 0px;
+  transform: translate(50%);
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-left-color: #f5f8fa;
+}
+
+.timeline-update-first {
+  height: 50%;
+  top: 50%;
+}
+
+.timeline-update-last {
+  height: 50%;
+  bottom: 50%;
 }

@@ -11,6 +11,9 @@ import {useAuth} from '../modules/auth'
 import {ToolbarWrapper} from '../../_metronic/layout/components/toolbar'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
+import {ActivityLog} from '../modules/activity/components/ActivityLog'
+
+
 const PrivateRoutes = () => {
   const {currentUser, storeCompanyId, companyId, newCompany, setRole} = useAuth()
   const [ready, setReady] = useState(false)
@@ -38,11 +41,11 @@ const PrivateRoutes = () => {
       }
     }
   }, [companyId, currentUser]) // eslint-disable-line
-
+console.log({newCompany}, {companyId})
   return ready ? (
     <Routes>
       {/* Redirect to Dashboard after success login/registartion */}
-      {newCompany ?? companyId ? (
+      {true ? (
         <Route element={<MasterLayout />}>
           <Route index element={<Navigate to='/dashboard' />} />
           <Route path='dashboard' element={<DashboardWrapper />} />
@@ -55,6 +58,7 @@ const PrivateRoutes = () => {
             }
           />
           <Route path='activity' element={<Activity />} />
+          <Route path='activity-log' element={<ActivityLog />} />
 
           <Route path='*' element={<ErrorsPage />} />
         </Route>
