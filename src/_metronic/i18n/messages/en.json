@@ -1483,5 +1483,15 @@
   "download dummy csv file": "download dummy csv file",
   "Logout": "Logout",
   "Sign In to DripFunnel": "Sign In to DripFunnel",
-  "Sign Up to DripFunnel": "Sign Up to DripFunnel"
+  "Sign Up to DripFunnel": "Sign Up to DripFunnel",
+  "Campaigns": "Campaigns",
+  "Template": "Template",
+  "Today's Usage": "Today's Usage",
+  "Profile Views": "Profile Views",
+  "Connection Requests": "Connection Requests",
+  "Post Likes": "Post Likes",
+  "Post Comments": "Post Comments",
+  "Messages": "Messages",
+  "Endorsements": "Endorsements",
+  "DripFunnel": "DripFunnel"
 }
