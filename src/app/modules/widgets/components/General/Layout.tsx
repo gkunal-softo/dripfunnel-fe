@@ -55,8 +55,7 @@ export const Layout = () => {
           {/* begin::Links */}
           <div className='d-md-flex flex-md-row fw-semibold text-white fs-base justify-content-md-between w-100 d-flex flex-column align-items-center'>
             <p className='text-white m-0'>
-              {new Date().getFullYear()}
-              {formatMessage({id: ' © DripFunnel'})}
+              {new Date().getFullYear()} &copy; {formatMessage({id: 'DripFunnel'})}
             </p>
             <div className='d-flex'>
               <Link to='/terms-of-use' className='me-4 text-white'>
