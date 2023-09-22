@@ -1,8 +1,8 @@
-// export const serialize = function (obj: any) {
-//   const str = []
-//   for (const p in obj)
-//     if (obj.hasOwnProperty(p) && !!obj[p]) {
-//       str.push(encodeURIComponent(p) + '=' + encodeURIComponent(obj[p]))
-//     }
-//   return str.join('&')
-// }
+export const serialize = function (obj: any) {
+  const str = []
+  for (const p in obj)
+    if (obj.hasOwnProperty(p) && !!obj[p]) {
+      str.push(encodeURIComponent(p) + '=' + encodeURIComponent(obj[p]))
+    }
+  return str.join('&')
+}
