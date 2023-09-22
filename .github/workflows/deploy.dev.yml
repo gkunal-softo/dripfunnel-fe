@@ -29,6 +29,8 @@ jobs:
         run: npm install
 
       - name: Build
+        env:
+          CI: false
         run: npm run build:dev
 
       - name: Clean S3 Bucket
