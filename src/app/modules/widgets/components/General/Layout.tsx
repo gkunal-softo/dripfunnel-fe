@@ -1,5 +1,5 @@
 import {useEffect} from 'react'
-import {Link, Outlet, useLocation} from 'react-router-dom'
+import {Outlet, useLocation} from 'react-router-dom'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers/AssetHelpers'
 import {useIntl} from 'react-intl'
 
@@ -58,13 +58,13 @@ export const Layout = () => {
               {new Date().getFullYear()} &copy; {formatMessage({id: 'DripFunnel'})}
             </p>
             <div className='d-flex'>
-              <Link to='/terms-of-use' className='me-4 text-white'>
+              <a href='https://www.dripfunnel.com/termsofservice.html' className='me-4 text-white'>
                 {formatMessage({id: 'Terms of use'})}
-              </Link>
+              </a>
 
-              <Link to='/privacy-policy' className='text-white'>
+              <a href='https://www.dripfunnel.com/privacypolicy.html' className='text-white'>
                 {formatMessage({id: 'Privacy Policy'})}
-              </Link>
+              </a>
             </div>
           </div>
           {/* end::Links */}

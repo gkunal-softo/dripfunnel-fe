@@ -12,7 +12,7 @@ export function HeaderWrapper() {
   }
 
   return (
-    <div id='kt_app_header' className='app-header'>
+    <div id='kt_app_header' className='app-header header_bg_color'>
       <div
         id='kt_app_header_container'
         className={clsx(

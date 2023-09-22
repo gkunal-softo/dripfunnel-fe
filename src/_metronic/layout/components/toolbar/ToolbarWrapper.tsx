@@ -24,10 +24,13 @@ import {
   profileData,
   getReferralData,
   getTotalReferralEarning,
+  getUserList,
+  getPendingUsers,
 } from '../../../../app/modules/profile/core/_requests'
 import {toast} from 'react-toastify'
 import {CountryModel} from '../../../../app/modules/profile/core/_models'
 import useGetBillingData from '../../../../app/hooks/useGetBillingData'
+import {Team} from '../../../../app/modules/profile/components/Team'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -54,6 +57,9 @@ const ToolbarWrapper = () => {
   const [paypalId, setPaypalId] = useState<string>()
   const [totalEarning, setTotalEarning] = useState<string>()
   const [totalReferred, setTotalReferred] = useState<string>()
+  const [userList, setUserList] = useState<any[]>([])
+  const [pendingUsersList, setPendingUsersList] = useState<any[]>([])
+
   // api calling starts
 
   //Billing API Call
@@ -200,6 +206,49 @@ const ToolbarWrapper = () => {
       getBillingDetails()
     }
   }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const getPendingUserList = async () => {
+    if (companyId) {
+      try {
+        const {
+          data: {success, data, errors},
+        } = await getPendingUsers(companyId)
+        if (success) {
+          setPendingUsersList(data)
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } catch (err) {
+        console.log(err)
+      }
+    }
+  }
+  const getUsersList = async () => {
+    if (companyId) {
+      try {
+        const {
+          data: {success, data, errors},
+        } = await getUserList(companyId)
+        if (success) {
+          setUserList(data)
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } catch (err) {
+        console.log(err)
+      }
+    }
+  }
+  useEffect(() => {
+    if (companyId) {
+      getUsersList()
+      // getPendingUserList()
+    }
+  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!config.app?.toolbar?.display) {
     return null
   }
@@ -266,6 +315,17 @@ const ToolbarWrapper = () => {
                 </div>
               </Tab>
             }
+            <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
+              <div className='mt-4'>
+                <Team
+                  key={key}
+                  userList={userList}
+                  pendingUserList={pendingUsersList}
+                  getUserList={getUsersList}
+                  getPendingUsers={getPendingUserList}
+                />
+              </div>
+            </Tab>
 
             <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
               <div className='mt-4'>

@@ -13,8 +13,6 @@ import {App} from '../App'
 import {LinkedInCallback} from 'react-linkedin-login-oauth2'
 
 import {VerifyInvite} from '../modules/auth/components/VerifyInvite'
-import {PrivacyPolicy} from '../pages/PrivacyPolicy'
-import {TermsOfUse} from '../pages/TermsOfUse'
 import {AuthLayout} from '../modules/auth/AuthLayout'
 import {ResetPassword} from '../modules/auth/views/ResetPassword'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
@@ -38,8 +36,6 @@ const AppRoutes: FC = () => {
       <Routes>
         <Route element={<App />}>
           <Route element={<AuthLayout />}>
-            <Route path='terms-of-use' element={<TermsOfUse />} />
-            <Route path='privacy-policy' element={<PrivacyPolicy />} />
             <Route path='auth/reset-password/:token' element={<ResetPassword />} />
           </Route>
           {userToken ? (
