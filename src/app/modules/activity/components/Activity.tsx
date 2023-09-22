@@ -169,23 +169,15 @@ export function Activity() {
       }
     }
   }
-  const prevLower = useRef(0)
-  const prevUpper = useRef(5)
+ 
 
   const [isDragging, setIsDragging] = useState(false)
 
   const handleChange = (e: any) => {
-    console.log(e)
-    const {x} = e;
-    console.log(x, ' ddh')
-    if (e[1] <= perdaylimit) {
+  
+    if ((e[1] <= perdaylimit) && (e[0]-range.current<=perdaylimit)) {
       lower.current = e[0]
       upper.current = e[1]
-      // if(lower.current!==e[0]){
-      //   setLowerFlag(false)
-      // }else{
-      //   setLowerFlag(true)
-      // }
       setIsDragging(true)
     }
 
@@ -212,19 +204,20 @@ export function Activity() {
 
   // const lowerFlag = useRef(false)
   const [lowerFlag,setLowerFlag] = useState(false)
+  const [lowerFlag2,setLowerFlag2] = useState(false)
   console.log(lowerFlag)
 
   useEffect(() => {
    
     if (isDragging) {
-      if (upper.current <= perdaylimit) {
-        
-        if (upperLimit.current !== upper.current && !lowerFlag) {
+      if (upper.current <= perdaylimit && (lower.current-range.current<=perdaylimit)) {
+        if (upperLimit.current !== upper.current && (!lowerFlag||lowerFlag2)) {
           upperLimit.current = upper.current
           // lowerLimit.current = upper.current - range.current
           console.log("====================1")
           console.log("upper:= ",upper.current, " lower:= ",lower.current)
           console.log("upperlimit:= ",upperLimit.current, " lowerLimit:= ",lowerLimit.current)
+          // setLowerFlag(false)
           setIsDragging(false)
           setLimits([upper.current - range.current, upper.current])
           console.log("====================2")
@@ -238,6 +231,7 @@ export function Activity() {
           console.log("upperlimit:= ",upperLimit.current, " lowerLimit:= ",lowerLimit.current)
           // lowerFlag.current = true
           setLowerFlag(true) 
+          setLowerFlag2(true)
           setIsDragging(false)
 
           setLimits([lower.current, lower.current + range.current])
