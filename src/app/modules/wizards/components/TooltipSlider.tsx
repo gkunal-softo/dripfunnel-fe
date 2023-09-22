@@ -11,7 +11,7 @@ const HandleTooltip = (props: {
   visible: boolean;
   tipFormatter?: (value: number) => React.ReactNode;
 }) => {
-  const { value, children, visible, tipFormatter = (val) => `${val} %`, ...restProps } = props;
+  const { value, children, visible, tipFormatter = (val) => `${val} `, ...restProps } = props;
 
   const tooltipRef = React.useRef<any>();
   const rafRef = React.useRef<number | null>(null);

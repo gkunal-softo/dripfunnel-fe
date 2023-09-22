@@ -1,4 +1,4 @@
-import {useRef, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {Form, Table} from 'react-bootstrap'
 import '../styles/_activity.scss'
@@ -7,7 +7,7 @@ import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 import Slider from 'rc-slider'
 import 'rc-slider/assets/index.css'
 import {handleRender} from '../../wizards/components/TooltipSlider'
-import {values} from 'lodash'
+import {flatMap, values} from 'lodash'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 
 export function Activity() {
@@ -17,6 +17,8 @@ export function Activity() {
     {rangeId: 5, range: '5'},
     {rangeId: 10, range: '10'},
   ]
+  const [limits, setLimits] = useState([0, 5])
+
   const range = useRef(5)
   const [lowerLimitValue, setLowerLimitValue] = useState(0)
   const [upperLimitValue, setUpperLimitValue] = useState(5)
@@ -167,37 +169,99 @@ export function Activity() {
       }
     }
   }
+  const prevLower = useRef(0)
+  const prevUpper = useRef(5)
 
-  const defaultRange = [0, 5]; // Initial range values
-  const handleChange = (e:any) => {
+  const [isDragging, setIsDragging] = useState(false)
+
+  const handleChange = (e: any) => {
     console.log(e)
-    lower.current = e[0]
-    upper.current = e[1]
-    console.log('lower:= ', lower.current, ' upper:= ', upper.current, ' range:= ', range.current)
-    console.log('lowerlimit:= ', lowerLimit.current, ' upperlimit:= ', upperLimit.current, ' range:= ', range.current)
-  
-    if (upper.current <= perdaylimit) {
-      if(upperLimit.current!==upper.current){
-        console.log("hiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii")
-        upperLimit.current = upper.current;
-        lowerLimit.current = upper.current-range.current
-        setUpperLimitValue(upper.current)
-        setLowerLimitValue(upper.current-range.current)
-      }else if(lowerLimit.current!==lower.current){
-        upperLimit.current = lower.current+range.current;
-        lowerLimit.current = lower.current
-        console.log("heloooooooooooooooooo")
-        setLowerLimitValue(lower.current)
-        setUpperLimitValue(lower.current+range.current)
-       
+    const {x} = e;
+    console.log(x, ' ddh')
+    if (e[1] <= perdaylimit) {
+      lower.current = e[0]
+      upper.current = e[1]
+      // if(lower.current!==e[0]){
+      //   setLowerFlag(false)
+      // }else{
+      //   setLowerFlag(true)
+      // }
+      setIsDragging(true)
+    }
+
+    // if (upper.current <= perdaylimit) {
+    //   if (upperLimit.current !== upper.current) {
+    //     console.log('hiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii')
+    //     upperLimit.current = upper.current
+    //     lowerLimit.current = upper.current - range.current
+    //     setLimits([upper.current - range.current,upper.current])
+    //     setIsDragging(true);
+    //     // setUpperLimitValue(upper.current)
+    //     // setLowerLimitValue(upper.current - range.current)
+    //   } else if (lowerLimit.current !== lower.current) {
+    //     upperLimit.current = lower.current + range.current
+    //     lowerLimit.current = lower.current
+    //     setLimits([lower.current,lower.current + range.current])
+    //     console.log('heloooooooooooooooooo')
+    //     setIsDragging(true);
+    //     // setLowerLimitValue(lower.current)
+    //     // setUpperLimitValue(lower.current + range.current)
+    //   }
+    // }
+  }
+
+  // const lowerFlag = useRef(false)
+  const [lowerFlag,setLowerFlag] = useState(false)
+  console.log(lowerFlag)
+
+  useEffect(() => {
+   
+    if (isDragging) {
+      if (upper.current <= perdaylimit) {
+        
+        if (upperLimit.current !== upper.current && !lowerFlag) {
+          upperLimit.current = upper.current
+          // lowerLimit.current = upper.current - range.current
+          console.log("====================1")
+          console.log("upper:= ",upper.current, " lower:= ",lower.current)
+          console.log("upperlimit:= ",upperLimit.current, " lowerLimit:= ",lowerLimit.current)
+          setIsDragging(false)
+          setLimits([upper.current - range.current, upper.current])
+          console.log("====================2")
+          // setUpperLimitValue(upper.current)
+          // setLowerLimitValue(upper.current - range.current)
+        } else if (lowerLimit.current !== lower.current) {
+          // upperLimit.current = lower.current + range.current
+          lowerLimit.current = lower.current
+          console.log("====================3")
+          console.log("upper:= ",upper.current, " lower:= ",lower.current)
+          console.log("upperlimit:= ",upperLimit.current, " lowerLimit:= ",lowerLimit.current)
+          // lowerFlag.current = true
+          setLowerFlag(true) 
+          setIsDragging(false)
+
+          setLimits([lower.current, lower.current + range.current])
+          console.log("====================4")
+          // setLowerLimitValue(lower.current)
+          // setUpperLimitValue(lower.current + range.current)
+        }
+        
       }
     }
-  }
+    // if(!isDragging){
+    //   lowerFlag.current=false
+    // }
+    // if(prevUpper.current!=upper.current){
+    //   setLowerFlag(false)
+    // }
+  }, [isDragging])   
+
+ 
 
   const handleOnChangeRange = (rangeValue: any) => {
     range.current = rangeValue
-    lower.current = lowerLimit.current
-    upper.current = upperLimit.current
+    // lower.current = lowerLimit.current
+    // upper.current = upperLimit.current
     // connectionLower.current = connectionLowerLimit.current
     // connectionUpper.current = connectionUpperLimit.current
     // likesLower.current = likesLowerLimit.current
@@ -215,7 +279,6 @@ export function Activity() {
     // handleMessageChange()
     // handleEndorsementsChange()
   }
-
 
   return (
     <>
@@ -261,34 +324,32 @@ export function Activity() {
                     <tr className='table-tbody-row'>
                       <td>{formatMessage({id: 'Profile Views'})}</td>
                       <td className='w-50 pt-5'>
-                        <Slider
+                        {/* <Slider
                           range
                           allowCross={false}
-                          defaultValue={defaultRange}
+                          defaultValue={[lowerLimit.current, upperLimit.current]}
                           min={0}
                           max={75}
                           onChange={(e: any) => {
-                            // console.log("==========================")
-                            // console.log(e)
-                            // console.log("==========================")
-                            // lower.current = e[0]+1
-                            // upper.current = e[1]
                             handleChange(e)
                           }}
                           handleRender={handleRender}
-                          value={[lowerLimitValue, upperLimitValue]}
+                          value={[lowerLimit.current, upperLimit.current]}
                           pushable={true}
-                        />{' '}
-                        {/* <Slider
+                        />{' '} */}
+
+                        <Slider
                           range
-                          min={0}
-                          max={100}
-                          value={value}
-                          onChange={handleSliderChange}
-                          handleRender={handleRender}
-                          pushable={10}
                           allowCross={false}
-                        /> */}
+                          defaultValue={limits}
+                          min={0}
+                          max={75}
+                          onChange={(e) => handleChange(e)}
+                          handleRender={handleRender}
+                          value={limits}
+                          pushable={true}
+                        /> 
+                       
                       </td>
                       <td>75</td>
                     </tr>
@@ -426,7 +487,12 @@ export function Activity() {
                     <Form.Check type='switch' id='custom-switch' />
                   </div>
                   <div>
-                    <p> {formatMessage({id: 'Advanced safety feature that ensures gradual growth of your LinkedIn Performance and may adjust your daily connecting and messaging limits in order to avoid your account from being flagged by Linkedin for excessive activity.'})}</p>
+                    <p>
+                      {' '}
+                      {formatMessage({
+                        id: 'Advanced safety feature that ensures gradual growth of your LinkedIn Performance and may adjust your daily connecting and messaging limits in order to avoid your account from being flagged by Linkedin for excessive activity.',
+                      })}
+                    </p>
                   </div>
                 </div>
               </div>
