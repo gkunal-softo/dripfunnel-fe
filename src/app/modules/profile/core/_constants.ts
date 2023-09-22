@@ -1062,7 +1062,7 @@ export const companyInitialValues = {
   },
 }
 
-export const localeInitialValues: LocaleValueType = {
+export const localeInitialValues: LocaleValueType | any = {
   locale: '',
   timezone: '',
   dateFormat: '',
