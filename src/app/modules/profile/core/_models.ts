@@ -97,7 +97,7 @@ export interface CountryModel {
   countryId: number
   country_code: string
   country_name: string
-  createdAt: any
+  createdAt: string
   phone_code: string
-  updatedAt: any
+  updatedAt: string
 }

@@ -1,5 +1,5 @@
 export const useShortScale = () => {
-  const convertValueToShortScale = (value: any) => {
+  const convertValueToShortScale = (value: number) => {
     if (value < 1000) {
       return Math.floor(value)
     } else if (value < 1000000) {
