@@ -175,7 +175,7 @@ export function Activity() {
 
   const handleChange = (e: any) => {
   
-    if ((e[1] <= perdaylimit) && (e[0]-range.current<=perdaylimit)) {
+    if (e[1] <= perdaylimit) {
       lower.current = e[0]
       upper.current = e[1]
       setIsDragging(true)
@@ -210,10 +210,10 @@ export function Activity() {
   useEffect(() => {
    
     if (isDragging) {
-      if (upper.current <= perdaylimit && (lower.current-range.current<=perdaylimit)) {
-        if (upperLimit.current !== upper.current && (!lowerFlag||lowerFlag2)) {
+      if (upper.current <= perdaylimit) {
+        if (upperLimit.current !== upper.current && !lowerFlag) {
           upperLimit.current = upper.current
-          // lowerLimit.current = upper.current - range.current
+          lowerLimit.current = upper.current - range.current
           console.log("====================1")
           console.log("upper:= ",upper.current, " lower:= ",lower.current)
           console.log("upperlimit:= ",upperLimit.current, " lowerLimit:= ",lowerLimit.current)
@@ -224,14 +224,14 @@ export function Activity() {
           // setUpperLimitValue(upper.current)
           // setLowerLimitValue(upper.current - range.current)
         } else if (lowerLimit.current !== lower.current) {
-          // upperLimit.current = lower.current + range.current
+          upperLimit.current = lower.current + range.current
           lowerLimit.current = lower.current
           console.log("====================3")
           console.log("upper:= ",upper.current, " lower:= ",lower.current)
           console.log("upperlimit:= ",upperLimit.current, " lowerLimit:= ",lowerLimit.current)
           // lowerFlag.current = true
           setLowerFlag(true) 
-          setLowerFlag2(true)
+          // setLowerFlag2(true)
           setIsDragging(false)
 
           setLimits([lower.current, lower.current + range.current])
@@ -274,6 +274,16 @@ export function Activity() {
     // handleEndorsementsChange()
   }
 
+
+  const lowerLimitHandle = ()=>{
+    console.log("1111111111111111111")
+    console.log("upperlimit:= ", upperLimit.current, " upper:= ",upper.current, " lowerlimit:= ",lowerLimit.current, " lower:= ",lower.current)
+    if(upperLimit.current !== upper.current && lower.current===lowerLimit.current){
+      console.log("2222222222222222222")
+      setLowerFlag(false)
+    }
+  }
+
   return (
     <>
       <PageTitle
@@ -290,8 +300,6 @@ export function Activity() {
                 <div>
                   <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
                     {formatMessage({id: "Today's Usage"})}
-                    "lower:= " {lowerLimitValue}
-                    "upper:= " {upperLimitValue}
                   </h1>
                 </div>
                 <div>
@@ -342,6 +350,7 @@ export function Activity() {
                           handleRender={handleRender}
                           value={limits}
                           pushable={true}
+                          onAfterChange={lowerLimitHandle}
                         /> 
                        
                       </td>
