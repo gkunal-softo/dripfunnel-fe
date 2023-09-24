@@ -435,9 +435,7 @@ export const EmailIntegration = ({
                               id='panelsStayOpen-headingFive'
                             >
                               <button
-                                className={`accordion-button ${
-                                  collapseDripFunnel ? 'hideIt' : ''
-                                }`}
+                                className={`accordion-button ${collapseDripFunnel ? 'hideIt' : ''}`}
                                 type='button'
                                 data-bs-toggle='collapse'
                                 data-bs-target='#panelsStayOpen-collapseFive'
