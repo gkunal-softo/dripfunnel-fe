@@ -34,7 +34,7 @@ export const EmailIntegration = ({
   getMailInformation,
   postmarkRadio,
   sendgridRadio,
-  foundercrateRadio,
+  dripFunnelRadio,
   customsmtpRadio,
   emailSignature,
 }: {
@@ -42,7 +42,7 @@ export const EmailIntegration = ({
   getMailInformation: () => Promise<void>
   postmarkRadio?: any
   sendgridRadio?: any
-  foundercrateRadio?: any
+  dripFunnelRadio?: any
   customsmtpRadio?: any
 
   emailSignature: string
@@ -51,7 +51,7 @@ export const EmailIntegration = ({
   const {formatMessage} = useIntl()
   const [collapsePostmark, setCollapsePostmark] = useState(true)
   const [collapseSendGrid, setCollapseSendGrid] = useState(true)
-  const [collapseFoundercrate, setCollapseFoundercrate] = useState(true)
+  const [collapseDripFunnel, setCollapseDripFunnel] = useState(true)
   const [collapseSmtp, setCollapseSmtp] = useState(true)
   const [senderLoading, setSenderLoading] = useState(false)
   const [postmarkLoading, setPostmarkLoading] = useState(false)
@@ -435,16 +435,14 @@ export const EmailIntegration = ({
                               id='panelsStayOpen-headingFive'
                             >
                               <button
-                                className={`accordion-button ${
-                                  collapseFoundercrate ? 'hideIt' : ''
-                                }`}
+                                className={`accordion-button ${collapseDripFunnel ? 'hideIt' : ''}`}
                                 type='button'
                                 data-bs-toggle='collapse'
                                 data-bs-target='#panelsStayOpen-collapseFive'
                                 aria-expanded='true'
                                 aria-controls='panelsStayOpen-collapseFive'
                                 onClick={() => {
-                                  setCollapseFoundercrate(!collapseFoundercrate)
+                                  setCollapseDripFunnel(!collapseDripFunnel)
                                   setCollapseSmtp(true)
                                   setCollapsePostmark(true)
                                   setCollapseSendGrid(true)
@@ -452,16 +450,16 @@ export const EmailIntegration = ({
                               >
                                 <input
                                   onClick={() => {
-                                    updateRadioButton('foundercrate')
+                                    updateRadioButton('dripFunnel')
                                   }}
                                   type='radio'
-                                  id='foundercrate'
+                                  id='dripFunnel'
                                   name='radio_button'
                                   className='radio-btn'
-                                  checked={foundercrateRadio}
+                                  checked={dripFunnelRadio}
                                 />
                                 <img
-                                  src={toAbsoluteUrl('/media/auth/founderCrateOnlyLogo.svg')}
+                                  src={toAbsoluteUrl('/media/auth/DripFunnelOnlyLogo.svg')}
                                   alt=''
                                   className='button-icon mt-4 ms-6'
                                 />
@@ -518,7 +516,7 @@ export const EmailIntegration = ({
                                 onClick={() => {
                                   setCollapsePostmark(!collapsePostmark)
                                   setCollapseSendGrid(true)
-                                  setCollapseFoundercrate(true)
+                                  setCollapseDripFunnel(true)
                                   setCollapseSmtp(true)
                                 }}
                               >
@@ -642,7 +640,7 @@ export const EmailIntegration = ({
                                 aria-controls='panelsStayOpen-collapseTwo'
                                 onClick={() => {
                                   setCollapseSendGrid(!collapseSendGrid)
-                                  setCollapseFoundercrate(true)
+                                  setCollapseDripFunnel(true)
                                   setCollapseSmtp(true)
                                   setCollapsePostmark(true)
                                 }}
@@ -757,7 +755,7 @@ export const EmailIntegration = ({
                                 onClick={() => {
                                   setCollapseSmtp(!collapseSmtp)
                                   setCollapseSendGrid(true)
-                                  setCollapseFoundercrate(true)
+                                  setCollapseDripFunnel(true)
                                   setCollapsePostmark(true)
                                 }}
                               >
