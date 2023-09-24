@@ -435,9 +435,7 @@ export const EmailIntegration = ({
                               id='panelsStayOpen-headingFive'
                             >
                               <button
-                                className={`accordion-button ${
-                                  collapseDripFunnel ? 'hideIt' : ''
-                                }`}
+                                className={`accordion-button ${collapseDripFunnel ? 'hideIt' : ''}`}
                                 type='button'
                                 data-bs-toggle='collapse'
                                 data-bs-target='#panelsStayOpen-collapseFive'
@@ -452,16 +450,16 @@ export const EmailIntegration = ({
                               >
                                 <input
                                   onClick={() => {
-                                    updateRadioButton('DripFunnel')
+                                    updateRadioButton('dripFunnel')
                                   }}
                                   type='radio'
-                                  id='DripFunnel'
+                                  id='dripFunnel'
                                   name='radio_button'
                                   className='radio-btn'
                                   checked={dripFunnelRadio}
                                 />
                                 <img
-                                  src={toAbsoluteUrl('/media/auth/founderCrateOnlyLogo.svg')}
+                                  src={toAbsoluteUrl('/media/auth/DripFunnelOnlyLogo.svg')}
                                   alt=''
                                   className='button-icon mt-4 ms-6'
                                 />
