@@ -11,7 +11,6 @@ import {Toaster} from '../../../../app/modules/widgets/components/General/Toaste
 import {DateTime} from 'luxon'
 const HeaderNotificationsMenu = ({blinker, setBlinker}: {blinker: boolean; setBlinker: any}) => {
   const {formatMessage} = useIntl()
-  const {companyId} = useAuth()
   const [alerts, setAlert] = useState<any>()
   const [logs, setLog] = useState<any>()
   const [updates, setUpdate] = useState<any>()
@@ -22,7 +21,7 @@ const HeaderNotificationsMenu = ({blinker, setBlinker}: {blinker: boolean; setBl
     try {
       const {
         data: {data, success, errors},
-      } = await getNotifications(companyId)
+      } = await getNotifications()
       if (success) {
         if (data.length > 0) {
           if (!notificationId) {
@@ -65,7 +64,7 @@ const HeaderNotificationsMenu = ({blinker, setBlinker}: {blinker: boolean; setBl
     try {
       const {
         data: {data, success, errors},
-      } = await getAllNotifications(companyId)
+      } = await getAllNotifications()
       if (success) {
         setLength(data.length)
         setAlert(
@@ -93,10 +92,8 @@ const HeaderNotificationsMenu = ({blinker, setBlinker}: {blinker: boolean; setBl
     }
   }
   useEffect(() => {
-    if (companyId) {
-      notifications()
-    }
-  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+    notifications()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const showDate = (date: any) => {
     const diff = date && DateTime.utc().diff(DateTime.fromISO(date), ['days', 'hours', 'minutes'])

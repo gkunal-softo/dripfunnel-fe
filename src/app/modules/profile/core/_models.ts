@@ -33,7 +33,6 @@ export type ProfileCompanyFieldsType = {
   stateId: string
   logoId: number | null
   founders: string
-  companyId: number
   website: string
   facebook: string
   twitter: string

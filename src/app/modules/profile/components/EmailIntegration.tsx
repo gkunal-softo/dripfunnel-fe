@@ -31,7 +31,6 @@ import {useThemeMode} from '../../../../_metronic/partials'
 
 export const EmailIntegration = ({
   key,
-  companyId,
   getMailInformation,
   postmarkRadio,
   sendgridRadio,
@@ -40,7 +39,6 @@ export const EmailIntegration = ({
   emailSignature,
 }: {
   key: number
-  companyId?: number
   getMailInformation: () => Promise<void>
   postmarkRadio?: any
   sendgridRadio?: any
@@ -133,7 +131,7 @@ export const EmailIntegration = ({
       setPostmarkLoading(true)
       const {
         data: {success, errors},
-      } = await createPostmarkMail(companyId, values)
+      } = await createPostmarkMail(values)
       if (success) {
         setPostmarkLoading(false)
         toast.success(formatMessage({id: 'Postmark config saved successfully'}))
@@ -154,7 +152,7 @@ export const EmailIntegration = ({
       setSendGridLoading(true)
       const {
         data: {success, errors},
-      } = await createSendgridMail(companyId, values)
+      } = await createSendgridMail(values)
       if (success) {
         setSendGridLoading(false)
         toast.success(formatMessage({id: 'Sendgrid config saved successfully'}))
@@ -178,7 +176,7 @@ export const EmailIntegration = ({
       setCustomSmtpLoading(true)
       const {
         data: {success, errors},
-      } = await createCustomSmtpMail(companyId, values)
+      } = await createCustomSmtpMail(values)
       if (success) {
         setCustomSmtpLoading(false)
         toast.success(formatMessage({id: 'SMTP config saved successfully.'}))
@@ -204,7 +202,6 @@ export const EmailIntegration = ({
       const {
         data: {success, errors},
       } = await createSenderProfileInfo({
-        companyId,
         fromName: values.fromName,
         fromAddress: values.fromEmail,
         replyToName: values.replyToName,
@@ -233,7 +230,7 @@ export const EmailIntegration = ({
     try {
       const {
         data: {success, errors},
-      } = await updateIsActive(companyId, {isActive: value})
+      } = await updateIsActive({isActive: value})
       if (success) {
         toast.success(formatMessage({id: 'Mailer updated successfully'}))
         getMailInformation()
@@ -260,7 +257,7 @@ export const EmailIntegration = ({
 
     const {
       data: {success, errors},
-    } = await sendTestMail(companyId, mailType)
+    } = await sendTestMail(mailType)
     if (success) {
       setSendTestEmailLoading(false)
       setSendGridTestEmailLoading(false)

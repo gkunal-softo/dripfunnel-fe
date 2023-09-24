@@ -22,7 +22,6 @@ export const NotificationPreferences = ({
   setGetPreferences: Dispatch<SetStateAction<EmailPreferencesOutputType[]>>
 }) => {
   const [loading, setLoading] = useState(false)
-  const {companyId} = useAuth()
 
   const handleToogle = (id: number, checked: boolean) => {
     getPreferences.map((preference: EmailPreferencesOutputType) => {
@@ -36,28 +35,26 @@ export const NotificationPreferences = ({
   const handleSumbit = async () => {
     try {
       setLoading(true)
-      if (companyId) {
+      const {
+        data: {success, errors},
+      } = await createEmailPreferences(JSON.stringify(getPreferences))
+      if (success) {
         const {
-          data: {success, errors},
-        } = await createEmailPreferences(JSON.stringify(getPreferences), companyId)
+          data: {
+            data: {preference},
+            success,
+          },
+        } = await getEmailPreferences()
         if (success) {
-          const {
-            data: {
-              data: {preference},
-              success,
-            },
-          } = await getEmailPreferences(companyId)
-          if (success) {
-            setGetPreferences(JSON.parse(preference))
-          }
-          setLoading(false)
-          toast.success(formatMessage({id: 'Preferences updated successfully'}))
-        } else {
-          setLoading(false)
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
+          setGetPreferences(JSON.parse(preference))
         }
+        setLoading(false)
+        toast.success(formatMessage({id: 'Preferences updated successfully'}))
+      } else {
+        setLoading(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (err) {
       setLoading(false)
