@@ -34,7 +34,7 @@ export const EmailIntegration = ({
   getMailInformation,
   postmarkRadio,
   sendgridRadio,
-  foundercrateRadio,
+  dripFunnelRadio,
   customsmtpRadio,
   emailSignature,
 }: {
@@ -42,7 +42,7 @@ export const EmailIntegration = ({
   getMailInformation: () => Promise<void>
   postmarkRadio?: any
   sendgridRadio?: any
-  foundercrateRadio?: any
+  dripFunnelRadio?: any
   customsmtpRadio?: any
 
   emailSignature: string
@@ -51,7 +51,7 @@ export const EmailIntegration = ({
   const {formatMessage} = useIntl()
   const [collapsePostmark, setCollapsePostmark] = useState(true)
   const [collapseSendGrid, setCollapseSendGrid] = useState(true)
-  const [collapseFoundercrate, setCollapseFoundercrate] = useState(true)
+  const [collapseDripFunnel, setCollapseDripFunnel] = useState(true)
   const [collapseSmtp, setCollapseSmtp] = useState(true)
   const [senderLoading, setSenderLoading] = useState(false)
   const [postmarkLoading, setPostmarkLoading] = useState(false)
@@ -436,7 +436,7 @@ export const EmailIntegration = ({
                             >
                               <button
                                 className={`accordion-button ${
-                                  collapseFoundercrate ? 'hideIt' : ''
+                                  collapseDripFunnel ? 'hideIt' : ''
                                 }`}
                                 type='button'
                                 data-bs-toggle='collapse'
@@ -444,7 +444,7 @@ export const EmailIntegration = ({
                                 aria-expanded='true'
                                 aria-controls='panelsStayOpen-collapseFive'
                                 onClick={() => {
-                                  setCollapseFoundercrate(!collapseFoundercrate)
+                                  setCollapseDripFunnel(!collapseDripFunnel)
                                   setCollapseSmtp(true)
                                   setCollapsePostmark(true)
                                   setCollapseSendGrid(true)
@@ -452,13 +452,13 @@ export const EmailIntegration = ({
                               >
                                 <input
                                   onClick={() => {
-                                    updateRadioButton('foundercrate')
+                                    updateRadioButton('DripFunnel')
                                   }}
                                   type='radio'
-                                  id='foundercrate'
+                                  id='DripFunnel'
                                   name='radio_button'
                                   className='radio-btn'
-                                  checked={foundercrateRadio}
+                                  checked={dripFunnelRadio}
                                 />
                                 <img
                                   src={toAbsoluteUrl('/media/auth/founderCrateOnlyLogo.svg')}
@@ -466,7 +466,7 @@ export const EmailIntegration = ({
                                   className='button-icon mt-4 ms-6'
                                 />
                                 <h6 className='font-weight-500 font-size-14 text-dark'>
-                                  {formatMessage({id: 'Foundercrate'})}
+                                  {formatMessage({id: 'DripFunnel'})}
                                 </h6>
                               </button>
                             </h2>
@@ -479,7 +479,7 @@ export const EmailIntegration = ({
                               <div className='accordion-body'>
                                 <p>
                                   {formatMessage({
-                                    id: 'Foundercrate email service limits the amount of emails you can send in a day. Attempting to send large volumes of emails may result a significant delay in delivery and cause service interruption to other users. If you need more emails, please use a custom email service.',
+                                    id: 'DripFunnel email service limits the amount of emails you can send in a day. Attempting to send large volumes of emails may result a significant delay in delivery and cause service interruption to other users. If you need more emails, please use a custom email service.',
                                   })}
                                 </p>
                               </div>
@@ -518,7 +518,7 @@ export const EmailIntegration = ({
                                 onClick={() => {
                                   setCollapsePostmark(!collapsePostmark)
                                   setCollapseSendGrid(true)
-                                  setCollapseFoundercrate(true)
+                                  setCollapseDripFunnel(true)
                                   setCollapseSmtp(true)
                                 }}
                               >
@@ -642,7 +642,7 @@ export const EmailIntegration = ({
                                 aria-controls='panelsStayOpen-collapseTwo'
                                 onClick={() => {
                                   setCollapseSendGrid(!collapseSendGrid)
-                                  setCollapseFoundercrate(true)
+                                  setCollapseDripFunnel(true)
                                   setCollapseSmtp(true)
                                   setCollapsePostmark(true)
                                 }}
@@ -757,7 +757,7 @@ export const EmailIntegration = ({
                                 onClick={() => {
                                   setCollapseSmtp(!collapseSmtp)
                                   setCollapseSendGrid(true)
-                                  setCollapseFoundercrate(true)
+                                  setCollapseDripFunnel(true)
                                   setCollapsePostmark(true)
                                 }}
                               >

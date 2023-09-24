@@ -58,7 +58,7 @@ export function Referral({
               </h4>
               <p className='pb-4'>
                 {formatMessage({
-                  id: 'Invite a friend to foundercrate, and enjoy a lifetime of earnings from their activity.',
+                  id: 'Invite a friend to DripFunnel, and enjoy a lifetime of earnings from their activity.',
                 })}
               </p>
             </div>
@@ -131,7 +131,7 @@ export function Referral({
                     className={`svg-icon svg-icon-1 cursor-pointer`}
                     onClick={() =>
                       window.open(
-                        `https://wa.me/?text=You are invited to join FounderCrate. Please follow my referral link to signup: ${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`,
+                        `https://wa.me/?text=You are invited to join DripFunnel. Please follow my referral link to signup: ${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`,
                         '_blank',
                         'noreferrer'
                       )
