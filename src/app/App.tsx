@@ -15,7 +15,6 @@ import {plans} from './modules/onboarding/core/_constants'
 
 const App = () => {
   const {
-    companyId,
     showBillingAccessModal,
     setShowBillingAccessModal,
     billingPortalUrl,
@@ -25,9 +24,12 @@ const App = () => {
     currencyBill,
     selected,
     currentState,
+    setUserToken,
+    teamId,
+    storeTeamId,
   } = useAuth()
   const [status, setStatus] = useState(true)
-  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData(companyId!)
+  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData()
 
   const I18N_CONFIG_KEY = process.env.REACT_APP_I18N_CONFIG_KEY || 'i18nConfig'
   const Locale = async () => {
@@ -118,7 +120,23 @@ const App = () => {
     if (userToken) {
       Locale()
     }
-  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const updateToken = async () => {
+      if (localStorage.getItem('kt-auth-react-v')) {
+        const token = JSON.parse(localStorage.getItem('kt-auth-react-v')!)
+        setUserToken(token)
+      }
+    }
+    updateToken()
+  }, [])
+
+  useEffect(() => {
+    if (!teamId) {
+      storeTeamId(JSON.parse(localStorage.getItem('teamId')!))
+    }
+  }, [])
   return (
     <Suspense fallback={<LayoutSplashScreen />}>
       <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID as string}>
@@ -135,7 +153,6 @@ const App = () => {
                 currentState={currentState}
                 plans={plans}
                 upgrade={true}
-                companyId={companyId}
                 getBillingDetails={getBillingDetailsAPI}
                 onAccessBillingPortal={onAccessBillingPortal}
               />

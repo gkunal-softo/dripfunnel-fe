@@ -31,7 +31,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         setLoading(false)
         await saveAuth(googleData)
         setUserToken(googleData.token)
-        if (!googleData.companyPresent) {
+        if (!googleData.chargebeePlanPresent) {
           setNewCompany(false)
         }
         navigate('/')
@@ -59,7 +59,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         setLoading(false)
         await saveAuth(linkedinData)
         setUserToken(linkedinData.token)
-        if (!linkedinData.companyPresent) {
+        if (!linkedinData.chargebeePlanPresent) {
           setNewCompany(false)
         }
         navigate('/')

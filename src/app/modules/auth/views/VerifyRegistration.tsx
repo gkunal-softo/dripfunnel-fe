@@ -1,13 +1,13 @@
 import {useEffect} from 'react'
 import {useNavigate, useParams} from 'react-router-dom'
-import {register} from '../core/_requests'
+import {verifyRegister} from '../core/_requests'
 import {useAuth} from '../core/Auth'
 import {toast} from 'react-toastify'
 import {useIntl} from 'react-intl'
 
 export const VerifyRegistration = () => {
   const {registerToken} = useParams()
-  const {saveAuth, setUserToken} = useAuth()
+  const {saveAuth, setUserToken, setNewCompany} = useAuth()
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
 
@@ -16,12 +16,11 @@ export const VerifyRegistration = () => {
       try {
         const {
           data: {data: token, success, data, errors},
-        } = await register(registerToken)
-
+        } = await verifyRegister(registerToken)
         if (success) {
           await saveAuth(token)
           setUserToken(data.token)
-
+          setNewCompany(false)
           navigate('/onboarding/')
         } else {
           errors.forEach((error: string) => {

@@ -10,38 +10,20 @@ import {useAuth} from '../modules/auth'
 import {ToolbarWrapper} from '../../_metronic/layout/components/toolbar'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
+import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
 const PrivateRoutes = () => {
-  const {currentUser, storeCompanyId, companyId, newCompany, setRole} = useAuth()
+  const {currentUser, newCompany, teamId} = useAuth()
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    if (!companyId) {
-      storeCompanyId(
-        !!localStorage.getItem('companyId')
-          ? parseInt(localStorage.getItem('companyId')!)
-          : currentUser?.company[0]?.companyId
-      )
-    }
     if (currentUser) {
       setReady(true)
     }
-  }, [currentUser, companyId]) // eslint-disable-line
-
-  useEffect(() => {
-    if (currentUser && companyId) {
-      const findCompany = currentUser.company.find(
-        (comp: {companyId: number}) => comp.companyId === companyId
-      )
-      if (findCompany) {
-        setRole(findCompany?.roles?.user_role.roleId)
-      }
-    }
-  }, [companyId, currentUser]) // eslint-disable-line
-
+  }, [currentUser]) // eslint-disable-line
   return ready ? (
     <Routes>
       {/* Redirect to Dashboard after success login/registartion */}
-      {newCompany ?? companyId ? (
+      {newCompany ?? teamId ? (
         <Route element={<MasterLayout />}>
           <Route index element={<Navigate to='/campaigns' />} />
           <Route
@@ -59,6 +41,7 @@ const PrivateRoutes = () => {
       ) : (
         <>
           <Route index element={<Navigate to='/onboarding/' />} />
+          <Route path='/onboarding' element={<OnboardingPage />} />
           <Route element={<MasterLayout />}></Route>
           <Route path='*' element={<ErrorsPage />} />
         </>

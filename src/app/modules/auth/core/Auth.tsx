@@ -22,8 +22,6 @@ type AuthContextProps = {
   logout: () => void
   userToken: string | undefined
   setUserToken: Dispatch<SetStateAction<string | undefined>>
-  companyId: number | undefined
-  storeCompanyId: Dispatch<SetStateAction<number | undefined>>
   investorId: number | undefined
   storeInvestorId: Dispatch<SetStateAction<number | undefined>>
   newCompany: boolean | undefined
@@ -44,6 +42,8 @@ type AuthContextProps = {
   setShowBillingAccessModal: Dispatch<SetStateAction<boolean>>
   billingPortalUrl: string | undefined
   setBillingPortalUrl: Dispatch<SetStateAction<string | undefined>>
+  teamId: number | undefined
+  storeTeamId: Dispatch<SetStateAction<number | undefined>>
 }
 
 const initAuthContextPropsState = {
@@ -55,8 +55,6 @@ const initAuthContextPropsState = {
   logout: () => {},
   userToken: undefined,
   setUserToken: () => {},
-  companyId: undefined,
-  storeCompanyId: () => {},
   investorId: undefined,
   storeInvestorId: () => {},
   newCompany: undefined,
@@ -77,6 +75,8 @@ const initAuthContextPropsState = {
   setShowBillingAccessModal: () => {},
   billingPortalUrl: undefined,
   setBillingPortalUrl: () => {},
+  teamId: undefined,
+  storeTeamId: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -89,7 +89,6 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [auth, setAuth] = useState<AuthModel | undefined>(authHelper.getAuth())
   const [currentUser, setCurrentUser] = useState<Partial<UserModel> | undefined>()
   const [userToken, setUserToken] = useState<string | undefined>()
-  const [companyId, storeCompanyId] = useState<number | undefined>()
   const [investorId, storeInvestorId] = useState<number | undefined>()
   const [newCompany, setNewCompany] = useState<boolean | undefined>()
   const [showBillingModal, setShowBillingModal] = useState<boolean>(false)
@@ -100,6 +99,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [role, setRole] = useState<any>()
   const [showBillingAccessModal, setShowBillingAccessModal] = useState(false)
   const [billingPortalUrl, setBillingPortalUrl] = useState<string | undefined>()
+  const [teamId, storeTeamId] = useState<any>()
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -109,6 +109,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
       const {data} = await getUserByToken(auth.token)
       if (data) {
         setCurrentUser(data.data)
+        storeTeamId(data?.data?.teamId)
+        localStorage.setItem('teamId', JSON.stringify(data?.data?.teamId))
       }
     } else {
       authHelper.removeAuth()
@@ -119,8 +121,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     await saveAuth(undefined)
     setCurrentUser(undefined)
     setUserToken(undefined)
-    storeCompanyId(undefined)
-    localStorage.removeItem('companyId')
+    storeTeamId(undefined)
+    localStorage.removeItem('teamId')
   }
 
   return (
@@ -133,8 +135,6 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         logout,
         setUserToken,
         userToken,
-        companyId,
-        storeCompanyId,
         investorId,
         storeInvestorId,
         newCompany,
@@ -155,6 +155,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setShowBillingAccessModal,
         billingPortalUrl,
         setBillingPortalUrl,
+        teamId,
+        storeTeamId,
       }}
     >
       {children}

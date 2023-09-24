@@ -40,7 +40,6 @@ const ToolbarWrapper = () => {
   const {
     currentUser,
     setCurrentUser,
-    companyId,
     setCurrentState,
     setSelected,
     setCurrencyBill,
@@ -52,7 +51,7 @@ const ToolbarWrapper = () => {
   const [imgName, setImgName] = useState<string>()
   const [countryOptions, setcountryOptions] = useState<any[]>([])
   const [getLocaleApiLoading, setGetLocaleApiLoading] = useState(false)
-  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData(companyId!)
+  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData()
   const [referral, setReferral] = useState<string>()
   const [paypalId, setPaypalId] = useState<string>()
   const [totalEarning, setTotalEarning] = useState<string>()
@@ -65,42 +64,42 @@ const ToolbarWrapper = () => {
   //Billing API Call
 
   useEffect(() => {
-    const plan: any = billingData?.subscription_items[0].item_price_id?.split('-')
-    if (plan) {
-      setSelected(plan[0])
-      setCurrencyBill(plan[1])
-      setCurrentState(plan[2])
+    if (billingData && Object.keys(billingData).length !== 0) {
+      const plan: any = billingData && billingData?.subscription_items[0]?.item_price_id?.split('-')
+      if (plan) {
+        setSelected(plan[0])
+        setCurrencyBill(plan[1])
+        setCurrentState(plan[2])
+      }
     }
   }, [billingData]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const getProfileInfo = async () => {
       try {
-        if (companyId) {
-          setApiLoading(true)
-          const {
-            data: {success, data, errors},
-          } = await profileData(companyId)
-          if (success) {
-            setApiLoading(false)
-            setImgName(data.profileImage)
-            setCurrentUser({
-              ...currentUser,
-              firstName: data.firstName,
-              profileImg: data.profileImage,
-            })
-            userInitialValues.firstName = data.firstName
-            userInitialValues.lastName = data.lastName
-            userInitialValues.email = data.email
-            userInitialValues.contact = data.contact!
-            userInitialValues.country = data.countryId!
-            userInitialValues.profileImageId = data.profileImageId!
-          } else if (errors) {
-            setApiLoading(false)
-            errors.forEach((error: string) => {
-              toast.error(formatMessage({id: error}))
-            })
-          }
+        setApiLoading(true)
+        const {
+          data: {success, data, errors},
+        } = await profileData()
+        if (success) {
+          setApiLoading(false)
+          setImgName(data.profileImage)
+          setCurrentUser({
+            ...currentUser,
+            firstName: data.firstName,
+            profileImg: data.profileImage,
+          })
+          userInitialValues.firstName = data.firstName
+          userInitialValues.lastName = data.lastName
+          userInitialValues.email = data.email
+          userInitialValues.contact = data.contact!
+          userInitialValues.country = data.countryId!
+          userInitialValues.profileImageId = data.profileImageId!
+        } else if (errors) {
+          setApiLoading(false)
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       } catch (err) {
         setApiLoading(false)
@@ -108,7 +107,7 @@ const ToolbarWrapper = () => {
       }
     }
     getProfileInfo()
-  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const fetchCountry = async () => {
@@ -131,23 +130,21 @@ const ToolbarWrapper = () => {
   useEffect(() => {
     const getCompanyMeta = async () => {
       try {
-        if (companyId) {
-          setGetLocaleApiLoading(true)
-          const {
-            data: {success, data, errors},
-          } = await getLocale()
-          if (success) {
-            setGetLocaleApiLoading(false)
-            data.map(({key, value}: getCompanyMetaIdType) => {
-              return (localeInitialValues[key] = value)
-            })
-            return null
-          } else {
-            setGetLocaleApiLoading(false)
-            errors.forEach((error: string) => {
-              toast.error(formatMessage({id: error}))
-            })
-          }
+        setGetLocaleApiLoading(true)
+        const {
+          data: {success, data, errors},
+        } = await getLocale()
+        if (success) {
+          setGetLocaleApiLoading(false)
+          data.map(({key, value}: getCompanyMetaIdType) => {
+            return (localeInitialValues[key] = value)
+          })
+          return null
+        } else {
+          setGetLocaleApiLoading(false)
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       } catch (err) {
         setGetLocaleApiLoading(false)
@@ -155,7 +152,7 @@ const ToolbarWrapper = () => {
       }
     }
     getCompanyMeta()
-  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const getReferral = async () => {
     try {
@@ -200,55 +197,47 @@ const ToolbarWrapper = () => {
   useEffect(() => {
     const getBillingDetails = async () => {
       const result = await getBillingDetailsAPI()
-      setBillingData(result.output)
+      setBillingData(result)
     }
-    if (companyId) {
-      getBillingDetails()
-    }
-  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+    getBillingDetails()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const getPendingUserList = async () => {
-    if (companyId) {
-      try {
-        const {
-          data: {success, data, errors},
-        } = await getPendingUsers(companyId)
-        if (success) {
-          setPendingUsersList(data)
-        } else {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      } catch (err) {
-        console.log(err)
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getPendingUsers()
+      if (success) {
+        setPendingUsersList(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
+    } catch (err) {
+      console.log(err)
     }
   }
   const getUsersList = async () => {
-    if (companyId) {
-      try {
-        const {
-          data: {success, data, errors},
-        } = await getUserList(companyId)
-        if (success) {
-          setUserList(data)
-        } else {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      } catch (err) {
-        console.log(err)
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getUserList()
+      if (success) {
+        setUserList(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
+    } catch (err) {
+      console.log(err)
     }
   }
   useEffect(() => {
-    if (companyId) {
-      getUsersList()
-      // getPendingUserList()
-    }
-  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+    getUsersList()
+    getPendingUserList()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
   if (!config.app?.toolbar?.display) {
     return null
   }

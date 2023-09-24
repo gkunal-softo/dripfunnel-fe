@@ -130,7 +130,7 @@
     "format:check": "prettier --check .",
     "rtl": "webpack --config=rtl.config.js",
     "prepare": "husky install",
-    "lint": "eslint --ignore-path .eslintignore --ext .js,.ts ."
+    "lint": "eslint --ignore-path .eslintignore --ext .js,.ts,tsx ."
   },
   "eslintConfig": {
     "extends": [

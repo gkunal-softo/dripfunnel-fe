@@ -34,7 +34,7 @@ export function User({
   const {formatMessage} = useIntl()
 
   const [modelStatus, setModelStatus] = useState<boolean>(false)
-  const {companyId, currentUser, setCurrentUser} = useAuth()
+  const {currentUser, setCurrentUser} = useAuth()
   const [showModal, setShowModal] = useState(false)
   const [loading, setLoading] = useState(false)
   const [changePasswordLoading, setChangePasswordLoading] = useState(false)
@@ -66,32 +66,31 @@ export function User({
       setLoading(true)
       let {
         data: {success, errors},
-      } = await updateProfileInfo({...values, country: parseInt(values.country), companyId})
+      } = await updateProfileInfo({...values, country: parseInt(values.country)})
 
       if (success) {
-        if (companyId) {
-          const {
-            data: {success, data, errors},
-          } = await profileData(companyId)
-          if (success) {
-            setCurrentUser({
-              ...currentUser,
-              firstName: data.firstName,
-              profileImg: data.profileImage,
-            })
-            setImgName(data.profileImage)
-            userInitialValues.firstName = data.firstName
-            userInitialValues.lastName = data.lastName
-            userInitialValues.email = data.email
-            userInitialValues.contact = data.contact!
-            userInitialValues.country = data.countryId!
-            userInitialValues.profileImageId = data.profileImageId!
-          } else if (errors) {
-            errors.forEach((error: string) => {
-              toast.error(formatMessage({id: error}))
-            })
-          }
+        const {
+          data: {success, data, errors},
+        } = await profileData()
+        if (success) {
+          setCurrentUser({
+            ...currentUser,
+            firstName: data.firstName,
+            profileImg: data.profileImage,
+          })
+          setImgName(data.profileImage)
+          userInitialValues.firstName = data.firstName
+          userInitialValues.lastName = data.lastName
+          userInitialValues.email = data.email
+          userInitialValues.contact = data.contact!
+          userInitialValues.country = data.countryId!
+          userInitialValues.profileImageId = data.profileImageId!
+        } else if (errors) {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
+
         setLoading(false)
         toast.success(formatMessage({id: 'Profile updated successfully'}))
       } else if (errors) {

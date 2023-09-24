@@ -26,7 +26,7 @@ export function Login() {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const [emailDisabled, setEmailDisabled] = useState<boolean>(false)
-  const {saveAuth, setUserToken} = useAuth()
+  const {saveAuth, setUserToken, setNewCompany} = useAuth()
   const navigate = useNavigate()
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [showModal, setShowModal] = useState(false)
@@ -69,7 +69,9 @@ export function Login() {
       if (success) {
         await saveAuth(data)
         setUserToken(data.token)
-
+        if (!data.chargebeePlanPresent) {
+          setNewCompany(false)
+        }
         navigate('/')
       } else {
         if (errors[0].toString() === 'User is not verified yet') {

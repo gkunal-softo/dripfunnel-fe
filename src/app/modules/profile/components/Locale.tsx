@@ -43,10 +43,10 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
     try {
       setLoading(true)
       const allpromises: any[] = [
-        createLocale('dateFormat', values.dateFormat, currentUser?.company[0].companyId),
-        createLocale('locale', values.locale, currentUser?.company[0].companyId),
-        createLocale('timeFormat', values.timeFormat, currentUser?.company[0].companyId),
-        createLocale('timezone', values.timezone, currentUser?.company[0].companyId),
+        createLocale('dateFormat', values.dateFormat),
+        createLocale('locale', values.locale),
+        createLocale('timeFormat', values.timeFormat),
+        createLocale('timezone', values.timezone),
       ]
 
       const data = await Promise.all(allpromises)

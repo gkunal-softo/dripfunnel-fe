@@ -29,7 +29,6 @@ export const Team = ({
   const [showModal, setShowModal] = useState(false)
   const [showDeleteModal, setDeleteShowModal] = useState(false)
   const [addModal, setAddModal] = useState(false)
-  const {companyId} = useAuth()
   const [userId, setUserId] = useState<any>()
   const [editUserModal, setEditUserModal] = useState(false)
   const [showUserId, setShowUserId] = useState<any>()
@@ -46,7 +45,7 @@ export const Team = ({
     try {
       const {
         data: {success, errors},
-      } = await updateTransferOwnership(companyId, userId)
+      } = await updateTransferOwnership(userId)
 
       if (success) {
         toast.success(formatMessage({id: 'Transfer Ownership updated'}))
@@ -65,7 +64,7 @@ export const Team = ({
       setDeleteLoading(true)
       const {
         data: {success, errors},
-      } = await deleteUser(companyId, showUserId)
+      } = await deleteUser(showUserId)
       if (success) {
         toast.success(formatMessage({id: 'User Deleted'}))
         getUserList()
@@ -109,7 +108,7 @@ export const Team = ({
       setUserApiSpinner(true)
       const {
         data: {success, data, errors},
-      } = await getUser(companyId, showUserId)
+      } = await getUser(showUserId)
       if (success) {
         setUserDetails(data)
         setUserApiSpinner(false)
@@ -124,7 +123,6 @@ export const Team = ({
       console.log(err)
     }
   }
-
   return (
     <div className='card row'>
       <div className='card-body'>
@@ -183,56 +181,18 @@ export const Team = ({
                   </tr>
                 </thead>
                 <tbody className='font-size-13 font-weight-400'>
-                  {userList.map((user: any) =>
-                    user.roleId.includes('owner') ? (
-                      <>
-                        <tr>
-                          <td className='pt-4 min-w-175px'>
-                            {user.firstName} {user.lastName}
-                          </td>
-                          <td className=' min-w-175px'>{RolesName[user.roleId[0]]}</td>
-                          <td className=' min-w-250px'>{user.email}</td>
-                          <td className=' min-w-175px'>
-                            {/* {user.updatedAt
-                              ? getDateValue(user.updatedAt?.toString())
-                                ? getDateValue(user.updatedAt?.toString())
-                                : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                    DateTime.DATE_MED
-                                  )
-                              : '-'}{' '}
-                            {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())} */}
-                          </td>
-                          <td
-                            className='text-center text-primary cursor-pointer  min-w-175px'
-                            onClick={() => setModalShow(!modalShow)}
-                          >
-                            {formatMessage({id: 'Transfer Ownership'})}
-                          </td>
-                        </tr>
-                        <div></div>
-                      </>
-                    ) : (
-                      ''
-                    )
-                  )}
-
-                  {userList.map((user: any) =>
-                    user.roleId.includes('owner') ? (
-                      ''
-                    ) : (
-                      <>
-                        <tr key={user.userId} onMouseLeave={() => setShowKebabMenu(false)}>
-                          <td className='min-w-175px'>
-                            <div>
+                  {userList &&
+                    userList.map((user: any) =>
+                      user.role === 'owner' ? (
+                        <>
+                          <tr>
+                            <td className='pt-4 min-w-175px'>
                               {user.firstName} {user.lastName}
-                            </div>
-                          </td>
-                          <td className='min-w-175px'>
-                            {user.roleId.length > 0 ? RolesName[user.roleId[0]] : '-'}
-                          </td>
-                          <td className='min-w-250px'>{user.email}</td>
-                          <td className='min-w-175px'>
-                            {/* {user.updatedAt
+                            </td>
+                            <td className=' min-w-175px'>{RolesName[user.role]}</td>
+                            <td className=' min-w-250px'>{user.email}</td>
+                            <td className=' min-w-175px'>
+                              {/* {user.updatedAt
                               ? getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
                                 : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
@@ -240,62 +200,102 @@ export const Team = ({
                                   )
                               : '-'}{' '}
                             {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())} */}
-                          </td>
-                          <td className='text-center p-0 min-w-175px'>
-                            <div className='w-100 d-flex justify-content-center position-relative'>
-                              <div id='remove-investor'>
-                                <Dropdown.Toggle
-                                  className='bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark'
-                                  onClick={() => {
-                                    setShowKebabMenu(!showKebabMenu)
-                                    setShowUserId(user.userId)
-                                  }}
-                                ></Dropdown.Toggle>
+                            </td>
+                            <td
+                              className='text-center text-primary cursor-pointer  min-w-175px'
+                              onClick={() => setModalShow(!modalShow)}
+                            >
+                              {formatMessage({id: 'Transfer Ownership'})}
+                            </td>
+                          </tr>
+                          <div></div>
+                        </>
+                      ) : (
+                        ''
+                      )
+                    )}
+
+                  {userList &&
+                    userList.map((user: any) =>
+                      user.role === 'owner' ? (
+                        ''
+                      ) : (
+                        <>
+                          <tr key={user.userId} onMouseLeave={() => setShowKebabMenu(false)}>
+                            <td className='min-w-175px'>
+                              <div>
+                                {user.firstName} {user.lastName}
                               </div>
-                              {showKebabMenu && user.userId === showUserId && (
-                                <div className='card w-100px h-120px shadow rounded kebab-menu-dropdown cursor-pointer ms-auto'>
-                                  <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
-                                    <div
-                                      className='m-0'
-                                      onClick={() => {
-                                        setEditUserModal(!editUserModal)
-                                        setShowKebabMenu(true)
-                                        getUserData()
-                                        setFlag(true)
-                                      }}
-                                    >
-                                      {formatMessage({id: 'Edit'})}
-                                    </div>
-                                  </div>
-                                  <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
-                                    <div
-                                      className='m-0'
-                                      onClick={() => {
-                                        setShowKebabMenu(!showKebabMenu)
-                                        setDeleteShowModal(!showDeleteModal)
-                                      }}
-                                    >
-                                      {formatMessage({id: 'Delete'})}
-                                    </div>
-                                  </div>
+                            </td>
+                            <td className='min-w-175px'>
+                              {user.role ? RolesName[user.role] : '-'}
+                            </td>
+                            <td className='min-w-250px'>{user.email}</td>
+                            <td className='min-w-175px'>
+                              {/* {user.updatedAt
+                              ? getDateValue(user.updatedAt?.toString())
+                                ? getDateValue(user.updatedAt?.toString())
+                                : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
+                                    DateTime.DATE_MED
+                                  )
+                              : '-'}{' '}
+                            {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())} */}
+                            </td>
+                            <td className='text-center p-0 min-w-175px'>
+                              <div className='w-100 d-flex justify-content-center position-relative'>
+                                <div id='remove-investor'>
+                                  <Dropdown.Toggle
+                                    className='bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark'
+                                    onClick={() => {
+                                      setShowKebabMenu(!showKebabMenu)
+                                      setShowUserId(user.userId)
+                                    }}
+                                  ></Dropdown.Toggle>
                                 </div>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                        <UserModal
-                          title={formatMessage({id: 'Edit User'})}
-                          buttonText={formatMessage({id: 'Edit'})}
-                          addModal={editUserModal}
-                          setAddModal={setEditUserModal}
-                          flag={flag}
-                          userDetails={userDetails}
-                          getUserList={getUserList}
-                          getUserApiSpinner={getUserApiSpinner}
-                        />
-                      </>
-                    )
-                  )}
+                                {showKebabMenu && user.userId === showUserId && (
+                                  <div className='card w-100px h-120px shadow rounded kebab-menu-dropdown cursor-pointer ms-auto'>
+                                    <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                      <div
+                                        className='m-0'
+                                        onClick={() => {
+                                          setEditUserModal(!editUserModal)
+                                          setShowKebabMenu(true)
+                                          getUserData()
+                                          setFlag(true)
+                                        }}
+                                      >
+                                        {formatMessage({id: 'Edit'})}
+                                      </div>
+                                    </div>
+                                    <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                      <div
+                                        className='m-0'
+                                        onClick={() => {
+                                          setShowKebabMenu(!showKebabMenu)
+                                          setDeleteShowModal(!showDeleteModal)
+                                        }}
+                                      >
+                                        {formatMessage({id: 'Delete'})}
+                                      </div>
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                          <UserModal
+                            title={formatMessage({id: 'Edit User'})}
+                            buttonText={formatMessage({id: 'Edit'})}
+                            addModal={editUserModal}
+                            setAddModal={setEditUserModal}
+                            flag={flag}
+                            userDetails={userDetails}
+                            getUserList={getUserList}
+                            getUserApiSpinner={getUserApiSpinner}
+                          />
+                        </>
+                      )
+                    )}
                 </tbody>
               </table>
             </div>
@@ -395,7 +395,7 @@ export const Team = ({
               </thead>
               <tbody>
                 {userList.map((user: any) =>
-                  user.roleId.includes('owner') ? (
+                  user.role === 'owner' ? (
                     ''
                   ) : (
                     <tr className='border border-top-0 border-right-0 border-left-0 border-2'>

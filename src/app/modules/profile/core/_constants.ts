@@ -1083,6 +1083,7 @@ export enum Roles {
   FRM = 'frm',
   CURATOR = 'curator',
   OWNER = 'owner',
+  MEMBER = 'member',
 }
 
 export const RolesName: any = {
@@ -1092,6 +1093,7 @@ export const RolesName: any = {
   frm: 'Fund Raise Manager',
   curator: 'Investor Curator',
   owner: 'Super Admin (Owner)',
+  member: 'Member',
 }
 export const postmarkInitialValues = {
   serverToken: '',
