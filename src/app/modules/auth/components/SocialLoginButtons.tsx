@@ -9,7 +9,7 @@ import {useIntl} from 'react-intl'
 
 const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: string}) => {
   const navigate = useNavigate()
-  const {saveAuth, setUserToken, setNewCompany} = useAuth()
+  const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
@@ -32,7 +32,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         await saveAuth(googleData)
         setUserToken(googleData.token)
         if (!googleData.chargebeePlanPresent) {
-          setNewCompany(false)
+          setNewTeam(false)
         }
         navigate('/')
       } else {
@@ -60,7 +60,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         await saveAuth(linkedinData)
         setUserToken(linkedinData.token)
         if (!linkedinData.chargebeePlanPresent) {
-          setNewCompany(false)
+          setNewTeam(false)
         }
         navigate('/')
       } else {

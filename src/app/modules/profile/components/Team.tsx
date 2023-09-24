@@ -7,8 +7,11 @@ import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
 import UserModal from './UserModal'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
-// import {DateTime} from 'luxon'
+import {DateTime} from 'luxon'
 import {RolesName} from '../core/_constants'
+import {useDateFormat} from '../../../hooks/useDateFormat'
+import {useTimeZone} from '../../../hooks/useTimeZone'
+import {Roles} from '../core/_constants'
 
 export const Team = ({
   key,
@@ -40,7 +43,8 @@ export const Team = ({
   const [getUserApiSpinner, setUserApiSpinner] = useState(false)
   const [showDeletePendingInvites, setShowPendingInvites] = useState(false)
   const [selectedInviteId, setSelectedInviteId] = useState<any>()
-
+  const {getDateValue} = useDateFormat()
+  const {getTimeZoneValue} = useTimeZone()
   const UpdateTransferOwnership = async () => {
     try {
       const {
@@ -183,7 +187,7 @@ export const Team = ({
                 <tbody className='font-size-13 font-weight-400'>
                   {userList &&
                     userList.map((user: any) =>
-                      user.role === 'owner' ? (
+                      user.role === Roles.OWNER ? (
                         <>
                           <tr>
                             <td className='pt-4 min-w-175px'>
@@ -192,14 +196,14 @@ export const Team = ({
                             <td className=' min-w-175px'>{RolesName[user.role]}</td>
                             <td className=' min-w-250px'>{user.email}</td>
                             <td className=' min-w-175px'>
-                              {/* {user.updatedAt
+                              {user.updatedAt
                               ? getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
                                 : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
                                     DateTime.DATE_MED
                                   )
                               : '-'}{' '}
-                            {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())} */}
+                            {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
                             </td>
                             <td
                               className='text-center text-primary cursor-pointer  min-w-175px'
@@ -217,7 +221,7 @@ export const Team = ({
 
                   {userList &&
                     userList.map((user: any) =>
-                      user.role === 'owner' ? (
+                      user.role === Roles.OWNER ? (
                         ''
                       ) : (
                         <>
@@ -232,14 +236,14 @@ export const Team = ({
                             </td>
                             <td className='min-w-250px'>{user.email}</td>
                             <td className='min-w-175px'>
-                              {/* {user.updatedAt
+                              {user.updatedAt
                               ? getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
                                 : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
                                     DateTime.DATE_MED
                                   )
                               : '-'}{' '}
-                            {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())} */}
+                            {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
                             </td>
                             <td className='text-center p-0 min-w-175px'>
                               <div className='w-100 d-flex justify-content-center position-relative'>
@@ -339,14 +343,14 @@ export const Team = ({
                         <td className='pt-4'>{user.name}</td>
                         <td>{user.email}</td>
                         <td>
-                          {/* {user.createdAt
+                          {user.createdAt
                             ? getDateValue(user.createdAt?.toString())
                               ? getDateValue(user.createdAt?.toString())
                               : DateTime.fromISO(user.createdAt?.toString()).toLocaleString(
                                   DateTime.DATE_MED
                                 )
                             : '-'}{' '}
-                          {user.createdAt && getTimeZoneValue(user.createdAt?.toString())} */}
+                          {user.createdAt && getTimeZoneValue(user.createdAt?.toString())}
                         </td>
                         <td
                           className='text-center text-primary cursor-pointer'
@@ -395,7 +399,7 @@ export const Team = ({
               </thead>
               <tbody>
                 {userList.map((user: any) =>
-                  user.role === 'owner' ? (
+                  user.role === Roles.OWNER ? (
                     ''
                   ) : (
                     <tr className='border border-top-0 border-right-0 border-left-0 border-2'>

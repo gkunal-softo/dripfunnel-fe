@@ -24,8 +24,8 @@ type AuthContextProps = {
   setUserToken: Dispatch<SetStateAction<string | undefined>>
   investorId: number | undefined
   storeInvestorId: Dispatch<SetStateAction<number | undefined>>
-  newCompany: boolean | undefined
-  setNewCompany: Dispatch<SetStateAction<boolean | undefined>>
+  newTeam: boolean | undefined
+  setNewTeam: Dispatch<SetStateAction<boolean | undefined>>
   showBillingModal: boolean
   setShowBillingModal: Dispatch<SetStateAction<boolean>>
   currentState: string
@@ -57,8 +57,8 @@ const initAuthContextPropsState = {
   setUserToken: () => {},
   investorId: undefined,
   storeInvestorId: () => {},
-  newCompany: undefined,
-  setNewCompany: () => {},
+  newTeam: undefined,
+  setNewTeam: () => {},
   showBillingModal: false,
   setShowBillingModal: () => {},
   currentState: 'Monthly',
@@ -90,7 +90,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [currentUser, setCurrentUser] = useState<Partial<UserModel> | undefined>()
   const [userToken, setUserToken] = useState<string | undefined>()
   const [investorId, storeInvestorId] = useState<number | undefined>()
-  const [newCompany, setNewCompany] = useState<boolean | undefined>()
+  const [newTeam, setNewTeam] = useState<boolean | undefined>()
   const [showBillingModal, setShowBillingModal] = useState<boolean>(false)
   const [currentState, setCurrentState] = useState<string>('Monthly')
   const [selected, setSelected] = useState('Basic')
@@ -137,8 +137,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         userToken,
         investorId,
         storeInvestorId,
-        newCompany,
-        setNewCompany,
+        newTeam,
+        setNewTeam,
         showBillingModal,
         setShowBillingModal,
         currentState,

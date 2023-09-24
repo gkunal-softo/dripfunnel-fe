@@ -1078,20 +1078,12 @@ export const customSmtpOptions = [
 
 export enum Roles {
   ADMIN = 'admin',
-  BILLING = 'billing',
-  IRM = 'irm',
-  FRM = 'frm',
-  CURATOR = 'curator',
   OWNER = 'owner',
   MEMBER = 'member',
 }
 
 export const RolesName: any = {
   admin: 'Admin',
-  billing: 'Billing Manager',
-  irm: 'Investor Relationship Manager',
-  frm: 'Fund Raise Manager',
-  curator: 'Investor Curator',
   owner: 'Super Admin (Owner)',
   member: 'Member',
 }

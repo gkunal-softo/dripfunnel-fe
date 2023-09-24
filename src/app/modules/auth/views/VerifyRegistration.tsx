@@ -7,7 +7,7 @@ import {useIntl} from 'react-intl'
 
 export const VerifyRegistration = () => {
   const {registerToken} = useParams()
-  const {saveAuth, setUserToken, setNewCompany} = useAuth()
+  const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
 
@@ -20,7 +20,7 @@ export const VerifyRegistration = () => {
         if (success) {
           await saveAuth(token)
           setUserToken(data.token)
-          setNewCompany(false)
+          setNewTeam(false)
           navigate('/onboarding/')
         } else {
           errors.forEach((error: string) => {

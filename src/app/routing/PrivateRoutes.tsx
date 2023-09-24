@@ -12,7 +12,7 @@ import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
 const PrivateRoutes = () => {
-  const {currentUser, newCompany, teamId} = useAuth()
+  const {currentUser, newTeam, teamId} = useAuth()
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -23,7 +23,7 @@ const PrivateRoutes = () => {
   return ready ? (
     <Routes>
       {/* Redirect to Dashboard after success login/registartion */}
-      {newCompany ?? teamId ? (
+      {newTeam ?? teamId ? (
         <Route element={<MasterLayout />}>
           <Route index element={<Navigate to='/campaigns' />} />
           <Route

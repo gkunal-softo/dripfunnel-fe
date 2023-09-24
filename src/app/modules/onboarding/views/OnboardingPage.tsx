@@ -25,7 +25,7 @@ export const OnboardingPage = () => {
     selected,
     currencyBill,
     currentState,
-    setNewCompany,
+    setNewTeam,
   } = useAuth()
 
   const navigate = useNavigate()
@@ -156,7 +156,7 @@ export const OnboardingPage = () => {
         <button
           className='btn btn_bg_color text-white'
           onClick={() => {
-            setNewCompany(undefined)
+            setNewTeam(undefined)
             navigate('/campaigns')
             if (!billingData) {
               onUpgradePlan()

@@ -26,7 +26,7 @@ export function Login() {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const [emailDisabled, setEmailDisabled] = useState<boolean>(false)
-  const {saveAuth, setUserToken, setNewCompany} = useAuth()
+  const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const navigate = useNavigate()
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [showModal, setShowModal] = useState(false)
@@ -70,7 +70,7 @@ export function Login() {
         await saveAuth(data)
         setUserToken(data.token)
         if (!data.chargebeePlanPresent) {
-          setNewCompany(false)
+          setNewTeam(false)
         }
         navigate('/')
       } else {
