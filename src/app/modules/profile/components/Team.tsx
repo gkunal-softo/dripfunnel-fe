@@ -197,13 +197,13 @@ export const Team = ({
                             <td className=' min-w-250px'>{user.email}</td>
                             <td className=' min-w-175px'>
                               {user.updatedAt
-                              ? getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
-                                : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                    DateTime.DATE_MED
-                                  )
-                              : '-'}{' '}
-                            {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
+                                  ? getDateValue(user.updatedAt?.toString())
+                                  : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
+                                      DateTime.DATE_MED
+                                    )
+                                : '-'}{' '}
+                              {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
                             </td>
                             <td
                               className='text-center text-primary cursor-pointer  min-w-175px'
@@ -237,13 +237,13 @@ export const Team = ({
                             <td className='min-w-250px'>{user.email}</td>
                             <td className='min-w-175px'>
                               {user.updatedAt
-                              ? getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
-                                : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                    DateTime.DATE_MED
-                                  )
-                              : '-'}{' '}
-                            {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
+                                  ? getDateValue(user.updatedAt?.toString())
+                                  : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
+                                      DateTime.DATE_MED
+                                    )
+                                : '-'}{' '}
+                              {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
                             </td>
                             <td className='text-center p-0 min-w-175px'>
                               <div className='w-100 d-flex justify-content-center position-relative'>
