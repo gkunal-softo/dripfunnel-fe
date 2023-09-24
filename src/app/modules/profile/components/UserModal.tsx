@@ -61,11 +61,6 @@ const UserModal = ({
       .email(formatMessage({id: 'Invalid email format'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
       .required(formatMessage({id: 'Email is required'})),
-    // designation: Yup.string()
-    //   .min(1, formatMessage({id: 'Minimum 1 character is required'}))
-    //   .max(50, formatMessage({id: 'Maximum 50 characters'}))
-    //   .required(formatMessage({id: 'Last name is required'}))
-    //   .nullable(),
     roles: Yup.string()
       .required(formatMessage({id: 'Role is required'}))
       .nullable(),
