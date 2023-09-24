@@ -435,7 +435,9 @@ export const EmailIntegration = ({
                               id='panelsStayOpen-headingFive'
                             >
                               <button
-                                className={`accordion-button ${collapseDripFunnel ? 'hideIt' : ''}`}
+                                className={`accordion-button ${
+                                  collapseDripFunnel ? 'hideIt' : ''
+                                }`}
                                 type='button'
                                 data-bs-toggle='collapse'
                                 data-bs-target='#panelsStayOpen-collapseFive'
@@ -464,7 +466,7 @@ export const EmailIntegration = ({
                                   className='button-icon mt-4 ms-6'
                                 />
                                 <h6 className='font-weight-500 font-size-14 text-dark'>
-                                  {formatMessage({id: 'Foundercrate'})}
+                                  {formatMessage({id: 'DripFunnel'})}
                                 </h6>
                               </button>
                             </h2>
@@ -477,7 +479,7 @@ export const EmailIntegration = ({
                               <div className='accordion-body'>
                                 <p>
                                   {formatMessage({
-                                    id: 'Foundercrate email service limits the amount of emails you can send in a day. Attempting to send large volumes of emails may result a significant delay in delivery and cause service interruption to other users. If you need more emails, please use a custom email service.',
+                                    id: 'DripFunnel email service limits the amount of emails you can send in a day. Attempting to send large volumes of emails may result a significant delay in delivery and cause service interruption to other users. If you need more emails, please use a custom email service.',
                                   })}
                                 </p>
                               </div>
