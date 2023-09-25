@@ -4,7 +4,7 @@ import {ILayout, useLayout} from '../../core'
 import {SidebarMenu} from './sidebar-menu/SidebarMenu'
 import {SidebarFooter} from './SidebarFooter'
 import SidebarLogo from './SidebarLogo'
-
+import '../../styles/sidebar.scss'
 const Sidebar = () => {
   const {config} = useLayout()
 
@@ -17,7 +17,10 @@ const Sidebar = () => {
   }
 
   return (
-    <div id='kt_app_sidebar' className={clsx('app-sidebar', config.app?.sidebar?.default?.class)}>
+    <div
+      id='kt_app_sidebar'
+      className={clsx('app-sidebar sidebar_bg_color', config.app?.sidebar?.default?.class)}
+    >
       <SidebarLogo />
       <SidebarMenu />
       <SidebarFooter />

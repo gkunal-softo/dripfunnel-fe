@@ -103,14 +103,14 @@ export const EmailPreferencesInput = [
     id: EmailPreference.NEW_INVESTOR_UPDATE,
     title: 'New Investor Update is created',
     subtitle:
-      'You will receive a notification if any of your team members created an investor update to the company profile on Foundercrate.',
+      'You will receive a notification if any of your team members created an investor update to the company profile on DripFunnel.',
     toggleLabel: 'newInvestorUpdateIsCreated',
   },
   {
     id: EmailPreference.PITCH_DECK_UPLOADED,
     title: 'Pitch Deck Uploaded',
     subtitle:
-      'You will receive a notification If any of your team members upload a pitch deck to the company profile on Foundercrate.',
+      'You will receive a notification If any of your team members upload a pitch deck to the company profile on DripFunnel.',
     toggleLabel: 'pitchDeckUploaded',
   },
   {
@@ -130,7 +130,7 @@ export const EmailPreferencesInput = [
     id: EmailPreference.NEW_TEAM_MEMBER,
     title: 'New team Member added to the company',
     subtitle:
-      'You will receive a notification if any of your current team members invite an external person to your company profile on Foundercrate.',
+      'You will receive a notification if any of your current team members invite an external person to your company profile on DripFunnel.',
     toggleLabel: 'newTeamMemberAddedToTheCompany',
   },
   {
@@ -1078,20 +1078,14 @@ export const customSmtpOptions = [
 
 export enum Roles {
   ADMIN = 'admin',
-  BILLING = 'billing',
-  IRM = 'irm',
-  FRM = 'frm',
-  CURATOR = 'curator',
   OWNER = 'owner',
+  MEMBER = 'member',
 }
 
 export const RolesName: any = {
   admin: 'Admin',
-  billing: 'Billing Manager',
-  irm: 'Investor Relationship Manager',
-  frm: 'Fund Raise Manager',
-  curator: 'Investor Curator',
   owner: 'Super Admin (Owner)',
+  member: 'Member',
 }
 export const postmarkInitialValues = {
   serverToken: '',

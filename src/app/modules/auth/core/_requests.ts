@@ -34,7 +34,7 @@ export function login(email: string, password: string) {
       password,
     },
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -42,9 +42,9 @@ export function login(email: string, password: string) {
 }
 
 //signup
-export function register(token: string) {
+export function verifyRegister(token: string) {
   return axios.post(
-    REGISTER_URL,
+    VERIFY_REGISTER_URL,
     {},
     {
       headers: {
@@ -52,7 +52,7 @@ export function register(token: string) {
         Authorization: `Bearer ${token}`,
       },
 
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -60,7 +60,7 @@ export function register(token: string) {
 }
 
 // verify-sigup
-export function verifyRegister(
+export function register(
   email: string,
   firstname: string,
   lastname: string,
@@ -71,7 +71,7 @@ export function verifyRegister(
   referral: string
 ) {
   return axios.post(
-    VERIFY_REGISTER_URL,
+    REGISTER_URL,
     {
       email,
       firstName: firstname,
@@ -83,7 +83,7 @@ export function verifyRegister(
       referral,
     },
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -99,7 +99,7 @@ export function resetPassword(token: string, password: string) {
       password,
     },
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -112,7 +112,7 @@ export function forgotPassword(email: string) {
     FORGOT_PASSWORD,
     {email},
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -147,7 +147,7 @@ export function verifyInvite(inviteToken: string) {
     VERIFY_INVITE,
     {inviteToken},
     {
-      validateStatus(status) {
+      validateStatus() {
         return true
       },
     }
@@ -164,7 +164,7 @@ export const getTokenStatus = (token: string) => {
 
 export const resendVerification = (payload: {email: string}) => {
   return axios.post(RESEND_VERIFICATION, payload, {
-    validateStatus(status) {
+    validateStatus() {
       return true
     },
   })

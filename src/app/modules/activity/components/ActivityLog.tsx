@@ -4,11 +4,29 @@ import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 // @ts-ignore
 import 'rc-slider/assets/index.css'
 import {ActivityCard} from './ActivityCard'
+import { useEffect, useState } from 'react'
+import { getUserActivityLogs } from '../core/_requests'
+import { Activity } from '../core/_models'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
+  const [page,setPage] = useState(1)
 
-  const recentActivities = [{activityType: 'profile',name:'Nikita',campaign:'ahdjhdjhkjahfkh'}, {activityType: 'request',name:'Nikita',campaign:'ahdjhdjhkjahfkh'},{activityType: 'request',name:'Nikita',campaign:'ahdjhdjhkjahfkh'}]
+  // const recentActivities = [{activityType: 'profile',name:'Nikita',campaign:'ahdjhdjhkjahfkh'}, {activityType: 'request',name:'Nikita',campaign:'ahdjhdjhkjahfkh'},{activityType: 'request',name:'Nikita',campaign:'ahdjhdjhkjahfkh'}]
+  const [recentActivities,setRecentActivities] = useState([])
+
+  const getActivityLogs = async ()=>{
+    const {
+      data: {data: data, success},
+    } = await getUserActivityLogs(page)
+    if(success){
+      setRecentActivities(data)
+    }
+  }
+
+  useEffect(()=>{
+    getActivityLogs()
+  },[])  
 
   return (
     <>
@@ -27,7 +45,7 @@ export function ActivityLog() {
                 </h1>
               </div>
               <div className=''>
-                {recentActivities.map((activity: any, index: any) => (
+                {recentActivities.map((activity: Activity, index: number) => (
                   <ActivityCard
                     activity={activity}
                     index={index}

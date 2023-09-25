@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import ReactSlider from 'react-slider'
 
 export function RangeSlider({initialValue, difference,perDayLimit}: {initialValue: number[]; difference: number;perDayLimit:number}) {
@@ -14,6 +14,23 @@ export function RangeSlider({initialValue, difference,perDayLimit}: {initialValu
       setValue([...newValue])
     }
   }
+  
+  useEffect(() => {
+    const handleDifferenceChange = () => {
+      if (value[0] + difference <= perDayLimit && value[1] <= perDayLimit) {
+        setValue((prevValue) => {
+          const newValue = [...prevValue];
+          if (newValue[0] + difference <= perDayLimit) {
+            newValue[1] = newValue[0] + difference;
+          }
+          return newValue;
+        });
+      }
+    };
+
+  handleDifferenceChange();
+  }, [difference, perDayLimit, value]);
+
 
   return (
     <>

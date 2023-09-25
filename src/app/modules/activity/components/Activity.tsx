@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {Form, Table} from 'react-bootstrap'
 import '../styles/_activity.scss'
@@ -7,10 +7,12 @@ import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 import 'rc-slider/assets/index.css'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import { RangeSlider } from '../../wizards/components/RangeSlider'
+import { getUserActivity } from '../core/_requests'
 
 export function Activity() {
   const {formatMessage} = useIntl()
   const [difference,setDifference] = useState(5)
+  const [activityControl,setActivityControl] = useState([])
   const perdaylimit = 40
   const rangeArr = [
     {rangeId: 5, range: '5'},
@@ -20,6 +22,19 @@ export function Activity() {
   const handleOnChangeRange = (rangeValue: any) => {
     setDifference(rangeValue)
   }
+
+  const getActivity = async ()=>{
+    const {
+      data: {data: data, success},
+    } = await getUserActivity();
+    if(success){
+      setActivityControl(data)
+    }
+  }
+  
+  useEffect(()=>{
+    getActivity()
+  },[])
 
   return (
     <>

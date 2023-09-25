@@ -24,7 +24,7 @@ const SidebarMenuMain = () => {
       />
 
       <SidebarMenuItem
-        to='/activity'
+        to='/activity-control'
         icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
         activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
         title={intl.formatMessage({id: 'Activity Control'})}

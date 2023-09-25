@@ -2,7 +2,6 @@ import {FC, Suspense, useEffect, useState} from 'react'
 import {Route, Routes, Navigate} from 'react-router-dom'
 import {MasterLayout} from '../../_metronic/layout/MasterLayout'
 import TopBarProgress from 'react-topbar-progress-indicator'
-import {DashboardWrapper} from '../pages/dashboard/DashboardWrapper'
 
 import {getCSSVariableValue} from '../../_metronic/assets/ts/_utils'
 import {WithChildren} from '../../_metronic/helpers'
@@ -14,40 +13,22 @@ import {Activity} from '../modules/activity/components/Activity'
 import {ActivityLog} from '../modules/activity/components/ActivityLog'
 
 
+import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
 const PrivateRoutes = () => {
-  const {currentUser, storeCompanyId, companyId, setRole} = useAuth()
+  const {currentUser, newTeam, teamId} = useAuth()
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
-    if (!companyId) {
-      storeCompanyId(
-        !!localStorage.getItem('companyId')
-          ? parseInt(localStorage.getItem('companyId')!)
-          : currentUser?.company[0]?.companyId
-      )
-    }
     if (currentUser) {
       setReady(true)
     }
-  }, [currentUser, companyId]) // eslint-disable-line
-
-  useEffect(() => {
-    if (currentUser && companyId) {
-      const findCompany = currentUser.company.find(
-        (comp: {companyId: number}) => comp.companyId === companyId
-      )
-      if (findCompany) {
-        setRole(findCompany?.roles?.user_role.roleId)
-      }
-    }
-  }, [companyId, currentUser]) // eslint-disable-line
+  }, [currentUser]) // eslint-disable-line
   return ready ? (
     <Routes>
       {/* Redirect to Dashboard after success login/registartion */}
-      {true ? (
+      {newTeam ?? teamId ? (
         <Route element={<MasterLayout />}>
-          <Route index element={<Navigate to='/dashboard' />} />
-          <Route path='dashboard' element={<DashboardWrapper />} />
+          <Route index element={<Navigate to='/campaigns' />} />
           <Route
             path='settings'
             element={
@@ -56,7 +37,7 @@ const PrivateRoutes = () => {
               </SuspensedView>
             }
           />
-          <Route path='activity' element={<Activity />} />
+          <Route path='activity-control' element={<Activity />} />
           <Route path='activity-log' element={<ActivityLog />} />
 
           <Route path='*' element={<ErrorsPage />} />
@@ -64,6 +45,7 @@ const PrivateRoutes = () => {
       ) : (
         <>
           <Route index element={<Navigate to='/onboarding/' />} />
+          <Route path='/onboarding' element={<OnboardingPage />} />
           <Route element={<MasterLayout />}></Route>
           <Route path='*' element={<ErrorsPage />} />
         </>

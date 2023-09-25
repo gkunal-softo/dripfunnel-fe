@@ -33,7 +33,6 @@ export type ProfileCompanyFieldsType = {
   stateId: string
   logoId: number | null
   founders: string
-  companyId: number
   website: string
   facebook: string
   twitter: string
@@ -97,7 +96,7 @@ export interface CountryModel {
   countryId: number
   country_code: string
   country_name: string
-  createdAt: any
+  createdAt: string
   phone_code: string
-  updatedAt: any
+  updatedAt: string
 }

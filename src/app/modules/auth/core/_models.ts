@@ -47,6 +47,7 @@ export interface UserModel {
   userId: number
   username: string
   password: string | undefined
+  teamId: number | undefined
   email: string
   first_name: string
   firstName: string
@@ -68,7 +69,6 @@ export interface UserModel {
   address?: UserAddressModel
   socialNetworks?: UserSocialNetworksModel
   company: any
-  companyId?: number
 }
 
 export type FormikProps = {

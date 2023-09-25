@@ -12,7 +12,7 @@ export function HeaderWrapper() {
   }
 
   return (
-    <div id='kt_app_header' className='app-header'>
+    <div id='kt_app_header' className='app-header header_bg_color'>
       <div
         id='kt_app_header_container'
         className={clsx(
@@ -37,7 +37,7 @@ export function HeaderWrapper() {
                 <Link to='/dashboard' className='d-lg-none'>
                   <img
                     alt='Logo'
-                    src={toAbsoluteUrl('/media/auth/founderCrateOnlyLogo.svg')}
+                    src={toAbsoluteUrl('/media/auth/DripFunnelOnlyLogo.svg')}
                     className='h-25px'
                   />
                 </Link>

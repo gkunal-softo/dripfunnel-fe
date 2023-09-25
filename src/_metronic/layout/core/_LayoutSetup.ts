@@ -60,7 +60,7 @@ const getEmptyCSSVariables = () => {
 }
 
 class LayoutSetup {
-  public static isLoaded: boolean = false
+  public static isLoaded = false
   public static config: ILayout = getLayoutFromLocalStorage()
   public static classes: ILayoutCSSClasses = getEmptyCssClasses()
   public static attributes: ILayoutHTMLAttributes = getEmptyHTMLAttributes()

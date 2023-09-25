@@ -26,7 +26,7 @@ export function Login() {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const [emailDisabled, setEmailDisabled] = useState<boolean>(false)
-  const {saveAuth, setUserToken} = useAuth()
+  const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const navigate = useNavigate()
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [showModal, setShowModal] = useState(false)
@@ -69,7 +69,9 @@ export function Login() {
       if (success) {
         await saveAuth(data)
         setUserToken(data.token)
-
+        if (!data.chargebeePlanPresent) {
+          setNewTeam(false)
+        }
         navigate('/')
       } else {
         if (errors[0].toString() === 'User is not verified yet') {
@@ -132,7 +134,7 @@ export function Login() {
                 {/* begin::Heading */}
                 <div className='text-center mb-10'>
                   <h1 className='text-dark fw-bolder mb-3'>
-                    {formatMessage({id: 'Sign In to Foundercrate'})}
+                    {formatMessage({id: 'Sign In to DripFunnel'})}
                   </h1>
                   <div className='text-gray-500 text-center fw-bold fs-4'>
                     {formatMessage({id: 'New Here?'})}{' '}

@@ -1,0 +1,21 @@
+.sidebar_bg_color {
+  background-color: var(--blue-color) !important;
+}
+
+#text_color {
+  color: white !important;
+  &:hover {
+    color: var(--orange-color) !important;
+  }
+}
+
+#text_active_tab_color {
+  color: var(--blue-color) !important;
+  &:hover {
+    color: var(--orange-color) !important;
+  }
+}
+
+.header_bg_color {
+  background-color: var(--gray-color) !important;
+}

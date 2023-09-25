@@ -19,15 +19,26 @@ const SidebarLogo = () => {
   const appSidebarDefaultMinimizeDefault = config.app?.sidebar?.default?.minimize?.desktop?.default
 
   return (
-    <div className='app-sidebar-logo border-0 px-6' id='kt_app_sidebar_logo'>
-      <Link to='/' data-bs-dismiss-='click'>
+    <div className='app-sidebar-logo border-0 px-8' id='kt_app_sidebar_logo'>
+      <div className='accordion-button collapsed w-100 app-sidebar-logo-default'>
+        <Link to='/' data-bs-dismiss-='click'>
+          <img
+            src={toAbsoluteUrl('/media/logos/SidebarDripFunnelLogo.svg')}
+            alt='logo'
+            width='180'
+            height='50'
+          />
+        </Link>
+      </div>
+      <div className='w-100 app-sidebar-logo-minimize d-flex'>
         <img
-          src={toAbsoluteUrl('/media/logos/DripFunnelLogo.svg')}
+          src={toAbsoluteUrl('/media/auth/DripFunnelSidebarOnlyLogo.svg')}
           alt='logo'
-          width='130'
-          height='20'
+          width='30'
+          height='30'
+          className={'app-sidebar-logo-minimize'}
         />
-      </Link>
+      </div>
       {(appSidebarDefaultMinimizeDesktopEnabled || appSidebarDefaultCollapseDesktopEnabled) && (
         <div
           id='kt_app_sidebar_toggle'
