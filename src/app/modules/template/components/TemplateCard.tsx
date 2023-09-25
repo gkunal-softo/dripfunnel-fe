@@ -2,21 +2,23 @@ import React from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {Link, useNavigate} from 'react-router-dom'
+import {useIntl} from 'react-intl'
 
 export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnailImg: string}) {
   const navigate = useNavigate()
+  const {formatMessage} = useIntl()
   return (
     <>
       <div className='Template-Card-Wrapper mt-5'>
         <div className='card'>
           <p className='edit-icon bg-white text-dark p-2 rounded'>
-            Last edited : <span>Sep 9, 2023</span>
+           {formatMessage({id: 'Last edited : '})}<span>Sep 9, 2023</span>
           </p>
           <p
             className='img-title text-light p-2 rounded'
             style={{backgroundColor: '#ff8f55'}}
           >
-            DripFunnel
+            {formatMessage({id: 'DripFunnel'})}
           </p>
           <img
             className='delete-icon'
@@ -39,12 +41,12 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
                     width='20px'
                     className='me-2'
                   />
-                  <span>View/Edit</span>
+                  <span>{formatMessage({id: 'View/Edit'})}</span>
                 </div>
               </button>
             </div>
             <div className='d-flex justify-content-start fw-light'>
-              Saved on :<span className='ms-1'>July 23, 2023</span>
+              {formatMessage({id: 'Saved on :'})}<span className='ms-1'>July 23, 2023</span>
             </div>
           </div>
         </div>
