@@ -1,7 +1,7 @@
 import {useState} from 'react'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
-import {acceptInvite, verifyRegister} from '../core/_requests'
+import {acceptInvite, register} from '../core/_requests'
 import {Link, useLocation} from 'react-router-dom'
 import {useAuth} from '../core/Auth'
 import SocialLoginButtons from '../components/SocialLoginButtons'
@@ -100,7 +100,7 @@ export function Registration() {
     try {
       const {
         data: {data, success, errors},
-      } = await verifyRegister(
+      } = await register(
         values.email,
         values.firstname,
         values.lastname,

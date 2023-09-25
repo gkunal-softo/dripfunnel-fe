@@ -20,7 +20,6 @@ export const BillingModal = ({
   plans,
   setPrice,
   upgrade,
-  companyId,
   getBillingDetails,
   onAccessBillingPortal,
 }: {
@@ -45,7 +44,6 @@ export const BillingModal = ({
     label?: string
     features: {title: string; supported: boolean}[]
   }[]
-  companyId?: number | undefined
   onAccessBillingPortal?: () => Promise<void>
 }) => {
   const [localBilling, setlocalBilling] = useState<string>('Monthly')
@@ -60,30 +58,28 @@ export const BillingModal = ({
     try {
       if (upgrade) {
         setLoading(true)
-        if (companyId) {
-          const chargebeePlanId = `${localPlan}-${currencyBill}-${localBilling}`
-          const {
-            data: {success, errors},
-          } = await updateBillingAccess(companyId, chargebeePlanId)
-          if (success) {
-            setLoading(false)
-            setModalShow(false)
-            toast.success(formatMessage({id: 'Successful Update Plan'}))
-            const result: any = await getBillingDetails!()
-            setBillingData(result.output)
-          } else {
-            setLoading(false)
-            setModalShow(false)
-            errors.forEach((error: string) => {
-              toast.error(formatMessage({id: error}))
-            })
-            if (errors.includes('Please add a payment method from the billing portal.')) {
-              if (onAccessBillingPortal) {
-                const urlData: any = await onAccessBillingPortal!()
-                setBillingPortalUrl(urlData)
-                setShowBillingModal(false)
-                setShowBillingAccessModal(true)
-              }
+        const chargebeePlanId = `${localPlan}-${currencyBill}-${localBilling}`
+        const {
+          data: {success, errors},
+        } = await updateBillingAccess(chargebeePlanId)
+        if (success) {
+          setLoading(false)
+          setModalShow(false)
+          toast.success(formatMessage({id: 'Successful Update Plan'}))
+          const result: any = await getBillingDetails!()
+          setBillingData(result)
+        } else {
+          setLoading(false)
+          setModalShow(false)
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+          if (errors.includes('Please add a payment method from the billing portal.')) {
+            if (onAccessBillingPortal) {
+              const urlData: any = await onAccessBillingPortal!()
+              setBillingPortalUrl(urlData)
+              setShowBillingModal(false)
+              setShowBillingAccessModal(true)
             }
           }
         }

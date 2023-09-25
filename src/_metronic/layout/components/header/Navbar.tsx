@@ -32,7 +32,7 @@ const Navbar = () => {
           data-kt-menu-placement='bottom-end'
           className={btnClass}
         >
-          <div className={clsx('position-relative', btnClass)} onClick={onBellIcon}>
+          <div className={clsx('position-relative mt-3', btnClass)} onClick={onBellIcon}>
             <KTSVG path='/media/icons/header/NotificationIcon.svg' className={btnIconClass} />
             <span
               className={` ${

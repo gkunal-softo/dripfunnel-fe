@@ -93,18 +93,17 @@ export function Billing({
             <BasicButton
               buttonText={formatMessage({id: 'Update Subscription'})}
               height='44px'
-              border='1px solid #4776E6'
               color='#4776E6'
               textColor='white'
               padding='12px 24px'
               onClick={() => {
                 setShowBillingModal(true)
               }}
+              btnColor='btn_bg_color'
             />
             <BasicButton
               buttonText={formatMessage({id: 'Access billing portal'})}
               height='44px'
-              border='1px solid #4776E6'
               color='#4776E6'
               textColor='white'
               padding='12px 24px'
@@ -113,6 +112,7 @@ export function Billing({
               }}
               loading={accessLoading}
               disabled={accessLoading}
+              btnColor='btn_bg_color'
             />
           </div>
         </div>

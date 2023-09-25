@@ -57,9 +57,9 @@ export const CustomButton = ({
         <button
           type='button'
           onClick={() => setShowModal(true)}
-          className={`btn ${buttonColor ? buttonColor : 'btn-primary'} custom-button-property ${
-            height ? `h-md-${height}px` : ''
-          } `}
+          className={`btn ${
+            buttonColor ? buttonColor : 'btn_bg_color text-white'
+          } custom-button-property ${height ? `h-md-${height}px` : ''} `}
         >
           <span className='indicator-label'>{buttonText}</span>
         </button>
@@ -71,9 +71,9 @@ export const CustomButton = ({
               await onSkip()
             }
           }}
-          className={`btn ${buttonColor ? buttonColor : 'btn-primary'} custom-button-property ${
-            height ? `h-md-${height}px` : ''
-          }`}
+          className={`btn ${
+            buttonColor ? buttonColor : 'btn_bg_color text-white'
+          } custom-button-property ${height ? `h-md-${height}px` : ''}`}
         >
           <span className='indicator-label'>{buttonText}</span>
         </button>
@@ -82,7 +82,7 @@ export const CustomButton = ({
           type='submit'
           onClick={onSubmit}
           className={`btn ${margin} ${
-            buttonColor ? buttonColor : 'btn-primary'
+            buttonColor ? buttonColor : 'btn_bg_color text-white'
           } custom-button-property ${height ? `h-md-${height}px` : ''}`}
           disabled={
             isSubmitting || !isValid || (!isAcceptTerms && isAcceptTermsPresent) || isdisable

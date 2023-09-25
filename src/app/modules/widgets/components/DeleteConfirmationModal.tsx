@@ -28,7 +28,6 @@ export const DeleteConfirmationModal = ({
   activeContentId?: any
 }) => {
   const {formatMessage} = useIntl()
-  const {companyId} = useAuth()
   return (
     <Modal
       show={showDeleteModal}
@@ -86,7 +85,7 @@ export const DeleteConfirmationModal = ({
             padding='12px 24px'
             onClick={() => {
               if (activeContentId === companyFolderContentId) {
-                handleDelete(id, +companyId!)
+                handleDelete(id)
               } else {
                 handleDelete(id)
               }
