@@ -12,12 +12,10 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
       <div className='Template-Card-Wrapper mt-5'>
         <div className='card'>
           <p className='edit-icon bg-white text-dark p-2 rounded'>
-           {formatMessage({id: 'Last edited : '})}<span>Sep 9, 2023</span>
+            {formatMessage({id: 'Last edited : '})}
+            <span>Sep 9, 2023</span>
           </p>
-          <p
-            className='img-title text-light p-2 rounded'
-            style={{backgroundColor: '#ff8f55'}}
-          >
+          <p className='img-title text-light p-2 rounded' style={{backgroundColor: '#ff8f55'}}>
             {formatMessage({id: 'DripFunnel'})}
           </p>
           <img
@@ -33,7 +31,10 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
               <h5 className='card-title px-2'>{btnText}</h5>
 
               <button className='btn btn-outline p-3 text-center ms-2'>
-                <div className='d-flex justify-space-between cursor-pointer' onClick={()=>navigate('/tree')}>
+                <div
+                  className='d-flex justify-space-between cursor-pointer'
+                  onClick={() => navigate('/tree')}
+                >
                   <img
                     src={toAbsoluteUrl('media/icons/duotune/general/pencil.svg')}
                     alt='delete'
@@ -46,7 +47,8 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
               </button>
             </div>
             <div className='d-flex justify-content-start fw-light'>
-              {formatMessage({id: 'Saved on :'})}<span className='ms-1'>July 23, 2023</span>
+              {formatMessage({id: 'Saved on :'})}
+              <span className='ms-1'>July 23, 2023</span>
             </div>
           </div>
         </div>

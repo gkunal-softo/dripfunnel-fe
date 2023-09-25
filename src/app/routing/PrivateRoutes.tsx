@@ -40,7 +40,7 @@ const PrivateRoutes = () => {
           <Route path='activity-control' element={<Activity />} />
           <Route path='activity-log' element={<ActivityLog />} />
           <Route path='template' element={<Template />} />
-          <Route path='tree' element={<TreeDiagram/>} />
+          <Route path='tree' element={<TreeDiagram />} />
           <Route path='*' element={<ErrorsPage />} />
         </Route>
       ) : (
