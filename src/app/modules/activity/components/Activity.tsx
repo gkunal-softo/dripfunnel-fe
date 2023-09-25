@@ -4,7 +4,6 @@ import {Form, Table} from 'react-bootstrap'
 import '../styles/_activity.scss'
 import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 // @ts-ignore
-import 'rc-slider/assets/index.css'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {RangeSlider} from '../../wizards/components/RangeSlider'
 import {getUserActivity} from '../core/_requests'

@@ -2,7 +2,6 @@ import {useIntl} from 'react-intl'
 import '../styles/_activity.scss'
 import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 // @ts-ignore
-import 'rc-slider/assets/index.css'
 import {ActivityCard} from './ActivityCard'
 import {useEffect, useState} from 'react'
 import {getUserActivityLogs} from '../core/_requests'
@@ -12,7 +11,6 @@ export function ActivityLog() {
   const {formatMessage} = useIntl()
   const [page, setPage] = useState(1)
 
-  // const recentActivities = [{activityType: 'profile',name:'Nikita',campaign:'ahdjhdjhkjahfkh'}, {activityType: 'request',name:'Nikita',campaign:'ahdjhdjhkjahfkh'},{activityType: 'request',name:'Nikita',campaign:'ahdjhdjhkjahfkh'}]
   const [recentActivities, setRecentActivities] = useState([])
 
   const getActivityLogs = async () => {
