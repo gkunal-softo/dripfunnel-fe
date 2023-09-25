@@ -6,35 +6,35 @@ import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 // @ts-ignore
 import 'rc-slider/assets/index.css'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
-import { RangeSlider } from '../../wizards/components/RangeSlider'
-import { getUserActivity } from '../core/_requests'
+import {RangeSlider} from '../../wizards/components/RangeSlider'
+import {getUserActivity} from '../core/_requests'
 
 export function Activity() {
   const {formatMessage} = useIntl()
-  const [difference,setDifference] = useState(5)
-  const [activityControl,setActivityControl] = useState([])
+  const [difference, setDifference] = useState(5)
+  const [activityControl, setActivityControl] = useState([])
   const perdaylimit = 40
   const rangeArr = [
     {rangeId: 5, range: '5'},
     {rangeId: 10, range: '10'},
   ]
-  const defaultValue = [0,5];
+  const defaultValue = [0, 5]
   const handleOnChangeRange = (rangeValue: any) => {
     setDifference(rangeValue)
   }
 
-  const getActivity = async ()=>{
+  const getActivity = async () => {
     const {
       data: {data: data, success},
-    } = await getUserActivity();
-    if(success){
+    } = await getUserActivity()
+    if (success) {
       setActivityControl(data)
     }
   }
-  
-  useEffect(()=>{
+
+  useEffect(() => {
     getActivity()
-  },[])
+  }, [])
 
   return (
     <>
@@ -78,35 +78,55 @@ export function Activity() {
                     <tr className='table-tbody-row'>
                       <td>{formatMessage({id: 'Profile Views'})}</td>
                       <td className='w-50 pt-5'>
-                        <RangeSlider initialValue={defaultValue} difference={difference} perDayLimit={perdaylimit}/>
+                        <RangeSlider
+                          initialValue={defaultValue}
+                          difference={difference}
+                          perDayLimit={perdaylimit}
+                        />
                       </td>
                       <td>75</td>
                     </tr>
                     <tr className='table-tbody-row'>
                       <td>{formatMessage({id: 'Post Likes'})}</td>
                       <td className='w-50 pt-5'>
-                      <RangeSlider initialValue={defaultValue} difference={difference} perDayLimit={perdaylimit}/>
+                        <RangeSlider
+                          initialValue={defaultValue}
+                          difference={difference}
+                          perDayLimit={perdaylimit}
+                        />
                       </td>
                       <td>75</td>
                     </tr>
                     <tr className='table-tbody-row'>
                       <td>{formatMessage({id: 'Post Comments'})}</td>
                       <td className='w-50 pt-5'>
-                      <RangeSlider initialValue={defaultValue} difference={difference} perDayLimit={perdaylimit}/>
+                        <RangeSlider
+                          initialValue={defaultValue}
+                          difference={difference}
+                          perDayLimit={perdaylimit}
+                        />
                       </td>
                       <td>75</td>
                     </tr>
                     <tr className='table-tbody-row'>
                       <td>{formatMessage({id: 'Messages'})}</td>
                       <td className='w-50 pt-5'>
-                      <RangeSlider initialValue={defaultValue} difference={difference} perDayLimit={perdaylimit}/>
+                        <RangeSlider
+                          initialValue={defaultValue}
+                          difference={difference}
+                          perDayLimit={perdaylimit}
+                        />
                       </td>
                       <td>75</td>
                     </tr>
                     <tr className='table-tbody-row'>
                       <td>{formatMessage({id: 'Endorsements'})}</td>
                       <td className='w-50 pt-5'>
-                      <RangeSlider initialValue={defaultValue} difference={difference} perDayLimit={perdaylimit}/>
+                        <RangeSlider
+                          initialValue={defaultValue}
+                          difference={difference}
+                          perDayLimit={perdaylimit}
+                        />
                       </td>
                       <td>75</td>
                     </tr>

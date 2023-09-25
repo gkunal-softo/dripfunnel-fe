@@ -12,7 +12,6 @@ import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
 import {ActivityLog} from '../modules/activity/components/ActivityLog'
 
-
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
 const PrivateRoutes = () => {
   const {currentUser, newTeam, teamId} = useAuth()

@@ -30,7 +30,7 @@ const SidebarMenuMain = () => {
         title={intl.formatMessage({id: 'Activity Control'})}
         fontIcon='bi-layers'
       />
-       <SidebarMenuItem
+      <SidebarMenuItem
         to='/activity-log'
         icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
         activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
