@@ -10,6 +10,8 @@ import {ToolbarWrapper} from '../../_metronic/layout/components/toolbar'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
 import {ActivityLog} from '../modules/activity/components/ActivityLog'
+import {Template} from '../modules/template/components/Template'
+import TreeDiagram from '../modules/template/components/TreeStructure'
 
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
 const PrivateRoutes = () => {
@@ -37,7 +39,8 @@ const PrivateRoutes = () => {
           />
           <Route path='activity-control' element={<Activity />} />
           <Route path='activity-log' element={<ActivityLog />} />
-
+          <Route path='template' element={<Template />} />
+          <Route path='tree' element={<TreeDiagram/>} />
           <Route path='*' element={<ErrorsPage />} />
         </Route>
       ) : (
