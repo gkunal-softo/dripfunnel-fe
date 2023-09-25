@@ -30,7 +30,7 @@ const TreeStructure = ({node}: any) => {
                 <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
                   {' '}
                   <img
-                    className='me-1'
+                    className='me-1 cursor-pointer'
                     src={toAbsoluteUrl('media/icons/investor/threeDots.svg')}
                     alt=''
                   ></img>
@@ -55,13 +55,13 @@ const TreeStructure = ({node}: any) => {
                   data-kt-menu-trigger='click'
                   data-kt-menu-placement='bottom-end'
                   data-kt-menu-flip='top-end'
-                  className='add-end-span'
+                  className='add-end-span cursor-pointer'
                 >
                   Add
                 </button>
                 <AddEndNodeDropdown/>
             </div>
-            <button className='remove-add-span'>Remove</button>
+            <button className='remove-add-span cursor-pointer'>Remove</button>
           </div>
         )}
       </div>

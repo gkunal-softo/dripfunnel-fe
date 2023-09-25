@@ -21,7 +21,7 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
             {formatMessage({id: 'DripFunnel'})}
           </p>
           <img
-            className='delete-icon'
+            className='delete-icon cursor-pointer'
             src={toAbsoluteUrl('media/icons/investor/delete.svg')}
             alt='delete'
             height='20px'
@@ -33,7 +33,7 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
               <h5 className='card-title px-2'>{btnText}</h5>
 
               <button className='btn btn-outline p-3 text-center ms-2'>
-                <div className='d-flex justify-space-between' onClick={()=>navigate('/tree')}>
+                <div className='d-flex justify-space-between cursor-pointer' onClick={()=>navigate('/tree')}>
                   <img
                     src={toAbsoluteUrl('media/icons/duotune/general/pencil.svg')}
                     alt='delete'
