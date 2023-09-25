@@ -1,8 +1,10 @@
 import React from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {Link, useNavigate} from 'react-router-dom'
 
 export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnailImg: string}) {
+  const navigate = useNavigate()
   return (
     <>
       <div className='Template-Card-Wrapper mt-5'>
@@ -12,7 +14,7 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
           </p>
           <p
             className='img-title text-light p-2 rounded'
-            style={{backgroundColor: 'rgb(99 122 137)'}}
+            style={{backgroundColor: '#ff8f55'}}
           >
             DripFunnel
           </p>
@@ -29,7 +31,7 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
               <h5 className='card-title px-2'>{btnText}</h5>
 
               <button className='btn btn-outline p-3 text-center ms-2'>
-                <div className='d-flex justify-space-between'>
+                <div className='d-flex justify-space-between' onClick={()=>navigate('/tree')}>
                   <img
                     src={toAbsoluteUrl('media/icons/duotune/general/pencil.svg')}
                     alt='delete'
@@ -44,12 +46,6 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
             <div className='d-flex justify-content-start fw-light'>
               Saved on :<span className='ms-1'>July 23, 2023</span>
             </div>
-            <a
-              href='example.com'
-              className='d-flex justify-content-start ms-0 mt-2 link-dark fw-lighter view-template-btn'
-            >
-              Preview
-            </a>
           </div>
         </div>
       </div>

@@ -67,3 +67,127 @@
         padding: 5px;
     }
 }
+
+.node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 4px;
+    padding: 4px;
+  }
+  
+   
+  
+  .node-value { 
+    font-weight: bold;
+    border: 1px solid transparent;
+    padding: 5px;
+    width: 10rem;
+    align-items: center;
+    text-align: center;
+    margin: 3rem 2.5rem 0 2.5rem;
+    border-radius: 0 0.625rem 0 0.625rem;
+    background-color: #ff8f55;
+  }
+  
+   
+  
+  .node-children {
+    display: flex;
+  justify-content: space-between; 
+  }
+  
+  .binary-tree {
+    display: flex;
+    justify-content: center;
+  }
+  .node-container {
+    text-align: -webkit-center;
+}
+.vertical-line {
+    margin-top: 8px;
+    width: 1px; 
+    height: 3rem; 
+    background-color: #000;
+}
+  .horizontal-line{
+    width: 50%; 
+    height: 1px; 
+    background-color: #000;
+    position: relative;
+  }
+  .horizontal-line::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    height: 3rem;
+    background-color: #000; 
+  }
+  .horizontal-line::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px; 
+    height: 3rem;
+    background-color: #000; 
+  }
+  .card-option-wrapper {
+    position: relative;
+
+    .card-option {
+      height: 32px;
+    //   background-color: #f5f8fa;
+    //   min-width: 32px;
+    //   max-width: 32px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+  }
+  .option-padding{
+    color: #585960;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 18px;
+    padding: 8px 16px;
+    transition: all .3s ease;
+  }
+  .tree-node-dropdown {
+    // position: absolute;
+    // top: 100%; /* Position it below the parent div */
+    // left: 0; /* Align it with the left edge of the parent div */
+    // z-index: 1; /* Ensure it's above other content */
+    // /* Additional styling as needed */
+
+    box-shadow: 0 1px 4px rgba(0,0,0,.1)!important;
+    overflow: hidden;
+    position: absolute;
+    width: 130px;
+    z-index:1;
+  }
+  .node-end-add{
+    font-weight: bold;
+    width: 10rem;
+    align-items: center;
+    text-align: center;
+    margin: 8px 2.5rem 0 2.5rem;
+  }
+  .add-end-span{
+    border: 1px dashed #ff8f55;
+    border-radius: 0 0 0 0.625rem;
+    padding: 5px;
+
+  }
+  .remove-add-span{
+    border: 1px dashed #ff8f55;
+    border-left: none;
+    border-radius: 0 0.625rem 0 0;
+    padding:5px;
+  }
+  
+  
