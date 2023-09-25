@@ -10,6 +10,8 @@ import {useAuth} from '../modules/auth'
 import {ToolbarWrapper} from '../../_metronic/layout/components/toolbar'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
+import {Template} from '../modules/template/components/Template'
+import TreeDiagram from '../modules/template/components/TreeStructure'
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
 const PrivateRoutes = () => {
   const {currentUser, newTeam, teamId} = useAuth()
@@ -34,8 +36,12 @@ const PrivateRoutes = () => {
               </SuspensedView>
             }
           />
+
+          <Route path='template' element={<Template />} />
+
           <Route path='activity' element={<Activity />} />
 
+          <Route path='tree' element={<TreeDiagram/>} />
           <Route path='*' element={<ErrorsPage />} />
         </Route>
       ) : (

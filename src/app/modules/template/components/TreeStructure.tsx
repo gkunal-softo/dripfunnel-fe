@@ -1,0 +1,112 @@
+import React, {useState} from 'react'
+import '../styles/_template.scss'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import OutsideClickHandler from 'react-outside-click-handler'
+import {TreeNodeDropdown} from './TreeNodeDropdown'
+import {AddEndNodeDropdown} from './AddEndNodeDropdown'
+
+const TreeStructure = ({node}: any) => {
+  if (!node) {
+    return null
+  }
+  
+
+  //useStates
+  const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
+  return (
+    <>
+      <div className='node'>
+        <div className='node-container'>
+          <div className='node-value d-flex justify-content-between'>
+            <img
+              className='ms-1'
+              width='18px'
+              height='18px'
+              src={toAbsoluteUrl('media/icons/duotune/general/eye.png')}
+            />
+            {node.value}
+            <div className='card-option-wrapper'>
+              <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
+                <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
+                  {' '}
+                  <img
+                    className='me-1 cursor-pointer'
+                    src={toAbsoluteUrl('media/icons/investor/threeDots.svg')}
+                    alt=''
+                  ></img>
+                </div>{' '}
+                <TreeNodeDropdown isOpenTreeNode={isOpenTreeNode} />
+              </OutsideClickHandler>
+            </div>
+          </div>
+            <div className='vertical-line'></div>
+        </div>
+        {node.left !== null && node.right !== null ? <div className='horizontal-line'></div> : null}
+        {node.left !== null && node.right !== null ? (
+          <div className='node-children'>
+            <TreeStructure node={node.left} />
+            <TreeStructure node={node.right} />
+          </div>
+        ) : (
+          <div className='node-end-add d-flex justify-content-center'>
+            <div className='card-option-wrapper'>
+              <button
+              id="addButtonDropdown"
+                  data-kt-menu-trigger='click'
+                  data-kt-menu-placement='bottom-end'
+                  data-kt-menu-flip='top-end'
+                  className='add-end-span cursor-pointer'
+                >
+                  Add
+                </button>
+                <AddEndNodeDropdown/>
+            </div>
+            <button className='remove-add-span cursor-pointer'>Remove</button>
+          </div>
+        )}
+      </div>
+    </>
+  )
+}
+const BinaryTree = ({tree}: any) => {
+  return (
+    <div className='binary-tree'>
+      <TreeStructure node={tree} />
+    </div>
+  )
+}
+
+const TreeDiagram = () => {
+  const treeData = {
+    value: 'A',
+    left: {
+      value: 'B',
+      left: {
+        value: 'D',
+        left: null,
+        right: null,
+      },
+      right: {
+        value: 'E',
+        left: null,
+        right: null,
+      },
+    },
+    right: {
+      value: 'C',
+      left: {
+        value: 'F',
+        left: null,
+        right: null,
+      },
+      right: {
+        value: 'G',
+        left: null,
+        right: null,
+      },
+    },
+  }
+  return <BinaryTree tree={treeData} />
+}
+
+export default TreeDiagram
