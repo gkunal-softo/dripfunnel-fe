@@ -66,7 +66,7 @@ export function User({
       setLoading(true)
       let {
         data: {success, errors},
-      } = await updateProfileInfo({...values, country: parseInt(values.country)})
+      } = await updateProfileInfo({...values, countryId: parseInt(values.country)})
 
       if (success) {
         const {
