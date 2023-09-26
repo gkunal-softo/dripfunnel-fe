@@ -19,3 +19,9 @@
 .header_bg_color {
   background-color: var(--gray-color) !important;
 }
+
+#sidebar-logout {
+  &:hover {
+    background-color: var(--orange-color) !important;
+  }
+}

@@ -14,6 +14,7 @@ import {Template} from '../modules/template/components/Template'
 import TreeDiagram from '../modules/template/components/TreeStructure'
 
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
+import { AllCampaignList } from '../modules/campaign/components/AllCampaignList'
 const PrivateRoutes = () => {
   const {currentUser, newTeam, teamId} = useAuth()
   const [ready, setReady] = useState(false)
@@ -29,6 +30,7 @@ const PrivateRoutes = () => {
       {newTeam ?? teamId ? (
         <Route element={<MasterLayout />}>
           <Route index element={<Navigate to='/campaigns' />} />
+          <Route path='campaigns' element={<AllCampaignList />} />
           <Route
             path='settings'
             element={

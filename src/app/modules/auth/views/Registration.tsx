@@ -214,32 +214,31 @@ export function Registration() {
 
               {errorsArray?.map((error: string) => <CustomToast status={error} />)}
 
-              <div className='d-md-flex flex-md-row d-flex flex-column'>
-                <TextInput
-                  fieldType={'text'}
-                  label={formatMessage({id: 'First Name'})}
-                  fieldName={'firstname'}
-                  formik={formik}
-                  placeholder=''
-                  margin={'me-md-4'}
-                  toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
-                  isWidthNotRequired={true}
-                  isDisabled={isInvited}
-                  isStarRequired={true}
-                />
-
-                <TextInput
-                  fieldType={'text'}
-                  label={formatMessage({id: 'Last Name'})}
-                  fieldName={'lastname'}
-                  formik={formik}
-                  placeholder=''
-                  toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
-                  isWidthNotRequired={true}
-                  margin={'me-0'}
-                  isDisabled={isInvited}
-                  isStarRequired={true}
-                />
+              <div className='row d-md-flex justify-content-between'>
+                <div className='col-md-6 ps1'>
+                  <TextInput
+                    fieldType={'text'}
+                    label={formatMessage({id: 'First Name'})}
+                    fieldName={'firstname'}
+                    formik={formik}
+                    placeholder=''
+                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
+                    isDisabled={isInvited}
+                    isStarRequired={true}
+                  />
+                </div>
+                <div className='col-md-6'>
+                  <TextInput
+                    fieldType={'text'}
+                    label={formatMessage({id: 'Last Name'})}
+                    fieldName={'lastname'}
+                    formik={formik}
+                    placeholder=''
+                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
+                    isDisabled={isInvited}
+                    isStarRequired={true}
+                  />
+                </div>
               </div>
 
               {/* begin::Form group */}
@@ -273,8 +272,8 @@ export function Registration() {
                 formik={formik}
                 linkText1={formatMessage({id: 'Terms of use'})}
                 linkText2={formatMessage({id: 'Privacy Policy'})}
-                slug1={'/terms-of-use'}
-                slug2={'/privacy-policy'}
+                slug1={'https://www.dripfunnel.com/termsofservice.html'}
+                slug2={'https://www.dripfunnel.com/privacypolicy.html'}
                 customText={formatMessage({id: 'I Agree'})}
                 placeholder=''
                 fieldType={'checkbox'}

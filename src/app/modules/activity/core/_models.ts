@@ -1,3 +1,6 @@
+import { Campaign } from "../../campaign/core/_models"
+import { Lead } from "../../leads/core/_models"
+
 export type Activity = {
   userActivityId: number
   type: string
@@ -5,13 +8,5 @@ export type Activity = {
   campaign: Campaign
 }
 
-export type Lead = {
-  leadId: number
-  firstName: string
-  lastName: string
-}
 
-export type Campaign = {
-  campaignId: number
-  name: string
-}
+

@@ -18,7 +18,6 @@ const initialValues = {
   firstname: '',
   lastname: '',
   email: '',
-  designation: '',
   roles: '',
 }
 
@@ -100,8 +99,7 @@ const UserModal = ({
           firstName: values.firstname,
           lastName: values.lastname,
           email: values.email,
-          designation: values.designation,
-          roles: [values.roles],
+          role: values.roles,
         }
 
         const {
@@ -123,18 +121,15 @@ const UserModal = ({
       console.log(err)
     }
   }
-
   if (flag) {
     initialValues.firstname = userDetails?.firstName
     initialValues.lastname = userDetails?.lastName
     initialValues.email = userDetails?.email
-    initialValues.designation = userDetails?.designation
-    initialValues.roles = userDetails?.userRoles[0].roleId
+    initialValues.roles = userDetails?.role
   } else {
     initialValues.firstname = ''
     initialValues.lastname = ''
     initialValues.email = ''
-    initialValues.designation = ''
     initialValues.roles = ''
   }
   return (

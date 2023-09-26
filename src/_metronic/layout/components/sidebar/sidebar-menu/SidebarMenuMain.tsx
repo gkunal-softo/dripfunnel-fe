@@ -48,7 +48,7 @@ const SidebarMenuMain = () => {
         to='/settings'
         icon='/media/icons/sidebar/SettingIcon.svg'
         activeIcon='/media/icons/sidebar/SettingActiveIcon.svg'
-        title={intl.formatMessage({id: 'Profile'})}
+        title={intl.formatMessage({id: 'Settings'})}
         fontIcon='bi-layers'
       />
     </>
