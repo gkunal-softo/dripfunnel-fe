@@ -66,7 +66,7 @@ export const CampaignListTableHead = () => {
           {tableBodyRow.map((item) => (
             <>
               <CampaignListTableBody
-                campaignId={item.campaignId}
+                key={item.campaignId}
                 name={item.name}
                 progressPercent={item.progress}
                 listOfLeads={item.leadsList}
