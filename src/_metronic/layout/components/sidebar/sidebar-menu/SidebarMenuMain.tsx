@@ -19,15 +19,22 @@ const SidebarMenuMain = () => {
         to='/template'
         icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
         activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
-        title={intl.formatMessage({id: 'Template'})}
+        title={intl.formatMessage({id: 'Workflows'})}
         fontIcon='bi-layers'
       />
 
       <SidebarMenuItem
-        to='/activity'
+        to='/activity-control'
         icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
         activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
-        title={intl.formatMessage({id: 'Activity'})}
+        title={intl.formatMessage({id: 'Activity Control'})}
+        fontIcon='bi-layers'
+      />
+      <SidebarMenuItem
+        to='/activity-log'
+        icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
+        activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
+        title={intl.formatMessage({id: 'Activity Log'})}
         fontIcon='bi-layers'
       />
       <SidebarMenuItem
