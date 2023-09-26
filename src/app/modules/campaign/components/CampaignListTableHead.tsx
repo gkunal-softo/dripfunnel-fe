@@ -6,6 +6,7 @@ export const CampaignListTableHead = () => {
   const {formatMessage} = useIntl()
   const tableBodyRow = [
     {
+      campaignId: '0',
       name: 'Inmail New zeland',
       progress: '70',
       leadsList: '1',
@@ -15,6 +16,7 @@ export const CampaignListTableHead = () => {
       createdAt: 'Sep 19, 2023',
     },
     {
+      campaignId: '1',
       name: 'New Campaign',
       progress: '30',
       leadsList: '1',
@@ -24,6 +26,7 @@ export const CampaignListTableHead = () => {
       createdAt: 'Sep 17, 2023',
     },
     {
+      campaignId: '2',
       name: 'New Sequence Campaign',
       progress: '48',
       leadsList: '1',
@@ -33,6 +36,7 @@ export const CampaignListTableHead = () => {
       createdAt: 'Sep 07, 2023',
     },
     {
+      campaignId: '3',
       name: 'text',
       progress: '95',
       leadsList: '4',
@@ -59,9 +63,10 @@ export const CampaignListTableHead = () => {
             </tr>
           </thead>
           <div className='mt-5'></div>
-          {tableBodyRow.map((item, index) => (
+          {tableBodyRow.map((item) => (
             <>
               <CampaignListTableBody
+                campaignId={item.campaignId}
                 name={item.name}
                 progressPercent={item.progress}
                 listOfLeads={item.leadsList}

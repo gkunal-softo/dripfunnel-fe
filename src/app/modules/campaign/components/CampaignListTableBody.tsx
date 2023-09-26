@@ -3,6 +3,7 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 
 export const CampaignListTableBody = ({
+  campaignId,
   name,
   progressPercent,
   listOfLeads,
@@ -11,6 +12,7 @@ export const CampaignListTableBody = ({
   replyRate,
   createdAtDate,
 }: {
+  campaignId: string
   name: string
   progressPercent: string
   listOfLeads: string
@@ -27,7 +29,7 @@ export const CampaignListTableBody = ({
   }
   return (
     <>
-      <tbody>
+      <tbody key={campaignId}>
         <tr className='bg-white'>
           <td>
             <div className='d-flex justify-content-md-start'>
