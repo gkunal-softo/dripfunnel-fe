@@ -1493,5 +1493,10 @@
   "Post Comments": "Post Comments",
   "Messages": "Messages",
   "Endorsements": "Endorsements",
-  "DripFunnel": "DripFunnel"
+  "DripFunnel": "DripFunnel",
+  "Headline":"Headline",
+  "Emails":"Emails",
+  "Location":"Location",
+  "Last action":"Last action",
+  "Leads":"Leads"
 }
