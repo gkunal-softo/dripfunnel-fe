@@ -1,6 +1,7 @@
 import {FaEye} from 'react-icons/fa'
 import {FaUser} from 'react-icons/fa'
 import {Activity} from '../core/_models'
+import { useIntl } from 'react-intl'
 
 export const ActivityCard = ({
   activity,
@@ -11,6 +12,7 @@ export const ActivityCard = ({
   index: number
   length: number
 }) => {
+  const {formatMessage} = useIntl()
   return (
     <>
       {(() => {
@@ -36,11 +38,10 @@ export const ActivityCard = ({
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        {/* <p>{}</p> */}
                         <p className='fs-6 fw-semibold m-0'>
-                          Viewed profile of{' '}
-                          <span className='text-info'>{activity?.lead.firstName}</span> in{' '}
-                          <span className='text-info'>{activity?.campaign.name}</span> campaign
+                        {formatMessage({id: ' Viewed profile of '})}
+                          <span className='text-info'>{activity?.lead.firstName}</span> {formatMessage({id: ' in'})}
+                          <span className='text-info'>{activity?.campaign.name}</span> {formatMessage({id: ' campaign'})}
                         </p>
                       </div>
                     </div>
@@ -71,9 +72,9 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0'>
-                          Viewed profile of{' '}
-                          <span className='text-info'>{activity?.lead.firstName}</span> in{' '}
-                          <span className='text-info'>{activity?.campaign.name}</span> campaign
+                        {formatMessage({id: ' Viewed profile of '})}
+                          <span className='text-info'>{activity?.lead.firstName}</span> {formatMessage({id: ' in'})}
+                          <span className='text-info'>{activity?.campaign.name}</span> {formatMessage({id: ' campaign'})}
                         </p>
                       </div>
                     </div>
@@ -104,9 +105,9 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0'>
-                          Viewed profile of{' '}
-                          <span className='text-info'>{activity?.lead.firstName}</span> in{' '}
-                          <span className='text-info'>{activity?.campaign.name}</span> campaign
+                        {formatMessage({id: ' Viewed profile of '})}
+                          <span className='text-info'>{activity?.lead.firstName}</span> {formatMessage({id: ' in'})}
+                          <span className='text-info'>{activity?.campaign.name}</span> {formatMessage({id: ' campaign'})}
                         </p>
                       </div>
                     </div>

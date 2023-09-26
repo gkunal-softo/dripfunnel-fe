@@ -17,7 +17,7 @@ export function Activity() {
     {rangeId: 5, range: '5'},
     {rangeId: 10, range: '10'},
   ]
-  const defaultValue = [0, 5]
+  const defaultValue = [10, 15]
   const handleOnChangeRange = (rangeValue: any) => {
     setDifference(rangeValue)
   }
