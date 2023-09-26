@@ -14,7 +14,7 @@ import {Template} from '../modules/template/components/Template'
 import TreeDiagram from '../modules/template/components/TreeStructure'
 
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
-import { AllCampaignList } from '../modules/campaign/components/AllCampaignList'
+import {AllCampaignList} from '../modules/campaign/components/AllCampaignList'
 const PrivateRoutes = () => {
   const {currentUser, newTeam, teamId} = useAuth()
   const [ready, setReady] = useState(false)

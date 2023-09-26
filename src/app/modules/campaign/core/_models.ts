@@ -1,5 +1,4 @@
 export type Campaign = {
-    campaignId: number
-    name: string
-  }
-  
+  campaignId: number
+  name: string
+}

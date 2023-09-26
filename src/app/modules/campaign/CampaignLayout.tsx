@@ -1,8 +1,6 @@
 import React from 'react'
-import { Layout } from '../widgets/components/General/Layout'
+import {Layout} from '../widgets/components/General/Layout'
 
 export const CampaignLayout = () => {
-  return (
-    <Layout/>
-  )
+  return <Layout />
 }
