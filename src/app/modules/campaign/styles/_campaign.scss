@@ -1,0 +1,184 @@
+.search-container {
+    input[type='search']:focus {
+        outline: none;
+    }
+}
+
+.search-icon {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+}
+
+.create-campaign-btn {
+    background-color: #ff8f55;
+}
+
+.campaigns-table tbody tr td {
+    padding-left: 12px;
+    padding-right: 14px;
+}
+
+.campaigns-table thead tr th {
+    padding-left: 12px;
+    padding-right: 14px;
+}
+
+.campaigns-table tbody tr td:first-child {
+    padding-left: 16px;
+    padding-right: 12px;
+    min-width: 270px;
+    border-radius: 10px 0 0 10px;
+}
+
+.campaigns-table thead tr th:first-child {
+    padding-left: 16px;
+    padding-right: 12px;
+    min-width: 270px;
+    border-radius: 0 0 0 10px;
+}
+
+.campaigns-table thead .table-head-text {
+    color: #b288d3;
+}
+
+.campaigns-table thead tr th:nth-child(2) {
+    width: 20%;
+}
+
+.campaigns-table thead tr th:nth-child(3) {
+    width: 20%;
+}
+
+.campaigns-table thead tr th:nth-child(4) {
+    width: 20%;
+}
+
+.campaigns-table thead tr th:nth-child(5) {
+    width: 20%;
+}
+
+.campaigns-table thead tr th:nth-child(6) {
+    width: 30%;
+}
+
+.campaigns-table thead tr th:nth-child(7) {
+    width: 30%;
+}
+
+.campaigns-table thead tr th:last-child {
+    padding-left: 16px;
+    padding-right: 12px;
+    border-radius: 0 0 10px 0;
+}
+
+.campaigns-table tbody tr {
+    margin: 15px 5px;
+}
+
+.campaigns-table tbody tr td:last-child {
+    padding-left: 16px;
+    padding-right: 12px;
+    border-radius: 0 10px 10px 0;
+}
+
+.campaigns-table tbody tr td:nth-child(2) {
+    width: 20%;
+}
+
+.campaigns-table tbody tr td:nth-child(3) {
+    width: 20%;
+}
+
+.campaigns-table tbody tr td:nth-child(4) {
+    width: 20%;
+}
+
+.campaigns-table tbody tr td:nth-child(5) {
+    width: 20%;
+}
+
+.campaigns-table tbody tr td:nth-child(6) {
+    width: 30%;
+}
+
+.campaigns-table tbody tr td:nth-child(7) {
+    width: 30%;
+}
+
+.campaigns-table tbody .progress .progress-bar {
+    background-color: yellowgreen;
+}
+
+.campaigns-table tbody .table-body-dynamic-text {
+    color: #b288d3;
+}
+
+.campaigns-table tbody .table-body-fix-text {
+    color: #d6d6d6;
+}
+
+.campaigns-table tbody .progress-bar-text {
+    color: yellowgreen;
+    font-size: 12px;
+}
+
+.top-bar {
+    border-radius: 10px 10px 0 0;
+}
+.toggle-button {
+    width: 48px;
+    height: 29px;
+    background-color: #e3e8ef;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border-radius: 4px;
+}
+
+.toggle-button.active {
+    background-color: #e3e8ef;
+}
+
+.slider {
+    width: 20px;
+    height: 21px;
+    background-color: #8ac44c;
+    margin: 0 3px 0 3px;
+    transition: transform 0.3s ease;
+    border-radius: 4px;
+}
+
+.toggle-button.active .slider {
+    transform: translateX(20px);
+}
+
+.toggle-button.not-active .slider {
+    background-color: #a06cc9;
+}
+
+.progress-vertical {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+
+    .progress {
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        margin-right: 1rem;
+
+        &:last-child {
+            margin-right: 0;
+        }
+
+        .progress-bar {
+            width: 8px;
+        }
+    }
+}
+
+.active-text {
+    width: max-content;
+}
