@@ -78,7 +78,7 @@ export const AddAccountsPage = () => {
                   </thead>
 
                   {teamList.map((user) => (
-                    <tbody className='font-size-13 font-weight-400'>
+                    <tbody className='font-size-13 font-weight-400' key={user?.id}>
                       <>
                         <tr>
                           <td className='p-0 m-0'>
