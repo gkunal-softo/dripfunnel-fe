@@ -39,9 +39,7 @@ export const CampaignListTableBody = ({
               />
               <div>
                 {' '}
-                <p className='table-body-dynamic-text'>
-                  {name}
-                </p>
+                <p className='table-body-dynamic-text'>{name}</p>
                 <div className='col-md-10 h-6px progress  w-90'>
                   <div
                     className='progress-bar'
@@ -61,13 +59,9 @@ export const CampaignListTableBody = ({
                 className='mt-n4 me-2'
                 src={toAbsoluteUrl('media/icons/investor/hamburger.svg')}
               />
-              <p className='fw-bold table-body-dynamic-text'>
-                {listOfLeads}
-              </p>
+              <p className='fw-bold table-body-dynamic-text'>{listOfLeads}</p>
             </div>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'Lists of leads'})}
-            </p>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Lists of leads'})}</p>
           </td>
           <td>
             <div className='d-flex justify-content-md-start'>
@@ -77,31 +71,21 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text'>
-                {allLeads}
-              </p>
+              <p className='fw-bold table-body-dynamic-text'>{allLeads}</p>
             </div>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'All leads'})}
-            </p>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
           </td>
           <td>
             <p className='fw-bold'>{acceptanceRate}%</p>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'Acceptance rate'})}
-            </p>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Acceptance rate'})}</p>
           </td>
           <td>
             <p className='fw-bold'>{replyRate}%</p>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'Reply rate'})}
-            </p>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Reply rate'})}</p>
           </td>
           <td>
             <p className='table-body-fix-text'>{createdAtDate}</p>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'Created'})}
-            </p>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
           </td>
           <td>
             <div className='d-flex justify-content-md-start'>

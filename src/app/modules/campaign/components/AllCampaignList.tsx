@@ -13,9 +13,7 @@ export const AllCampaignList = () => {
           <h4 className='mb-4'> {formatMessage({id: 'Campaigns'})}</h4>
         </div>
         <div>
-          <button
-            className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
-          >
+          <button className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'>
             {formatMessage({id: 'New campaign'})}
           </button>
         </div>
