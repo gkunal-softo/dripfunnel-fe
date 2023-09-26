@@ -20,7 +20,8 @@ const LeadData: any[] = [
   },
   {
     name: 'udit',
-    haedline: 'I am peter graffin would you like to have tea?? I am peter graffin would you like to have tea?? I am peter graffin would you like to have tea?? I am peter graffin would you like to have tea?? ',
+    haedline:
+      'I am peter graffin would you like to have tea?? I am peter graffin would you like to have tea?? I am peter graffin would you like to have tea?? I am peter graffin would you like to have tea?? ',
     email: 'uditrajputsls@gmail.com',
     location: 'ukanda',
     lastAction: 'No activity yet',
@@ -75,7 +76,7 @@ const LeadTable = () => {
                             </Tooltip>
                           }
                         >
-                          <span className='font-color customTruncate' >{lead.haedline}</span>
+                          <span className='font-color customTruncate'>{lead.haedline}</span>
                         </OverlayTrigger>
                       </td>
                       <td>

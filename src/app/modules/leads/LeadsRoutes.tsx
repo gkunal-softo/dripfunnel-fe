@@ -6,7 +6,7 @@ const LeadsRoutes = () => {
   return (
     <>
       <Routes>
-        <Route index element={<LeadsHome/>} />
+        <Route index element={<LeadsHome />} />
       </Routes>
     </>
   )
