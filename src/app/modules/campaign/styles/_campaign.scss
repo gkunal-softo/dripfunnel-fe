@@ -8,6 +8,9 @@
   top: 8px;
   left: 12px;
 }
+.create-campaign-btn{
+    background-color: #ff8f55;
+}
 .campaigns-table tbody tr td {
   padding-left: 12px;
   padding-right: 14px;
@@ -28,6 +31,27 @@
   min-width: 270px;
   border-radius: 0 0 0 10px;
 }
+.campaigns-table thead .table-head-text{
+    color:#b288d3;
+}
+.campaigns-table thead tr th:nth-child(2){
+    width: 20%;
+}
+.campaigns-table thead tr th:nth-child(3){
+    width: 20%;
+}
+.campaigns-table thead tr th:nth-child(4){
+    width: 20%;
+}
+.campaigns-table thead tr th:nth-child(5){
+    width: 20%;
+}
+.campaigns-table thead tr th:nth-child(6){
+    width: 30%;
+}
+.campaigns-table thead tr th:nth-child(7){
+    width: 30%;
+}
 .campaigns-table thead tr th:last-child {
   padding-left: 16px;
   padding-right: 12px;
@@ -40,6 +64,37 @@
   padding-left: 16px;
   padding-right: 12px;
   border-radius: 0 10px 10px 0;
+}
+.campaigns-table tbody tr td:nth-child(2) {
+    width:20%;
+  }
+  .campaigns-table tbody tr td:nth-child(3) {
+    width:20%;
+  }
+  .campaigns-table tbody tr td:nth-child(4) {
+    width:20%;
+  }
+  .campaigns-table tbody tr td:nth-child(5) {
+    width:20%;
+  }
+  .campaigns-table tbody tr td:nth-child(6) {
+    width:30%;
+  }
+  .campaigns-table tbody tr td:nth-child(7) {
+    width:30%;
+  }
+.campaigns-table tbody .progress .progress-bar{
+    background-color: yellowgreen;
+}
+.campaigns-table tbody .table-body-dynamic-text{
+    color:#b288d3;
+}
+.campaigns-table tbody .table-body-fix-text{
+    color:#d6d6d6;
+}
+.campaigns-table tbody .progress-bar-text{
+    color: yellowgreen;
+    font-size: 12px;
 }
 .top-bar {
   border-radius: 10px 10px 0 0;

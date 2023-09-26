@@ -48,14 +48,14 @@ export const CampaignListTableHead = () => {
       <div className=' table-responsive'>
         <table className='table table-hover campaigns-table'>
           <thead>
-            <tr className='bg-white p-3' style={{color: '#b288d3'}}>
+            <tr className='bg-white p-3 table-head-text'>
               <th>{formatMessage({id: 'Name'})}</th>
-              <th style={{width: '20%'}}>{formatMessage({id: 'List of leads'})}</th>
-              <th style={{width: '20%'}}>{formatMessage({id: 'All leads'})}</th>
-              <th style={{width: '20%'}}>{formatMessage({id: 'Acceptance rate'})}</th>
-              <th style={{width: '20%'}}>{formatMessage({id: 'Reply rate'})}</th>
-              <th style={{width: '30%'}}>{formatMessage({id: 'Created'})}</th>
-              <th style={{width: '30%'}}>{formatMessage({id: 'Status'})}</th>
+              <th>{formatMessage({id: 'List of leads'})}</th>
+              <th>{formatMessage({id: 'All leads'})}</th>
+              <th>{formatMessage({id: 'Acceptance rate'})}</th>
+              <th>{formatMessage({id: 'Reply rate'})}</th>
+              <th>{formatMessage({id: 'Created'})}</th>
+              <th>{formatMessage({id: 'Status'})}</th>
             </tr>
           </thead>
           <div className='mt-5'></div>

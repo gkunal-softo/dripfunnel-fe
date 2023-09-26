@@ -39,7 +39,7 @@ export const CampaignListTableBody = ({
               />
               <div>
                 {' '}
-                <p className='' style={{color: '#b288d3'}}>
+                <p className='table-body-dynamic-text'>
                   {name}
                 </p>
                 <div className='col-md-10 h-6px progress  w-90'>
@@ -48,29 +48,28 @@ export const CampaignListTableBody = ({
                     role='progressbar'
                     style={{
                       width: `${progressPercent}%`,
-                      backgroundColor: 'yellowgreen',
                     }}
                   ></div>
                 </div>
-                <p style={{color: 'yellowgreen', fontSize: '12px'}}>68</p>
+                <p className='progress-bar-text'>68</p>
               </div>
             </div>
           </td>
-          <td style={{width: '20%'}}>
+          <td>
             <div className='d-flex justify-content-md-start mb-0'>
               <img
                 className='mt-n4 me-2'
                 src={toAbsoluteUrl('media/icons/investor/hamburger.svg')}
               />
-              <p style={{color: '#b288d3'}} className='fw-bold'>
+              <p className='fw-bold table-body-dynamic-text'>
                 {listOfLeads}
               </p>
             </div>
-            <p className='mt-n2' style={{color: '#d6d6d6'}}>
+            <p className='mt-n2 table-body-fix-text'>
               {formatMessage({id: 'Lists of leads'})}
             </p>
           </td>
-          <td style={{width: '20%'}}>
+          <td>
             <div className='d-flex justify-content-md-start'>
               <img
                 className='me-2'
@@ -78,33 +77,33 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p style={{color: '#b288d3'}} className='fw-bold'>
+              <p className='fw-bold table-body-dynamic-text'>
                 {allLeads}
               </p>
             </div>
-            <p className='mt-n2' style={{color: '#d6d6d6'}}>
+            <p className='mt-n2 table-body-fix-text'>
               {formatMessage({id: 'All leads'})}
             </p>
           </td>
-          <td style={{width: '20%'}}>
+          <td>
             <p className='fw-bold'>{acceptanceRate}%</p>
-            <p className='mt-n2' style={{color: '#d6d6d6'}}>
+            <p className='mt-n2 table-body-fix-text'>
               {formatMessage({id: 'Acceptance rate'})}
             </p>
           </td>
-          <td style={{width: '20%'}}>
+          <td>
             <p className='fw-bold'>{replyRate}%</p>
-            <p className='mt-n2' style={{color: '#d6d6d6'}}>
+            <p className='mt-n2 table-body-fix-text'>
               {formatMessage({id: 'Reply rate'})}
             </p>
           </td>
-          <td style={{width: '30%'}}>
-            <p style={{color: '#d6d6d6'}}>{createdAtDate}</p>
-            <p className='mt-n2' style={{color: '#d6d6d6'}}>
+          <td>
+            <p className='table-body-fix-text'>{createdAtDate}</p>
+            <p className='mt-n2 table-body-fix-text'>
               {formatMessage({id: 'Created'})}
             </p>
           </td>
-          <td style={{width: '30%'}}>
+          <td>
             <div className='d-flex justify-content-md-start'>
               <p className='me-5 mt-n2 fw-bold active-text'>
                 {isToggled ? 'Active' : 'Not active'}

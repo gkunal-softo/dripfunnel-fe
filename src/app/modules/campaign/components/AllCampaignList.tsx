@@ -14,8 +14,7 @@ export const AllCampaignList = () => {
         </div>
         <div>
           <button
-            className=' btn height-36 d-flex align-items-center font-size-13 text-white'
-            style={{backgroundColor: '#ff8f55'}}
+            className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
           >
             {formatMessage({id: 'New campaign'})}
           </button>
