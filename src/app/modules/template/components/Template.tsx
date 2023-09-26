@@ -1,4 +1,4 @@
-import React,{useState} from 'react'
+import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
 import '../styles/_template.scss'
 import {TemplateCard} from './TemplateCard'
@@ -21,25 +21,25 @@ export function Template() {
             btnText='Template 1'
             thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
           />
-          </div>
+        </div>
         <div>
           <TemplateCard
             btnText='Template 2'
             thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
           />
-          </div>
+        </div>
         <div>
           <TemplateCard
             btnText='Template 3'
             thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
           />
-          </div>
+        </div>
         <div>
           <TemplateCard
             btnText='Template 4'
             thumbnailImg={toAbsoluteUrl('/media/icons/duotune/arrows/arr075.svg')}
           />
-          </div>
+        </div>
       </div>
     </>
   )

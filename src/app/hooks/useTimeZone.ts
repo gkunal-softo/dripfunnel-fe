@@ -9,10 +9,10 @@ export const useTimeZone = () => {
           .setZone(timeZone)
           .toISO({includeOffset: false, suppressMilliseconds: true})
         if (time_format) {
-          const converted_time = DateTime.fromISO(dateTime).toFormat(time_format)
+          const converted_time = DateTime.fromISO(dateTime!).toFormat(time_format)
           return converted_time
         } else {
-          const converted_time = DateTime.fromISO(dateTime).toLocaleString(DateTime.TIME_SIMPLE)
+          const converted_time = DateTime.fromISO(dateTime!).toLocaleString(DateTime.TIME_SIMPLE)
           return converted_time
         }
       } else {
@@ -30,10 +30,10 @@ export const useTimeZone = () => {
           .setZone(time_zone)
           .toISO({includeOffset: false, suppressMilliseconds: true})
         if (time_format) {
-          const converted_time = DateTime.fromISO(dateTime).toFormat(time_format)
+          const converted_time = DateTime.fromISO(dateTime!).toFormat(time_format)
           return converted_time
         } else {
-          const converted_time = DateTime.fromISO(dateTime).toLocaleString(DateTime.TIME_SIMPLE)
+          const converted_time = DateTime.fromISO(dateTime!).toLocaleString(DateTime.TIME_SIMPLE)
           return converted_time
         }
       } else {

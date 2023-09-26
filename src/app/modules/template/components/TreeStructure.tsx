@@ -10,7 +10,6 @@ const TreeStructure = ({node}: any) => {
   if (!node) {
     return null
   }
-  
 
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -41,7 +40,7 @@ const TreeStructure = ({node}: any) => {
               </OutsideClickHandler>
             </div>
           </div>
-            <div className='vertical-line'></div>
+          <div className='vertical-line'></div>
         </div>
         {node.left !== null && node.right !== null ? <div className='horizontal-line'></div> : null}
         {node.left !== null && node.right !== null ? (
@@ -53,17 +52,19 @@ const TreeStructure = ({node}: any) => {
           <div className='node-end-add d-flex justify-content-center'>
             <div className='card-option-wrapper'>
               <button
-              id="addButtonDropdown"
-                  data-kt-menu-trigger='click'
-                  data-kt-menu-placement='bottom-end'
-                  data-kt-menu-flip='top-end'
-                  className='add-end-span cursor-pointer'
-                >
-                  {formatMessage({id: 'Add'})}
-                </button>
-                <AddEndNodeDropdown/>
+                id='addButtonDropdown'
+                data-kt-menu-trigger='click'
+                data-kt-menu-placement='bottom-end'
+                data-kt-menu-flip='top-end'
+                className='add-end-span cursor-pointer'
+              >
+                {formatMessage({id: 'Add'})}
+              </button>
+              <AddEndNodeDropdown />
             </div>
-            <button className='remove-add-span cursor-pointer'>{formatMessage({id: 'Remove'})}</button>
+            <button className='remove-add-span cursor-pointer'>
+              {formatMessage({id: 'Remove'})}
+            </button>
           </div>
         )}
       </div>
