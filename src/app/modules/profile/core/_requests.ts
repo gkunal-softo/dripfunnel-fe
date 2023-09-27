@@ -22,7 +22,7 @@ const BILLING_DATA = `${API_URL}/billing`
 const BILLING_PORTAL = `${API_URL}/billing/access`
 const PENDING_USERS = `${API_URL}/team/pending-invite`
 const COUNTRY_URL = `${API_URL}/country`
-const TIME_ZONE_URL=`${API_URL}/timezones`
+const TIME_ZONE_URL = `${API_URL}/timezones`
 export const profileData = () => {
   return axios.get(`${GET_PROFILE_DATA}`, {
     validateStatus() {
@@ -310,8 +310,7 @@ export const getCountry = () => {
   return axios.get(COUNTRY_URL)
 }
 
-
 //get timezone
-export const getTimeZone=()=>{
+export const getTimeZone = () => {
   return axios.get(TIME_ZONE_URL)
 }
