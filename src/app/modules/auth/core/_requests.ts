@@ -72,7 +72,7 @@ export function register(
   locale: string,
   dateFormat: string,
   timeFormat: string,
-  timeZone: number | undefined
+  timeZone: number
 ) {
   return axios.post(
     REGISTER_URL,

@@ -21,7 +21,7 @@ export function Registration() {
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [isInvited, setIsInvited] = useState<boolean>(false)
   const navigate = useNavigate()
-  const [timeZoneFromIp, setTimeZoneFromIp] = useState<number>()
+  const [timeZoneFromIp, setTimeZoneFromIp] = useState<number>(0)
   const initialValues = {
     firstname: '',
     lastname: '',
