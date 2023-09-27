@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
 import {acceptInvite, register} from '../core/_requests'
@@ -12,6 +12,7 @@ import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {useNavigate} from 'react-router-dom'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {toast} from 'react-toastify'
+import {getLocation} from '../../onboarding/core/_requests'
 
 export function Registration() {
   const {formatMessage} = useIntl()
@@ -20,7 +21,7 @@ export function Registration() {
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [isInvited, setIsInvited] = useState<boolean>(false)
   const navigate = useNavigate()
-
+  const [timeZoneFromIp, setTimeZoneFromIp] = useState<number>(0)
   const initialValues = {
     firstname: '',
     lastname: '',
@@ -91,6 +92,20 @@ export function Registration() {
   const localStorageUtmCampaign = localStorage.getItem('utm_campaign') || ''
   const localStorageReferral = localStorage.getItem('referral') || ''
 
+  useEffect(() => {
+    const getTimeZone = async () => {
+      try {
+        const {
+          data: {time_zone},
+        } = await getLocation()
+        setTimeZoneFromIp(time_zone.gmt_offset / 3600)
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    getTimeZone()
+  }, [])
+
   const onSubmit = async (
     values: any,
     setSubmitting: (isSubmitting: boolean) => void,
@@ -108,7 +123,11 @@ export function Registration() {
         localStorageUtmSource,
         localStorageUtmMedium,
         localStorageUtmCampaign,
-        localStorageReferral
+        localStorageReferral,
+        'en_US',
+        'MMM DD, YYYY',
+        'hh:mm:ss a',
+        timeZoneFromIp
       )
 
       if (success) {
