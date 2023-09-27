@@ -145,7 +145,6 @@ export function User({
               onClick={handleOpen}
             >
               <DisplayImage imgName={imgName} width='100%' fit='contain' alt='profile' />
-
             </div>
           </div>
 
