@@ -65,3 +65,80 @@ li:before {
   content: url('../../../../_metronic/assets/images/svg/onboarding/green-tick.svg');
   margin-right: 12px;
 }
+.active-button {
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: solid var(--orange-color) !important;
+  height: 50px;
+}
+.inactive-button {
+  font-size: 16px;
+  border: none;
+  padding: 8px 16px;
+  height: 50px;
+}
+
+.font-color {
+  color: var(--orange-color) !important;
+}
+.orange {
+  background-color: var(--orange-color) !important;
+  color: white;
+}
+.price-header {
+  font-size: 27px;
+}
+.price {
+  color: black;
+  font-size: 22px;
+}
+
+.price-text {
+  font-size: 55px;
+}
+.feature {
+  font-size: 16px;
+  color: black;
+}
+.trial-btn {
+  background-color: var(--orange-color) !important;
+  color: white;
+  border-radius: 25px;
+  margin: 0 auto;
+  display: table;
+  font-size: 16px;
+  padding: 15px;
+}
+.trial-btn:hover {
+  color: white;
+}
+.card-list {
+  height: 350px;
+}
+.center-trial-btn {
+  background-color: white;
+  color: black;
+  border-radius: 25px;
+  margin: 0 auto;
+  display: table;
+  font-size: 16px;
+  padding: 15px;
+}
+.main-block {
+  height: 52px;
+}
+.time-period {
+  width: 144px;
+  height: 50px;
+  text-align: center;
+  align-items: center;
+}
+.center-trial-btn:hover {
+  background-color: white !important;
+  color: black;
+}
+.free-trial {
+  font-size: 16px;
+  color: black;
+}
