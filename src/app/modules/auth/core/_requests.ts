@@ -68,7 +68,11 @@ export function register(
   utm_source: string,
   utm_campaign: string,
   utm_medium: string,
-  referral: string
+  referral: string,
+  locale: string,
+  dateFormat: string,
+  timeFormat: string,
+  timeZone: number | undefined
 ) {
   return axios.post(
     REGISTER_URL,
@@ -81,6 +85,10 @@ export function register(
       utm_medium,
       utm_campaign,
       referral,
+      locale,
+      dateFormat,
+      timeFormat,
+      timeZone,
     },
     {
       validateStatus() {
