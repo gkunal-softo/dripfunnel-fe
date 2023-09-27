@@ -100,3 +100,15 @@ export interface CountryModel {
   phone_code: string
   updatedAt: string
 }
+
+export interface TimeZoneCustomType {
+  id: string
+  name: string
+  value: number
+}
+
+export interface TimeZoneType {
+  timezoneId: string
+  title: string
+  gmtDiff: number
+}
