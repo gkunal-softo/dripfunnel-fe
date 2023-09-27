@@ -58,10 +58,10 @@
   font-weight: 400;
   margin-bottom: 10px;
 }
-li {
+.company-container li {
   list-style: none;
 }
-li:before {
+.company-container li:before {
   content: url('../../../../_metronic/assets/images/svg/onboarding/green-tick.svg');
   margin-right: 12px;
 }
@@ -141,4 +141,8 @@ li:before {
 .free-trial {
   font-size: 16px;
   color: black;
+}
+.currency-width{
+  width:150px;
+  height:30px;
 }

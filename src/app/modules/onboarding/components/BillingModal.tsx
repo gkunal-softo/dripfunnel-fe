@@ -7,6 +7,8 @@ import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import {Toaster} from '../../widgets/components/General/Toaster'
+import indianFlag from '../../../../_metronic/assets/images/svg/onboarding/indianFlag.svg'
+// import {americanFlag} from '../../../../_metronic/assets/images/svg/onboarding/american.png'
 import '../styles/onboarding.scss'
 export const BillingModal = ({
   modalShow,
@@ -49,6 +51,11 @@ export const BillingModal = ({
   const [localPlan, setlocalPlan] = useState<any | undefined>('Basic')
   const [localPrice, setlocalPrice] = useState('0')
   const [loading, setLoading] = useState(false)
+  const [selectedCurrency, setSelectedCurrency] = useState('USD')
+
+  const handleCurrencyChange = (event: any) => {
+    setSelectedCurrency(event.target.value)
+  }
   const {formatMessage} = useIntl()
 
   const {setBillingData, setShowBillingModal, setShowBillingAccessModal, setBillingPortalUrl} =
@@ -323,6 +330,25 @@ export const BillingModal = ({
                     <small className='font-color'>Save up to 30%</small>
                   </div>
                 </div>
+              </div>
+              <div className='ms-4 mt-4'>
+                <select
+                  id='currency'
+                  className='currency-width'
+                  value={selectedCurrency}
+                  onChange={handleCurrencyChange}
+                >
+                  <optgroup label='USD'>
+                    <option value='USD'>
+                      <img src={indianFlag} alt='USD' /> USD
+                    </option>
+                  </optgroup>
+                  <optgroup label='INR'>
+                    <option value='INR'>
+                      <img src={indianFlag} alt='INR' /> INR
+                    </option>
+                  </optgroup>
+                </select>
               </div>
             </div>
             <div className='row mt-10'>
