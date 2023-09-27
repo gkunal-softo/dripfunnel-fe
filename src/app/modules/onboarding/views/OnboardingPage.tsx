@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {getLocation} from '../core/_requests'
+import {getLocation, getPlans} from '../core/_requests'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
@@ -15,6 +15,8 @@ export const OnboardingPage = () => {
   const [price, setPrice] = useState('0')
   const {getBillingDetailsAPI} = useGetBillingData()
 
+  const [plans, setPlans] = useState<any>([])
+  const [currencyCode, setCurrencyCode] = useState('INR')
   const {
     setShowBillingModal,
     setBillingData,
@@ -43,7 +45,7 @@ export const OnboardingPage = () => {
         setCurrentState(plan[2])
       }
       if (plan[0] && plan[1] && plan[2]) {
-        const data: any = plans.find((p) => p.title === plan[0])
+        const data: any = plans.find((p: any) => p.title === plan[0])
         if (plan[2] === 'Monthly') {
           plan[1] === 'USD' ? setPrice(data?.priceMonthUSD) : setPrice(data?.priceMonthINR)
         } else {
@@ -106,6 +108,24 @@ export const OnboardingPage = () => {
       console.log(err)
     }
   }
+
+  const getAllPlans = async () => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getPlans(currencyCode)
+      if (success) {
+        setPlans(data)
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    getAllPlans()
+  }, [])
+
   return (
     <div className='company-container'>
       <div className='border border-2 rounded-3 me-10 my-10 p-5'>
