@@ -4,6 +4,7 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
 import {TreeNodeDropdown} from './TreeNodeDropdown'
 import {AddEndNodeDropdown} from './AddEndNodeDropdown'
+import {useIntl} from 'react-intl'
 
 const TreeStructure = ({node}: any) => {
   if (!node) {
@@ -12,6 +13,7 @@ const TreeStructure = ({node}: any) => {
 
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
+  const {formatMessage} = useIntl()
   return (
     <>
       <div className='node'>
@@ -56,11 +58,13 @@ const TreeStructure = ({node}: any) => {
                 data-kt-menu-flip='top-end'
                 className='add-end-span cursor-pointer'
               >
-                Add
+                {formatMessage({id: 'Add'})}
               </button>
               <AddEndNodeDropdown />
             </div>
-            <button className='remove-add-span cursor-pointer'>Remove</button>
+            <button className='remove-add-span cursor-pointer'>
+              {formatMessage({id: 'Remove'})}
+            </button>
           </div>
         )}
       </div>
