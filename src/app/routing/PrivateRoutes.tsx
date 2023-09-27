@@ -14,7 +14,7 @@ import {Template} from '../modules/template/components/Template'
 import TreeDiagram from '../modules/template/components/TreeStructure'
 
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
-import {AllCampaignList} from '../modules/campaign/components/AllCampaignList'
+import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 const PrivateRoutes = () => {
   const {currentUser, newTeam, teamId} = useAuth()
   const [ready, setReady] = useState(false)
@@ -29,8 +29,7 @@ const PrivateRoutes = () => {
       {/* Redirect to Dashboard after success login/registartion */}
       {newTeam ?? teamId ? (
         <Route element={<MasterLayout />}>
-          <Route index element={<Navigate to='/campaigns' />} />
-          <Route path='campaigns' element={<AllCampaignList />} />
+          <Route path='campaigns/*' element={<CampaignRoutes />} />
           <Route
             path='settings'
             element={

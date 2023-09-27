@@ -3,9 +3,11 @@ import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
+import {useNavigate} from 'react-router-dom'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
+  const navigate = useNavigate()
   return (
     <>
       <div className='d-flex justify-content-between px-2'>
@@ -13,7 +15,7 @@ export const AllCampaignList = () => {
           <h4 className='mb-4'> {formatMessage({id: 'Campaigns'})}</h4>
         </div>
         <div>
-          <button className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'>
+          <button className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn' onClick={()=>navigate('create')}>
             {formatMessage({id: 'New campaign'})}
           </button>
         </div>
