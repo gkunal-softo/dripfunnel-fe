@@ -1,6 +1,7 @@
 import React from 'react'
 import addImg from '../../../../../_metronic/assets/images/images/data-room-step-img.png'
 import {useIntl} from 'react-intl'
+import '../../styles/_campaign.scss'
 
 export const AddLeadsPage = () => {
   const {formatMessage} = useIntl()

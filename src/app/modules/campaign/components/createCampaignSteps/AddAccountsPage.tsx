@@ -1,7 +1,7 @@
 import React from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
-import {Modal, Dropdown} from 'react-bootstrap'
+import '../../styles/_campaign.scss'
 
 export const AddAccountsPage = () => {
   const {formatMessage} = useIntl()
@@ -78,7 +78,7 @@ export const AddAccountsPage = () => {
                   </thead>
 
                   {teamList.map((user) => (
-                    <tbody className='font-size-13 font-weight-400' key={user?.id}>
+                    <tbody className='font-size-13 font-weight-400 custom-tbody-account' key={user?.id}>
                       <>
                         <tr>
                           <td className='p-0 m-0'>
