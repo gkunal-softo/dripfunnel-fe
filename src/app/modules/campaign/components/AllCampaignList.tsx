@@ -1,13 +1,16 @@
-import React from 'react'
+import React, {useState} from 'react'
 import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
-import {useNavigate} from 'react-router-dom'
+import {NewCampaignModal} from './view/NewCampaignModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
-  const navigate = useNavigate()
+
+  // useStates
+
+  const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   return (
     <>
       <div className='d-flex justify-content-between px-2'>
@@ -15,7 +18,10 @@ export const AllCampaignList = () => {
           <h4 className='mb-4'> {formatMessage({id: 'Campaigns'})}</h4>
         </div>
         <div>
-          <button className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn' onClick={()=>navigate('create-flow')}>
+          <button
+            className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
+            onClick={() => setOpenCampaignModal(true)}
+          >
             {formatMessage({id: 'New campaign'})}
           </button>
         </div>
@@ -43,6 +49,10 @@ export const AllCampaignList = () => {
       </div>
       <div className='separator border-gray-200'></div>
       <CampaignListTableHead />
+      <NewCampaignModal
+        openCampaignModal={openCampaignModal}
+        setOpenCampaignModal={setOpenCampaignModal}
+      />
     </>
   )
 }
