@@ -1,23 +1,25 @@
-import {useEffect, useState} from 'react'
-import {Form, Formik} from 'formik'
+import { useEffect, useState } from 'react'
+import { Form, Formik } from 'formik'
 import * as Yup from 'yup'
-import {acceptInvite, register} from '../core/_requests'
-import {Link, useLocation} from 'react-router-dom'
-import {useAuth} from '../core/Auth'
+import { acceptInvite, register } from '../core/_requests'
+import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../core/Auth'
 import SocialLoginButtons from '../components/SocialLoginButtons'
 import TextInput from '../../widgets/components/Input/TextInput'
-import {useIntl} from 'react-intl'
-import {CustomToast} from '../../widgets/components/UI/CustomToast'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
-import {useNavigate} from 'react-router-dom'
-import {Toaster} from '../../widgets/components/General/Toaster'
-import {toast} from 'react-toastify'
-import {getLocation} from '../../onboarding/core/_requests'
+import { useIntl } from 'react-intl'
+import { CustomToast } from '../../widgets/components/UI/CustomToast'
+import { CustomButton } from '../../widgets/components/UI/CustomButton'
+import { useNavigate } from 'react-router-dom'
+import { Toaster } from '../../widgets/components/General/Toaster'
+import { toast } from 'react-toastify'
+import { getLocation } from '../../onboarding/core/_requests'
+import { getCountry } from '../../profile/core/_requests'
+import { CountryModel } from '../../profile/core/_models'
 
 export function Registration() {
-  const {formatMessage} = useIntl()
+  const { formatMessage } = useIntl()
   const [loading, setLoading] = useState(false)
-  const {saveAuth, setUserToken} = useAuth()
+  const { saveAuth, setUserToken } = useAuth()
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [isInvited, setIsInvited] = useState<boolean>(false)
   const navigate = useNavigate()
@@ -32,20 +34,20 @@ export function Registration() {
 
   const registrationSchema = Yup.object().shape({
     firstname: Yup.string()
-      .min(3, formatMessage({id: 'Minimum 3 characters'}))
-      .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'First name is required'})),
+      .min(3, formatMessage({ id: 'Minimum 3 characters' }))
+      .max(50, formatMessage({ id: 'Maximum 50 characters' }))
+      .required(formatMessage({ id: 'First name is required' })),
     email: Yup.string()
-      .email(formatMessage({id: 'Invalid email format'}))
-      .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Email is required'})),
+      .email(formatMessage({ id: 'Invalid email format' }))
+      .max(50, formatMessage({ id: 'Maximum 50 characters' }))
+      .required(formatMessage({ id: 'Email is required' })),
     lastname: Yup.string()
-      .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Last name is required'})),
+      .max(50, formatMessage({ id: 'Maximum 50 characters' }))
+      .required(formatMessage({ id: 'Last name is required' })),
     password: Yup.string()
-      .min(6, formatMessage({id: 'Minimum 6 characters'}))
-      .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Password is required'})),
+      .min(6, formatMessage({ id: 'Minimum 6 characters' }))
+      .max(50, formatMessage({ id: 'Maximum 50 characters' }))
+      .required(formatMessage({ id: 'Password is required' })),
     acceptTerms: Yup.bool(),
   })
 
@@ -60,27 +62,27 @@ export function Registration() {
   const lsReferral = localStorage.getItem('referral')
 
   if (!lsUtmSource) {
-    localStorage.setItem('utm_source', JSON.stringify({firstTouch: utmSource}))
+    localStorage.setItem('utm_source', JSON.stringify({ firstTouch: utmSource }))
   } else {
     localStorage.setItem(
       'utm_source',
-      JSON.stringify({...JSON.parse(lsUtmSource), lastTouch: utmSource})
+      JSON.stringify({ ...JSON.parse(lsUtmSource), lastTouch: utmSource })
     )
   }
   if (!lsUtmMedium) {
-    localStorage.setItem('utm_medium', JSON.stringify({firstTouch: utmMedium}))
+    localStorage.setItem('utm_medium', JSON.stringify({ firstTouch: utmMedium }))
   } else {
     localStorage.setItem(
       'utm_medium',
-      JSON.stringify({...JSON.parse(lsUtmMedium), lastTouch: utmMedium})
+      JSON.stringify({ ...JSON.parse(lsUtmMedium), lastTouch: utmMedium })
     )
   }
   if (!lsUtmCampaign) {
-    localStorage.setItem('utm_campaign', JSON.stringify({firstTouch: utmCampaign}))
+    localStorage.setItem('utm_campaign', JSON.stringify({ firstTouch: utmCampaign }))
   } else {
     localStorage.setItem(
       'utm_campaign',
-      JSON.stringify({...JSON.parse(lsUtmCampaign), lastTouch: utmCampaign})
+      JSON.stringify({ ...JSON.parse(lsUtmCampaign), lastTouch: utmCampaign })
     )
   }
   if (!lsReferral?.length) {
@@ -96,7 +98,7 @@ export function Registration() {
     const getTimeZone = async () => {
       try {
         const {
-          data: {time_zone},
+          data: { time_zone },
         } = await getLocation()
         setTimeZoneFromIp(time_zone.gmt_offset / 3600)
       } catch (err) {
@@ -106,6 +108,28 @@ export function Registration() {
     getTimeZone()
   }, [])
 
+  const fetchCountry = async () => {
+    try {
+      const [
+        ipStackData,
+        {
+          data: { data: countries },
+        },
+      ] = await Promise.all([getLocation(), getCountry()])
+      const country = countries.find(
+        (country: CountryModel) => country.country_code === ipStackData.data.country_code
+      )
+      if (country) {
+
+        return country.countryId
+      }
+    } catch (err) {
+
+      console.error(err)
+
+    }
+  }
+
   const onSubmit = async (
     values: any,
     setSubmitting: (isSubmitting: boolean) => void,
@@ -113,8 +137,9 @@ export function Registration() {
   ) => {
     setLoading(true)
     try {
+      const countryId = await fetchCountry()
       const {
-        data: {data, success, errors},
+        data: { data, success, errors },
       } = await register(
         values.email,
         values.firstname,
@@ -127,17 +152,18 @@ export function Registration() {
         'en_US',
         'MMM DD, YYYY',
         'hh:mm:ss a',
-        timeZoneFromIp
+        timeZoneFromIp,
+        countryId
       )
 
       if (success) {
         setSubmitting(false)
         setLoading(false)
         resetForm()
-        toast.success(formatMessage({id: data}))
+        toast.success(formatMessage({ id: data }))
       } else {
         errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
+          toast.error(formatMessage({ id: error }))
           setSubmitting(false)
           setLoading(false)
         })
@@ -150,7 +176,7 @@ export function Registration() {
     }
   }
 
-  const {state} = useLocation() as any
+  const { state } = useLocation() as any
 
   const handleAcceptInvite = async (
     values: any,
@@ -160,7 +186,7 @@ export function Registration() {
 
     try {
       const {
-        data: {data: token, success, errors, data},
+        data: { data: token, success, errors, data },
       } = await acceptInvite(state.inviteToken, values.password)
 
       if (success) {
@@ -187,7 +213,7 @@ export function Registration() {
       <Formik
         initialValues={initialValues}
         validationSchema={registrationSchema}
-        onSubmit={(values, {resetForm, setSubmitting}) => {
+        onSubmit={(values, { resetForm, setSubmitting }) => {
           isInvited
             ? handleAcceptInvite(values, setSubmitting)
             : onSubmit(values, setSubmitting, resetForm)
@@ -209,12 +235,12 @@ export function Registration() {
               {/* begin::Heading */}
               <div className='text-center mb-11'>
                 <h1 className='text-dark fw-bolder mb-3'>
-                  {formatMessage({id: 'Sign Up to DripFunnel'})}
+                  {formatMessage({ id: 'Sign Up to DripFunnel' })}
                 </h1>
                 <div className='text-gray-500 text-center fw-bold fs-4'>
-                  {formatMessage({id: 'Already have an account?'})}{' '}
+                  {formatMessage({ id: 'Already have an account?' })}{' '}
                   <Link to='/auth/login/' className='link-primary fw-bold fs-4'>
-                    {formatMessage({id: 'Sign In'})}
+                    {formatMessage({ id: 'Sign In' })}
                   </Link>
                 </div>
               </div>
@@ -225,7 +251,7 @@ export function Registration() {
                 {/* begin::Separator */}
                 <div className='separator separator-content my-14'>
                   <span className='  fw-semibold fs-6 text-uppercase'>
-                    {formatMessage({id: 'Or'})}
+                    {formatMessage({ id: 'Or' })}
                   </span>
                 </div>
                 {/* end::Separator */}
@@ -237,11 +263,11 @@ export function Registration() {
                 <div className='col-md-6 ps1'>
                   <TextInput
                     fieldType={'text'}
-                    label={formatMessage({id: 'First Name'})}
+                    label={formatMessage({ id: 'First Name' })}
                     fieldName={'firstname'}
                     formik={formik}
                     placeholder=''
-                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
+                    toolTipText={formatMessage({ id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME' })}
                     isDisabled={isInvited}
                     isStarRequired={true}
                   />
@@ -249,11 +275,11 @@ export function Registration() {
                 <div className='col-md-6'>
                   <TextInput
                     fieldType={'text'}
-                    label={formatMessage({id: 'Last Name'})}
+                    label={formatMessage({ id: 'Last Name' })}
                     fieldName={'lastname'}
                     formik={formik}
                     placeholder=''
-                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
+                    toolTipText={formatMessage({ id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME' })}
                     isDisabled={isInvited}
                     isStarRequired={true}
                   />
@@ -266,8 +292,8 @@ export function Registration() {
                 fieldName={'email'}
                 formik={formik}
                 placeholder={''}
-                label={formatMessage({id: 'Email'})}
-                toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.EMAIL'})}
+                label={formatMessage({ id: 'Email' })}
+                toolTipText={formatMessage({ id: 'GLOBAL.TOOLTIP.REGISTRATION.EMAIL' })}
                 isDisabled={isInvited}
                 isStarRequired={true}
               />
@@ -280,8 +306,8 @@ export function Registration() {
                 isPassword={true}
                 formik={formik}
                 placeholder={''}
-                label={formatMessage({id: 'Password'})}
-                toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.PASSWORD'})}
+                label={formatMessage({ id: 'Password' })}
+                toolTipText={formatMessage({ id: 'GLOBAL.TOOLTIP.REGISTRATION.PASSWORD' })}
                 isStarRequired={true}
               />
               {/* end::Form group */}
@@ -289,11 +315,11 @@ export function Registration() {
               <TextInput
                 fieldName={'acceptTerms'}
                 formik={formik}
-                linkText1={formatMessage({id: 'Terms of use'})}
-                linkText2={formatMessage({id: 'Privacy Policy'})}
+                linkText1={formatMessage({ id: 'Terms of use' })}
+                linkText2={formatMessage({ id: 'Privacy Policy' })}
                 slug1={'https://www.dripfunnel.com/termsofservice.html'}
                 slug2={'https://www.dripfunnel.com/privacypolicy.html'}
-                customText={formatMessage({id: 'I Agree'})}
+                customText={formatMessage({ id: 'I Agree' })}
                 placeholder=''
                 fieldType={'checkbox'}
                 isCheckbox={true}
@@ -306,7 +332,7 @@ export function Registration() {
                 isSubmitting={formik.isSubmitting}
                 isValid={formik.isValid}
                 isAcceptTerms={formik.values.acceptTerms}
-                buttonText={formatMessage({id: 'Submit'})}
+                buttonText={formatMessage({ id: 'Submit' })}
                 loading={loading}
                 isAcceptTermsPresent={true}
               />
