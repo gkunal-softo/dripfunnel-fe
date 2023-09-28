@@ -4,7 +4,7 @@ import {useIntl} from 'react-intl'
 import '../../styles/_campaign.scss'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 
-export const WorkflowCards = ({name,img}:{name:string,img:any}) => {
+export const WorkflowCards = ({name,img}:{name:string,img:string}) => {
     const {formatMessage} = useIntl()
   return (
     <>
