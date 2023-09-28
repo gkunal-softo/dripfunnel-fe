@@ -40,7 +40,7 @@ jobs:
           aws s3 rm \
             --recursive \
             --region ${{ vars.AWS_REGION }} \
-            s3://${{ vars.S3_BUCKET_PROD }}
+            s3://${{ vars.AWS_BUCKET }}
 
       - name: Deploy
         env:
