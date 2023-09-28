@@ -1,6 +1,7 @@
 import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import '../styles/_campaign.scss'
 
 export const CampaignListTableBody = ({
   key,

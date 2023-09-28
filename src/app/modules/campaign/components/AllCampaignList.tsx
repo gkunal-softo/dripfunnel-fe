@@ -17,7 +17,7 @@ export const AllCampaignList = () => {
         <div>
           <button
             className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
-            onClick={() => navigate('create')}
+            onClick={() => navigate('create-flow')}
           >
             {formatMessage({id: 'New campaign'})}
           </button>

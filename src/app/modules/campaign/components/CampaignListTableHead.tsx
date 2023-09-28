@@ -1,6 +1,7 @@
 import React from 'react'
 import {useIntl} from 'react-intl'
 import {CampaignListTableBody} from './CampaignListTableBody'
+import '../styles/_campaign.scss'
 
 export const CampaignListTableHead = () => {
   const {formatMessage} = useIntl()
