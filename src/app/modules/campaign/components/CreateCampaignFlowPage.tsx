@@ -11,7 +11,7 @@ import {AddLeadsPage} from './createCampaignSteps/AddLeadsPage'
 import {SelectTimePreferences} from './createCampaignSteps/SelectTimePreferences'
 import {AddAccountsPage} from './createCampaignSteps/AddAccountsPage'
 import {SelectWorkflowPage} from './createCampaignSteps/SelectWorkflowPage'
-import { CampaignSettingsPage } from './createCampaignSteps/CampaignSettingsPage'
+import {CampaignSettingsPage} from './createCampaignSteps/CampaignSettingsPage'
 import '../styles/_campaign.scss'
 
 export const CreateCampaignFlowPage = () => {
@@ -22,7 +22,7 @@ export const CreateCampaignFlowPage = () => {
 
   // useStates
   const [, setsteps] = useState<any>(stepper.current?.currentStepIndex)
-  const[saveBtnWorkflow,setSaveBtnWorkflow]=useState<boolean>(false)
+  const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(false)
 
   const loadStepper = () => {
     stepper.current = StepperComponent.createInsance(stepperRef.current as HTMLDivElement)
@@ -44,8 +44,8 @@ export const CreateCampaignFlowPage = () => {
 
     stepper.current.goNext()
     setsteps(stepper.current?.currentStepIndex)
-    if(saveBtnWorkflow){
-    setSaveBtnWorkflow(false)
+    if (saveBtnWorkflow) {
+      setSaveBtnWorkflow(false)
     }
   }
 
@@ -154,7 +154,7 @@ export const CreateCampaignFlowPage = () => {
                       <AddLeadsPage />
                     </div>
                     <div data-kt-stepper-element='content'>
-                      <SelectWorkflowPage setSaveBtnWorkflow={setSaveBtnWorkflow}/>
+                      <SelectWorkflowPage setSaveBtnWorkflow={setSaveBtnWorkflow} />
                     </div>
                     <div data-kt-stepper-element='content'>
                       <SelectTimePreferences />
@@ -176,7 +176,7 @@ export const CreateCampaignFlowPage = () => {
                           {formatMessage({id: 'Go Back'})}
                         </button>
                         {(stepper.current?.currentStepIndex === 3 ||
-                          stepper.current?.currentStepIndex === 4 ) && (
+                          stepper.current?.currentStepIndex === 4) && (
                           <button
                             type='button'
                             className='btn btn-primary text-white fw-bold w-md-auto w-50 font-size-13 font-weight-400'
@@ -185,16 +185,18 @@ export const CreateCampaignFlowPage = () => {
                             {formatMessage({id: 'Save changes'})}
                           </button>
                         )}
-                        {(stepper.current?.currentStepIndex === 2) && (
+                        {stepper.current?.currentStepIndex === 2 && (
                           <button
                             type='button'
-                            className={`${saveBtnWorkflow?'':'disabled'} btn btn-primary text-white fw-bold w-md-auto w-50 font-size-13 font-weight-400`}
+                            className={`${
+                              saveBtnWorkflow ? '' : 'disabled'
+                            } btn btn-primary text-white fw-bold w-md-auto w-50 font-size-13 font-weight-400`}
                             onClick={submitStep}
                           >
                             {formatMessage({id: 'Select'})}
                           </button>
                         )}
-                        {(stepper.current?.currentStepIndex === 5) && (
+                        {stepper.current?.currentStepIndex === 5 && (
                           <button
                             type='button'
                             className='btn btn-primary text-white fw-bold w-md-auto w-50 font-size-13 font-weight-400'
