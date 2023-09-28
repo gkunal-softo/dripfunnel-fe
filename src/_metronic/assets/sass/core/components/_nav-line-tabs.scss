@@ -66,3 +66,17 @@
     }
   }
 }
+
+.nav-item-new {
+  padding: 5px 6px !important;
+}
+
+.nav-item .tab-active-state {
+  background-color: #0173e1;
+  color: white;
+  transition: $transition-link !important;
+}
+
+.btn {
+  transition: none !important;
+}
