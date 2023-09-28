@@ -1482,8 +1482,6 @@
   "Total Time Spent": "Total Time Spent",
   "download dummy csv file": "download dummy csv file",
   "Logout": "Logout",
-  "Sign In to DripFunnel": "Sign In to DripFunnel",
-  "Sign Up to DripFunnel": "Sign Up to DripFunnel",
   "Campaigns": "Campaigns",
   "Template": "Template",
   "Today's Usage": "Today's Usage",
@@ -1498,5 +1496,6 @@
   "Emails": "Emails",
   "Location": "Location",
   "Last action": "Last action",
-  "Leads": "Leads"
+  "Leads": "Leads",
+  "Search leads":"Search leads"
 }

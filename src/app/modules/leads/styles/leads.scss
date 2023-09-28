@@ -50,3 +50,39 @@
     }
   }
 }
+
+
+
+.dropdown-container {
+  .btn.btn-primary:hover,
+  .btn.btn-primary:focus {
+    background-color: white !important;
+    color: #8898a6;
+  }
+
+  .btn-primary {
+    background-color: white;
+    color: #8898a6;
+    font-size: 11px;
+  }
+
+  .dropdown-item {
+    border-bottom: 1px #eff2f5 solid !important;
+    padding: 8px;
+  }
+
+  .bi-three-dots-vertical {
+    background-color: white !important;
+  }
+
+  .dropdown-toggle:hover,
+  .dropdown-toggle:active {
+    .bi-three-dots-vertical {
+      background-color: white !important;
+    }
+  }
+}
+.bi {
+  background-color: #f5f8fa !important;
+  color: #8898a6;
+}
