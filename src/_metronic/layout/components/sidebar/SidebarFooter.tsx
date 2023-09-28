@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {useAuth} from '../../../../app/modules/auth'
 import {useNavigate} from 'react-router-dom'
 import '../../styles/sidebar.scss'
-import { toAbsoluteUrl } from '../../../helpers'
+import {toAbsoluteUrl} from '../../../helpers'
 const SidebarFooter = () => {
   const {formatMessage} = useIntl()
   const {logout} = useAuth()
