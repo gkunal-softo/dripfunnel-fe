@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
 import { ToolbarWrapper } from '../../../../../_metronic/layout/components/toolbar'
 import '../../styles/_campaign.scss'
+import {useIntl} from 'react-intl'
 import { FileUpload } from '../../../widgets/components/FileUpload'
 
 export const AddLeadsMethods = () => {
-
+    const {formatMessage} = useIntl()
     // useStates 
     const[linkedinSearch,setLinkedinSearch]=useState<boolean>(true)
     const[profileUrl,setProfileUrl]=useState<boolean>(false)
@@ -21,7 +22,7 @@ export const AddLeadsMethods = () => {
    <>
    <ToolbarWrapper setLinkedinSearch={setLinkedinSearch} setProfileUrl={setProfileUrl} setUploadCsv={setUploadCsv} linkedinSearch={linkedinSearch} profileUrl={profileUrl} uploadCsv={uploadCsv}/>
    {linkedinSearch&&<div>
-    <div className='mt-5'>Filter profiles in the <span className='text-add-search'>Linkedin search</span> and paste the URL below <span className='text-danger'>*</span> </div>
+    <div className='mt-5'>{formatMessage({id: 'Filter profiles in the '})}<span className='text-add-search'>{formatMessage({id: 'Linkedin search'})}</span>{formatMessage({id: ' and paste the URL below '})}<span className='text-danger'>{formatMessage({id: '*'})}</span> </div>
     <input
               type='text'
               className='custom-url-box'
@@ -30,7 +31,7 @@ export const AddLeadsMethods = () => {
             />
    </div>}
    {profileUrl&&<div>
-    <div className='mt-5'>Insert the LinkedIn profile URLs into this field <span className='text-danger'>*</span></div>
+    <div className='mt-5'>{formatMessage({id: 'Insert the LinkedIn profile URLs into this field'})}<span className='text-danger'>{formatMessage({id: '*'})}</span></div>
             <textarea required className='custom-profileUrl-box' id="w3review" name="w3review" placeholder='Enter profile URLs...'></textarea>
    </div>}
    {uploadCsv&&<div>
@@ -40,7 +41,7 @@ export const AddLeadsMethods = () => {
               placeholder='Enter file name...'
               required
             />
-           <div className='d-flex flex-column align-items-center' onClick={handleOpen}> <button className='btn custom-btn-upload-csv'>Upload CSV</button>
+           <div className='d-flex flex-column align-items-center' onClick={handleOpen}> <button className='btn custom-btn-upload-csv'>{formatMessage({id: 'Upload CSV'})}</button>
            </div>
            <FileUpload
            fileSize={2097152}

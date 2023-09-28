@@ -35,7 +35,7 @@ export const AddLeadsModal = ({openLeadsModal,setOpenLeadsModal}:{openLeadsModal
             />
           </div>
           <div>
-            <div className='fw-bold mt-7 text-center'>How would you like to add leads?</div>
+            <div className='fw-bold mt-7 text-center'>{formatMessage({id: 'How would you like to add leads?'})}</div>
             <AddLeadsMethods/>
           </div>
         </Modal.Body>
