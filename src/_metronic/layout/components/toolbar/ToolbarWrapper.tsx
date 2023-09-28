@@ -1,4 +1,5 @@
 import clsx from 'clsx'
+import React, { Dispatch, SetStateAction } from 'react'
 import {PageTitle, ToolbarType, useLayout} from '../../core'
 import {Toolbar} from './Toolbar'
 import {PageTitleWrapper} from './page-title'
@@ -32,7 +33,7 @@ import {CountryModel} from '../../../../app/modules/profile/core/_models'
 import useGetBillingData from '../../../../app/hooks/useGetBillingData'
 import {Team} from '../../../../app/modules/profile/components/Team'
 
-const ToolbarWrapper = ({setLinkedinSearch,setProfileUrl,setUploadCsv,linkedinSearch,profileUrl,uploadCsv}:{setLinkedinSearch?:any, setProfileUrl?:any, setUploadCsv?:any,linkedinSearch?:boolean, profileUrl?:boolean,uploadCsv?:boolean,}) => {
+const ToolbarWrapper = ({setLinkedinSearch,setProfileUrl,setUploadCsv,linkedinSearch,profileUrl,uploadCsv}:{setLinkedinSearch?:Dispatch<SetStateAction<boolean>>, setProfileUrl?:Dispatch<SetStateAction<boolean>>, setUploadCsv?:Dispatch<SetStateAction<boolean>>,linkedinSearch?:boolean, profileUrl?:boolean,uploadCsv?:boolean,}) => {
   const location = useLocation()
   const {formatMessage} = useIntl()
   const {config, classes} = useLayout()
@@ -341,17 +342,17 @@ const ToolbarWrapper = ({setLinkedinSearch,setProfileUrl,setUploadCsv,linkedinSe
           <div className='d-flex h-55px border-bottom space-between w-100 justify-content-between prospective-investor-tab mobile-box ms-2'>
             <ul className='nav nav-stretch nav-line-tabs nav-line-tabs-2x border-transparent fs-5 flex-nowrap h-lg-30px mt-lg-7'>
                 <li className='nav-item mobile-tab font-size-13'>
-                  <button className={`${linkedinSearch?'tab-active-state':''} btn nav-item-new mobile-tab font-size-13`} onClick={()=>{setLinkedinSearch(true);setUploadCsv(false);setProfileUrl(false);}}><span className='me-6'>{formatMessage({id: 'Linkedin Search URL'})}</span></button>
+                  <button className={`${linkedinSearch?'tab-active-state':''} btn nav-item-new mobile-tab font-size-13`} onClick={()=>{setLinkedinSearch!(true);setUploadCsv!(false);setProfileUrl!(false);}}><span className='me-6'>{formatMessage({id: 'Linkedin Search URL'})}</span></button>
                 </li>
 
               
                 <li className='nav-item mobile-tab font-size-13'>
-                  <button className={`${profileUrl?'tab-active-state':''} btn nav-item-new mobile-tab font-size-13`} onClick={()=>{setProfileUrl(true);setLinkedinSearch(false);setUploadCsv(false);}}><span className='me-6'>{formatMessage({id: 'Paste profile URLs'})}</span></button>
+                  <button className={`${profileUrl?'tab-active-state':''} btn nav-item-new mobile-tab font-size-13`} onClick={()=>{setProfileUrl!(true);setLinkedinSearch!(false);setUploadCsv!(false);}}><span className='me-6'>{formatMessage({id: 'Paste profile URLs'})}</span></button>
                 </li>
 
              
                 <li className='nav-item mobile-tab font-size-13'>
-                  <button className={`${uploadCsv?'tab-active-state':''} btn nav-item-new mobile-tab font-size-13`} onClick={()=>{setUploadCsv(true);setProfileUrl(false);setLinkedinSearch(false)}}><span className='me-6'>{formatMessage({id: 'Upload CSV file'})}</span></button>
+                  <button className={`${uploadCsv?'tab-active-state':''} btn nav-item-new mobile-tab font-size-13`} onClick={()=>{setUploadCsv!(true);setProfileUrl!(false);setLinkedinSearch!(false)}}><span className='me-6'>{formatMessage({id: 'Upload CSV file'})}</span></button>
                 </li>
             </ul>
           </div>
