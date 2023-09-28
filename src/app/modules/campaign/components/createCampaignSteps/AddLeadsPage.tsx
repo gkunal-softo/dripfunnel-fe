@@ -1,6 +1,7 @@
 import React from 'react'
 import addImg from '../../../../../_metronic/assets/images/images/data-room-step-img.png'
 import {useIntl} from 'react-intl'
+import '../../styles/_campaign.scss'
 
 export const AddLeadsPage = () => {
   const {formatMessage} = useIntl()
@@ -8,7 +9,7 @@ export const AddLeadsPage = () => {
     <>
       <div className='flex-xl-row flex-row-fluid mx-5'>
         <div>
-          <h5>Lists of leads</h5>
+          <h5>{formatMessage({id: 'Lists of leads'})}</h5>
         </div>
         <div className='add-leads-container'>
           <img className='rounded-circle' src={addImg} height='180px' width='180px' />
