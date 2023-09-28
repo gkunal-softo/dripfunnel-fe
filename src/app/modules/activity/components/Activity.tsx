@@ -7,11 +7,12 @@ import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {RangeSlider} from '../../wizards/components/RangeSlider'
 import {getUserActivity} from '../core/_requests'
+import {Limits} from '../core/_constant'
 
 export function Activity() {
   const {formatMessage} = useIntl()
   const [difference, setDifference] = useState(5)
-  const [activityControl, setActivityControl] = useState([])
+  const [activityControl, setActivityControl] = useState<any>()
   const perdaylimit = 40
   const rangeArr = [
     {rangeId: 5, range: '5'},
@@ -23,11 +24,15 @@ export function Activity() {
   }
 
   const getActivity = async () => {
-    const {
-      data: {data: data, success},
-    } = await getUserActivity()
-    if (success) {
-      setActivityControl(data)
+    try {
+      const {
+        data: {data: data, success},
+      } = await getUserActivity()
+      if (success) {
+        setActivityControl(data)
+      }
+    } catch (err: any) {
+      console.log(err)
     }
   }
 
@@ -74,7 +79,20 @@ export function Activity() {
               <div className='table table-responsive h-100'>
                 <Table className='w-100'>
                   <tbody>
-                    <tr className='table-tbody-row'>
+                    {activityControl && activityControl.emailRequest === Limits.EMAILREQUEST && (
+                      <tr className='table-tbody-row'>
+                        <td>{formatMessage({id: 'Profile Views'})}</td>
+                        <td className='w-50 pt-5'>
+                          <RangeSlider
+                            initialValue={defaultValue}
+                            difference={difference}
+                            perDayLimit={perdaylimit}
+                          />
+                        </td>
+                        <td>75</td>
+                      </tr>
+                    )}
+                    {/* <tr className='table-tbody-row'>
                       <td>{formatMessage({id: 'Profile Views'})}</td>
                       <td className='w-50 pt-5'>
                         <RangeSlider
@@ -128,7 +146,7 @@ export function Activity() {
                         />
                       </td>
                       <td>75</td>
-                    </tr>
+                    </tr> */}
                   </tbody>
                 </Table>
               </div>
