@@ -74,7 +74,7 @@ export function register(
   dateFormat: string,
   timeFormat: string,
   timeZone: number,
-  countryId:number
+  countryId: number
 ) {
   return axios.post(
     REGISTER_URL,
@@ -91,7 +91,7 @@ export function register(
       dateFormat,
       timeFormat,
       timeZone,
-      countryId
+      countryId,
     },
     {
       validateStatus() {
