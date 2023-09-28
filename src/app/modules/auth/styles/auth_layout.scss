@@ -18,7 +18,7 @@ $screen-tab-max: 1024px;
 }
 
 .founder-crate-bg {
-  background-image: url('../../../../../public//media/auth/founderCrate.svg');
+  background-image: url('../../../../../public//media/auth/DripFunnelBackgroundImg.svg');
   background-position: center;
   background-size: cover;
   display: flex;
@@ -27,7 +27,7 @@ $screen-tab-max: 1024px;
 }
 
 .founder-crate-background {
-  padding: 96px 0 81px;
+  padding: 48px 0 81px;
   font-family: 'Poppins', sans-serif;
 
   @include phone {

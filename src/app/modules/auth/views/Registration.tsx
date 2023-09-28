@@ -1,7 +1,7 @@
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
-import {acceptInvite, verifyRegister} from '../core/_requests'
+import {acceptInvite, register} from '../core/_requests'
 import {Link, useLocation} from 'react-router-dom'
 import {useAuth} from '../core/Auth'
 import SocialLoginButtons from '../components/SocialLoginButtons'
@@ -12,6 +12,7 @@ import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {useNavigate} from 'react-router-dom'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {toast} from 'react-toastify'
+import {getLocation} from '../../onboarding/core/_requests'
 
 export function Registration() {
   const {formatMessage} = useIntl()
@@ -20,7 +21,7 @@ export function Registration() {
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [isInvited, setIsInvited] = useState<boolean>(false)
   const navigate = useNavigate()
-
+  const [timeZoneFromIp, setTimeZoneFromIp] = useState<number>(0)
   const initialValues = {
     firstname: '',
     lastname: '',
@@ -91,6 +92,20 @@ export function Registration() {
   const localStorageUtmCampaign = localStorage.getItem('utm_campaign') || ''
   const localStorageReferral = localStorage.getItem('referral') || ''
 
+  useEffect(() => {
+    const getTimeZone = async () => {
+      try {
+        const {
+          data: {time_zone},
+        } = await getLocation()
+        setTimeZoneFromIp(time_zone.gmt_offset / 3600)
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    getTimeZone()
+  }, [])
+
   const onSubmit = async (
     values: any,
     setSubmitting: (isSubmitting: boolean) => void,
@@ -100,7 +115,7 @@ export function Registration() {
     try {
       const {
         data: {data, success, errors},
-      } = await verifyRegister(
+      } = await register(
         values.email,
         values.firstname,
         values.lastname,
@@ -108,7 +123,11 @@ export function Registration() {
         localStorageUtmSource,
         localStorageUtmMedium,
         localStorageUtmCampaign,
-        localStorageReferral
+        localStorageReferral,
+        'en_US',
+        'MMM DD, YYYY',
+        'hh:mm:ss a',
+        timeZoneFromIp
       )
 
       if (success) {
@@ -214,32 +233,31 @@ export function Registration() {
 
               {errorsArray?.map((error: string) => <CustomToast status={error} />)}
 
-              <div className='d-md-flex flex-md-row d-flex flex-column'>
-                <TextInput
-                  fieldType={'text'}
-                  label={formatMessage({id: 'First Name'})}
-                  fieldName={'firstname'}
-                  formik={formik}
-                  placeholder=''
-                  margin={'me-md-4'}
-                  toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
-                  isWidthNotRequired={true}
-                  isDisabled={isInvited}
-                  isStarRequired={true}
-                />
-
-                <TextInput
-                  fieldType={'text'}
-                  label={formatMessage({id: 'Last Name'})}
-                  fieldName={'lastname'}
-                  formik={formik}
-                  placeholder=''
-                  toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
-                  isWidthNotRequired={true}
-                  margin={'me-0'}
-                  isDisabled={isInvited}
-                  isStarRequired={true}
-                />
+              <div className='row d-md-flex justify-content-between'>
+                <div className='col-md-6 ps1'>
+                  <TextInput
+                    fieldType={'text'}
+                    label={formatMessage({id: 'First Name'})}
+                    fieldName={'firstname'}
+                    formik={formik}
+                    placeholder=''
+                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
+                    isDisabled={isInvited}
+                    isStarRequired={true}
+                  />
+                </div>
+                <div className='col-md-6'>
+                  <TextInput
+                    fieldType={'text'}
+                    label={formatMessage({id: 'Last Name'})}
+                    fieldName={'lastname'}
+                    formik={formik}
+                    placeholder=''
+                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
+                    isDisabled={isInvited}
+                    isStarRequired={true}
+                  />
+                </div>
               </div>
 
               {/* begin::Form group */}
@@ -273,8 +291,8 @@ export function Registration() {
                 formik={formik}
                 linkText1={formatMessage({id: 'Terms of use'})}
                 linkText2={formatMessage({id: 'Privacy Policy'})}
-                slug1={'/terms-of-use'}
-                slug2={'/privacy-policy'}
+                slug1={'https://www.dripfunnel.com/termsofservice.html'}
+                slug2={'https://www.dripfunnel.com/privacypolicy.html'}
                 customText={formatMessage({id: 'I Agree'})}
                 placeholder=''
                 fieldType={'checkbox'}

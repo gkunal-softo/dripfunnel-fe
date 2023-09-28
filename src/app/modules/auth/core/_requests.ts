@@ -42,9 +42,9 @@ export function login(email: string, password: string) {
 }
 
 //signup
-export function register(token: string) {
+export function verifyRegister(token: string) {
   return axios.post(
-    REGISTER_URL,
+    VERIFY_REGISTER_URL,
     {},
     {
       headers: {
@@ -60,7 +60,7 @@ export function register(token: string) {
 }
 
 // verify-sigup
-export function verifyRegister(
+export function register(
   email: string,
   firstname: string,
   lastname: string,
@@ -68,10 +68,14 @@ export function verifyRegister(
   utm_source: string,
   utm_campaign: string,
   utm_medium: string,
-  referral: string
+  referral: string,
+  locale: string,
+  dateFormat: string,
+  timeFormat: string,
+  timeZone: number
 ) {
   return axios.post(
-    VERIFY_REGISTER_URL,
+    REGISTER_URL,
     {
       email,
       firstName: firstname,
@@ -81,6 +85,10 @@ export function verifyRegister(
       utm_medium,
       utm_campaign,
       referral,
+      locale,
+      dateFormat,
+      timeFormat,
+      timeZone,
     },
     {
       validateStatus() {

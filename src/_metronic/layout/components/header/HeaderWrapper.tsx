@@ -10,13 +10,12 @@ export function HeaderWrapper() {
   if (!config.app?.header?.display) {
     return null
   }
-
   return (
-    <div id='kt_app_header' className='app-header'>
+    <div id='kt_app_header' className='app-header header_bg_color'>
       <div
         id='kt_app_header_container'
         className={clsx(
-          'app-container flex-lg-grow-1',
+          'app-container flex-lg-grow-1 w-100',
           classes.headerContainer.join(' '),
           config.app?.header?.default?.containerClass
         )}
@@ -34,10 +33,10 @@ export function HeaderWrapper() {
                 <KTSVG path='/media/icons/duotune/abstract/abs015.svg' className=' svg-icon-1' />
               </div>
               <div className='d-flex align-items-center flex-grow-1 flex-lg-grow-0'>
-                <Link to='/dashboard' className='d-lg-none'>
+                <Link to='/campaigns' className='d-lg-none'>
                   <img
                     alt='Logo'
-                    src={toAbsoluteUrl('/media/auth/founderCrateOnlyLogo.svg')}
+                    src={toAbsoluteUrl('/media/auth/DripFunnelOnlyLogo.svg')}
                     className='h-25px'
                   />
                 </Link>
@@ -48,7 +47,7 @@ export function HeaderWrapper() {
 
         {!config.app.sidebar?.display && (
           <div className='d-flex align-items-center flex-grow-1 flex-lg-grow-0 me-lg-15'>
-            <Link to='/dashboard'>
+            <Link to='/campaigns'>
               {config.layoutType !== 'dark-header' ? (
                 <img
                   alt='Logo'

@@ -33,7 +33,6 @@ export type ProfileCompanyFieldsType = {
   stateId: string
   logoId: number | null
   founders: string
-  companyId: number
   website: string
   facebook: string
   twitter: string
@@ -100,4 +99,16 @@ export interface CountryModel {
   createdAt: string
   phone_code: string
   updatedAt: string
+}
+
+export interface TimeZoneCustomType {
+  id: string
+  name: string
+  value: number
+}
+
+export interface TimeZoneType {
+  timezoneId: string
+  title: string
+  gmtDiff: number
 }

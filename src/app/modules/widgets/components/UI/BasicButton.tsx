@@ -18,6 +18,7 @@ export const BasicButton = ({
   investorCard,
   hidden,
   darkTheme,
+  btnColor,
 }: {
   buttonText?: string
   height?: string
@@ -36,6 +37,7 @@ export const BasicButton = ({
   investorCard?: boolean
   hidden?: boolean
   darkTheme?: boolean
+  btnColor?: string
 }) => {
   const {formatMessage} = useIntl()
   return (
@@ -44,7 +46,7 @@ export const BasicButton = ({
       type='button'
       className={`h-${height} ${loading ? 'opacity-50' : ''}  ${hidden ? 'd-none' : ''}
       ${investorCard ? '' : `min-w-${minWidth ? `${minWidth}px` : '150px'} `}
-      btn custom-button-property ${customClass} w-${width} ${darkTheme && 'basicDark'}`}
+      btn custom-button-property ${btnColor} ${customClass} w-${width} ${darkTheme && 'basicDark'}`}
       style={{
         backgroundColor: color,
         border,

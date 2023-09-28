@@ -104,7 +104,7 @@ const TextInput = ({
           <div className='d-flex flex-stack flex-wrap gap-3 fs-base fw-bold '>
             {/* begin::Link */}
             <Link to='/auth/forgot-password' className='text-clr477'>
-              {formatMessage({id: 'Forgot Password'})} ?
+              {formatMessage({id: 'Forgot Password'})}?
             </Link>
             {/* end::Link */}
           </div>
@@ -175,13 +175,13 @@ const TextInput = ({
               {customText}
               {linkText1 && linkText2 && (
                 <>
-                  <Link to={`${slug1}`} className='ms-1 link-primary'>
+                  <a href={`${slug1}`} className='ms-1 link-primary'>
                     {linkText1}
-                  </Link>{' '}
+                  </a>{' '}
                   &{' '}
-                  <Link to={`${slug2}`} className='ms-1 link-primary'>
+                  <a href={`${slug2}`} className='ms-1 link-primary'>
                     {linkText2}
-                  </Link>
+                  </a>
                 </>
               )}
             </span>

@@ -1,5 +1,5 @@
 import {useEffect} from 'react'
-import {Link, Outlet, useLocation} from 'react-router-dom'
+import {Outlet, useLocation} from 'react-router-dom'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers/AssetHelpers'
 import {useIntl} from 'react-intl'
 
@@ -37,7 +37,7 @@ export const Layout = () => {
       {/* begin::Body */}
       <div className='align-items-md-center col-12 d-md-flex flex-md-column justify-content-md-between'>
         <div className='founder-create-logo d-flex justify-content-center mb-8'>
-          <img src={toAbsoluteUrl('/media/logos/DripFunnelLogo.svg')} alt='Logo' />
+          <img src={toAbsoluteUrl('/media/logos/DripFunnelLogo.svg')} alt='Logo' width={300} />
         </div>
         {/* begin::Form */}
         <div
@@ -53,19 +53,18 @@ export const Layout = () => {
           {/* begin::Footer */}
 
           {/* begin::Links */}
-          <div className='d-md-flex flex-md-row fw-semibold text-gray-500 fs-base justify-content-md-between w-100 d-flex flex-column align-items-center'>
-            <p className='text-gray-500 m-0'>
-              {new Date().getFullYear()}
-              {formatMessage({id: ' © DripFunnel'})}
+          <div className='d-md-flex flex-md-row fw-semibold text-white fs-base justify-content-md-between w-100 d-flex flex-column align-items-center'>
+            <p className='text-white m-0'>
+              {new Date().getFullYear()} &copy; {formatMessage({id: 'DripFunnel'})}
             </p>
             <div className='d-flex'>
-              <Link to='/terms-of-use' className='me-4 text-gray-500'>
+              <a href='https://www.dripfunnel.com/termsofservice.html' className='me-4 text-white'>
                 {formatMessage({id: 'Terms of use'})}
-              </Link>
+              </a>
 
-              <Link to='/privacy-policy' className='text-gray-500'>
+              <a href='https://www.dripfunnel.com/privacypolicy.html' className='text-white'>
                 {formatMessage({id: 'Privacy Policy'})}
-              </Link>
+              </a>
             </div>
           </div>
           {/* end::Links */}

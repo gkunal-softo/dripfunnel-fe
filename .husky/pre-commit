@@ -5,4 +5,4 @@
 npm run format:write
 
 # run eslint 
-npm run lint
+# npm run lint

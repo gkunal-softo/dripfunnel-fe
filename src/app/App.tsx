@@ -9,16 +9,27 @@ import {getLocaleData} from '../_metronic/partials/layout/core/_requests'
 import axios from 'axios'
 import useAxiosResponse from './modules/widgets/components/General/useAxiosResponse'
 import {BillingAccessModal} from './modules/profile/views/BillingAccessModal'
+import {BillingModal} from './modules/onboarding/views/BillingModal'
+import useGetBillingData from './hooks/useGetBillingData'
+import {plans} from './modules/onboarding/core/_constants'
 
 const App = () => {
   const {
-    companyId,
     showBillingAccessModal,
     setShowBillingAccessModal,
     billingPortalUrl,
     userToken,
+    setShowBillingModal,
+    showBillingModal,
+    currencyBill,
+    selected,
+    currentState,
+    setUserToken,
+    teamId,
+    storeTeamId,
   } = useAuth()
   const [status, setStatus] = useState(true)
+  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData()
 
   const I18N_CONFIG_KEY = process.env.REACT_APP_I18N_CONFIG_KEY || 'i18nConfig'
   const Locale = async () => {
@@ -109,7 +120,23 @@ const App = () => {
     if (userToken) {
       Locale()
     }
-  }, [companyId]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const updateToken = async () => {
+      if (localStorage.getItem('kt-auth-react-v')) {
+        const token = JSON.parse(localStorage.getItem('kt-auth-react-v')!)
+        setUserToken(token)
+      }
+    }
+    updateToken()
+  }, [])
+
+  useEffect(() => {
+    if (!teamId) {
+      storeTeamId(JSON.parse(localStorage.getItem('teamId')!))
+    }
+  }, [])
   return (
     <Suspense fallback={<LayoutSplashScreen />}>
       <GoogleOAuthProvider clientId={process.env.REACT_APP_GOOGLE_CLIENT_ID as string}>
@@ -118,6 +145,17 @@ const App = () => {
             <AuthInit>
               <Outlet />
               <MasterInit />
+              <BillingModal
+                setModalShow={setShowBillingModal}
+                modalShow={showBillingModal}
+                currencyBill={currencyBill}
+                selected={selected}
+                currentState={currentState}
+                plans={plans}
+                upgrade={true}
+                getBillingDetails={getBillingDetailsAPI}
+                onAccessBillingPortal={onAccessBillingPortal}
+              />
               <BillingAccessModal
                 showBillingAccessModal={showBillingAccessModal}
                 setShowBillingAccessModal={setShowBillingAccessModal}

@@ -3,16 +3,16 @@ import axios from 'axios'
 export const API_URL = process.env.REACT_APP_BASE_API_URL
 const GET_NOTIFICATIONS = `${API_URL}/notifications`
 const GET_LOCALE = `${API_URL}/user-meta`
-export const getNotifications = (companyId: number | undefined) => {
-  return axios.get(`${GET_NOTIFICATIONS}/${companyId}`, {
+export const getNotifications = () => {
+  return axios.get(`${GET_NOTIFICATIONS}`, {
     validateStatus() {
       return true
     },
   })
 }
 
-export const getAllNotifications = (companyId: number | undefined) => {
-  return axios.get(`${GET_NOTIFICATIONS}/${companyId}/?all=true`, {
+export const getAllNotifications = () => {
+  return axios.get(`${GET_NOTIFICATIONS}/?all=true`, {
     validateStatus() {
       return true
     },

@@ -18,7 +18,6 @@ const initialValues = {
   firstname: '',
   lastname: '',
   email: '',
-  designation: '',
   roles: '',
 }
 
@@ -45,7 +44,6 @@ const UserModal = ({
 }) => {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
-  const {companyId} = useAuth()
 
   const userSchema = Yup.object().shape({
     firstname: Yup.string()
@@ -62,11 +60,6 @@ const UserModal = ({
       .email(formatMessage({id: 'Invalid email format'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
       .required(formatMessage({id: 'Email is required'})),
-    designation: Yup.string()
-      .min(1, formatMessage({id: 'Minimum 1 character is required'}))
-      .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Last name is required'}))
-      .nullable(),
     roles: Yup.string()
       .required(formatMessage({id: 'Role is required'}))
       .nullable(),
@@ -77,14 +70,12 @@ const UserModal = ({
       setLoading(true)
       if (!flag) {
         const payload = {
-          companyId: companyId?.toString(),
           Users: [
             {
               firstName: values.firstname,
               lastName: values.lastname,
               email: values.email,
-              designation: values.designation,
-              roleId: [values.roles],
+              role: values.roles,
             },
           ],
         }
@@ -105,12 +96,10 @@ const UserModal = ({
         }
       } else {
         const payload = {
-          companyId: companyId,
           firstName: values.firstname,
           lastName: values.lastname,
           email: values.email,
-          designation: values.designation,
-          roles: [values.roles],
+          role: values.roles,
         }
 
         const {
@@ -132,18 +121,15 @@ const UserModal = ({
       console.log(err)
     }
   }
-
   if (flag) {
     initialValues.firstname = userDetails?.firstName
     initialValues.lastname = userDetails?.lastName
     initialValues.email = userDetails?.email
-    initialValues.designation = userDetails?.designation
-    initialValues.roles = userDetails?.userRoles[0].roleId
+    initialValues.roles = userDetails?.role
   } else {
     initialValues.firstname = ''
     initialValues.lastname = ''
     initialValues.email = ''
-    initialValues.designation = ''
     initialValues.roles = ''
   }
   return (
@@ -195,20 +181,6 @@ const UserModal = ({
                       label={formatMessage({id: 'Email Address'})}
                       isTooltipNotRequired={true}
                     />
-
-                    <SelectInput
-                      label={formatMessage({
-                        id: 'Designation',
-                      })}
-                      fieldName={'designation'}
-                      placeholder={formatMessage({id: 'Enter designation'})}
-                      formik={formik}
-                      margin={'me-0'}
-                      options={designationOptions}
-                      isFieldArray={true}
-                      isTooltipNotRequired={true}
-                      width={3 - 5}
-                    />
                     <div className='col-12 mb-4'>
                       <label className='ps-0 font-size-13'>
                         {formatMessage({id: 'Assign Role'})}
@@ -234,66 +206,6 @@ const UserModal = ({
                         <TextInput
                           fieldName={'roles'}
                           formik={formik}
-                          customText={formatMessage({id: 'Billing Manager'})}
-                          placeholder=''
-                          fieldType={'radio'}
-                          isCheckbox={true}
-                          isWidthNotRequired={false}
-                          margin='0'
-                          isRadio={true}
-                          value={Roles.BILLING}
-                        />
-                      </div>
-                    </div>
-                    <div className='row'>
-                      <div className='col-6'>
-                        <TextInput
-                          fieldName={'roles'}
-                          formik={formik}
-                          customText={formatMessage({id: 'Investor Curator'})}
-                          placeholder=''
-                          fieldType={'radio'}
-                          isCheckbox={true}
-                          isWidthNotRequired={false}
-                          margin='0'
-                          isRadio={true}
-                          value={Roles.CURATOR}
-                        />
-                      </div>
-                      <div className='col-6'>
-                        <TextInput
-                          fieldName={'roles'}
-                          formik={formik}
-                          customText={formatMessage({id: 'Fund Raise Manager'})}
-                          placeholder=''
-                          fieldType={'radio'}
-                          isCheckbox={true}
-                          isWidthNotRequired={false}
-                          margin='0'
-                          isRadio={true}
-                          value={Roles.FRM}
-                        />
-                      </div>
-                    </div>
-                    <div className='row'>
-                      <div className='col-6'>
-                        <TextInput
-                          fieldName={'roles'}
-                          formik={formik}
-                          customText={formatMessage({id: 'Investor Relationship Manager'})}
-                          placeholder=''
-                          fieldType={'radio'}
-                          isCheckbox={true}
-                          isWidthNotRequired={false}
-                          margin='0'
-                          isRadio={true}
-                          value={Roles.IRM}
-                        />
-                      </div>
-                      <div className='col-6'>
-                        <TextInput
-                          fieldName={'roles'}
-                          formik={formik}
                           customText={formatMessage({id: 'Super Admin (Owner)'})}
                           placeholder=''
                           fieldType={'radio'}
@@ -302,6 +214,23 @@ const UserModal = ({
                           margin='0'
                           isRadio={true}
                           value={Roles.OWNER}
+                        />
+                      </div>
+                    </div>
+
+                    <div className='row'>
+                      <div className='col-6'>
+                        <TextInput
+                          fieldName={'roles'}
+                          formik={formik}
+                          customText={formatMessage({id: 'Member'})}
+                          placeholder=''
+                          fieldType={'radio'}
+                          isCheckbox={true}
+                          isWidthNotRequired={false}
+                          margin='0'
+                          isRadio={true}
+                          value={Roles.MEMBER}
                         />
                       </div>
                     </div>

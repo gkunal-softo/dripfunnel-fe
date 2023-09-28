@@ -1,5 +1,5 @@
 import {Form, Formik} from 'formik'
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import * as Yup from 'yup'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
@@ -8,16 +8,15 @@ import {
   localeInitialValues,
   localeOptions,
   timeFormatOptions,
-  timeZoneOptions,
 } from '../core/_constants'
 import {CustomButton} from '../../widgets/components/UI/CustomButton'
-import {createLocale, getLocale} from '../core/_requests'
+import {createLocale, getLocale, getTimeZone} from '../core/_requests'
 import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {getCompanyMetaIdType} from '../core/_models'
 import {getLocaleData} from '../../../../_metronic/partials/layout/core/_requests'
-
+import {TimeZoneCustomType, TimeZoneType} from '../core/_models'
 const localSchema = Yup.object().shape({
   locale: Yup.string(),
   timezone: Yup.string(),
@@ -32,7 +31,7 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const [status, setStatus] = useState(true)
-
+  const [timeZoneOptions, setTimeZoneOptions] = useState<TimeZoneCustomType[]>([])
   const onSubmit = async (values: {
     locale: string
     timezone: string
@@ -43,10 +42,10 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
     try {
       setLoading(true)
       const allpromises: any[] = [
-        createLocale('dateFormat', values.dateFormat, currentUser?.company[0].companyId),
-        createLocale('locale', values.locale, currentUser?.company[0].companyId),
-        createLocale('timeFormat', values.timeFormat, currentUser?.company[0].companyId),
-        createLocale('timezone', values.timezone, currentUser?.company[0].companyId),
+        createLocale('dateFormat', values.dateFormat),
+        createLocale('locale', values.locale),
+        createLocale('timeFormat', values.timeFormat),
+        createLocale('timezone', values.timezone),
       ]
 
       const data = await Promise.all(allpromises)
@@ -152,6 +151,29 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
       console.log(err)
     }
   }
+
+  useEffect(() => {
+    const handleTimeZone = async () => {
+      try {
+        const {
+          data: {data, success},
+        } = await getTimeZone()
+        if (success) {
+          const timeZoneData = data.map((timeZone: TimeZoneType) => {
+            return {
+              id: timeZone.timezoneId,
+              name: timeZone.title,
+              value: timeZone.gmtDiff,
+            }
+          })
+          setTimeZoneOptions(timeZoneData)
+        }
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    handleTimeZone()
+  }, [])
   return (
     <>
       {getLocaleApiLoading ? <Spinner /> : null}
