@@ -69,7 +69,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         await saveAuth(undefined)
       }
     },
-    scope: 'r_emailaddress r_liteprofile',
+    scope: 'email profile',
     onError: (error) => {
       console.log(error.errorMessage)
     },
