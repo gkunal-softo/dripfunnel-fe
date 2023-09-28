@@ -23,14 +23,14 @@ export const SelectTimePreferences = () => {
                 <Form>
                   <div className=' w-100'>
                     <div className=' mb-6'>
-                      <label className='col-lg-4 col-form-label required'>TimeZone</label>
+                      <label className='col-lg-4 col-form-label required'>{formatMessage({id: 'TimeZone'})}</label>
 
                       <div className='col-lg-8 fv-row'>
                         <select
                           className='form-select form-select-solid form-select-lg'
                           {...formik.getFieldProps('country')}
                         >
-                          <option value=''>Select timezone...</option>
+                          <option value=''>{formatMessage({id: 'Select timezone...'})}</option>
                           {timeZoneOptions.map((timezone) => (
                             <option value={timezone.value}>{timezone.name}</option>
                           ))}
@@ -41,7 +41,7 @@ export const SelectTimePreferences = () => {
                       <div className='col-lg-8'>
                         <div className='row'>
                           <div className='col-lg-6 fv-row'>
-                            <label className='col-lg-4 col-form-label required'>Start Time</label>
+                            <label className='col-lg-4 col-form-label required'>{formatMessage({id: 'Start Time'})}</label>
                             <input
                               type='time'
                               className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
@@ -49,7 +49,7 @@ export const SelectTimePreferences = () => {
                           </div>
 
                           <div className='col-lg-6 fv-row'>
-                            <label className='col-lg-4 col-form-label required'>End Time</label>
+                            <label className='col-lg-4 col-form-label required'>{formatMessage({id: 'End Time'})}</label>
                             <input
                               type='time'
                               className='form-control form-control-lg form-control-solid'
