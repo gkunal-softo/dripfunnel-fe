@@ -1,10 +1,13 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
 import {TreeNodeDropdown} from './TreeNodeDropdown'
 import {AddEndNodeDropdown} from './AddEndNodeDropdown'
 import {useIntl} from 'react-intl'
+import {getSingleWorkflow} from '../core/_requests'
+import {toast} from 'react-toastify'
+import {useLocation} from 'react-router-dom'
 
 const TreeStructure = ({node}: any) => {
   if (!node) {
@@ -109,7 +112,40 @@ const TreeDiagram = () => {
       },
     },
   }
-  return <BinaryTree tree={treeData} />
+  // useStates 
+  const [singleWorkflowData, setSingleWorkflowData] = useState<any>([])
+  const {formatMessage} = useIntl()
+  const location = useLocation()
+  const pathname = location.pathname
+  const parts = pathname.split('/')
+  const workflowId = parts[parts.length - 1]
+
+  const getSingleWorkflowData = async (workflowId:number) => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getSingleWorkflow(workflowId)
+
+      if (success) {
+        setSingleWorkflowData(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  useEffect(()=>{
+    getSingleWorkflowData(parseInt(workflowId))
+  },[])
+  return (
+    <>
+    {singleWorkflowData?.workflowSteps?
+  <BinaryTree tree={treeData} />:<div className='add-step-container'><button className='btn add-step-button'>Add</button></div>}
+  </>
+  )
 }
 
 export default TreeDiagram

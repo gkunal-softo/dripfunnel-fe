@@ -40,3 +40,11 @@ export const deleteWorkflow = (workflowId: number) => {
     },
   })
 }
+
+export const getSingleWorkflow=(workflowId:number)=>{
+  return axios.get(`${GET_ALL_WORKFLOWS}/${workflowId}`,{
+    validateStatus(status){
+      return true
+    },
+  })
+}
