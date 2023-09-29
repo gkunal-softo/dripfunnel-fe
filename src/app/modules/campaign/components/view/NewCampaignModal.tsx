@@ -31,7 +31,7 @@ export const NewCampaignModal = ({openCampaignModal,setOpenCampaignModal}:{openC
             <input
               type='text'
               className='custom-name-box'
-              placeholder='Enter name for your campaign'
+              placeholder={formatMessage({id:'Enter name for your campaign'})}
             //   value=
             />
           </div>

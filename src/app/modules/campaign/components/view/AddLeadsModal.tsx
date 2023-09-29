@@ -33,7 +33,7 @@ export const AddLeadsModal = ({
               </label>
               <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.NAME'})} />
             </p>
-            <input type='text' className='custom-name-box' placeholder='Enter name...' required />
+            <input type='text' className='custom-name-box' placeholder={formatMessage({id:'Enter name...'})} required />
           </div>
           <div>
             <div className='fw-bold mt-7 text-center'>

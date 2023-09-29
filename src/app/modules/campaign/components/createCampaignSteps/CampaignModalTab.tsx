@@ -35,7 +35,7 @@ export const CampaignModalTab = () => {
                     <span className='text-add-search'>
                       {formatMessage({id: 'Linkedin search'})}
                     </span>
-                    {formatMessage({id: ' and paste the URL below '})}
+                    &nbsp;{formatMessage({id: 'and paste the URL below '})}
                     <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
                   </div>
                   <input
