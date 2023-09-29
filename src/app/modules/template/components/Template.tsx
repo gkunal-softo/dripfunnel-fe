@@ -4,14 +4,19 @@ import '../styles/_template.scss'
 import {TemplateCard} from './TemplateCard'
 import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {getAllWorkflows} from '../core/_requests'
+import {getAllWorkflows, addNewWorkflow} from '../core/_requests'
 import {useEffect} from 'react'
 import {toast} from 'react-toastify'
+import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
 
 export function Template() {
   const {formatMessage} = useIntl()
   // useStates
   const [workflowData, setWorkflowData] = useState<any>([])
+  const [openCreateWorkflowModal, setOpenCreateWorkflowModal] = useState<boolean>(false)
+  const [workflowName, setWorkflowName] = useState<string>('')
+  const [workflowNameErr, setWorkflowNameErr] = useState<boolean>(false)
+  const [creatingWorkflow, setCreatingWorkflow] = useState<boolean>(false)
 
   const getAllWorkflowsData = async () => {
     try {
@@ -30,10 +35,35 @@ export function Template() {
       console.log(err)
     }
   }
+
+  const handleAddNewWorkflow = async (name: string) => {
+    if (!name) {
+      setWorkflowNameErr(true)
+      return
+    }
+    try {
+      setCreatingWorkflow(true)
+      const {
+        data: {success, errors},
+      } = await addNewWorkflow(name)
+      if (success) {
+        setOpenCreateWorkflowModal(false)
+        setCreatingWorkflow(false)
+        setWorkflowName('')
+        getAllWorkflowsData()
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+        setCreatingWorkflow(false)
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
   useEffect(() => {
     getAllWorkflowsData()
   }, [])
-  console.log(workflowData)
   return (
     <>
       <div className='d-flex justify-content-between'>
@@ -45,7 +75,10 @@ export function Template() {
             {formatMessage({id: 'Workflow'})}
           </PageTitle>
         </div>
-        <button className='mt-n7 border border-primary btn btn-primary height-36 d-flex align-items-center font-size-13'>
+        <button
+          onClick={() => setOpenCreateWorkflowModal(true)}
+          className='mt-n7 border border-primary btn btn-primary height-36 d-flex align-items-center font-size-13'
+        >
           {formatMessage({id: 'Add Workflow'})}
         </button>
       </div>
@@ -85,6 +118,16 @@ export function Template() {
           />
         </div> */}
       </div>
+      <AddNewWorkflowModal
+        openCreateWorkflowModal={openCreateWorkflowModal}
+        setOpenCreateWorkflowModal={setOpenCreateWorkflowModal}
+        workflowName={workflowName}
+        setWorkflowName={setWorkflowName}
+        handleAddNewWorkflow={handleAddNewWorkflow}
+        workflowNameErr={workflowNameErr}
+        setWorkflowNameErr={setWorkflowNameErr}
+        creatingWorkflow={creatingWorkflow}
+      />
     </>
   )
 }

@@ -19,3 +19,15 @@ export const getAllWorkflows = () => {
     },
   })
 }
+
+export const addNewWorkflow = (name: string) => {
+  const payload = {
+    name,
+  }
+
+  return axios.post(GET_ALL_WORKFLOWS, payload, {
+    validateStatus(status) {
+      return true
+    },
+  })
+}
