@@ -1,16 +1,16 @@
-import React, { useState } from 'react'
-import { toAbsoluteUrl } from '../../../../_metronic/helpers'
-import { useLinkedIn } from 'react-linkedin-login-oauth2'
-import { useGoogleLogin } from '@react-oauth/google'
+import React, {useState} from 'react'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {useLinkedIn} from 'react-linkedin-login-oauth2'
+import {useGoogleLogin} from '@react-oauth/google'
 import axios from 'axios'
-import { useNavigate } from 'react-router-dom'
-import { useAuth } from '../core/Auth'
-import { useIntl } from 'react-intl'
+import {useNavigate} from 'react-router-dom'
+import {useAuth} from '../core/Auth'
+import {useIntl} from 'react-intl'
 
-const SocialLoginButtons = ({ localStorageReferral }: { localStorageReferral?: string }) => {
+const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: string}) => {
   const navigate = useNavigate()
-  const { saveAuth, setUserToken, setNewTeam } = useAuth()
-  const { formatMessage } = useIntl()
+  const {saveAuth, setUserToken, setNewTeam} = useAuth()
+  const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [, setErrorsArray] = useState<string[]>()
@@ -20,7 +20,7 @@ const SocialLoginButtons = ({ localStorageReferral }: { localStorageReferral?: s
       setLoading1(true)
 
       const {
-        data: { data: googleData, errors, success },
+        data: {data: googleData, errors, success},
       } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
         type: 'GOOGLE',
         token: response.access_token,
@@ -43,14 +43,14 @@ const SocialLoginButtons = ({ localStorageReferral }: { localStorageReferral?: s
     },
   })
 
-  const { linkedInLogin } = useLinkedIn({
+  const {linkedInLogin} = useLinkedIn({
     clientId: process.env.REACT_APP_LINKEDIN_CLIENT_ID as string,
     redirectUri: `${window.location.origin}/auth/linkedin`,
     scope: 'openid email profile',
     onSuccess: async (code) => {
       setLoading(true)
       const {
-        data: { data: linkedinData, errors, success },
+        data: {data: linkedinData, errors, success},
       } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
         type: 'LINKEDIN',
         token: code,
@@ -90,11 +90,11 @@ const SocialLoginButtons = ({ localStorageReferral }: { localStorageReferral?: s
             className='h-15px google-signin-button me-3'
           />
           {!loading1 && (
-            <span className='indicator-label'>{formatMessage({ id: 'Continue with Google' })}</span>
+            <span className='indicator-label'>{formatMessage({id: 'Continue with Google'})}</span>
           )}
           {loading1 && (
-            <span className='indicator-progress' style={{ display: 'block' }}>
-              {formatMessage({ id: 'Please wait...' })}
+            <span className='indicator-progress' style={{display: 'block'}}>
+              {formatMessage({id: 'Please wait...'})}
               <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
             </span>
           )}
@@ -121,11 +121,11 @@ const SocialLoginButtons = ({ localStorageReferral }: { localStorageReferral?: s
             className='theme-dark-show h-15px me-3'
           />
           {!loading && (
-            <span className='indicator-label'>{formatMessage({ id: 'Continue with LinkedIn' })}</span>
+            <span className='indicator-label'>{formatMessage({id: 'Continue with LinkedIn'})}</span>
           )}
           {loading && (
-            <span className='indicator-progress' style={{ display: 'block' }}>
-              {formatMessage({ id: 'Please wait...' })}
+            <span className='indicator-progress' style={{display: 'block'}}>
+              {formatMessage({id: 'Please wait...'})}
               <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
             </span>
           )}
