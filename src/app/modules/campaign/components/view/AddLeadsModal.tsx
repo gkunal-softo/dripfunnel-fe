@@ -4,13 +4,19 @@ import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
-import { AddLeadsMethods } from './AddLeadsMethods'
+import {CampaignModalTab} from '../createCampaignSteps/CampaignModalTab'
 
-export const AddLeadsModal = ({openLeadsModal,setOpenLeadsModal}:{openLeadsModal:boolean,setOpenLeadsModal:(value:boolean)=>void}) => {
-    const {formatMessage} = useIntl()
+export const AddLeadsModal = ({
+  openLeadsModal,
+  setOpenLeadsModal,
+}: {
+  openLeadsModal: boolean
+  setOpenLeadsModal: (value: boolean) => void
+}) => {
+  const {formatMessage} = useIntl()
   return (
-   <>
-   <Modal
+    <>
+      <Modal
         show={openLeadsModal}
         onHide={() => setOpenLeadsModal(false)}
         aria-labelledby='contained-modal-title-vcenter'
@@ -21,22 +27,19 @@ export const AddLeadsModal = ({openLeadsModal,setOpenLeadsModal}:{openLeadsModal
         </Modal.Header>
         <Modal.Body>
           <div>
-          <p><label htmlFor='uploadLink' className='form-label custom-label-leads'>
-              {formatMessage({id: 'Give your list a name'})}
-            </label>
-            <ToolTipUI
-              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.NAME'})}
-            /></p>
-            <input
-              type='text'
-              className='custom-name-box'
-              placeholder='Enter name...'
-            required
-            />
+            <p>
+              <label htmlFor='uploadLink' className='form-label custom-label-leads'>
+                {formatMessage({id: 'Give your list a name'})}
+              </label>
+              <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.NAME'})} />
+            </p>
+            <input type='text' className='custom-name-box' placeholder='Enter name...' required />
           </div>
           <div>
-            <div className='fw-bold mt-7 text-center'>{formatMessage({id: 'How would you like to add leads?'})}</div>
-            <AddLeadsMethods/>
+            <div className='fw-bold mt-7 text-center'>
+              {formatMessage({id: 'How would you like to add leads?'})}
+            </div>
+            <CampaignModalTab />
           </div>
         </Modal.Body>
         <Modal.Footer>
@@ -47,7 +50,7 @@ export const AddLeadsModal = ({openLeadsModal,setOpenLeadsModal}:{openLeadsModal
             textColor='#7E8299'
             padding='12px 16px'
             onClick={() => {
-                setOpenLeadsModal(false)
+              setOpenLeadsModal(false)
             }}
             buttonText='Cancel'
             minWidth={56}
@@ -67,6 +70,6 @@ export const AddLeadsModal = ({openLeadsModal,setOpenLeadsModal}:{openLeadsModal
           />
         </Modal.Footer>
       </Modal>
-   </>
+    </>
   )
 }
