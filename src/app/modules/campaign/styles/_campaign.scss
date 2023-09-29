@@ -39,7 +39,7 @@
 }
 
 .campaigns-table thead .table-head-text {
-  color: #b288d3;
+  color: #ff8f55;
 }
 
 .campaigns-table thead tr th:nth-child(2) {
@@ -111,7 +111,7 @@
 }
 
 .campaigns-table tbody .table-body-dynamic-text {
-  color: #b288d3;
+  color: #ff8f55;
 }
 
 .campaigns-table tbody .table-body-fix-text {
@@ -156,7 +156,7 @@
 }
 
 .toggle-button.not-active .slider {
-  background-color: #a06cc9;
+  background-color: #ff8f55;
 }
 
 .progress-vertical {
@@ -283,10 +283,10 @@
   border-radius: 5px;
   background-color: #f1faff;
   color: #4776e6;
-  
   label {
     font-weight: 500;
   }
+
   div {
     width: 300px;
   }
@@ -384,4 +384,41 @@
   height: 38px;
   text-align: center;
   align-items: center;
+}
+// single campaign
+.custom-small-cards {
+  border-radius: 10px;
+}
+
+.small-heading {
+  font-size: 13px;
+}
+
+// settings in analytics
+
+.change-value-box {
+  height: 38px;
+  width: 100% !important;
+  border-radius: 5px;
+  border: 1px solid #0173e1;
+  padding: 10px;
+}
+
+.change-value-box:focus {
+  outline: none;
+  border: 2px solid #4776e6;
+}
+
+.add-lead-analytics-btn {
+  background-color: #0173e1;
+  font-size: 13px;
+}
+
+.custom-dropdown {
+  border: none !important;
+  outline: none !important;
+}
+
+.dropdown-text {
+  color: #aaadb7;
 }
