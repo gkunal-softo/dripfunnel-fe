@@ -82,9 +82,9 @@ export function Template() {
           {formatMessage({id: 'Add Workflow'})}
         </button>
       </div>
-      <div className='d-flex justify-content-between align-items-center template-main-wrapper gap-3'>
-        {workflowData?.map((cardData: any) => (
-          <div>
+      <div className='gap-3'>
+        <div className='row g-6 g-xl-9 p-5'>
+          {workflowData?.map((cardData: any) => (
             <TemplateCard
               btnText={cardData?.name}
               thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
@@ -97,8 +97,8 @@ export function Template() {
               teamId={cardData?.teamId}
               firstStepId={cardData?.firstStepId}
             />
-          </div>
-        ))}
+          ))}
+        </div>
         {/* <div>
           <TemplateCard
             btnText='Template 2'
