@@ -30,6 +30,7 @@ const PrivateRoutes = () => {
       {newTeam ?? teamId ? (
         <Route element={<MasterLayout />}>
           <Route path='campaigns/*' element={<CampaignRoutes />} />
+          <Route path='workflow/*' element={<Template />} />
           <Route
             path='settings'
             element={
@@ -40,8 +41,6 @@ const PrivateRoutes = () => {
           />
           <Route path='activity-control' element={<Activity />} />
           <Route path='activity-log' element={<ActivityLog />} />
-          <Route path='template' element={<Template />} />
-          <Route path='tree' element={<TreeDiagram />} />
           <Route path='*' element={<ErrorsPage />} />
         </Route>
       ) : (

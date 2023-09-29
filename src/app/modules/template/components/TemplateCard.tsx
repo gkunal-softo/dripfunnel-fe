@@ -1,7 +1,7 @@
 import React from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {Link, useNavigate} from 'react-router-dom'
+import {useNavigate} from 'react-router-dom'
 import {useIntl} from 'react-intl'
 
 export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnailImg: string}) {
@@ -20,7 +20,7 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
           </p>
           <img
             className='delete-icon cursor-pointer'
-            src={toAbsoluteUrl('media/icons/investor/delete.svg')}
+            src={toAbsoluteUrl('/media/icons/investor-updates/deleteRed.svg')}
             alt='delete'
             height='20px'
             width='20px'
@@ -33,10 +33,10 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
               <button className='btn btn-outline p-3 text-center ms-2'>
                 <div
                   className='d-flex justify-space-between cursor-pointer'
-                  onClick={() => navigate('/tree')}
+                  onClick={() => navigate(':workflowId')}
                 >
                   <img
-                    src={toAbsoluteUrl('media/icons/duotune/general/pencil.svg')}
+                    src={toAbsoluteUrl('/media/icons/duotune/general/pencil.svg')}
                     alt='delete'
                     height='20px'
                     width='20px'
