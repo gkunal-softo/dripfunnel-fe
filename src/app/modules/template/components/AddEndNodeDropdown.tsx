@@ -1,9 +1,39 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import {useIntl} from 'react-intl'
 import '../styles/_template.scss'
+import {getWorkflowActions} from '../core/_requests'
+
+import {useEffect, useState} from 'react'
+
+import {toast} from 'react-toastify'
 
 const AddEndNodeDropdown = () => {
   const {formatMessage} = useIntl()
+
+  // useStates
+  const [dropdownOptionsList, setDropdownOptionsList] = useState<any>([])
+
+  const getAllWorkflowActions = async () => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getWorkflowActions()
+
+      if (success) {
+        setDropdownOptionsList(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    getAllWorkflowActions()
+  }, [])
 
   return (
     <>
@@ -14,18 +44,17 @@ const AddEndNodeDropdown = () => {
 
         <div className='separator border-gray-200'></div>
 
-        <div className='option-padding'>
-          <p className='mb-0 text-dark'>{formatMessage({id: 'Connect'})}</p>
-        </div>
+        {dropdownOptionsList.map((option: any) => (
+          <>
+            <div className='option-padding' key={option.id}>
+              <p className='mb-0 text-dark'>{option.name}</p>
+            </div>
 
-        <div className='separator border-gray-200'></div>
-        <div className='option-padding'>
-          <p className='mb-0 text-dark'>{formatMessage({id: 'Message'})}</p>
-        </div>
-        <div className='separator border-gray-200'></div>
-        <div className='option-padding'>
-          <p className='mb-0 text-dark'>{formatMessage({id: 'Email'})}</p>
-        </div>
+            {!option[dropdownOptionsList.length - 1] && (
+              <div className='separator border-gray-200'></div>
+            )}
+          </>
+        ))}
       </div>
     </>
   )
