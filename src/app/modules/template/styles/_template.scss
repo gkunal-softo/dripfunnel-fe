@@ -98,21 +98,25 @@
   display: flex;
   justify-content: center;
 }
+
 .node-container {
   text-align: -webkit-center;
 }
+
 .vertical-line {
   margin-top: 8px;
   width: 1px;
   height: 3rem;
   background-color: #000;
 }
+
 .horizontal-line {
   width: 50%;
   height: 1px;
   background-color: #000;
   position: relative;
 }
+
 .horizontal-line::after {
   content: '';
   position: absolute;
@@ -123,6 +127,7 @@
   height: 3rem;
   background-color: #000;
 }
+
 .horizontal-line::before {
   content: '';
   position: absolute;
@@ -133,6 +138,7 @@
   height: 3rem;
   background-color: #000;
 }
+
 .card-option-wrapper {
   position: relative;
 
@@ -145,6 +151,7 @@
     border-radius: 6px;
   }
 }
+
 .option-padding {
   color: #585960;
   cursor: pointer;
@@ -154,6 +161,7 @@
   padding: 8px 16px;
   transition: all 0.3s ease;
 }
+
 .tree-node-dropdown {
   // position: absolute;
   // top: 100%; /* Position it below the parent div */
@@ -167,6 +175,7 @@
   width: 130px;
   z-index: 1;
 }
+
 .node-end-add {
   font-weight: bold;
   width: 10rem;
@@ -174,11 +183,20 @@
   text-align: center;
   margin: 8px 2.5rem 0 2.5rem;
 }
+
 .add-end-span {
   border: 1px dashed #ff8f55;
   border-radius: 0 0 0 0.625rem;
   padding: 5px;
 }
+
+.add-first-step {
+  border: 1px dashed #ff8f55;
+  border-radius: 0.625rem 0.625rem 0.625rem 0.625rem;
+  padding: 5px;
+  width: 150px;
+}
+
 .remove-add-span {
   border: 1px dashed #ff8f55;
   border-left: none;

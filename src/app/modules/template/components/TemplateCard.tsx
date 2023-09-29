@@ -3,20 +3,51 @@ import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useNavigate} from 'react-router-dom'
 import {useIntl} from 'react-intl'
+import {useDateFormat} from '../../../hooks/useDateFormat'
+import {DateTime} from 'luxon'
 
-export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnailImg: string}) {
+export function TemplateCard({
+  btnText,
+  thumbnailImg,
+  lastEditedDate,
+  creationDate,
+  workflowId,
+  userfirstName,
+  userLastName,
+  userId,
+  teamId,
+  firstStepId,
+}: {
+  btnText: string
+  thumbnailImg: string
+  lastEditedDate: string
+  creationDate: string
+  workflowId: number
+  userfirstName: string
+  userLastName: string
+  userId: number
+  teamId: number
+  firstStepId: number
+}) {
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
+  const {getDateValue} = useDateFormat()
+  const fullName = userfirstName + ' ' + userLastName
   return (
     <>
       <div className='Template-Card-Wrapper mt-5'>
         <div className='card'>
           <p className='edit-icon bg-white text-dark p-2 rounded'>
             {formatMessage({id: 'Last edited : '})}
-            <span>Sep 9, 2023</span>
+            <span>
+              {getDateValue(lastEditedDate?.toString())
+                ? getDateValue(lastEditedDate?.toString())
+                : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
+            </span>
           </p>
           <p className='img-title text-light p-2 rounded' style={{backgroundColor: '#ff8f55'}}>
-            {formatMessage({id: 'DripFunnel'})}
+            {userId && fullName}
+            {!userId && formatMessage({id: 'DripFunnel'})}
           </p>
           <img
             className='delete-icon cursor-pointer'
@@ -33,22 +64,39 @@ export function TemplateCard({btnText, thumbnailImg}: {btnText: string; thumbnai
               <button className='btn btn-outline p-3 text-center ms-2'>
                 <div
                   className='d-flex justify-space-between cursor-pointer'
-                  onClick={() => navigate(':workflowId')}
+                  onClick={() => navigate(workflowId)}
                 >
-                  <img
-                    src={toAbsoluteUrl('/media/icons/duotune/general/pencil.svg')}
-                    alt='delete'
-                    height='20px'
-                    width='20px'
-                    className='me-2'
-                  />
-                  <span>{formatMessage({id: 'View/Edit'})}</span>
+                  {userId && teamId ? (
+                    <img
+                      className='me-4'
+                      width='18px'
+                      height='18px'
+                      src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
+                    />
+                  ) : (
+                    <img
+                      src={toAbsoluteUrl('/media/icons/duotune/general/pencil.svg')}
+                      alt='delete'
+                      height='20px'
+                      width='20px'
+                      className='me-2'
+                    />
+                  )}
+                  <span>
+                    {userId && teamId
+                      ? formatMessage({id: 'Preview'})
+                      : formatMessage({id: 'View/Edit'})}
+                  </span>
                 </div>
               </button>
             </div>
             <div className='d-flex justify-content-start fw-light'>
               {formatMessage({id: 'Saved on :'})}
-              <span className='ms-1'>July 23, 2023</span>
+              <span className='ms-1'>
+                {getDateValue(creationDate?.toString())
+                  ? getDateValue(creationDate?.toString())
+                  : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}
+              </span>
             </div>
           </div>
         </div>
