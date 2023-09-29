@@ -1,10 +1,13 @@
-import React from 'react'
+import React, {useState} from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useNavigate} from 'react-router-dom'
 import {useIntl} from 'react-intl'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {DateTime} from 'luxon'
+import {deleteWorkflow} from '../core/_requests'
+import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
+import {toast} from 'react-toastify'
 
 export function TemplateCard({
   btnText,
@@ -17,6 +20,7 @@ export function TemplateCard({
   userId,
   teamId,
   firstStepId,
+  getAllWorkflowsData,
 }: {
   btnText: string
   thumbnailImg: string
@@ -28,11 +32,39 @@ export function TemplateCard({
   userId: number
   teamId: number
   firstStepId: number
+  getAllWorkflowsData: () => void
 }) {
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const fullName = userfirstName + ' ' + userLastName
+
+  // useStates
+  const [openDeleteModal, setOpenDeleteModal] = useState<boolean>(false)
+  const [deleteLoading, setDeleteLoading] = useState<boolean>(false)
+
+  const handleDeleteWorkflow = async (workflowId: number) => {
+    try {
+      setDeleteLoading(true)
+      const {
+        data: {success, errors},
+      } = await deleteWorkflow(workflowId)
+      if (success) {
+        setDeleteLoading(false)
+        setOpenDeleteModal(false)
+        getAllWorkflowsData()
+        toast.success(formatMessage({id: 'Workflow Deleted successfully'}))
+      } else {
+        setDeleteLoading(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setDeleteLoading(false)
+      console.log(err)
+    }
+  }
   return (
     <>
       <div className='col-md-5 col-xl-3 '>
@@ -50,13 +82,15 @@ export function TemplateCard({
               {userId && fullName}
               {!userId && formatMessage({id: 'DripFunnel'})}
             </p>
-            <img
-              className='delete-icon cursor-pointer'
-              src={toAbsoluteUrl('/media/icons/investor-updates/deleteRed.svg')}
-              alt='delete'
-              height='20px'
-              width='20px'
-            />
+            <div onClick={() => setOpenDeleteModal(true)}>
+              <img
+                className='delete-icon cursor-pointer'
+                src={toAbsoluteUrl('/media/icons/investor-updates/deleteRed.svg')}
+                alt='delete'
+                height='20px'
+                width='20px'
+              />
+            </div>
             <img src={thumbnailImg} className='img-fluid' alt='Card' />
             <div className='template-card-body'>
               <div className='py-5 d-flex align-items-center justify-content-between '>
@@ -103,6 +137,17 @@ export function TemplateCard({
           </div>
         </div>
       </div>
+      <DeleteConfirmationModal
+        showDeleteModal={openDeleteModal}
+        setDeleteShowModal={setOpenDeleteModal}
+        headingMessage={formatMessage({id: 'Delete Workflow'})}
+        description={formatMessage({
+          id: 'Are you sure you want to delete this workflow permanently?',
+        })}
+        handleDelete={handleDeleteWorkflow}
+        deleteLoading={deleteLoading}
+        id={workflowId}
+      />
     </>
   )
 }

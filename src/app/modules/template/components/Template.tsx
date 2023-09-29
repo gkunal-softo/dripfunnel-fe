@@ -96,27 +96,10 @@ export function Template() {
               userId={cardData?.user?.userId}
               teamId={cardData?.teamId}
               firstStepId={cardData?.firstStepId}
+              getAllWorkflowsData={getAllWorkflowsData}
             />
           ))}
         </div>
-        {/* <div>
-          <TemplateCard
-            btnText='Template 2'
-            thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
-          />
-        </div>
-        <div>
-          <TemplateCard
-            btnText='Template 3'
-            thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
-          />
-        </div>
-        <div>
-          <TemplateCard
-            btnText='Template 4'
-            thumbnailImg={toAbsoluteUrl('/media/icons/duotune/arrows/arr075.svg')}
-          />
-        </div> */}
       </div>
       <AddNewWorkflowModal
         openCreateWorkflowModal={openCreateWorkflowModal}

@@ -3,6 +3,7 @@ const API_URL = process.env.REACT_APP_BASE_API_URL
 // API declarations
 export const GET_WORKFLOW_ACTIONS = `${API_URL}/workflow/actions`
 export const GET_ALL_WORKFLOWS = `${API_URL}/workflow`
+export const DELETE_WORKFLOW = `${API_URL}/workflow`
 
 export const getWorkflowActions = () => {
   return axios.get(`${GET_WORKFLOW_ACTIONS}`, {
@@ -26,6 +27,14 @@ export const addNewWorkflow = (name: string) => {
   }
 
   return axios.post(GET_ALL_WORKFLOWS, payload, {
+    validateStatus(status) {
+      return true
+    },
+  })
+}
+
+export const deleteWorkflow = (workflowId: number) => {
+  return axios.delete(`${DELETE_WORKFLOW}/${workflowId}`, {
     validateStatus(status) {
       return true
     },
