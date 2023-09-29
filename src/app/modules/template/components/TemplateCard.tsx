@@ -64,7 +64,7 @@ export function TemplateCard({
               <button className='btn btn-outline p-3 text-center ms-2'>
                 <div
                   className='d-flex justify-space-between cursor-pointer'
-                  onClick={() => navigate(workflowId)}
+                  onClick={() => navigate(`${workflowId}`)}
                 >
                   {userId && teamId ? (
                     <img
