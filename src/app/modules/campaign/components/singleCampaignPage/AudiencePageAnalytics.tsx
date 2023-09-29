@@ -9,9 +9,9 @@ export const AudiencePageAnalytics = () => {
     <>
      <>
      <div className='w-100 bg-white p-5 d-flex justify-content-between'>
-        <h4>Lists of Leads</h4>
+        <h4>{formatMessage({id:'Lists of Leads'})}</h4>
         <button className='btn add-lead-analytics-btn text-white'>
-            Add leads
+            {formatMessage({id:'Add leads'})}
         </button>
      </div>
     <div className='table-responsive'>
