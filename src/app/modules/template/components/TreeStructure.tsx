@@ -23,7 +23,7 @@ const TreeStructure = ({node}: any) => {
               className='ms-1'
               width='18px'
               height='18px'
-              src={toAbsoluteUrl('media/icons/duotune/general/eye.png')}
+              src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
             />
             {node.value}
             <div className='card-option-wrapper'>
