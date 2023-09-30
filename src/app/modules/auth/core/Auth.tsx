@@ -44,6 +44,8 @@ type AuthContextProps = {
   setBillingPortalUrl: Dispatch<SetStateAction<string | undefined>>
   teamId: number | undefined
   storeTeamId: Dispatch<SetStateAction<number | undefined>>
+  selectedPlan:any
+  setSelectedPlan:Dispatch<SetStateAction<any>>
 }
 
 const initAuthContextPropsState = {
@@ -77,6 +79,8 @@ const initAuthContextPropsState = {
   setBillingPortalUrl: () => {},
   teamId: undefined,
   storeTeamId: () => {},
+  selectedPlan:[],
+  setSelectedPlan:()=>{}
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -100,6 +104,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [showBillingAccessModal, setShowBillingAccessModal] = useState(false)
   const [billingPortalUrl, setBillingPortalUrl] = useState<string | undefined>()
   const [teamId, storeTeamId] = useState<any>()
+  const[selectedPlan,setSelectedPlan]=useState<any>([])
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -157,6 +162,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setBillingPortalUrl,
         teamId,
         storeTeamId,
+        selectedPlan,
+        setSelectedPlan
       }}
     >
       {children}

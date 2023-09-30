@@ -28,7 +28,12 @@
   margin: auto;
   padding: 5%;
 }
-
+.professional-background{
+  background-color: #ff6b3d;
+}
+.bg-white{
+  background-color: white !important;
+}
 .color-plan {
   color: #ff6b3d;
 }
@@ -102,7 +107,7 @@
   color: black;
 }
 .trial-btn {
-  background-color: var(--orange-color) !important;
+  background-color: var(--orange-color);
   color: white;
   border-radius: 25px;
   margin: 0 auto;
@@ -110,9 +115,11 @@
   font-size: 16px;
   padding: 15px;
 }
-.trial-btn:hover {
-  color: white;
+.trial-btn-professional{
+  background-color: white !important;
+  color: #ff6b3d !important;
 }
+
 .card-list {
   height: 350px;
 }
@@ -134,10 +141,10 @@
   text-align: center;
   align-items: center;
 }
-.center-trial-btn:hover {
-  background-color: white !important;
-  color: black;
-}
+// .center-trial-btn:hover {
+//   background-color: white !important;
+//   color: black;
+// }
 .free-trial {
   font-size: 16px;
   color: black;
@@ -146,3 +153,37 @@
   width: 150px;
   height: 30px;
 }
+.w-70{
+  width:70%;
+}
+#currency {
+  padding-left: 30px; 
+  background-repeat: no-repeat;
+  background-position: 5px center; 
+}
+
+#currency option {
+  padding-left: 20px;
+}
+
+#currency option[value='INR'] {
+  background-image: url('../../../../_metronic/assets/images/svg/onboarding/indianFlag.svg'); /* Replace with the path to your American flag image */
+}
+
+#currency option[value='USD'] {
+  background-image: url('../../../../_metronic/assets/images/svg/onboarding/indianFlag.svg'); /* Replace with the path to your Indian flag image */
+}
+.selected-card {
+  opacity: 1; 
+}
+
+#pricing-modal .card {
+  opacity: 0.6;
+  transition: opacity 0.3s ease; 
+}
+
+.card:hover{
+  opacity: 1; 
+}
+
+

@@ -30,7 +30,7 @@ export function Billing({
       setAccessLoading(false)
       console.log(err)
     }
-  }
+  }  
 
   return (
     <>

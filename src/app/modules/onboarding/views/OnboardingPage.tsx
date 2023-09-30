@@ -29,6 +29,7 @@ export const OnboardingPage = () => {
     currencyBill,
     currentState,
     setNewTeam,
+    selectedPlan,
   } = useAuth()
 
   const navigate = useNavigate()
@@ -91,10 +92,9 @@ export const OnboardingPage = () => {
 
   const onUpgradePlan = async () => {
     try {
-      const chargebeePlanId = `${selected}-${currencyBill}-${currentState}`
       const {
         data: {success, errors},
-      } = await updateBillingAccess(chargebeePlanId)
+      } = await updateBillingAccess(selectedPlan[0]?.id)
       if (success) {
         toast.success(formatMessage({id: 'Successful Update Plan'}))
         const result: any = await getBillingDetailsAPI!()
@@ -132,15 +132,17 @@ export const OnboardingPage = () => {
   return (
     <div className='d-flex justify-content-center align-items-center min-vh-100'>
       <div className='company-container container-border d-flex flex-column justify-content-end'>
-        <div className='border border-2 rounded-3 me-10 my-10 p-5 border-design'>
+        <div className='border border-2 rounded-3 me-10 my-10 p-4 border-design'>
           <div className='d-flex justify-content-between'>
             <div className='d-flex'>
               <img src={plant} className='align-self-start mt-2 me-4' alt='plant' />
               <div className='d-flex flex-column mb-2'>
-                <h2 className='font-size-24 m-0 color-plan mb-2'>{selected}</h2>
+                <h2 className='font-size-24 m-0 color-plan mb-2'>
+                  {selectedPlan?.length === 0 ? defaultPlan[0]?.title : selectedPlan[0]?.title}
+                </h2>
                 <span className='d-flex align-items-center gap-2'>
                   <p className='m-0 text-muted font-size-10 free-color-trail'>
-                    {formatMessage({id: 'Try 7 Days Free trail'})}
+                    {formatMessage({id: 'Try 7 Days Free trial'})}
                   </p>
                 </span>
                 <div className='change-plan-button'>
@@ -164,17 +166,24 @@ export const OnboardingPage = () => {
               </div>
             </div>
 
-            <div>
-              {
+            <div className='flex-end'>
+              {selectedPlan?.length === 0 ? (
                 <div>
-                  {defaultPlan &&
-                    defaultPlan[0]?.features?.map((feature: any, index: number) => (
-                      <li className='plan-list' key={index}>
-                        {feature.title}
-                      </li>
-                    ))}
+                  {defaultPlan[0]?.features?.map((feature: any, index: number) => (
+                    <li className='plan-list' key={index}>
+                      {feature.title}
+                    </li>
+                  ))}
                 </div>
-              }
+              ) : (
+                <div>
+                  {selectedPlan[0]?.features.map((feature: any, index: number) => (
+                    <li className='plan-list' key={index}>
+                      {feature.title}
+                    </li>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -184,11 +193,7 @@ export const OnboardingPage = () => {
             onClick={() => {
               setNewTeam(undefined)
               navigate('/campaigns')
-              if (!billingData) {
-                onUpgradePlan()
-              } else {
-                navigate('/campaigns')
-              }
+              onUpgradePlan()
             }}
           >
             {formatMessage({id: 'Next'})}
