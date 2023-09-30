@@ -58,7 +58,7 @@ export const BillingModal = ({
   const [currencyCode, setCurrencyCode] = useState('INR')
   const [active, setActive] = useState('Yearly')
   const [clicked, setClickedId] = useState<string | null>(null)
-  const [selectedIds, setSelectedIds] = useState<any>([]);
+  const [selectedIds, setSelectedIds] = useState<any>([])
 
   const handleCurrencyChange = (event: any) => {
     setSelectedCurrency(event.target.value)
@@ -72,7 +72,7 @@ export const BillingModal = ({
     setShowBillingAccessModal,
     setBillingPortalUrl,
     setSelectedPlan,
-    selectedPlan
+    selectedPlan,
   } = useAuth()
 
   const onUpgradePlan = async () => {
@@ -353,7 +353,7 @@ export const BillingModal = ({
                       <div
                         onClick={() => {
                           setClickedId(featureItem.id)
-                          setSelectedIds([featureItem.id]);
+                          setSelectedIds([featureItem.id])
                         }}
                         className={`col-10 btn trial-btn text-center mt-5 ${
                           featureItem.title === 'Professional' ? 'trial-btn-professional' : ''
@@ -412,8 +412,8 @@ export const BillingModal = ({
                 if (location.pathname.includes('/settings')) {
                   onUpgradePlan()
                 } else {
-                  setPropeties();
-                  setShowBillingModal(false);
+                  setPropeties()
+                  setShowBillingModal(false)
                 }
               }}
               loading={loading}

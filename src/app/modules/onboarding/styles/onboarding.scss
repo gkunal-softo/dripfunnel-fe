@@ -28,10 +28,10 @@
   margin: auto;
   padding: 5%;
 }
-.professional-background{
+.professional-background {
   background-color: #ff6b3d;
 }
-.bg-white{
+.bg-white {
   background-color: white !important;
 }
 .color-plan {
@@ -115,7 +115,7 @@
   font-size: 16px;
   padding: 15px;
 }
-.trial-btn-professional{
+.trial-btn-professional {
   background-color: white !important;
   color: #ff6b3d !important;
 }
@@ -153,13 +153,13 @@
   width: 150px;
   height: 30px;
 }
-.w-70{
-  width:70%;
+.w-70 {
+  width: 70%;
 }
 #currency {
-  padding-left: 30px; 
+  padding-left: 30px;
   background-repeat: no-repeat;
-  background-position: 5px center; 
+  background-position: 5px center;
 }
 
 #currency option {
@@ -174,16 +174,14 @@
   background-image: url('../../../../_metronic/assets/images/svg/onboarding/indianFlag.svg'); /* Replace with the path to your Indian flag image */
 }
 .selected-card {
-  opacity: 1; 
+  opacity: 1;
 }
 
 #pricing-modal .card {
   opacity: 0.6;
-  transition: opacity 0.3s ease; 
+  transition: opacity 0.3s ease;
 }
 
-.card:hover{
-  opacity: 1; 
+.card:hover {
+  opacity: 1;
 }
-
-
