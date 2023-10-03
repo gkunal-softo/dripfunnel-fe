@@ -53,7 +53,7 @@ export function verifyRegister(token: string) {
       },
 
       validateStatus() {
-        return true 
+        return true
       },
     }
   )

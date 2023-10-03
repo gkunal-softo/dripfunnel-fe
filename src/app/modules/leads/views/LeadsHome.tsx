@@ -9,6 +9,7 @@ const LeadsHome = () => {
   const [getLeadsLoader, setGetLeadsLoader] = useState(true)
   const [searchLead, setSearchLead] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
+  const [campaignId, setCampaignId] = useState(0)
   console.log(currentPage)
   const [leadsCount, setLeadsCount] = useState(0)
   const [leadData, setLeadData] = useState([])
@@ -19,11 +20,12 @@ const LeadsHome = () => {
       setGetLeadsLoader(true)
       const {
         data: {success, errors, data},
-      } = await getLeads({currentPage, size, searchLead})
+      } = await getLeads({currentPage, size, searchLead, campaignId})
       if (success) {
-        setGetLeadsLoader(false)
+        console.log(data.leads)
         setLeadsCount(data.totalLeadsCount)
         setLeadData(data.leads)
+        setGetLeadsLoader(false)
       } else {
         setGetLeadsLoader(false)
       }
@@ -41,11 +43,16 @@ const LeadsHome = () => {
     return () => {
       clearTimeout(debounceTimeout)
     }
-  }, [currentPage, searchLead])
+  }, [currentPage, searchLead, campaignId])
 
   return (
     <>
-      <LeadFilter searchLead={searchLead} setSearchLead={setSearchLead} />
+      <LeadFilter
+        searchLead={searchLead}
+        setSearchLead={setSearchLead}
+        campaignId={campaignId}
+        setCampaignId={setCampaignId}
+      />
       <LeadTable
         currentPage={currentPage}
         setCurrentPage={setCurrentPage}

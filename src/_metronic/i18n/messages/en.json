@@ -1497,5 +1497,9 @@
   "Location": "Location",
   "Last action": "Last action",
   "Leads": "Leads",
-  "Search leads":"Search leads"
+  "Search leads": "Search leads",
+  "Export  CSV": "Export  CSV",
+  "Confirm to download the csv file": "Confirm to download the csv file",
+  "Delete lead": "Delete lead",
+  "Are you sure you want to delete this lead": "Are you sure you want to delete this lead"
 }
