@@ -6,12 +6,18 @@ import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {useNavigate} from 'react-router-dom'
 
-export const NewCampaignModal = ({openCampaignModal,setOpenCampaignModal}:{openCampaignModal:boolean,setOpenCampaignModal:(value:boolean)=>void}) => {
-    const {formatMessage} = useIntl()
-    const navigate = useNavigate()
+export const NewCampaignModal = ({
+  openCampaignModal,
+  setOpenCampaignModal,
+}: {
+  openCampaignModal: boolean
+  setOpenCampaignModal: (value: boolean) => void
+}) => {
+  const {formatMessage} = useIntl()
+  const navigate = useNavigate()
   return (
     <>
-     <Modal
+      <Modal
         show={openCampaignModal}
         onHide={() => setOpenCampaignModal(false)}
         aria-labelledby='contained-modal-title-vcenter'
@@ -22,17 +28,17 @@ export const NewCampaignModal = ({openCampaignModal,setOpenCampaignModal}:{openC
         </Modal.Header>
         <Modal.Body>
           <div>
-          <p><label htmlFor='uploadLink' className='form-label custom-label-campaign '>
-              {formatMessage({id: 'Enter campaign name'})}
-            </label>
-            <ToolTipUI
-              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CREATE_CAMPAIGN.NAME'})}
-            /></p>
+            <p>
+              <label htmlFor='uploadLink' className='form-label custom-label-campaign '>
+                {formatMessage({id: 'Enter campaign name'})}
+              </label>
+              <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CREATE_CAMPAIGN.NAME'})} />
+            </p>
             <input
               type='text'
               className='custom-name-box'
-              placeholder={formatMessage({id:'Enter name for your campaign'})}
-            //   value=
+              placeholder={formatMessage({id: 'Enter name for your campaign'})}
+              //   value=
             />
           </div>
         </Modal.Body>
@@ -44,7 +50,7 @@ export const NewCampaignModal = ({openCampaignModal,setOpenCampaignModal}:{openC
             textColor='#7E8299'
             padding='12px 16px'
             onClick={() => {
-                setOpenCampaignModal(false)
+              setOpenCampaignModal(false)
             }}
             buttonText='Cancel'
             minWidth={56}
@@ -58,7 +64,7 @@ export const NewCampaignModal = ({openCampaignModal,setOpenCampaignModal}:{openC
             padding='12px 24px'
             buttonText='Create'
             minWidth={56}
-            onClick={()=>navigate('create-flow')}
+            onClick={() => navigate('create-flow')}
             // loading={renameLoading}
             // disabled={renameLoading || prevName === inputValue}
           />
