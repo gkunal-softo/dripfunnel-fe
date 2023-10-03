@@ -6,21 +6,51 @@ import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 // @ts-ignore
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {RangeSlider} from '../../wizards/components/RangeSlider'
-import {getUserActivity} from '../core/_requests'
+import {getUserActivity, updateUserActivity} from '../core/_requests'
 import {Limits} from '../core/_constant'
+import {LimitType} from '../core/models/LimitType'
 
 export function Activity() {
   const {formatMessage} = useIntl()
-  const [difference, setDifference] = useState(5)
-  const [activityControl, setActivityControl] = useState<any>()
-  const perdaylimit = 40
+  const [range, setRange] = useState<number>(0)
+  const [activityControl, setActivityControl] = useState<LimitType>()
+  const [userActivityLimitId, setUserActivityLimitId] = useState<number>(0)
+  const [sliderValues, setSliderValues] = useState<[string, Limits][]>([])
+  const [isDragged, setDragged] = useState<boolean>(false)
+  const [initialRange, setInitialRange] = useState<undefined | number>()
+
   const rangeArr = [
-    {rangeId: 5, range: '5'},
-    {rangeId: 10, range: '10'},
+    {rangeId: 5, range: 5},
+    {rangeId: 10, range: 10},
   ]
+
   const defaultValue = [10, 15]
-  const handleOnChangeRange = (rangeValue: any) => {
-    setDifference(rangeValue)
+  const handleOnChangeRange = (rangeValue: number) => {
+    setRange(rangeValue)
+    setDragged(true)
+  }
+
+  useEffect(() => {
+    if (isDragged) {
+      const body: Record<string, string | number> = {}
+      body['userActivityLimitId'] = userActivityLimitId
+      body['range'] = range.toString()
+      updateUserLimit(body)
+    }
+  }, [isDragged])
+
+  const updateUserLimit = async (body: Record<string, string | number>) => {
+    try {
+      const {
+        data: {success},
+      } = await updateUserActivity(body)
+      if (success) {
+        getActivity()
+        setDragged(false)
+      }
+    } catch (error) {
+      console.log(error)
+    }
   }
 
   const getActivity = async () => {
@@ -29,7 +59,9 @@ export function Activity() {
         data: {data: data, success},
       } = await getUserActivity()
       if (success) {
+        setRange(+data.range)
         setActivityControl(data)
+        setUserActivityLimitId(data.userActivityLimitId)
       }
     } catch (err: any) {
       console.log(err)
@@ -40,6 +72,12 @@ export function Activity() {
     getActivity()
   }, [])
 
+  useEffect(() => {
+    if (activityControl) {
+      setSliderValues(Object.entries(activityControl).slice(0, 8))
+      setInitialRange(activityControl.range)
+    }
+  }, [activityControl])
   return (
     <>
       <PageTitle
@@ -64,10 +102,10 @@ export function Activity() {
                     id=''
                     className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
                     onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
-                    value={difference}
+                    value={range}
                   >
                     {rangeArr &&
-                      rangeArr?.map(({rangeId, range}: any) => (
+                      rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
                         <option value={rangeId} key={rangeId}>
                           {range}
                         </option>
@@ -79,74 +117,65 @@ export function Activity() {
               <div className='table table-responsive h-100'>
                 <Table className='w-100'>
                   <tbody>
-                    {activityControl && activityControl.emailRequest === Limits.EMAILREQUEST && (
-                      <tr className='table-tbody-row'>
-                        <td>{formatMessage({id: 'Profile Views'})}</td>
-                        <td className='w-50 pt-5'>
-                          <RangeSlider
-                            initialValue={defaultValue}
-                            difference={difference}
-                            perDayLimit={perdaylimit}
-                          />
-                        </td>
-                        <td>75</td>
-                      </tr>
-                    )}
-                    {/* <tr className='table-tbody-row'>
-                      <td>{formatMessage({id: 'Profile Views'})}</td>
-                      <td className='w-50 pt-5'>
-                        <RangeSlider
-                          initialValue={defaultValue}
-                          difference={difference}
-                          perDayLimit={perdaylimit}
-                        />
-                      </td>
-                      <td>75</td>
-                    </tr>
-                    <tr className='table-tbody-row'>
-                      <td>{formatMessage({id: 'Post Likes'})}</td>
-                      <td className='w-50 pt-5'>
-                        <RangeSlider
-                          initialValue={defaultValue}
-                          difference={difference}
-                          perDayLimit={perdaylimit}
-                        />
-                      </td>
-                      <td>75</td>
-                    </tr>
-                    <tr className='table-tbody-row'>
-                      <td>{formatMessage({id: 'Post Comments'})}</td>
-                      <td className='w-50 pt-5'>
-                        <RangeSlider
-                          initialValue={defaultValue}
-                          difference={difference}
-                          perDayLimit={perdaylimit}
-                        />
-                      </td>
-                      <td>75</td>
-                    </tr>
-                    <tr className='table-tbody-row'>
-                      <td>{formatMessage({id: 'Messages'})}</td>
-                      <td className='w-50 pt-5'>
-                        <RangeSlider
-                          initialValue={defaultValue}
-                          difference={difference}
-                          perDayLimit={perdaylimit}
-                        />
-                      </td>
-                      <td>75</td>
-                    </tr>
-                    <tr className='table-tbody-row'>
-                      <td>{formatMessage({id: 'Endorsements'})}</td>
-                      <td className='w-50 pt-5'>
-                        <RangeSlider
-                          initialValue={defaultValue}
-                          difference={difference}
-                          perDayLimit={perdaylimit}
-                        />
-                      </td>
-                      <td>75</td>
-                    </tr> */}
+                    {activityControl &&
+                      Object.entries(activityControl)
+                        .slice(0, 8)
+                        .map(
+                          (
+                            activity: [
+                              string,
+                              {
+                                full: number
+                                userLimit: number
+                                limited: number
+                              },
+                            ],
+                            index: number
+                          ) => (
+                            <tr className='table-tbody-row' key={activity[0]}>
+                              <td>
+                                {(() => {
+                                  switch (activity[0]) {
+                                    case Limits.EMAILREQUEST:
+                                      return formatMessage({id: 'Email Request'})
+                                    case Limits.VIEWS:
+                                      return formatMessage({id: 'Profile Views'})
+                                    case Limits.LIKES:
+                                      return formatMessage({id: 'Post Likes'})
+                                    case Limits.FOLLOWS:
+                                      return formatMessage({id: 'Follows'})
+                                    case Limits.INMAIL:
+                                      return formatMessage({id: 'Mail'})
+                                    case Limits.ENDORSEMENTS:
+                                      return formatMessage({id: 'Endorsements'})
+                                    case Limits.MESSAGE:
+                                      return formatMessage({id: 'Messages'})
+                                    case Limits.REQUEST:
+                                      return formatMessage({id: 'Request'})
+                                    default:
+                                      return ''
+                                  }
+                                })()}
+                              </td>
+                              <td className='w-75 pt-5'>
+                                <RangeSlider
+                                  initialValue={
+                                    activity[1].userLimit
+                                      ? [activity[1].userLimit - range, activity[1].userLimit]
+                                      : defaultValue
+                                  }
+                                  difference={range}
+                                  perDayLimit={activity[1].limited}
+                                  currentSlider={sliderValues[index]}
+                                  userActivityLimitId={userActivityLimitId}
+                                  initialRange={initialRange}
+                                  setInitialRange={setInitialRange}
+                                />
+                              </td>
+                              <td>{activity[1].full}</td>
+                            </tr>
+                          )
+                        )}
                   </tbody>
                 </Table>
               </div>
@@ -189,3 +218,4 @@ export function Activity() {
     </>
   )
 }
+
