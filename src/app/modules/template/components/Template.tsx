@@ -8,24 +8,12 @@ import {getAllWorkflows, addNewWorkflow} from '../core/_requests'
 import {useEffect} from 'react'
 import {toast} from 'react-toastify'
 import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
+import {workflow} from '../core/models/_workflowCard';
 
 export function Template() {
   const {formatMessage} = useIntl()
 
-  interface user {
-    userId: number
-    firstName: string
-    lastName: string
-  }
-  interface workflow {
-    workflowId: number
-    name: string
-    createdAt: string
-    updatedAt: string
-    teamId: number
-    user: user
-    firstStepId: number
-  }
+
   // useStates
   const [workflowData, setWorkflowData] = useState<workflow[]>([])
   const [openCreateWorkflowModal, setOpenCreateWorkflowModal] = useState<boolean>(false)
@@ -79,7 +67,7 @@ export function Template() {
   useEffect(() => {
     getAllWorkflowsData()
   }, [])
-  console.log(workflowData)
+
   return (
     <>
       <div className='d-flex justify-content-between'>
