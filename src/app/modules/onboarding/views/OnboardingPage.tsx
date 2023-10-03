@@ -37,7 +37,6 @@ export const OnboardingPage = () => {
     }
   }
 
-
   const getAllPlans = async () => {
     try {
       const {
@@ -60,7 +59,7 @@ export const OnboardingPage = () => {
   }
 
   useEffect(() => {
-    if(currencyCode){
+    if (currencyCode) {
       getAllPlans()
     }
   }, [currencyCode])
@@ -136,7 +135,7 @@ export const OnboardingPage = () => {
               setNewTeam(undefined)
               if (selectedPlan?.length > 0) {
                 onUpgradePlan(selectedPlan[0]?.id)
-              } 
+              }
             }}
           >
             {formatMessage({id: 'Next'})}

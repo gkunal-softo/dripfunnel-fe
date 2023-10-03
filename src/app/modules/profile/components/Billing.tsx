@@ -79,7 +79,7 @@ export function Billing({
 
                 <p className='col-6 mb-0 font-size-13'>
                   {isNaN(billingData?.next_billing_at)
-                    ? '-' 
+                    ? '-'
                     : new Date(billingData?.next_billing_at * 1000).toDateString()}
                 </p>
               </div>

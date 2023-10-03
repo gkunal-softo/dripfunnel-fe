@@ -42,7 +42,7 @@ export const BillingModal = ({
     setShowBillingAccessModal,
     setBillingPortalUrl,
     setSelectedPlan,
-    selectedPlan
+    selectedPlan,
   } = useAuth()
 
   const [selectedCard, setSelectedCard] = useState<string>(selectedPlan[0]?.id)
@@ -120,18 +120,16 @@ export const BillingModal = ({
     getAllPlans()
   }, [currencyCode])
 
-
-  let featureList:any=[]
-    if (active === 'Yearly') {
-      featureList=plan.filter((item: any) => item.period_unit === 'year')
-    }
-    if (active === 'Quarterly') {
-      featureList=plan.filter((item: any) => item.period_unit === 'quarter')
-    }
-    if (active === 'Monthly') {
-      featureList=plan.filter((item: any) => item.period_unit === 'month')
-    }
-  
+  let featureList: any = []
+  if (active === 'Yearly') {
+    featureList = plan.filter((item: any) => item.period_unit === 'year')
+  }
+  if (active === 'Quarterly') {
+    featureList = plan.filter((item: any) => item.period_unit === 'quarter')
+  }
+  if (active === 'Monthly') {
+    featureList = plan.filter((item: any) => item.period_unit === 'month')
+  }
 
   const setPropeties = () => {
     const selectedBenfits = featureList?.filter((features: any) => features.id === clicked)
@@ -213,35 +211,37 @@ export const BillingModal = ({
                 </select>
               </div>
             </div>
-            <div className='row mt-10' id="onboarding">
+            <div className='row mt-10' id='onboarding'>
               {featureList.reverse().map((featureItem: any, index: number) => (
                 <div key={index} className={'col-4'}>
                   <div
-                    className={`card border  ${selectedCard === featureItem.id ? 'selected-card' : ''}`}
+                    className={`card border  ${
+                      selectedCard === featureItem.id ? 'selected-card' : ''
+                    }`}
                   >
                     <div className='card-body'>
                       <div className='card-title'>
                         <div className='d-flex flex-row justify-content-between'>
-                        <div
-                          className={'price-header'}
-                        >
-                          {featureItem.title}
-                        </div>
-                        {featureItem.title === 'Professional' ? (
-                           <div className={`ps-2 pt-1 ${selectedCard === featureItem.id ? 'most-popular-selected' : 'most-popular'}`}>most popular</div>):''
-                        }
+                          <div className={'price-header'}>{featureItem.title}</div>
+                          {featureItem.title === 'Professional' ? (
+                            <div
+                              className={`ps-2 pt-1 ${
+                                selectedCard === featureItem.id
+                                  ? 'most-popular-selected'
+                                  : 'most-popular'
+                              }`}
+                            >
+                              most popular
+                            </div>
+                          ) : (
+                            ''
+                          )}
                         </div>
                         <div className='price'>
-                          <span
-                            className={`align-top`}
-                          >
-                            {currencyCode === 'INR' ? '₹' : '$'}
-                          </span>
+                          <span className={`align-top`}>{currencyCode === 'INR' ? '₹' : '$'}</span>
                           <span className='price-text'>
                             {currencyCode === 'INR' ? (
-                              <span
-                                className={`price-text`}
-                              >
+                              <span className={`price-text`}>
                                 {featureItem.period_unit === 'year' ? (
                                   <span className='price-text'>
                                     {Math.ceil(featureItem.price / 12)}
@@ -255,9 +255,7 @@ export const BillingModal = ({
                                 )}
                               </span>
                             ) : (
-                              <span
-                                className={`price-text`}
-                              >
+                              <span className={`price-text`}>
                                 {featureItem.period_unit === 'year' ? (
                                   <span className='price-text'>
                                     {Math.ceil(featureItem.price / 12)}
@@ -272,20 +270,13 @@ export const BillingModal = ({
                               </span>
                             )}
                           </span>
-                          <span
-                            className={`after-text`}
-                          >
-                            /month
-                          </span>
+                          <span className={`after-text`}>/month</span>
                         </div>
                       </div>
                       <div className='card-text card-list'>
                         <ul className='feature mt-4'>
                           {featureItem.features.map((feature: any, featureIndex: number) => (
-                            <li
-                              key={featureIndex}
-                              className={`my-3`}
-                            >
+                            <li key={featureIndex} className={`my-3`}>
                               {feature.title}
                             </li>
                           ))}
@@ -300,16 +291,10 @@ export const BillingModal = ({
                       >
                         Select Plan
                       </div>
-                      <div
-                        className={`fst-italic text-center my-1  font-size-14`}
-                      >
+                      <div className={`fst-italic text-center my-1  font-size-14`}>
                         *No Credit Card Required
                       </div>
-                      <div
-                        className={`text-center free-trial mt-8 mb-4 `}
-                      >
-                        7 days free trial
-                      </div>
+                      <div className={`text-center free-trial mt-8 mb-4 `}>7 days free trial</div>
                     </div>
                   </div>
                 </div>
