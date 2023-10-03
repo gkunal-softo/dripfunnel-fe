@@ -10,11 +10,9 @@ import {ToolbarWrapper} from '../../_metronic/layout/components/toolbar'
 import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
 import {ActivityLog} from '../modules/activity/components/ActivityLog'
-import {Template} from '../modules/template/components/Template'
-import TreeDiagram from '../modules/template/components/TreeStructure'
-
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
 import CampaignRoutes from '../modules/campaign/CampaignRoutes'
+import TemplateRoutes from '../modules/template/TemplateRoutes'
 const PrivateRoutes = () => {
   const {currentUser, newTeam, teamId} = useAuth()
   const [ready, setReady] = useState(false)
@@ -30,6 +28,7 @@ const PrivateRoutes = () => {
       {newTeam ?? teamId ? (
         <Route element={<MasterLayout />}>
           <Route path='campaigns/*' element={<CampaignRoutes />} />
+          <Route path='workflow/*' element={<TemplateRoutes />} />
           <Route
             path='settings'
             element={
@@ -40,8 +39,6 @@ const PrivateRoutes = () => {
           />
           <Route path='activity-control' element={<Activity />} />
           <Route path='activity-log' element={<ActivityLog />} />
-          <Route path='template' element={<Template />} />
-          <Route path='tree' element={<TreeDiagram />} />
           <Route path='*' element={<ErrorsPage />} />
         </Route>
       ) : (

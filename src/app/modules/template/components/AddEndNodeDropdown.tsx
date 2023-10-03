@@ -1,9 +1,75 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import {useIntl} from 'react-intl'
 import '../styles/_template.scss'
+import {getWorkflowActions, createWorkflowStep} from '../core/_requests'
 
-const AddEndNodeDropdown = () => {
+import {useEffect, useState} from 'react'
+
+import {toast} from 'react-toastify'
+import {workflowAction} from '../core/models/_actionsDropdown'
+
+const AddEndNodeDropdown = ({
+  workflowId,
+  getSingleWorkflowData,
+}: {
+  workflowId: number
+  getSingleWorkflowData?: (value: number) => void
+}) => {
   const {formatMessage} = useIntl()
+
+  // useStates
+  const [dropdownOptionsList, setDropdownOptionsList] = useState<workflowAction[]>([])
+
+  const getAllWorkflowActions = async () => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getWorkflowActions()
+
+      if (success) {
+        setDropdownOptionsList(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  const createWorkflowSteps = async (
+    workflowId: number,
+    workflowStepId: number | null,
+    workflowActionId: string,
+    isPositive: boolean | null
+  ) => {
+    try {
+      const {
+        data: {success, errors},
+      } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
+      if (success) {
+        toast.success(formatMessage({id: 'Action added successfully'}))
+       getSingleWorkflowData!(workflowId)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  const handleOptionClick = (isBinary: boolean, actionId: string) => {
+    if (isBinary) {
+      createWorkflowSteps(workflowId, null, actionId, null)
+    }
+  }
+
+  useEffect(() => {
+    getAllWorkflowActions()
+  }, [])
 
   return (
     <>
@@ -14,18 +80,20 @@ const AddEndNodeDropdown = () => {
 
         <div className='separator border-gray-200'></div>
 
-        <div className='option-padding'>
-          <p className='mb-0 text-dark'>{formatMessage({id: 'Connect'})}</p>
-        </div>
+        {dropdownOptionsList?.map((option: workflowAction) => (
+          <>
+            <div
+              className='option-padding'
+              key={option?.workflowActionId}
+              onClick={() => handleOptionClick(option?.isBinary, option?.workflowActionId)}
+            >
+              <p className='mb-0 text-dark'>{option.name}</p>
+            </div>
 
-        <div className='separator border-gray-200'></div>
-        <div className='option-padding'>
-          <p className='mb-0 text-dark'>{formatMessage({id: 'Message'})}</p>
-        </div>
-        <div className='separator border-gray-200'></div>
-        <div className='option-padding'>
-          <p className='mb-0 text-dark'>{formatMessage({id: 'Email'})}</p>
-        </div>
+            {dropdownOptionsList[dropdownOptionsList.length - 1].workflowActionId !==
+              option.workflowActionId && <div className='separator border-gray-200'></div>}
+          </>
+        ))}
       </div>
     </>
   )
