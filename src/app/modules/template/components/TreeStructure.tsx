@@ -9,11 +9,28 @@ import {getSingleWorkflow} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useLocation} from 'react-router-dom'
 
-const TreeStructure = ({node}: any) => {
+interface workflowAction {
+  workflowActionId: string | null
+  name: string | null
+}
+interface workflowSteps {
+  workflowStepId: number | null
+  workflowAction: workflowAction | null
+  positiveStep: workflowSteps
+  negativeStep: workflowSteps
+}
+interface singleWorkflow {
+  workflowId: number
+  workflowSteps: workflowSteps | null
+}
+
+const TreeStructure = ({node, workflowId}: {node: any; workflowId: number}) => {
   if (!node) {
     return null
   }
-
+  const singleChild =
+    (node.negativeStep !== null && node.positiveStep === null) ||
+    (node.negativeStep === null && node.positiveStep !== null)
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
   const {formatMessage} = useIntl()
@@ -28,14 +45,14 @@ const TreeStructure = ({node}: any) => {
               height='18px'
               src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
             />
-            {node.value}
+            {node?.workflowAction?.name}
             <div className='card-option-wrapper'>
               <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
                 <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
                   {' '}
                   <img
                     className='me-1 cursor-pointer'
-                    src={toAbsoluteUrl('media/icons/investor/threeDots.svg')}
+                    src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
                     alt=''
                   ></img>
                 </div>{' '}
@@ -43,15 +60,28 @@ const TreeStructure = ({node}: any) => {
               </OutsideClickHandler>
             </div>
           </div>
-          <div className='vertical-line'></div>
+          <div className={`${singleChild ? 'margin-less' : ''} vertical-line`}></div>
         </div>
-        {node.left !== null && node.right !== null ? <div className='horizontal-line'></div> : null}
-        {node.left !== null && node.right !== null ? (
+        {node.negativeStep !== null && node.positiveStep !== null ? (
+          <div className='horizontal-line'></div>
+        ) : null}
+        {(node.negativeStep !== null && node.positiveStep === null && (
           <div className='node-children'>
-            <TreeStructure node={node.left} />
-            <TreeStructure node={node.right} />
+            <TreeStructure node={node.negativeStep} workflowId={workflowId} />
           </div>
-        ) : (
+        )) ||
+          (node.negativeStep === null && node.positiveStep !== null && (
+            <div className='node-children'>
+              <TreeStructure node={node.positiveStep} workflowId={workflowId} />
+            </div>
+          ))}
+        {node.negativeStep !== null && node.positiveStep !== null && (
+          <div className='node-children'>
+            <TreeStructure node={node.negativeStep} workflowId={workflowId} />
+            <TreeStructure node={node.positiveStep} workflowId={workflowId} />
+          </div>
+        )}
+        {node.negativeStep === null && node.positiveStep === null && (
           <div className='node-end-add d-flex justify-content-center'>
             <div className='card-option-wrapper'>
               <button
@@ -63,7 +93,7 @@ const TreeStructure = ({node}: any) => {
               >
                 {formatMessage({id: 'Add'})}
               </button>
-              <AddEndNodeDropdown />
+              <AddEndNodeDropdown workflowId={workflowId} />
             </div>
             <button className='remove-add-span cursor-pointer'>
               {formatMessage({id: 'Remove'})}
@@ -74,10 +104,10 @@ const TreeStructure = ({node}: any) => {
     </>
   )
 }
-const BinaryTree = ({tree}: any) => {
+const BinaryTree = ({tree, workflowId}: {tree: any; workflowId: number}) => {
   return (
     <div className='binary-tree'>
-      <TreeStructure node={tree} />
+      <TreeStructure node={tree} workflowId={workflowId} />
     </div>
   )
 }
@@ -112,15 +142,16 @@ const TreeDiagram = () => {
       },
     },
   }
-  // useStates 
-  const [singleWorkflowData, setSingleWorkflowData] = useState<any>([])
+
+  // useStates
+  const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
   const {formatMessage} = useIntl()
   const location = useLocation()
   const pathname = location.pathname
   const parts = pathname.split('/')
   const workflowId = parts[parts.length - 1]
 
-  const getSingleWorkflowData = async (workflowId:number) => {
+  const getSingleWorkflowData = async (workflowId: number) => {
     try {
       const {
         data: {data, success, errors},
@@ -137,14 +168,32 @@ const TreeDiagram = () => {
       console.log(err)
     }
   }
-  useEffect(()=>{
+  useEffect(() => {
     getSingleWorkflowData(parseInt(workflowId))
-  },[])
+  }, [])
+
   return (
     <>
-    {singleWorkflowData?.workflowSteps?
-  <BinaryTree tree={treeData} />:<div className='add-step-container'><button className='btn add-step-button'>Add</button></div>}
-  </>
+      {singleWorkflowData?.workflowSteps ? (
+        <BinaryTree tree={singleWorkflowData?.workflowSteps} workflowId={parseInt(workflowId)} />
+      ) : (
+        <div className='add-step-container card-option-wrapper'>
+          <button
+            id='addButtonDropdown'
+            data-kt-menu-trigger='click'
+            data-kt-menu-placement='bottom-end'
+            data-kt-menu-flip='top-end'
+            className='btn add-step-button'
+          >
+            {formatMessage({id: 'Add'})}
+          </button>
+          <AddEndNodeDropdown
+            workflowId={parseInt(workflowId)}
+            getSingleWorkflowData={getSingleWorkflowData}
+          />
+        </div>
+      )}
+    </>
   )
 }
 
