@@ -8,3 +8,14 @@ export enum Limits {
   MESSAGE = 'message',
   REQUEST = 'request',
 }
+
+export enum RequestLimits{
+  EMAILREQUEST = 'EMAILREQUEST',
+  LIKE = 'LIKE',
+  VIEWS = 'VIEWS',
+  FOLLOW = 'FOLLOW',
+  INMAIL = 'INMAIL',
+  ENDORSEMENT = 'ENDORSEMENT',
+  MESSAGE = 'MESSAGE',
+  REQUEST = 'REQUEST',
+}

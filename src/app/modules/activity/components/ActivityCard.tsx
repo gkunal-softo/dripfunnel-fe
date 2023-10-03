@@ -2,6 +2,7 @@ import {FaEye} from 'react-icons/fa'
 import {FaUser} from 'react-icons/fa'
 import {Activity} from '../core/models/Activity'
 import {useIntl} from 'react-intl'
+import {RequestLimits } from '../core/_constant'
 
 export const ActivityCard = ({
   activity,
@@ -17,7 +18,7 @@ export const ActivityCard = ({
     <>
       {(() => {
         switch (activity?.type) {
-          case 'INMAIL':
+          case RequestLimits.INMAIL:
             return (
               <div className=' w-100 d-md-flex justify-content-md-center d-flex justify-content-start '>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -51,7 +52,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-          case 'MESSAGE':
+          case RequestLimits.MESSAGE:
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -86,7 +87,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-          case 'ENDORSEMENT':
+          case RequestLimits.ENDORSEMENT:
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -121,7 +122,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-          case 'LIKE':
+          case RequestLimits.LIKE:
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -156,7 +157,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-          case 'FOLLOW':
+          case RequestLimits.FOLLOW:
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -191,7 +192,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-          case 'REQUEST':
+          case RequestLimits.REQUEST:
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -226,7 +227,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-          case 'EMAILREQUEST':
+          case RequestLimits.EMAILREQUEST:
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>

@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import ReactSlider from 'react-slider'
 import {getUserActivity, updateUserActivity} from '../../activity/core/_requests'
-import {Limits} from '../../activity/core/_constant'
+import { Limit } from '../../activity/core/models/LimitType'
 
 export function RangeSlider({
   initialValue,
@@ -15,7 +15,7 @@ export function RangeSlider({
   initialValue: number[]
   difference: number
   perDayLimit: number
-  currentSlider: [string, Limits]
+  currentSlider: [string, Limit]
   userActivityLimitId: number
   initialRange: number | undefined
   setInitialRange: React.Dispatch<React.SetStateAction<number | undefined>>
@@ -37,14 +37,14 @@ export function RangeSlider({
 
   useEffect(() => {
     if (currentSlider && initialApiCall) {
-      const body: Record<string, number | Limits> = {}
+      const body: Record<string, number | Limit> = {}
       body['userActivityLimitId'] = userActivityLimitId
       body[currentSlider[0]] = value[1]
       updateUserLimit(body)
     }
   }, [value, initialApiCall])
 
-  const updateUserLimit = async (body: Record<string, number | Limits>) => {
+  const updateUserLimit = async (body: Record<string, number | Limit>) => {
     try {
       const {
         data: {success},

@@ -1,18 +1,18 @@
 export interface LimitType {
-  emailRequest: Limits
-  endorsements: Limits
-  follows: Limits
-  inMail: Limits
-  likes: Limits
-  message: Limits
-  request: Limits
-  views: Limits
+  emailRequest: Limit
+  endorsements: Limit
+  follows: Limit
+  inMail: Limit
+  likes: Limit
+  message: Limit
+  request: Limit
+  views: Limit
   range: number
   userActivityLimitId: number
 }
 
-export interface Limits {
+export interface Limit {
   full: number
-  userLimit: string
+  userLimit: number
   limited: number
 }

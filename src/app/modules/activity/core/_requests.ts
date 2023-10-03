@@ -1,5 +1,6 @@
 import axios from 'axios'
 import {Limits} from './_constant'
+import {Limit} from './models/LimitType'
 const API_URL = process.env.REACT_APP_BASE_API_URL
 
 const ACTIVITY_LOG = `${API_URL}/user-activity`
@@ -20,7 +21,7 @@ export const getUserActivity = () => {
   })
 }
 
-export const updateUserActivity = (body: Record<string, number | Limits | string>) => {
+export const updateUserActivity = (body: Record<string, number | Limit | string>) => {
   return axios.put(
     `${`${API_URL}/edit-activity-limit`}`,
     {...body},

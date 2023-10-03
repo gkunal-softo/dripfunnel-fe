@@ -7,17 +7,19 @@ import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {RangeSlider} from '../../wizards/components/RangeSlider'
 import {getUserActivity, updateUserActivity} from '../core/_requests'
-import {Limits} from '../core/_constant'
-import {LimitType} from '../core/models/LimitType'
+import {Limit, LimitType} from '../core/models/LimitType'
+import {ActivityTypeMessage} from './ActivityTypeMessage'
 
 export function Activity() {
   const {formatMessage} = useIntl()
   const [range, setRange] = useState<number>(0)
   const [activityControl, setActivityControl] = useState<LimitType>()
   const [userActivityLimitId, setUserActivityLimitId] = useState<number>(0)
-  const [sliderValues, setSliderValues] = useState<[string, Limits][]>([])
+  const [sliderValues, setSliderValues] = useState<[string, Limit][]>([])
   const [isDragged, setDragged] = useState<boolean>(false)
   const [initialRange, setInitialRange] = useState<undefined | number>()
+  const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
+  const {activityMessage} = ActivityTypeMessage()
 
   const rangeArr = [
     {rangeId: 5, range: 5},
@@ -59,9 +61,11 @@ export function Activity() {
         data: {data: data, success},
       } = await getUserActivity()
       if (success) {
-        setRange(+data.range)
+        const {range, userActivityLimitId, ...restData} = data
+        setRange(+range)
         setActivityControl(data)
-        setUserActivityLimitId(data.userActivityLimitId)
+        setUserActivityControl(Object.entries(restData))
+        setUserActivityLimitId(userActivityLimitId)
       }
     } catch (err: any) {
       console.log(err)
@@ -73,11 +77,12 @@ export function Activity() {
   }, [])
 
   useEffect(() => {
-    if (activityControl) {
-      setSliderValues(Object.entries(activityControl).slice(0, 8))
+    if (activityControl && userActivityControl) {
+      setSliderValues(userActivityControl)
       setInitialRange(activityControl.range)
     }
-  }, [activityControl])
+  }, [activityControl, userActivityControl])
+
   return (
     <>
       <PageTitle
@@ -117,65 +122,33 @@ export function Activity() {
               <div className='table table-responsive h-100'>
                 <Table className='w-100'>
                   <tbody>
-                    {activityControl &&
-                      Object.entries(activityControl)
-                        .slice(0, 8)
-                        .map(
-                          (
-                            activity: [
-                              string,
-                              {
-                                full: number
-                                userLimit: number
-                                limited: number
-                              },
-                            ],
-                            index: number
-                          ) => (
-                            <tr className='table-tbody-row' key={activity[0]}>
-                              <td>
-                                {(() => {
-                                  switch (activity[0]) {
-                                    case Limits.EMAILREQUEST:
-                                      return formatMessage({id: 'Email Request'})
-                                    case Limits.VIEWS:
-                                      return formatMessage({id: 'Profile Views'})
-                                    case Limits.LIKES:
-                                      return formatMessage({id: 'Post Likes'})
-                                    case Limits.FOLLOWS:
-                                      return formatMessage({id: 'Follows'})
-                                    case Limits.INMAIL:
-                                      return formatMessage({id: 'Mail'})
-                                    case Limits.ENDORSEMENTS:
-                                      return formatMessage({id: 'Endorsements'})
-                                    case Limits.MESSAGE:
-                                      return formatMessage({id: 'Messages'})
-                                    case Limits.REQUEST:
-                                      return formatMessage({id: 'Request'})
-                                    default:
-                                      return ''
-                                  }
-                                })()}
-                              </td>
-                              <td className='w-75 pt-5'>
-                                <RangeSlider
-                                  initialValue={
-                                    activity[1].userLimit
-                                      ? [activity[1].userLimit - range, activity[1].userLimit]
-                                      : defaultValue
-                                  }
-                                  difference={range}
-                                  perDayLimit={activity[1].limited}
-                                  currentSlider={sliderValues[index]}
-                                  userActivityLimitId={userActivityLimitId}
-                                  initialRange={initialRange}
-                                  setInitialRange={setInitialRange}
-                                />
-                              </td>
-                              <td>{activity[1].full}</td>
-                            </tr>
-                          )
-                        )}
+                    {userActivityControl &&
+                      userActivityControl.map(
+                        (
+                          [activityKey, activityValue]: [activityKey: string, activityValue: Limit],
+                          index: number
+                        ) => (
+                          <tr className='table-tbody-row' key={activityKey}>
+                            <td>{activityMessage(activityKey)}</td>
+                            <td className='w-75 pt-5'>
+                              <RangeSlider
+                                initialValue={
+                                  activityValue?.userLimit
+                                    ? [activityValue.userLimit - range, activityValue.userLimit]
+                                    : defaultValue
+                                }
+                                difference={range}
+                                perDayLimit={activityValue.limited}
+                                currentSlider={sliderValues[index]}
+                                userActivityLimitId={userActivityLimitId}
+                                initialRange={initialRange}
+                                setInitialRange={setInitialRange}
+                              />
+                            </td>
+                            <td>{activityValue.full}</td>
+                          </tr>
+                        )
+                      )}
                   </tbody>
                 </Table>
               </div>
