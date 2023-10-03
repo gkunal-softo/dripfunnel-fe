@@ -1,4 +1,4 @@
-import React from 'react'
+import React, {Dispatch, SetStateAction} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
@@ -15,12 +15,12 @@ export const AddNewWorkflowModal = ({
   creatingWorkflow,
 }: {
   openCreateWorkflowModal: boolean
-  setOpenCreateWorkflowModal: any
+  setOpenCreateWorkflowModal: Dispatch<SetStateAction<boolean>>
   workflowName: string
-  setWorkflowName: any
-  handleAddNewWorkflow: any
+  setWorkflowName: Dispatch<SetStateAction<string>>
+  handleAddNewWorkflow: (value: string) => void
   workflowNameErr: boolean
-  setWorkflowNameErr: any
+  setWorkflowNameErr: Dispatch<SetStateAction<boolean>>
   creatingWorkflow: boolean
 }) => {
   const {formatMessage} = useIntl()

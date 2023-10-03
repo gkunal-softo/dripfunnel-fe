@@ -11,8 +11,23 @@ import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
 
 export function Template() {
   const {formatMessage} = useIntl()
+
+  interface user {
+    userId: number
+    firstName: string
+    lastName: string
+  }
+  interface workflow {
+    workflowId: number
+    name: string
+    createdAt: string
+    updatedAt: string
+    teamId: number
+    user: user
+    firstStepId: number
+  }
   // useStates
-  const [workflowData, setWorkflowData] = useState<any>([])
+  const [workflowData, setWorkflowData] = useState<workflow[]>([])
   const [openCreateWorkflowModal, setOpenCreateWorkflowModal] = useState<boolean>(false)
   const [workflowName, setWorkflowName] = useState<string>('')
   const [workflowNameErr, setWorkflowNameErr] = useState<boolean>(false)
@@ -64,6 +79,7 @@ export function Template() {
   useEffect(() => {
     getAllWorkflowsData()
   }, [])
+  console.log(workflowData)
   return (
     <>
       <div className='d-flex justify-content-between'>
@@ -84,7 +100,7 @@ export function Template() {
       </div>
       <div className='gap-3'>
         <div className='row g-6 g-xl-9 p-5'>
-          {workflowData?.map((cardData: any) => (
+          {workflowData?.map((cardData: workflow) => (
             <TemplateCard
               btnText={cardData?.name}
               thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
