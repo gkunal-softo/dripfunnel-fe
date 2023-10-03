@@ -1,0 +1,58 @@
+import React, {useState} from 'react'
+import '../styles/_campaign.scss'
+import {useIntl} from 'react-intl'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {CampaignListTableHead} from './CampaignListTableHead'
+import {NewCampaignModal} from './view/NewCampaignModal'
+
+export const AllCampaignList = () => {
+  const {formatMessage} = useIntl()
+
+  // useStates
+
+  const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
+  return (
+    <>
+      <div className='d-flex justify-content-between px-2'>
+        <div>
+          <h4 className='mb-4'> {formatMessage({id: 'Campaigns'})}</h4>
+        </div>
+        <div>
+          <button
+            className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
+            onClick={() => setOpenCampaignModal(true)}
+          >
+            {formatMessage({id: 'New campaign'})}
+          </button>
+        </div>
+      </div>
+      <div className='d-flex justify-content-md-start align-items-center gap-3 flex-md-row flex-column bg-white p-5 mt-5 top-bar'>
+        <div className='d-flex'>
+          <div>
+            <div className='position-relative w-100 search-container'>
+              <div className='search-icon'>
+                <img src={toAbsoluteUrl('/media/icons/investor/search.svg')} alt='search icon' />
+              </div>
+              <input
+                type='search'
+                className='w-100 h-40px  border border-gray-300 rounded-end  ps-12 d-md-block d-none font-size-13 tabs-investordb form-label'
+                id='placeholder_text_color'
+                placeholder='Search Investors '
+              />
+            </div>
+          </div>
+          <div className='d-flex align-items-center gap-3 px-3 rounded-1 h-40px font-size-12 rounded-start-0'>
+            <input type='checkbox' id='active-checkbox' />
+            <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
+          </div>
+        </div>
+      </div>
+      <div className='separator border-gray-200'></div>
+      <CampaignListTableHead />
+      <NewCampaignModal
+        openCampaignModal={openCampaignModal}
+        setOpenCampaignModal={setOpenCampaignModal}
+      />
+    </>
+  )
+}

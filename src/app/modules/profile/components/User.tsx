@@ -145,10 +145,6 @@ export function User({
               onClick={handleOpen}
             >
               <DisplayImage imgName={imgName} width='100%' fit='contain' alt='profile' />
-
-              <div className='pencil-container'>
-                <img src={toAbsoluteUrl('/media/icons/duotune/general/pencil.svg')} alt='' />
-              </div>
             </div>
           </div>
 
@@ -172,18 +168,6 @@ export function User({
                         toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.FIRST_NAME'})}
                         width={5}
                         isStarRequired={true}
-                      />
-                      <FileUpload
-                        fileSize={2097152}
-                        maxFileNumber={1}
-                        allowType={['image/*', '.jpg', '.jpeg', '.png']}
-                        metaData={{module: 'profileimg', isProtected: false}}
-                        modalStatus={modelStatus}
-                        handleClose={handleClose}
-                        handleSuccess={(id: number, name: string) => {
-                          setImgName(name)
-                          formik.setFieldValue('profileImageId', id)
-                        }}
                       />
                       <TextInput
                         fieldType={'text'}
