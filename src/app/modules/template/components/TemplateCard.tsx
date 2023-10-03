@@ -103,24 +103,24 @@ export function TemplateCard({
                   >
                     {userId && teamId ? (
                       <img
-                        className='me-4'
-                        width='18px'
-                        height='18px'
-                        src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
-                      />
-                    ) : (
-                      <img
                         src={toAbsoluteUrl('/media/icons/duotune/general/pencil.svg')}
                         alt='delete'
                         height='20px'
                         width='20px'
                         className='me-2'
                       />
+                    ) : (
+                      <img
+                        className='me-4'
+                        width='18px'
+                        height='18px'
+                        src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
+                      />
                     )}
                     <span>
                       {userId && teamId
-                        ? formatMessage({id: 'Preview'})
-                        : formatMessage({id: 'View/Edit'})}
+                        ? formatMessage({id: 'View/Edit'})
+                        : formatMessage({id: 'Preview'})}
                     </span>
                   </div>
                 </button>

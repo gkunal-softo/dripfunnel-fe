@@ -6,6 +6,7 @@ import {getWorkflowActions, createWorkflowStep} from '../core/_requests'
 import {useEffect, useState} from 'react'
 
 import {toast} from 'react-toastify'
+import {workflowAction} from '../core/models/_actionsDropdown'
 
 const AddEndNodeDropdown = ({
   workflowId,
@@ -15,11 +16,6 @@ const AddEndNodeDropdown = ({
   getSingleWorkflowData?: (value: number) => void
 }) => {
   const {formatMessage} = useIntl()
-  interface workflowAction {
-    workflowActionId: string
-    isBinary: boolean
-    name: string
-  }
 
   // useStates
   const [dropdownOptionsList, setDropdownOptionsList] = useState<workflowAction[]>([])
@@ -32,7 +28,6 @@ const AddEndNodeDropdown = ({
 
       if (success) {
         setDropdownOptionsList(data)
-        if (getSingleWorkflowData) getSingleWorkflowData(workflowId)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -54,6 +49,8 @@ const AddEndNodeDropdown = ({
         data: {success, errors},
       } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
       if (success) {
+        toast.success(formatMessage({id: 'Action added successfully'}))
+       getSingleWorkflowData!(workflowId)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))

@@ -8,21 +8,7 @@ import {useIntl} from 'react-intl'
 import {getSingleWorkflow} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useLocation} from 'react-router-dom'
-
-interface workflowAction {
-  workflowActionId: string | null
-  name: string | null
-}
-interface workflowSteps {
-  workflowStepId: number | null
-  workflowAction: workflowAction | null
-  positiveStep: workflowSteps
-  negativeStep: workflowSteps
-}
-interface singleWorkflow {
-  workflowId: number
-  workflowSteps: workflowSteps | null
-}
+import {singleWorkflow} from '../core/models/_treeStructure'
 
 const TreeStructure = ({node, workflowId}: {node: any; workflowId: number}) => {
   if (!node) {
