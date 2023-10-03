@@ -102,6 +102,10 @@
   background-color: #000;
 }
 
+.margin-less {
+  margin-bottom: -3rem;
+}
+
 .horizontal-line {
   width: 50%;
   height: 1px;
@@ -136,9 +140,6 @@
 
   .card-option {
     height: 32px;
-    //   background-color: #f5f8fa;
-    //   min-width: 32px;
-    //   max-width: 32px;
     cursor: pointer;
     border-radius: 6px;
   }
@@ -155,12 +156,6 @@
 }
 
 .tree-node-dropdown {
-  // position: absolute;
-  // top: 100%; /* Position it below the parent div */
-  // left: 0; /* Align it with the left edge of the parent div */
-  // z-index: 1; /* Ensure it's above other content */
-  // /* Additional styling as needed */
-
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
   overflow: hidden;
   position: absolute;
@@ -194,4 +189,19 @@
   border-left: none;
   border-radius: 0 0.625rem 0 0;
   padding: 5px;
+}
+
+.add-step-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.add-step-button {
+  width: 200px;
+  background-color: #ff8f55;
+  border-radius: 5px;
+  color: white;
+  padding: 3px;
 }

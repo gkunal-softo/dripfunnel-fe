@@ -3,6 +3,8 @@ const API_URL = process.env.REACT_APP_BASE_API_URL
 // API declarations
 export const GET_WORKFLOW_ACTIONS = `${API_URL}/workflow/actions`
 export const GET_ALL_WORKFLOWS = `${API_URL}/workflow`
+export const DELETE_WORKFLOW = `${API_URL}/workflow`
+export const CREATE_WORKFLOW_STEP = `${API_URL}/workflow/step`
 
 export const getWorkflowActions = () => {
   return axios.get(`${GET_WORKFLOW_ACTIONS}`, {
@@ -30,4 +32,52 @@ export const addNewWorkflow = (name: string) => {
       return true
     },
   })
+}
+
+export const deleteWorkflow = (workflowId: number) => {
+  return axios.delete(`${DELETE_WORKFLOW}/${workflowId}`, {
+    validateStatus(status) {
+      return true
+    },
+  })
+}
+
+export const getSingleWorkflow = (workflowId: number) => {
+  return axios.get(`${GET_ALL_WORKFLOWS}/${workflowId}`, {
+    validateStatus(status) {
+      return true
+    },
+  })
+}
+
+export const createWorkflowStep = (
+  workflowId: number,
+  workflowStepId: number | null,
+  workflowActionId: string,
+  isPositive: boolean | null
+) => {
+  if (workflowStepId) {
+    const payload = {
+      workflowId,
+      workflowStepId,
+      workflowActionId,
+      isPositive,
+    }
+    return axios.post(CREATE_WORKFLOW_STEP, payload, {
+      validateStatus(status) {
+        return true
+      },
+    })
+  } else {
+    const payload = {
+      workflowId,
+      workflowActionId,
+    }
+
+    return axios.post(CREATE_WORKFLOW_STEP, payload, {
+      validateStatus(status) {
+        return true
+      },
+    })
+  }
 }
