@@ -173,3 +173,23 @@
 #currency option[value='USD'] {
   background-image: url('../../../../_metronic/assets/images/svg/onboarding/indianFlag.svg'); /* Replace with the path to your Indian flag image */
 }
+.most-popular{
+  color:white;
+  background-color:#ff6b3d !important;
+  border-radius: 25px !important;
+  width:100px;
+  height:26px;
+}
+.most-popular-selected{
+  color:black;
+  background-color:white !important;
+  border-radius: 25px !important;
+  width:100px;
+  height:26px;
+}
+.selected-card {
+  background-color:#ff6b3d !important;
+}
+#onboarding .btn:hover{
+  background-color:#ff6b3d  !important;
+}

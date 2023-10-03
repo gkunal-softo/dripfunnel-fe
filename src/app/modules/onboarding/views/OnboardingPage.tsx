@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {getPlans} from '../core/_requests'
+import {getLocation, getPlans} from '../core/_requests'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
@@ -11,14 +11,11 @@ import {toast} from 'react-toastify'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
-  const [plans, setPlans] = useState<any>([])
-  const [currencyCode, setCurrencyCode] = useState('INR')
+  const [, setPlans] = useState<any>([])
+  const [currencyCode, setCurrencyCode] = useState('')
   const {getBillingDetailsAPI} = useGetBillingData()
-
-  const {setShowBillingModal, setBillingData, setNewTeam, selectedPlan} = useAuth()
-
+  const {setShowBillingModal, setBillingData, setNewTeam, selectedPlan, setSelectedPlan} = useAuth()
   const navigate = useNavigate()
-  const defaultPlan = plans.filter((plan: any) => plan.id === 'Business-INR-Yearly')
 
   const onUpgradePlan = async (planId: string) => {
     try {
@@ -27,9 +24,9 @@ export const OnboardingPage = () => {
       } = await updateBillingAccess(planId)
       if (success) {
         toast.success(formatMessage({id: 'Successful Update Plan'}))
+        navigate('/campaigns')
         const result: any = await getBillingDetailsAPI!()
         setBillingData(result)
-        navigate('/campaigns')
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -40,6 +37,7 @@ export const OnboardingPage = () => {
     }
   }
 
+
   const getAllPlans = async () => {
     try {
       const {
@@ -47,6 +45,14 @@ export const OnboardingPage = () => {
       } = await getPlans(currencyCode)
       if (success) {
         setPlans(data)
+        const defaultPlan = data.filter((plan: any) => {
+          if (currencyCode === 'INR') {
+            return plan.id === 'Business-INR-Yearly'
+          } else if (currencyCode === 'USD') {
+            return plan.id === 'Business-USD-Yearly'
+          }
+        })
+        setSelectedPlan(defaultPlan)
       }
     } catch (err) {
       console.log(err)
@@ -54,7 +60,27 @@ export const OnboardingPage = () => {
   }
 
   useEffect(() => {
-    getAllPlans()
+    if(currencyCode){
+      getAllPlans()
+    }
+  }, [currencyCode])
+
+  useEffect(() => {
+    const getTimeZone = async () => {
+      try {
+        const {
+          data: {country_name},
+        } = await getLocation()
+        if (country_name === 'India') {
+          setCurrencyCode('INR')
+        } else {
+          setCurrencyCode('USD')
+        }
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    getTimeZone()
   }, [])
 
   return (
@@ -65,9 +91,7 @@ export const OnboardingPage = () => {
             <div className='d-flex'>
               <img src={plant} className='align-self-start mt-2 me-4' alt='plant' />
               <div className='d-flex flex-column mb-2'>
-                <h2 className='font-size-24 m-0 color-plan mb-2'>
-                  {selectedPlan?.length === 0 ? defaultPlan[0]?.title : selectedPlan[0]?.title}
-                </h2>
+                <h2 className='font-size-24 m-0 color-plan mb-2'>{selectedPlan[0]?.title}</h2>
                 <span className='d-flex align-items-center gap-2'>
                   <p className='m-0 text-muted font-size-10 free-color-trail'>
                     {formatMessage({id: 'Try 7 Days Free trial'})}
@@ -95,23 +119,13 @@ export const OnboardingPage = () => {
             </div>
 
             <div className='flex-end'>
-              {selectedPlan?.length === 0 ? (
-                <div>
-                  {defaultPlan[0]?.features?.map((feature: any, index: number) => (
-                    <li className='plan-list' key={index}>
-                      {feature.title}
-                    </li>
-                  ))}
-                </div>
-              ) : (
-                <div>
-                  {selectedPlan[0]?.features.map((feature: any, index: number) => (
-                    <li className='plan-list' key={index}>
-                      {feature.title}
-                    </li>
-                  ))}
-                </div>
-              )}
+              <div>
+                {selectedPlan[0]?.features?.map((feature: any, index: number) => (
+                  <li className='plan-list' key={index}>
+                    {feature.title}
+                  </li>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -120,12 +134,9 @@ export const OnboardingPage = () => {
             className='btn btn_bg_color text-white justify-content-end me-3'
             onClick={() => {
               setNewTeam(undefined)
-              navigate('/campaigns')
               if (selectedPlan?.length > 0) {
                 onUpgradePlan(selectedPlan[0]?.id)
-              } else {
-                onUpgradePlan(defaultPlan[0]?.id)
-              }
+              } 
             }}
           >
             {formatMessage({id: 'Next'})}
