@@ -9,9 +9,8 @@ import {getLocaleData} from '../_metronic/partials/layout/core/_requests'
 import axios from 'axios'
 import useAxiosResponse from './modules/widgets/components/General/useAxiosResponse'
 import {BillingAccessModal} from './modules/profile/views/BillingAccessModal'
-import {BillingModal} from './modules/onboarding/views/BillingModal'
+import {BillingModal} from './modules/onboarding/components/BillingModal'
 import useGetBillingData from './hooks/useGetBillingData'
-import {plans} from './modules/onboarding/core/_constants'
 
 const App = () => {
   const {
@@ -21,9 +20,6 @@ const App = () => {
     userToken,
     setShowBillingModal,
     showBillingModal,
-    currencyBill,
-    selected,
-    currentState,
     setUserToken,
     teamId,
     storeTeamId,
@@ -148,10 +144,6 @@ const App = () => {
               <BillingModal
                 setModalShow={setShowBillingModal}
                 modalShow={showBillingModal}
-                currencyBill={currencyBill}
-                selected={selected}
-                currentState={currentState}
-                plans={plans}
                 upgrade={true}
                 getBillingDetails={getBillingDetailsAPI}
                 onAccessBillingPortal={onAccessBillingPortal}

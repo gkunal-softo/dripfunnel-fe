@@ -76,8 +76,8 @@ const AddEndNodeDropdown = ({
 
   return (
     <>
-      <div className='menu menu-sub menu-sub-dropdown w-250px w-md-300px' data-kt-menu='true'>
-        <div className='px-7 py-5'>
+      <div className='menu menu-sub menu-sub-dropdown w-250px w-md-175px' data-kt-menu='true'>
+        <div className='px-7 py-3'>
           <div className='fs-5 text-dark fw-bolder'>{formatMessage({id: 'Actions'})}</div>
         </div>
 

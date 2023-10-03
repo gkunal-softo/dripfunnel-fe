@@ -271,6 +271,7 @@
 .select-btn {
   height: 40px;
 }
+
 .card-top-text {
   background-color: #0173e1;
 }
@@ -282,7 +283,6 @@
   border-radius: 5px;
   background-color: #f1faff;
   color: #4776e6;
-
   label {
     font-weight: 500;
   }
@@ -298,6 +298,93 @@
   margin-top: 24px;
 }
 
+//campaign modal
+
+.custom-name-box {
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  border: 1px solid #0173e1;
+  height: 30px;
+}
+
+.custom-name-box:focus {
+  outline: none;
+  border-color: #0173e1;
+  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+}
+
+.modal-head-campaign {
+  background-color: #0173e1;
+
+  h2 {
+    color: white;
+  }
+}
+
+.custom-label-campaign {
+  color: black !important;
+  font-weight: 500 !important;
+}
+
+// Add leads modal
+
+.modal-head-leads {
+  background-color: #0173e1;
+
+  h2 {
+    color: white;
+  }
+}
+
+.custom-label-leads {
+  color: black !important;
+  font-weight: 500 !important;
+}
+
+.custom-url-box {
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  border: 1px solid #0173e1;
+  height: 30px;
+  margin-top: 1.5rem;
+}
+
+.custom-url-box:focus {
+  outline: none;
+  border-color: #0173e1;
+  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+}
+
+.text-add-search {
+  color: #ff8f55;
+}
+
+.custom-profileUrl-box {
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  border: 1px solid #0173e1;
+  margin-top: 1.5rem;
+}
+
+.custom-profileUrl-box {
+  outline: none;
+  border-color: #0173e1;
+  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+}
+
+.custom-btn-upload-csv {
+  background-color: #0173e1;
+  color: white;
+  margin-top: 2rem;
+  font-size: 13px;
+  width: 30%;
+  height: 38px;
+  text-align: center;
+  align-items: center;
+}
 // single campaign
 .custom-small-cards {
   border-radius: 10px;
