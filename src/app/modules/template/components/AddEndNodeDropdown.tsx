@@ -50,7 +50,7 @@ const AddEndNodeDropdown = ({
       } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
       if (success) {
         toast.success(formatMessage({id: 'Action added successfully'}))
-       getSingleWorkflowData!(workflowId)
+        getSingleWorkflowData!(workflowId)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
