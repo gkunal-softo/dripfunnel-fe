@@ -8,9 +8,9 @@ import {useIntl} from 'react-intl'
 import {getSingleWorkflow} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useLocation} from 'react-router-dom'
-import {singleWorkflow} from '../core/models/_treeStructure'
+import {singleWorkflow,workflowSteps} from '../core/models/_treeStructure'
 
-const TreeStructure = ({node, workflowId}: {node: any; workflowId: number}) => {
+const TreeStructure = ({node, workflowId}: {node: workflowSteps; workflowId: number}) => {
   if (!node) {
     return null
   }
@@ -90,7 +90,7 @@ const TreeStructure = ({node, workflowId}: {node: any; workflowId: number}) => {
     </>
   )
 }
-const BinaryTree = ({tree, workflowId}: {tree: any; workflowId: number}) => {
+const BinaryTree = ({tree, workflowId}: {tree: workflowSteps; workflowId: number}) => {
   return (
     <div className='binary-tree'>
       <TreeStructure node={tree} workflowId={workflowId} />

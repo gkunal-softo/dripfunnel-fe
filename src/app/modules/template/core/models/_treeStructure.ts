@@ -2,7 +2,7 @@ interface workflowAction {
   workflowActionId: string
   name: string
 }
-interface workflowSteps {
+export interface workflowSteps {
   workflowStepId: number | null
   workflowAction: workflowAction | null
   positiveStep: workflowSteps
