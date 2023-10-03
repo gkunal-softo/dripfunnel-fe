@@ -9,7 +9,7 @@ export enum Limits {
   REQUEST = 'request',
 }
 
-export enum RequestLimits{
+export enum RequestLimits {
   EMAILREQUEST = 'EMAILREQUEST',
   LIKE = 'LIKE',
   VIEWS = 'VIEWS',

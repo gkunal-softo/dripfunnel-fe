@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import ReactSlider from 'react-slider'
 import {getUserActivity, updateUserActivity} from '../../activity/core/_requests'
-import { Limit } from '../../activity/core/models/LimitType'
+import {Limit} from '../../activity/core/models/LimitType'
 
 export function RangeSlider({
   initialValue,

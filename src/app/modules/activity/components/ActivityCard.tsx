@@ -2,7 +2,7 @@ import {FaEye} from 'react-icons/fa'
 import {FaUser} from 'react-icons/fa'
 import {Activity} from '../core/models/Activity'
 import {useIntl} from 'react-intl'
-import {RequestLimits } from '../core/_constant'
+import {RequestLimits} from '../core/_constant'
 
 export const ActivityCard = ({
   activity,
