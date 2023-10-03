@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import ReactSlider from 'react-slider'
 import {getUserActivity, updateUserActivity} from '../../activity/core/_requests'
-import { Limits } from '../../activity/core/_constant'
+import {Limits} from '../../activity/core/_constant'
 
 export function RangeSlider({
   initialValue,
@@ -10,18 +10,18 @@ export function RangeSlider({
   currentSlider,
   userActivityLimitId,
   initialRange,
-  setInitialRange
+  setInitialRange,
 }: {
   initialValue: number[]
   difference: number
   perDayLimit: number
-  currentSlider: [string, Limits],
+  currentSlider: [string, Limits]
   userActivityLimitId: number
-  initialRange:number|undefined,
-  setInitialRange:React.Dispatch<React.SetStateAction<number | undefined>>
+  initialRange: number | undefined
+  setInitialRange: React.Dispatch<React.SetStateAction<number | undefined>>
 }) {
   const [value, setValue] = useState<number[]>(initialValue)
-  const[initialApiCall,setInitialApiCall] = useState<boolean>(false);
+  const [initialApiCall, setInitialApiCall] = useState<boolean>(false)
 
   const handleSliderChange = (newValue: number[], index: number) => {
     if (newValue[0] + difference <= perDayLimit && newValue[1] <= perDayLimit) {
@@ -36,16 +36,15 @@ export function RangeSlider({
   }
 
   useEffect(() => {
-
     if (currentSlider && initialApiCall) {
-      const body: Record<string,number|Limits> = {}
+      const body: Record<string, number | Limits> = {}
       body['userActivityLimitId'] = userActivityLimitId
       body[currentSlider[0]] = value[1]
       updateUserLimit(body)
     }
-  }, [value,initialApiCall])
+  }, [value, initialApiCall])
 
-  const updateUserLimit = async (body: Record<string,number|Limits>) => {
+  const updateUserLimit = async (body: Record<string, number | Limits>) => {
     try {
       const {
         data: {success},
@@ -60,14 +59,19 @@ export function RangeSlider({
 
   useEffect(() => {
     const handleDifferenceChange = () => {
-      if (value[0] + difference <= perDayLimit && value[1] <= perDayLimit && initialRange && +initialRange!==difference) {
+      if (
+        value[0] + difference <= perDayLimit &&
+        value[1] <= perDayLimit &&
+        initialRange &&
+        +initialRange !== difference
+      ) {
         setInitialApiCall(true)
         setInitialRange(difference)
         setValue((prevValue: number[]) => {
           const newValue = [...prevValue]
           if (newValue[1] - difference < 1) {
             newValue[0] = 1
-            newValue[1] = 1+difference
+            newValue[1] = 1 + difference
             return newValue
           }
           newValue[0] = newValue[1] - difference

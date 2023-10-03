@@ -121,7 +121,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-            case 'LIKE':
+          case 'LIKE':
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -156,7 +156,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-            case 'FOLLOW':
+          case 'FOLLOW':
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -191,7 +191,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-            case 'REQUEST':
+          case 'REQUEST':
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
@@ -226,7 +226,7 @@ export const ActivityCard = ({
                 </div>
               </div>
             )
-            case 'EMAILREQUEST':
+          case 'EMAILREQUEST':
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>

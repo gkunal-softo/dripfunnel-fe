@@ -7,4 +7,3 @@ export type Activity = {
   lead: Lead
   campaign: Campaign
 }
-    
