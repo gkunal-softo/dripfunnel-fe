@@ -82,7 +82,7 @@ const LeadTable = ({
   }
 
   useEffect(() => {
-    const pages = leadsCount ? Math.ceil(leadsCount / 10):1
+    const pages = leadsCount ? Math.ceil(leadsCount / 10) : 1
     setTotalPages(pages)
   }, [leadsCount])
   return (
@@ -139,9 +139,9 @@ const LeadTable = ({
                   </thead>
                   <tbody>
                     {leadData &&
-                      leadData.map((item:any) => {
+                      leadData.map((item: any) => {
                         return (
-                          <tr >
+                          <tr>
                             <td>
                               {/* <div className='form-check form-check-sm form-check-custom form-check-solid'>
                           <input

@@ -9,24 +9,24 @@ export const getLeads = ({
   currentPage,
   size,
   searchLead,
-  campaignId
+  campaignId,
 }: {
-  currentPage: number;
-  size: number;
-  searchLead: string;
-  campaignId: number 
+  currentPage: number
+  size: number
+  searchLead: string
+  campaignId: number
 }) => {
-  let queryParams = `?page=${currentPage}&size=${size}&search=${searchLead}`;
+  let queryParams = `?page=${currentPage}&size=${size}&search=${searchLead}`
   if (campaignId !== 0) {
-    queryParams += `&campaignId=${campaignId}`;
+    queryParams += `&campaignId=${campaignId}`
   }
 
   return axios.get(`${GET_LEADS_URL}${queryParams}`, {
     validateStatus() {
-      return true;
+      return true
     },
-  });
-};
+  })
+}
 
 export const deleteLead = ({leadDeleteID}: {leadDeleteID: string}) => {
   return axios.delete(`${DELETE_LEAD_URL}/${leadDeleteID}`, {
