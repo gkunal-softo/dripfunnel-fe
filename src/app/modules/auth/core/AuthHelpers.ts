@@ -27,7 +27,6 @@ const setAuth = (auth: AuthModel) => {
 
   try {
     const lsValue = JSON.stringify(auth)
-    console.log('local token is saving', auth)
 
     localStorage.setItem(AUTH_LOCAL_STORAGE_KEY, lsValue)
   } catch (error) {
