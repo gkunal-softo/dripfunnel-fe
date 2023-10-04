@@ -1482,8 +1482,6 @@
   "Total Time Spent": "Total Time Spent",
   "download dummy csv file": "download dummy csv file",
   "Logout": "Logout",
-  "Sign In to DripFunnel": "Sign In to DripFunnel",
-  "Sign Up to DripFunnel": "Sign Up to DripFunnel",
   "Campaigns": "Campaigns",
   "Template": "Template",
   "Today's Usage": "Today's Usage",
@@ -1496,5 +1494,17 @@
   "DripFunnel": "DripFunnel",
   "Viewed profile of": "Viewed profile of",
   "in": "in",
-  "campaign": "campaign"
+  "campaign": "campaign",
+  "Headline": "Headline",
+  "Emails": "Emails",
+  "Location": "Location",
+  "Last action": "Last action",
+  "Leads": "Leads",
+  "Search leads": "Search leads",
+  "Export  CSV": "Export  CSV",
+  "Confirm to download the csv file": "Confirm to download the csv file",
+  "Delete lead": "Delete lead",
+  "Are you sure you want to delete this lead": "Are you sure you want to delete this lead",
+  "Total Leads:": "Total Leads:",
+  "Export Leads": "Export Leads"
 }
