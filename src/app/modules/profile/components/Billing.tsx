@@ -19,7 +19,6 @@ export function Billing({
   const [accessLoading, setAccessLoading] = useState(false)
   const {setShowBillingModal, setBillingPortalUrl, setShowBillingAccessModal} = useAuth()
 
-  console.log(!!billingData)
 
   const onSubmitAccess = async () => {
     try {
@@ -55,7 +54,6 @@ export function Billing({
                   {formatMessage({id: 'Amount'})}
                 </p>
                 <p className='col-6 mb-0 font-size-13'>
-                  {billingData?.currency_code}
                   {billingData?.currency_code === 'INR' ? ' ₹' : ' $'}
                   {billingData?.subscription_items[0].amount > 0
                     ? (billingData?.subscription_items[0].amount / 100)?.toFixed(2)
@@ -68,7 +66,6 @@ export function Billing({
                   {formatMessage({id: 'Next Billing Amount'})}
                 </p>
                 <p className='col-6 mb-0  font-size-13'>
-                  {billingData?.currency_code}
                   {billingData?.currency_code === 'INR' ? ' ₹' : ' $'}
                   {billingData?.subscription_items[0].amount > 0
                     ? (billingData?.subscription_items[0].amount / 100)?.toFixed(2)

@@ -65,6 +65,7 @@ const ToolbarWrapper = () => {
 
   useEffect(() => {
     if (billingData && Object.keys(billingData).length !== 0) {
+      
       const plan: any = billingData && billingData?.subscription_items[0]?.item_price_id?.split('-')
       if (plan) {
         setSelected(plan[0])
@@ -197,7 +198,7 @@ const ToolbarWrapper = () => {
   useEffect(() => {
     const getBillingDetails = async () => {
       const result = await getBillingDetailsAPI()
-      setBillingData(result)
+      setBillingData(result.billingDetails)
     }
     getBillingDetails()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps

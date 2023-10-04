@@ -5,7 +5,7 @@
  * components (e.g: `src/app/modules/Auth/pages/AuthPage`, `src/app/BasePage`).
  */
 
-import {FC} from 'react'
+import {FC, useState} from 'react'
 import {Routes, Route, BrowserRouter, Navigate} from 'react-router-dom'
 import {PrivateRoutes} from './PrivateRoutes'
 import {AuthPage, useAuth, getAuth} from '../modules/auth'
@@ -26,10 +26,17 @@ import {VerifyRegistration} from '../modules/auth/views/VerifyRegistration'
 
 const AppRoutes: FC = () => {
   const {userToken, setUserToken} = useAuth()
+  
+
   const token = getAuth()
+  
   if (token) {
     setUserToken(token.token)
   }
+
+  
+
+
 
   return (
     <BrowserRouter>

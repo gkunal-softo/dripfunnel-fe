@@ -187,7 +187,6 @@ export function Registration() {
       } = await acceptInvite(state.inviteToken, values.password)
 
       if (success) {
-        navigate('/')
         await saveAuth(token)
         setUserToken(data.token)
         navigate('/')

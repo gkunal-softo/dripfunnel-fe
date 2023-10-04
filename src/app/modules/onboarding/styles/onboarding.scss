@@ -27,5 +27,149 @@
   margin-top: 17px;
   margin: auto;
   padding: 5%;
-  margin-top: 10%;
+}
+.professional-background {
+  background-color: #ff6b3d;
+}
+.bg-white {
+  background-color: white !important;
+}
+.color-plan {
+  color: #ff6b3d;
+}
+.free-color-trail {
+  color: #2b3451 !important;
+  font-style: italic;
+  line-height: 15px;
+  font-weight: 500;
+}
+.change-plan-button {
+  margin-top: 120px;
+}
+.credit-button {
+  font-weight: 500;
+  font-size: 10px;
+  color: #2b3451 !important;
+  font-style: italic;
+  line-height: 15px;
+}
+.border-design {
+  border: 2px dotted #ff6b3d !important;
+  padding: 50px !important;
+}
+.plan-list {
+  font-size: 14px;
+  line-height: 28px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.company-container li {
+  list-style: none;
+}
+.company-container li:before {
+  content: url('../../../../_metronic/assets/images/svg/onboarding/green-tick.svg');
+  margin-right: 12px;
+}
+.active-button {
+  font-size: 16px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: solid var(--orange-color) !important;
+  height: 50px;
+}
+.inactive-button {
+  font-size: 16px;
+  border: none;
+  padding: 8px 16px;
+  height: 50px;
+}
+
+.font-color {
+  color: var(--orange-color) !important;
+}
+.orange {
+  background-color: var(--orange-color) !important;
+  color: white;
+}
+.price-header {
+  font-size: 27px;
+}
+.price {
+  color: black;
+  font-size: 22px;
+}
+
+.price-text {
+  font-size: 55px;
+}
+.feature {
+  font-size: 16px;
+  color: black;
+}
+.trial-btn {
+  background-color: var(--orange-color);
+  color: white;
+  border-radius: 25px;
+  margin: 0 auto;
+  display: table;
+  font-size: 16px;
+  padding: 15px;
+}
+.trial-btn-professional {
+  background-color: white !important;
+  color: #ff6b3d !important;
+}
+
+.card-list {
+  height: 350px;
+}
+.center-trial-btn {
+  background-color: white;
+  color: black;
+  border-radius: 25px;
+  margin: 0 auto;
+  display: table;
+  font-size: 16px;
+  padding: 15px;
+}
+.main-block {
+  height: 52px;
+}
+.time-period {
+  width: 144px;
+  height: 50px;
+  text-align: center;
+  align-items: center;
+}
+// .center-trial-btn:hover {
+//   background-color: white !important;
+//   color: black;
+// }
+.free-trial {
+  font-size: 16px;
+  color: black;
+}
+.currency-width {
+  width: 150px;
+  height: 30px;
+}
+.w-70 {
+  width: 70%;
+}
+#currency {
+  padding-left: 30px;
+  background-repeat: no-repeat;
+  background-position: 5px center;
+}
+
+#currency option {
+  padding-left: 20px;
+}
+
+#currency option[value='INR'] {
+  background-image: url('../../../../_metronic/assets/images/svg/onboarding/indianFlag.svg'); /* Replace with the path to your American flag image */
+}
+
+#currency option[value='USD'] {
+  background-image: url('../../../../_metronic/assets/images/svg/onboarding/indianFlag.svg'); /* Replace with the path to your Indian flag image */
 }

@@ -39,7 +39,7 @@
 }
 
 .campaigns-table thead .table-head-text {
-  color: #b288d3;
+  color: #ff8f55;
 }
 
 .campaigns-table thead tr th:nth-child(2) {
@@ -111,7 +111,7 @@
 }
 
 .campaigns-table tbody .table-body-dynamic-text {
-  color: #b288d3;
+  color: #ff8f55;
 }
 
 .campaigns-table tbody .table-body-fix-text {
@@ -126,6 +126,7 @@
 .top-bar {
   border-radius: 10px 10px 0 0;
 }
+
 .toggle-button {
   width: 48px;
   height: 29px;
@@ -155,7 +156,7 @@
 }
 
 .toggle-button.not-active .slider {
-  background-color: #a06cc9;
+  background-color: #ff8f55;
 }
 
 .progress-vertical {
@@ -191,20 +192,24 @@
   align-items: center;
   text-align: center;
 }
+
 .add-leads-btn {
   background-color: #0173e1;
   color: white;
   width: 148px;
   height: 40px;
 }
+
 //Add account
 
 .custom-tbody-account {
   border-bottom: 1px dashed #dfdfe5;
 }
+
 .custom-tbody-account:last-child {
   border-bottom: none;
 }
+
 // Select Workflow
 
 .workflow-main-wrapper {
@@ -221,6 +226,7 @@
     padding: 12px 12px 12px 16px;
   }
 }
+
 .card {
   position: relative;
 
@@ -261,9 +267,11 @@
     padding: 5px;
   }
 }
+
 .select-btn {
   height: 40px;
 }
+
 .card-top-text {
   background-color: #0173e1;
 }
@@ -278,6 +286,7 @@
   label {
     font-weight: 500;
   }
+
   div {
     width: 300px;
   }
@@ -287,4 +296,129 @@
 
 .filter-selection {
   margin-top: 24px;
+}
+
+//campaign modal
+
+.custom-name-box {
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  border: 1px solid #0173e1;
+  height: 30px;
+}
+
+.custom-name-box:focus {
+  outline: none;
+  border-color: #0173e1;
+  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+}
+
+.modal-head-campaign {
+  background-color: #0173e1;
+
+  h2 {
+    color: white;
+  }
+}
+
+.custom-label-campaign {
+  color: black !important;
+  font-weight: 500 !important;
+}
+
+// Add leads modal
+
+.modal-head-leads {
+  background-color: #0173e1;
+
+  h2 {
+    color: white;
+  }
+}
+
+.custom-label-leads {
+  color: black !important;
+  font-weight: 500 !important;
+}
+
+.custom-url-box {
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  border: 1px solid #0173e1;
+  height: 30px;
+  margin-top: 1.5rem;
+}
+
+.custom-url-box:focus {
+  outline: none;
+  border-color: #0173e1;
+  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+}
+
+.text-add-search {
+  color: #ff8f55;
+}
+
+.custom-profileUrl-box {
+  padding: 10px;
+  border-radius: 5px;
+  width: 100%;
+  border: 1px solid #0173e1;
+  margin-top: 1.5rem;
+}
+
+.custom-profileUrl-box {
+  outline: none;
+  border-color: #0173e1;
+  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+}
+
+.custom-btn-upload-csv {
+  background-color: #0173e1;
+  color: white;
+  margin-top: 2rem;
+  font-size: 13px;
+  width: 30%;
+  height: 38px;
+  text-align: center;
+  align-items: center;
+}
+// single campaign
+.custom-small-cards {
+  border-radius: 10px;
+}
+
+.small-heading {
+  font-size: 13px;
+}
+
+// settings in analytics
+
+.change-value-box {
+  height: 38px;
+  width: 100% !important;
+  border-radius: 5px;
+  border: 1px solid #0173e1;
+  padding: 10px;
+}
+
+.change-value-box:focus {
+  outline: none;
+  border: 2px solid #4776e6;
+}
+
+.add-lead-analytics-btn {
+  background-color: #0173e1;
+  font-size: 13px;
+}
+
+.custom-dropdown {
+  border: none !important;
+  outline: none !important;
+}
+
+.dropdown-text {
+  color: #aaadb7;
 }
