@@ -278,10 +278,13 @@ export const getBillingAccess = () => {
   })
 }
 
-export const updateBillingAccess = (planName:string | undefined,chargebeePlanId: string | null) => {
+export const updateBillingAccess = (
+  planName: string | undefined,
+  chargebeePlanId: string | null
+) => {
   return axios.put(
     `${BILLING_DATA}`,
-    {planName,chargebeePlanId},
+    {planName, chargebeePlanId},
     {
       validateStatus() {
         return true

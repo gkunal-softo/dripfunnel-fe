@@ -48,11 +48,11 @@ export const BillingModal = ({
   const onUpgradePlan = async () => {
     try {
       if (upgrade) {
-        const planName = clicked?.split("-")[0]
+        const planName = clicked?.split('-')[0]
         setLoading(true)
         const {
           data: {success, errors},
-        } = await updateBillingAccess(planName,clicked)
+        } = await updateBillingAccess(planName, clicked)
         if (success) {
           setLoading(false)
           setModalShow(false)

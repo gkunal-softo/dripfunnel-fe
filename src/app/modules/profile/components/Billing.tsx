@@ -19,7 +19,6 @@ export function Billing({
   const [accessLoading, setAccessLoading] = useState(false)
   const {setShowBillingModal, setBillingPortalUrl, setShowBillingAccessModal} = useAuth()
 
-
   const onSubmitAccess = async () => {
     try {
       setAccessLoading(true)

@@ -65,7 +65,6 @@ const ToolbarWrapper = () => {
 
   useEffect(() => {
     if (billingData && Object.keys(billingData).length !== 0) {
-      
       const plan: any = billingData && billingData?.subscription_items[0]?.item_price_id?.split('-')
       if (plan) {
         setSelected(plan[0])

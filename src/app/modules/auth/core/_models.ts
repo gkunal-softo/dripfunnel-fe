@@ -69,7 +69,7 @@ export interface UserModel {
   address?: UserAddressModel
   socialNetworks?: UserSocialNetworksModel
   company: any
-  plan:string | null
+  plan: string | null
 }
 
 export type FormikProps = {

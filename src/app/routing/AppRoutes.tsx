@@ -26,17 +26,12 @@ import {VerifyRegistration} from '../modules/auth/views/VerifyRegistration'
 
 const AppRoutes: FC = () => {
   const {userToken, setUserToken} = useAuth()
-  
 
   const token = getAuth()
-  
+
   if (token) {
     setUserToken(token.token)
   }
-
-  
-
-
 
   return (
     <BrowserRouter>

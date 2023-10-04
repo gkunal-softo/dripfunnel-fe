@@ -112,7 +112,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
       authHelper.setAuth(auth)
 
       const {data} = await getUserByToken(auth.token)
-      if (data) {       
+      if (data) {
         setCurrentUser(data.data)
       }
     } else {

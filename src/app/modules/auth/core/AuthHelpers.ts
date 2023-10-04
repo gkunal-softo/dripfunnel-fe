@@ -2,7 +2,6 @@ import {AuthModel} from './_models'
 
 const AUTH_LOCAL_STORAGE_KEY = 'kt-auth-react-v'
 const getAuth = (): AuthModel | undefined => {
-
   const lsValue: string | null = localStorage.getItem(AUTH_LOCAL_STORAGE_KEY)
 
   if (!lsValue) {
@@ -28,8 +27,8 @@ const setAuth = (auth: AuthModel) => {
 
   try {
     const lsValue = JSON.stringify(auth)
-    console.log("local token is saving",auth);
-    
+    console.log('local token is saving', auth)
+
     localStorage.setItem(AUTH_LOCAL_STORAGE_KEY, lsValue)
   } catch (error) {
     console.error('AUTH LOCAL STORAGE SAVE ERROR', error)

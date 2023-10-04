@@ -1,21 +1,22 @@
-import React, { useEffect, useState } from 'react'
-import { useIntl } from 'react-intl'
-import { BasicButton } from '../../widgets/components/UI/BasicButton'
-import { getPlans } from '../core/_requests'
-import { useNavigate } from 'react-router'
-import { useAuth } from '../../auth'
+import React, {useEffect, useState} from 'react'
+import {useIntl} from 'react-intl'
+import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {getPlans} from '../core/_requests'
+import {useNavigate} from 'react-router'
+import {useAuth} from '../../auth'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
-import { updateBillingAccess } from '../../profile/core/_requests'
-import { toast } from 'react-toastify'
+import {updateBillingAccess} from '../../profile/core/_requests'
+import {toast} from 'react-toastify'
 
 export const OnboardingPage = () => {
-  const { formatMessage } = useIntl()
+  const {formatMessage} = useIntl()
   const [plans, setPlans] = useState<any>([])
   const [currencyCode, setCurrencyCode] = useState('INR')
-  const { getBillingDetailsAPI } = useGetBillingData()
+  const {getBillingDetailsAPI} = useGetBillingData()
 
-  const { setShowBillingModal, setBillingData, setNewTeam, selectedPlan, setUserToken, saveAuth } = useAuth()
+  const {setShowBillingModal, setBillingData, setNewTeam, selectedPlan, setUserToken, saveAuth} =
+    useAuth()
   const [loading, setLoading] = useState(false)
 
   const navigate = useNavigate()
@@ -24,28 +25,26 @@ export const OnboardingPage = () => {
   const onUpgradePlan = async (planId: string) => {
     setLoading(true)
     try {
-      const planName = planId.split("-")[0]
+      const planName = planId.split('-')[0]
       const {
-        data: { success, errors },
+        data: {success, errors},
       } = await updateBillingAccess(planName, planId)
       if (success) {
-        toast.success(formatMessage({ id: 'Successful Update Plan' }))
+        toast.success(formatMessage({id: 'Successful Update Plan'}))
         const result: any = await getBillingDetailsAPI!()
 
         if (result) {
-
           const tokenObj = {
-            token: result.token
+            token: result.token,
           }
           saveAuth(tokenObj)
           setUserToken(result.token)
           setBillingData(result.billingDetails)
           navigate('/campaigns')
         }
-
       } else {
         errors.forEach((error: string) => {
-          toast.error(formatMessage({ id: error }))
+          toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
@@ -58,7 +57,7 @@ export const OnboardingPage = () => {
   const getAllPlans = async () => {
     try {
       const {
-        data: { data, success, errors },
+        data: {data, success, errors},
       } = await getPlans(currencyCode)
       if (success) {
         setPlans(data)
@@ -85,7 +84,7 @@ export const OnboardingPage = () => {
                 </h2>
                 <span className='d-flex align-items-center gap-2'>
                   <p className='m-0 text-muted font-size-10 free-color-trail'>
-                    {formatMessage({ id: 'Try 7 Days Free trial' })}
+                    {formatMessage({id: 'Try 7 Days Free trial'})}
                   </p>
                 </span>
                 <div className='change-plan-button'>
@@ -103,7 +102,7 @@ export const OnboardingPage = () => {
                 <span className='d-flex align-items-center gap-2'>
                   <p className='m-0 text-muted credit-button mt-2'>
                     {' '}
-                    {formatMessage({ id: '*No Credit Card Required' })}
+                    {formatMessage({id: '*No Credit Card Required'})}
                   </p>
                 </span>
               </div>
@@ -142,19 +141,14 @@ export const OnboardingPage = () => {
               }
             }}
           >
-            {
-              loading ? (
-
-                <span className='indicator-progress' style={{ display: 'block' }}>
-                  {formatMessage({ id: 'Please wait...' })}
-                  <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
-                </span>
-
-              ) : (
-                <span>{formatMessage({ id: 'Next' })}</span>
-              )
-            }
-
+            {loading ? (
+              <span className='indicator-progress' style={{display: 'block'}}>
+                {formatMessage({id: 'Please wait...'})}
+                <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+              </span>
+            ) : (
+              <span>{formatMessage({id: 'Next'})}</span>
+            )}
           </button>
         </div>
       </div>
