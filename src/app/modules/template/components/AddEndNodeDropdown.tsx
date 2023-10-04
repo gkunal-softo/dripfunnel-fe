@@ -65,7 +65,7 @@ const AddEndNodeDropdown = ({
     }
   }
 
-  const handleOptionClick = (isBinary: boolean, actionId: string) => {
+  const handleOptionClick = (actionId: string) => {
     createWorkflowSteps(workflowId, workflowStepId, actionId, isPositiveProp)
   }
 
@@ -87,7 +87,7 @@ const AddEndNodeDropdown = ({
             <div
               className='option-padding'
               key={option?.workflowActionId}
-              onClick={() => handleOptionClick(option?.isBinary, option?.workflowActionId)}
+              onClick={() => handleOptionClick(option?.workflowActionId)}
             >
               <p className='mb-0 text-dark'>{option.name}</p>
             </div>
