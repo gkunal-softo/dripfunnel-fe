@@ -5,6 +5,7 @@ export const GET_WORKFLOW_ACTIONS = `${API_URL}/workflow/actions`
 export const GET_ALL_WORKFLOWS = `${API_URL}/workflow`
 export const DELETE_WORKFLOW = `${API_URL}/workflow`
 export const CREATE_WORKFLOW_STEP = `${API_URL}/workflow/step`
+export const UPDATE_WORKFLOW_STEP_VALUE = `${API_URL}/workflow/value`
 
 export const getWorkflowActions = () => {
   return axios.get(`${GET_WORKFLOW_ACTIONS}`, {
@@ -80,4 +81,20 @@ export const createWorkflowStep = (
       },
     })
   }
+}
+
+export const updateWorkflowStep = (
+  primaryValue: string,
+  secondaryValue: string,
+  workflowStepId: number | null
+) => {
+  const payload = {
+    primaryValue,
+    secondaryValue,
+  }
+  return axios.put(`${UPDATE_WORKFLOW_STEP_VALUE}/${workflowStepId}`, payload, {
+    validateStatus(status) {
+      return true
+    },
+  })
 }
