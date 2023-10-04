@@ -51,7 +51,10 @@ const TreeStructure = ({
                     alt=''
                   ></img>
                 </div>{' '}
-                <TreeNodeDropdown isOpenTreeNode={isOpenTreeNode} />
+                <TreeNodeDropdown
+                  isOpenTreeNode={isOpenTreeNode}
+                  workflowStepId={node?.workflowStepId}
+                />
               </OutsideClickHandler>
             </div>
           </div>
