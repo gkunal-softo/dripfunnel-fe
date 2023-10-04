@@ -47,7 +47,8 @@ export function User({
       .required(formatMessage({id: 'First name is required'})),
     lastName: Yup.string()
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Last name is required'})),
+      .required(formatMessage({id: 'Last name is required'}))
+      .nullable(),
     email: Yup.string()
       .email(formatMessage({id: 'Invalid email format'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
