@@ -103,13 +103,11 @@ const LeadFilter = ({
 
           <div className='w-25  '>
             <select
-              name=''
-              id=''
               className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer'
               onChange={(e) => handleChangeCampaign(parseInt(e.target.value))}
               value={campaignId}
             >
-              {campaignList?.map(({campaignId, campaignName}: any) => (
+              {campaignList?.map(({campaignId, campaignName}: {campaignId:number,campaignName:string }) => (
                 <option value={campaignId} key={campaignId}>
                   {campaignName}
                 </option>

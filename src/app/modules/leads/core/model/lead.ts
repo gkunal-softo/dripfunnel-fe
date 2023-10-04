@@ -3,3 +3,15 @@ export type Lead = {
   firstName: string
   lastName: string
 }
+
+export type LeadDataObject={
+    leadId: number,
+    firstName: string,
+    lastName: string,
+    email:string,
+    location: string,
+    status: string,
+    currentTitle: string,
+    currentCompany:string,
+    updatedAt: string
+}

@@ -1,5 +1,6 @@
 import axios from 'axios'
 const API_URL = process.env.REACT_APP_BASE_API_URL
+import {serialize} from '../../../core/_util'
 
 export const GET_LEADS_URL = `${API_URL}/leads`
 export const DELETE_LEAD_URL = `${API_URL}/lead`
@@ -16,12 +17,14 @@ export const getLeads = ({
   searchLead: string
   campaignId: number
 }) => {
-  let queryParams = `?page=${currentPage}&size=${size}&search=${searchLead}`
-  if (campaignId !== 0) {
-    queryParams += `&campaignId=${campaignId}`
+  const object = {
+    page: currentPage,
+    size: size,
+    search: searchLead,
+    campaignId: campaignId,
   }
 
-  return axios.get(`${GET_LEADS_URL}${queryParams}`, {
+  return axios.get(`${GET_LEADS_URL}?${serialize(object)}`, {
     validateStatus() {
       return true
     },
