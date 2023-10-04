@@ -4,14 +4,19 @@ import {useIntl} from 'react-intl'
 import '../styles/_template.scss'
 import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
 import {toast} from 'react-toastify'
-import {updateWorkflowStep} from '../core/_requests'
+import {updateWorkflowStep, deleteWorkflowStep} from '../core/_requests'
+import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
 
 const TreeNodeDropdown = ({
   isOpenTreeNode,
   workflowStepId,
+  getSingleWorkflowData,
+  workflowId,
 }: {
   isOpenTreeNode: boolean
   workflowStepId: number | null
+  getSingleWorkflowData: (value: number) => void
+  workflowId: number
 }) => {
   const {formatMessage} = useIntl()
 
@@ -20,6 +25,8 @@ const TreeNodeDropdown = ({
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
   const [primaryMsg, setPrimaryMsg] = useState<string>('')
   const [secondaryMsg, setSecondaryMsg] = useState<string>('')
+  const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
+  const [deletingStep, setDeletingStep] = useState<boolean>(false)
 
   const handleUpdateWorkflowStepValue = async () => {
     try {
@@ -44,6 +51,29 @@ const TreeNodeDropdown = ({
     }
   }
 
+  const handleDeleteWorkflowStep = async () => {
+    try {
+      setDeletingStep(true)
+      const {
+        data: {success, errors},
+      } = await deleteWorkflowStep(workflowStepId)
+      if (success) {
+        setDeletingStep(false)
+        setShowDeleteStepModal(false)
+        getSingleWorkflowData(workflowId)
+        toast.success(formatMessage({id: 'Workflow Step Deleted successfully'}))
+      } else {
+        setDeletingStep(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setDeletingStep(false)
+      console.log(err)
+    }
+  }
+
   return (
     <>
       {isOpenTreeNode ? (
@@ -53,7 +83,7 @@ const TreeNodeDropdown = ({
           </div>
 
           <div className='separator border-gray-200'></div>
-          <div className='option-padding'>
+          <div className='option-padding' onClick={() => setShowDeleteStepModal(true)}>
             <p className='mb-0 text-dark'>{formatMessage({id: 'Remove'})}</p>
           </div>
         </div>
@@ -67,6 +97,16 @@ const TreeNodeDropdown = ({
         secondaryMsg={secondaryMsg}
         setSecondaryMsg={setSecondaryMsg}
         handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
+      />
+      <DeleteConfirmationModal
+        showDeleteModal={showDeleteStepModal}
+        setDeleteShowModal={setShowDeleteStepModal}
+        headingMessage={formatMessage({id: 'Delete Workflow Step'})}
+        description={formatMessage({
+          id: 'Are you sure you want to delete this step?',
+        })}
+        handleDelete={handleDeleteWorkflowStep}
+        deleteLoading={deletingStep}
       />
     </>
   )

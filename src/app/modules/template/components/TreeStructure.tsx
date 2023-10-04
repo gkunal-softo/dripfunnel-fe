@@ -54,6 +54,8 @@ const TreeStructure = ({
                 <TreeNodeDropdown
                   isOpenTreeNode={isOpenTreeNode}
                   workflowStepId={node?.workflowStepId}
+                  getSingleWorkflowData={getSingleWorkflowData}
+                  workflowId={workflowId}
                 />
               </OutsideClickHandler>
             </div>
