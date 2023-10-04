@@ -146,7 +146,7 @@ export const CreateCampaignFlowPage = () => {
               //   validationSchema={}
               initialValues={() => console.log('hhh')}
               onSubmit={() => console.log('hiiii')}
-            > 
+            >
               {(formik) => {
                 return (
                   <Form className='py-2 w-100 px-3' noValidate id='kt_create_account_form'>

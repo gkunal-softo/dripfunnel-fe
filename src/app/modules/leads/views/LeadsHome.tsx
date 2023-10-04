@@ -3,7 +3,7 @@ import LeadTable from '../components/LeadTable'
 import LeadFilter from '../components/LeadFilter'
 import {getLeads} from '../core/_requests'
 import {useIntl} from 'react-intl'
-import {LeadDataObject} from "../core/model/lead"
+import {LeadDataObject} from '../core/model/lead'
 const LeadsHome = () => {
   let debounceTimeout: NodeJS.Timeout
   const [getLeadsLoader, setGetLeadsLoader] = useState(true)

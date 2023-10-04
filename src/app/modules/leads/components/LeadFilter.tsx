@@ -107,11 +107,13 @@ const LeadFilter = ({
               onChange={(e) => handleChangeCampaign(parseInt(e.target.value))}
               value={campaignId}
             >
-              {campaignList?.map(({campaignId, campaignName}: {campaignId:number,campaignName:string }) => (
-                <option value={campaignId} key={campaignId}>
-                  {campaignName}
-                </option>
-              ))}
+              {campaignList?.map(
+                ({campaignId, campaignName}: {campaignId: number; campaignName: string}) => (
+                  <option value={campaignId} key={campaignId}>
+                    {campaignName}
+                  </option>
+                )
+              )}
             </select>
           </div>
         </div>

@@ -11,7 +11,7 @@ import {deleteLead, exportLeads} from '../core/_requests'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
 import {CustomPagination} from '../../widgets/components/General/CustomPagination'
-import {LeadDataObject} from "../core/model/lead"
+import {LeadDataObject} from '../core/model/lead'
 
 const LeadTable = ({
   currentPage,
@@ -19,7 +19,7 @@ const LeadTable = ({
   setLeadData,
   leadData,
   getLeadList,
-  getLeadsLoader, 
+  getLeadsLoader,
   leadsCount,
 }: {
   currentPage: number
@@ -94,7 +94,9 @@ const LeadTable = ({
           <div className='card-header border-0 pt-5'>
             <h3 className='card-title align-items-start flex-column'>
               <span className='card-label fw-bold fs-3 mb-1'>Leads</span>
-              <span className='text-muted mt-1 fw-semibold fs-7'>{formatMessage({id:"Total Leads:"})} {leadsCount}</span>
+              <span className='text-muted mt-1 fw-semibold fs-7'>
+                {formatMessage({id: 'Total Leads:'})} {leadsCount}
+              </span>
             </h3>
             <div
               className='card-toolbar'
@@ -109,7 +111,7 @@ const LeadTable = ({
                 onClick={() => setGeneralShowModal(true)}
               >
                 <KTSVG path='/media/icons/duotune/arrows/arr078.svg' className='svg-icon-2' />
-                {formatMessage({id:"Export Leads"})}
+                {formatMessage({id: 'Export Leads'})}
               </a>
             </div>
           </div>
@@ -131,18 +133,18 @@ const LeadTable = ({
                       />
                     </div> */}
                       </th>
-                      <th className='min-w-150px'>{formatMessage({id:"Name"})}</th>
-                      <th className='min-w-140px'>{formatMessage({id:"Company"})}</th>
-                      <th className='min-w-120px'>{formatMessage({id:"Email"})}</th>
-                      <th className='min-w-100px '>{formatMessage({id:"Status"})}</th>
-                      <th className='min-w-100px '> {formatMessage({id:"Action"})}</th>
+                      <th className='min-w-150px'>{formatMessage({id: 'Name'})}</th>
+                      <th className='min-w-140px'>{formatMessage({id: 'Company'})}</th>
+                      <th className='min-w-120px'>{formatMessage({id: 'Email'})}</th>
+                      <th className='min-w-100px '>{formatMessage({id: 'Status'})}</th>
+                      <th className='min-w-100px '> {formatMessage({id: 'Action'})}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {leadData &&
                       leadData.map((item: LeadDataObject) => {
                         return (
-                          <tr key ={item.leadId}>
+                          <tr key={item.leadId}>
                             <td>
                               {/* <div className='form-check form-check-sm form-check-custom form-check-solid'>
                           <input
