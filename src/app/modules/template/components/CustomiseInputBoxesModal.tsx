@@ -48,7 +48,7 @@ export const CustomiseInputBoxesModal = ({
               className='form-control font-size-13 font-weight-400'
               id='w3review'
               name='w3review'
-              placeholder='Message*'
+              placeholder={formatMessage({id: 'Message*'})}
               onChange={(e) => {
                 setPrimaryMsg(e.target.value)
               }}
@@ -64,7 +64,7 @@ export const CustomiseInputBoxesModal = ({
               className='form-control font-size-13 font-weight-400'
               id='w3review'
               name='w3review'
-              placeholder='Message*'
+              placeholder={formatMessage({id: 'Message*'})}
               onChange={(e) => {
                 setSecondaryMsg(e.target.value)
               }}
