@@ -1,14 +1,39 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
+import {getAllCampaigns} from '../core/_requests'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
+  const [getCampaignsLoader, setGetCampaignsLoader] = useState(true)
+  const [campaignsData, setCampaignsData] = useState()
+  const [campaignsCount, setCampaignsCount] = useState(0)
 
-  // useStates
+  const getCampaignsList = async () => {
+    try {
+      setGetCampaignsLoader(true)
+      const {
+        data: {success, errors, data},
+      } = await getAllCampaigns()
+      if (success) {
+        console.log("i am here take me out", data)
+       // setCampaignsCount(data.totalLeadsCount)
+        setCampaignsData(data.leads)
+        setGetCampaignsLoader(false)
+      } else {
+        setGetCampaignsLoader(false)
+      }
+    } catch (err) {
+      setGetCampaignsLoader(false)
+      console.log(err)
+    }
+  }
+  useEffect(()=>{
+    getCampaignsList();
+  },[])
 
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   return (

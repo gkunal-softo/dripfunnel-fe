@@ -10,7 +10,6 @@ const LeadsHome = () => {
   const [searchLead, setSearchLead] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [campaignId, setCampaignId] = useState(0)
-  console.log(currentPage)
   const [leadsCount, setLeadsCount] = useState(0)
   const [leadData, setLeadData] = useState([])
   const size = 10
