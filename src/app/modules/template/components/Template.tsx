@@ -8,11 +8,10 @@ import {getAllWorkflows, addNewWorkflow} from '../core/_requests'
 import {useEffect} from 'react'
 import {toast} from 'react-toastify'
 import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
-import {workflow} from '../core/models/_workflowCard';
+import {workflow} from '../core/models/_workflowCard'
 
 export function Template() {
   const {formatMessage} = useIntl()
-
 
   // useStates
   const [workflowData, setWorkflowData] = useState<workflow[]>([])
