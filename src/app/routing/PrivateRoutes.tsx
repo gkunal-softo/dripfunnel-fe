@@ -15,7 +15,7 @@ import LeadsRoutes from '../modules/leads/LeadsRoutes'
 import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 import TemplateRoutes from '../modules/template/TemplateRoutes'
 const PrivateRoutes = () => {
-  const {currentUser, newTeam, teamId} = useAuth()
+  const {currentUser} = useAuth()
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -26,8 +26,9 @@ const PrivateRoutes = () => {
   return ready ? (
     <Routes>
       {/* Redirect to Dashboard after success login/registartion */}
-      {newTeam ?? teamId ? (
+      {currentUser && currentUser.plan ? (
         <Route element={<MasterLayout />}>
+          <Route index element={<Navigate to='/campaigns' />} />
           <Route path='campaigns/*' element={<CampaignRoutes />} />
           <Route path='workflow/*' element={<TemplateRoutes />} />
           <Route

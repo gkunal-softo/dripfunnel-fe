@@ -46,6 +46,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
   const {linkedInLogin} = useLinkedIn({
     clientId: process.env.REACT_APP_LINKEDIN_CLIENT_ID as string,
     redirectUri: `${window.location.origin}/auth/linkedin`,
+    scope: 'openid email profile',
     onSuccess: async (code) => {
       setLoading(true)
       const {
@@ -69,7 +70,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         await saveAuth(undefined)
       }
     },
-    scope: 'email profile',
+
     onError: (error) => {
       console.log(error.errorMessage)
     },

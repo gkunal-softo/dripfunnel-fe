@@ -114,8 +114,6 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
       const {data} = await getUserByToken(auth.token)
       if (data) {
         setCurrentUser(data.data)
-        storeTeamId(data?.data?.teamId)
-        localStorage.setItem('teamId', JSON.stringify(data?.data?.teamId))
       }
     } else {
       authHelper.removeAuth()
