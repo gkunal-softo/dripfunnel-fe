@@ -11,9 +11,13 @@ import {workflowAction} from '../core/models/_actionsDropdown'
 const AddEndNodeDropdown = ({
   workflowId,
   getSingleWorkflowData,
+  isPositiveProp,
+  workflowStepId,
 }: {
   workflowId: number
   getSingleWorkflowData?: (value: number) => void
+  isPositiveProp: boolean | null
+  workflowStepId: number | null
 }) => {
   const {formatMessage} = useIntl()
 
@@ -50,7 +54,7 @@ const AddEndNodeDropdown = ({
       } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
       if (success) {
         toast.success(formatMessage({id: 'Action added successfully'}))
-       getSingleWorkflowData!(workflowId)
+        getSingleWorkflowData!(workflowId)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -62,9 +66,7 @@ const AddEndNodeDropdown = ({
   }
 
   const handleOptionClick = (isBinary: boolean, actionId: string) => {
-    if (isBinary) {
-      createWorkflowSteps(workflowId, null, actionId, null)
-    }
+    createWorkflowSteps(workflowId, workflowStepId, actionId, isPositiveProp)
   }
 
   useEffect(() => {

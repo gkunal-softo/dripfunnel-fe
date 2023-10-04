@@ -1,6 +1,7 @@
 interface workflowAction {
   workflowActionId: string
   name: string
+  isBinary: boolean
 }
 export interface workflowSteps {
   workflowStepId: number | null
