@@ -3,9 +3,9 @@ const API_URL = process.env.REACT_APP_BASE_API_URL
 
 export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
 export const getAllCampaigns = () => {
-    return axios.get(`${GET_CAMPAIGNS_URL}`, {
-      validateStatus() {
-        return true
-      },
-    })
-  }
+  return axios.get(`${GET_CAMPAIGNS_URL}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}

@@ -19,8 +19,8 @@ export const AllCampaignList = () => {
         data: {success, errors, data},
       } = await getAllCampaigns()
       if (success) {
-        console.log("i am here take me out", data)
-       // setCampaignsCount(data.totalLeadsCount)
+        console.log('i am here take me out', data)
+        // setCampaignsCount(data.totalLeadsCount)
         setCampaignsData(data.leads)
         setGetCampaignsLoader(false)
       } else {
@@ -31,9 +31,9 @@ export const AllCampaignList = () => {
       console.log(err)
     }
   }
-  useEffect(()=>{
-    getCampaignsList();
-  },[])
+  useEffect(() => {
+    getCampaignsList()
+  }, [])
 
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   return (
