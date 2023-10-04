@@ -3,7 +3,7 @@ import LeadTable from '../components/LeadTable'
 import LeadFilter from '../components/LeadFilter'
 import {getLeads} from '../core/_requests'
 import {useIntl} from 'react-intl'
-
+import {LeadDataObject} from '../core/model/lead'
 const LeadsHome = () => {
   let debounceTimeout: NodeJS.Timeout
   const [getLeadsLoader, setGetLeadsLoader] = useState(true)
@@ -11,7 +11,7 @@ const LeadsHome = () => {
   const [currentPage, setCurrentPage] = useState(1)
   const [campaignId, setCampaignId] = useState(0)
   const [leadsCount, setLeadsCount] = useState(0)
-  const [leadData, setLeadData] = useState([])
+  const [leadData, setLeadData] = useState<LeadDataObject[]>([])
   const size = 10
   const {formatMessage} = useIntl()
   const getLeadList = async () => {
@@ -21,7 +21,6 @@ const LeadsHome = () => {
         data: {success, errors, data},
       } = await getLeads({currentPage, size, searchLead, campaignId})
       if (success) {
-        console.log(data.leads)
         setLeadsCount(data.totalLeadsCount)
         setLeadData(data.leads)
         setGetLeadsLoader(false)

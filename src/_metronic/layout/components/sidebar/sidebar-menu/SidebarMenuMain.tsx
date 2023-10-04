@@ -16,7 +16,7 @@ const SidebarMenuMain = () => {
         fontIcon='bi-app-indicator'
       />
       <SidebarMenuItem
-        to='/template'
+        to='/workflow'
         icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
         activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
         title={intl.formatMessage({id: 'Workflows'})}

@@ -1504,5 +1504,7 @@
   "Export  CSV": "Export  CSV",
   "Confirm to download the csv file": "Confirm to download the csv file",
   "Delete lead": "Delete lead",
-  "Are you sure you want to delete this lead": "Are you sure you want to delete this lead"
+  "Are you sure you want to delete this lead": "Are you sure you want to delete this lead",
+  "Total Leads:": "Total Leads:",
+  "Export Leads": "Export Leads"
 }
