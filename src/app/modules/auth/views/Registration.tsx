@@ -13,6 +13,8 @@ import {useNavigate} from 'react-router-dom'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {toast} from 'react-toastify'
 import {getLocation} from '../../onboarding/core/_requests'
+import {getCountry} from '../../profile/core/_requests'
+import {CountryModel} from '../../profile/core/_models'
 
 export function Registration() {
   const {formatMessage} = useIntl()
@@ -106,6 +108,25 @@ export function Registration() {
     getTimeZone()
   }, [])
 
+  const fetchCountry = async () => {
+    try {
+      const [
+        ipStackData,
+        {
+          data: {data: countries},
+        },
+      ] = await Promise.all([getLocation(), getCountry()])
+      const country = countries.find(
+        (country: CountryModel) => country.country_code === ipStackData.data.country_code
+      )
+      if (country) {
+        return country.countryId
+      }
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
   const onSubmit = async (
     values: any,
     setSubmitting: (isSubmitting: boolean) => void,
@@ -113,6 +134,7 @@ export function Registration() {
   ) => {
     setLoading(true)
     try {
+      const countryId = await fetchCountry()
       const {
         data: {data, success, errors},
       } = await register(
@@ -127,7 +149,8 @@ export function Registration() {
         'en_US',
         'MMM DD, YYYY',
         'hh:mm:ss a',
-        timeZoneFromIp
+        timeZoneFromIp,
+        countryId
       )
 
       if (success) {
@@ -164,7 +187,6 @@ export function Registration() {
       } = await acceptInvite(state.inviteToken, values.password)
 
       if (success) {
-        navigate('/')
         await saveAuth(token)
         setUserToken(data.token)
         navigate('/')

@@ -45,21 +45,22 @@ export const BillingModal = ({
     selectedPlan,
   } = useAuth()
 
-  const [selectedCard, setSelectedCard] = useState<string>(selectedPlan[0]?.id)
+  const [selectedCard, setSelectedCard] = useState<string>('')
 
   const onUpgradePlan = async () => {
     try {
       if (upgrade) {
+        const planName = clicked?.split('-')[0]
         setLoading(true)
         const {
           data: {success, errors},
-        } = await updateBillingAccess(clicked)
+        } = await updateBillingAccess(planName, clicked)
         if (success) {
           setLoading(false)
           setModalShow(false)
           toast.success(formatMessage({id: 'Successful Update Plan'}))
           const result: any = await getBillingDetails!()
-          setBillingData(result)
+          setBillingData(result.billingDetails)
         } else {
           setLoading(false)
           setModalShow(false)
@@ -120,6 +121,10 @@ export const BillingModal = ({
     getAllPlans()
   }, [currencyCode])
 
+  useEffect(()=>{
+    setSelectedCard(selectedPlan[0]?.id)
+  },[selectedPlan])
+
   let featureList: any = []
   if (active === 'Yearly') {
     featureList = plan.filter((item: any) => item.period_unit === 'year')
@@ -161,7 +166,7 @@ export const BillingModal = ({
         <Modal.Body className='py-3'>
           <div className='pb-4'>
             <div className='d-flex justify-content-center'>
-              <div className='d-flex border border-dark main-block rounded-4 main-block'>
+              <div className='d-flex border border-dark main-block rounded-4'>
                 <div
                   className={`${
                     active === 'Monthly' ? 'active-button' : 'inactive-button'
@@ -199,17 +204,21 @@ export const BillingModal = ({
                   </div>
                 </div>
               </div>
-              <div className='ms-4 mt-4'>
-                <select
-                  id='currency'
-                  className='currency-width'
-                  value={selectedCurrency}
-                  onChange={handleCurrencyChange}
-                >
-                  <option value='USD'>USD</option>
-                  <option value='INR'>INR</option>
-                </select>
-              </div>
+              {location.pathname.includes('/settings') ? (
+                ''
+              ) : (
+                <div className='ms-4 mt-4'>
+                  <select
+                    id='currency'
+                    className='currency-width'
+                    value={selectedCurrency}
+                    onChange={handleCurrencyChange}
+                  >
+                    <option value='USD'>{formatMessage({id:'USD'})}</option>
+                    <option value='INR'>{formatMessage({id:'INR'})}</option>
+                  </select>
+                </div>
+              )}
             </div>
             <div className='row mt-10' id='onboarding'>
               {featureList.reverse().map((featureItem: any, index: number) => (
@@ -231,7 +240,7 @@ export const BillingModal = ({
                                   : 'most-popular'
                               }`}
                             >
-                              most popular
+                              {formatMessage({id: 'most popular'})}
                             </div>
                           ) : (
                             ''
@@ -248,7 +257,7 @@ export const BillingModal = ({
                                   </span>
                                 ) : featureItem.period_unit === 'quarter' ? (
                                   <span className='price-text'>
-                                    {Math.ceil(featureItem.price / 4)}
+                                    {Math.ceil(featureItem.price / 3)}
                                   </span>
                                 ) : (
                                   <span className='price-text'>{Math.ceil(featureItem.price)}</span>
@@ -262,7 +271,7 @@ export const BillingModal = ({
                                   </span>
                                 ) : featureItem.period_unit === 'quarter' ? (
                                   <span className='price-text'>
-                                    {Math.ceil(featureItem.price / 4)}
+                                    {Math.ceil(featureItem.price / 3)}
                                   </span>
                                 ) : (
                                   <span className='price-text'>{Math.ceil(featureItem.price)}</span>
@@ -270,7 +279,7 @@ export const BillingModal = ({
                               </span>
                             )}
                           </span>
-                          <span className={`after-text`}>/month</span>
+                          <span className={`after-text`}> {formatMessage({id:'/month'})}</span>
                         </div>
                       </div>
                       <div className='card-text card-list'>
@@ -289,12 +298,13 @@ export const BillingModal = ({
                         }}
                         className={`col-10 btn trial-btn text-center mt-5`}
                       >
-                        Select Plan
+                           {formatMessage({id: 'Select Plan'})}
                       </div>
                       <div className={`fst-italic text-center my-1  font-size-14`}>
-                        *No Credit Card Required
+                      {formatMessage({id: '*No Credit Card Required'})}
+                        
                       </div>
-                      <div className={`text-center free-trial mt-8 mb-4 `}>7 days free trial</div>
+                      <div className={`text-center free-trial mt-8 mb-4 `}>{formatMessage({id: '7 days free trial'})}</div>
                     </div>
                   </div>
                 </div>

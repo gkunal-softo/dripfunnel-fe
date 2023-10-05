@@ -1,0 +1,261 @@
+import React, {useEffect, useState} from 'react'
+
+import {useIntl} from 'react-intl'
+import {Dropdown} from 'react-bootstrap'
+import '../styles/leads.scss'
+import {KTSVG, toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
+import {GeneralConfirmationModal} from '../../widgets/components/GeneralConfirmationModal'
+import NoDataPage from '../../widgets/components/NoDataPage'
+import {deleteLead, exportLeads} from '../core/_requests'
+import {Spinner} from '../../widgets/components/General/Spinner'
+import {toast} from 'react-toastify'
+import {CustomPagination} from '../../widgets/components/General/CustomPagination'
+import {LeadDataObject} from '../core/model/lead'
+
+const LeadTable = ({
+  currentPage,
+  setCurrentPage,
+  setLeadData,
+  leadData,
+  getLeadList,
+  getLeadsLoader,
+  leadsCount,
+}: {
+  currentPage: number
+  setCurrentPage: React.Dispatch<React.SetStateAction<number>>
+  setLeadData: React.Dispatch<React.SetStateAction<LeadDataObject[]>>
+  leadData: LeadDataObject[]
+  getLeadList: () => {}
+  getLeadsLoader: boolean
+  leadsCount: number
+}) => {
+  const [totalPages, setTotalPages] = useState<number>(Math.ceil(leadsCount / 10))
+  const [deleteLoading, setDeleteLoading] = useState(false)
+  const [leadDeleteID, setLeadDeleteID] = useState('')
+  const [showDeleteModal, setDeleteShowModal] = useState(false)
+  const [showGeneralModal, setGeneralShowModal] = useState(false)
+  const [generalLoading, setGeneralLoading] = useState(false)
+  const {formatMessage} = useIntl()
+  const onExportInvestorUsers = async () => {
+    try {
+      setGeneralLoading(true)
+      const {
+        data: {data: values, success, errors},
+      } = await exportLeads({leadListId: 1, campaignId: 1})
+      if (success) {
+        toast.success(formatMessage({id: 'Downloading Leads '}))
+        const url = window.URL.createObjectURL(new Blob([values]))
+        const link = document.createElement('a')
+        link.href = url
+        link.setAttribute('download', 'investorUsers.csv')
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    } finally {
+      setGeneralLoading(false)
+    }
+  }
+
+  const handleDeleteLead = async () => {
+    try {
+      setDeleteLoading(true)
+      const {
+        data: {success, errors, data},
+      } = await deleteLead({leadDeleteID})
+      if (success) {
+        setDeleteLoading(false)
+        getLeadList()
+      } else {
+        setDeleteLoading(false)
+      }
+    } catch (err) {
+      setDeleteLoading(false)
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    const pages = leadsCount ? Math.ceil(leadsCount / 10) : 1
+    setTotalPages(pages)
+  }, [leadsCount])
+  return (
+    <>
+      {' '}
+      {!getLeadsLoader ? (
+        <div className={`card `}>
+          <div className='card-header border-0 pt-5'>
+            <h3 className='card-title align-items-start flex-column'>
+              <span className='card-label fw-bold fs-3 mb-1'>Leads</span>
+              <span className='text-muted mt-1 fw-semibold fs-7'>
+                {formatMessage({id: 'Total Leads:'})} {leadsCount}
+              </span>
+            </h3>
+            <div
+              className='card-toolbar'
+              data-bs-toggle='tooltip'
+              data-bs-placement='top'
+              data-bs-trigger='hover'
+              title='Click to export the leads'
+            >
+              <a
+                href='#'
+                className='btn btn-sm btn-light-primary'
+                onClick={() => setGeneralShowModal(true)}
+              >
+                <KTSVG path='/media/icons/duotune/arrows/arr078.svg' className='svg-icon-2' />
+                {formatMessage({id: 'Export Leads'})}
+              </a>
+            </div>
+          </div>
+
+          <div className='card-body py-3'>
+            {leadData.length > 0 ? (
+              <div className='table-responsive'>
+                <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
+                  <thead>
+                    <tr className='fw-bold text-muted'>
+                      <th className='w-25px'>
+                        {/* <div className='form-check form-check-sm form-check-custom form-check-solid'>
+                      <input
+                        className='form-check-input'
+                        type='checkbox'
+                        value='1'
+                        data-kt-check='true'
+                        data-kt-check-target='.widget-9-check'
+                      />
+                    </div> */}
+                      </th>
+                      <th className='min-w-150px'>{formatMessage({id: 'Name'})}</th>
+                      <th className='min-w-140px'>{formatMessage({id: 'Company'})}</th>
+                      <th className='min-w-120px'>{formatMessage({id: 'Email'})}</th>
+                      <th className='min-w-100px '>{formatMessage({id: 'Status'})}</th>
+                      <th className='min-w-100px '> {formatMessage({id: 'Action'})}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {leadData &&
+                      leadData.map((item: LeadDataObject) => {
+                        return (
+                          <tr key={item.leadId}>
+                            <td>
+                              {/* <div className='form-check form-check-sm form-check-custom form-check-solid'>
+                          <input
+                            className='form-check-input widget-9-check'
+                            type='checkbox'
+                            value='1'
+                          />
+                        </div> */}
+                            </td>
+                            <td>
+                              <div className='d-flex align-items-center'>
+                                <div className='symbol symbol-45px me-5'>
+                                  <img src={toAbsoluteUrl('/media/avatars/300-14.jpg')} alt='' />
+                                </div>
+                                <div className='d-flex justify-content-start flex-column'>
+                                  <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
+                                    {item?.firstName} {item?.lastName}
+                                  </a>
+                                  <span className='text-muted fw-semibold text-muted d-block fs-7'>
+                                    {item?.location}
+                                  </span>
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              <a
+                                href='#'
+                                className='text-dark fw-bold text-hover-primary d-block fs-6'
+                              >
+                                {item?.currentCompany}
+                              </a>
+                              <span className='text-muted fw-semibold text-muted d-block fs-7'>
+                                {item?.currentTitle}
+                              </span>
+                            </td>
+                            <td className=''>
+                              <div className='d-flex flex-column w-100 me-2'>
+                                <div className='d-flex flex-stack mb-2'>
+                                  <span className='text-muted me-2 fs-7 fw-semibold'>
+                                    {item?.email}
+                                  </span>
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              <div className='d-flex  flex-shrink-0'>
+                                <div className='d-flex flex-stack mb-2'>
+                                  <span className='text-muted me-2 fs-7 fw-semibold'>
+                                    {item?.status}
+                                  </span>
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              <div className='dropdown-container'>
+                                <Dropdown>
+                                  <Dropdown.Toggle className='bi bi-three-dots-vertical p-1 '></Dropdown.Toggle>
+                                  <Dropdown.Menu className='m-2'>
+                                    <Dropdown.Item
+                                      className='text-danger'
+                                      onClick={() => {
+                                        setDeleteShowModal(true)
+                                        setLeadDeleteID(item.leadId.toString())
+                                      }}
+                                    >
+                                      <p className='mb-0'>{formatMessage({id: 'Delete'})}</p>
+                                    </Dropdown.Item>
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </div>
+                            </td>
+                          </tr>
+                        )
+                      })}
+                  </tbody>
+                </table>
+                <div className='d-flex justify-content-end'>
+                  <CustomPagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    setCurrentPage={setCurrentPage}
+                  />
+                </div>
+              </div>
+            ) : (
+              <NoDataPage />
+            )}
+          </div>
+        </div>
+      ) : (
+        <Spinner />
+      )}
+      <DeleteConfirmationModal
+        showDeleteModal={showDeleteModal}
+        setDeleteShowModal={setDeleteShowModal}
+        headingMessage={'Delete lead'}
+        description={'Are you sure you want to delete this lead'}
+        handleDelete={handleDeleteLead}
+        deleteLoading={deleteLoading}
+      />
+      <GeneralConfirmationModal
+        showGeneralModal={showGeneralModal}
+        setGeneralShowModal={setGeneralShowModal}
+        headingMessage={'Export  CSV'}
+        description={'Confirm to download the csv file'}
+        handleConfirm={onExportInvestorUsers}
+        generalLoading={generalLoading}
+        buttonText={'Confirm'}
+      />
+    </>
+  )
+}
+
+export default LeadTable

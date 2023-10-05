@@ -11,22 +11,34 @@ import {toast} from 'react-toastify'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
-  const [, setPlans] = useState<any>([])
   const [currencyCode, setCurrencyCode] = useState('')
   const {getBillingDetailsAPI} = useGetBillingData()
-  const {setShowBillingModal, setBillingData, setNewTeam, selectedPlan, setSelectedPlan} = useAuth()
+  const {setShowBillingModal, setBillingData, setNewTeam, selectedPlan, setUserToken, saveAuth, setSelectedPlan} =
+    useAuth()
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
   const onUpgradePlan = async (planId: string) => {
+    setLoading(true)
     try {
+      const planName = planId.split('-')[0]
       const {
         data: {success, errors},
-      } = await updateBillingAccess(planId)
+      } = await updateBillingAccess(planName, planId)
       if (success) {
         toast.success(formatMessage({id: 'Successful Update Plan'}))
         navigate('/campaigns')
         const result: any = await getBillingDetailsAPI!()
-        setBillingData(result)
+
+        if (result) {
+          const tokenObj = {
+            token: result.token,
+          }
+          saveAuth(tokenObj)
+          setUserToken(result.token)
+          setBillingData(result.billingDetails)
+          navigate('/campaigns')
+        }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -34,6 +46,8 @@ export const OnboardingPage = () => {
       }
     } catch (err) {
       console.log(err)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -43,7 +57,6 @@ export const OnboardingPage = () => {
         data: {data, success, errors},
       } = await getPlans(currencyCode)
       if (success) {
-        setPlans(data)
         const defaultPlan = data.filter((plan: any) => {
           if (currencyCode === 'INR') {
             return plan.id === 'Business-INR-Yearly'
@@ -138,7 +151,14 @@ export const OnboardingPage = () => {
               }
             }}
           >
-            {formatMessage({id: 'Next'})}
+            {loading ? (
+              <span className='indicator-progress' style={{display: 'block'}}>
+                {formatMessage({id: 'Please wait...'})}
+                <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+              </span>
+            ) : (
+              <span>{formatMessage({id: 'Next'})}</span>
+            )}
           </button>
         </div>
       </div>
