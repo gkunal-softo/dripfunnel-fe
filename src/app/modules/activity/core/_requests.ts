@@ -1,20 +1,19 @@
 import axios from 'axios'
 import {Limit} from './models/LimitType'
-import { serialize } from '../../../core/_util'
+import {serialize} from '../../../core/_util'
 
 const API_URL = process.env.REACT_APP_BASE_API_URL
 
 const ACTIVITY_LOG = `${API_URL}/user-activity`
 
-export const getUserActivityLogs = (page: number,userId?:number,campaignId?:number) => {
-
+export const getUserActivityLogs = (page: number, userId?: number, campaignId?: number) => {
   const object = {
     page,
-    size:5,
+    size: 5,
     userId,
     campaignId,
   }
-console.log(object, ' obb')
+  console.log(object, ' obb')
   return axios.get(`${ACTIVITY_LOG}?${serialize(object)}`, {
     validateStatus(status) {
       return true
@@ -57,4 +56,3 @@ export const getAllCampaign = () => {
     },
   })
 }
-

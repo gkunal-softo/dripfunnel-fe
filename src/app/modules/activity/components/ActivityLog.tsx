@@ -67,7 +67,7 @@ export function ActivityLog() {
   }, [recentActivities])
 
   const getAllUsers = async () => {
-    console.log("all users")
+    console.log('all users')
     try {
       const {
         data: {data: data, success},
@@ -78,7 +78,7 @@ export function ActivityLog() {
           userId: user.userId,
           userName: user.firstName,
         }))
-        setUserList((prev:any) => [...prev, ...newData])
+        setUserList((prev: any) => [...prev, ...newData])
       }
     } catch (error: any) {
       console.log(error)
@@ -86,13 +86,13 @@ export function ActivityLog() {
   }
 
   const getAllCampaignList = async () => {
-    console.log("all campaign")
+    console.log('all campaign')
 
     try {
       const {
         data: {data: data, success},
       } = await getAllCampaign()
-      if (success) {  
+      if (success) {
         setCampaignList([{campaignId: 0, campaignName: 'All campaign'}])
         const newData = data.map((campaign: any) => ({
           campaignId: campaign.campaignId,
@@ -111,17 +111,17 @@ export function ActivityLog() {
   }, [])
 
   const handleUserList = (e: any) => {
-    console.log("11")
+    console.log('11')
     setRecentActivities([])
     setTotalActivityCount(0)
     setPageLength(5)
     setSelectedUserId(parseInt(e.target.value))
     setPage(1)
-    console.log(page,'pagebbb')
+    console.log(page, 'pagebbb')
   }
 
-  const handleCampaignList = (e:any)=>{
-    console.log("dhdhdhdh")
+  const handleCampaignList = (e: any) => {
+    console.log('dhdhdhdh')
     setRecentActivities([])
     setTotalActivityCount(0)
     setPageLength(5)
