@@ -18,7 +18,7 @@ const LeadTable = ({
   setCurrentPage,
   setLeadData,
   leadData,
-  getLeadList,
+  handleGetLeads,
   getLeadsLoader,
   leadsCount,
 }: {
@@ -26,7 +26,7 @@ const LeadTable = ({
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>
   setLeadData: React.Dispatch<React.SetStateAction<LeadDataObject[]>>
   leadData: LeadDataObject[]
-  getLeadList: () => {}
+  handleGetLeads: () => {}
   getLeadsLoader: boolean
   leadsCount: number
 }) => {
@@ -72,7 +72,7 @@ const LeadTable = ({
       } = await deleteLead({leadDeleteID})
       if (success) {
         setDeleteLoading(false)
-        getLeadList()
+        handleGetLeads()
       } else {
         setDeleteLoading(false)
       }

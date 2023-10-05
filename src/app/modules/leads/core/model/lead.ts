@@ -15,3 +15,7 @@ export type LeadDataObject = {
   currentCompany: string
   updatedAt: string
 }
+export type LeadListObject = {
+  leadListId: number
+  name: string
+}

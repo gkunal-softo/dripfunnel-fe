@@ -5,14 +5,19 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns} from '../core/_requests'
+import {toast} from 'react-toastify'
+import {useNavigate} from 'react-router-dom'
+import {campaignObject} from '../core/_models'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
-  const [getCampaignsLoader, setGetCampaignsLoader] = useState(true)
-  const [campaignsData, setCampaignsData] = useState([])
+  const navigate = useNavigate()
+  const [getCampaignsLoader, setGetCampaignsLoader] = useState<boolean>(true)
+  const [campaignsData, setCampaignsData] = useState<campaignObject[]>([])
   const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
-  const [campaignsCount, setCampaignsCount] = useState(0)
+  const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
+
   const getCampaignsList = async () => {
     try {
       setGetCampaignsLoader(true)
@@ -24,6 +29,9 @@ export const AllCampaignList = () => {
         setGetCampaignsLoader(false)
       } else {
         setGetCampaignsLoader(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (err) {
       setGetCampaignsLoader(false)
@@ -40,9 +48,14 @@ export const AllCampaignList = () => {
       if (success) {
         setCampaignsData(data)
         setCampaignModalLoader(false)
+        toast.success(formatMessage({id: 'Campaign created successfully'}))
         setCampaignName('')
+        navigate('create-flow')
       } else {
         setCampaignModalLoader(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (err) {
       setCampaignModalLoader(false)

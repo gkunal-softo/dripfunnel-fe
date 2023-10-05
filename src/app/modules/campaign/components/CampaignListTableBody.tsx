@@ -29,7 +29,7 @@ export const CampaignListTableBody = ({
   const navigate = useNavigate()
 
   // useStates
-  const [isToggled, setIsToggled] = useState(status === 'INACTIVE' ? false : true)
+  const [isToggled, setIsToggled] = useState<boolean>(status === 'INACTIVE' ? false : true)
 
   const toggle = () => {
     setIsToggled(!isToggled)
