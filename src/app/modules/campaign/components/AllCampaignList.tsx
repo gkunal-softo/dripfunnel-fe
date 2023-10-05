@@ -10,9 +10,9 @@ export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
   const [getCampaignsLoader, setGetCampaignsLoader] = useState(true)
   const [campaignsData, setCampaignsData] = useState([])
-  const [campaignModalLoader, setCampaignModalLoader]=useState<boolean>(false)
+  const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
   const [campaignsCount, setCampaignsCount] = useState(0)
-  const [campaignName,setCampaignName]=useState<string>("")
+  const [campaignName, setCampaignName] = useState<string>('')
   const getCampaignsList = async () => {
     try {
       setGetCampaignsLoader(true)
@@ -30,7 +30,7 @@ export const AllCampaignList = () => {
       console.log(err)
     }
   }
-  
+
   const createCampaignName = async () => {
     try {
       setCampaignModalLoader(true)
@@ -40,8 +40,7 @@ export const AllCampaignList = () => {
       if (success) {
         setCampaignsData(data)
         setCampaignModalLoader(false)
-        setCampaignName("")
-
+        setCampaignName('')
       } else {
         setCampaignModalLoader(false)
       }
@@ -92,7 +91,7 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='separator border-gray-200'></div>
-      <CampaignListTableHead  campaignsData={campaignsData}/> 
+      <CampaignListTableHead campaignsData={campaignsData} />
       <NewCampaignModal
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}

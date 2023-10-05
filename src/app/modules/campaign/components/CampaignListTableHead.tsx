@@ -2,9 +2,9 @@ import React from 'react'
 import {useIntl} from 'react-intl'
 import {CampaignListTableBody} from './CampaignListTableBody'
 import '../styles/_campaign.scss'
-import {campaignObject} from "../core/_models"
+import {campaignObject} from '../core/_models'
 
-export const CampaignListTableHead = ({campaignsData}:{campaignsData:campaignObject[]}) => {
+export const CampaignListTableHead = ({campaignsData}: {campaignsData: campaignObject[]}) => {
   const {formatMessage} = useIntl()
   const tableBodyRow = [
     {
@@ -70,11 +70,11 @@ export const CampaignListTableHead = ({campaignsData}:{campaignsData:campaignObj
               <CampaignListTableBody
                 key={item.campaignId}
                 name={item.name}
-                progressPercent={"40"}
-                listOfLeads={"1"}
-                allLeads={"55"}
-                acceptanceRate={"67"}
-                replyRate={"100"}
+                progressPercent={'40'}
+                listOfLeads={'1'}
+                allLeads={'55'}
+                acceptanceRate={'67'}
+                replyRate={'100'}
                 createdAtDate={item.createdAt}
                 status={item.status}
               />

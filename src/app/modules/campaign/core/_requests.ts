@@ -14,13 +14,9 @@ export const createCampaigns = (name: string) => {
   const payload = {
     name: name,
   }
-  return axios.post(
-    `${GET_CAMPAIGNS_URL}`,
-    payload,
-    {
-      validateStatus() {
-        return true
-      },
-    }
-  )
+  return axios.post(`${GET_CAMPAIGNS_URL}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
 }

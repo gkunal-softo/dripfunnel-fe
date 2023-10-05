@@ -18,7 +18,7 @@ export const NewCampaignModal = ({
   setOpenCampaignModal: (value: boolean) => void
   campaignModalLoader: boolean
   createCampaignName: () => void
-  campaignName:string
+  campaignName: string
   setCampaignName: (value: string) => void
 }) => {
   const {formatMessage} = useIntl()
@@ -46,8 +46,8 @@ export const NewCampaignModal = ({
               type='text'
               className='custom-name-box'
               placeholder={formatMessage({id: 'Enter name for your campaign'})}
-              onChange={(e)=>setCampaignName(e.target.value)}
-              value={campaignName} 
+              onChange={(e) => setCampaignName(e.target.value)}
+              value={campaignName}
             />
           </div>
         </Modal.Body>
@@ -60,7 +60,7 @@ export const NewCampaignModal = ({
             padding='12px 16px'
             onClick={() => {
               setOpenCampaignModal(false)
-              setCampaignName("")
+              setCampaignName('')
             }}
             buttonText='Cancel'
             minWidth={56}
@@ -79,7 +79,7 @@ export const NewCampaignModal = ({
               createCampaignName()
             }}
             loading={campaignModalLoader}
-            disabled={campaignModalLoader|| campaignName ===""}
+            disabled={campaignModalLoader || campaignName === ''}
           />
         </Modal.Footer>
       </Modal>
