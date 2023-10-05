@@ -53,7 +53,7 @@ export const ActivityCard = ({
                           </span>{' '}
                           {formatMessage({id: ' in '})}
                           <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign.name}</a>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
                           {formatMessage({id: ' campaign on '})}
                           <span>
@@ -106,7 +106,7 @@ export const ActivityCard = ({
                           </span>{' '}
                           {formatMessage({id: ' in '})}
                           <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign.name}</a>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
                           {formatMessage({id: ' campaign on '})}
                           <span>
@@ -159,7 +159,7 @@ export const ActivityCard = ({
                           </span>{' '}
                           {formatMessage({id: ' in '})}
                           <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign.name}</a>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
                           {formatMessage({id: ' campaign on '})}
                           <span>
@@ -212,7 +212,7 @@ export const ActivityCard = ({
                           </span>{' '}
                           {formatMessage({id: ' in '})}
                           <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign.name}</a>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
                           {formatMessage({id: ' campaign on '})}
                           <span>
@@ -265,7 +265,7 @@ export const ActivityCard = ({
                           </span>{' '}
                           {formatMessage({id: ' in '})}
                           <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign.name}</a>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
                           {formatMessage({id: ' campaign on '})}
                           <span>
@@ -318,7 +318,7 @@ export const ActivityCard = ({
                           </span>{' '}
                           {formatMessage({id: ' in '})}
                           <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign.name}</a>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
                           {formatMessage({id: ' campaign on '})}
                           <span>
@@ -371,7 +371,7 @@ export const ActivityCard = ({
                           </span>{' '}
                           {formatMessage({id: ' in '})}
                           <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign.name}</a>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
                           {formatMessage({id: ' campaign on '})}
                           <span>
