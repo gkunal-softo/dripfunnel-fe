@@ -197,17 +197,21 @@ export const BillingModal = ({
                   </div>
                 </div>
               </div>
-              <div className='ms-4 mt-4'>
-                <select
-                  id='currency'
-                  className='currency-width'
-                  value={selectedCurrency}
-                  onChange={handleCurrencyChange}
-                >
-                  <option value='USD'>USD</option>
-                  <option value='INR'>INR</option>
-                </select>
-              </div>
+              {location.pathname.includes('/settings') ? (
+                ''
+              ) : (
+                <div className='ms-4 mt-4'>
+                  <select
+                    id='currency'
+                    className='currency-width'
+                    value={selectedCurrency}
+                    onChange={handleCurrencyChange}
+                  >
+                    <option value='USD'>USD</option>
+                    <option value='INR'>INR</option>
+                  </select>
+                </div>
+              )}
             </div>
             <div className='row mt-10'>
               {featureList1.reverse().map((featureItem: any, index: number) => (
