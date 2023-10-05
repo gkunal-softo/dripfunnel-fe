@@ -198,10 +198,9 @@
   background-color: var(--orange-color) !important;
 }
 #onboarding .btn:hover {
-  // 
   opacity: 1;
 }
-.selected-plan{
+.selected-plan {
   background-color: white !important;
   color: black !important;
   &:hover {

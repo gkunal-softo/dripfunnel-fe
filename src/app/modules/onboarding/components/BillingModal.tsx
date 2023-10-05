@@ -296,7 +296,9 @@ export const BillingModal = ({
                           setClickedId(featureItem.id)
                           setSelectedCard(featureItem.id)
                         }}
-                        className={`col-10 btn trial-btn text-center mt-5 ${selectedCard === featureItem.id ? 'selected-plan' : ''}`}
+                        className={`col-10 btn trial-btn text-center mt-5 ${
+                          selectedCard === featureItem.id ? 'selected-plan' : ''
+                        }`}
                       >
                         {formatMessage({id: 'Select Plan'})}
                       </div>
