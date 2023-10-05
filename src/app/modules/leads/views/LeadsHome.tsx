@@ -3,6 +3,7 @@ import LeadTable from '../components/LeadTable'
 import LeadFilter from '../components/LeadFilter'
 import {getAllCampaigns, getLeadList, getLeads} from '../core/_requests'
 import {LeadDataObject, LeadListObject} from '../core/model/lead'
+import {campaignObject} from '../../campaign/core/_models'
 const LeadsHome = () => {
   let debounceTimeout: NodeJS.Timeout
   const [getLeadsLoader, setGetLeadsLoader] = useState(true)
@@ -10,7 +11,9 @@ const LeadsHome = () => {
   const [currentPage, setCurrentPage] = useState(1)
   const [campaignId, setCampaignId] = useState(0)
   const [leadsCount, setLeadsCount] = useState(0)
-  const [campaignsData, setCampaignsData] = useState([{campaignId: 0, name: 'All Campaigns'}])
+  const [campaignsData, setCampaignsData] = useState<campaignObject[]>([
+    {campaignId: 0, name: 'All Campaigns'},
+  ])
   const [leadData, setLeadData] = useState<LeadDataObject[]>([])
   const [leadList, setLeadList] = useState<LeadListObject[]>([
     {leadListId: 0, name: 'All Lead List'},
@@ -42,7 +45,6 @@ const LeadsHome = () => {
       } = await getAllCampaigns()
       if (success) {
         setCampaignsData((prev) => [...prev, ...data])
-      } else {
       }
     } catch (err) {
       console.log(err)
@@ -55,7 +57,6 @@ const LeadsHome = () => {
       } = await getLeadList()
       if (success) {
         setLeadList((prev) => [...prev, ...data])
-      } else {
       }
     } catch (err) {
       console.log(err)

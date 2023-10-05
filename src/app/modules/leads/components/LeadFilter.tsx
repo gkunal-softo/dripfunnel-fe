@@ -5,6 +5,7 @@ import {Dropdown, Image} from 'react-bootstrap'
 import '../styles/leads.scss'
 import {filterList} from '../core/_constants'
 import {LeadListObject} from '../core/model/lead'
+import {campaignObject} from '../../campaign/core/_models'
 const LeadFilter = ({
   searchLead,
   setSearchLead,
@@ -19,14 +20,12 @@ const LeadFilter = ({
   setSearchLead: React.Dispatch<React.SetStateAction<string>>
   campaignId: number
   setCampaignId: React.Dispatch<React.SetStateAction<number>>
-  campaignsData: any
+  campaignsData: campaignObject[]
   leadList: LeadListObject[]
   leadListId: number
   setLeadListId: React.Dispatch<React.SetStateAction<number>>
 }) => {
   const [leadFilter, setLeadFilter] = useState(false)
-
-  console.log(campaignsData)
   const {formatMessage} = useIntl()
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
