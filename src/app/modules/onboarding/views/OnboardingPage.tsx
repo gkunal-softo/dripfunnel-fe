@@ -13,8 +13,15 @@ export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
   const [currencyCode, setCurrencyCode] = useState('')
   const {getBillingDetailsAPI} = useGetBillingData()
-  const {setShowBillingModal, setBillingData, setNewTeam, selectedPlan, setUserToken, saveAuth, setSelectedPlan} =
-    useAuth()
+  const {
+    setShowBillingModal,
+    setBillingData,
+    setNewTeam,
+    selectedPlan,
+    setUserToken,
+    saveAuth,
+    setSelectedPlan,
+  } = useAuth()
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 

@@ -121,9 +121,9 @@ export const BillingModal = ({
     getAllPlans()
   }, [currencyCode])
 
-  useEffect(()=>{
+  useEffect(() => {
     setSelectedCard(selectedPlan[0]?.id)
-  },[selectedPlan])
+  }, [selectedPlan])
 
   let featureList: any = []
   if (active === 'Yearly') {
@@ -214,8 +214,8 @@ export const BillingModal = ({
                     value={selectedCurrency}
                     onChange={handleCurrencyChange}
                   >
-                    <option value='USD'>{formatMessage({id:'USD'})}</option>
-                    <option value='INR'>{formatMessage({id:'INR'})}</option>
+                    <option value='USD'>{formatMessage({id: 'USD'})}</option>
+                    <option value='INR'>{formatMessage({id: 'INR'})}</option>
                   </select>
                 </div>
               )}
@@ -279,7 +279,7 @@ export const BillingModal = ({
                               </span>
                             )}
                           </span>
-                          <span className={`after-text`}> {formatMessage({id:'/month'})}</span>
+                          <span className={`after-text`}> {formatMessage({id: '/month'})}</span>
                         </div>
                       </div>
                       <div className='card-text card-list'>
@@ -298,13 +298,14 @@ export const BillingModal = ({
                         }}
                         className={`col-10 btn trial-btn text-center mt-5`}
                       >
-                           {formatMessage({id: 'Select Plan'})}
+                        {formatMessage({id: 'Select Plan'})}
                       </div>
                       <div className={`fst-italic text-center my-1  font-size-14`}>
-                      {formatMessage({id: '*No Credit Card Required'})}
-                        
+                        {formatMessage({id: '*No Credit Card Required'})}
                       </div>
-                      <div className={`text-center free-trial mt-8 mb-4 `}>{formatMessage({id: '7 days free trial'})}</div>
+                      <div className={`text-center free-trial mt-8 mb-4 `}>
+                        {formatMessage({id: '7 days free trial'})}
+                      </div>
                     </div>
                   </div>
                 </div>
