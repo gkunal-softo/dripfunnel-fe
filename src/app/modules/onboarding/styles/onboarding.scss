@@ -71,14 +71,13 @@
   margin-right: 12px;
 }
 .active-button {
-  font-size: 16px;
+  font-size: 14px;
   padding: 8px 16px;
   border-radius: 12px;
   border: solid var(--orange-color) !important;
-  height: 50px;
 }
 .inactive-button {
-  font-size: 16px;
+  font-size: 14px;
   border: none;
   padding: 8px 16px;
   height: 50px;
@@ -92,18 +91,18 @@
   color: white;
 }
 .price-header {
-  font-size: 27px;
+  font-size: 24px;
 }
 .price {
   color: black;
-  font-size: 22px;
+  font-size: 20px;
 }
 
 .price-text {
-  font-size: 55px;
+  font-size: 34px;
 }
 .feature {
-  font-size: 16px;
+  font-size: 14px;
   color: black;
 }
 .trial-btn {
@@ -117,6 +116,7 @@
   &:hover {
     background-color: var(--orange-color) !important;
   }
+  opacity: 0.9;
 }
 .trial-btn-professional {
   background-color: white !important;
@@ -127,7 +127,7 @@
 }
 
 .card-list {
-  height: 350px;
+  height: 250px;
 }
 .center-trial-btn {
   background-color: white;
@@ -139,12 +139,12 @@
   padding: 15px;
 }
 .main-block {
-  height: 52px;
+  height: 48px;
   cursor: pointer;
 }
 .time-period {
   width: 144px;
-  height: 50px;
+  height: 47px;
   text-align: center;
   align-items: center;
 }
@@ -153,7 +153,7 @@
 //   color: black;
 // }
 .free-trial {
-  font-size: 16px;
+  font-size: 14px;
   color: black;
 }
 .currency-width {
@@ -182,7 +182,7 @@
 }
 .most-popular {
   color: white;
-  background-color: #ff6b3d !important;
+  background-color: var(--orange-color) !important;
   border-radius: 25px !important;
   width: 100px;
   height: 26px;
@@ -195,8 +195,16 @@
   height: 26px;
 }
 .selected-card {
-  background-color: #ff6b3d !important;
+  background-color: var(--orange-color) !important;
 }
 #onboarding .btn:hover {
-  background-color: #ff6b3d !important;
+  // 
+  opacity: 1;
+}
+.selected-plan{
+  background-color: white !important;
+  color: black !important;
+  &:hover {
+    background-color: white !important;
+  }
 }
