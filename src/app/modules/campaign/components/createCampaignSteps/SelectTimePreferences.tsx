@@ -1,9 +1,12 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {timeZoneOptions} from '../../../profile/core/_constants'
 import {Form, Formik} from 'formik'
 import '../../styles/_campaign.scss'
 import {hoursOptions} from '../../core/_constants'
+import { getLocation } from '../../../onboarding/core/_requests'
+
+
 
 export const SelectTimePreferences = () => {
   const {formatMessage} = useIntl()
@@ -13,6 +16,8 @@ export const SelectTimePreferences = () => {
     hoursOptions[9].id
   )
   const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
+  const [userTimeZone, setUserTimeZone] = useState<number>(0)
+
 
   const handleSelectChangeStartTime = (event: any) => {
     setDefaultSelectedStartTime(event.target.value)
@@ -20,6 +25,22 @@ export const SelectTimePreferences = () => {
   const handleSelectChangeEndTime = (event: any) => {
     setDefaultSelectedEndTime(event.target.value)
   }
+
+
+  useEffect(() => {
+    const getTimeZone = async () => {
+      try {
+        const {
+          data: {time_zone},
+        } = await getLocation()
+        setUserTimeZone(time_zone.gmt_offset / 3600)
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    getTimeZone()
+  }, [])
+
   return (
     <>
       <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>

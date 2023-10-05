@@ -1,5 +1,4 @@
 import React from 'react'
-import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {useIntl} from 'react-intl'
 import '../../styles/_campaign.scss'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
