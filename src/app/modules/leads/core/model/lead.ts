@@ -16,6 +16,6 @@ export type LeadDataObject = {
   updatedAt: string
 }
 export type LeadListObject = {
-  leadListId: number,
+  leadListId: number
   name: string
 }

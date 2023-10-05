@@ -7,7 +7,7 @@ import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
-import { campaignObject } from '../core/_models'
+import {campaignObject} from '../core/_models'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()

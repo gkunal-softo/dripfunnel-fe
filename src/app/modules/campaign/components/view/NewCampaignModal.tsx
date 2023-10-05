@@ -5,7 +5,6 @@ import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 
-
 export const NewCampaignModal = ({
   openCampaignModal,
   setOpenCampaignModal,
@@ -22,7 +21,7 @@ export const NewCampaignModal = ({
   setCampaignName: (value: string) => void
 }) => {
   const {formatMessage} = useIntl()
- 
+
   return (
     <>
       <Modal

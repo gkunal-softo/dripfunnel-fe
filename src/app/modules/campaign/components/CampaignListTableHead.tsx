@@ -65,7 +65,7 @@ export const CampaignListTableHead = ({campaignsData}: {campaignsData: campaignO
             </tr>
           </thead>
           <div className='mt-5'></div>
-          {campaignsData.map((item:campaignObject) => (
+          {campaignsData.map((item: campaignObject) => (
             <>
               <CampaignListTableBody
                 key={item.campaignId}
