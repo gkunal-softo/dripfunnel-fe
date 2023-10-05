@@ -159,7 +159,7 @@ export const BillingModal = ({
         <Modal.Body className='py-3'>
           <div className='pb-4'>
             <div className='d-flex justify-content-center'>
-              <div className='d-flex border border-dark main-block rounded-4 main-block'>
+              <div className='d-flex border border-dark main-block rounded-4'>
                 <div
                   className={`${
                     active === 'Monthly' ? 'active-button' : 'inactive-button'
@@ -197,17 +197,21 @@ export const BillingModal = ({
                   </div>
                 </div>
               </div>
-              <div className='ms-4 mt-4'>
-                <select
-                  id='currency'
-                  className='currency-width'
-                  value={selectedCurrency}
-                  onChange={handleCurrencyChange}
-                >
-                  <option value='USD'>USD</option>
-                  <option value='INR'>INR</option>
-                </select>
-              </div>
+              {location.pathname.includes('/settings') ? (
+                ''
+              ) : (
+                <div className='ms-4 mt-4'>
+                  <select
+                    id='currency'
+                    className='currency-width'
+                    value={selectedCurrency}
+                    onChange={handleCurrencyChange}
+                  >
+                    <option value='USD'>USD</option>
+                    <option value='INR'>INR</option>
+                  </select>
+                </div>
+              )}
             </div>
             <div className='row mt-10'>
               {featureList1.reverse().map((featureItem: any, index: number) => (
@@ -215,7 +219,7 @@ export const BillingModal = ({
                   <div
                     className={`card border ${
                       featureItem.title === 'Professional' ? 'professional-background' : ''
-                    }${selectedIds.includes(featureItem.id) ? 'selected-card' : ''}`}
+                    }`}
                   >
                     <div className='card-body'>
                       <div className='card-title'>

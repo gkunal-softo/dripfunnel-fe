@@ -204,4 +204,7 @@
   border-radius: 5px;
   color: white;
   padding: 3px;
+  &:hover {
+    background-color: var(--orange-color) !important;
+  }
 }
