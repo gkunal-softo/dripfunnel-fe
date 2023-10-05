@@ -4,20 +4,18 @@ import {timeZoneOptions} from '../../../profile/core/_constants'
 import {Form, Formik} from 'formik'
 import '../../styles/_campaign.scss'
 import {hoursOptions} from '../../core/_constants'
-import { getLocation } from '../../../onboarding/core/_requests'
-
-
+import {getLocation} from '../../../onboarding/core/_requests'
+import {getAllTimezones} from '../../core/_requests'
 
 export const SelectTimePreferences = () => {
   const {formatMessage} = useIntl()
-
   // useStates
   const [defaultSelectedStartTime, setDefaultSelectedStartTime] = useState<string>(
     hoursOptions[9].id
   )
   const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
   const [userTimeZone, setUserTimeZone] = useState<number>(0)
-
+  const [timezoneOptions, setTimezoneOptions] = useState<any>([])
 
   const handleSelectChangeStartTime = (event: any) => {
     setDefaultSelectedStartTime(event.target.value)
@@ -26,18 +24,29 @@ export const SelectTimePreferences = () => {
     setDefaultSelectedEndTime(event.target.value)
   }
 
-
-  useEffect(() => {
-    const getTimeZone = async () => {
-      try {
-        const {
-          data: {time_zone},
-        } = await getLocation()
-        setUserTimeZone(time_zone.gmt_offset / 3600)
-      } catch (err) {
-        console.log(err)
-      }
+  const getAllTimeZones = async () => {
+    try {
+      const {
+        data: {data},
+      } = await getAllTimezones()
+      setTimezoneOptions(data)
+    } catch (err) {
+      console.log(err)
     }
+  }
+
+  const getTimeZone = async () => {
+    try {
+      const {
+        data: {time_zone},
+      } = await getLocation()
+      setUserTimeZone(time_zone.gmt_offset / 3600)
+      getAllTimeZones()
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  useEffect(() => {
     getTimeZone()
   }, [])
 
@@ -65,11 +74,17 @@ export const SelectTimePreferences = () => {
                       <div className='col-lg-8 fv-row'>
                         <select
                           className='form-select form-select-solid form-select-lg'
-                          {...formik.getFieldProps('country')}
+                          value={
+                            timezoneOptions.filter(
+                              (obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone
+                            )[0]?.gmtDiff
+                          }
                         >
                           <option value=''>{formatMessage({id: 'Select timezone...'})}</option>
-                          {timeZoneOptions.map((timezone) => (
-                            <option value={timezone.value}>{timezone.name}</option>
+                          {timezoneOptions?.map((timezone: any) => (
+                            <option key={timezone.timezoneId} value={timezone.gmtDiff}>
+                              {timezone.title}
+                            </option>
                           ))}
                         </select>
                       </div>
