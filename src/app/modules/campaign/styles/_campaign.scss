@@ -218,13 +218,7 @@
 
 // Select Workflow
 
-.workflow-main-wrapper {
-  padding: 12px 18px 18px 16px;
-}
-
 .workflow-Card-Wrapper {
-  flex-grow: 1;
-  max-width: 380px;
   box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
   border-radius: 4px;
 
@@ -237,19 +231,9 @@
   position: relative;
 
   .img-fluid {
-    width: 100%;
-    height: 13rem;
     object-fit: contain;
     border-radius: 0.35rem 0.35rem 0 0;
   }
-}
-
-.card .delete-icon {
-  position: absolute;
-  top: 15px;
-  right: 10px;
-  color: #fff;
-  cursor: pointer;
 }
 
 .card .edit-icon {
@@ -289,6 +273,7 @@
   border-radius: 5px;
   background-color: #f1faff;
   color: #4776e6;
+
   label {
     font-weight: 500;
   }
@@ -391,6 +376,7 @@
   text-align: center;
   align-items: center;
 }
+
 // single campaign
 .custom-small-cards {
   border-radius: 10px;
