@@ -4,28 +4,35 @@ import {KTSVG} from '../../../../_metronic/helpers'
 import {Dropdown, Image} from 'react-bootstrap'
 import '../styles/leads.scss'
 import {filterList} from '../core/_constants'
+import {LeadListObject} from '../core/model/lead'
 const LeadFilter = ({
   searchLead,
   setSearchLead,
   campaignId,
   setCampaignId,
+  campaignsData,
+  leadList,
+  leadListId,
+  setLeadListId,
 }: {
   searchLead: string
   setSearchLead: React.Dispatch<React.SetStateAction<string>>
   campaignId: number
   setCampaignId: React.Dispatch<React.SetStateAction<number>>
+  campaignsData: any
+  leadList: LeadListObject[]
+  leadListId: number
+  setLeadListId: React.Dispatch<React.SetStateAction<number>>
 }) => {
   const [leadFilter, setLeadFilter] = useState(false)
-  let campaignList = [
-    {campaignId: 0, campaignName: 'All campaign'},
-    {campaignId: 1, campaignName: 'first campaign'},
-    {campaignId: 2, campaignName: ' campaign'},
-    {campaignId: 3, campaignName: 'first paign'},
-  ]
 
+  console.log(campaignsData)
   const {formatMessage} = useIntl()
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
+  }
+  const handleLeadListChange = (value: number) => {
+    setLeadListId(value)
   }
   const handleFilter = () => {}
 
@@ -55,7 +62,7 @@ const LeadFilter = ({
           </div>
         </div>
         <div className='col-lg-7 col-md-7 col-xl-7 col-12  d-flex justify-content-end mb-3 pe-0 gap-3'>
-          <div className='height-36px border bg-white d-flex align-items-center rounded'>
+          {/* <div className='height-36px border bg-white d-flex align-items-center rounded'>
             <Dropdown className='dropdown-container '>
               <Dropdown.Toggle
                 className='text-clr88 btn btn-sm btn-flex fw-semibold font-size-12 bg-white'
@@ -99,6 +106,20 @@ const LeadFilter = ({
                 })}
               </Dropdown.Menu>
             </Dropdown>
+          </div> */}
+          <div className='w-25  '>
+            <select
+              className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer'
+              onChange={(e) => handleLeadListChange(parseInt(e.target.value))}
+              value={leadListId}
+            >
+              {leadList &&
+                leadList?.map(({leadListId, name}: {leadListId: number; name: string}) => (
+                  <option value={leadListId} key={leadListId}>
+                    {name}
+                  </option>
+                ))}
+            </select>
           </div>
 
           <div className='w-25  '>
@@ -107,13 +128,12 @@ const LeadFilter = ({
               onChange={(e) => handleChangeCampaign(parseInt(e.target.value))}
               value={campaignId}
             >
-              {campaignList?.map(
-                ({campaignId, campaignName}: {campaignId: number; campaignName: string}) => (
+              {campaignsData &&
+                campaignsData?.map(({campaignId, name}: {campaignId: number; name: string}) => (
                   <option value={campaignId} key={campaignId}>
-                    {campaignName}
+                    {name}
                   </option>
-                )
-              )}
+                ))}
             </select>
           </div>
         </div>

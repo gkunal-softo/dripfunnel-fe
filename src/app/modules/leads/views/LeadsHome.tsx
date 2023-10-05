@@ -1,9 +1,8 @@
 import React, {useEffect, useState} from 'react'
 import LeadTable from '../components/LeadTable'
 import LeadFilter from '../components/LeadFilter'
-import {getLeads} from '../core/_requests'
-import {useIntl} from 'react-intl'
-import {LeadDataObject} from '../core/model/lead'
+import {getAllCampaigns, getLeadList, getLeads} from '../core/_requests'
+import {LeadDataObject, LeadListObject} from '../core/model/lead'
 const LeadsHome = () => {
   let debounceTimeout: NodeJS.Timeout
   const [getLeadsLoader, setGetLeadsLoader] = useState(true)
@@ -11,15 +10,19 @@ const LeadsHome = () => {
   const [currentPage, setCurrentPage] = useState(1)
   const [campaignId, setCampaignId] = useState(0)
   const [leadsCount, setLeadsCount] = useState(0)
+  const [campaignsData, setCampaignsData] = useState([{campaignId: 0, name: 'All Campaigns'}])
   const [leadData, setLeadData] = useState<LeadDataObject[]>([])
+  const [leadList, setLeadList] = useState<LeadListObject[]>([
+    {leadListId: 0, name: 'All Lead List'},
+  ])
+  const [leadListId, setLeadListId] = useState<number>(0)
   const size = 10
-  const {formatMessage} = useIntl()
-  const getLeadList = async () => {
+  const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
       const {
         data: {success, errors, data},
-      } = await getLeads({currentPage, size, searchLead, campaignId})
+      } = await getLeads({currentPage, size, searchLead, campaignId, leadListId})
       if (success) {
         setLeadsCount(data.totalLeadsCount)
         setLeadData(data.leads)
@@ -32,16 +35,49 @@ const LeadsHome = () => {
       console.log(err)
     }
   }
+  const getCampaignsList = async () => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await getAllCampaigns()
+      if (success) {
+        setCampaignsData((prev) => [...prev, ...data])
+      } else {
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  const handleGetLeadList = async () => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await getLeadList()
+      if (success) {
+        setLeadList((prev) => [...prev, ...data])
+      } else {
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
 
   useEffect(() => {
     clearTimeout(debounceTimeout)
     debounceTimeout = setTimeout(() => {
-      getLeadList()
+      handleGetLeads()
     }, 2000)
     return () => {
       clearTimeout(debounceTimeout)
     }
-  }, [currentPage, searchLead, campaignId])
+  }, [searchLead])
+  useEffect(() => {
+    getCampaignsList()
+    handleGetLeadList()
+  }, [])
+  useEffect(() => {
+    handleGetLeads()
+  }, [currentPage, campaignId, leadListId])
 
   return (
     <>
@@ -50,13 +86,17 @@ const LeadsHome = () => {
         setSearchLead={setSearchLead}
         campaignId={campaignId}
         setCampaignId={setCampaignId}
+        campaignsData={campaignsData}
+        leadList={leadList}
+        leadListId={leadListId}
+        setLeadListId={setLeadListId}
       />
       <LeadTable
         currentPage={currentPage}
         setCurrentPage={setCurrentPage}
         setLeadData={setLeadData}
         leadData={leadData}
-        getLeadList={getLeadList}
+        handleGetLeads={handleGetLeads}
         getLeadsLoader={getLeadsLoader}
         leadsCount={leadsCount}
       />

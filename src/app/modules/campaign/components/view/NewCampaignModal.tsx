@@ -4,7 +4,7 @@ import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
-import {useNavigate} from 'react-router-dom'
+
 
 export const NewCampaignModal = ({
   openCampaignModal,
@@ -22,7 +22,7 @@ export const NewCampaignModal = ({
   setCampaignName: (value: string) => void
 }) => {
   const {formatMessage} = useIntl()
-  const navigate = useNavigate()
+ 
   return (
     <>
       <Modal
@@ -75,7 +75,6 @@ export const NewCampaignModal = ({
             buttonText='Create'
             minWidth={56}
             onClick={() => {
-              navigate('create-flow')
               createCampaignName()
             }}
             loading={campaignModalLoader}
