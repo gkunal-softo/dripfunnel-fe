@@ -29,7 +29,7 @@
   padding: 5%;
 }
 .professional-background {
-  background-color: #ff6b3d;
+  background-color: var(--orange-color) !important;
 }
 .bg-white {
   background-color: white !important;
@@ -114,10 +114,16 @@
   display: table;
   font-size: 16px;
   padding: 15px;
+  &:hover {
+    background-color: var(--orange-color) !important;
+  }
 }
 .trial-btn-professional {
   background-color: white !important;
   color: #ff6b3d !important;
+  &:hover {
+    background-color: white !important;
+  }
 }
 
 .card-list {
@@ -134,6 +140,7 @@
 }
 .main-block {
   height: 52px;
+  cursor:pointer;
 }
 .time-period {
   width: 144px;

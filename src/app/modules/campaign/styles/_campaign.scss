@@ -12,6 +12,9 @@
 
 .create-campaign-btn {
   background-color: #ff8f55;
+  &:hover {
+    background-color: var(--orange-color) !important;
+  }
 }
 
 .campaigns-table tbody tr td {
@@ -198,6 +201,9 @@
   color: white;
   width: 148px;
   height: 40px;
+  &:hover {
+    background-color: #0173e1 !important;
+  }
 }
 
 //Add account
