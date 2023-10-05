@@ -5,6 +5,6 @@ export type Campaign = {
 export type campaignObject = {
   campaignId: number
   name: string
-  status?: string
-  createdAt?: string
+  status: string
+  createdAt: string
 }
