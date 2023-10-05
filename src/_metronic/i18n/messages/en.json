@@ -156,7 +156,6 @@
   "Sign In to DripFunnel": "Sign In to DripFunnel",
   "2023 &copy; DripFunnel": "2023 &copy; DripFunnel",
   "Sign Up to DripFunnel": "Sign Up to DripFunnel",
-  "2023 &copy; DripFunnel": "2023 &copy; DripFunnel",
   "Enter the email that you used when register to recover your password. You will receive a password reset link.": "Enter the email that you used when register to recover your password. You will receive a password reset link.",
   "Repeat New Password is required": "Repeat New Password is required",
   "New Password and Repeat New Password didn't match": "New Password and Repeat New Password didn't match",
@@ -1506,5 +1505,15 @@
   "Delete lead": "Delete lead",
   "Are you sure you want to delete this lead": "Are you sure you want to delete this lead",
   "Total Leads:": "Total Leads:",
-  "Export Leads": "Export Leads"
+  "Export Leads": "Export Leads",
+  "Campaign created successfully": "Campaign created successfully",
+  "All Campaigns": "All Campaigns",
+  "All Lead List": "All Lead List",
+  "most popular": "most popular",
+  "USD": "USD",
+  "INR": "INR",
+  "/month": "/month",
+  "Select Plan": "Select Plan",
+  "*No Credit Card Required": "*No Credit Card Required",
+  "7 days free trial": "7 days free trial"
 }

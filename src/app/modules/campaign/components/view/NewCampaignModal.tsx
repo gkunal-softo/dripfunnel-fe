@@ -4,17 +4,24 @@ import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
-import {useNavigate} from 'react-router-dom'
 
 export const NewCampaignModal = ({
   openCampaignModal,
   setOpenCampaignModal,
+  campaignModalLoader,
+  createCampaignName,
+  campaignName,
+  setCampaignName,
 }: {
   openCampaignModal: boolean
   setOpenCampaignModal: (value: boolean) => void
+  campaignModalLoader: boolean
+  createCampaignName: () => void
+  campaignName: string
+  setCampaignName: (value: string) => void
 }) => {
   const {formatMessage} = useIntl()
-  const navigate = useNavigate()
+
   return (
     <>
       <Modal
@@ -38,7 +45,8 @@ export const NewCampaignModal = ({
               type='text'
               className='custom-name-box'
               placeholder={formatMessage({id: 'Enter name for your campaign'})}
-              //   value=
+              onChange={(e) => setCampaignName(e.target.value)}
+              value={campaignName}
             />
           </div>
         </Modal.Body>
@@ -51,6 +59,7 @@ export const NewCampaignModal = ({
             padding='12px 16px'
             onClick={() => {
               setOpenCampaignModal(false)
+              setCampaignName('')
             }}
             buttonText='Cancel'
             minWidth={56}
@@ -64,9 +73,11 @@ export const NewCampaignModal = ({
             padding='12px 24px'
             buttonText='Create'
             minWidth={56}
-            onClick={() => navigate('create-flow')}
-            // loading={renameLoading}
-            // disabled={renameLoading || prevName === inputValue}
+            onClick={() => {
+              createCampaignName()
+            }}
+            loading={campaignModalLoader}
+            disabled={campaignModalLoader || campaignName === ''}
           />
         </Modal.Footer>
       </Modal>

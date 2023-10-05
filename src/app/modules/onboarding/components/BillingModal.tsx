@@ -25,11 +25,10 @@ export const BillingModal = ({
 }) => {
   const [plan, setPlans] = useState<any>([])
   const [loading, setLoading] = useState(false)
-  const [selectedCurrency, setSelectedCurrency] = useState('INR')
-  const [currencyCode, setCurrencyCode] = useState('INR')
+  const [selectedCurrency, setSelectedCurrency] = useState('USD')
+  const [currencyCode, setCurrencyCode] = useState('USD')
   const [active, setActive] = useState('Yearly')
   const [clicked, setClickedId] = useState<string | null>(null)
-  const [selectedIds, setSelectedIds] = useState<any>([])
 
   const handleCurrencyChange = (event: any) => {
     setSelectedCurrency(event.target.value)
@@ -43,7 +42,10 @@ export const BillingModal = ({
     setShowBillingAccessModal,
     setBillingPortalUrl,
     setSelectedPlan,
+    selectedPlan,
   } = useAuth()
+
+  const [selectedCard, setSelectedCard] = useState<string>('')
 
   const onUpgradePlan = async () => {
     try {
@@ -95,6 +97,7 @@ export const BillingModal = ({
           setCurrencyCode('USD')
         }
       } catch (err) {
+        setCurrencyCode('USD')
         console.log(err)
       }
     }
@@ -118,19 +121,23 @@ export const BillingModal = ({
     getAllPlans()
   }, [currencyCode])
 
-  let featureList1: any = []
+  useEffect(() => {
+    setSelectedCard(selectedPlan[0]?.id)
+  }, [selectedPlan])
+
+  let featureList: any = []
   if (active === 'Yearly') {
-    featureList1 = plan.filter((item: any) => item.period_unit === 'year')
+    featureList = plan.filter((item: any) => item.period_unit === 'year')
   }
   if (active === 'Quarterly') {
-    featureList1 = plan.filter((item: any) => item.period_unit === 'quarter')
+    featureList = plan.filter((item: any) => item.period_unit === 'quarter')
   }
   if (active === 'Monthly') {
-    featureList1 = plan.filter((item: any) => item.period_unit === 'month')
+    featureList = plan.filter((item: any) => item.period_unit === 'month')
   }
 
   const setPropeties = () => {
-    const selectedBenfits = featureList1?.filter((features: any) => features.id === clicked)
+    const selectedBenfits = featureList?.filter((features: any) => features.id === clicked)
     if (selectedBenfits.length > 0) {
       setSelectedPlan(selectedBenfits)
     }
@@ -197,75 +204,74 @@ export const BillingModal = ({
                   </div>
                 </div>
               </div>
-              <div className='ms-4 mt-4'>
-                <select
-                  id='currency'
-                  className='currency-width'
-                  value={selectedCurrency}
-                  onChange={handleCurrencyChange}
-                >
-                  <option value='USD'>USD</option>
-                  <option value='INR'>INR</option>
-                </select>
-              </div>
+              {location.pathname.includes('/settings') ? (
+                ''
+              ) : (
+                <div className='ms-4 mt-4'>
+                  <select
+                    id='currency'
+                    className='currency-width'
+                    value={selectedCurrency}
+                    onChange={handleCurrencyChange}
+                  >
+                    <option value='USD'>{formatMessage({id: 'USD'})}</option>
+                    <option value='INR'>{formatMessage({id: 'INR'})}</option>
+                  </select>
+                </div>
+              )}
             </div>
-            <div className='row mt-10'>
-              {featureList1.reverse().map((featureItem: any, index: number) => (
+            <div className='row mt-10' id='onboarding'>
+              {featureList.reverse().map((featureItem: any, index: number) => (
                 <div key={index} className={'col-4'}>
                   <div
-                    className={`card border ${
-                      featureItem.title === 'Professional' ? 'professional-background' : ''
+                    className={`card border  ${
+                      selectedCard === featureItem.id ? 'selected-card' : ''
                     }`}
                   >
                     <div className='card-body'>
                       <div className='card-title'>
-                        <div
-                          className={`price-header ${
-                            featureItem.title === 'Professional' ? 'text-white' : ''
-                          }`}
-                        >
-                          {featureItem.title}
+                        <div className='d-flex flex-row justify-content-between'>
+                          <div className={'price-header'}>{featureItem.title}</div>
+                          {featureItem.title === 'Professional' ? (
+                            <div
+                              className={`ps-2 pt-1 ${
+                                selectedCard === featureItem.id
+                                  ? 'most-popular-selected'
+                                  : 'most-popular'
+                              }`}
+                            >
+                              {formatMessage({id: 'most popular'})}
+                            </div>
+                          ) : (
+                            ''
+                          )}
                         </div>
                         <div className='price'>
-                          <span
-                            className={`align-top ${
-                              featureItem.title === 'Professional' ? 'text-white' : ''
-                            }`}
-                          >
-                            {currencyCode === 'INR' ? '₹' : '$'}
-                          </span>
+                          <span className={`align-top`}>{currencyCode === 'INR' ? '₹' : '$'}</span>
                           <span className='price-text'>
                             {currencyCode === 'INR' ? (
-                              <span
-                                className={`price-text ${
-                                  featureItem.title === 'Professional' ? 'text-white' : ''
-                                }`}
-                              >
+                              <span className={`price-text`}>
                                 {featureItem.period_unit === 'year' ? (
                                   <span className='price-text'>
                                     {Math.ceil(featureItem.price / 12)}
                                   </span>
                                 ) : featureItem.period_unit === 'quarter' ? (
                                   <span className='price-text'>
-                                    {Math.ceil(featureItem.price / 4)}
+                                    {Math.ceil(featureItem.price / 3)}
                                   </span>
                                 ) : (
                                   <span className='price-text'>{Math.ceil(featureItem.price)}</span>
                                 )}
                               </span>
                             ) : (
-                              <span
-                                className={`price-text ${
-                                  featureItem.title === 'Professional' ? 'text-white' : ''
-                                }`}
-                              >
+                              <span className={`price-text`}>
                                 {featureItem.period_unit === 'year' ? (
                                   <span className='price-text'>
                                     {Math.ceil(featureItem.price / 12)}
                                   </span>
                                 ) : featureItem.period_unit === 'quarter' ? (
                                   <span className='price-text'>
-                                    {Math.ceil(featureItem.price / 4)}
+                                    {Math.ceil(featureItem.price / 3)}
                                   </span>
                                 ) : (
                                   <span className='price-text'>{Math.ceil(featureItem.price)}</span>
@@ -273,24 +279,13 @@ export const BillingModal = ({
                               </span>
                             )}
                           </span>
-                          <span
-                            className={`after-text ${
-                              featureItem.title === 'Professional' ? 'text-white' : ''
-                            }`}
-                          >
-                            /month
-                          </span>
+                          <span className={`after-text`}> {formatMessage({id: '/month'})}</span>
                         </div>
                       </div>
                       <div className='card-text card-list'>
                         <ul className='feature mt-4'>
                           {featureItem.features.map((feature: any, featureIndex: number) => (
-                            <li
-                              key={featureIndex}
-                              className={`my-3 ${
-                                featureItem.title === 'Professional' ? 'text-white' : ''
-                              }`}
-                            >
+                            <li key={featureIndex} className={`my-3`}>
                               {feature.title}
                             </li>
                           ))}
@@ -299,27 +294,17 @@ export const BillingModal = ({
                       <div
                         onClick={() => {
                           setClickedId(featureItem.id)
-                          setSelectedIds([featureItem.id])
+                          setSelectedCard(featureItem.id)
                         }}
-                        className={`col-10 btn trial-btn text-center mt-5 ${
-                          featureItem.title === 'Professional' ? 'trial-btn-professional' : ''
-                        }`}
+                        className={`col-10 btn trial-btn text-center mt-5`}
                       >
-                        Select Plan
+                        {formatMessage({id: 'Select Plan'})}
                       </div>
-                      <div
-                        className={`fst-italic text-center my-1  font-size-14 ${
-                          featureItem.title === 'Professional' ? 'text-white' : 'text-dark'
-                        }`}
-                      >
-                        *No Credit Card Required
+                      <div className={`fst-italic text-center my-1  font-size-14`}>
+                        {formatMessage({id: '*No Credit Card Required'})}
                       </div>
-                      <div
-                        className={`text-center free-trial mt-8 mb-4 ${
-                          featureItem.title === 'Professional' ? 'text-white' : 'text-dark'
-                        }`}
-                      >
-                        7 days free trial
+                      <div className={`text-center free-trial mt-8 mb-4 `}>
+                        {formatMessage({id: '7 days free trial'})}
                       </div>
                     </div>
                   </div>
