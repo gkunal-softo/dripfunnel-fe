@@ -100,7 +100,7 @@ export const updateWorkflowStep = (
   })
 }
 
-export const deleteWorkflowStep = (workflowStepId: number|null) => {
+export const deleteWorkflowStep = (workflowStepId: number | null) => {
   return axios.delete(`${DELETE_WORKFLOW_STEP}/${workflowStepId}`, {
     validateStatus(status) {
       return true
