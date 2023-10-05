@@ -93,7 +93,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -146,7 +146,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -199,11 +199,11 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        <p className='fs-6 fw-semibold m-0'>
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
                           {formatMessage({id: ' Liked a post of '})}
                           <span className='text-info'>
                             <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
@@ -252,7 +252,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -289,7 +289,7 @@ export const ActivityCard = ({
           case RequestLimits.REQUEST:
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
-                <div className='d-flex align-items-center me-2 position-relative'>
+                <div className='d-flex align-items-center me-1 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/request.svg')}
                     alt='inmail'
@@ -305,7 +305,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -358,7 +358,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
