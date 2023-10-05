@@ -9,11 +9,10 @@ const ACTIVITY_LOG = `${API_URL}/user-activity`
 export const getUserActivityLogs = (page: number, userId?: number, campaignId?: number) => {
   const object = {
     page,
-    size: 5,
+    size: 10,
     userId,
     campaignId,
   }
-  console.log(object, ' obb')
   return axios.get(`${ACTIVITY_LOG}?${serialize(object)}`, {
     validateStatus(status) {
       return true

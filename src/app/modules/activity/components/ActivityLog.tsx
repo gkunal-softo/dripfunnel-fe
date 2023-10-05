@@ -6,6 +6,7 @@ import {ActivityCard} from './ActivityCard'
 import {useEffect, useRef, useState} from 'react'
 import {getAllCampaign, getAllUsersOfTeam, getUserActivityLogs} from '../core/_requests'
 import {Activity} from '../core/models/Activity'
+import {Spinner} from '../../widgets/components/General/Spinner'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
@@ -16,33 +17,31 @@ export function ActivityLog() {
   const [campaignList, setCampaignList] = useState<any[]>([])
   const [selectedUserId, setSelectedUserId] = useState<number>(0)
   const [selectedCampaignId, setSelectedCampaignId] = useState<number>(0)
-  const [pageLength, setPageLength] = useState<number>(5)
+  const [pageLength, setPageLength] = useState<number>(10)
+  const [loader, setLoader] = useState<boolean>(true)
 
   useEffect(() => {
-    console.log(page, 'page  jj')
-    console.log(recentActivities.length, ' length')
-    console.log(totalActivityCount, ' count')
-    console.log(pageLength, ' page')
-    if ((recentActivities.length < totalActivityCount || page === 1) && pageLength === 5) {
-      // console.log('inside')
+    if ((recentActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
       const getActivityLogs = async () => {
         try {
           const {
             data: {data: data, success},
           } = await getUserActivityLogs(page, selectedUserId, selectedCampaignId)
           if (success) {
+            setLoader(false)
             const {activities, totalActivityCount} = data
             setPageLength(activities.length)
             setTotalActivityCount(totalActivityCount)
             setRecentActivities((prevData: any) => [...prevData, ...activities])
           }
         } catch (error: any) {
+          setLoader(false)
           console.log(error)
         }
       }
       getActivityLogs()
     }
-  }, [page])
+  }, [page, selectedUserId, selectedCampaignId])
 
   const containerRef = useRef<any>(null)
 
@@ -67,7 +66,6 @@ export function ActivityLog() {
   }, [recentActivities])
 
   const getAllUsers = async () => {
-    console.log('all users')
     try {
       const {
         data: {data: data, success},
@@ -86,8 +84,6 @@ export function ActivityLog() {
   }
 
   const getAllCampaignList = async () => {
-    console.log('all campaign')
-
     try {
       const {
         data: {data: data, success},
@@ -111,80 +107,87 @@ export function ActivityLog() {
   }, [])
 
   const handleUserList = (e: any) => {
-    console.log('11')
     setRecentActivities([])
     setTotalActivityCount(0)
-    setPageLength(5)
+    setPageLength(10)
     setSelectedUserId(parseInt(e.target.value))
     setPage(1)
-    console.log(page, 'pagebbb')
   }
 
   const handleCampaignList = (e: any) => {
-    console.log('dhdhdhdh')
     setRecentActivities([])
     setTotalActivityCount(0)
-    setPageLength(5)
+    setPageLength(10)
     setSelectedCampaignId(parseInt(e.target.value))
     setPage(1)
   }
 
   return (
     <>
-      <PageTitle
-        // breadcrumbs={<></>}
-        description={formatMessage({id: 'Activity'})}
-      >
-        {formatMessage({id: 'Activity'})}
-      </PageTitle>
-      <div className='settings-profile-container'>
-        <div className='card row'>
-          <div className='card-body'>
-            <div className='d-md-flex justify-content-md-between'>
-              <div className='w-md-25'>
-                <select
-                  name=''
-                  id=''
-                  className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                  value={selectedUserId}
-                  onChange={(e) => handleUserList(e)}
-                >
-                  {userList.map(({userId, userName}: any) => (
-                    <option value={userId} key={userId}>
-                      {userName}
-                    </option>
+      {loader ? (
+        <Spinner />
+      ) : (
+        <>
+          <PageTitle
+            // breadcrumbs={<></>}
+            description={formatMessage({id: 'Activity'})}
+          >
+            {formatMessage({id: 'Activity'})}
+          </PageTitle>
+          <div className='settings-profile-container'>
+            <div className='card row'>
+              <div className='card-body'>
+                <div className='d-md-flex justify-content-md-end gap-4'>
+                  <div className='w-md-25'>
+                    <select
+                      name=''
+                      id=''
+                      className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                      value={selectedUserId}
+                      onChange={(e) => handleUserList(e)}
+                    >
+                      {userList.map(({userId, userName}: any) => (
+                        <option value={userId} key={userId}>
+                          {userName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className='w-md-25'>
+                    <select
+                      name=''
+                      id=''
+                      className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                      value={selectedCampaignId}
+                      onChange={(e) => handleCampaignList(e)}
+                    >
+                      {campaignList?.map(({campaignId, campaignName}: any) => (
+                        <option value={campaignId} key={campaignId}>
+                          {campaignName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+                <div className='pt-6'>
+                  <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
+                    {formatMessage({id: 'Recent Activity'})}
+                  </h1>
+                </div>
+                <div className='activity-log-container' ref={containerRef}>
+                  {recentActivities.map((activity: Activity, index: number) => (
+                    <ActivityCard
+                      activity={activity}
+                      index={index}
+                      length={recentActivities?.length}
+                    />
                   ))}
-                </select>
+                </div>
               </div>
-              <div className='w-md-25'>
-                <select
-                  name=''
-                  id=''
-                  className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                  value={selectedCampaignId}
-                  onChange={(e) => handleCampaignList(e)}
-                >
-                  {campaignList?.map(({campaignId, campaignName}: any) => (
-                    <option value={campaignId} key={campaignId}>
-                      {campaignName}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-            <div className='pt-6'>
-              <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
-                {formatMessage({id: 'Recent Activity'})}
-              </h1>
-            </div>
-            <div className='activity-log-container' ref={containerRef}>
-              {recentActivities.map((activity: Activity, index: number) => (
-                <ActivityCard activity={activity} index={index} length={recentActivities?.length} />
-              ))}
             </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
     </>
   )
 }
