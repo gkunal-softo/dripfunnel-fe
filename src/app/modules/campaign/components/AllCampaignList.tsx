@@ -1,14 +1,57 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
+import {getAllCampaigns, createCampaigns} from '../core/_requests'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
+  const [getCampaignsLoader, setGetCampaignsLoader] = useState(true)
+  const [campaignsData, setCampaignsData] = useState([])
+  const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
+  const [campaignsCount, setCampaignsCount] = useState(0)
+  const [campaignName, setCampaignName] = useState<string>('')
+  const getCampaignsList = async () => {
+    try {
+      setGetCampaignsLoader(true)
+      const {
+        data: {success, errors, data},
+      } = await getAllCampaigns()
+      if (success) {
+        setCampaignsData(data)
+        setGetCampaignsLoader(false)
+      } else {
+        setGetCampaignsLoader(false)
+      }
+    } catch (err) {
+      setGetCampaignsLoader(false)
+      console.log(err)
+    }
+  }
 
-  // useStates
+  const createCampaignName = async () => {
+    try {
+      setCampaignModalLoader(true)
+      const {
+        data: {success, errors, data},
+      } = await createCampaigns(campaignName)
+      if (success) {
+        setCampaignsData(data)
+        setCampaignModalLoader(false)
+        setCampaignName('')
+      } else {
+        setCampaignModalLoader(false)
+      }
+    } catch (err) {
+      setCampaignModalLoader(false)
+      console.log(err)
+    }
+  }
+  useEffect(() => {
+    getCampaignsList()
+  }, [])
 
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   return (
@@ -48,10 +91,14 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='separator border-gray-200'></div>
-      <CampaignListTableHead />
+      <CampaignListTableHead campaignsData={campaignsData} />
       <NewCampaignModal
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}
+        campaignModalLoader={campaignModalLoader}
+        createCampaignName={createCampaignName}
+        campaignName={campaignName}
+        setCampaignName={setCampaignName}
       />
     </>
   )

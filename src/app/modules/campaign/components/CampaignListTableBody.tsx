@@ -13,8 +13,9 @@ export const CampaignListTableBody = ({
   acceptanceRate,
   replyRate,
   createdAtDate,
+  status,
 }: {
-  key: string
+  key: number
   name: string
   progressPercent: string
   listOfLeads: string
@@ -22,12 +23,13 @@ export const CampaignListTableBody = ({
   acceptanceRate: string
   replyRate: string
   createdAtDate: string
+  status: string
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
 
   // useStates
-  const [isToggled, setIsToggled] = useState(false)
+  const [isToggled, setIsToggled] = useState(status === 'INACTIVE' ? false : true)
 
   const toggle = () => {
     setIsToggled(!isToggled)

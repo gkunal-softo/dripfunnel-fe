@@ -5,6 +5,15 @@ import {serialize} from '../../../core/_util'
 export const GET_LEADS_URL = `${API_URL}/leads`
 export const DELETE_LEAD_URL = `${API_URL}/lead`
 export const EXPORT_LEAD_URL = `${API_URL}/leads/export`
+export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
+
+export const getAllCampaigns = () => {
+  return axios.get(`${GET_CAMPAIGNS_URL}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
 
 export const getLeads = ({
   currentPage,
