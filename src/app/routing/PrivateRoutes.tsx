@@ -11,10 +11,11 @@ import {ErrorsPage} from '../modules/errors/ErrorsPage'
 import {Activity} from '../modules/activity/components/Activity'
 import {ActivityLog} from '../modules/activity/components/ActivityLog'
 import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
+import LeadsRoutes from '../modules/leads/LeadsRoutes'
 import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 import TemplateRoutes from '../modules/template/TemplateRoutes'
 const PrivateRoutes = () => {
-  const {currentUser, newTeam, teamId} = useAuth()
+  const {currentUser} = useAuth()
   const [ready, setReady] = useState(false)
 
   useEffect(() => {
@@ -25,8 +26,9 @@ const PrivateRoutes = () => {
   return ready ? (
     <Routes>
       {/* Redirect to Dashboard after success login/registartion */}
-      {newTeam ?? teamId ? (
+      {currentUser && currentUser.plan ? (
         <Route element={<MasterLayout />}>
+          <Route index element={<Navigate to='/campaigns' />} />
           <Route path='campaigns/*' element={<CampaignRoutes />} />
           <Route path='workflow/*' element={<TemplateRoutes />} />
           <Route
@@ -39,6 +41,8 @@ const PrivateRoutes = () => {
           />
           <Route path='activity-control' element={<Activity />} />
           <Route path='activity-log' element={<ActivityLog />} />
+          <Route path='activity' element={<Activity />} />
+          <Route path='leads/*' element={<LeadsRoutes />} />
           <Route path='*' element={<ErrorsPage />} />
         </Route>
       ) : (

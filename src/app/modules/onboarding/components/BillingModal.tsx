@@ -48,16 +48,17 @@ export const BillingModal = ({
   const onUpgradePlan = async () => {
     try {
       if (upgrade) {
+        const planName = clicked?.split('-')[0]
         setLoading(true)
         const {
           data: {success, errors},
-        } = await updateBillingAccess(clicked)
+        } = await updateBillingAccess(planName, clicked)
         if (success) {
           setLoading(false)
           setModalShow(false)
           toast.success(formatMessage({id: 'Successful Update Plan'}))
           const result: any = await getBillingDetails!()
-          setBillingData(result)
+          setBillingData(result.billingDetails)
         } else {
           setLoading(false)
           setModalShow(false)
@@ -158,7 +159,7 @@ export const BillingModal = ({
         <Modal.Body className='py-3'>
           <div className='pb-4'>
             <div className='d-flex justify-content-center'>
-              <div className='d-flex border border-dark main-block rounded-4 main-block'>
+              <div className='d-flex border border-dark main-block rounded-4'>
                 <div
                   className={`${
                     active === 'Monthly' ? 'active-button' : 'inactive-button'
@@ -214,7 +215,7 @@ export const BillingModal = ({
                   <div
                     className={`card border ${
                       featureItem.title === 'Professional' ? 'professional-background' : ''
-                    }${selectedIds.includes(featureItem.id) ? 'selected-card' : ''}`}
+                    }`}
                   >
                     <div className='card-body'>
                       <div className='card-title'>

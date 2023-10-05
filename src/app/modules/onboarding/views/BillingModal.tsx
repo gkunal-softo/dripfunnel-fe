@@ -61,7 +61,7 @@ export const BillingModal = ({
         const chargebeePlanId = `${localPlan}-${currencyBill}-${localBilling}`
         const {
           data: {success, errors},
-        } = await updateBillingAccess(chargebeePlanId)
+        } = await updateBillingAccess(localPlan, chargebeePlanId)
         if (success) {
           setLoading(false)
           setModalShow(false)
