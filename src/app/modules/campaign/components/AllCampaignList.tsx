@@ -7,7 +7,7 @@ import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
-import {campaignObject} from '../core/_models'
+import {campaignObject, newCampaignObject} from '../core/_models'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -17,7 +17,7 @@ export const AllCampaignList = () => {
   const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
-  const [newCampaign, setNewCampaign] = useState()
+  const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
 
   const getCampaignsList = async () => {
     try {
