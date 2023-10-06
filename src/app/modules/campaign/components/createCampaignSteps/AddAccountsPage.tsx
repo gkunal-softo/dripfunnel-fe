@@ -8,13 +8,14 @@ import {Roles} from '../../../profile/core/_constants'
 import {DateTime} from 'luxon'
 import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../../hooks/useTimeZone'
+import {userType} from '../../core/models/_userListType'
 
 export const AddAccountsPage = () => {
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const {getTimeZoneValue} = useTimeZone()
   // useStates
-  const [userList, setUserList] = useState<any[]>([])
+  const [userList, setUserList] = useState<userType[]>([])
 
   const getUsersList = async () => {
     try {
@@ -76,98 +77,96 @@ export const AddAccountsPage = () => {
 
                   <tbody className='font-size-13 font-weight-400 custom-tbody-account'>
                     {userList &&
-                      userList.map((user: any) =>
-                        user.role === Roles.OWNER ? (
-                          <>
-                            <tr key={user?.id}>
-                              <td className='p-0 m-0'>
-                                <div className='form-check form-check-inline pt-4 m-0'>
-                                  <input
-                                    className='form-check-input radio-button me-3'
-                                    type='radio'
-                                    name='inlineRadioOptions'
-                                    id='inlineRadio1'
-                                    value='option1'
+                      userList.map(
+                        (user: any) =>
+                          user.role === Roles.OWNER && (
+                            <>
+                              <tr key={user?.id}>
+                                <td className='p-0 m-0'>
+                                  <div className='form-check form-check-inline pt-4 m-0'>
+                                    <input
+                                      className='form-check-input radio-button me-3'
+                                      type='radio'
+                                      name='inlineRadioOptions'
+                                      id='inlineRadio1'
+                                      value='option1'
+                                    />
+                                  </div>
+                                </td>
+                                <td className='pt-5 pb-3 min-w-175px'>
+                                  {user?.firstName} {user?.lastName}
+                                </td>
+                                <td className=' min-w-175px'> {user?.role}</td>
+                                <td className=' min-w-250px'> {user?.email}</td>
+                                <td className=' min-w-250px'>
+                                  <img
+                                    className='me-3'
+                                    src={toAbsoluteUrl('/media/svg/brand-logos/linkedin-2.svg')}
                                   />
-                                </div>
-                              </td>
-                              <td className='pt-5 pb-3 min-w-175px'>
-                                {user?.firstName} {user?.lastName}
-                              </td>
-                              <td className=' min-w-175px'> {user?.role}</td>
-                              <td className=' min-w-250px'> {user?.email}</td>
-                              <td className=' min-w-250px'>
-                                <img
-                                  className='me-3'
-                                  src={toAbsoluteUrl('/media/svg/brand-logos/linkedin-2.svg')}
-                                />
-                                {user?.linkedinAccount}
-                              </td>
-                              <td className=' min-w-175px'>
-                                {user.updatedAt
-                                  ? getDateValue(user.updatedAt?.toString())
+                                  {user?.linkedinAccount}
+                                </td>
+                                <td className=' min-w-175px'>
+                                  {user.updatedAt
                                     ? getDateValue(user.updatedAt?.toString())
-                                    : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                        DateTime.DATE_MED
-                                      )
-                                  : '-'}{' '}
-                                {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
-                              </td>
-                              <td className='text-center text-primary cursor-pointer  min-w-175px'>
-                                {formatMessage({id: 'Transfer Ownership'})}
-                              </td>
-                            </tr>
-                          </>
-                        ) : (
-                          ''
-                        )
+                                      ? getDateValue(user.updatedAt?.toString())
+                                      : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
+                                          DateTime.DATE_MED
+                                        )
+                                    : '-'}{' '}
+                                  {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
+                                </td>
+                                <td className='text-center text-primary cursor-pointer  min-w-175px'>
+                                  {formatMessage({id: 'Transfer Ownership'})}
+                                </td>
+                              </tr>
+                            </>
+                          )
                       )}
                     {userList &&
-                      userList.map((user: any) =>
-                        user.role === Roles.OWNER ? (
-                          ''
-                        ) : (
-                          <>
-                            <tr>
-                              <td className='p-0 m-0'>
-                                <div className='form-check form-check-inline pt-4 m-0'>
-                                  <input
-                                    className='form-check-input radio-button me-3'
-                                    type='radio'
-                                    name='inlineRadioOptions'
-                                    id='inlineRadio1'
-                                    value='option1'
+                      userList.map(
+                        (user: any) =>
+                          user.role !== Roles.OWNER && (
+                            <>
+                              <tr>
+                                <td className='p-0 m-0'>
+                                  <div className='form-check form-check-inline pt-4 m-0'>
+                                    <input
+                                      className='form-check-input radio-button me-3'
+                                      type='radio'
+                                      name='inlineRadioOptions'
+                                      id='inlineRadio1'
+                                      value='option1'
+                                    />
+                                  </div>
+                                </td>
+                                <td className='pt-5 pb-3 min-w-175px'>
+                                  {user?.firstName} {user?.lastName}
+                                </td>
+                                <td className=' min-w-175px'> {user?.role}</td>
+                                <td className=' min-w-250px'> {user?.email}</td>
+                                <td className=' min-w-250px'>
+                                  <img
+                                    className='me-3'
+                                    src={toAbsoluteUrl('/media/svg/brand-logos/linkedin-2.svg')}
                                   />
-                                </div>
-                              </td>
-                              <td className='pt-5 pb-3 min-w-175px'>
-                                {user?.firstName} {user?.lastName}
-                              </td>
-                              <td className=' min-w-175px'> {user?.role}</td>
-                              <td className=' min-w-250px'> {user?.email}</td>
-                              <td className=' min-w-250px'>
-                                <img
-                                  className='me-3'
-                                  src={toAbsoluteUrl('/media/svg/brand-logos/linkedin-2.svg')}
-                                />
-                                {user?.linkedinAccount}
-                              </td>
-                              <td className=' min-w-175px'>
-                                {user.updatedAt
-                                  ? getDateValue(user.updatedAt?.toString())
+                                  {user?.linkedinAccount}
+                                </td>
+                                <td className=' min-w-175px'>
+                                  {user.updatedAt
                                     ? getDateValue(user.updatedAt?.toString())
-                                    : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                        DateTime.DATE_MED
-                                      )
-                                  : '-'}{' '}
-                                {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
-                              </td>
-                              <td className='text-center text-primary cursor-pointer  min-w-175px'>
-                                {formatMessage({id: 'Transfer Ownership'})}
-                              </td>
-                            </tr>
-                          </>
-                        )
+                                      ? getDateValue(user.updatedAt?.toString())
+                                      : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
+                                          DateTime.DATE_MED
+                                        )
+                                    : '-'}{' '}
+                                  {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
+                                </td>
+                                <td className='text-center text-primary cursor-pointer  min-w-175px'>
+                                  {formatMessage({id: 'Transfer Ownership'})}
+                                </td>
+                              </tr>
+                            </>
+                          )
                       )}
                   </tbody>
                 </table>

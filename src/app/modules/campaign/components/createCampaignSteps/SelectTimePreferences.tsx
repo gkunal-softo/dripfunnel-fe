@@ -6,6 +6,8 @@ import '../../styles/_campaign.scss'
 import {hoursOptions} from '../../core/_constants'
 import {getLocation} from '../../../onboarding/core/_requests'
 import {getAllTimezones} from '../../core/_requests'
+import {timeZone} from '../../core/models/_timeZone'
+import {ChangeEvent} from 'react'
 
 export const SelectTimePreferences = () => {
   const {formatMessage} = useIntl()
@@ -15,12 +17,12 @@ export const SelectTimePreferences = () => {
   )
   const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
   const [userTimeZone, setUserTimeZone] = useState<number>(0)
-  const [timezoneOptions, setTimezoneOptions] = useState<any>([])
+  const [timezoneOptions, setTimezoneOptions] = useState<timeZone[]>([])
 
-  const handleSelectChangeStartTime = (event: any) => {
+  const handleSelectChangeStartTime = (event: ChangeEvent<HTMLSelectElement>) => {
     setDefaultSelectedStartTime(event.target.value)
   }
-  const handleSelectChangeEndTime = (event: any) => {
+  const handleSelectChangeEndTime = (event: ChangeEvent<HTMLSelectElement>) => {
     setDefaultSelectedEndTime(event.target.value)
   }
 
@@ -81,7 +83,7 @@ export const SelectTimePreferences = () => {
                           }
                         >
                           <option value=''>{formatMessage({id: 'Select timezone...'})}</option>
-                          {timezoneOptions?.map((timezone: any) => (
+                          {timezoneOptions?.map((timezone: timeZone) => (
                             <option key={timezone.timezoneId} value={timezone.gmtDiff}>
                               {timezone.title}
                             </option>

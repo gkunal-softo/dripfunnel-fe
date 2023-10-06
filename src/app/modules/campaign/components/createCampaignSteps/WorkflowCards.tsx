@@ -18,7 +18,7 @@ export const WorkflowCards = ({
   return (
     <>
       <div className='workflow-Card-Wrapper mt-5'>
-        <div className={`${selectedCardId === cardId ? 'selected-card' : ''} card`}>
+        <div className={`${selectedCardId === cardId ? 'selected-card-workflow' : ''} card`}>
           <p className='edit-icon text-white p-2 rounded card-top-text'>
             {formatMessage({id: 'DripFunnel'})}
           </p>
