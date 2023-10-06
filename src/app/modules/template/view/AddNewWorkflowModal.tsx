@@ -51,7 +51,7 @@ export const AddNewWorkflowModal = ({
                   ? 'form-control border border-danger font-size-13 font-weight-400'
                   : 'form-control font-size-13 font-weight-400'
               }`}
-              placeholder='Enter folder name'
+              placeholder='Enter workflow name'
               onChange={(e) => {
                 setWorkflowName(e.target.value)
                 setWorkflowNameErr(false)
@@ -86,6 +86,7 @@ export const AddNewWorkflowModal = ({
             padding='12px 24px'
             onClick={() => {
               handleAddNewWorkflow(workflowName)
+              
             }}
             buttonText={formatMessage({id: 'Add Workflow'})}
             minWidth={56}
