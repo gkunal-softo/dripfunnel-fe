@@ -1,11 +1,25 @@
-import React from 'react'
+import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
 import {timeZoneOptions} from '../../../profile/core/_constants'
 import {Form, Formik} from 'formik'
 import '../../styles/_campaign.scss'
+import {hoursOptions} from '../../core/_constants'
 
 export const SelectTimePreferences = () => {
   const {formatMessage} = useIntl()
+
+  // useStates
+  const [defaultSelectedStartTime, setDefaultSelectedStartTime] = useState<string>(
+    hoursOptions[9].id
+  )
+  const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
+
+  const handleSelectChangeStartTime = (event: any) => {
+    setDefaultSelectedStartTime(event.target.value)
+  }
+  const handleSelectChangeEndTime = (event: any) => {
+    setDefaultSelectedEndTime(event.target.value)
+  }
   return (
     <>
       <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
@@ -46,20 +60,34 @@ export const SelectTimePreferences = () => {
                             <label className='col-lg-4 col-form-label required'>
                               {formatMessage({id: 'Start Time'})}
                             </label>
-                            <input
-                              type='time'
-                              className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                            />
+                            <select
+                              className='form-select form-select-solid form-select-lg'
+                              value={defaultSelectedStartTime}
+                              onChange={handleSelectChangeStartTime}
+                            >
+                              <option value=''>
+                                {formatMessage({id: 'Select start time...'})}
+                              </option>
+                              {hoursOptions.map((hours) => (
+                                <option value={hours.id}>{hours.name}</option>
+                              ))}
+                            </select>
                           </div>
 
                           <div className='col-lg-6 fv-row'>
                             <label className='col-lg-4 col-form-label required'>
                               {formatMessage({id: 'End Time'})}
                             </label>
-                            <input
-                              type='time'
-                              className='form-control form-control-lg form-control-solid'
-                            />
+                            <select
+                              className='form-select form-select-solid form-select-lg'
+                              value={defaultSelectedEndTime}
+                              onChange={handleSelectChangeEndTime}
+                            >
+                              <option value=''>{formatMessage({id: 'Select end time...'})}</option>
+                              {hoursOptions.map((hours) => (
+                                <option value={hours.id}>{hours.name}</option>
+                              ))}
+                            </select>
                           </div>
                         </div>
                       </div>

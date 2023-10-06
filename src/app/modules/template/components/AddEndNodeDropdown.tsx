@@ -11,9 +11,13 @@ import {workflowAction} from '../core/models/_actionsDropdown'
 const AddEndNodeDropdown = ({
   workflowId,
   getSingleWorkflowData,
+  isPositiveProp,
+  workflowStepId,
 }: {
   workflowId: number
   getSingleWorkflowData?: (value: number) => void
+  isPositiveProp: boolean | null
+  workflowStepId: number | null
 }) => {
   const {formatMessage} = useIntl()
 
@@ -61,10 +65,8 @@ const AddEndNodeDropdown = ({
     }
   }
 
-  const handleOptionClick = (isBinary: boolean, actionId: string) => {
-    if (isBinary) {
-      createWorkflowSteps(workflowId, null, actionId, null)
-    }
+  const handleOptionClick = (actionId: string) => {
+    createWorkflowSteps(workflowId, workflowStepId, actionId, isPositiveProp)
   }
 
   useEffect(() => {
@@ -85,7 +87,7 @@ const AddEndNodeDropdown = ({
             <div
               className='option-padding'
               key={option?.workflowActionId}
-              onClick={() => handleOptionClick(option?.isBinary, option?.workflowActionId)}
+              onClick={() => handleOptionClick(option?.workflowActionId)}
             >
               <p className='mb-0 text-dark'>{option.name}</p>
             </div>

@@ -102,10 +102,6 @@
   background-color: #000;
 }
 
-.margin-less {
-  margin-bottom: -3rem;
-}
-
 .horizontal-line {
   width: 50%;
   height: 1px;
@@ -171,6 +167,10 @@
   margin: 8px 2.5rem 0 2.5rem;
 }
 
+.margin-conditional {
+  margin: 46px 2.5rem 0 2.5rem !important;
+}
+
 .add-end-span {
   border: 1px dashed #ff8f55;
   border-radius: 0 0 0 0.625rem;
@@ -204,4 +204,7 @@
   border-radius: 5px;
   color: white;
   padding: 3px;
+  &:hover {
+    background-color: var(--orange-color) !important;
+  }
 }
