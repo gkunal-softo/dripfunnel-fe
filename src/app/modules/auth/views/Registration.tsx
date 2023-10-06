@@ -15,10 +15,10 @@ import {toast} from 'react-toastify'
 import {getLocation} from '../../onboarding/core/_requests'
 import {getCountry} from '../../profile/core/_requests'
 import {CountryModel} from '../../profile/core/_models'
-import { useUtmValidator } from '../../../hooks/useUtmValidator'
+import {useUtmValidator} from '../../../hooks/useUtmValidator'
 
 export function Registration() {
-  const {utmValues,handleUtmEvents} = useUtmValidator();
+  const {utmValues, handleUtmEvents} = useUtmValidator()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const {saveAuth, setUserToken} = useAuth()
@@ -77,9 +77,9 @@ export function Registration() {
     getTimeZone()
   }, [])
 
-  useEffect(()=>{
+  useEffect(() => {
     handleUtmEvents()
-  },[])
+  }, [])
 
   const fetchCountry = async () => {
     try {

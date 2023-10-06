@@ -66,7 +66,7 @@ export function register(
   firstname: string,
   lastname: string,
   password: string,
-  utmValues:any,
+  utmValues: any,
   referral: string,
   locale: string,
   dateFormat: string,
