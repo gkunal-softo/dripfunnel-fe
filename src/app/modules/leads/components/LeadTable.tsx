@@ -76,6 +76,8 @@ const LeadTable = ({
       } = await deleteLead({leadDeleteID})
       if (success) {
         setDeleteLoading(false)
+        toast.success(formatMessage({id: 'lead deleted Successfully'}))
+        setDeleteShowModal(false)
         handleGetLeads()
       } else {
         setDeleteLoading(false)
@@ -87,7 +89,7 @@ const LeadTable = ({
   }
 
   useEffect(() => {
-    const pages = leadsCount ? Math.ceil(leadsCount / 10) : 1
+    const pages = leadsCount ? Math.ceil(leadsCount / 5) : 1
     setTotalPages(pages)
   }, [leadsCount])
   return (
@@ -137,7 +139,7 @@ const LeadTable = ({
                       />
                     </div> */}
                       </th>
-                      <th className='min-w-150px'>{formatMessage({id: 'Name'})}</th>
+                      <th className='min-w-150px '>{formatMessage({id: 'Name'})}</th>
                       <th className='min-w-140px'>{formatMessage({id: 'Company'})}</th>
                       <th className='min-w-120px'>{formatMessage({id: 'Email'})}</th>
                       <th className='min-w-100px '>{formatMessage({id: 'Status'})}</th>
@@ -161,7 +163,10 @@ const LeadTable = ({
                             <td>
                               <div className='d-flex align-items-center'>
                                 <div className='symbol symbol-45px me-5'>
-                                  <img src={toAbsoluteUrl('/media/avatars/300-14.jpg')} alt='' />
+                                  <img
+                                    src='https://media.licdn.com/dms/image/D5603AQHrPlIm75DeMw/profile-displayphoto-shrink_100_100/0/1643012315007?e=1701907200&v=beta&t=9hr8z5W8o1XwO68tJsaXOCGHP36EcykNxgmZMsoqKDs'
+                                    alt=''
+                                  />
                                 </div>
                                 <div className='d-flex justify-content-start flex-column'>
                                   <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
@@ -180,7 +185,7 @@ const LeadTable = ({
                               >
                                 {item?.currentCompany}
                               </a>
-                              <span className='text-muted fw-semibold text-muted d-block fs-7'>
+                              <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
                                 {item?.currentTitle}
                               </span>
                             </td>
