@@ -132,6 +132,7 @@ export const OnboardingPage = () => {
         <div className='align-self-end me-5'>
           <button
             className='btn btn_bg_color text-white justify-content-end me-3'
+            disabled={loading}
             onClick={() => {
               setNewTeam(undefined)
               if (selectedPlan?.length > 0) {
