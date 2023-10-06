@@ -5,6 +5,7 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {DateTime} from 'luxon'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
+import {useTimeZone} from '../../../hooks/useTimeZone'
 
 export const ActivityCard = ({
   activity,
@@ -18,6 +19,7 @@ export const ActivityCard = ({
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const {getTimeValue} = useTimeFormat()
+  const {getTimeZoneValue} = useTimeZone()
 
   return (
     <>
@@ -59,7 +61,10 @@ export const ActivityCard = ({
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('dd MMM, yyyy')}
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
+                            {activity.updatedAt && getTimeZoneValue(activity.updatedAt?.toString())}
                           </span>
                           {formatMessage({id: ' at '})}
                           <span>
@@ -112,7 +117,9 @@ export const ActivityCard = ({
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('dd MMM, yyyy')}
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
                           </span>
                           {formatMessage({id: ' at '})}
                           <span>
@@ -165,7 +172,9 @@ export const ActivityCard = ({
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('dd MMM, yyyy')}
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
                           </span>
                           {formatMessage({id: ' at '})}
                           <span>
@@ -218,7 +227,9 @@ export const ActivityCard = ({
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('dd MMM, yyyy')}
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
                           </span>
                           {formatMessage({id: ' at '})}
                           <span>
@@ -271,7 +282,9 @@ export const ActivityCard = ({
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('dd MMM, yyyy')}
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
                           </span>
                           {formatMessage({id: ' at '})}
                           <span>
@@ -324,7 +337,9 @@ export const ActivityCard = ({
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('dd MMM, yyyy')}
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
                           </span>
                           {formatMessage({id: ' at '})}
                           <span>
@@ -377,7 +392,9 @@ export const ActivityCard = ({
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('dd MMM, yyyy')}
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
                           </span>
                           {formatMessage({id: ' at '})}
                           <span>

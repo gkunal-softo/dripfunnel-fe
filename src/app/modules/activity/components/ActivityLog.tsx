@@ -7,6 +7,8 @@ import {useEffect, useRef, useState} from 'react'
 import {getAllCampaign, getAllUsersOfTeam, getUserActivityLogs} from '../core/_requests'
 import {Activity} from '../core/models/Activity'
 import {Spinner} from '../../widgets/components/General/Spinner'
+import NoDataPage from '../../widgets/components/NoDataPage'
+import {countReset} from 'console'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
@@ -19,23 +21,27 @@ export function ActivityLog() {
   const [selectedCampaignId, setSelectedCampaignId] = useState<number>(0)
   const [pageLength, setPageLength] = useState<number>(10)
   const [loader, setLoader] = useState<boolean>(true)
+  const [dataloaded, setDataLoaded] = useState<boolean>(false)
 
   useEffect(() => {
     if ((recentActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
       const getActivityLogs = async () => {
         try {
+          setLoader(true)
           const {
             data: {data: data, success},
           } = await getUserActivityLogs(page, selectedUserId, selectedCampaignId)
           if (success) {
-            setLoader(false)
             const {activities, totalActivityCount} = data
             setPageLength(activities.length)
             setTotalActivityCount(totalActivityCount)
             setRecentActivities((prevData: any) => [...prevData, ...activities])
+            setLoader(false)
+            setDataLoaded(true)
           }
         } catch (error: any) {
           setLoader(false)
+          setDataLoaded(true)
           console.log(error)
         }
       }
@@ -174,15 +180,20 @@ export function ActivityLog() {
                     {formatMessage({id: 'Recent Activity'})}
                   </h1>
                 </div>
-                <div className='activity-log-container' ref={containerRef}>
-                  {recentActivities.map((activity: Activity, index: number) => (
-                    <ActivityCard
-                      activity={activity}
-                      index={index}
-                      length={recentActivities?.length}
-                    />
-                  ))}
-                </div>
+
+                {!recentActivities.length ? (
+                  <NoDataPage />
+                ) : (
+                  <div className='activity-log-container' ref={containerRef}>
+                    {recentActivities.map((activity: Activity, index: number) => (
+                      <ActivityCard
+                        activity={activity}
+                        index={index}
+                        length={recentActivities?.length}
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           </div>
