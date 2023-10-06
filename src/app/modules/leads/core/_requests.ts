@@ -53,7 +53,11 @@ export const deleteLead = ({leadDeleteID}: {leadDeleteID: string}) => {
 }
 
 export const exportLeads = ({leadListId, campaignId}: {leadListId: number; campaignId: number}) => {
-  return axios.get(`${EXPORT_LEAD_URL}?leadListId=${leadListId}&campaignId=${campaignId}`, {
+  const object = {
+    campaignId: campaignId,
+    leadListId: leadListId,
+  }
+  return axios.get(`${EXPORT_LEAD_URL}?${serialize(object)}`, {
     validateStatus() {
       return true
     },

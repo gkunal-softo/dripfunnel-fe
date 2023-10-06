@@ -17,6 +17,7 @@ export const AllCampaignList = () => {
   const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
+  const [newCampaign, setNewCampaign] = useState()
 
   const getCampaignsList = async () => {
     try {
@@ -46,8 +47,8 @@ export const AllCampaignList = () => {
         data: {success, errors, data},
       } = await createCampaigns(campaignName)
       if (success) {
-        setCampaignsData(data)
         setCampaignModalLoader(false)
+        setNewCampaign(data)
         toast.success(formatMessage({id: 'Campaign created successfully'}))
         setCampaignName('')
         navigate('create-flow')
