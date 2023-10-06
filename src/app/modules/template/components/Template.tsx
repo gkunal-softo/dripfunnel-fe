@@ -9,11 +9,11 @@ import {useEffect} from 'react'
 import {toast} from 'react-toastify'
 import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
 import {workflow} from '../core/models/_workflowCard'
-import { useNavigate } from 'react-router-dom'
+import {useNavigate} from 'react-router-dom'
 
 export function Template() {
   const {formatMessage} = useIntl()
-const navigate = useNavigate()
+  const navigate = useNavigate()
   // useStates
   const [workflowData, setWorkflowData] = useState<workflow[]>([])
   const [openCreateWorkflowModal, setOpenCreateWorkflowModal] = useState<boolean>(false)
@@ -47,7 +47,7 @@ const navigate = useNavigate()
     try {
       setCreatingWorkflow(true)
       const {
-        data: {data,success, errors},
+        data: {data, success, errors},
       } = await addNewWorkflow(name)
       if (success) {
         setOpenCreateWorkflowModal(false)
