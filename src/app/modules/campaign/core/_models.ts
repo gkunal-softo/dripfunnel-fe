@@ -8,3 +8,8 @@ export type campaignObject = {
   status: string
   createdAt: string
 }
+
+export type newCampaignObject={
+  campaignId:number
+  name:string
+}

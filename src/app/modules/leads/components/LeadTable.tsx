@@ -21,6 +21,8 @@ const LeadTable = ({
   handleGetLeads,
   getLeadsLoader,
   leadsCount,
+  leadListId,
+  campaignId,
 }: {
   currentPage: number
   setCurrentPage: React.Dispatch<React.SetStateAction<number>>
@@ -29,6 +31,8 @@ const LeadTable = ({
   handleGetLeads: () => {}
   getLeadsLoader: boolean
   leadsCount: number
+  leadListId: number
+  campaignId: number
 }) => {
   const [totalPages, setTotalPages] = useState<number>(Math.ceil(leadsCount / 10))
   const [deleteLoading, setDeleteLoading] = useState(false)
@@ -37,18 +41,18 @@ const LeadTable = ({
   const [showGeneralModal, setGeneralShowModal] = useState(false)
   const [generalLoading, setGeneralLoading] = useState(false)
   const {formatMessage} = useIntl()
-  const onExportInvestorUsers = async () => {
+  const onExportLeads = async () => {
     try {
       setGeneralLoading(true)
       const {
         data: {data: values, success, errors},
-      } = await exportLeads({leadListId: 1, campaignId: 1})
+      } = await exportLeads({leadListId: leadListId, campaignId: campaignId})
       if (success) {
         toast.success(formatMessage({id: 'Downloading Leads '}))
         const url = window.URL.createObjectURL(new Blob([values]))
         const link = document.createElement('a')
         link.href = url
-        link.setAttribute('download', 'investorUsers.csv')
+        link.setAttribute('download', 'leads.csv')
         document.body.appendChild(link)
         link.click()
         link.remove()
@@ -250,7 +254,7 @@ const LeadTable = ({
         setGeneralShowModal={setGeneralShowModal}
         headingMessage={'Export  CSV'}
         description={'Confirm to download the csv file'}
-        handleConfirm={onExportInvestorUsers}
+        handleConfirm={onExportLeads}
         generalLoading={generalLoading}
         buttonText={'Confirm'}
       />
