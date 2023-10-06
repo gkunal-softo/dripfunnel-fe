@@ -9,7 +9,7 @@ export type campaignObject = {
   createdAt: string
 }
 
-export type newCampaignObject={
-  campaignId:number
-  name:string
+export type newCampaignObject = {
+  campaignId: number
+  name: string
 }
