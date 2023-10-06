@@ -94,7 +94,7 @@ export const AllCampaignList = () => {
                 type='search'
                 className='w-100 h-40px  border border-gray-300 rounded-end  ps-12 d-md-block d-none font-size-13 tabs-investordb form-label'
                 id='placeholder_text_color'
-                placeholder='Search Investors '
+                placeholder='Search Campaigns '
               />
             </div>
           </div>
