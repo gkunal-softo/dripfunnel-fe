@@ -2,7 +2,6 @@ import React from 'react'
 import {useIntl} from 'react-intl'
 import '../styles/_template.scss'
 
-
 export const VariablesMoreOption = ({
   isOpenVariables,
   appendVariableToPrimaryMsg,
