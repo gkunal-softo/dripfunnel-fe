@@ -56,19 +56,19 @@ export const CustomiseInputBoxesModal = ({
                 className='variable-buttons'
                 onClick={() => appendVariableToPrimaryMsg('%%first_name%%')}
               >
-                First name
+                {formatMessage({id: 'First name'})}
               </button>
               <button
                 className='variable-buttons'
                 onClick={() => appendVariableToPrimaryMsg('%%last_name%%')}
               >
-                Last name
+                {formatMessage({id: 'Last name'})}
               </button>
               <button
                 className='variable-buttons'
                 onClick={() => appendVariableToPrimaryMsg('%%position%%')}
               >
-                Position
+                {formatMessage({id: 'Position'})}
               </button>
             </div>
             <div className='d-flex justify-content-between my-5'>
@@ -76,20 +76,20 @@ export const CustomiseInputBoxesModal = ({
                 className='variable-buttons'
                 onClick={() => appendVariableToPrimaryMsg('%%company%%')}
               >
-                Company
+                {formatMessage({id: 'Company'})}
               </button>
               <button
                 className='variable-buttons'
                 onClick={() => appendVariableToPrimaryMsg('%%country%%')}
               >
-                Country
+                {formatMessage({id: 'Country'})}
               </button>
               <OutsideClickHandler onOutsideClick={() => setIsOpenVariables(false)}>
                 <button
                   className='variable-buttons'
                   onClick={() => setIsOpenVariables(!isOpenVariables)}
                 >
-                  More
+                  {formatMessage({id: 'More'})}
                   <img
                     className='ms-2'
                     src={toAbsoluteUrl('/media/icons/investor/DownArrow.svg')}

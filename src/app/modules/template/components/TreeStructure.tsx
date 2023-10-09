@@ -41,17 +41,18 @@ const TreeStructure = ({
               width='18px'
               height='18px'
               src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
+              alt='preview'
             />
             {node?.workflowAction?.name}
             <div className='card-option-wrapper'>
               <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
                 <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
                   {' '}
-                  {userId !== null && (
+                  {userId && (
                     <img
                       className='me-1 cursor-pointer'
                       src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
-                      alt=''
+                      alt='kebab-menu'
                     ></img>
                   )}
                 </div>{' '}
