@@ -77,6 +77,22 @@
   margin: 3rem 2.5rem 0 2.5rem;
   border-radius: 0 0.625rem 0 0.625rem;
   background-color: #ff8f55;
+  max-height: 112px;
+  overflow: auto;
+}
+
+.end-node-value {
+  font-weight: bold;
+  border: 1px solid transparent;
+  padding: 5px;
+  width: 10rem;
+  align-items: center;
+  text-align: center;
+  margin: 3rem 2.5rem 0 2.5rem;
+  border-radius: 0 0.625rem 0 0.625rem;
+  background-color: gray;
+  max-height: 112px;
+  overflow: auto;
 }
 
 .node-children {
@@ -163,6 +179,8 @@
   align-items: center;
   text-align: center;
   margin: 8px 2.5rem 0 2.5rem;
+  max-height: 112px;
+  overflow: auto;
 }
 
 .margin-conditional {
