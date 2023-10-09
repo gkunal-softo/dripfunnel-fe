@@ -1,6 +1,7 @@
-import React, {Dispatch, SetStateAction, useState} from 'react'
+import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {WorkflowCards} from './WorkflowCards'
+import {getAllWorkflow} from '../../core/_requests'
 export const SelectWorkflowPage = ({
   setSaveBtnWorkflow,
 }: {
@@ -31,6 +32,22 @@ export const SelectWorkflowPage = ({
     setSaveBtnWorkflow(true)
     setSelectedCardId(id)
   }
+
+  const getWorkFlow = async () => {
+    try {
+      const {
+        data: {data: data, success},
+      } = await getAllWorkflow()
+      console.log(data, ' data')
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
+  useEffect(() => {
+    getWorkFlow()
+  }, [])
+
   return (
     <>
       <div className='gap-2'>

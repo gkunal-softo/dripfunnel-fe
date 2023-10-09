@@ -1,4 +1,4 @@
-interface workflowAction {
+export interface workflowAction {
   workflowActionId: string
   name: string
   isBinary: boolean
