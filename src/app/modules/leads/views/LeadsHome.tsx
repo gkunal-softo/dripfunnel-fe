@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import LeadTable from '../components/LeadTable'
 import LeadFilter from '../components/LeadFilter'
 import {getAllCampaigns, getLeadList, getLeads} from '../core/_requests'
@@ -20,6 +20,7 @@ const LeadsHome = () => {
   ])
   const [leadListId, setLeadListId] = useState<number>(0)
   const size = 10
+  const didMount = useRef(false)
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
@@ -64,6 +65,13 @@ const LeadsHome = () => {
   }
 
   useEffect(() => {
+    getCampaignsList()
+    handleGetLeadList()
+  }, [])
+
+  useEffect(() => {
+    didMount.current = false
+    setCurrentPage(1)
     clearTimeout(debounceTimeout)
     debounceTimeout = setTimeout(() => {
       handleGetLeads()
@@ -72,12 +80,10 @@ const LeadsHome = () => {
       clearTimeout(debounceTimeout)
     }
   }, [searchLead])
+
   useEffect(() => {
-    getCampaignsList()
-    handleGetLeadList()
-  }, [])
-  useEffect(() => {
-    handleGetLeads()
+    if (didMount.current) handleGetLeads()
+    else didMount.current = true
   }, [currentPage, campaignId, leadListId])
 
   return (
