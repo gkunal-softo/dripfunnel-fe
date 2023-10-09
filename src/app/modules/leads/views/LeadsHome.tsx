@@ -100,6 +100,8 @@ const LeadsHome = () => {
         handleGetLeads={handleGetLeads}
         getLeadsLoader={getLeadsLoader}
         leadsCount={leadsCount}
+        leadListId={leadListId}
+        campaignId={campaignId}
       />
     </>
   )

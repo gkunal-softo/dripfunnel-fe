@@ -7,7 +7,7 @@ import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
-import {campaignObject} from '../core/_models'
+import {campaignObject, newCampaignObject} from '../core/_models'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -17,6 +17,7 @@ export const AllCampaignList = () => {
   const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
+  const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
 
   const getCampaignsList = async () => {
     try {
@@ -46,8 +47,8 @@ export const AllCampaignList = () => {
         data: {success, errors, data},
       } = await createCampaigns(campaignName)
       if (success) {
-        setCampaignsData(data)
         setCampaignModalLoader(false)
+        setNewCampaign(data)
         toast.success(formatMessage({id: 'Campaign created successfully'}))
         setCampaignName('')
         navigate('create-flow')
@@ -93,7 +94,7 @@ export const AllCampaignList = () => {
                 type='search'
                 className='w-100 h-40px  border border-gray-300 rounded-end  ps-12 d-md-block d-none font-size-13 tabs-investordb form-label'
                 id='placeholder_text_color'
-                placeholder='Search Investors '
+                placeholder='Search Campaigns '
               />
             </div>
           </div>
