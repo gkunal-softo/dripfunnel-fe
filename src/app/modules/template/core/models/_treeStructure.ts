@@ -3,7 +3,7 @@ export interface workflowAction {
   name: string
   isBinary: boolean
   user: string
-  workFlowId: string
+  workflowId: string
 }
 export interface workflowSteps {
   workflowStepId: number | null
