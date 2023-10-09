@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useLinkedIn} from 'react-linkedin-login-oauth2'
 import {useGoogleLogin} from '@react-oauth/google'
@@ -6,14 +6,20 @@ import axios from 'axios'
 import {useNavigate} from 'react-router-dom'
 import {useAuth} from '../core/Auth'
 import {useIntl} from 'react-intl'
+import {useUtmValidator} from '../../../hooks/useUtmValidator'
 
 const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: string}) => {
+  const {handleUtmEvents, utmValues} = useUtmValidator()
   const navigate = useNavigate()
   const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [, setErrorsArray] = useState<string[]>()
+
+  useEffect(() => {
+    handleUtmEvents()
+  }, [])
 
   const googleLogin = useGoogleLogin({
     onSuccess: async (response) => {
@@ -25,6 +31,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         type: 'GOOGLE',
         token: response.access_token,
         referral: localStorageReferral,
+        ...utmValues,
       })
 
       if (success) {
@@ -55,6 +62,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         type: 'LINKEDIN',
         token: code,
         referral: localStorageReferral,
+        ...utmValues,
       })
       if (success) {
         setLoading(false)

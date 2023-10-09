@@ -10,7 +10,7 @@ import {useIntl} from 'react-intl'
 
 const HeaderUserMenu: FC = () => {
   const navigate = useNavigate()
-  const {currentUser, logout} = useAuth()
+  const {currentUser, logout, selected} = useAuth()
   const {formatMessage} = useIntl()
   const handleLogout = async () => {
     navigate('/auth/login')
@@ -36,7 +36,9 @@ const HeaderUserMenu: FC = () => {
           <div className='d-flex flex-column'>
             <div className='fw-bolder d-flex align-items-center fs-5'>
               {currentUser?.first_name} {currentUser?.first_name}
-              <span className='badge badge-light-success fw-bolder fs-8 px-2 py-1 ms-2'>Pro</span>
+              <span className='badge badge-light-success fw-bolder fs-8 px-2 py-1 ms-2'>
+                {selected}
+              </span>
             </div>
             <div className='fw-bold text-muted text-hover-primary fs-7 wrap'>
               {currentUser?.email}
@@ -45,11 +47,11 @@ const HeaderUserMenu: FC = () => {
         </div>
       </div>
 
-      <div className={clsx('app-navbar-item', itemClass)}>
+      {/* <div className={clsx('app-navbar-item', itemClass)}>
         <ThemeModeSwitcher toggleBtnClass={clsx('btn-active-light-primary btn-custom')} />
       </div>
 
-      <Languages />
+      <Languages /> */}
 
       <div className='menu-item px-5 my-1'>
         <Link to='/settings' className='menu-link px-5'>
