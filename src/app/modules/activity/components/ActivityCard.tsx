@@ -47,17 +47,17 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0 pt-3'>
-                          {formatMessage({id: ' Sent an InMail to '})}
+                          &nbsp; {formatMessage({id: 'Sent an InMail to'})}&nbsp;
                           <span className='text-info'>
                             <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          {formatMessage({id: ' in '})}
+                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
                           <span className='text-info'>
                             <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
-                          {formatMessage({id: ' campaign on '})}
+                          &nbsp; {formatMessage({id: 'campaign on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -66,7 +66,7 @@ export const ActivityCard = ({
                                 )}
                             {activity.updatedAt && getTimeZoneValue(activity.updatedAt?.toString())}
                           </span>
-                          {formatMessage({id: ' at '})}
+                          &nbsp; {formatMessage({id: 'at'})}&nbsp;
                           <span>
                             {getTimeValue(activity.updatedAt?.toString())
                               ? getTimeValue(activity.updatedAt?.toString())
@@ -103,17 +103,17 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0 pt-3'>
-                          {formatMessage({id: ' Sent a message to '})}
+                          &nbsp; {formatMessage({id: 'Sent a message to'})}&nbsp;
                           <span className='text-info'>
                             <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          {formatMessage({id: ' in '})}
+                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
                           <span className='text-info'>
                             <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
-                          {formatMessage({id: ' campaign on '})}
+                          &nbsp; {formatMessage({id: 'campaign on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -121,7 +121,7 @@ export const ActivityCard = ({
                                   DateTime.DATE_MED
                                 )}
                           </span>
-                          {formatMessage({id: ' at '})}
+                          &nbsp; {formatMessage({id: 'at'})}&nbsp;
                           <span>
                             {getTimeValue(activity.updatedAt?.toString())
                               ? getTimeValue(activity.updatedAt?.toString())
@@ -158,17 +158,17 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0 pt-3'>
-                          {formatMessage({id: ' Your profile has been endorsed by '})}
+                          &nbsp; {formatMessage({id: 'Your profile has been endorsed by'})}&nbsp;
                           <span className='text-info'>
                             <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          {formatMessage({id: ' in '})}
+                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
                           <span className='text-info'>
                             <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
-                          {formatMessage({id: ' campaign on '})}
+                          &nbsp; {formatMessage({id: 'campaign on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -176,7 +176,7 @@ export const ActivityCard = ({
                                   DateTime.DATE_MED
                                 )}
                           </span>
-                          {formatMessage({id: ' at '})}
+                          &nbsp; {formatMessage({id: 'at'})}&nbsp;
                           <span>
                             {getTimeValue(activity.updatedAt?.toString())
                               ? getTimeValue(activity.updatedAt?.toString())
@@ -213,17 +213,17 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0 pt-3'>
-                          {formatMessage({id: ' Liked a post of '})}
+                          &nbsp; {formatMessage({id: 'Liked a post of'})}&nbsp;
                           <span className='text-info'>
                             <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          {formatMessage({id: ' in '})}
+                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
                           <span className='text-info'>
                             <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
-                          {formatMessage({id: ' campaign on '})}
+                          &nbsp; {formatMessage({id: 'campaign on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -231,7 +231,7 @@ export const ActivityCard = ({
                                   DateTime.DATE_MED
                                 )}
                           </span>
-                          {formatMessage({id: ' at '})}
+                          &nbsp; {formatMessage({id: 'at'})}&nbsp;
                           <span>
                             {getTimeValue(activity.updatedAt?.toString())
                               ? getTimeValue(activity.updatedAt?.toString())
@@ -268,17 +268,17 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0 pt-3'>
-                          {formatMessage({id: ' follow '})}
+                          &nbsp; {formatMessage({id: 'follow'})}&nbsp;
                           <span className='text-info'>
                             <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          {formatMessage({id: ' in '})}
+                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
                           <span className='text-info'>
                             <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
-                          {formatMessage({id: ' campaign on '})}
+                          &nbsp; {formatMessage({id: 'campaign on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -286,7 +286,7 @@ export const ActivityCard = ({
                                   DateTime.DATE_MED
                                 )}
                           </span>
-                          {formatMessage({id: ' at '})}
+                          &nbsp; {formatMessage({id: 'at'})}&nbsp;
                           <span>
                             {getTimeValue(activity.updatedAt?.toString())
                               ? getTimeValue(activity.updatedAt?.toString())
@@ -323,17 +323,17 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0 pt-3'>
-                          {formatMessage({id: ' Connection request was sent to '})}
+                          &nbsp; {formatMessage({id: 'Connection request was sent to'})}&nbsp;
                           <span className='text-info'>
                             <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          {formatMessage({id: ' in '})}
+                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
                           <span className='text-info'>
                             <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
-                          {formatMessage({id: ' campaign on '})}
+                          &nbsp; {formatMessage({id: 'campaign on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -341,7 +341,7 @@ export const ActivityCard = ({
                                   DateTime.DATE_MED
                                 )}
                           </span>
-                          {formatMessage({id: ' at '})}
+                          &nbsp; {formatMessage({id: 'at'})}&nbsp;
                           <span>
                             {getTimeValue(activity.updatedAt?.toString())
                               ? getTimeValue(activity.updatedAt?.toString())
@@ -378,17 +378,17 @@ export const ActivityCard = ({
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
                         <p className='fs-6 fw-semibold m-0 pt-3'>
-                          {formatMessage({id: ' Email request sent to '})}
+                          &nbsp; {formatMessage({id: 'Email request sent to'})}&nbsp;
                           <span className='text-info'>
                             <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          {formatMessage({id: ' in '})}
+                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
                           <span className='text-info'>
                             <a href={`/campaigns`}>{activity?.campaign?.name}</a>
                           </span>{' '}
-                          {formatMessage({id: ' campaign on '})}
+                          &nbsp; {formatMessage({id: 'campaign on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -396,7 +396,7 @@ export const ActivityCard = ({
                                   DateTime.DATE_MED
                                 )}
                           </span>
-                          {formatMessage({id: ' at '})}
+                          &nbsp; {formatMessage({id: 'at'})}&nbsp;
                           <span>
                             {getTimeValue(activity.updatedAt?.toString())
                               ? getTimeValue(activity.updatedAt?.toString())
