@@ -12,19 +12,31 @@ export const useUtmValidator = () => {
 
     if (utm_source != '' || utm_medium != '' || utm_campaign != '') {
       let data = {
-        utm_source: JSON.parse(utm_source),
-        utm_medium: JSON.parse(utm_medium),
-        utm_campaign: JSON.parse(utm_campaign),
+        utm_source,
+        utm_medium,
+        utm_campaign,
       }
 
-      if (data.utm_source.firstTouch === null && data.utm_source.lastTouch === null) {
+      if (
+        data.utm_source &&
+        data.utm_source.firstTouch === null &&
+        data.utm_source.lastTouch === null
+      ) {
         delete data.utm_source
       }
-      if (data.utm_medium.firstTouch === null && data.utm_medium.lastTouch === null) {
+      if (
+        data.utm_medium &&
+        data.utm_medium.firstTouch === null &&
+        data.utm_medium.lastTouch === null
+      ) {
         delete data.utm_medium
       }
 
-      if (data.utm_campaign.firstTouch === null && data.utm_campaign.lastTouch === null) {
+      if (
+        data.utm_campaign &&
+        data.utm_campaign.firstTouch === null &&
+        data.utm_campaign.lastTouch === null
+      ) {
         delete data.utm_campaign
       }
 
