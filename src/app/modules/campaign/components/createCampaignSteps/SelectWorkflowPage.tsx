@@ -2,29 +2,13 @@ import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {WorkflowCards} from './WorkflowCards'
 import {getAllWorkflow} from '../../core/_requests'
+import {workflowAction} from '../../../template/core/models/_treeStructure'
 export const SelectWorkflowPage = ({
   setSaveBtnWorkflow,
 }: {
   setSaveBtnWorkflow: Dispatch<SetStateAction<boolean>>
 }) => {
-  const cardData = [
-    {
-      id: '0',
-      cardName: 'Template 1',
-    },
-    {
-      id: '1',
-      cardName: 'Template 2',
-    },
-    {
-      id: '2',
-      cardName: 'Template 3',
-    },
-    {
-      id: '3',
-      cardName: 'Template 4',
-    },
-  ]
+  const [workFlowData, setWorkFlowData] = useState<workflowAction[]>([])
 
   // useStates
   const [selectedCardId, setSelectedCardId] = useState<string>('')
@@ -38,7 +22,9 @@ export const SelectWorkflowPage = ({
       const {
         data: {data: data, success},
       } = await getAllWorkflow()
-      console.log(data, ' data')
+      if (success) {
+        setWorkFlowData(data)
+      }
     } catch (error: any) {
       console.log(error)
     }
@@ -50,16 +36,21 @@ export const SelectWorkflowPage = ({
 
   return (
     <>
-      <div className='gap-2'>
+      <div className='gap-2 w-100'>
         <div className='row g-6 g-xl-9 p-5'>
-          {cardData.map((item) => (
+          {workFlowData.map((item) => (
             <div className='col-md-5 col-xl-3 '>
-              <button className='btn p-0 m-0' onClick={() => selectWorkFlow(item.id)} key={item.id}>
+              <button
+                className='btn p-0 m-0'
+                onClick={() => selectWorkFlow(item.workFlowId)}
+                key={item.workFlowId}
+              >
                 <WorkflowCards
-                  name={item.cardName}
+                  name={item.name}
+                  user={item.user}
                   img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
                   selectedCardId={selectedCardId}
-                  cardId={item.id}
+                  cardId={item.workFlowId}
                 />
               </button>
             </div>

@@ -5,11 +5,13 @@ import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 
 export const WorkflowCards = ({
   name,
+  user,
   img,
   selectedCardId,
   cardId,
 }: {
   name: string
+  user: string
   img: string
   selectedCardId: string
   cardId: string
@@ -20,7 +22,7 @@ export const WorkflowCards = ({
       <div className='workflow-Card-Wrapper mt-5'>
         <div className={`${selectedCardId === cardId ? 'selected-card-workflow' : ''} card`}>
           <p className='edit-icon text-white p-2 rounded card-top-text'>
-            {formatMessage({id: 'DripFunnel'})}
+            {user ? user : formatMessage({id: 'DripFunnel'})}
           </p>
           <img src={img} className='img-fluid' alt='Card' />
           <div className='workflow-card-body'>
