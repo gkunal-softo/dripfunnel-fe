@@ -9,17 +9,19 @@ import {useEffect} from 'react'
 import {toast} from 'react-toastify'
 import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
 import {workflow} from '../core/models/_workflowCard'
-import { useNavigate } from 'react-router-dom'
+import {useNavigate} from 'react-router-dom'
+import Tabs, {Tab} from 'react-best-tabs'
 
 export function Template() {
   const {formatMessage} = useIntl()
-const navigate = useNavigate()
+  const navigate = useNavigate()
   // useStates
   const [workflowData, setWorkflowData] = useState<workflow[]>([])
   const [openCreateWorkflowModal, setOpenCreateWorkflowModal] = useState<boolean>(false)
   const [workflowName, setWorkflowName] = useState<string>('')
   const [workflowNameErr, setWorkflowNameErr] = useState<boolean>(false)
   const [creatingWorkflow, setCreatingWorkflow] = useState<boolean>(false)
+  const [key, setKey] = useState(1)
 
   const getAllWorkflowsData = async () => {
     try {
@@ -47,7 +49,7 @@ const navigate = useNavigate()
     try {
       setCreatingWorkflow(true)
       const {
-        data: {data,success, errors},
+        data: {data, success, errors},
       } = await addNewWorkflow(name)
       if (success) {
         setOpenCreateWorkflowModal(false)
@@ -68,54 +70,94 @@ const navigate = useNavigate()
   useEffect(() => {
     getAllWorkflowsData()
   }, [])
+  const workflowsWithUserId = workflowData.filter((cardData) => cardData.user !== null)
+  const workflowsWithoutUserId = workflowData.filter((cardData) => cardData.user === null)
 
   return (
     <>
       <div className='d-flex justify-content-between'>
         <div>
-          <PageTitle
-            // breadcrumbs={<></>}
-            description={formatMessage({id: 'Workflow'})}
-          >
+          <PageTitle description={formatMessage({id: 'Workflow'})}>
             {formatMessage({id: 'Workflow'})}
           </PageTitle>
         </div>
-        <button
-          onClick={() => setOpenCreateWorkflowModal(true)}
-          className='mt-n7 border border-primary btn btn-primary height-36 d-flex align-items-center font-size-13'
-        >
-          {formatMessage({id: 'Add Workflow'})}
-        </button>
       </div>
-      <div className='gap-3'>
-        <div className='row g-6 g-xl-9 p-5'>
-          {workflowData?.map((cardData: workflow) => (
-            <TemplateCard
-              btnText={cardData?.name}
-              thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
-              lastEditedDate={cardData?.updatedAt}
-              creationDate={cardData?.createdAt}
-              workflowId={cardData?.workflowId}
-              userfirstName={cardData?.user?.firstName}
-              userLastName={cardData?.user?.lastName}
-              userId={cardData?.user?.userId}
-              teamId={cardData?.teamId}
-              firstStepId={cardData?.firstStepId}
-              getAllWorkflowsData={getAllWorkflowsData}
-            />
-          ))}
-        </div>
-      </div>
-      <AddNewWorkflowModal
-        openCreateWorkflowModal={openCreateWorkflowModal}
-        setOpenCreateWorkflowModal={setOpenCreateWorkflowModal}
-        workflowName={workflowName}
-        setWorkflowName={setWorkflowName}
-        handleAddNewWorkflow={handleAddNewWorkflow}
-        workflowNameErr={workflowNameErr}
-        setWorkflowNameErr={setWorkflowNameErr}
-        creatingWorkflow={creatingWorkflow}
-      />
+
+      <Tabs
+        activeTab={1}
+        className='font-size-13'
+        ulClassName='text-muted  dark-border setting-tabs'
+        activityClassName='bg-primary'
+        onClick={(event, tab) => setKey(tab)}
+      >
+        {
+          <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3 mt-2`} key={key}>
+            <div>
+              <div className='gap-3'>
+                <div className='row g-6 g-xl-9 p-5'>
+                  {workflowsWithoutUserId?.map((cardData: workflow) => (
+                    <TemplateCard
+                      btnText={cardData?.name}
+                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
+                      lastEditedDate={cardData?.updatedAt}
+                      creationDate={cardData?.createdAt}
+                      workflowId={cardData?.workflowId}
+                      userfirstName={cardData?.user?.firstName}
+                      userLastName={cardData?.user?.lastName}
+                      userId={cardData?.user?.userId}
+                      teamId={cardData?.teamId}
+                      firstStepId={cardData?.firstStepId}
+                      getAllWorkflowsData={getAllWorkflowsData}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Tab>
+        }
+        <Tab title={formatMessage({id: 'User Templates'})} className={`mr-3 mt-2`}>
+          <div className='d-flex justify-content-between'>
+            <div></div>
+            <button
+              onClick={() => setOpenCreateWorkflowModal(true)}
+              className='mt-5 border border-primary btn btn-primary height-36 d-flex align-items-center font-size-13'
+            >
+              {formatMessage({id: 'Add Workflow'})}
+            </button>
+          </div>
+          <div>
+            <div className='gap-3'>
+              <div className='row g-6 g-xl-9 p-5'>
+                {workflowsWithUserId?.map((cardData: workflow) => (
+                  <TemplateCard
+                    btnText={cardData?.name}
+                    thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
+                    lastEditedDate={cardData?.updatedAt}
+                    creationDate={cardData?.createdAt}
+                    workflowId={cardData?.workflowId}
+                    userfirstName={cardData?.user?.firstName}
+                    userLastName={cardData?.user?.lastName}
+                    userId={cardData?.user?.userId}
+                    teamId={cardData?.teamId}
+                    firstStepId={cardData?.firstStepId}
+                    getAllWorkflowsData={getAllWorkflowsData}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+          <AddNewWorkflowModal
+            openCreateWorkflowModal={openCreateWorkflowModal}
+            setOpenCreateWorkflowModal={setOpenCreateWorkflowModal}
+            workflowName={workflowName}
+            setWorkflowName={setWorkflowName}
+            handleAddNewWorkflow={handleAddNewWorkflow}
+            workflowNameErr={workflowNameErr}
+            setWorkflowNameErr={setWorkflowNameErr}
+            creatingWorkflow={creatingWorkflow}
+          />
+        </Tab>
+      </Tabs>
     </>
   )
 }
