@@ -133,27 +133,23 @@ export function Login() {
               <Form className='form w-100 px-3' id='kt_login_signin_form'>
                 {/* begin::Heading */}
                 <div className='text-center mb-10'>
-                  <h1 className='text-dark fw-bolder mb-3'>
-                    {formatMessage({id: 'Sign In to DripFunnel'})}
+                  <h1 className='text-black fw-bolder mb-29px'>
+                    {formatMessage({id: 'Sign in to DripFunnel'})}
                   </h1>
-                  <div className='text-gray-500 text-center fw-bold fs-4'>
-                    {formatMessage({id: 'New Here?'})}{' '}
-                    <Link to='/auth/registration/' className='link-primary fw-bold fs-4'>
-                      {formatMessage({id: 'Create an Account'})}
-                    </Link>
-                  </div>
+                  <SocialLoginButtons />
                 </div>
                 {/* begin::Heading */}
-
+                <div className='text-center mb-7 fw-bold font-size-14 text-black'>
+                  {formatMessage({id: 'OR'})}
+                </div>
                 {errorsArray?.map((error: string) => <CustomToast status={error} />)}
-
                 {/* begin::Form group */}
                 <TextInput
                   isDisabled={emailDisabled}
                   fieldName={'email'}
                   formik={formik}
                   fieldType={'text'}
-                  placeholder={''}
+                  placeholder={'Enter Email'}
                   label={formatMessage({id: 'Email'})}
                   toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LOGIN.EMAIL'})}
                   isStarRequired={true}
@@ -166,41 +162,31 @@ export function Login() {
                   formik={formik}
                   fieldType={'text'}
                   isPassword={true}
-                  placeholder={''}
+                  placeholder={'Password'}
                   isForgetPassword={true}
                   label={formatMessage({id: 'Password'})}
                   toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LOGIN.PASSWORD'})}
                   isStarRequired={true}
                 />
-                {/* end::Form group */}
-
-                {/* begin::Wrapper */}
-
-                {/* end::Wrapper */}
-
-                {/* begin::Action */}
-                <CustomButton
-                  isSubmitting={formik.isSubmitting}
-                  isValid={formik.isValid}
-                  buttonText={formatMessage({id: 'Continue'})}
-                  loading={loading}
-                  height={54}
-                />
-                {/* end::Action */}
-
-                {/* begin::Login options */}
-                <div className=' mb-9'>
-                  {/* begin::Separator */}
-                  <div className='separator separator-content my-14'>
-                    <span className='  fw-semibold fs-6 text-uppercase'>
-                      {formatMessage({id: 'Or'})}
-                    </span>
+                <div className='d-flex align-items-center justify-content-between'>
+                  <div className='text-center fw-bold font-size-14 text-black'>
+                    {formatMessage({id: "Don't have an account yet?"})}{' '}
+                    <Link to='/auth/registration/' className='link-primary'>
+                      {formatMessage({id: 'Sign Up'})}
+                    </Link>
                   </div>
-                  {/* end::Separator */}
+                  <CustomButton
+                    isSubmitting={formik.isSubmitting}
+                    isValid={formik.isValid}
+                    buttonText={formatMessage({id: 'Sign In'})}
+                    loading={loading}
+                    width={2}
+                    widthLoading={2}
+                    height={48}
+                    marginButtom={'m-0'}
+                  />
                 </div>
-                {/* end::Login options */}
               </Form>
-              <SocialLoginButtons />
             </>
           )
         }}

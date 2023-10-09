@@ -64,19 +64,15 @@ export function ForgotPassword() {
           className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework'
           id='kt_login_password_reset_form'
         >
-          <div className='text-center d-md-flex justify-content-md-start align-items-md-center mb-8 fs-5 '>
-            <Link to='/auth/login' className=' link-primary'>
-              <i className='fa fa-arrow-left '></i>
-              <span className='ms-2'>{formatMessage({id: 'Back to Login'})}</span>
-            </Link>
-          </div>
-          <div className='text-center mb-10'>
+          <div className='mb-24px'>
             {/* begin::Title */}
-            <h1 className='text-dark fw-bolder mb-3'>{formatMessage({id: 'Forgot Password'})}</h1>
+            <h1 className='text-center text-black fw-bolder mb-17px font-size-24'>
+              {formatMessage({id: 'Forgot Password?'})}
+            </h1>
             {/* end::Title */}
 
             {/* begin::Link */}
-            <div className='text-gray-500 fw-semibold fs-6'>
+            <div className='fw-bold font-size-14 text-black'>
               {formatMessage({
                 id: 'Enter the email that you used when register to recover your password. You will receive a password reset link.',
               })}
@@ -92,19 +88,29 @@ export function ForgotPassword() {
             fieldType={'email'}
             fieldName={'email'}
             formik={formik}
-            placeholder={''}
+            placeholder={'Enter email'}
             label={formatMessage({id: 'Email'})}
             toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.FORGOT_PASSWORD.EMAIL'})}
             isStarRequired={true}
           />
 
           {/* begin::Form group */}
-          <CustomButton
-            isSubmitting={formik.isSubmitting}
-            isValid={formik.isValid}
-            buttonText={formatMessage({id: 'Send Reset Link'})}
-            loading={loading}
-          />
+
+          <div className='d-flex justify-content-between align-items-center'>
+            <div className='text-center fw-bold font-size-14'>
+              <Link to='/auth/login' className=' link-primary'>
+                {formatMessage({id: 'Back to Login'})}
+              </Link>
+            </div>
+            <CustomButton
+              isSubmitting={formik.isSubmitting}
+              isValid={formik.isValid}
+              buttonText={formatMessage({id: 'Submit'})}
+              loading={loading}
+              height={48}
+              marginButtom={'mb-0'}
+            />
+          </div>
           {/* end::Form group */}
         </Form>
       )}
