@@ -14,10 +14,12 @@ const TreeStructure = ({
   node,
   workflowId,
   getSingleWorkflowData,
+  userId,
 }: {
   node: workflowSteps
   workflowId: number
   getSingleWorkflowData: (value: number) => void
+  userId: number
 }) => {
   if (!node) {
     return null
@@ -39,17 +41,20 @@ const TreeStructure = ({
               width='18px'
               height='18px'
               src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
+              alt='preview'
             />
             {node?.workflowAction?.name}
             <div className='card-option-wrapper'>
               <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
                 <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
                   {' '}
-                  <img
-                    className='me-1 cursor-pointer'
-                    src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
-                    alt=''
-                  ></img>
+                  {userId && (
+                    <img
+                      className='me-1 cursor-pointer'
+                      src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
+                      alt='kebab-menu'
+                    ></img>
+                  )}
                 </div>{' '}
                 <TreeNodeDropdown
                   isOpenTreeNode={isOpenTreeNode}
@@ -129,11 +134,13 @@ const TreeStructure = ({
                   node={node.negativeStep}
                   workflowId={workflowId}
                   getSingleWorkflowData={getSingleWorkflowData}
+                  userId={userId}
                 />
                 <TreeStructure
                   node={node.positiveStep}
                   workflowId={workflowId}
                   getSingleWorkflowData={getSingleWorkflowData}
+                  userId={userId}
                 />
               </div>
             )}
@@ -143,6 +150,7 @@ const TreeStructure = ({
                   node={node.negativeStep}
                   workflowId={workflowId}
                   getSingleWorkflowData={getSingleWorkflowData}
+                  userId={userId}
                 />
                 <div className='node-end-add d-flex justify-content-center'>
                   <div className='card-option-wrapper'>
@@ -198,6 +206,7 @@ const TreeStructure = ({
                     node={node.positiveStep}
                     workflowId={workflowId}
                     getSingleWorkflowData={getSingleWorkflowData}
+                    userId={userId}
                   />
                 </div>
               ))}
@@ -235,6 +244,7 @@ const TreeStructure = ({
                   node={node.positiveStep}
                   workflowId={workflowId}
                   getSingleWorkflowData={getSingleWorkflowData}
+                  userId={userId}
                 />
               </div>
             )}
@@ -248,10 +258,12 @@ const BinaryTree = ({
   tree,
   workflowId,
   getSingleWorkflowData,
+  userId,
 }: {
   tree: workflowSteps
   workflowId: number
   getSingleWorkflowData: (value: number) => void
+  userId: number
 }) => {
   return (
     <div className='binary-tree'>
@@ -259,6 +271,7 @@ const BinaryTree = ({
         node={tree}
         workflowId={workflowId}
         getSingleWorkflowData={getSingleWorkflowData}
+        userId={userId}
       />
     </div>
   )
@@ -301,6 +314,7 @@ const TreeDiagram = () => {
           tree={singleWorkflowData?.workflowSteps}
           workflowId={parseInt(workflowId)}
           getSingleWorkflowData={getSingleWorkflowData}
+          userId={singleWorkflowData?.userId}
         />
       ) : (
         <div className='add-step-container card-option-wrapper'>

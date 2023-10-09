@@ -83,13 +83,15 @@ export function TemplateCard({
               {!userId && formatMessage({id: 'DripFunnel'})}
             </p>
             <div onClick={() => setOpenDeleteModal(true)}>
-              <img
-                className='delete-icon cursor-pointer'
-                src={toAbsoluteUrl('/media/icons/investor-updates/deleteRed.svg')}
-                alt='delete'
-                height='20px'
-                width='20px'
-              />
+              {userId && teamId && (
+                <img
+                  className='delete-icon cursor-pointer'
+                  src={toAbsoluteUrl('/media/icons/investor-updates/deleteRed.svg')}
+                  alt='delete'
+                  height='20px'
+                  width='20px'
+                />
+              )}
             </div>
             <img src={thumbnailImg} className='img-fluid' alt='Card' />
             <div className='template-card-body'>

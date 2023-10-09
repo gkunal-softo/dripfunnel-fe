@@ -11,6 +11,7 @@ export function RangeSlider({
   userActivityLimitId,
   initialRange,
   setInitialRange,
+  fullLimit,
 }: {
   initialValue: number[]
   difference: number
@@ -19,6 +20,7 @@ export function RangeSlider({
   userActivityLimitId: number
   initialRange: number | undefined
   setInitialRange: React.Dispatch<React.SetStateAction<number | undefined>>
+  fullLimit: number
 }) {
   const [value, setValue] = useState<number[]>(initialValue)
   const [initialApiCall, setInitialApiCall] = useState<boolean>(false)
@@ -97,7 +99,7 @@ export function RangeSlider({
         )}
         pearling={true}
         min={1}
-        max={75}
+        max={fullLimit}
         value={value}
         onAfterChange={handleSliderChange}
         minDistance={difference}
@@ -107,8 +109,14 @@ export function RangeSlider({
         <div
           className='custom-slider-fill'
           style={{
-            width: `${((value[1] - value[0]) / (75 - 0)) * 100}%`,
-            left: `${((value[0] - 0) / (75 - 0)) * 100}%`,
+            width: `${((value[1] - value[0]) / (fullLimit - 0)) * 100}%`,
+            left: `${((value[0] - 1) / (fullLimit - 0)) * 100}%`,
+          }}
+        ></div>
+        <div
+          className='custom-slider-limit'
+          style={{
+            width: `${((perDayLimit - 1) / fullLimit - 0) * 100}%`,
           }}
         ></div>
       </div>

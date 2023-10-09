@@ -1,8 +1,11 @@
-import {FaEye} from 'react-icons/fa'
-import {FaUser} from 'react-icons/fa'
 import {Activity} from '../core/models/Activity'
 import {useIntl} from 'react-intl'
 import {RequestLimits} from '../core/_constant'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {useDateFormat} from '../../../hooks/useDateFormat'
+import {DateTime} from 'luxon'
+import {useTimeFormat} from '../../../hooks/useTimeFormat'
+import {useTimeZone} from '../../../hooks/useTimeZone'
 
 export const ActivityCard = ({
   activity,
@@ -14,6 +17,10 @@ export const ActivityCard = ({
   length: number
 }) => {
   const {formatMessage} = useIntl()
+  const {getDateValue} = useDateFormat()
+  const {getTimeValue} = useTimeFormat()
+  const {getTimeZoneValue} = useTimeZone()
+
   return (
     <>
       {(() => {
@@ -22,10 +29,10 @@ export const ActivityCard = ({
             return (
               <div className=' w-100 d-md-flex justify-content-md-center d-flex justify-content-start '>
                 <div className='d-flex align-items-center me-2 position-relative'>
-                  <FaUser
-                    size={10}
-                    color='blue'
-                    className='w-25px h-25px w-md-40px h-md-25px z-index-1'
+                  <img
+                    src={toAbsoluteUrl('/media/icons/activity/inmail.svg')}
+                    alt='inmail'
+                    className='p-3 z-index-1  bg-white'
                   />
                   <div
                     className={`timeline-line ${
@@ -39,12 +46,32 @@ export const ActivityCard = ({
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        <p className='fs-6 fw-semibold m-0'>
-                          {formatMessage({id: ' Viewed profile of '})}
-                          <span className='text-info'>{activity?.lead.firstName}</span>{' '}
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
+                          {formatMessage({id: ' Sent an InMail to '})}
+                          <span className='text-info'>
+                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead.firstName}
+                            </a>
+                          </span>{' '}
                           {formatMessage({id: ' in '})}
-                          <span className='text-info'>{activity?.campaign.name}</span>{' '}
-                          {formatMessage({id: ' campaign'})}
+                          <span className='text-info'>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                          </span>{' '}
+                          {formatMessage({id: ' campaign on '})}
+                          <span>
+                            {getDateValue(activity.updatedAt?.toString())
+                              ? getDateValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
+                            {activity.updatedAt && getTimeZoneValue(activity.updatedAt?.toString())}
+                          </span>
+                          {formatMessage({id: ' at '})}
+                          <span>
+                            {getTimeValue(activity.updatedAt?.toString())
+                              ? getTimeValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -56,11 +83,12 @@ export const ActivityCard = ({
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
-                  <FaEye
-                    size={10}
-                    color='blue'
-                    className='w-25px h-25px w-md-40px h-md-25px z-index-1'
+                  <img
+                    src={toAbsoluteUrl('/media/icons/activity/message.svg')}
+                    alt='inmail'
+                    className='p-3 z-index-1 bg-white'
                   />
+
                   <div
                     className={`timeline-line ${
                       length - 1 === index && length !== 1 ? 'timeline-update-last' : ' '
@@ -70,16 +98,35 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        <p className='fs-6 fw-semibold m-0'>
-                          {formatMessage({id: ' Viewed profile of '})}
-                          <span className='text-info'>{activity?.lead.firstName}</span>{' '}
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
+                          {formatMessage({id: ' Sent a message to '})}
+                          <span className='text-info'>
+                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead.firstName}
+                            </a>
+                          </span>{' '}
                           {formatMessage({id: ' in '})}
-                          <span className='text-info'>{activity?.campaign.name}</span>{' '}
-                          {formatMessage({id: ' campaign'})}
+                          <span className='text-info'>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                          </span>{' '}
+                          {formatMessage({id: ' campaign on '})}
+                          <span>
+                            {getDateValue(activity.updatedAt?.toString())
+                              ? getDateValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
+                          </span>
+                          {formatMessage({id: ' at '})}
+                          <span>
+                            {getTimeValue(activity.updatedAt?.toString())
+                              ? getTimeValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -91,11 +138,12 @@ export const ActivityCard = ({
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
-                  <FaEye
-                    size={10}
-                    color='blue'
-                    className='w-25px h-25px w-md-40px h-md-25px z-index-1'
+                  <img
+                    src={toAbsoluteUrl('/media/icons/activity/endorsement.svg')}
+                    alt='inmail'
+                    className='p-3 z-index-1 bg-white'
                   />
+
                   <div
                     className={`timeline-line ${
                       length - 1 === index && length !== 1 ? 'timeline-update-last' : ' '
@@ -105,16 +153,35 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
-                  <div className='card-body  p-0'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
+                  <div className='card-body p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        <p className='fs-6 fw-semibold m-0'>
-                          {formatMessage({id: ' Viewed profile of '})}
-                          <span className='text-info'>{activity?.lead.firstName}</span>{' '}
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
+                          {formatMessage({id: ' Your profile has been endorsed by '})}
+                          <span className='text-info'>
+                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead.firstName}
+                            </a>
+                          </span>{' '}
                           {formatMessage({id: ' in '})}
-                          <span className='text-info'>{activity?.campaign.name}</span>{' '}
-                          {formatMessage({id: ' campaign'})}
+                          <span className='text-info'>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                          </span>{' '}
+                          {formatMessage({id: ' campaign on '})}
+                          <span>
+                            {getDateValue(activity.updatedAt?.toString())
+                              ? getDateValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
+                          </span>
+                          {formatMessage({id: ' at '})}
+                          <span>
+                            {getTimeValue(activity.updatedAt?.toString())
+                              ? getTimeValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -126,11 +193,12 @@ export const ActivityCard = ({
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
-                  <FaEye
-                    size={10}
-                    color='blue'
-                    className='w-25px h-25px w-md-40px h-md-25px z-index-1'
+                  <img
+                    src={toAbsoluteUrl('/media/icons/activity/like.svg')}
+                    alt='inmail'
+                    className='p-3 z-index-1 bg-white'
                   />
+
                   <div
                     className={`timeline-line ${
                       length - 1 === index && length !== 1 ? 'timeline-update-last' : ' '
@@ -140,16 +208,35 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        <p className='fs-6 fw-semibold m-0'>
-                          {formatMessage({id: ' Viewed profile of '})}
-                          <span className='text-info'>{activity?.lead.firstName}</span>{' '}
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
+                          {formatMessage({id: ' Liked a post of '})}
+                          <span className='text-info'>
+                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead.firstName}
+                            </a>
+                          </span>{' '}
                           {formatMessage({id: ' in '})}
-                          <span className='text-info'>{activity?.campaign.name}</span>{' '}
-                          {formatMessage({id: ' campaign'})}
+                          <span className='text-info'>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                          </span>{' '}
+                          {formatMessage({id: ' campaign on '})}
+                          <span>
+                            {getDateValue(activity.updatedAt?.toString())
+                              ? getDateValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
+                          </span>
+                          {formatMessage({id: ' at '})}
+                          <span>
+                            {getTimeValue(activity.updatedAt?.toString())
+                              ? getTimeValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -161,11 +248,12 @@ export const ActivityCard = ({
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
-                  <FaEye
-                    size={10}
-                    color='blue'
-                    className='w-25px h-25px w-md-40px h-md-25px z-index-1'
+                  <img
+                    src={toAbsoluteUrl('/media/icons/activity/follow.svg')}
+                    alt='inmail'
+                    className='p-3 z-index-1 bg-white'
                   />
+
                   <div
                     className={`timeline-line ${
                       length - 1 === index && length !== 1 ? 'timeline-update-last' : ' '
@@ -175,16 +263,35 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        <p className='fs-6 fw-semibold m-0'>
-                          {formatMessage({id: ' Viewed profile of '})}
-                          <span className='text-info'>{activity?.lead.firstName}</span>{' '}
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
+                          {formatMessage({id: ' follow '})}
+                          <span className='text-info'>
+                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead.firstName}
+                            </a>
+                          </span>{' '}
                           {formatMessage({id: ' in '})}
-                          <span className='text-info'>{activity?.campaign.name}</span>{' '}
-                          {formatMessage({id: ' campaign'})}
+                          <span className='text-info'>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                          </span>{' '}
+                          {formatMessage({id: ' campaign on '})}
+                          <span>
+                            {getDateValue(activity.updatedAt?.toString())
+                              ? getDateValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
+                          </span>
+                          {formatMessage({id: ' at '})}
+                          <span>
+                            {getTimeValue(activity.updatedAt?.toString())
+                              ? getTimeValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -195,12 +302,13 @@ export const ActivityCard = ({
           case RequestLimits.REQUEST:
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
-                <div className='d-flex align-items-center me-2 position-relative'>
-                  <FaEye
-                    size={10}
-                    color='blue'
-                    className='w-25px h-25px w-md-40px h-md-25px z-index-1'
+                <div className='d-flex align-items-center me-1 position-relative'>
+                  <img
+                    src={toAbsoluteUrl('/media/icons/activity/request.svg')}
+                    alt='inmail'
+                    className='p-3 z-index-1 bg-white'
                   />
+
                   <div
                     className={`timeline-line ${
                       length - 1 === index && length !== 1 ? 'timeline-update-last' : ' '
@@ -210,16 +318,35 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        <p className='fs-6 fw-semibold m-0'>
-                          {formatMessage({id: ' Viewed profile of '})}
-                          <span className='text-info'>{activity?.lead.firstName}</span>{' '}
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
+                          {formatMessage({id: ' Connection request was sent to '})}
+                          <span className='text-info'>
+                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead.firstName}
+                            </a>
+                          </span>{' '}
                           {formatMessage({id: ' in '})}
-                          <span className='text-info'>{activity?.campaign.name}</span>{' '}
-                          {formatMessage({id: ' campaign'})}
+                          <span className='text-info'>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                          </span>{' '}
+                          {formatMessage({id: ' campaign on '})}
+                          <span>
+                            {getDateValue(activity.updatedAt?.toString())
+                              ? getDateValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
+                          </span>
+                          {formatMessage({id: ' at '})}
+                          <span>
+                            {getTimeValue(activity.updatedAt?.toString())
+                              ? getTimeValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                          </span>
                         </p>
                       </div>
                     </div>
@@ -231,11 +358,12 @@ export const ActivityCard = ({
             return (
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
-                  <FaEye
-                    size={10}
-                    color='blue'
-                    className='w-25px h-25px w-md-40px h-md-25px z-index-1'
+                  <img
+                    src={toAbsoluteUrl('/media/icons/activity/email_request.svg')}
+                    alt='inmail'
+                    className='p-3 z-index-1 bg-white'
                   />
+
                   <div
                     className={`timeline-line ${
                       length - 1 === index && length !== 1 ? 'timeline-update-last' : ' '
@@ -245,16 +373,35 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4'>
+                <div className='card recent-activity py-md-4 mb-4 mt-2'>
                   <div className='card-body  p-0'>
                     <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
-                        <p className='fs-6 fw-semibold m-0'>
-                          {formatMessage({id: ' Viewed profile of '})}
-                          <span className='text-info'>{activity?.lead.firstName}</span>{' '}
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
+                          {formatMessage({id: ' Email request sent to '})}
+                          <span className='text-info'>
+                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead.firstName}
+                            </a>
+                          </span>{' '}
                           {formatMessage({id: ' in '})}
-                          <span className='text-info'>{activity?.campaign.name}</span>{' '}
-                          {formatMessage({id: ' campaign'})}
+                          <span className='text-info'>
+                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                          </span>{' '}
+                          {formatMessage({id: ' campaign on '})}
+                          <span>
+                            {getDateValue(activity.updatedAt?.toString())
+                              ? getDateValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                                  DateTime.DATE_MED
+                                )}
+                          </span>
+                          {formatMessage({id: ' at '})}
+                          <span>
+                            {getTimeValue(activity.updatedAt?.toString())
+                              ? getTimeValue(activity.updatedAt?.toString())
+                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                          </span>
                         </p>
                       </div>
                     </div>
