@@ -163,7 +163,15 @@ const LeadTable = ({
                             <td>
                               <div className='d-flex align-items-center'>
                                 <div className='symbol symbol-45px me-5'>
-                                  <img src={item?.linkedInProfileImageUrl} alt='No Image' />
+                                  <img
+                                    src={
+                                      item.linkedInProfileImageUrl &&
+                                      item.linkedInProfileImageUrl.startsWith('https')
+                                        ? item.linkedInProfileImageUrl
+                                        : toAbsoluteUrl('/media/icons/duotune/general/user1.svg')
+                                    }
+                                    alt='No Image'
+                                  />
                                 </div>
                                 <div className='d-flex justify-content-start flex-column'>
                                   <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
@@ -183,7 +191,9 @@ const LeadTable = ({
                                 {item?.currentCompany}
                               </a>
                               <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
-                                {item?.currentTitle}
+                                {item?.currentTitle && item?.currentTitle.length > 25
+                                  ? `${item.currentTitle.substring(0, 25)}...`
+                                  : item?.currentTitle}
                               </span>
                             </td>
                             <td className=''>
