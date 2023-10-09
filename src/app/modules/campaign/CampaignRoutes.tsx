@@ -7,7 +7,7 @@ const CampaignRoutes = () => {
   return (
     <Routes>
       <Route index element={<AllCampaignList />} />
-      <Route path='create-flow' element={<CreateCampaignFlowPage />} />
+      <Route path='create-flow/:campaignId' element={<CreateCampaignFlowPage />} />
       <Route path='single-campaign' element={<CampaignAnalyticsSection />} />
     </Routes>
   )

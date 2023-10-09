@@ -4,7 +4,13 @@ import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
 import {FileUpload} from '../../../widgets/components/FileUpload'
 
-export const CampaignModalTab = () => {
+export const CampaignModalTab = ({
+  linkedInURL,
+  setLinkedInURL,
+}: {
+  linkedInURL: string
+  setLinkedInURL: (value: string) => void
+}) => {
   const {formatMessage} = useIntl()
   // useStates
   const [key, setKey] = useState(1)
@@ -42,7 +48,8 @@ export const CampaignModalTab = () => {
                     type='text'
                     className='custom-url-box'
                     placeholder='Enter search url...'
-                    required
+                    value={linkedInURL}
+                    onChange={(e) => setLinkedInURL(e.target.value)}
                   />
                 </div>
               </div>
