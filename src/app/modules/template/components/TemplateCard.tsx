@@ -71,7 +71,7 @@ export function TemplateCard({
         <div className='Template-Card-Wrapper mt-5'>
           <div className='card'>
             <p className='edit-icon bg-white text-dark p-2 rounded'>
-              {formatMessage({id: 'Last edited : '})}
+              {formatMessage({id: 'Last edited :'})}&nbsp;
               <span>
                 {getDateValue(lastEditedDate?.toString())
                   ? getDateValue(lastEditedDate?.toString())
