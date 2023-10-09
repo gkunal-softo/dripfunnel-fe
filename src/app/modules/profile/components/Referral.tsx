@@ -232,7 +232,7 @@ export function Referral({
                   className='button-icon'
                 />
                 <h4>{totalReferred}</h4>
-                <p>{formatMessage({id: 'Total Referred Companies'})}</p>
+                <p>{formatMessage({id: 'Total Referred Users'})}</p>
               </div>{' '}
             </div>
 

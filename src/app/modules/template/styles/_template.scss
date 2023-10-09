@@ -43,7 +43,6 @@
   top: 15px;
   left: 10px;
   color: #fff;
-  cursor: pointer;
 }
 
 .card .img-title {
@@ -51,7 +50,6 @@
   top: 55px;
   left: 10px;
   color: #fff;
-  cursor: pointer;
 }
 
 .template-card-body {
@@ -204,7 +202,28 @@
   border-radius: 5px;
   color: white;
   padding: 3px;
+
   &:hover {
     background-color: var(--orange-color) !important;
   }
+}
+
+.variable-buttons {
+  width: 100px;
+  padding: 7px;
+  border-radius: 0.625rem 0.625rem 0.625rem 0.625rem;
+  background-color: #ff8f55;
+  border: none;
+  color: white;
+  font-weight: 500;
+}
+
+.more-variable-dropdown {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden;
+  position: absolute !important;
+  width: 130px;
+  z-index: 1;
+  right: -70px;
+  top: 100px;
 }

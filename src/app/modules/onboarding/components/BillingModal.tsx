@@ -155,7 +155,7 @@ export const BillingModal = ({
       >
         <Modal.Header closeButton>
           <div className=' d-flex fw-bold'>
-            <h2 className='font-size-20'>{formatMessage({id: 'Upgrade your plan'})}</h2>{' '}
+            <h2 className='font-size-16'>{formatMessage({id: 'Upgrade your plan'})}</h2>{' '}
             <ToolTipUI
               tooltipText={formatMessage({
                 id: 'GLOBAL.TOOLTIP.BILLING.UPGRADE_PLAN',
@@ -220,7 +220,7 @@ export const BillingModal = ({
                 </div>
               )}
             </div>
-            <div className='row mt-10' id='onboarding'>
+            <div className='row mt-5' id='onboarding'>
               {featureList.reverse().map((featureItem: any, index: number) => (
                 <div key={index} className={'col-4'}>
                   <div
@@ -283,9 +283,9 @@ export const BillingModal = ({
                         </div>
                       </div>
                       <div className='card-text card-list'>
-                        <ul className='feature mt-4'>
+                        <ul className='feature mt-2'>
                           {featureItem.features.map((feature: any, featureIndex: number) => (
-                            <li key={featureIndex} className={`my-3`}>
+                            <li key={featureIndex} className={`my-2`}>
                               {feature.title}
                             </li>
                           ))}
@@ -296,14 +296,16 @@ export const BillingModal = ({
                           setClickedId(featureItem.id)
                           setSelectedCard(featureItem.id)
                         }}
-                        className={`col-10 btn trial-btn text-center mt-5`}
+                        className={`col-10 btn trial-btn text-center mt-5 ${
+                          selectedCard === featureItem.id ? 'selected-plan' : ''
+                        }`}
                       >
                         {formatMessage({id: 'Select Plan'})}
                       </div>
-                      <div className={`fst-italic text-center my-1  font-size-14`}>
+                      <div className={`fst-italic text-center my-1  font-size-13`}>
                         {formatMessage({id: '*No Credit Card Required'})}
                       </div>
-                      <div className={`text-center free-trial mt-8 mb-4 `}>
+                      <div className={`text-center free-trial mt-4`}>
                         {formatMessage({id: '7 days free trial'})}
                       </div>
                     </div>
