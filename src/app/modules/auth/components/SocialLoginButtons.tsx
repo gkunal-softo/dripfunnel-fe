@@ -90,15 +90,17 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         <button
           type='button'
           onClick={() => googleLogin()}
-          className='btn btn-flex btn-light-primary flex-center text-nowrap py-3 px-5 w-100 h-54px'
+          className='btn btn-flex btn-light-primary flex-center text-nowrap py-3 px-5 w-100 h-52px border border-primary'
         >
           <img
             alt='Logo'
             src={toAbsoluteUrl('/media/svg/brand-logos/google-icon.svg')}
-            className='h-15px google-signin-button me-3'
+            className='h-24px google-signin-button me-4'
           />
           {!loading1 && (
-            <span className='indicator-label'>{formatMessage({id: 'Continue with Google'})}</span>
+            <span className='indicator-label font-size-14'>
+              {formatMessage({id: 'Continue with Google'})}
+            </span>
           )}
           {loading1 && (
             <span className='indicator-progress' style={{display: 'block'}}>
@@ -108,28 +110,21 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
           )}
         </button>
       </div>
-      {/* end::Col */}
-
-      {/* begin::Col */}
       <div className='col-12 '>
-        {/* begin::Google link */}
         <button
           type='button'
           onClick={linkedInLogin}
-          className='btn btn-linkedin py-3 px-5 w-100 mt-4 mb-10 mb-md-5  h-md-54px'
+          className='btn btn-flex flex-center btn-linkedin py-3 px-5 w-100 mt-24px h-52px'
         >
           <img
             alt='Logo'
-            src={toAbsoluteUrl('/media/svg/brand-logos/linkedin-2.svg')}
-            className='theme-light-show h-20px me-3'
-          />
-          <img
-            alt='Logo'
-            src={toAbsoluteUrl('/media/svg/brand-logos/linkedin-2.svg')}
-            className='theme-dark-show h-15px me-3'
+            src={toAbsoluteUrl('/media/svg/brand-logos/linkedinLogo.svg')}
+            className='theme-light-show h-24px me-4'
           />
           {!loading && (
-            <span className='indicator-label'>{formatMessage({id: 'Continue with LinkedIn'})}</span>
+            <span className='indicator-label font-size-14'>
+              {formatMessage({id: 'Continue with LinkedIn'})}
+            </span>
           )}
           {loading && (
             <span className='indicator-progress' style={{display: 'block'}}>
@@ -138,7 +133,6 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
             </span>
           )}
         </button>
-        {/* end::Google link */}
       </div>
       {/* end::Col */}
     </>
