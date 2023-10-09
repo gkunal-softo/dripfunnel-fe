@@ -49,7 +49,7 @@ export const AddLeadsPage = () => {
         }
       } else {
         setleadListLoader(false)
-        toast.error(formatMessage({id: 'somthing went wrong'}))
+        toast.error(formatMessage({id: 'something went wrong'}))
       }
     } catch (err) {
       setleadListLoader(false)
