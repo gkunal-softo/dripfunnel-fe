@@ -1,19 +1,33 @@
-import React from 'react'
+import React, {useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {CampaignModalTab} from '../createCampaignSteps/CampaignModalTab'
+import * as Yup from 'yup'
 
 export const AddLeadsModal = ({
   openLeadsModal,
   setOpenLeadsModal,
+  handleCreateLeadList,
+  leadListLoader,
+  linkedInURL,
+  setLinkedInURL,
+  name,
+  setName,
 }: {
   openLeadsModal: boolean
   setOpenLeadsModal: (value: boolean) => void
+  handleCreateLeadList: () => {}
+  leadListLoader: boolean
+  linkedInURL: string
+  setLinkedInURL: (value: string) => void
+  name: string
+  setName: (value: string) => void
 }) => {
   const {formatMessage} = useIntl()
+
   return (
     <>
       <Modal
@@ -38,13 +52,15 @@ export const AddLeadsModal = ({
               className='custom-name-box'
               placeholder={formatMessage({id: 'Enter name...'})}
               required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
             />
           </div>
           <div>
             <div className='fw-bold mt-7 text-center'>
               {formatMessage({id: 'How would you like to add leads?'})}
             </div>
-            <CampaignModalTab />
+            <CampaignModalTab linkedInURL={linkedInURL} setLinkedInURL={setLinkedInURL} />
           </div>
         </Modal.Body>
         <Modal.Footer>
@@ -69,9 +85,9 @@ export const AddLeadsModal = ({
             padding='12px 24px'
             buttonText='Create'
             minWidth={56}
-            // onClick={()=>}
-            // loading={renameLoading}
-            // disabled={renameLoading || prevName === inputValue}
+            onClick={() => handleCreateLeadList()}
+            loading={leadListLoader}
+            disabled={leadListLoader}
           />
         </Modal.Footer>
       </Modal>

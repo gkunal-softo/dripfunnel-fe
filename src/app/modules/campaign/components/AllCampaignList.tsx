@@ -51,7 +51,11 @@ export const AllCampaignList = () => {
         setNewCampaign(data)
         toast.success(formatMessage({id: 'Campaign created successfully'}))
         setCampaignName('')
-        navigate('create-flow')
+        navigate(`create-flow/${data.campaignId}`, {
+          state: {
+            campaignId: data.campaignId,
+          },
+        })
       } else {
         setCampaignModalLoader(false)
         errors.forEach((error: string) => {
