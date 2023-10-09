@@ -149,7 +149,7 @@ export function Login() {
                   fieldName={'email'}
                   formik={formik}
                   fieldType={'text'}
-                  placeholder={'Enter Email'}
+                  placeholder={formatMessage({id: 'Enter Email'})}
                   label={formatMessage({id: 'Email'})}
                   toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LOGIN.EMAIL'})}
                   isStarRequired={true}
@@ -162,7 +162,7 @@ export function Login() {
                   formik={formik}
                   fieldType={'text'}
                   isPassword={true}
-                  placeholder={'Password'}
+                  placeholder={formatMessage({id: 'Password'})}
                   isForgetPassword={true}
                   label={formatMessage({id: 'Password'})}
                   toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LOGIN.PASSWORD'})}

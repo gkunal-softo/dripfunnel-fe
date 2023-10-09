@@ -27,9 +27,6 @@ $screen-tab-max: 1024px;
 }
 
 .founder-crate-background {
-  // padding: 48px 0 81px;
-  font-family: 'Inter', sans-serif;
-
   @include phone {
     padding: 33px 0;
   }

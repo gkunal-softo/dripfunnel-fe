@@ -27,22 +27,19 @@ export const Layout = () => {
   }, [])
 
   return (
-    <div
-    // className={
-    //   pathArray.includes(pathname)
-    //     ? `founder-crate-background `
-    //     : 'founder-crate-bg founder-crate-background'
-    // }
-    >
-      {/* begin::Body */}
+    <div>
       <div className='d-flex flex-column flex-lg-row flex-column-fluid h-100 layout'>
         <div className='w-lg-50 dripfunnel-bg'>
           <div className='ms-10 welcome'>
             <div className='founder-create-logo'>
               <img src={toAbsoluteUrl('/media/logos/dripfunnelMainLogo.svg')} alt='Logo' />
             </div>
-            <div className='text-white font-size-24 fw-bolder'>Drive Sales on Autopilot,</div>
-            <div className='text-white font-size-24 fw-bolder'>Even While You Sleep.</div>
+            <div className='text-white font-size-24 fw-bolder'>
+              {formatMessage({id: 'Drive Sales on Autopilot,'})}
+            </div>
+            <div className='text-white font-size-24 fw-bolder'>
+              {formatMessage({id: 'Even While You Sleep.'})}
+            </div>
           </div>
 
           <div className='info d-flex font-size-14 mt-auto m-24px'>
@@ -60,43 +57,7 @@ export const Layout = () => {
             </a>
           </div>
         </div>
-        {/* begin::Form */}
-        {/* <div
-          className={`d-flex flex-center flex-column   ${
-            pathArray.includes(pathname) ? 'col-md-10' : 'col-3-5'
-          }`}
-        > */}
-        {/* begin::Wrapper */}
-        {/* <div className='w-100 px-5 pt-11 px-md-20 pt-md-15 pb-md-12 card card-stretch mb-8 '>
-            <Outlet />
-          </div> */}
-        {/* end::Wrapper */}
-        {/* begin::Footer */}
 
-        {/* begin::Links */}
-        {/* <div className='d-md-flex flex-md-row fw-semibold text-white fs-base justify-content-md-between w-100 d-flex flex-column align-items-center'>
-            <p className='text-white m-0'>
-              {new Date().getFullYear()} &copy; {formatMessage({id: 'DripFunnel'})}
-            </p>
-            <div className='d-flex'>
-              <a href='https://www.dripfunnel.com/termsofservice.html' className='me-4 text-white'>
-                {formatMessage({id: 'Terms of use'})}
-              </a>
-
-              <a href='https://www.dripfunnel.com/privacypolicy.html' className='text-white'>
-                {formatMessage({id: 'Privacy Policy'})}
-              </a>
-            </div>
-          </div> */}
-        {/* end::Links */}
-        {/* </div> */}
-        {/* end::Footer */}
-        {/* </div> */}
-        {/* end::Form */}
-
-        {/* end::Body */}
-        {/* <div className='d-flex flex-column flex-lg-row flex-column-fluid h-100'> */}
-        {/* begin::Body */}
         <div className='d-flex flex-column flex-lg-row-fluid w-lg-50 p-10 align-items-center justify-content-center'>
           <div className='d-flex flex-center flex-column flex-lg-row-fluid'>
             <div className='w-lg-500px'>
@@ -104,7 +65,6 @@ export const Layout = () => {
             </div>
           </div>
         </div>
-        {/* </div> */}
       </div>
     </div>
   )

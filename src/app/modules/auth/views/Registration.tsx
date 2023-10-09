@@ -219,7 +219,7 @@ export function Registration() {
                     label={formatMessage({id: 'First Name'})}
                     fieldName={'firstname'}
                     formik={formik}
-                    placeholder='Enter first name'
+                    placeholder={formatMessage({id: 'Enter first name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
                     isDisabled={isInvited}
                     isStarRequired={true}
@@ -231,7 +231,7 @@ export function Registration() {
                     label={formatMessage({id: 'Last Name'})}
                     fieldName={'lastname'}
                     formik={formik}
-                    placeholder='Enter last name'
+                    placeholder={formatMessage({id: 'Enter last name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
                     isDisabled={isInvited}
                     isStarRequired={true}
@@ -244,7 +244,7 @@ export function Registration() {
                 fieldType={'email'}
                 fieldName={'email'}
                 formik={formik}
-                placeholder={'Enter Email'}
+                placeholder={formatMessage({id: 'Enter Email'})}
                 label={formatMessage({id: 'Email'})}
                 toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.EMAIL'})}
                 isDisabled={isInvited}
@@ -258,7 +258,7 @@ export function Registration() {
                 fieldName={'password'}
                 isPassword={true}
                 formik={formik}
-                placeholder={'Password'}
+                placeholder={formatMessage({id: 'Password'})}
                 label={formatMessage({id: 'Password'})}
                 toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.PASSWORD'})}
                 isStarRequired={true}

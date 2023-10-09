@@ -88,7 +88,7 @@ export function ForgotPassword() {
             fieldType={'email'}
             fieldName={'email'}
             formik={formik}
-            placeholder={'Enter email'}
+            placeholder={formatMessage({id: 'Enter email'})}
             label={formatMessage({id: 'Email'})}
             toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.FORGOT_PASSWORD.EMAIL'})}
             isStarRequired={true}
