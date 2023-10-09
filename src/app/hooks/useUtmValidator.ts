@@ -12,9 +12,9 @@ export const useUtmValidator = () => {
 
     if (utm_source != '' || utm_medium != '' || utm_campaign != '') {
       let data = {
-        utm_source: JSON.parse(utm_source),
-        utm_medium: JSON.parse(utm_medium),
-        utm_campaign: JSON.parse(utm_campaign),
+        utm_source,
+        utm_medium,
+        utm_campaign,
       }
 
       if (data.utm_source.firstTouch === null && data.utm_source.lastTouch === null) {
