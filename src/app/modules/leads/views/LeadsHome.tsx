@@ -19,7 +19,7 @@ const LeadsHome = () => {
     {leadListId: 0, name: 'All Lead List'},
   ])
   const [leadListId, setLeadListId] = useState<number>(0)
-  const size = 5
+  const size = 10
   const didMount = useRef(false)
   const handleGetLeads = async () => {
     try {
@@ -70,6 +70,8 @@ const LeadsHome = () => {
   }, [])
 
   useEffect(() => {
+    didMount.current = false
+    setCurrentPage(1)
     clearTimeout(debounceTimeout)
     debounceTimeout = setTimeout(() => {
       handleGetLeads()
