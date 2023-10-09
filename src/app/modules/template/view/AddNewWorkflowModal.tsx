@@ -86,7 +86,6 @@ export const AddNewWorkflowModal = ({
             padding='12px 24px'
             onClick={() => {
               handleAddNewWorkflow(workflowName)
-              
             }}
             buttonText={formatMessage({id: 'Add Workflow'})}
             minWidth={56}
