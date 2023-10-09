@@ -16,6 +16,7 @@ import {getLocation} from '../../onboarding/core/_requests'
 import {getCountry} from '../../profile/core/_requests'
 import {CountryModel} from '../../profile/core/_models'
 import {useUtmValidator} from '../../../hooks/useUtmValidator'
+import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZone'
 
 export function Registration() {
   const {utmValues, handleUtmEvents} = useUtmValidator()
@@ -24,8 +25,9 @@ export function Registration() {
   const {saveAuth, setUserToken} = useAuth()
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [isInvited, setIsInvited] = useState<boolean>(false)
+  const {fetchCountryAndTimeZone} = useFetchCountryAndTimeZone()
   const navigate = useNavigate()
-  const [timeZoneFromIp, setTimeZoneFromIp] = useState<number>(0)
+
   const initialValues = {
     firstname: '',
     lastname: '',
@@ -64,41 +66,8 @@ export function Registration() {
   const localStorageReferral = localStorage.getItem('referral') || ''
 
   useEffect(() => {
-    const getTimeZone = async () => {
-      try {
-        const {
-          data: {time_zone},
-        } = await getLocation()
-        setTimeZoneFromIp(time_zone.gmt_offset / 3600)
-      } catch (err) {
-        console.log(err)
-      }
-    }
-    getTimeZone()
-  }, [])
-
-  useEffect(() => {
     handleUtmEvents()
   }, [])
-
-  const fetchCountry = async () => {
-    try {
-      const [
-        ipStackData,
-        {
-          data: {data: countries},
-        },
-      ] = await Promise.all([getLocation(), getCountry()])
-      const country = countries.find(
-        (country: CountryModel) => country.country_code === ipStackData.data.country_code
-      )
-      if (country) {
-        return country.countryId
-      }
-    } catch (err) {
-      console.error(err)
-    }
-  }
 
   const onSubmit = async (
     values: any,
@@ -107,7 +76,7 @@ export function Registration() {
   ) => {
     setLoading(true)
     try {
-      const countryId = await fetchCountry()
+      const locationData = await fetchCountryAndTimeZone()
       const {
         data: {data, success, errors},
       } = await register(
@@ -120,8 +89,8 @@ export function Registration() {
         'en_US',
         'MMM DD, YYYY',
         'hh:mm:ss a',
-        timeZoneFromIp,
-        countryId
+        locationData?.timeZone,
+        locationData?.countryId!
       )
 
       if (success) {

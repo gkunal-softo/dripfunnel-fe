@@ -7,6 +7,7 @@ import {useNavigate} from 'react-router-dom'
 import {useAuth} from '../core/Auth'
 import {useIntl} from 'react-intl'
 import {useUtmValidator} from '../../../hooks/useUtmValidator'
+import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZone'
 
 const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: string}) => {
   const {handleUtmEvents, utmValues} = useUtmValidator()
@@ -16,6 +17,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [, setErrorsArray] = useState<string[]>()
+  const {fetchCountryAndTimeZone} = useFetchCountryAndTimeZone()
 
   useEffect(() => {
     handleUtmEvents()
@@ -23,8 +25,8 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
 
   const googleLogin = useGoogleLogin({
     onSuccess: async (response) => {
+      const locationData = await fetchCountryAndTimeZone()
       setLoading1(true)
-
       const {
         data: {data: googleData, errors, success},
       } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
@@ -32,6 +34,11 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         token: response.access_token,
         referral: localStorageReferral,
         ...utmValues,
+        locale: 'en_US',
+        dateFormat: 'MMM DD, YYYY',
+        timeFormat: 'hh:mm:ss a',
+        timeZone: locationData?.timeZone,
+        countryId: locationData?.countryId,
       })
 
       if (success) {
@@ -55,6 +62,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
     redirectUri: `${window.location.origin}/auth/linkedin`,
     scope: 'openid email profile',
     onSuccess: async (code) => {
+      const locationData = await fetchCountryAndTimeZone()
       setLoading(true)
       const {
         data: {data: linkedinData, errors, success},
@@ -63,6 +71,11 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         token: code,
         referral: localStorageReferral,
         ...utmValues,
+        locale: 'en_US',
+        dateFormat: 'MMM DD, YYYY',
+        timeFormat: 'hh:mm:ss a',
+        timeZone: locationData?.timeZone,
+        countryId: locationData?.countryId,
       })
       if (success) {
         setLoading(false)
