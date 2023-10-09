@@ -15,8 +15,10 @@ import {toast} from 'react-toastify'
 import {getLocation} from '../../onboarding/core/_requests'
 import {getCountry} from '../../profile/core/_requests'
 import {CountryModel} from '../../profile/core/_models'
+import {useUtmValidator} from '../../../hooks/useUtmValidator'
 
 export function Registration() {
+  const {utmValues, handleUtmEvents} = useUtmValidator()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const {saveAuth, setUserToken} = useAuth()
@@ -51,47 +53,14 @@ export function Registration() {
     acceptTerms: Yup.bool(),
   })
 
-  const utmSource = new URL(window.location.href).searchParams.get('utm_source') || null
-  const utmMedium = new URL(window.location.href).searchParams.get('utm_medium') || null
-  const utmCampaign = new URL(window.location.href).searchParams.get('utm_campaign') || null
   const referral = new URL(window.location.href).searchParams.get('r') || null
 
-  const lsUtmSource = localStorage.getItem('utm_source')
-  const lsUtmMedium = localStorage.getItem('utm_medium')
-  const lsUtmCampaign = localStorage.getItem('utm_campaign')
   const lsReferral = localStorage.getItem('referral')
 
-  if (!lsUtmSource) {
-    localStorage.setItem('utm_source', JSON.stringify({firstTouch: utmSource}))
-  } else {
-    localStorage.setItem(
-      'utm_source',
-      JSON.stringify({...JSON.parse(lsUtmSource), lastTouch: utmSource})
-    )
-  }
-  if (!lsUtmMedium) {
-    localStorage.setItem('utm_medium', JSON.stringify({firstTouch: utmMedium}))
-  } else {
-    localStorage.setItem(
-      'utm_medium',
-      JSON.stringify({...JSON.parse(lsUtmMedium), lastTouch: utmMedium})
-    )
-  }
-  if (!lsUtmCampaign) {
-    localStorage.setItem('utm_campaign', JSON.stringify({firstTouch: utmCampaign}))
-  } else {
-    localStorage.setItem(
-      'utm_campaign',
-      JSON.stringify({...JSON.parse(lsUtmCampaign), lastTouch: utmCampaign})
-    )
-  }
   if (!lsReferral?.length) {
     localStorage.setItem('referral', referral || '')
   }
 
-  const localStorageUtmSource = localStorage.getItem('utm_source') || ''
-  const localStorageUtmMedium = localStorage.getItem('utm_medium') || ''
-  const localStorageUtmCampaign = localStorage.getItem('utm_campaign') || ''
   const localStorageReferral = localStorage.getItem('referral') || ''
 
   useEffect(() => {
@@ -106,6 +75,10 @@ export function Registration() {
       }
     }
     getTimeZone()
+  }, [])
+
+  useEffect(() => {
+    handleUtmEvents()
   }, [])
 
   const fetchCountry = async () => {
@@ -142,9 +115,7 @@ export function Registration() {
         values.firstname,
         values.lastname,
         values.password,
-        localStorageUtmSource,
-        localStorageUtmMedium,
-        localStorageUtmCampaign,
+        utmValues,
         localStorageReferral,
         'en_US',
         'MMM DD, YYYY',

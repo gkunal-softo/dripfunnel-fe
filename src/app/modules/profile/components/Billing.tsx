@@ -43,10 +43,12 @@ export function Billing({
                 <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                   {formatMessage({id: 'Current Plan'})}
                 </p>
-                <p className='col-6 mb-0 font-size-13'>{`${selected} (${billingData?.status.replace(
-                  '_',
-                  ' '
-                )})`}</p>
+                <p className='col-6 mb-0 font-size-13'>
+                  {selected}
+                  <div className='mx-2 badge badge-pill badge-success'>
+                    {billingData?.status.replace('_', ' ')}
+                  </div>
+                </p>
               </div>
               <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                 <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>

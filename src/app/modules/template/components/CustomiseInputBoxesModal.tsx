@@ -1,8 +1,11 @@
-import React, {Dispatch, SetStateAction} from 'react'
+import React, {Dispatch, SetStateAction, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {VariablesMoreOption} from './VariablesMoreOption'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import OutsideClickHandler from 'react-outside-click-handler'
 
 export const CustomiseInputBoxesModal = ({
   openInputBoxModal,
@@ -24,12 +27,21 @@ export const CustomiseInputBoxesModal = ({
   handleUpdateWorkflowStepValue: () => void
 }) => {
   const {formatMessage} = useIntl()
+  const appendVariableToPrimaryMsg = (variable: string) => {
+    setPrimaryMsg((prevMsg) => prevMsg + variable)
+  }
+
+  // useStates
+  const [isOpenVariables, setIsOpenVariables] = useState<boolean>(false)
+
   return (
     <>
       <Modal
         show={openInputBoxModal}
         onHide={() => {
           setOpenInputBoxModal(false)
+          setPrimaryMsg('')
+          setSecondaryMsg('')
         }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
@@ -38,6 +50,58 @@ export const CustomiseInputBoxesModal = ({
           <h2>{formatMessage({id: 'Add Input Message'})}</h2>
         </Modal.Header>
         <Modal.Body>
+          <div>
+            <div className='d-flex justify-content-between'>
+              <button
+                className='variable-buttons'
+                onClick={() => appendVariableToPrimaryMsg('%%first_name%%')}
+              >
+                {formatMessage({id: 'First name'})}
+              </button>
+              <button
+                className='variable-buttons'
+                onClick={() => appendVariableToPrimaryMsg('%%last_name%%')}
+              >
+                {formatMessage({id: 'Last name'})}
+              </button>
+              <button
+                className='variable-buttons'
+                onClick={() => appendVariableToPrimaryMsg('%%position%%')}
+              >
+                {formatMessage({id: 'Position'})}
+              </button>
+            </div>
+            <div className='d-flex justify-content-between my-5'>
+              <button
+                className='variable-buttons'
+                onClick={() => appendVariableToPrimaryMsg('%%company%%')}
+              >
+                {formatMessage({id: 'Company'})}
+              </button>
+              <button
+                className='variable-buttons'
+                onClick={() => appendVariableToPrimaryMsg('%%country%%')}
+              >
+                {formatMessage({id: 'Country'})}
+              </button>
+              <OutsideClickHandler onOutsideClick={() => setIsOpenVariables(false)}>
+                <button
+                  className='variable-buttons'
+                  onClick={() => setIsOpenVariables(!isOpenVariables)}
+                >
+                  {formatMessage({id: 'More'})}
+                  <img
+                    className='ms-2'
+                    src={toAbsoluteUrl('/media/icons/investor/DownArrow.svg')}
+                  />
+                </button>
+                <VariablesMoreOption
+                  isOpenVariables={isOpenVariables}
+                  appendVariableToPrimaryMsg={appendVariableToPrimaryMsg}
+                />
+              </OutsideClickHandler>
+            </div>
+          </div>
           <div>
             <label htmlFor='uploadLink' className='form-label'>
               {formatMessage({id: 'Message'})}
