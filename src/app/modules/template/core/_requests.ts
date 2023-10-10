@@ -1,4 +1,5 @@
 import axios from 'axios'
+import {serialize} from '../../../core/_util'
 const API_URL = process.env.REACT_APP_BASE_API_URL
 // API declarations
 export const GET_WORKFLOW_ACTIONS = `${API_URL}/workflow/actions`
@@ -17,8 +18,11 @@ export const getWorkflowActions = () => {
   })
 }
 
-export const getAllWorkflows = () => {
-  return axios.get(`${GET_ALL_WORKFLOWS}`, {
+export const getAllWorkflows = (type?: string) => {
+  const queryParams = {
+    type,
+  }
+  return axios.get(`${GET_ALL_WORKFLOWS}?${serialize(queryParams)}`, {
     validateStatus(status) {
       return true
     },

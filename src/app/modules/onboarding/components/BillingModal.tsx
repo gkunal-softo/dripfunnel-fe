@@ -9,7 +9,8 @@ import {useAuth} from '../../auth'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {useLocation} from 'react-router-dom'
 import '../styles/onboarding.scss'
-import {getLocation, getPlans} from '../core/_requests'
+import {getPlans} from '../core/_requests'
+import {getLocation} from '../../auth/core/_requests'
 export const BillingModal = ({
   modalShow,
   setModalShow,
@@ -87,7 +88,9 @@ export const BillingModal = ({
     const getTimeZone = async () => {
       try {
         const {
-          data: {country_name},
+          data: {
+            data: {country: country_name},
+          },
         } = await getLocation()
         if (country_name === 'India') {
           setSelectedCurrency('INR')
