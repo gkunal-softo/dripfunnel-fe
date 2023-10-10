@@ -5,29 +5,78 @@ import OutsideClickHandler from 'react-outside-click-handler'
 import {TreeNodeDropdown} from './TreeNodeDropdown'
 import {AddEndNodeDropdown} from './AddEndNodeDropdown'
 import {useIntl} from 'react-intl'
-import {getSingleWorkflow, getWorkflowActions} from '../core/_requests'
+import {createWorkflowStep, getSingleWorkflow, getWorkflowActions} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useLocation} from 'react-router-dom'
 import {singleWorkflow, workflowSteps} from '../core/models/_treeStructure'
+import {workflowAction} from '../core/models/_actionsDropdown'
 
 const TreeStructure = ({
   node,
   workflowId,
   getSingleWorkflowData,
   userId,
+  parentStepId,
+  createWorkflowSteps,
+  isPositive,
+  isBinary,
+  dropdownOptionsList,
+  endSequenceAction,
 }: {
   node: workflowSteps
   workflowId: number
   getSingleWorkflowData: (value: number) => void
   userId: number
+  parentStepId: number | null
+  createWorkflowSteps: (a: number, b: number | null, c: string, d: boolean | null) => void
+  isPositive: boolean | null
+  isBinary: boolean | undefined
+  dropdownOptionsList: workflowAction[]
+  endSequenceAction: string
 }) => {
-  if (!node) {
-    return null
-  }
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
-  const [isPositiveProp, setIsPositiveProp] = useState<boolean>(false)
+  const [isPositiveProp, setIsPositiveProp] = useState<boolean | null>(false)
   const {formatMessage} = useIntl()
+  if (!node) {
+    return (
+      <>
+        <div
+          className={`${
+            isBinary ? 'margin-conditional' : ''
+          } node-end-add d-flex justify-content-center`}
+        >
+          <div className='card-option-wrapper'>
+            <button
+              data-kt-menu-trigger='click'
+              data-kt-menu-placement='bottom-end'
+              data-kt-menu-flip='top-end'
+              className='add-end-span cursor-pointer'
+              onClick={() => setIsPositiveProp(isPositive)}
+            >
+              {formatMessage({id: 'Add action'})}
+            </button>
+            <AddEndNodeDropdown
+              workflowId={workflowId}
+              isPositiveProp={isPositiveProp}
+              workflowStepId={parentStepId}
+              createWorkflowSteps={createWorkflowSteps}
+              dropdownOptionsList={dropdownOptionsList}
+            />
+          </div>
+          <button
+            className='remove-add-span cursor-pointer'
+            onClick={() =>
+              createWorkflowSteps(workflowId, parentStepId, endSequenceAction, isPositive)
+            }
+          >
+            {formatMessage({id: 'End'})}
+          </button>
+        </div>
+      </>
+    )
+  }
+
   return (
     <>
       <div className='node'>
@@ -76,184 +125,49 @@ const TreeStructure = ({
         {!node?.workflowAction?.isEnd &&
           (node?.workflowAction?.isBinary ? (
             <>
-              {node.negativeStep === null && node.positiveStep === null && (
-                <div className='node-children'>
-                  <div
-                    className={`${
-                      node?.workflowAction?.isBinary ? 'margin-conditional' : ''
-                    } node-end-add margin-conditional d-flex justify-content-center`}
-                  >
-                    <div className='card-option-wrapper'>
-                      <button
-                        id='addButtonDropdown'
-                        data-kt-menu-trigger='click'
-                        data-kt-menu-placement='bottom-end'
-                        data-kt-menu-flip='top-end'
-                        className='add-end-span cursor-pointer'
-                        onClick={() => setIsPositiveProp(false)}
-                      >
-                        {formatMessage({id: 'Add action'})}
-                      </button>
-                      <AddEndNodeDropdown
-                        workflowId={workflowId}
-                        getSingleWorkflowData={getSingleWorkflowData}
-                        isPositiveProp={isPositiveProp}
-                        workflowStepId={node?.workflowStepId}
-                      />
-                    </div>
-                    <button className='remove-add-span cursor-pointer'>
-                      {formatMessage({id: 'End'})}
-                    </button>
-                  </div>
-                  <div
-                    className={`${
-                      node?.workflowAction?.isBinary ? 'margin-conditional' : ''
-                    } node-end-add margin-conditional d-flex justify-content-center`}
-                  >
-                    <div className='card-option-wrapper'>
-                      <button
-                        id='addButtonDropdown'
-                        data-kt-menu-trigger='click'
-                        data-kt-menu-placement='bottom-end'
-                        data-kt-menu-flip='top-end'
-                        className='add-end-span cursor-pointer'
-                        onClick={() => setIsPositiveProp(true)}
-                      >
-                        {formatMessage({id: 'Add action'})}
-                      </button>
-                      <AddEndNodeDropdown
-                        workflowId={workflowId}
-                        getSingleWorkflowData={getSingleWorkflowData}
-                        isPositiveProp={isPositiveProp}
-                        workflowStepId={node?.workflowStepId}
-                      />
-                    </div>
-                    <button className='remove-add-span cursor-pointer'>
-                      {formatMessage({id: 'End'})}
-                    </button>
-                  </div>
-                </div>
-              )}
-              {node.negativeStep !== null && node.positiveStep !== null && (
-                <div className='node-children'>
-                  <TreeStructure
-                    node={node.negativeStep}
-                    workflowId={workflowId}
-                    getSingleWorkflowData={getSingleWorkflowData}
-                    userId={userId}
-                  />
-                  <TreeStructure
-                    node={node.positiveStep}
-                    workflowId={workflowId}
-                    getSingleWorkflowData={getSingleWorkflowData}
-                    userId={userId}
-                  />
-                </div>
-              )}
-              {(node.negativeStep !== null && node.positiveStep === null && (
-                <div className='node-children'>
-                  <TreeStructure
-                    node={node.negativeStep}
-                    workflowId={workflowId}
-                    getSingleWorkflowData={getSingleWorkflowData}
-                    userId={userId}
-                  />
-                  <div className='node-end-add d-flex justify-content-center'>
-                    <div className='card-option-wrapper'>
-                      <button
-                        id='addButtonDropdown'
-                        data-kt-menu-trigger='click'
-                        data-kt-menu-placement='bottom-end'
-                        data-kt-menu-flip='top-end'
-                        className='add-end-span cursor-pointer'
-                        onClick={() => setIsPositiveProp(true)}
-                      >
-                        {formatMessage({id: 'Add action'})}
-                      </button>
-                      <AddEndNodeDropdown
-                        workflowId={workflowId}
-                        getSingleWorkflowData={getSingleWorkflowData}
-                        isPositiveProp={isPositiveProp}
-                        workflowStepId={node?.workflowStepId}
-                      />
-                    </div>
-                    <button className='remove-add-span cursor-pointer'>
-                      {formatMessage({id: 'End'})}
-                    </button>
-                  </div>
-                </div>
-              )) ||
-                (node.negativeStep === null && node.positiveStep !== null && (
-                  <div className='node-children'>
-                    <div className='node-end-add d-flex justify-content-center'>
-                      <div className='card-option-wrapper'>
-                        <button
-                          id='addButtonDropdown'
-                          data-kt-menu-trigger='click'
-                          data-kt-menu-placement='bottom-end'
-                          data-kt-menu-flip='top-end'
-                          className='add-end-span cursor-pointer'
-                          onClick={() => setIsPositiveProp(false)}
-                        >
-                          {formatMessage({id: 'Add action'})}
-                        </button>
-                        <AddEndNodeDropdown
-                          workflowId={workflowId}
-                          getSingleWorkflowData={getSingleWorkflowData}
-                          isPositiveProp={isPositiveProp}
-                          workflowStepId={node?.workflowStepId}
-                        />
-                      </div>
-                      <button className='remove-add-span cursor-pointer'>
-                        {formatMessage({id: 'End'})}
-                      </button>
-                    </div>
-                    <TreeStructure
-                      node={node.positiveStep}
-                      workflowId={workflowId}
-                      getSingleWorkflowData={getSingleWorkflowData}
-                      userId={userId}
-                    />
-                  </div>
-                ))}
+              <div className='node-children'>
+                <TreeStructure
+                  node={node.negativeStep}
+                  workflowId={workflowId}
+                  getSingleWorkflowData={getSingleWorkflowData}
+                  userId={userId}
+                  parentStepId={node?.workflowStepId}
+                  createWorkflowSteps={createWorkflowSteps}
+                  isPositive={false}
+                  isBinary={node?.workflowAction?.isBinary}
+                  dropdownOptionsList={dropdownOptionsList}
+                  endSequenceAction={endSequenceAction}
+                />
+                <TreeStructure
+                  node={node.positiveStep}
+                  workflowId={workflowId}
+                  getSingleWorkflowData={getSingleWorkflowData}
+                  userId={userId}
+                  parentStepId={node?.workflowStepId}
+                  createWorkflowSteps={createWorkflowSteps}
+                  isPositive={true}
+                  isBinary={node?.workflowAction?.isBinary}
+                  dropdownOptionsList={dropdownOptionsList}
+                  endSequenceAction={endSequenceAction}
+                />
+              </div>
             </>
           ) : (
             <>
-              {node.positiveStep === null && (
-                <div className='node-end-add d-flex justify-content-center'>
-                  <div className='card-option-wrapper'>
-                    <button
-                      id='addButtonDropdown'
-                      data-kt-menu-trigger='click'
-                      data-kt-menu-placement='bottom-end'
-                      data-kt-menu-flip='top-end'
-                      className='add-end-span cursor-pointer'
-                      onClick={() => setIsPositiveProp(true)}
-                    >
-                      {formatMessage({id: 'Add action'})}
-                    </button>
-                    <AddEndNodeDropdown
-                      workflowId={workflowId}
-                      getSingleWorkflowData={getSingleWorkflowData}
-                      isPositiveProp={isPositiveProp}
-                      workflowStepId={node?.workflowStepId}
-                    />
-                  </div>
-                  <button className='remove-add-span cursor-pointer'>
-                    {formatMessage({id: 'End'})}
-                  </button>
-                </div>
-              )}
-              {node.positiveStep !== null && (
-                <div className='node-children'>
-                  <TreeStructure
-                    node={node.positiveStep}
-                    workflowId={workflowId}
-                    getSingleWorkflowData={getSingleWorkflowData}
-                    userId={userId}
-                  />
-                </div>
-              )}
+              <div className='node-children'>
+                <TreeStructure
+                  node={node.positiveStep}
+                  workflowId={workflowId}
+                  getSingleWorkflowData={getSingleWorkflowData}
+                  userId={userId}
+                  parentStepId={node?.workflowStepId}
+                  createWorkflowSteps={createWorkflowSteps}
+                  isPositive={true}
+                  isBinary={node?.workflowAction?.isBinary}
+                  dropdownOptionsList={dropdownOptionsList}
+                  endSequenceAction={endSequenceAction}
+                />
+              </div>
             </>
           ))}
       </div>
@@ -265,11 +179,17 @@ const BinaryTree = ({
   workflowId,
   getSingleWorkflowData,
   userId,
+  createWorkflowSteps,
+  dropdownOptionsList,
+  endSequenceAction,
 }: {
   tree: workflowSteps
   workflowId: number
   getSingleWorkflowData: (value: number) => void
   userId: number
+  createWorkflowSteps: (a: number, b: number | null, c: string, d: boolean | null) => void
+  dropdownOptionsList: workflowAction[]
+  endSequenceAction: string
 }) => {
   return (
     <div className='binary-tree'>
@@ -278,6 +198,12 @@ const BinaryTree = ({
         workflowId={workflowId}
         getSingleWorkflowData={getSingleWorkflowData}
         userId={userId}
+        parentStepId={tree?.workflowStepId}
+        createWorkflowSteps={createWorkflowSteps}
+        isPositive={null}
+        isBinary={tree?.workflowAction?.isBinary}
+        dropdownOptionsList={dropdownOptionsList}
+        endSequenceAction={endSequenceAction}
       />
     </div>
   )
@@ -286,6 +212,8 @@ const BinaryTree = ({
 const TreeDiagram = () => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
+  const [dropdownOptionsList, setDropdownOptionsList] = useState<workflowAction[]>([])
+  const [endSequenceAction, setEndSequenceAction] = useState<workflowAction>()
   const {formatMessage} = useIntl()
   const location = useLocation()
   const pathname = location.pathname
@@ -313,6 +241,51 @@ const TreeDiagram = () => {
     getSingleWorkflowData(parseInt(workflowId))
   }, [])
 
+  const createWorkflowSteps = async (
+    workflowId: number,
+    workflowStepId: number | null,
+    workflowActionId: string,
+    isPositive: boolean | null
+  ) => {
+    try {
+      const {
+        data: {success, errors},
+      } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
+      if (success) {
+        toast.success(formatMessage({id: 'Action added successfully'}))
+        getSingleWorkflowData!(workflowId)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  const getAllWorkflowActions = async () => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getWorkflowActions()
+
+      if (success) {
+        setDropdownOptionsList(data.filter((obj: {isEnd: boolean}) => !obj.isEnd))
+        setEndSequenceAction(data.find((item: {isEnd: boolean}) => item.isEnd))
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    getAllWorkflowActions()
+  }, [])
+
   return (
     <>
       {singleWorkflowData?.workflowSteps ? (
@@ -321,11 +294,13 @@ const TreeDiagram = () => {
           workflowId={parseInt(workflowId)}
           getSingleWorkflowData={getSingleWorkflowData}
           userId={singleWorkflowData?.userId}
+          createWorkflowSteps={createWorkflowSteps}
+          dropdownOptionsList={dropdownOptionsList}
+          endSequenceAction={endSequenceAction!.workflowActionId}
         />
       ) : (
         <div className='add-step-container card-option-wrapper'>
           <button
-            id='addButtonDropdown'
             data-kt-menu-trigger='click'
             data-kt-menu-placement='bottom-end'
             data-kt-menu-flip='top-end'
@@ -335,13 +310,14 @@ const TreeDiagram = () => {
           </button>
           <AddEndNodeDropdown
             workflowId={parseInt(workflowId)}
-            getSingleWorkflowData={getSingleWorkflowData}
             isPositiveProp={true}
             workflowStepId={
               singleWorkflowData?.workflowSteps
                 ? singleWorkflowData?.workflowSteps?.workflowStepId
                 : null
             }
+            createWorkflowSteps={createWorkflowSteps}
+            dropdownOptionsList={dropdownOptionsList}
           />
         </div>
       )}
