@@ -213,6 +213,7 @@ const TreeDiagram = () => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
   const [dropdownOptionsList, setDropdownOptionsList] = useState<workflowAction[]>([])
+  const [x, setX] = useState<workflowAction>()
   const {formatMessage} = useIntl()
   const location = useLocation()
   const pathname = location.pathname
@@ -262,7 +263,6 @@ const TreeDiagram = () => {
       console.log(err)
     }
   }
-
   const getAllWorkflowActions = async () => {
     try {
       const {
@@ -271,6 +271,7 @@ const TreeDiagram = () => {
 
       if (success) {
         setDropdownOptionsList(data)
+        setX(data.find((item: {isEnd: boolean}) => item.isEnd))
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -280,11 +281,13 @@ const TreeDiagram = () => {
       console.log(err)
     }
   }
-
+  var endSequenceAction: workflowAction
   useEffect(() => {
     getAllWorkflowActions()
+    // if(dropdownOptionsList.length>0){
+    //     endSequenceAction = dropdownOptionsList.find((item) => item.isEnd)
+    // }
   }, [])
-  const endSequenceAction = dropdownOptionsList.find((item) => item.isEnd)
 
   return (
     <>
@@ -296,7 +299,7 @@ const TreeDiagram = () => {
           userId={singleWorkflowData?.userId}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
-          endSequenceAction={endSequenceAction!.workflowActionId}
+          endSequenceAction={x!.workflowActionId}
         />
       ) : (
         <div className='add-step-container card-option-wrapper'>
