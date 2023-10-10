@@ -165,29 +165,15 @@ export function Registration() {
               className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework px-3 pe-0'
               id='kt_login_signup_form'
             >
-              {/* begin::Heading */}
-              <div className='text-center mb-11'>
-                <h1 className='text-dark fw-bolder mb-3'>
+              <div className='text-center mb-10'>
+                <h1 className='text-black fw-bolder mb-9 font-size-24'>
                   {formatMessage({id: 'Sign Up to DripFunnel'})}
                 </h1>
-                <div className='text-gray-500 text-center fw-bold fs-4'>
-                  {formatMessage({id: 'Already have an account?'})}{' '}
-                  <Link to='/auth/login/' className='link-primary fw-bold fs-4'>
-                    {formatMessage({id: 'Sign In'})}
-                  </Link>
-                </div>
-              </div>
-              {/* begin::Heading */}
-
-              <div className=' mb-9'>
                 <SocialLoginButtons localStorageReferral={localStorageReferral} />
-                {/* begin::Separator */}
-                <div className='separator separator-content my-14'>
-                  <span className='  fw-semibold fs-6 text-uppercase'>
-                    {formatMessage({id: 'Or'})}
-                  </span>
-                </div>
-                {/* end::Separator */}
+              </div>
+
+              <div className='text-center mb-24px fw-bold font-size-14 text-black'>
+                {formatMessage({id: 'OR'})}
               </div>
 
               {errorsArray?.map((error: string) => <CustomToast status={error} />)}
@@ -199,7 +185,7 @@ export function Registration() {
                     label={formatMessage({id: 'First Name'})}
                     fieldName={'firstname'}
                     formik={formik}
-                    placeholder=''
+                    placeholder={formatMessage({id: 'Enter first name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
                     isDisabled={isInvited}
                     isStarRequired={true}
@@ -211,7 +197,7 @@ export function Registration() {
                     label={formatMessage({id: 'Last Name'})}
                     fieldName={'lastname'}
                     formik={formik}
-                    placeholder=''
+                    placeholder={formatMessage({id: 'Enter last name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
                     isDisabled={isInvited}
                     isStarRequired={true}
@@ -224,7 +210,7 @@ export function Registration() {
                 fieldType={'email'}
                 fieldName={'email'}
                 formik={formik}
-                placeholder={''}
+                placeholder={formatMessage({id: 'Enter Email'})}
                 label={formatMessage({id: 'Email'})}
                 toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.EMAIL'})}
                 isDisabled={isInvited}
@@ -238,7 +224,7 @@ export function Registration() {
                 fieldName={'password'}
                 isPassword={true}
                 formik={formik}
-                placeholder={''}
+                placeholder={formatMessage({id: 'Password'})}
                 label={formatMessage({id: 'Password'})}
                 toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.PASSWORD'})}
                 isStarRequired={true}
@@ -261,14 +247,24 @@ export function Registration() {
 
               {/* begin::Form group */}
               {/* begin::Action */}
-              <CustomButton
-                isSubmitting={formik.isSubmitting}
-                isValid={formik.isValid}
-                isAcceptTerms={formik.values.acceptTerms}
-                buttonText={formatMessage({id: 'Submit'})}
-                loading={loading}
-                isAcceptTermsPresent={true}
-              />
+              <div className='d-flex align-items-center justify-content-between'>
+                <div className='text-center fw-bold font-size-14 text-black'>
+                  {formatMessage({id: 'Already have an account?'})}{' '}
+                  <Link to='/auth/login/' className='link-primary'>
+                    {formatMessage({id: 'Sign In'})}
+                  </Link>
+                </div>
+                <CustomButton
+                  isSubmitting={formik.isSubmitting}
+                  isValid={formik.isValid}
+                  isAcceptTerms={formik.values.acceptTerms}
+                  buttonText={formatMessage({id: 'Sign Up'})}
+                  loading={loading}
+                  isAcceptTermsPresent={true}
+                  height={48}
+                  marginButtom={'m-0'}
+                />
+              </div>
               {/* end::Action */}
               {/* end::Form group */}
             </Form>

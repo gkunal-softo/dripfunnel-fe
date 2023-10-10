@@ -367,7 +367,7 @@ export const EmailIntegration = ({
                                   'preview importcss searchreplace autolink autosave save directionality code visualblocks visualchars fullscreen image link media template codesample table charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons',
                                 toolbar:
                                   'undo redo | bold italic underline fontfamily fontsize |  blocks | alignleft aligncenter alignright alignjustify | outdent indent |  numlist bullist | forecolor backcolor removeformat | pagebreak | charmap emoticons | fullscreen  preview | insertfile image  template link anchor codesample | ltr rtl',
-                                content_style: `body { font-family: Poppins; font-size:14px;color:${
+                                content_style: `body { font-family: Inter; font-size:14px;color:${
                                   mode === 'dark' ? 'white' : 'black'
                                 }}`,
                               }}
