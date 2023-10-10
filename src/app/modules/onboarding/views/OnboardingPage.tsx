@@ -13,7 +13,6 @@ import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
 import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {values} from 'lodash'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
@@ -53,10 +52,9 @@ export const OnboardingPage = () => {
         data: {success, errors},
       } = await updateBillingAccess(planName, planId)
       if (success) {
-        toast.success(formatMessage({id: 'Successful Update Plan'}))
-        // navigate('/campaigns')
+        toast.success(formatMessage({id: 'Successfully Onboarded'}))
+        navigate('/campaigns')
         const result: any = await getBillingDetailsAPI!()
-
         if (result) {
           const tokenObj = {
             token: result.token,
@@ -64,7 +62,6 @@ export const OnboardingPage = () => {
           saveAuth(tokenObj)
           setUserToken(result.token)
           setBillingData(result.billingDetails)
-          // navigate('/campaigns')
         }
       } else {
         errors.forEach((error: string) => {
@@ -108,8 +105,6 @@ export const OnboardingPage = () => {
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
         await onUpgradePlan(selectedPlan[0]?.id)
-        toast.success(formatMessage({id: 'Successfully connected your linkedin account'}))
-        navigate('/campaigns')
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
