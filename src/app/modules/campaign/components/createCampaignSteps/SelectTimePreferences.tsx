@@ -34,31 +34,31 @@ export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; su
     setDefaultSelectedEndTime(event.target.value)
   }
 
-  // const getAllTimeZones = async () => {
-  //   try {
-  //     const {
-  //       data: {data},
-  //     } = await getAllTimezones()
-  //     setTimezoneOptions(data)
-  //   } catch (err) {
-  //     console.log(err)
-  //   }
-  // }
+  const getAllTimeZones = async () => {
+    try {
+      const {
+        data: {data},
+      } = await getAllTimezones()
+      setTimezoneOptions(data)
+    } catch (err) {
+      console.log(err)
+    }
+  }
 
-  // const getTimeZone = async () => {
-  //   try {
-  //     const {
-  //       data: {time_zone},
-  //     } = await getLocation()
-  //     setUserTimeZone(time_zone.gmt_offset / 3600)
-  //     getAllTimeZones()
-  //   } catch (err) {
-  //     console.log(err)
-  //   }
-  // }
-  // useEffect(() => {
-  //   getTimeZone()
-  // }, [])
+  const getTimeZone = async () => {
+    try {
+      const {
+        data: {time_zone},
+      } = await getLocation()
+      setUserTimeZone(time_zone.gmt_offset / 3600)
+      getAllTimeZones()
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  useEffect(() => {
+    getTimeZone()
+  }, [])
 
   const createWorkingHour = async () => {
     try {
