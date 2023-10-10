@@ -28,19 +28,58 @@ export const CustomiseInputBoxesModal = ({
 }) => {
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
+  const textAreaRefSecondaryMsg = useRef<HTMLTextAreaElement | null>(null)
+
+  // useStates
+  const [lastfocussedId, setLastfocussedId] = useState<string>('')
+
+  const handleInputFocus = (event: any) => {
+    if (event.target.id) {
+      setLastfocussedId(event.target.id)
+    }
+  }
+
   const appendVariableToPrimaryMsg = (variable: string) => {
     const textarea = textAreaRef.current
-    if (textarea) {
-      const startPos = textarea.selectionStart
-      const endPos = textarea.selectionEnd
-      setPrimaryMsg((prevMsg) => {
-        const messageStart = prevMsg.substring(0, startPos)
-        const messageEnd = prevMsg.substring(endPos, prevMsg.length)
-        return `${messageStart}${variable}${messageEnd}`
-      })
-      textarea.selectionStart = startPos + variable.length
-      textarea.selectionEnd = startPos + variable.length
-      textarea.focus()
+    const textareaSecondary = textAreaRefSecondaryMsg.current
+    if (lastfocussedId === 'message' && textarea) {
+      const startPos = textarea!.selectionStart
+      const endPos = textarea!.selectionEnd
+      const currentText = textarea!.value
+
+      const messageStart = currentText.substring(0, startPos)
+      const messageEnd = currentText.substring(endPos, currentText.length)
+
+      const updatedMsg = `${messageStart}${variable}${messageEnd}`
+
+      setPrimaryMsg(updatedMsg)
+
+      setTimeout(() => {
+        const newSelectionStart = startPos + variable.length
+        const newSelectionEnd = startPos + variable.length
+        textarea!.selectionStart = newSelectionStart
+        textarea!.selectionEnd = newSelectionEnd
+        textarea!.focus()
+      }, 0)
+    } else if (lastfocussedId === 'alternateMsg' && textareaSecondary) {
+      const startPos = textareaSecondary!.selectionStart
+      const endPos = textareaSecondary!.selectionEnd
+      const currentText = textareaSecondary!.value
+
+      const messageStart = currentText.substring(0, startPos)
+      const messageEnd = currentText.substring(endPos, currentText.length)
+
+      const updatedMsg = `${messageStart}${variable}${messageEnd}`
+
+      setSecondaryMsg(updatedMsg)
+
+      setTimeout(() => {
+        const newSelectionStart = startPos + variable.length
+        const newSelectionEnd = startPos + variable.length
+        textareaSecondary!.selectionStart = newSelectionStart
+        textareaSecondary!.selectionEnd = newSelectionEnd
+        textareaSecondary!.focus()
+      }, 0)
     }
   }
 
@@ -67,19 +106,19 @@ export const CustomiseInputBoxesModal = ({
             <div className='d-flex justify-content-between'>
               <button
                 className='variable-buttons'
-                onClick={() => appendVariableToPrimaryMsg('%%first_name%%')}
+                onClick={() => appendVariableToPrimaryMsg(' %%first_name%% ')}
               >
                 {formatMessage({id: 'First name'})}
               </button>
               <button
                 className='variable-buttons'
-                onClick={() => appendVariableToPrimaryMsg('%%last_name%%')}
+                onClick={() => appendVariableToPrimaryMsg(' %%last_name%% ')}
               >
                 {formatMessage({id: 'Last name'})}
               </button>
               <button
                 className='variable-buttons'
-                onClick={() => appendVariableToPrimaryMsg('%%position%%')}
+                onClick={() => appendVariableToPrimaryMsg(' %%position%% ')}
               >
                 {formatMessage({id: 'Position'})}
               </button>
@@ -87,13 +126,13 @@ export const CustomiseInputBoxesModal = ({
             <div className='d-flex justify-content-between my-5'>
               <button
                 className='variable-buttons'
-                onClick={() => appendVariableToPrimaryMsg('%%company%%')}
+                onClick={() => appendVariableToPrimaryMsg(' %%company%% ')}
               >
                 {formatMessage({id: 'Company'})}
               </button>
               <button
                 className='variable-buttons'
-                onClick={() => appendVariableToPrimaryMsg('%%country%%')}
+                onClick={() => appendVariableToPrimaryMsg(' %%country%% ')}
               >
                 {formatMessage({id: 'Country'})}
               </button>
@@ -101,6 +140,7 @@ export const CustomiseInputBoxesModal = ({
                 <button
                   className='variable-buttons'
                   onClick={() => setIsOpenVariables(!isOpenVariables)}
+                  disabled={lastfocussedId === 'alternateMsg'}
                 >
                   {formatMessage({id: 'More'})}
                   <img
@@ -123,14 +163,15 @@ export const CustomiseInputBoxesModal = ({
             <textarea
               required
               className='form-control font-size-13 font-weight-400'
-              id='w3review'
-              name='w3review'
+              id='message'
+              name='message'
               placeholder={formatMessage({id: 'Message*'})}
               onChange={(e) => {
                 setPrimaryMsg(e.target.value)
               }}
               value={primaryMsg}
               ref={textAreaRef}
+              onFocus={handleInputFocus}
             ></textarea>
           </div>
           <div className='mt-5'>
@@ -140,13 +181,15 @@ export const CustomiseInputBoxesModal = ({
             <textarea
               required
               className='form-control font-size-13 font-weight-400'
-              id='w3review'
-              name='w3review'
+              id='alternateMsg'
+              name='alternateMsg'
               placeholder={formatMessage({id: 'Message*'})}
               onChange={(e) => {
                 setSecondaryMsg(e.target.value)
               }}
               value={secondaryMsg}
+              ref={textAreaRefSecondaryMsg}
+              onFocus={handleInputFocus}
             ></textarea>
           </div>
         </Modal.Body>
