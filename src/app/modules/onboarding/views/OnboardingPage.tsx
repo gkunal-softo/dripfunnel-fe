@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {connectLinkedin, getLocation, getPlans} from '../core/_requests'
+import {connectLinkedin, getPlans} from '../core/_requests'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
@@ -13,6 +13,7 @@ import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
 import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {Spinner} from '../../widgets/components/General/Spinner'
+import {getLocation} from '../../auth/core/_requests'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
@@ -125,7 +126,9 @@ export const OnboardingPage = () => {
     const getTimeZone = async () => {
       try {
         const {
-          data: {country_name},
+          data: {
+            data: {country: country_name},
+          },
         } = await getLocation()
         if (country_name === 'India') {
           setCurrencyCode('INR')
