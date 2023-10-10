@@ -5,12 +5,15 @@ import {Form, Formik} from 'formik'
 import '../../styles/_campaign.scss'
 import {hoursOptions} from '../../core/_constants'
 import {getLocation} from '../../../onboarding/core/_requests'
-import {getAllTimezones} from '../../core/_requests'
+import {createWorkingHours, getAllTimezones} from '../../core/_requests'
 import {timeZone} from '../../core/models/_timeZone'
 import {ChangeEvent} from 'react'
+import {useNavigate} from 'react-router-dom'
 
-export const SelectTimePreferences = () => {
+export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; submitStep: any}) => {
   const {formatMessage} = useIntl()
+  const navigate = useNavigate()
+
   // useStates
   const [defaultSelectedStartTime, setDefaultSelectedStartTime] = useState<string>(
     hoursOptions[9].id
@@ -18,39 +21,59 @@ export const SelectTimePreferences = () => {
   const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
   const [userTimeZone, setUserTimeZone] = useState<number>(0)
   const [timezoneOptions, setTimezoneOptions] = useState<timeZone[]>([])
+  const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
+  const [timezoneId, setTimezonId] = useState<number>(75)
+  const [campaignId, setCampaignId] = useState<number>(1)
 
   const handleSelectChangeStartTime = (event: ChangeEvent<HTMLSelectElement>) => {
+    console.log(event.target.value, ' start date')
     setDefaultSelectedStartTime(event.target.value)
   }
   const handleSelectChangeEndTime = (event: ChangeEvent<HTMLSelectElement>) => {
+    console.log(event.target.value, ' end date')
     setDefaultSelectedEndTime(event.target.value)
   }
 
-  const getAllTimeZones = async () => {
-    try {
-      const {
-        data: {data},
-      } = await getAllTimezones()
-      setTimezoneOptions(data)
-    } catch (err) {
-      console.log(err)
-    }
-  }
+  // const getAllTimeZones = async () => {
+  //   try {
+  //     const {
+  //       data: {data},
+  //     } = await getAllTimezones()
+  //     setTimezoneOptions(data)
+  //   } catch (err) {
+  //     console.log(err)
+  //   }
+  // }
 
-  const getTimeZone = async () => {
+  // const getTimeZone = async () => {
+  //   try {
+  //     const {
+  //       data: {time_zone},
+  //     } = await getLocation()
+  //     setUserTimeZone(time_zone.gmt_offset / 3600)
+  //     getAllTimeZones()
+  //   } catch (err) {
+  //     console.log(err)
+  //   }
+  // }
+  // useEffect(() => {
+  //   getTimeZone()
+  // }, [])
+
+  const createWorkingHour = async () => {
     try {
-      const {
-        data: {time_zone},
-      } = await getLocation()
-      setUserTimeZone(time_zone.gmt_offset / 3600)
-      getAllTimeZones()
-    } catch (err) {
-      console.log(err)
+      console.log('start: ', defaultSelectedStartTime, ' endtime: ', defaultSelectedEndTime)
+      // const {
+      //   data: {data, success, errors},
+      // } = await createWorkingHours(defaultSelectedStartTime,defaultSelectedEndTime,isWeekendsInclude,timezoneId,campaignId)
+      // if(success){
+      //   submitStep()
+      // }
+      submitStep()
+    } catch (error: any) {
+      console.log(error)
     }
   }
-  useEffect(() => {
-    getTimeZone()
-  }, [])
 
   return (
     <>
@@ -62,7 +85,7 @@ export const SelectTimePreferences = () => {
           <Formik
             initialValues={() => console.log('jhdv')}
             // validationSchema={}
-            onSubmit={() => console.log('jhdv')}
+            onSubmit={createWorkingHour}
           >
             {(formik) => {
               return (
@@ -130,11 +153,56 @@ export const SelectTimePreferences = () => {
                         </div>
                       </div>
                     </div>
+                    <div className=' mb-6'>
+                      <div className='col-lg-8'>
+                        <div className='row'>
+                          <div className='col-lg-6 fv-row d-flex gap-2'>
+                            <label className='col-form-label required'>
+                              {formatMessage({id: 'Weekends'})}
+                            </label>
+                            <input
+                              className='form-check-input col-form-label mt-2'
+                              type='checkbox'
+                              value={isWeekendsInclude ? '1' : '0'}
+                              onChange={(e) => setIsWeekendsInclude(e.target.checked)}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </Form>
               )
             }}
           </Formik>
+        </div>
+
+        <div className='d-flex flex-stack pt-10'>
+          <div className='d-flex gap-6 justify-content-end w-100'>
+            <button
+              type='button'
+              className='btn btn-lg btn-light me-3 w-md-auto w-50 border font-size-13 font-weight-400'
+              // data-kt-stepper-action='previous'
+              onClick={prevStep}
+            >
+              {formatMessage({id: 'Go Back'})}
+            </button>
+
+            <button
+              type='button'
+              className='btn btn-primary text-white fw-bold w-md-auto w-50 font-size-13 font-weight-400'
+              onClick={submitStep}
+            >
+              {formatMessage({id: 'Save changes'})}
+            </button>
+            <button
+              type='button'
+              className='border border-primary btn text-primary w-md-auto w-50 font-size-13 font-weight-400'
+              onClick={() => navigate('/updates/templates')}
+            >
+              {formatMessage({id: 'Discard'})}
+            </button>
+          </div>
         </div>
       </div>
     </>

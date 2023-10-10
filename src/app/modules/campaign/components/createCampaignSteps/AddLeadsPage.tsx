@@ -6,9 +6,9 @@ import {AddLeadsModal} from '../view/AddLeadsModal'
 import {CreateLeadList} from '../../core/_requests'
 import {leadListObject} from '../../core/_models'
 import {toast} from 'react-toastify'
-import {useParams} from 'react-router-dom'
+import {useNavigate, useParams} from 'react-router-dom'
 
-export const AddLeadsPage = () => {
+export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: any}) => {
   const {formatMessage} = useIntl()
   const [leadlist, setLeadList] = useState<leadListObject>()
   const [leadListLoader, setleadListLoader] = useState<boolean>(false)
@@ -17,6 +17,9 @@ export const AddLeadsPage = () => {
   const [name, setName] = useState<string>('')
   const [linkedInURL, setLinkedInURL] = useState<string>('')
   const {campaignId} = useParams()
+  const navigate = useNavigate()
+  const [isDisable, setIsDisable] = useState<boolean>(true)
+
   const checkInput = async () => {
     const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
     if (name.trim() !== '' && linkedInRegex.test(linkedInURL)) {
@@ -38,6 +41,7 @@ export const AddLeadsPage = () => {
         } = await CreateLeadList(name, linkedInURL, campaignValue)
         if (success) {
           setleadListLoader(false)
+          setIsDisable(false)
           setLeadList(data)
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
@@ -63,14 +67,42 @@ export const AddLeadsPage = () => {
         <div>
           <h5>{formatMessage({id: 'Lists of leads'})}</h5>
         </div>
-        <div className='add-leads-container'>
-          <img className='rounded-circle' src={addImg} height='180px' width='180px' />
-          <p className='fw-bold mt-11'>
-            {formatMessage({id: 'Add leads from linkedin to this campaign'})}
-          </p>
-          <button className='btn mt-5 add-leads-btn' onClick={() => setOpenLeadsModal(true)}>
-            {formatMessage({id: 'Add leads'})}
-          </button>
+        {!leadlist ? (
+          <div className='add-leads-container'>
+            <img className='rounded-circle' src={addImg} height='180px' width='180px' />
+            <p className='fw-bold mt-11'>
+              {formatMessage({id: 'Add leads from linkedin to this campaign'})}
+            </p>
+            <button className='btn mt-5 add-leads-btn' onClick={() => setOpenLeadsModal(true)}>
+              {formatMessage({id: 'Add leads'})}
+            </button>
+          </div>
+        ) : (
+          <>
+            <h1>{leadlist?.name}</h1>
+          </>
+        )}
+        <div className='d-flex flex-stack pt-10'>
+          <div className='d-flex gap-6 justify-content-end w-100'>
+            <button
+              type='button'
+              className='border border-primary btn text-primary w-md-auto w-50 font-size-13 cursor-pointer'
+              onClick={() => navigate('/campaigns')}
+            >
+              {formatMessage({id: 'Discard'})}
+            </button>
+
+            <button
+              type='button'
+              className='btn btn-lg btn-primary w-md-auto w-50 font-size-13 cursor-pointer'
+              onClick={submitStep}
+              disabled={isDisable}
+            >
+              <span className='indicator-label font-size-13 p-0'>
+                {formatMessage({id: 'Save changes'})}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
       <AddLeadsModal

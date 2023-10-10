@@ -4,6 +4,7 @@ export interface workflowAction {
   isBinary: boolean
   user: string
   workflowId: string
+  campaignId: number
 }
 export interface workflowSteps {
   workflowStepId: number | null

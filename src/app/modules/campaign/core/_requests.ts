@@ -5,6 +5,8 @@ export const CREATE_LEAD_LIST_URL = `${API_URL}/campaign/add-leadlist`
 
 export const GET_ALL_TIMEZONES = `${API_URL}/timezones`
 export const GET_ALL_WORKFLOW = `${API_URL}/workflow`
+export const CREATE_WORKINGHOUR = `${API_URL}/campaign/workinghour`
+export const ADD_WORKFLOW = `${API_URL}/campaign/add-workflow`
 
 export const getAllCampaigns = () => {
   return axios.get(`${GET_CAMPAIGNS_URL}`, {
@@ -48,6 +50,39 @@ export const getAllTimezones = () => {
 
 export const getAllWorkflow = () => {
   return axios.get(`${GET_ALL_WORKFLOW}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const createWorkingHours = (
+  startTime: string,
+  endTime: string,
+  includeWeekEnds: boolean,
+  timezoneId: number,
+  campaignId: number
+) => {
+  const payload = {
+    startTime: parseInt(startTime),
+    endTime: parseInt(endTime),
+    includeWeekEnds: includeWeekEnds,
+    timezoneId: timezoneId,
+    campaignId: campaignId,
+  }
+  return axios.post(`${CREATE_WORKINGHOUR}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const createWorkFlow = (campaignId: number, workflowId: number) => {
+  const payload = {
+    campaignId: campaignId,
+    workflowId: workflowId,
+  }
+  return axios.post(`${ADD_WORKFLOW}`, payload, {
     validateStatus() {
       return true
     },

@@ -2,9 +2,12 @@ import React from 'react'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {FilterForLeads} from './FilterForLeads'
+import {useNavigate} from 'react-router-dom'
 
-export const CampaignSettingsPage = () => {
+export const CampaignSettingsPage = ({prevStep, submitStep}: {prevStep: any; submitStep: any}) => {
   const {formatMessage} = useIntl()
+  const navigate = useNavigate()
+
   return (
     <>
       <div className='card row'>
@@ -48,6 +51,33 @@ export const CampaignSettingsPage = () => {
               <div className='col-md-6 w-50'>
                 <FilterForLeads />
               </div>
+            </div>
+          </div>
+          <div className='d-flex flex-stack pt-10'>
+            <div className='d-flex gap-6 justify-content-end w-100'>
+              <button
+                type='button'
+                className='btn btn-lg btn-light me-3 w-md-auto w-50 border font-size-13 font-weight-400'
+                // data-kt-stepper-action='previous'
+                onClick={prevStep}
+              >
+                {formatMessage({id: 'Go Back'})}
+              </button>
+
+              <button
+                type='button'
+                className='btn btn-primary text-white fw-bold w-md-auto w-50 font-size-13 font-weight-400'
+                onClick={submitStep}
+              >
+                {formatMessage({id: 'Save & Launch'})}
+              </button>
+              <button
+                type='button'
+                className='border border-primary btn text-primary w-md-auto w-50 font-size-13 font-weight-400'
+                onClick={() => navigate('/updates/templates')}
+              >
+                {formatMessage({id: 'Discard'})}
+              </button>
             </div>
           </div>
         </div>

@@ -11,7 +11,7 @@ export const WorkflowCards = ({
   cardId,
 }: {
   name: string
-  user: string
+  user: any
   img: string
   selectedCardId: string
   cardId: string
@@ -22,7 +22,7 @@ export const WorkflowCards = ({
       <div className='workflow-Card-Wrapper mt-5'>
         <div className={`${selectedCardId === cardId ? 'selected-card-workflow' : ''} card`}>
           <p className='edit-icon text-white p-2 rounded card-top-text'>
-            {user ? user : formatMessage({id: 'DripFunnel'})}
+            {user ? user.firstName : formatMessage({id: 'DripFunnel'})}
           </p>
           <img src={img} className='img-fluid' alt='Card' />
           <div className='workflow-card-body'>
