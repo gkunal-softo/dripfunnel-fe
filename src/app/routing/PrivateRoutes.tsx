@@ -44,7 +44,10 @@ const PrivateRoutes = () => {
         <>
           <Route index element={<Navigate to='/onboarding/' />} />
           <Route path='/onboarding' element={<OnboardingPage />} />
-          <Route path='/campaigns' element={<LoadingPage />} />
+          <Route element={<MasterLayout />}>
+            <Route path='/campaigns' element={<LoadingPage />} />
+          </Route>
+
           <Route path='*' element={<ErrorsPage />} />
         </>
       )}
