@@ -46,13 +46,21 @@ export const Layout = () => {
             <div className='text-white me-auto'>
               &copy; {new Date().getFullYear()} {formatMessage({id: 'DripFunnel'})}
             </div>
-            <a href='https://www.dripfunnel.com/privacypolicy.html' className='me-24px text-white'>
+            <a
+              href='https://www.dripfunnel.com/privacypolicy.html'
+              target='_blank'
+              className='me-24px text-white'
+            >
               {formatMessage({id: 'Privacy Policy'})}
             </a>
-            <a href='https://www.dripfunnel.com/termsofservice.html' className='me-24px text-white'>
+            <a
+              href='https://www.dripfunnel.com/termsofservice.html'
+              target='_blank'
+              className='me-24px text-white'
+            >
               {formatMessage({id: 'Terms of use'})}
             </a>
-            <a href='mailto:contact@dripfunnel.com' className='text-white'>
+            <a href='mailto:contact@dripfunnel.com' target='_blank' className='text-white'>
               {formatMessage({id: 'Support'})}
             </a>
           </div>
