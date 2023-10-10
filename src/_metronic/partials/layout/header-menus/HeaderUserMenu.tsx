@@ -34,14 +34,13 @@ const HeaderUserMenu: FC = () => {
           </div>
 
           <div className='d-flex flex-column'>
+            <div className='fw-bold text-muted text-hover-primary fs-7 wrap ms-1'>
+              {currentUser?.email}
+            </div>
             <div className='fw-bolder d-flex align-items-center fs-5'>
-              {currentUser?.first_name} {currentUser?.first_name}
-              <span className='badge badge-light-success fw-bolder fs-8 px-2 py-1 ms-2'>
+              <span className='badge badge-light-success fw-bolder fs-8 px-2 py-1 mt-1'>
                 {selected}
               </span>
-            </div>
-            <div className='fw-bold text-muted text-hover-primary fs-7 wrap'>
-              {currentUser?.email}
             </div>
           </div>
         </div>
