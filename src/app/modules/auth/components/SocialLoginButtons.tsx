@@ -105,7 +105,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         <button
           type='button'
           onClick={() => googleLogin()}
-          className='btn btn-flex btn-light-primary flex-center text-nowrap py-3 px-5 w-100 h-52px border border-primary'
+          className='btn btn-flex btn-light-primary flex-center text-nowrap py-3 px-5 w-100 h-48px border border-primary'
         >
           <img
             alt='Logo'
@@ -129,7 +129,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         <button
           type='button'
           onClick={linkedInLogin}
-          className='btn btn-flex flex-center btn-linkedin py-3 px-5 w-100 mt-24px h-52px'
+          className='btn btn-flex flex-center btn-linkedin py-3 px-5 w-100 mt-24px h-48px'
         >
           <img
             alt='Logo'
