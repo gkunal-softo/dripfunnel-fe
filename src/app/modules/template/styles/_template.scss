@@ -79,6 +79,30 @@
   background-color: #ff8f55;
 }
 
+.node-value-margin {
+  font-weight: bold;
+  border: 1px solid transparent;
+  padding: 5px;
+  width: 10rem;
+  align-items: center;
+  text-align: center;
+  margin: 0rem 2.5rem 0 2.5rem;
+  border-radius: 0 0.625rem 0 0.625rem;
+  background-color: #ff8f55;
+}
+
+.end-node-value-margin {
+  font-weight: bold;
+  border: 1px solid transparent;
+  padding: 5px;
+  width: 10rem;
+  align-items: center;
+  text-align: center;
+  margin: 0rem 2.5rem 0 2.5rem;
+  border-radius: 0 0.625rem 0 0.625rem;
+  background-color: gray;
+}
+
 .end-node-value {
   font-weight: bold;
   border: 1px solid transparent;

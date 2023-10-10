@@ -83,7 +83,13 @@ const TreeStructure = ({
         <div className='node-container'>
           <div
             className={`${
-              node?.workflowAction?.isEnd ? 'end-node-value' : 'node-value'
+              node?.workflowAction?.isEnd
+                ? isBinary
+                  ? 'end-node-value'
+                  : 'end-node-value-margin'
+                : isBinary
+                ? 'node-value'
+                : 'node-value-margin'
             } d-flex justify-content-between`}
           >
             <img
