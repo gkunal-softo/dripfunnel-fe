@@ -54,7 +54,7 @@ export const OnboardingPage = () => {
       } = await updateBillingAccess(planName, planId)
       if (success) {
         toast.success(formatMessage({id: 'Successfully Onboarded'}))
-        navigate('/campaigns')
+
         const result: any = await getBillingDetailsAPI!()
         if (result) {
           const tokenObj = {
@@ -63,6 +63,7 @@ export const OnboardingPage = () => {
           saveAuth(tokenObj)
           setUserToken(result.token)
           setBillingData(result.billingDetails)
+          navigate('/campaigns')
         }
       } else {
         errors.forEach((error: string) => {
