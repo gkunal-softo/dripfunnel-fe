@@ -7,6 +7,7 @@ export const DELETE_WORKFLOW = `${API_URL}/workflow`
 export const CREATE_WORKFLOW_STEP = `${API_URL}/workflow/step`
 export const UPDATE_WORKFLOW_STEP_VALUE = `${API_URL}/workflow/value`
 export const DELETE_WORKFLOW_STEP = `${API_URL}/workflow/step`
+export const GET_SINGLE_STEP_VALUES = `${API_URL}/workflow/value`
 
 export const getWorkflowActions = () => {
   return axios.get(`${GET_WORKFLOW_ACTIONS}`, {
@@ -102,6 +103,14 @@ export const updateWorkflowStep = (
 
 export const deleteWorkflowStep = (workflowStepId: number | null) => {
   return axios.delete(`${DELETE_WORKFLOW_STEP}/${workflowStepId}`, {
+    validateStatus(status) {
+      return true
+    },
+  })
+}
+
+export const getSingleWorkflowStepValues = (workflowStepId: number | null) => {
+  return axios.get(`${GET_SINGLE_STEP_VALUES}/${workflowStepId}`, {
     validateStatus(status) {
       return true
     },
