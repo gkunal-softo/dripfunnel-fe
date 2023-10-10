@@ -129,7 +129,7 @@ const TextInput = ({
                 isCheckbox
                   ? 'form-check-input terms mb-n1'
                   : clsx(
-                      'form-control h-40px font-size-14 login-input',
+                      'form-control font-size-14 login-input',
                       {
                         'is-invalid-local':
                           !isSocialMedia && formik.touched[fieldName] && formik.errors[fieldName],
@@ -175,11 +175,11 @@ const TextInput = ({
               {customText}
               {linkText1 && linkText2 && (
                 <>
-                  <a href={`${slug1}`} className='ms-1 fw-bold link-primary'>
+                  <a href={`${slug1}`} target='_blank' className='ms-1 fw-bold link-primary'>
                     {linkText1}
                   </a>{' '}
                   &{' '}
-                  <a href={`${slug2}`} className='fw-bold link-primary'>
+                  <a href={`${slug2}`} target='_blank' className='fw-bold link-primary'>
                     {linkText2}
                   </a>
                 </>
