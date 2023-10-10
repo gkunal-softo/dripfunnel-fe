@@ -82,15 +82,19 @@ export const CustomButton = ({
           type='submit'
           onClick={onSubmit}
           className={`btn ${margin} ${
-            buttonColor ? buttonColor : 'btn_bg_color text-white'
-          } custom-button-property ${height ? `h-md-${height}px` : ''}`}
+            buttonColor ? buttonColor : 'text-white'
+          } custom-button-property ${height ? `h-${height}px` : ''}  ${
+            isSubmitting || !isValid || (!isAcceptTerms && isAcceptTermsPresent) || isdisable
+              ? 'btn-disable-color'
+              : 'btn_bg_color'
+          }`}
           disabled={
             isSubmitting || !isValid || (!isAcceptTerms && isAcceptTermsPresent) || isdisable
           }
         >
-          {!loading && <span className='indicator-label font-size-13 p-0'>{buttonText}</span>}
+          {!loading && <span className='indicator-label font-size-14 p-0'>{buttonText}</span>}
           {loading && (
-            <span className='indicator-label font-size-13 p-0'>
+            <span className='indicator-label font-size-14 p-0'>
               {formatMessage({id: 'Please wait...'})}
               <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
             </span>
