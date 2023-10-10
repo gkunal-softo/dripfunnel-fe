@@ -1,0 +1,120 @@
+import React, {useState} from 'react'
+import '../../styles/_campaign.scss'
+import {useIntl} from 'react-intl'
+import Tabs, {Tab} from 'react-best-tabs'
+import {FileUpload} from '../../../widgets/components/FileUpload'
+
+export const CampaignModalTab = ({
+  linkedInURL,
+  setLinkedInURL,
+}: {
+  linkedInURL: string
+  setLinkedInURL: (value: string) => void
+}) => {
+  const {formatMessage} = useIntl()
+  // useStates
+  const [key, setKey] = useState(1)
+  const [modelStatus, setModelStatus] = useState<boolean>(false)
+
+  const handleOpen = () => {
+    setModelStatus(true)
+  }
+  const handleClose = () => {
+    setModelStatus(false)
+  }
+  return (
+    <>
+      <>
+        <Tabs
+          activeTab={1}
+          className='font-size-13'
+          ulClassName='text-muted  dark-border setting-tabs'
+          activityClassName='bg-primary'
+          onClick={(event, tab) => setKey(tab)}
+        >
+          {
+            <Tab title={formatMessage({id: 'Linkedin Search URL'})} className={`mr-3 mt-2`}>
+              <div>
+                <div className='mt-4'>
+                  <div className='mt-5'>
+                    {formatMessage({id: 'Filter profiles in the '})}
+                    <span className='text-add-search'>
+                      {formatMessage({id: 'Linkedin search'})}
+                    </span>
+                    &nbsp;{formatMessage({id: 'and paste the URL below '})}
+                    <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
+                  </div>
+                  <input
+                    type='text'
+                    className='custom-url-box'
+                    placeholder='Enter search url...'
+                    value={linkedInURL}
+                    onChange={(e) => setLinkedInURL(e.target.value)}
+                  />
+                </div>
+              </div>
+            </Tab>
+          }
+          <Tab title={formatMessage({id: 'Paste profile URLs'})} className={`mr-3 mt-2`}>
+            <div className='mt-4'>
+              <div>
+                <div className='mt-5'>
+                  {formatMessage({id: 'Insert the LinkedIn profile URLs into this field'})}
+                  <span className='text-danger'>{formatMessage({id: '*'})}</span>
+                </div>
+                <textarea
+                  required
+                  className='custom-profileUrl-box'
+                  id='w3review'
+                  name='w3review'
+                  placeholder='Enter profile URLs...'
+                ></textarea>
+              </div>
+            </div>
+          </Tab>
+
+          <Tab title={formatMessage({id: 'Upload CSV file'})} className='mr-3 mt-2'>
+            <div className='mt-4'>
+              <div>
+                <input
+                  type='text'
+                  className='custom-url-box'
+                  placeholder='Enter file name...'
+                  required
+                />
+                <div className='d-flex flex-column align-items-center' onClick={handleOpen}>
+                  {' '}
+                  <button className='btn custom-btn-upload-csv'>
+                    {formatMessage({id: 'Upload CSV'})}
+                  </button>
+                </div>
+                <FileUpload
+                  fileSize={2097152}
+                  maxFileNumber={1}
+                  allowType={[
+                    'image/*',
+                    '.jpg',
+                    '.jpeg',
+                    '.png',
+                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'application/pdf',
+                    'application/msword',
+                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+                    'application/vnd.ms-powerpoint',
+                  ]}
+                  metaData={{module: 'doc+img', isProtected: false}}
+                  modalStatus={modelStatus}
+                  handleClose={handleClose}
+                  handleSuccess={(id: number, name: string) => {
+                    console.log('success')
+                  }}
+                />
+              </div>
+            </div>
+          </Tab>
+        </Tabs>
+      </>
+    </>
+  )
+}

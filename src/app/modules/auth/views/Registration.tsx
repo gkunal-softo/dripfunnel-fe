@@ -12,16 +12,19 @@ import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {useNavigate} from 'react-router-dom'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {toast} from 'react-toastify'
-import {getLocation} from '../../onboarding/core/_requests'
+import {useUtmValidator} from '../../../hooks/useUtmValidator'
+import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZone'
 
 export function Registration() {
+  const {utmValues, handleUtmEvents} = useUtmValidator()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
   const {saveAuth, setUserToken} = useAuth()
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [isInvited, setIsInvited] = useState<boolean>(false)
+  const {fetchCountryAndTimeZone} = useFetchCountryAndTimeZone()
   const navigate = useNavigate()
-  const [timeZoneFromIp, setTimeZoneFromIp] = useState<number>(0)
+
   const initialValues = {
     firstname: '',
     lastname: '',
@@ -49,61 +52,18 @@ export function Registration() {
     acceptTerms: Yup.bool(),
   })
 
-  const utmSource = new URL(window.location.href).searchParams.get('utm_source') || null
-  const utmMedium = new URL(window.location.href).searchParams.get('utm_medium') || null
-  const utmCampaign = new URL(window.location.href).searchParams.get('utm_campaign') || null
   const referral = new URL(window.location.href).searchParams.get('r') || null
 
-  const lsUtmSource = localStorage.getItem('utm_source')
-  const lsUtmMedium = localStorage.getItem('utm_medium')
-  const lsUtmCampaign = localStorage.getItem('utm_campaign')
   const lsReferral = localStorage.getItem('referral')
 
-  if (!lsUtmSource) {
-    localStorage.setItem('utm_source', JSON.stringify({firstTouch: utmSource}))
-  } else {
-    localStorage.setItem(
-      'utm_source',
-      JSON.stringify({...JSON.parse(lsUtmSource), lastTouch: utmSource})
-    )
-  }
-  if (!lsUtmMedium) {
-    localStorage.setItem('utm_medium', JSON.stringify({firstTouch: utmMedium}))
-  } else {
-    localStorage.setItem(
-      'utm_medium',
-      JSON.stringify({...JSON.parse(lsUtmMedium), lastTouch: utmMedium})
-    )
-  }
-  if (!lsUtmCampaign) {
-    localStorage.setItem('utm_campaign', JSON.stringify({firstTouch: utmCampaign}))
-  } else {
-    localStorage.setItem(
-      'utm_campaign',
-      JSON.stringify({...JSON.parse(lsUtmCampaign), lastTouch: utmCampaign})
-    )
-  }
   if (!lsReferral?.length) {
     localStorage.setItem('referral', referral || '')
   }
 
-  const localStorageUtmSource = localStorage.getItem('utm_source') || ''
-  const localStorageUtmMedium = localStorage.getItem('utm_medium') || ''
-  const localStorageUtmCampaign = localStorage.getItem('utm_campaign') || ''
   const localStorageReferral = localStorage.getItem('referral') || ''
 
   useEffect(() => {
-    const getTimeZone = async () => {
-      try {
-        const {
-          data: {time_zone},
-        } = await getLocation()
-        setTimeZoneFromIp(time_zone.gmt_offset / 3600)
-      } catch (err) {
-        console.log(err)
-      }
-    }
-    getTimeZone()
+    handleUtmEvents()
   }, [])
 
   const onSubmit = async (
@@ -113,6 +73,7 @@ export function Registration() {
   ) => {
     setLoading(true)
     try {
+      const locationData = await fetchCountryAndTimeZone()
       const {
         data: {data, success, errors},
       } = await register(
@@ -120,14 +81,13 @@ export function Registration() {
         values.firstname,
         values.lastname,
         values.password,
-        localStorageUtmSource,
-        localStorageUtmMedium,
-        localStorageUtmCampaign,
+        utmValues,
         localStorageReferral,
         'en_US',
         'MMM DD, YYYY',
         'hh:mm:ss a',
-        timeZoneFromIp
+        locationData?.timeZone || 5.5,
+        locationData?.countryId! || 103
       )
 
       if (success) {
@@ -164,7 +124,6 @@ export function Registration() {
       } = await acceptInvite(state.inviteToken, values.password)
 
       if (success) {
-        navigate('/')
         await saveAuth(token)
         setUserToken(data.token)
         navigate('/')
@@ -206,29 +165,15 @@ export function Registration() {
               className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework px-3 pe-0'
               id='kt_login_signup_form'
             >
-              {/* begin::Heading */}
-              <div className='text-center mb-11'>
-                <h1 className='text-dark fw-bolder mb-3'>
+              <div className='text-center mb-10'>
+                <h1 className='text-black fw-bolder mb-9 font-size-24'>
                   {formatMessage({id: 'Sign Up to DripFunnel'})}
                 </h1>
-                <div className='text-gray-500 text-center fw-bold fs-4'>
-                  {formatMessage({id: 'Already have an account?'})}{' '}
-                  <Link to='/auth/login/' className='link-primary fw-bold fs-4'>
-                    {formatMessage({id: 'Sign In'})}
-                  </Link>
-                </div>
-              </div>
-              {/* begin::Heading */}
-
-              <div className=' mb-9'>
                 <SocialLoginButtons localStorageReferral={localStorageReferral} />
-                {/* begin::Separator */}
-                <div className='separator separator-content my-14'>
-                  <span className='  fw-semibold fs-6 text-uppercase'>
-                    {formatMessage({id: 'Or'})}
-                  </span>
-                </div>
-                {/* end::Separator */}
+              </div>
+
+              <div className='text-center mb-24px fw-bold font-size-14 text-black'>
+                {formatMessage({id: 'OR'})}
               </div>
 
               {errorsArray?.map((error: string) => <CustomToast status={error} />)}
@@ -240,7 +185,7 @@ export function Registration() {
                     label={formatMessage({id: 'First Name'})}
                     fieldName={'firstname'}
                     formik={formik}
-                    placeholder=''
+                    placeholder={formatMessage({id: 'Enter first name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
                     isDisabled={isInvited}
                     isStarRequired={true}
@@ -252,7 +197,7 @@ export function Registration() {
                     label={formatMessage({id: 'Last Name'})}
                     fieldName={'lastname'}
                     formik={formik}
-                    placeholder=''
+                    placeholder={formatMessage({id: 'Enter last name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
                     isDisabled={isInvited}
                     isStarRequired={true}
@@ -265,7 +210,7 @@ export function Registration() {
                 fieldType={'email'}
                 fieldName={'email'}
                 formik={formik}
-                placeholder={''}
+                placeholder={formatMessage({id: 'Enter Email'})}
                 label={formatMessage({id: 'Email'})}
                 toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.EMAIL'})}
                 isDisabled={isInvited}
@@ -279,7 +224,7 @@ export function Registration() {
                 fieldName={'password'}
                 isPassword={true}
                 formik={formik}
-                placeholder={''}
+                placeholder={formatMessage({id: 'Password'})}
                 label={formatMessage({id: 'Password'})}
                 toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.PASSWORD'})}
                 isStarRequired={true}
@@ -302,14 +247,24 @@ export function Registration() {
 
               {/* begin::Form group */}
               {/* begin::Action */}
-              <CustomButton
-                isSubmitting={formik.isSubmitting}
-                isValid={formik.isValid}
-                isAcceptTerms={formik.values.acceptTerms}
-                buttonText={formatMessage({id: 'Submit'})}
-                loading={loading}
-                isAcceptTermsPresent={true}
-              />
+              <div className='d-flex align-items-center justify-content-between'>
+                <div className='text-center fw-bold font-size-14 text-black'>
+                  {formatMessage({id: 'Already have an account?'})}{' '}
+                  <Link to='/auth/login/' className='link-primary'>
+                    {formatMessage({id: 'Sign In'})}
+                  </Link>
+                </div>
+                <CustomButton
+                  isSubmitting={formik.isSubmitting}
+                  isValid={formik.isValid}
+                  isAcceptTerms={formik.values.acceptTerms}
+                  buttonText={formatMessage({id: 'Sign Up'})}
+                  loading={loading}
+                  isAcceptTermsPresent={true}
+                  height={48}
+                  marginButtom={'m-0'}
+                />
+              </div>
               {/* end::Action */}
               {/* end::Form group */}
             </Form>

@@ -2,6 +2,7 @@ import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
+import {useNavigate} from 'react-router-dom'
 
 export const CampaignListTableBody = ({
   key,
@@ -12,8 +13,9 @@ export const CampaignListTableBody = ({
   acceptanceRate,
   replyRate,
   createdAtDate,
+  status,
 }: {
-  key: string
+  key: number
   name: string
   progressPercent: string
   listOfLeads: string
@@ -21,9 +23,13 @@ export const CampaignListTableBody = ({
   acceptanceRate: string
   replyRate: string
   createdAtDate: string
+  status: string
 }) => {
   const {formatMessage} = useIntl()
-  const [isToggled, setIsToggled] = useState(false)
+  const navigate = useNavigate()
+
+  // useStates
+  const [isToggled, setIsToggled] = useState<boolean>(status === 'INACTIVE' ? false : true)
 
   const toggle = () => {
     setIsToggled(!isToggled)
@@ -33,10 +39,13 @@ export const CampaignListTableBody = ({
       <tbody key={key}>
         <tr className='bg-white'>
           <td>
-            <div className='d-flex justify-content-md-start'>
+            <div
+              className='d-flex justify-content-md-start cursor-pointer'
+              onClick={() => navigate('single-campaign')}
+            >
               <img
                 className='me-3'
-                src={toAbsoluteUrl('media/icons/investor/dummy_profile_user.svg')}
+                src={toAbsoluteUrl('/media/icons/investor/dummy_profile_user.svg')}
                 height='55px'
                 width='55px'
               />
@@ -60,7 +69,7 @@ export const CampaignListTableBody = ({
             <div className='d-flex justify-content-md-start mb-0'>
               <img
                 className='mt-n4 me-2'
-                src={toAbsoluteUrl('media/icons/investor/hamburger.svg')}
+                src={toAbsoluteUrl('/media/icons/investor/hamburger.svg')}
               />
               <p className='fw-bold table-body-dynamic-text'>{listOfLeads}</p>
             </div>
@@ -70,7 +79,7 @@ export const CampaignListTableBody = ({
             <div className='d-flex justify-content-md-start'>
               <img
                 className='me-2'
-                src={toAbsoluteUrl('media/icons/investor/user_icon_with_background.svg')}
+                src={toAbsoluteUrl('/media/icons/investor/user_icon_with_background.svg')}
                 height='20px '
                 width='20px'
               />
@@ -96,7 +105,7 @@ export const CampaignListTableBody = ({
                 {isToggled ? 'Active' : 'Not active'}
               </p>
               <img
-                src={toAbsoluteUrl('media/icons/investor/threeDots.svg')}
+                src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
                 height='15px'
                 width='15px'
                 className='mt-4'

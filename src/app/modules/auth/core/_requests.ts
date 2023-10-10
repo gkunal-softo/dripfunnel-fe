@@ -23,6 +23,7 @@ export const ACCEPT_INVITE = `${API_URL}/auth/accept-invite`
 const VERIFY_RESET_LINK = `${API_URL}/auth/reset/verify`
 const RESEND_VERIFICATION = `${API_URL}/auth/resend-verification`
 // export const REQUEST_PASSWORD_URL = `${API_URL}/forgot_password`
+const IPSTACK_URL = `${API_URL}/location`
 
 // Server should return AuthModel
 //signin
@@ -65,14 +66,13 @@ export function register(
   firstname: string,
   lastname: string,
   password: string,
-  utm_source: string,
-  utm_campaign: string,
-  utm_medium: string,
+  utmValues: any,
   referral: string,
   locale: string,
   dateFormat: string,
   timeFormat: string,
-  timeZone: number
+  timeZone: number,
+  countryId: number
 ) {
   return axios.post(
     REGISTER_URL,
@@ -81,14 +81,13 @@ export function register(
       firstName: firstname,
       lastName: lastname,
       password,
-      utm_source,
-      utm_medium,
-      utm_campaign,
+      ...utmValues,
       referral,
       locale,
       dateFormat,
       timeFormat,
       timeZone,
+      countryId,
     },
     {
       validateStatus() {
@@ -172,6 +171,15 @@ export const getTokenStatus = (token: string) => {
 
 export const resendVerification = (payload: {email: string}) => {
   return axios.post(RESEND_VERIFICATION, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+//getLocation
+export const getLocation = () => {
+  return axios.get(IPSTACK_URL, {
     validateStatus() {
       return true
     },

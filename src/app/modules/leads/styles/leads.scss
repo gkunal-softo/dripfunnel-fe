@@ -1,0 +1,89 @@
+@import '../../../../_metronic/assets//sass/layout/mixins.scss';
+
+.laeds-container {
+  margin-left: 30px;
+  margin-right: 10px;
+  margin-top: 15px;
+
+  .card {
+    width: 100%;
+    height: 634px;
+    border-radius: 4px;
+
+    .card-body {
+      margin-bottom: 10px;
+
+      table {
+        // border-bottom: 1px solid #DBDCDE;
+        thead {
+          .table-row {
+            border-bottom: 1px solid #dbdcde;
+            border-bottom: 1px solid #dbdcde;
+
+            td {
+              padding-bottom: 30px;
+            }
+          }
+        }
+
+        tbody {
+          .table-tbody-row {
+            border-bottom: 1px solid #dbdcde;
+
+            td {
+              padding-top: 15px;
+              padding-bottom: 15px;
+              max-width: 200px !important;
+              margin-right: 10px;
+
+              .customTruncate {
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.maxWidth200 {
+  max-width: 200px !important;
+}
+.dropdown-container {
+  .btn.btn-primary:hover,
+  .btn.btn-primary:focus {
+    background-color: white !important;
+    color: #8898a6;
+  }
+
+  .btn-primary {
+    background-color: white;
+    color: #8898a6;
+    font-size: 11px;
+  }
+
+  .dropdown-item {
+    border-bottom: 1px #eff2f5 solid !important;
+    padding: 8px;
+  }
+
+  .bi-three-dots-vertical {
+    background-color: white !important;
+  }
+
+  .dropdown-toggle:hover,
+  .dropdown-toggle:active {
+    .bi-three-dots-vertical {
+      background-color: white !important;
+    }
+  }
+}
+.bi {
+  background-color: #f5f8fa !important;
+  color: #8898a6;
+}

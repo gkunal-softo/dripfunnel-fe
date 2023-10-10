@@ -197,7 +197,7 @@ const ToolbarWrapper = () => {
   useEffect(() => {
     const getBillingDetails = async () => {
       const result = await getBillingDetailsAPI()
-      setBillingData(result)
+      setBillingData(result.billingDetails)
     }
     getBillingDetails()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps

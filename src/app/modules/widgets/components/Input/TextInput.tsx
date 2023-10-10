@@ -60,7 +60,7 @@ const TextInput = ({
         isBeside
           ? 'd-flex'
           : `${fieldName === 'updateTitle' ? '' : isMargin}  ${
-              isMargin && fieldName !== 'updateTitle' ? isMargin : 'mb-8'
+              isMargin && fieldName !== 'updateTitle' ? isMargin : 'mb-24px'
             }`
       } 
       
@@ -75,10 +75,10 @@ const TextInput = ({
           <label
             className={`${
               isCheckbox ? 'form-check form-check-inline' : 'form-label'
-            }   font-size-13  text-dark text-capitalize ms-3 ms-md-0 ${
+            }   font-size-14 text-dark text-capitalize ms-3 ms-md-0 mb-8px ${
               isBeside && isTooltipNotRequired
                 ? 'd-md-flex align-items-md-center  fw-normal mb-0 col-md-12'
-                : 'd-md-flex flex-md-row align-items-md-center '
+                : 'd-md-flex flex-md-row align-items-md-center fw-bold text-dark'
             }`}
             htmlFor='kt_login_toc_agree'
           >
@@ -103,7 +103,7 @@ const TextInput = ({
         {isForgetPassword && (
           <div className='d-flex flex-stack flex-wrap gap-3 fs-base fw-bold '>
             {/* begin::Link */}
-            <Link to='/auth/forgot-password' className='text-clr477'>
+            <Link to='/auth/forgot-password' className='font-size-14 link-primary mb-8px'>
               {formatMessage({id: 'Forgot Password'})}?
             </Link>
             {/* end::Link */}
@@ -111,7 +111,7 @@ const TextInput = ({
         )}
       </div>
       <div className='d-md-flex flex-md-column w-100'>
-        <div className={`position-relative d-md-flex  ${isBeside && 'w-md-50'}`}>
+        <div className={`position-relative d-md-flex align-items-center ${isBeside && 'w-md-50'}`}>
           {isRadio ? (
             <Field
               // id='t_login_toc_agree'
@@ -127,9 +127,9 @@ const TextInput = ({
               // id='t_login_toc_agree'
               className={`${
                 isCheckbox
-                  ? 'form-check-input'
+                  ? 'form-check-input terms mb-n1'
                   : clsx(
-                      'form-control h-40px font-size-12',
+                      'form-control font-size-14 login-input',
                       {
                         'is-invalid-local':
                           !isSocialMedia && formik.touched[fieldName] && formik.errors[fieldName],
@@ -170,16 +170,16 @@ const TextInput = ({
             />
           )}
           {isCheckbox && (
-            <span className='ms-3 fw-semibold'>
+            <span className='ms-3 font-size-14 text-black'>
               {isImage && <img src={isImageValue} className='pe-3' alt='' />}
               {customText}
               {linkText1 && linkText2 && (
                 <>
-                  <a href={`${slug1}`} className='ms-1 link-primary'>
+                  <a href={`${slug1}`} target='_blank' className='ms-1 fw-bold link-primary'>
                     {linkText1}
                   </a>{' '}
                   &{' '}
-                  <a href={`${slug2}`} className='ms-1 link-primary'>
+                  <a href={`${slug2}`} target='_blank' className='fw-bold link-primary'>
                     {linkText2}
                   </a>
                 </>
@@ -198,7 +198,7 @@ const TextInput = ({
                 src={toAbsoluteUrl(
                   hidePassword
                     ? '/media/icons/duotune/general/eyeHide.svg'
-                    : '/media/icons/duotune/general/eye.png'
+                    : '/media/icons/duotune/general/openEye.svg'
                 )}
                 width='24px'
                 height='24px'
@@ -208,7 +208,7 @@ const TextInput = ({
           )}
         </div>
 
-        <div className='text-danger mt-2'>
+        <div className='text-danger mt-1'>
           {isFieldArray ? (
             <FieldArrayErrorMessage name={fieldName} />
           ) : (

@@ -1,0 +1,23 @@
+export type Lead = {
+  leadId: number
+  firstName: string
+  lastName: string
+  profileLinkedInURL: string
+}
+
+export type LeadDataObject = {
+  leadId: number
+  firstName: string
+  lastName: string
+  email: string
+  location: string
+  status: string
+  currentTitle: string
+  currentCompany: string
+  updatedAt: string
+  linkedInProfileImageUrl: string
+}
+export type LeadListObject = {
+  leadListId: number
+  name: string
+}

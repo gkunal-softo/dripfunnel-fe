@@ -1,6 +1,6 @@
 //
 // Main init file of global bootstrap and theme functions, mixins, variables and config
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 //
 
 // Custom functions & mixins
@@ -29,7 +29,7 @@
 $size: 40px;
 body {
   background-color: $body-bg-color;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Inter', sans-serif;
 }
 
 input[type='number']::-webkit-inner-spin-button,
@@ -142,6 +142,15 @@ input[type='date']::-webkit-calendar-picker-indicator {
 .font-size-20 {
   font-size: 20px !important;
 }
+.font-size-10 {
+  font-size: 10px !important;
+}
+.font-size-24 {
+  font-size: 24px !important;
+}
+.font-size-28 {
+  font-size: 28px !important;
+}
 .height-36 {
   height: 36px !important;
 }
@@ -184,8 +193,8 @@ input[type='date']::-webkit-calendar-picker-indicator {
 }
 
 .custom-button-property {
-  font-weight: 400;
-  font-size: 13px !important;
+  font-weight: 600;
+  font-size: 14px !important;
   border-radius: 4px !important;
 }
 .rb-tabs,
@@ -212,4 +221,32 @@ input[type='date']::-webkit-calendar-picker-indicator {
 
 .btn_bg_color {
   background-color: var(--orange-color) !important;
+  &:hover {
+    background-color: var(--orange-hover-color) !important;
+  }
+}
+.btn-disable-color {
+  background-color: var(--orange-disable-color) !important;
+}
+.gap-20 {
+  margin-bottom: 20px;
+}
+.login-input {
+  height: 48px !important;
+  background-color: var(--white-color) !important;
+}
+.link-primary {
+  color: var(--blue-color) !important;
+  &:hover {
+    color: var(--blue-hover-color) !important;
+  }
+}
+.h-52px {
+  height: 52px;
+}
+.mb-24px {
+  margin-bottom: 24px;
+}
+.mb-17px {
+  margin-bottom: 17px;
 }

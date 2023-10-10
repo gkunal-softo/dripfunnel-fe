@@ -1,4 +1,4 @@
-import React, {Dispatch, SetStateAction} from 'react'
+import React, {Dispatch, SetStateAction, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {WorkflowCards} from './WorkflowCards'
 export const SelectWorkflowPage = ({
@@ -24,20 +24,30 @@ export const SelectWorkflowPage = ({
       cardName: 'Template 4',
     },
   ]
-  const selectWorkFlow = () => {
+
+  // useStates
+  const [selectedCardId, setSelectedCardId] = useState<string>('')
+  const selectWorkFlow = (id: string) => {
     setSaveBtnWorkflow(true)
+    setSelectedCardId(id)
   }
   return (
     <>
-      <div className='container d-flex justify-content-between align-items-center workflow-main-wrapper gap-2'>
-        {cardData.map((item) => (
-          <button className='btn p-0 m-0' onClick={() => selectWorkFlow()} key={item.id}>
-            <WorkflowCards
-              name={item.cardName}
-              img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
-            />
-          </button>
-        ))}
+      <div className='gap-2'>
+        <div className='row g-6 g-xl-9 p-5'>
+          {cardData.map((item) => (
+            <div className='col-md-5 col-xl-3 '>
+              <button className='btn p-0 m-0' onClick={() => selectWorkFlow(item.id)} key={item.id}>
+                <WorkflowCards
+                  name={item.cardName}
+                  img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
+                  selectedCardId={selectedCardId}
+                  cardId={item.id}
+                />
+              </button>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   )

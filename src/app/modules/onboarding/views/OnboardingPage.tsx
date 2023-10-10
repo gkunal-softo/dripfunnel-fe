@@ -1,104 +1,112 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {getLocation, getPlans} from '../core/_requests'
+import {connectLinkedin, getPlans} from '../core/_requests'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
+import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
-import {plans} from '../core/_constants'
 import {updateBillingAccess} from '../../profile/core/_requests'
 import {toast} from 'react-toastify'
+import TextInput from '../../widgets/components/Input/TextInput'
+import {Form, Formik} from 'formik'
+import * as Yup from 'yup'
+import {CustomButton} from '../../widgets/components/UI/CustomButton'
+import {Spinner} from '../../widgets/components/General/Spinner'
+import {getLocation} from '../../auth/core/_requests'
 
 export const OnboardingPage = () => {
-  const [modalShow, setModalShow] = useState(false)
   const {formatMessage} = useIntl()
-  const [price, setPrice] = useState('0')
+  const [currencyCode, setCurrencyCode] = useState('')
   const {getBillingDetailsAPI} = useGetBillingData()
-
-  const [plans, setPlans] = useState<any>([])
-  const [currencyCode, setCurrencyCode] = useState('INR')
+  const [getApiLoading, setApiLoading] = useState(true)
   const {
     setShowBillingModal,
     setBillingData,
-    billingData,
-    setSelected,
-    setCurrencyBill,
-    setCurrentState,
-    selected,
-    currencyBill,
-    currentState,
     setNewTeam,
+    selectedPlan,
+    setUserToken,
+    saveAuth,
+    setSelectedPlan,
   } = useAuth()
-
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  useEffect(() => {
-    const billPlan = localStorage.getItem('plan')
-    const plan: any = billPlan?.split('-')
-    if (plan) {
-      if (plan[0]) {
-        setSelected(plan[0])
-      }
-      if (plan[1]) {
-        setCurrencyBill(plan[1])
-      }
-      if (plan[2]) {
-        setCurrentState(plan[2])
-      }
-      if (plan[0] && plan[1] && plan[2]) {
-        const data: any = plans.find((p: any) => p.title === plan[0])
-        if (plan[2] === 'Monthly') {
-          plan[1] === 'USD' ? setPrice(data?.priceMonthUSD) : setPrice(data?.priceMonthINR)
-        } else {
-          plan[1] === 'USD' ? setPrice(data?.priceAnnualUSD) : setPrice(data?.priceAnnualINR)
-        }
-      }
-    } else {
-      const getCurrencyCode = async () => {
-        try {
-          const {
-            data: {
-              currency: {code},
-            },
-          } = await getLocation()
-          if (code === 'INR') {
-            setCurrencyBill(code)
-          }
-        } catch (err) {
-          console.log(err)
-        }
-      }
-      getCurrencyCode()
-    }
-  }, [])
-
-  useEffect(() => {
-    if (billingData && Object.keys(billingData).length !== 0) {
-      const plan: any = billingData && billingData?.subscription_items[0]?.item_price_id?.split('-')
-      if (plan) {
-        setSelected(plan[0])
-        setCurrencyBill(plan[1])
-        setCurrentState(plan[2])
-        const price =
-          billingData?.subscription_items[0].amount > 0
-            ? (billingData?.subscription_items[0].amount / 100)?.toFixed(2)
-            : billingData?.subscription_items[0].amount?.toFixed(2)
-
-        setPrice(price)
-      }
-    }
-  }, [billingData]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const onUpgradePlan = async () => {
+  const initialValues = {
+    linkedinEmail: '',
+    linkedinPassword: '',
+  }
+  const linkedinSchema = Yup.object().shape({
+    linkedinEmail: Yup.string()
+      .email(formatMessage({id: 'Invalid email format'}))
+      .max(50, formatMessage({id: 'Maximum 50 characters'}))
+      .required(formatMessage({id: 'Linkedin Email is required'})),
+    linkedinPassword: Yup.string()
+      .min(6, formatMessage({id: 'Minimum 6 characters'}))
+      .max(50, formatMessage({id: 'Maximum 50 characters'}))
+      .required(formatMessage({id: 'Linkedin Password is required'})),
+  })
+  const onUpgradePlan = async (planId: string) => {
+    setLoading(true)
     try {
-      const chargebeePlanId = `${selected}-${currencyBill}-${currentState}`
+      const planName = planId.split('-')[0]
       const {
         data: {success, errors},
-      } = await updateBillingAccess(chargebeePlanId)
+      } = await updateBillingAccess(planName, planId)
       if (success) {
-        toast.success(formatMessage({id: 'Successful Update Plan'}))
+        toast.success(formatMessage({id: 'Successfully Onboarded'}))
+
         const result: any = await getBillingDetailsAPI!()
-        setBillingData(result)
-        navigate('/campaigns')
+        if (result) {
+          const tokenObj = {
+            token: result.token,
+          }
+          saveAuth(tokenObj)
+          setUserToken(result.token)
+          setBillingData(result.billingDetails)
+          navigate('/campaigns')
+        }
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const getAllPlans = async () => {
+    try {
+      setApiLoading(true)
+      const {
+        data: {data, success, errors},
+      } = await getPlans(currencyCode)
+      if (success) {
+        setApiLoading(false)
+        const defaultPlan = data.filter((plan: any) => {
+          if (currencyCode === 'INR') {
+            return plan.id === 'Professional-INR-Yearly'
+          } else if (currencyCode === 'USD') {
+            return plan.id === 'Professional-USD-Yearly'
+          }
+        })
+        setSelectedPlan(defaultPlan)
+      }
+    } catch (err) {
+      setApiLoading(false)
+      console.log(err)
+    }
+  }
+
+  const linkedinConnect = async (values: any) => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
+      if (success) {
+        await onUpgradePlan(selectedPlan[0]?.id)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -109,85 +117,208 @@ export const OnboardingPage = () => {
     }
   }
 
-  const getAllPlans = async () => {
-    try {
-      const {
-        data: {data, success, errors},
-      } = await getPlans(currencyCode)
-      if (success) {
-        setPlans(data)
-      }
-    } catch (err) {
-      console.log(err)
+  useEffect(() => {
+    if (currencyCode) {
+      getAllPlans()
     }
-  }
+  }, [currencyCode])
 
   useEffect(() => {
-    getAllPlans()
+    const getTimeZone = async () => {
+      try {
+        const {
+          data: {
+            data: {country: country_name},
+          },
+        } = await getLocation()
+        if (country_name === 'India') {
+          setCurrencyCode('INR')
+        } else {
+          setCurrencyCode('USD')
+        }
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    getTimeZone()
   }, [])
 
   return (
-    <div className='company-container'>
-      <div className='border border-2 rounded-3 me-10 my-10 p-5'>
-        <div className='d-flex align-items-center mb-2'>
-          <h2 className='font-size-16 m-0'>{selected}</h2>
-          <p className='btn btn-sm btn-light-success fw-semibold m-0 ms-4 font-size-13 py-1 px-3'>
-            {formatMessage({id: 'Selected Plan'})}
-          </p>
-        </div>
-        <div className='d-md-flex justify-content-md-between align-items-md-baseline flex-wrap'>
-          <div>
-            <span className='d-flex align-items-center gap-2'>
-              <span className='bullet bullet-dot'></span>
-              <p className='m-0 text-muted font-size-13'>
-                {formatMessage({id: '30 Days Free trail'})}
-              </p>
-            </span>
-            <span className='d-flex align-items-center gap-2'>
-              <span className='bullet bullet-dot'></span>
-              <p className='m-0 text-muted font-size-13'>
-                {' '}
-                {formatMessage({id: 'No Credit Card Required'})}
-              </p>
-            </span>
-          </div>
-          <div className='d-flex'>
-            <span className='fw-bolder font-size-14 mt-1'>
-              {currencyBill === 'INR' ? '₹' : '$'}
-            </span>
-            <p className='fw-bolder font-size-20 m-0'>
-              {price}/{currentState}
-            </p>
-          </div>
+    <>
+      {getApiLoading ? (
+        <Spinner />
+      ) : (
+        <div className='d-flex justify-content-center align-items-center min-vh-100 text-black'>
+          <div className='company-container container-border d-flex flex-column justify-content-end'>
+            <div className='font-size-24 text-center'>
+              <span className='fw-bold'>{formatMessage({id: 'Enter your Linkedin'})}</span>
+              <span>{formatMessage({id: ' Login and Password'})}</span>
+            </div>
+            <div className=' mt-10 '>
+              <div className='d-flex flex-row justify-content-between'>
+                <div className='col-6'>
+                  <div className='d-flex justify-content-start'>
+                    <img src={plant} className='plant' alt='plant' />
+                    <div className='d-flex flex-column mb-2'>
+                      <h2 className='font-size-20 fw-bold m-0 mb-2'>{selectedPlan[0]?.title}</h2>
+                      <span className='font-size-18 fw-semibold fst-italic'>
+                        {formatMessage({
+                          id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free trial`,
+                        })}
+                      </span>
+                      {/* <div className='change-plan-button'>
+                      <BasicButton
+                        height='44px'
+                        border='1px solid #F5F8FA'
+                        color='#4776E6'
+                        textColor='#FFFFFF'
+                        padding='8px 20px'
+                        buttonText='Change Plan'
+                        minWidth={84}
+                        onClick={() => setShowBillingModal(true)}
+                      />
+                    </div> */}
+                      {/* <span className='d-flex align-items-center gap-2'>
+                      <p className='m-0 text-muted credit-button mt-2'>
+                        {' '}
+                        {formatMessage({id: '*No Credit Card Required'})}
+                      </p>
+                    </span> */}
+                    </div>
+                  </div>
+                  <div className='mt-6 pe-8'>
+                    {selectedPlan[0]?.features?.map((feature: any, index: number) => (
+                      <li className='plan-list' key={index}>
+                        {feature.title}
+                      </li>
+                    ))}
+                  </div>
+                </div>
+                <div className='col-6 ps-6'>
+                  <div className='font-size-14 mb-24px'>
+                    <span className='fw-bold'>
+                      {formatMessage({id: 'Your Linkedin credentials are fully encrypted'})}
+                    </span>
+                    {formatMessage({
+                      id: ' and required to perform automated actions in background.',
+                    })}
+                    <span className='fw-bold'>
+                      {formatMessage({
+                        id: ' We do not have direct access and control over your Linkedin',
+                      })}
+                    </span>
+                    {formatMessage({
+                      id: ' account and you can deactivate this connection in your settings anytime',
+                    })}
+                  </div>
+                  <Formik
+                    initialValues={initialValues}
+                    validationSchema={linkedinSchema}
+                    onSubmit={linkedinConnect}
+                    validateOnMount
+                  >
+                    {(formik) => {
+                      return (
+                        <Form>
+                          <TextInput
+                            fieldType={'email'}
+                            fieldName={'linkedinEmail'}
+                            formik={formik}
+                            placeholder={formatMessage({id: 'Linkedin email'})}
+                            label={formatMessage({id: 'Linkedin email'})}
+                            toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
+                            isStarRequired={true}
+                          />
+                          <TextInput
+                            fieldType={'text'}
+                            fieldName={'linkedinPassword'}
+                            formik={formik}
+                            isPassword={true}
+                            placeholder={formatMessage({id: 'Linkedin Password'})}
+                            label={formatMessage({id: 'Linkedin Password'})}
+                            toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.PASSWORD'})}
+                            isStarRequired={true}
+                          />
+                          <div className='d-flex justify-content-end'>
+                            <CustomButton
+                              isSubmitting={formik.isSubmitting}
+                              isValid={formik.isValid}
+                              buttonText={formatMessage({id: 'Continue'})}
+                              loading={loading}
+                              height={48}
+                              marginButtom={'m-0'}
+                            />
+                          </div>
+                        </Form>
+                      )
+                    }}
+                  </Formik>
+                </div>
+                {/* <div className='d-flex'>
+                <img src={plant} className='align-self-start mt-2 me-4' alt='plant' />
+                <div className='d-flex flex-column mb-2'>
+                  <h2 className='font-size-24 m-0 color-plan mb-2'>{selectedPlan[0]?.title}</h2>
+                  <span className='d-flex align-items-center gap-2'>
+                    <p className='m-0 text-muted font-size-10 free-color-trail'>
+                      {formatMessage({id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free Trial`})}
+                    </p>
+                  </span>
+                  <div className='change-plan-button'>
+                    <BasicButton
+                      height='44px'
+                      border='1px solid #F5F8FA'
+                      color='#4776E6'
+                      textColor='#FFFFFF'
+                      padding='8px 20px'
+                      buttonText='Change Plan'
+                      minWidth={84}
+                      onClick={() => setShowBillingModal(true)}
+                    />
+                  </div>
+                  <span className='d-flex align-items-center gap-2'>
+                    <p className='m-0 text-muted credit-button mt-2'>
+                      {' '}
+                      {formatMessage({id: '*No Credit Card Required'})}
+                    </p>
+                  </span>
+                </div>
+              </div>
 
-          <BasicButton
-            height='44px'
-            border='1px solid #F5F8FA'
-            color='#4776E6'
-            textColor='#FFFFFF'
-            padding='8px 20px'
-            buttonText='Change Plan'
-            minWidth={84}
-            onClick={() => setShowBillingModal(true)}
-          />
+              <div className='flex-end'>
+                <div>
+                  {selectedPlan[0]?.features?.map((feature: any, index: number) => (
+                    <li className='plan-list' key={index}>
+                      {feature.title}
+                    </li>
+                  ))}
+                </div>
+              </div> */}
+              </div>
+            </div>
+            {/* <div className='align-self-end me-5'>
+            <button
+              className='btn btn_bg_color text-white justify-content-end me-3'
+              disabled={loading}
+              onClick={() => {
+                setNewTeam(undefined)
+                if (selectedPlan?.length > 0) {
+                  onUpgradePlan(selectedPlan[0]?.id)
+                }
+              }}
+            >
+              {loading ? (
+                <span className='indicator-progress' style={{display: 'block'}}>
+                  {formatMessage({id: 'Please wait...'})}
+                  <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                </span>
+              ) : (
+                <span>{formatMessage({id: 'Next'})}</span>
+              )}
+            </button>
+          </div> */}
+          </div>
         </div>
-      </div>
-      <div className='mt-md-15 d-flex justify-content-end me-10 my-10'>
-        <button
-          className='btn btn_bg_color text-white'
-          onClick={() => {
-            setNewTeam(undefined)
-            navigate('/campaigns')
-            if (!billingData) {
-              onUpgradePlan()
-            } else {
-              navigate('/campaigns')
-            }
-          }}
-        >
-          {formatMessage({id: 'Next'})}
-        </button>
-      </div>
-    </div>
+      )}
+    </>
   )
 }

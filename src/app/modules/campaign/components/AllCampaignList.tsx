@@ -1,13 +1,73 @@
-import React from 'react'
+import React, {useEffect, useState} from 'react'
 import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
+import {NewCampaignModal} from './view/NewCampaignModal'
+import {getAllCampaigns, createCampaigns} from '../core/_requests'
+import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
+import {campaignObject, newCampaignObject} from '../core/_models'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
+  const [getCampaignsLoader, setGetCampaignsLoader] = useState<boolean>(true)
+  const [campaignsData, setCampaignsData] = useState<campaignObject[]>([])
+  const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
+  const [campaignsCount, setCampaignsCount] = useState<number>(0)
+  const [campaignName, setCampaignName] = useState<string>('')
+  const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+
+  const getCampaignsList = async () => {
+    try {
+      setGetCampaignsLoader(true)
+      const {
+        data: {success, errors, data},
+      } = await getAllCampaigns()
+      if (success) {
+        setCampaignsData(data)
+        setGetCampaignsLoader(false)
+      } else {
+        setGetCampaignsLoader(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setGetCampaignsLoader(false)
+      console.log(err)
+    }
+  }
+
+  const createCampaignName = async () => {
+    try {
+      setCampaignModalLoader(true)
+      const {
+        data: {success, errors, data},
+      } = await createCampaigns(campaignName)
+      if (success) {
+        setCampaignModalLoader(false)
+        setNewCampaign(data)
+        toast.success(formatMessage({id: 'Campaign created successfully'}))
+        setCampaignName('')
+        navigate(`create-flow/${data.campaignId}`)
+      } else {
+        setCampaignModalLoader(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setCampaignModalLoader(false)
+      console.log(err)
+    }
+  }
+  useEffect(() => {
+    getCampaignsList()
+  }, [])
+
+  const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   return (
     <>
       <div className='d-flex justify-content-between px-2'>
@@ -17,7 +77,7 @@ export const AllCampaignList = () => {
         <div>
           <button
             className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
-            onClick={() => navigate('create-flow')}
+            onClick={() => setOpenCampaignModal(true)}
           >
             {formatMessage({id: 'New campaign'})}
           </button>
@@ -34,7 +94,7 @@ export const AllCampaignList = () => {
                 type='search'
                 className='w-100 h-40px  border border-gray-300 rounded-end  ps-12 d-md-block d-none font-size-13 tabs-investordb form-label'
                 id='placeholder_text_color'
-                placeholder='Search Investors '
+                placeholder='Search Campaigns '
               />
             </div>
           </div>
@@ -45,7 +105,15 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='separator border-gray-200'></div>
-      <CampaignListTableHead />
+      <CampaignListTableHead campaignsData={campaignsData} />
+      <NewCampaignModal
+        openCampaignModal={openCampaignModal}
+        setOpenCampaignModal={setOpenCampaignModal}
+        campaignModalLoader={campaignModalLoader}
+        createCampaignName={createCampaignName}
+        campaignName={campaignName}
+        setCampaignName={setCampaignName}
+      />
     </>
   )
 }

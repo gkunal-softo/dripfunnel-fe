@@ -27,9 +27,6 @@ $screen-tab-max: 1024px;
 }
 
 .founder-crate-background {
-  padding: 48px 0 81px;
-  font-family: 'Poppins', sans-serif;
-
   @include phone {
     padding: 33px 0;
   }
@@ -56,9 +53,14 @@ $screen-tab-max: 1024px;
 }
 
 .form-label {
-  color: #585960 !important;
+  color: #000 !important;
 }
-
+.mt-24px {
+  margin-top: 24px;
+}
+.mb-29px {
+  margin-bottom: 29px;
+}
 .text-clr477 {
   color: #4776e6;
 }
@@ -81,11 +83,32 @@ $screen-tab-max: 1024px;
 }
 
 .founder-create-logo > img {
-  @include phone {
-    width: 50%;
-  }
+  height: 52px;
+  margin-bottom: 32px;
 }
 
 .added_height {
   height: 100vh;
+}
+.dripfunnel-bg {
+  background-image: url('../../../../../public//media/auth/dripfunnelBackground.jpg');
+  background-position: center;
+  background-size: cover;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  justify-content: center;
+}
+.layout {
+  background-color: white;
+}
+.welcome {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.info {
+  flex-grow: 0;
 }
