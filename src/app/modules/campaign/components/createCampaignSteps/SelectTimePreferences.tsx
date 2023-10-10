@@ -4,10 +4,10 @@ import {timeZoneOptions} from '../../../profile/core/_constants'
 import {Form, Formik} from 'formik'
 import '../../styles/_campaign.scss'
 import {hoursOptions} from '../../core/_constants'
-import {getLocation} from '../../../onboarding/core/_requests'
 import {getAllTimezones} from '../../core/_requests'
 import {timeZone} from '../../core/models/_timeZone'
 import {ChangeEvent} from 'react'
+import {getLocation} from '../../../auth/core/_requests'
 
 export const SelectTimePreferences = () => {
   const {formatMessage} = useIntl()
@@ -40,9 +40,11 @@ export const SelectTimePreferences = () => {
   const getTimeZone = async () => {
     try {
       const {
-        data: {time_zone},
+        data: {
+          data: {offset},
+        },
       } = await getLocation()
-      setUserTimeZone(time_zone.gmt_offset / 3600)
+      setUserTimeZone(offset)
       getAllTimeZones()
     } catch (err) {
       console.log(err)

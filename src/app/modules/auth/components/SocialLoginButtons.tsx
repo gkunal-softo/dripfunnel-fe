@@ -27,32 +27,34 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
     onSuccess: async (response) => {
       const locationData = await fetchCountryAndTimeZone()
       setLoading1(true)
-      const {
-        data: {data: googleData, errors, success},
-      } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
-        type: 'GOOGLE',
-        token: response.access_token,
-        referral: localStorageReferral,
-        ...utmValues,
-        locale: 'en_US',
-        dateFormat: 'MMM DD, YYYY',
-        timeFormat: 'hh:mm:ss a',
-        timeZone: locationData?.timeZone,
-        countryId: locationData?.countryId,
-      })
+      if (locationData) {
+        const {
+          data: {data: googleData, errors, success},
+        } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
+          type: 'GOOGLE',
+          token: response.access_token,
+          referral: localStorageReferral,
+          ...utmValues,
+          locale: 'en_US',
+          dateFormat: 'MMM DD, YYYY',
+          timeFormat: 'hh:mm:ss a',
+          timeZone: locationData?.timeZone,
+          countryId: locationData?.countryId,
+        })
 
-      if (success) {
-        setLoading(false)
-        await saveAuth(googleData)
-        setUserToken(googleData.token)
-        if (!googleData.chargebeePlanPresent) {
-          setNewTeam(false)
+        if (success) {
+          setLoading(false)
+          await saveAuth(googleData)
+          setUserToken(googleData.token)
+          if (!googleData.chargebeePlanPresent) {
+            setNewTeam(false)
+          }
+          navigate('/')
+        } else {
+          setLoading(false)
+          setErrorsArray(errors)
+          await saveAuth(undefined)
         }
-        navigate('/')
-      } else {
-        setLoading(false)
-        setErrorsArray(errors)
-        await saveAuth(undefined)
       }
     },
   })
@@ -64,31 +66,33 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
     onSuccess: async (code) => {
       const locationData = await fetchCountryAndTimeZone()
       setLoading(true)
-      const {
-        data: {data: linkedinData, errors, success},
-      } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
-        type: 'LINKEDIN',
-        token: code,
-        referral: localStorageReferral,
-        ...utmValues,
-        locale: 'en_US',
-        dateFormat: 'MMM DD, YYYY',
-        timeFormat: 'hh:mm:ss a',
-        timeZone: locationData?.timeZone,
-        countryId: locationData?.countryId,
-      })
-      if (success) {
-        setLoading(false)
-        await saveAuth(linkedinData)
-        setUserToken(linkedinData.token)
-        if (!linkedinData.chargebeePlanPresent) {
-          setNewTeam(false)
+      if (locationData) {
+        const {
+          data: {data: linkedinData, errors, success},
+        } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
+          type: 'LINKEDIN',
+          token: code,
+          referral: localStorageReferral,
+          ...utmValues,
+          locale: 'en_US',
+          dateFormat: 'MMM DD, YYYY',
+          timeFormat: 'hh:mm:ss a',
+          timeZone: locationData?.timeZone,
+          countryId: locationData?.countryId,
+        })
+        if (success) {
+          setLoading(false)
+          await saveAuth(linkedinData)
+          setUserToken(linkedinData.token)
+          if (!linkedinData.chargebeePlanPresent) {
+            setNewTeam(false)
+          }
+          navigate('/')
+        } else {
+          setLoading(false)
+          setErrorsArray(errors)
+          await saveAuth(undefined)
         }
-        navigate('/')
-      } else {
-        setLoading(false)
-        setErrorsArray(errors)
-        await saveAuth(undefined)
       }
     },
 

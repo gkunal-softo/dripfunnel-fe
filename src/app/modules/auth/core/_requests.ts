@@ -23,7 +23,7 @@ export const ACCEPT_INVITE = `${API_URL}/auth/accept-invite`
 const VERIFY_RESET_LINK = `${API_URL}/auth/reset/verify`
 const RESEND_VERIFICATION = `${API_URL}/auth/resend-verification`
 // export const REQUEST_PASSWORD_URL = `${API_URL}/forgot_password`
-const IPSTACK_URL = `${process.env.REACT_APP_IPSTACK_LINK}?access_key=${process.env.REACT_APP_IPSTACK_ACCESS_KEY}&format=1`
+const IPSTACK_URL = `${API_URL}/location`
 
 // Server should return AuthModel
 //signin
@@ -179,5 +179,9 @@ export const resendVerification = (payload: {email: string}) => {
 
 //getLocation
 export const getLocation = () => {
-  return axios.get(IPSTACK_URL)
+  return axios.get(IPSTACK_URL, {
+    validateStatus() {
+      return true
+    },
+  })
 }

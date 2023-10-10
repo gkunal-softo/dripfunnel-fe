@@ -13,6 +13,8 @@ export const useFetchCountryAndTimeZone = () => {
           data: {data: countries},
         },
       ] = await Promise.all([getLocation(), getCountry()])
+      console.log(locationDetails)
+
       const country = countries.find(
         (country: CountryModel) => country.country_code === locationDetails.countryCode
       )
