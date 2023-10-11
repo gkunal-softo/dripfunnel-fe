@@ -61,7 +61,11 @@ const SidebarMenuItem: FC<Props & WithChildren> = ({
           {fontIcon && app?.sidebar?.default?.menu?.iconType === 'font' && (
             <i className={clsx('bi fs-3', fontIcon)}></i>
           )}
-          <span className={isHovered ? 'orange-color' : isActive ? 'blue-color' : 'white-color'}>
+          <span
+            className={clsx(
+              `menu-title ${isHovered ? 'orange-color' : isActive ? 'blue-color' : 'white-color'}`
+            )}
+          >
             {title}
           </span>
         </div>

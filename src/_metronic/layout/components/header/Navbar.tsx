@@ -4,6 +4,7 @@ import {HeaderUserMenu} from '../../../partials'
 import {useLayout} from '../../core'
 import {useAuth} from '../../../../app/modules/auth'
 import {DisplayImage} from '../../../../app/modules/widgets/components/General/DisplayImage'
+import {GET_FILE_URL} from '../../../../app/modules/profile/core/_requests'
 
 const itemClass = 'ms-1 ms-lg-3'
 const userAvatarClass = 'symbol-35px symbol-md-40px'
@@ -30,7 +31,7 @@ const Navbar = () => {
           <div>
             {currentUser?.profileImg ? (
               <img
-                // src={`${GET_FILE_URL}/${imgName}`}
+                src={`${GET_FILE_URL}/${currentUser?.profileImg}`}
                 height='24px'
                 width='24px'
                 alt='profile'
