@@ -37,9 +37,8 @@ export const OnboardingPage = () => {
   }
   const linkedinSchema = Yup.object().shape({
     linkedinEmail: Yup.string()
-      .email(formatMessage({id: 'Invalid email format'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Linkedin Email is required'})),
+      .required(formatMessage({id: 'Linkedin User is required'})),
     linkedinPassword: Yup.string()
       .min(6, formatMessage({id: 'Minimum 6 characters'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
@@ -223,11 +222,11 @@ export const OnboardingPage = () => {
                       return (
                         <Form>
                           <TextInput
-                            fieldType={'email'}
+                            fieldType={'text'}
                             fieldName={'linkedinEmail'}
                             formik={formik}
-                            placeholder={formatMessage({id: 'Linkedin email'})}
-                            label={formatMessage({id: 'Linkedin email'})}
+                            placeholder={formatMessage({id: 'Linkedin User'})}
+                            label={formatMessage({id: 'Linkedin user'})}
                             toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
                             isStarRequired={true}
                           />

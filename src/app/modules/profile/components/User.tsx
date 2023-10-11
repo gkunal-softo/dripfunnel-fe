@@ -1,4 +1,4 @@
-import React, {Dispatch, SetStateAction, useState} from 'react'
+import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import '../styles/index.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers/AssetHelpers'
 import TextInput from '../../widgets/components/Input/TextInput'
@@ -24,12 +24,14 @@ export function User({
   imgName,
   getApiLoading,
   countryOptions,
+  linkedinEmail,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
   imgName: string | undefined
   getApiLoading: boolean
   countryOptions: any
+  linkedinEmail: string
 }) {
   const {formatMessage} = useIntl()
 
@@ -212,6 +214,36 @@ export function User({
                         width={5}
                         margin={'me-6'}
                       />
+                    </div>
+                    <div className='info-card linkedin d-flex flex-column col-12 mb-10'>
+                      <div className='d-flex'>
+                        <img
+                          src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
+                          height='25px'
+                          width='25px'
+                          alt='img_icon'
+                          className='rounded-1'
+                        />
+                        <h3 className='ms-3 text-black'>LinkedIn credentials</h3>
+                      </div>
+                      <div className='font-size-14 text-muted fw-semibold my-3'>
+                        Your LinkedIn credentials are fully encrypted and required to perform
+                        automated actions in a background. We do not have direct access and control
+                        over your LinkedIn account.
+                      </div>
+                      <div className='d-flex mt-3 text-black'>
+                        <div className='col-6'>Your current Linkedin account</div>
+                        <div className='d-flex align-items-center col-5'>
+                          <div className='me-2'>{linkedinEmail}</div>
+                          <img
+                            src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
+                            height='18px'
+                            width='18px'
+                            alt='img_icon'
+                            className='rounded-1'
+                          />
+                        </div>
+                      </div>
                     </div>
                     <div className='d-md-flex justify-content-end button-margin me-10'>
                       <div className='d-grid mb-10 me-3 '>
