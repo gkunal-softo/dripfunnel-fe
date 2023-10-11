@@ -35,7 +35,7 @@ export function ForgotPassword() {
       if (success) {
         setStatus(
           formatMessage({
-            id: 'Password reset link has been emailed to you. Please check your inbox including you spam folder',
+            id: 'Password reset link has been emailed to you. Please check your inbox including your spam folder',
           })
         )
         setErrorsArray([])
