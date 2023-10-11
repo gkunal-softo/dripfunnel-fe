@@ -83,7 +83,6 @@ export const BillingModal = ({
       console.log(err)
     }
   }
-  console.log(plan, 'plan')
 
   useEffect(() => {
     const getTimeZone = async () => {
