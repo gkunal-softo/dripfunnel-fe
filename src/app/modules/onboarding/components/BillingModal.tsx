@@ -9,7 +9,8 @@ import {useAuth} from '../../auth'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {useLocation} from 'react-router-dom'
 import '../styles/onboarding.scss'
-import {getLocation, getPlans} from '../core/_requests'
+import {getPlans} from '../core/_requests'
+import {getLocation} from '../../auth/core/_requests'
 export const BillingModal = ({
   modalShow,
   setModalShow,
@@ -82,12 +83,15 @@ export const BillingModal = ({
       console.log(err)
     }
   }
+  console.log(plan, 'plan')
 
   useEffect(() => {
     const getTimeZone = async () => {
       try {
         const {
-          data: {country_name},
+          data: {
+            data: {country: country_name},
+          },
         } = await getLocation()
         if (country_name === 'India') {
           setSelectedCurrency('INR')
@@ -306,7 +310,11 @@ export const BillingModal = ({
                         {formatMessage({id: '*No Credit Card Required'})}
                       </div>
                       <div className={`text-center free-trial mt-4`}>
-                        {formatMessage({id: '7 days free trial'})}
+                        {featureItem?.trial_period}{' '}
+                        {featureItem?.trial_period > 1
+                          ? `${featureItem?.trial_period_unit}s`
+                          : featureItem?.trial_period_unit}{' '}
+                        {formatMessage({id: 'free trial'})}
                       </div>
                     </div>
                   </div>

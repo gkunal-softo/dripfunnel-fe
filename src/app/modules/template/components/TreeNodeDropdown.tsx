@@ -6,6 +6,8 @@ import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
 import {toast} from 'react-toastify'
 import {updateWorkflowStep, deleteWorkflowStep} from '../core/_requests'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
+import {getSingleWorkflowStepValues} from '../core/_requests'
+import {workflowStepData} from '../core/models/_workflowStep'
 
 const TreeNodeDropdown = ({
   isOpenTreeNode,
@@ -27,6 +29,27 @@ const TreeNodeDropdown = ({
   const [secondaryMsg, setSecondaryMsg] = useState<string>('')
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
+  const [workflowStepData, setWorkflowStepData] = useState<workflowStepData[]>([])
+
+  const getSingleWorkflowStepData = async (workflowStepId: number | null) => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getSingleWorkflowStepValues(workflowStepId)
+
+      if (success) {
+        setWorkflowStepData(data)
+        setPrimaryMsg(data?.primaryValue)
+        setSecondaryMsg(data?.secondaryValue)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
 
   const handleUpdateWorkflowStepValue = async () => {
     try {
@@ -78,7 +101,13 @@ const TreeNodeDropdown = ({
     <>
       {isOpenTreeNode ? (
         <div className='menu menu-sub menu-sub-dropdown data-room-option-dropdown show tree-node-dropdown'>
-          <div className='option-padding' onClick={() => setOpenInputBoxModal(true)}>
+          <div
+            className='option-padding'
+            onClick={() => {
+              setOpenInputBoxModal(true)
+              getSingleWorkflowStepData(workflowStepId)
+            }}
+          >
             <p className='mb-0 text-dark'>{formatMessage({id: 'Customise'})}</p>
           </div>
 
@@ -97,6 +126,7 @@ const TreeNodeDropdown = ({
         secondaryMsg={secondaryMsg}
         setSecondaryMsg={setSecondaryMsg}
         handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
+        workflowStepData={workflowStepData}
       />
       <DeleteConfirmationModal
         showDeleteModal={showDeleteStepModal}
