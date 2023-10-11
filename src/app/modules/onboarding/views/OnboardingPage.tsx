@@ -61,9 +61,9 @@ export const OnboardingPage = () => {
           await saveAuth(tokenObj)
           setUserToken(result.token)
           setBillingData(result.billingDetails)
+          toast.success(formatMessage({id: 'Successfully Onboarded'}))
           navigate('/campaigns')
         }
-        toast.success(formatMessage({id: 'Successfully Onboarded'}))
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
