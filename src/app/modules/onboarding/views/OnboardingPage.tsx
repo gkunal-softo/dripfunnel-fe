@@ -226,7 +226,7 @@ export const OnboardingPage = () => {
                             fieldName={'linkedinEmail'}
                             formik={formik}
                             placeholder={formatMessage({id: 'Linkedin User'})}
-                            label={formatMessage({id: 'Linkedin user'})}
+                            label={formatMessage({id: 'Linkedin User'})}
                             toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
                             isStarRequired={true}
                           />

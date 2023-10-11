@@ -224,15 +224,21 @@ export function User({
                           alt='img_icon'
                           className='rounded-1'
                         />
-                        <h3 className='ms-3 text-black'>LinkedIn credentials</h3>
+                        <h3 className='ms-3 text-black'>
+                          {formatMessage({id: 'LinkedIn credentials'})}
+                        </h3>
                       </div>
                       <div className='font-size-14 text-muted fw-semibold my-3'>
-                        Your LinkedIn credentials are fully encrypted and required to perform
+                        {formatMessage({
+                          id: `Your LinkedIn credentials are fully encrypted and required to perform
                         automated actions in a background. We do not have direct access and control
-                        over your LinkedIn account.
+                        over your LinkedIn account.`,
+                        })}
                       </div>
                       <div className='d-flex mt-3 text-black'>
-                        <div className='col-6'>Your current Linkedin account</div>
+                        <div className='col-6'>
+                          {formatMessage({id: 'Your current Linkedin account'})}
+                        </div>
                         <div className='d-flex align-items-center col-5'>
                           <div className='me-2'>{linkedinEmail}</div>
                           <img
