@@ -1,9 +1,20 @@
-import React from 'react'
+import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
 import '../../styles/_campaign.scss'
 
-export const FilterForLeads = () => {
+export const FilterForLeads = ({
+  setExcludeOtherCampaignLead,
+  excludeOtherCampaignLead,
+  setExcludeTeamCampaignLead,
+  excludeTeamCampaignLead,
+}: {
+  setExcludeOtherCampaignLead?: any
+  excludeOtherCampaignLead?: any
+  setExcludeTeamCampaignLead?: any
+  excludeTeamCampaignLead?: any
+}) => {
   const {formatMessage} = useIntl()
+
   return (
     <>
       <div className='filter-selection'>
@@ -13,14 +24,24 @@ export const FilterForLeads = () => {
               {formatMessage({id: 'Do not add a lead to the Campaign if:'})}
             </div>
             <div className='d-flex justify-content-start gap-5 mt-8'>
-              <input type='checkbox' />
+              <input
+                className='mt-2'
+                type='checkbox'
+                value={excludeTeamCampaignLead ? '1' : '0'}
+                onChange={(e) => setExcludeTeamCampaignLead(e.target.checked)}
+              />{' '}
               <label>
                 {formatMessage({id: 'Same leads found in an other campaigns'})}
                 <span>{formatMessage({id: '(recommended)'})}</span>
               </label>
             </div>
             <div className='d-flex justify-content-start gap-5 mt-8'>
-              <input type='checkbox' />
+              <input
+                className='mt-2'
+                type='checkbox'
+                value={excludeOtherCampaignLead ? '1' : '0'}
+                onChange={(e) => setExcludeOtherCampaignLead(e.target.checked)}
+              />
               <label>
                 {formatMessage({id: 'Same leads found in campaigns of your team members'})}
                 <span>{formatMessage({id: '(recommended)'})}</span>

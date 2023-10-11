@@ -21,6 +21,7 @@ export const CreateCampaignFlowPage = () => {
   // useStates
   const [, setsteps] = useState<any>(stepper.current?.currentStepIndex)
   const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(false)
+  const [isApiCalled, setIsApiCalled] = useState<boolean>(false)
 
   const loadStepper = () => {
     stepper.current = StepperComponent.createInsance(stepperRef.current as HTMLDivElement)
@@ -138,13 +139,22 @@ export const CreateCampaignFlowPage = () => {
                 />
               </div>
               <div data-kt-stepper-element='content'>
-                <SelectTimePreferences prevStep={prevStep} submitStep={submitStep} />
+                <SelectTimePreferences
+                  prevStep={prevStep}
+                  submitStep={submitStep}
+                  setIsApiCalled={setIsApiCalled}
+                />
               </div>
               {/* <div data-kt-stepper-element='content'>
                 <AddAccountsPage />
               </div> */}
               <div data-kt-stepper-element='content'>
-                <CampaignSettingsPage prevStep={prevStep} submitStep={submitStep} />
+                <CampaignSettingsPage
+                  prevStep={prevStep}
+                  submitStep={submitStep}
+                  isApiCalled={isApiCalled}
+                  setIsApiCalled={setIsApiCalled}
+                />
               </div>
               {/* <div className='d-flex flex-stack pt-10'>
                 <div className='d-flex gap-6 justify-content-end w-100'>

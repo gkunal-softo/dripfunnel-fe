@@ -82,7 +82,31 @@ export const createWorkFlow = (campaignId: number, workflowId: number) => {
     campaignId: campaignId,
     workflowId: workflowId,
   }
-  return axios.post(`${ADD_WORKFLOW}`, payload, {
+  return axios.put(`${ADD_WORKFLOW}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const getCampaignDetails = (campaignId: number) => {
+  return axios.get(`${GET_CAMPAIGNS_URL}/${campaignId}/workflow`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateCampaign = (
+  campaignId: number,
+  excludeTeamCampaignLead: boolean,
+  excludeOtherCampaignLead: boolean
+) => {
+  const payload = {
+    excludeTeamCampaignLead: excludeTeamCampaignLead,
+    excludeOtherCampaignLead: excludeOtherCampaignLead,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/${campaignId}`, payload, {
     validateStatus() {
       return true
     },

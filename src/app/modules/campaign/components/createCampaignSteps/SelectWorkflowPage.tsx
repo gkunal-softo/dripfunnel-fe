@@ -47,13 +47,15 @@ export const SelectWorkflowPage = ({
       if (campaignId) {
         const campaignIdAsNumber = parseInt(campaignId, 10)
         const selectCard = parseInt(selectedCardId)
-        // const {
-        //   data: {data: data, success},
-        // } = await createWorkFlow(campaignIdAsNumber,selectCard)
-        submitStep()
+        const {
+          data: {data: data, success},
+        } = await createWorkFlow(campaignIdAsNumber, selectCard)
+        if (success) {
+          submitStep()
+        }
       }
     } catch (error: any) {
-      console.log(error)
+      console.log(error, 'errr')
     }
   }
 

@@ -20,13 +20,13 @@
 }
 
 .company-container {
-  background-color: #f8fbff;
-  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-  border-radius: 2%;
+  background-color: #fff;
+  box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
   width: 80%;
   margin-top: 17px;
   margin: auto;
-  padding: 5%;
+  padding: 48px 80px;
 }
 .professional-background {
   background-color: var(--orange-color) !important;
@@ -59,15 +59,12 @@
 }
 .plan-list {
   font-size: 14px;
-  line-height: 28px;
+  color: #000;
   font-weight: 400;
   margin-bottom: 10px;
 }
 .company-container li {
-  list-style: none;
-}
-.company-container li:before {
-  content: url('../../../../_metronic/assets/images/svg/onboarding/green-tick.svg');
+  list-style-image: url('../../../../_metronic/assets/images/svg/onboarding/green-tick.svg');
   margin-right: 12px;
 }
 .active-button {
@@ -206,4 +203,15 @@
   &:hover {
     background-color: white !important;
   }
+}
+.mb-24px {
+  margin-bottom: 24px;
+}
+.font-size-18 {
+  font-size: 18px;
+}
+.plant {
+  height: 24px;
+  width: 24px;
+  margin-right: 12px;
 }

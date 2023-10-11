@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import addImg from '../../../../../_metronic/assets/images/images/data-room-step-img.png'
 import {useIntl} from 'react-intl'
 import '../../styles/_campaign.scss'
@@ -7,10 +7,11 @@ import {CreateLeadList} from '../../core/_requests'
 import {leadListObject} from '../../core/_models'
 import {toast} from 'react-toastify'
 import {useNavigate, useParams} from 'react-router-dom'
+import {getLeadList} from '../../../leads/core/_requests'
 
 export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: any}) => {
   const {formatMessage} = useIntl()
-  const [leadlist, setLeadList] = useState<leadListObject>()
+  const [leadlist, setLeadList] = useState<leadListObject[]>([])
   const [leadListLoader, setleadListLoader] = useState<boolean>(false)
   const [openLeadsModal, setOpenLeadsModal] = useState<boolean>(false)
   const [validInput, setValidInput] = useState<boolean>(false)
@@ -42,7 +43,8 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
         if (success) {
           setleadListLoader(false)
           setIsDisable(false)
-          setLeadList(data)
+          // setLeadList(data)
+          getAllLeadList()
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
         } else {
@@ -61,13 +63,33 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
     }
   }
 
+  const getAllLeadList = async () => {
+    try {
+      if (campaignId) {
+        const campaignIdAsNumber = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await getLeadList(campaignIdAsNumber)
+        if (success) {
+          setLeadList(data)
+        }
+      }
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
+  useEffect(() => {
+    getAllLeadList()
+  }, [])
+
   return (
     <>
       <div className='flex-xl-row flex-row-fluid mx-5'>
         <div>
           <h5>{formatMessage({id: 'Lists of leads'})}</h5>
         </div>
-        {!leadlist ? (
+        {leadlist.length === 0 ? (
           <div className='add-leads-container'>
             <img className='rounded-circle' src={addImg} height='180px' width='180px' />
             <p className='fw-bold mt-11'>
@@ -79,7 +101,9 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
           </div>
         ) : (
           <>
-            <h1>{leadlist?.name}</h1>
+            {leadlist.map((lead: any) => (
+              <h1>{lead.name}</h1>
+            ))}
           </>
         )}
         <div className='d-flex flex-stack pt-10'>
@@ -96,7 +120,7 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
               type='button'
               className='btn btn-lg btn-primary w-md-auto w-50 font-size-13 cursor-pointer'
               onClick={submitStep}
-              disabled={isDisable}
+              // disabled={isDisable}
             >
               <span className='indicator-label font-size-13 p-0'>
                 {formatMessage({id: 'Save changes'})}

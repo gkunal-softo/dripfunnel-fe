@@ -108,7 +108,7 @@ const LeadFilter = ({
           </div> */}
           <div className='w-25  '>
             <select
-              className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer'
+              className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
               onChange={(e) => handleLeadListChange(parseInt(e.target.value))}
               value={leadListId}
             >
@@ -123,7 +123,7 @@ const LeadFilter = ({
 
           <div className='w-25  '>
             <select
-              className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer'
+              className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
               onChange={(e) => handleChangeCampaign(parseInt(e.target.value))}
               value={campaignId}
             >

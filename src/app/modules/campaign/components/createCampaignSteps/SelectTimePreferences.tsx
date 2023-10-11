@@ -4,13 +4,23 @@ import {timeZoneOptions} from '../../../profile/core/_constants'
 import {Form, Formik} from 'formik'
 import '../../styles/_campaign.scss'
 import {hoursOptions} from '../../core/_constants'
-import {getLocation} from '../../../onboarding/core/_requests'
 import {createWorkingHours, getAllTimezones} from '../../core/_requests'
 import {timeZone} from '../../core/models/_timeZone'
 import {ChangeEvent} from 'react'
-import {useNavigate} from 'react-router-dom'
+import {useNavigate, useParams} from 'react-router-dom'
+import {getLocation} from '../../../auth/core/_requests'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 
-export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; submitStep: any}) => {
+export const SelectTimePreferences = ({
+  prevStep,
+  submitStep,
+  setIsApiCalled,
+}: {
+  prevStep: any
+  submitStep: any
+  setIsApiCalled: any
+}) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
 
@@ -22,8 +32,8 @@ export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; su
   const [userTimeZone, setUserTimeZone] = useState<number>(0)
   const [timezoneOptions, setTimezoneOptions] = useState<timeZone[]>([])
   const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
-  const [timezoneId, setTimezonId] = useState<number>(75)
-  const [campaignId, setCampaignId] = useState<number>(1)
+  const [timezoneId, setTimezonId] = useState<number>(0)
+  const {campaignId} = useParams()
 
   const handleSelectChangeStartTime = (event: ChangeEvent<HTMLSelectElement>) => {
     console.log(event.target.value, ' start date')
@@ -32,6 +42,10 @@ export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; su
   const handleSelectChangeEndTime = (event: ChangeEvent<HTMLSelectElement>) => {
     console.log(event.target.value, ' end date')
     setDefaultSelectedEndTime(event.target.value)
+  }
+
+  const handleSelectTimeZone = (event: ChangeEvent<HTMLSelectElement>) => {
+    setTimezonId(+event.target.value)
   }
 
   const getAllTimeZones = async () => {
@@ -48,9 +62,11 @@ export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; su
   const getTimeZone = async () => {
     try {
       const {
-        data: {time_zone},
+        data: {
+          data: {offset},
+        },
       } = await getLocation()
-      setUserTimeZone(time_zone.gmt_offset / 3600)
+      setUserTimeZone(offset)
       getAllTimeZones()
     } catch (err) {
       console.log(err)
@@ -62,14 +78,34 @@ export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; su
 
   const createWorkingHour = async () => {
     try {
-      console.log('start: ', defaultSelectedStartTime, ' endtime: ', defaultSelectedEndTime)
-      // const {
-      //   data: {data, success, errors},
-      // } = await createWorkingHours(defaultSelectedStartTime,defaultSelectedEndTime,isWeekendsInclude,timezoneId,campaignId)
-      // if(success){
-      //   submitStep()
-      // }
-      submitStep()
+      console.log(
+        'start: ',
+        defaultSelectedStartTime,
+        ' endtime: ',
+        defaultSelectedEndTime,
+        ' timezone: ',
+        timezoneId,
+        ' campaignid: ',
+        ' isWeekend: ',
+        isWeekendsInclude
+      )
+      if (campaignId) {
+        const campaignIdAsNumber = parseInt(campaignId, 10)
+        const {
+          data: {data, success, errors},
+        } = await createWorkingHours(
+          defaultSelectedStartTime,
+          defaultSelectedEndTime,
+          isWeekendsInclude,
+          timezoneId,
+          campaignIdAsNumber
+        )
+        if (success) {
+          setIsApiCalled(true)
+          submitStep()
+        }
+        // submitStep()
+      }
     } catch (error: any) {
       console.log(error)
     }
@@ -101,13 +137,14 @@ export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; su
                           className='form-select form-select-solid form-select-lg'
                           value={
                             timezoneOptions.filter(
-                              (obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone
-                            )[0]?.gmtDiff
+                              (obj: {timezoneId: number}) => obj.timezoneId === userTimeZone
+                            )[0]?.timezoneId
                           }
+                          onChange={handleSelectTimeZone}
                         >
                           <option value=''>{formatMessage({id: 'Select timezone...'})}</option>
                           {timezoneOptions?.map((timezone: timeZone) => (
-                            <option key={timezone.timezoneId} value={timezone.gmtDiff}>
+                            <option key={timezone.timezoneId} value={timezone.timezoneId}>
                               {timezone.title}
                             </option>
                           ))}
@@ -171,13 +208,45 @@ export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; su
                       </div>
                     </div>
                   </div>
+                  <div className='d-md-flex justify-content-end button-margin me-10'>
+                    <div className='d-grid mb-10 me-3 '>
+                      <BasicButton
+                        buttonText={formatMessage({id: 'Go Back'})}
+                        onClick={prevStep}
+                        height='44px'
+                        border='1px solid #4776E6'
+                        color='white'
+                        textColor='#4776E6'
+                        padding='12px 24px'
+                      />
+                    </div>
+                    <CustomButton
+                      isSubmitting={formik.isSubmitting}
+                      isValid={formik.isValid}
+                      buttonText={formatMessage({id: 'Save Changes'})}
+                      width={2}
+                      widthLoading={2}
+                      margin={'me-3'}
+                      height={44}
+                    />
+                    <div className='d-grid mb-10 me-3 '>
+                      <BasicButton
+                        buttonText={formatMessage({id: 'Discard'})}
+                        height='44px'
+                        border='1px solid #4776E6'
+                        color='white'
+                        textColor='#4776E6'
+                        padding='12px 24px'
+                      />
+                    </div>
+                  </div>
                 </Form>
               )
             }}
           </Formik>
         </div>
 
-        <div className='d-flex flex-stack pt-10'>
+        {/* <div className='d-flex flex-stack pt-10'>
           <div className='d-flex gap-6 justify-content-end w-100'>
             <button
               type='button'
@@ -203,7 +272,7 @@ export const SelectTimePreferences = ({prevStep, submitStep}: {prevStep: any; su
               {formatMessage({id: 'Discard'})}
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </>
   )

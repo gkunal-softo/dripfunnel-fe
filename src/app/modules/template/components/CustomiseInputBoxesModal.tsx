@@ -1,4 +1,4 @@
-import React, {Dispatch, SetStateAction, useState} from 'react'
+import React, {Dispatch, SetStateAction, useRef, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
@@ -27,8 +27,21 @@ export const CustomiseInputBoxesModal = ({
   handleUpdateWorkflowStepValue: () => void
 }) => {
   const {formatMessage} = useIntl()
+  const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
   const appendVariableToPrimaryMsg = (variable: string) => {
-    setPrimaryMsg((prevMsg) => prevMsg + variable)
+    const textarea = textAreaRef.current
+    if (textarea) {
+      const startPos = textarea.selectionStart
+      const endPos = textarea.selectionEnd
+      setPrimaryMsg((prevMsg) => {
+        const messageStart = prevMsg.substring(0, startPos)
+        const messageEnd = prevMsg.substring(endPos, prevMsg.length)
+        return `${messageStart}${variable}${messageEnd}`
+      })
+      textarea.selectionStart = startPos + variable.length
+      textarea.selectionEnd = startPos + variable.length
+      textarea.focus()
+    }
   }
 
   // useStates
@@ -117,6 +130,7 @@ export const CustomiseInputBoxesModal = ({
                 setPrimaryMsg(e.target.value)
               }}
               value={primaryMsg}
+              ref={textAreaRef}
             ></textarea>
           </div>
           <div className='mt-5'>

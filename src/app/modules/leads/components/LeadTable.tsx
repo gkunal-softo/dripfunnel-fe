@@ -34,7 +34,7 @@ const LeadTable = ({
   leadListId: number
   campaignId: number
 }) => {
-  const [totalPages, setTotalPages] = useState<number>(Math.ceil(leadsCount / 10))
+  const [totalPages, setTotalPages] = useState<number>(1)
   const [deleteLoading, setDeleteLoading] = useState(false)
   const [leadDeleteID, setLeadDeleteID] = useState('')
   const [showDeleteModal, setDeleteShowModal] = useState(false)
@@ -76,6 +76,8 @@ const LeadTable = ({
       } = await deleteLead({leadDeleteID})
       if (success) {
         setDeleteLoading(false)
+        toast.success(formatMessage({id: 'lead deleted Successfully'}))
+        setDeleteShowModal(false)
         handleGetLeads()
       } else {
         setDeleteLoading(false)
@@ -137,10 +139,10 @@ const LeadTable = ({
                       />
                     </div> */}
                       </th>
-                      <th className='min-w-150px'>{formatMessage({id: 'Name'})}</th>
+                      <th className='min-w-150px '>{formatMessage({id: 'Name'})}</th>
                       <th className='min-w-140px'>{formatMessage({id: 'Company'})}</th>
                       <th className='min-w-120px'>{formatMessage({id: 'Email'})}</th>
-                      <th className='min-w-100px '>{formatMessage({id: 'Status'})}</th>
+                      <th className='min-w-100px '>{formatMessage({id: 'Last Activity'})}</th>
                       <th className='min-w-100px '> {formatMessage({id: 'Action'})}</th>
                     </tr>
                   </thead>
@@ -161,7 +163,15 @@ const LeadTable = ({
                             <td>
                               <div className='d-flex align-items-center'>
                                 <div className='symbol symbol-45px me-5'>
-                                  <img src={toAbsoluteUrl('/media/avatars/300-14.jpg')} alt='' />
+                                  <img
+                                    src={
+                                      item.linkedInProfileImageUrl &&
+                                      item.linkedInProfileImageUrl.startsWith('https')
+                                        ? item.linkedInProfileImageUrl
+                                        : toAbsoluteUrl('/media/icons/duotune/general/user1.svg')
+                                    }
+                                    alt='No Image'
+                                  />
                                 </div>
                                 <div className='d-flex justify-content-start flex-column'>
                                   <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
@@ -180,8 +190,10 @@ const LeadTable = ({
                               >
                                 {item?.currentCompany}
                               </a>
-                              <span className='text-muted fw-semibold text-muted d-block fs-7'>
-                                {item?.currentTitle}
+                              <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
+                                {item?.currentTitle && item?.currentTitle.length > 25
+                                  ? `${item.currentTitle.substring(0, 25)}...`
+                                  : item?.currentTitle}
                               </span>
                             </td>
                             <td className=''>
@@ -214,7 +226,7 @@ const LeadTable = ({
                                         setLeadDeleteID(item.leadId.toString())
                                       }}
                                     >
-                                      <p className='mb-0'>{formatMessage({id: 'Delete'})}</p>
+                                      <p className='mb-0'>{formatMessage({id: 'Remove'})}</p>
                                     </Dropdown.Item>
                                   </Dropdown.Menu>
                                 </Dropdown>
