@@ -11,6 +11,7 @@ import {useNavigate, useParams} from 'react-router-dom'
 import {getLocation} from '../../../auth/core/_requests'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
+import {useTimeZone} from '../../../../hooks/useTimeZone'
 
 export const SelectTimePreferences = ({
   prevStep,
@@ -22,8 +23,6 @@ export const SelectTimePreferences = ({
   setIsApiCalled: any
 }) => {
   const {formatMessage} = useIntl()
-  const navigate = useNavigate()
-
   // useStates
   const [defaultSelectedStartTime, setDefaultSelectedStartTime] = useState<string>(
     hoursOptions[9].id
@@ -32,15 +31,14 @@ export const SelectTimePreferences = ({
   const [userTimeZone, setUserTimeZone] = useState<number>(0)
   const [timezoneOptions, setTimezoneOptions] = useState<timeZone[]>([])
   const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
-  const [timezoneId, setTimezonId] = useState<number>(0)
+  const [timezoneId, setTimezonId] = useState<number | undefined>(undefined)
+
   const {campaignId} = useParams()
 
   const handleSelectChangeStartTime = (event: ChangeEvent<HTMLSelectElement>) => {
-    console.log(event.target.value, ' start date')
     setDefaultSelectedStartTime(event.target.value)
   }
   const handleSelectChangeEndTime = (event: ChangeEvent<HTMLSelectElement>) => {
-    console.log(event.target.value, ' end date')
     setDefaultSelectedEndTime(event.target.value)
   }
 
@@ -48,12 +46,22 @@ export const SelectTimePreferences = ({
     setTimezonId(+event.target.value)
   }
 
+  console.log(timezoneId, 'timezone')
+  console.log(userTimeZone, ' userTime')
+
   const getAllTimeZones = async () => {
     try {
       const {
         data: {data},
       } = await getAllTimezones()
       setTimezoneOptions(data)
+      // console.log(
+      //   'filter ',
+      //   data?.filter((obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone)[0]?.timezoneId
+      // )
+      setTimezonId(
+        data?.filter((obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone)[0]?.timezoneId
+      )
     } catch (err) {
       console.log(err)
     }
@@ -72,23 +80,13 @@ export const SelectTimePreferences = ({
       console.log(err)
     }
   }
+
   useEffect(() => {
     getTimeZone()
-  }, [])
+  }, [timezoneId])
 
   const createWorkingHour = async () => {
     try {
-      console.log(
-        'start: ',
-        defaultSelectedStartTime,
-        ' endtime: ',
-        defaultSelectedEndTime,
-        ' timezone: ',
-        timezoneId,
-        ' campaignid: ',
-        ' isWeekend: ',
-        isWeekendsInclude
-      )
       if (campaignId) {
         const campaignIdAsNumber = parseInt(campaignId, 10)
         const {
@@ -104,7 +102,6 @@ export const SelectTimePreferences = ({
           setIsApiCalled(true)
           submitStep()
         }
-        // submitStep()
       }
     } catch (error: any) {
       console.log(error)
@@ -136,9 +133,13 @@ export const SelectTimePreferences = ({
                         <select
                           className='form-select form-select-solid form-select-lg'
                           value={
-                            timezoneOptions.filter(
-                              (obj: {timezoneId: number}) => obj.timezoneId === userTimeZone
-                            )[0]?.timezoneId
+                            timezoneId
+                              ? timezoneOptions.filter(
+                                  (obj: {timezoneId: number}) => obj.timezoneId === timezoneId
+                                )[0]?.timezoneId
+                              : timezoneOptions.filter(
+                                  (obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone
+                                )[0]?.timezoneId
                           }
                           onChange={handleSelectTimeZone}
                         >

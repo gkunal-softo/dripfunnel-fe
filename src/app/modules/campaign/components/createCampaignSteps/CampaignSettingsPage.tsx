@@ -6,6 +6,7 @@ import {useNavigate, useParams} from 'react-router-dom'
 import {getCampaignDetails, updateCampaign} from '../../core/_requests'
 import {CampaignObject} from '../../core/_models'
 import {useTimeUnit} from '../../../../hooks/useTimeUnit'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 
 export const CampaignSettingsPage = ({
   prevStep,
@@ -93,7 +94,7 @@ export const CampaignSettingsPage = ({
                 </div>
                 <div className='d-flex justify-content-start gap-3 summary-box p-4'>
                   <label className='w-100'>{formatMessage({id: 'TimeZone'})}</label>
-                  <div className='ms-5'>{campaignDataList?.workingHour.timezone.title}</div>
+                  <div className='ms-5'>{campaignDataList?.workingHour.timezone?.title}</div>
                 </div>
                 <div className='d-flex justify-content-start gap-3 summary-box p-4'>
                   <label className='w-100'>{formatMessage({id: 'Workflow'})}</label>
@@ -112,29 +113,35 @@ export const CampaignSettingsPage = ({
           </div>
           <div className='d-flex flex-stack pt-10'>
             <div className='d-flex gap-6 justify-content-end w-100'>
-              <button
-                type='button'
-                className='btn btn-lg btn-light me-3 w-md-auto w-50 border font-size-13 font-weight-400'
-                // data-kt-stepper-action='previous'
+              <BasicButton
+                buttonText={formatMessage({id: 'Go Back'})}
                 onClick={prevStep}
-              >
-                {formatMessage({id: 'Go Back'})}
-              </button>
+                height='44px'
+                border='1px solid #4776E6'
+                color='white'
+                textColor='#4776E6'
+                padding='12px 24px'
+              />
 
-              <button
-                type='button'
-                className='btn btn-primary text-white fw-bold w-md-auto w-50 font-size-13 font-weight-400'
+              <BasicButton
+                buttonText={formatMessage({id: 'Save Changes'})}
                 onClick={updateCampaignData}
-              >
-                {formatMessage({id: 'Save & Launch'})}
-              </button>
-              <button
-                type='button'
-                className='border border-primary btn text-primary w-md-auto w-50 font-size-13 font-weight-400'
+                height='44px'
+                border='1px solid #ff8f55'
+                color='#ff8f55'
+                textColor='white'
+                padding='12px 24px'
+              />
+
+              <BasicButton
+                buttonText={formatMessage({id: 'Discard'})}
                 onClick={() => navigate('/updates/templates')}
-              >
-                {formatMessage({id: 'Discard'})}
-              </button>
+                height='44px'
+                border='1px solid #4776E6'
+                color='white'
+                textColor='#4776E6'
+                padding='12px 24px'
+              />
             </div>
           </div>
         </div>

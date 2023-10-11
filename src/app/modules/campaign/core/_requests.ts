@@ -60,9 +60,10 @@ export const createWorkingHours = (
   startTime: string,
   endTime: string,
   includeWeekEnds: boolean,
-  timezoneId: number,
+  timezoneId: number | undefined,
   campaignId: number
 ) => {
+  console.log(timezoneId, 'time')
   const payload = {
     startTime: parseInt(startTime),
     endTime: parseInt(endTime),
