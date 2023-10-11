@@ -304,7 +304,7 @@ const ToolbarWrapper = () => {
                 </div>
               </Tab>
             }
-            <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
+            {/* <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
               <div className='mt-4'>
                 <Team
                   key={key}
@@ -314,7 +314,7 @@ const ToolbarWrapper = () => {
                   getPendingUsers={getPendingUserList}
                 />
               </div>
-            </Tab>
+            </Tab> */}
 
             <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
               <div className='mt-4'>

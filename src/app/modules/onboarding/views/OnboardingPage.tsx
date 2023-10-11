@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
+
 import {connectLinkedin, getPlans} from '../core/_requests'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
