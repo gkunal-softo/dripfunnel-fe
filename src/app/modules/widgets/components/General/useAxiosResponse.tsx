@@ -28,9 +28,7 @@ const useAxiosResponse = (axios: any) => {
           }
           if (
             response.data.errors.includes('jwt expired') ||
-            response.data.errors.includes('jwt malformed') ||
-            response.data.errors.includes('Forbidden') ||
-            response.data.errors.includes('Unauthorized')
+            response.data.errors.includes('jwt malformed')
           ) {
             window.location.href = '/'
             logout()
