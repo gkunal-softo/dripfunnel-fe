@@ -58,6 +58,7 @@ const ToolbarWrapper = () => {
   const [totalReferred, setTotalReferred] = useState<string>()
   const [userList, setUserList] = useState<any[]>([])
   const [pendingUsersList, setPendingUsersList] = useState<any[]>([])
+  const [linkedinEmail, setLinkedinEmail] = useState<string>('')
 
   // api calling starts
 
@@ -95,6 +96,7 @@ const ToolbarWrapper = () => {
           userInitialValues.contact = data.contact!
           userInitialValues.country = data.countryId!
           userInitialValues.profileImageId = data.profileImageId!
+          setLinkedinEmail(data.linkedInEmail)
         } else if (errors) {
           setApiLoading(false)
           errors.forEach((error: string) => {
@@ -288,6 +290,7 @@ const ToolbarWrapper = () => {
                   setImgName={setImgName}
                   imgName={imgName}
                   countryOptions={countryOptions}
+                  linkedinEmail={linkedinEmail}
                 />
               </div>
             </Tab>
