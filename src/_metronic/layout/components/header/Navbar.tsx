@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import {KTSVG} from '../../../helpers'
+import {KTSVG, toAbsoluteUrl} from '../../../helpers'
 import {HeaderUserMenu} from '../../../partials'
 import {useLayout} from '../../core'
 import {useAuth} from '../../../../app/modules/auth'
@@ -21,26 +21,40 @@ const Navbar = () => {
 
       <div className={clsx('app-navbar-item', itemClass)}>
         <div
-          className={clsx('cursor-pointer symbol', userAvatarClass)}
+          className={clsx('navbar-image cursor-pointer', userAvatarClass)}
           data-kt-menu-trigger="{default: 'click'}"
           data-kt-menu-attach='parent'
           data-kt-menu-placement='bottom-end'
         >
-          <DisplayImage
-            imgName={currentUser?.profileImg}
-            width='100%'
-            alt='profile'
-            fit='contain'
-          />
+          {' '}
+          <div>
+            {currentUser?.profileImg ? (
+              <img
+                // src={`${GET_FILE_URL}/${imgName}`}
+                height='24px'
+                width='24px'
+                alt='profile'
+                style={{objectFit: 'contain'}}
+              />
+            ) : (
+              <img
+                src={toAbsoluteUrl('/media/icons/duotune/general/userProfile.svg')}
+                height='24px'
+                width='24px'
+                alt='profile'
+                style={{objectFit: 'contain'}}
+              />
+            )}
+          </div>
         </div>
         <HeaderUserMenu />
       </div>
 
       <div className={clsx('app-navbar-item', itemClass)}>
         <p className='m-1 fw-bold'>
-          <span className='text-muted font-size-13'>Hi, </span>
+          <span className='font-size-14'>Hi, </span>
 
-          <span className='font-size-13'>{currentUser?.firstName}</span>
+          <span className='font-size-14'>{currentUser?.firstName}</span>
         </p>
       </div>
       {config.app?.header?.default?.menu?.display && (

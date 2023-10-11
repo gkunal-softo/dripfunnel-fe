@@ -1,4 +1,4 @@
-import {FC} from 'react'
+import {FC, useState} from 'react'
 import clsx from 'clsx'
 import {Link} from 'react-router-dom'
 import {useLocation} from 'react-router'
@@ -10,6 +10,7 @@ type Props = {
   title: string
   icon?: string
   activeIcon?: string
+  hoverIcon: string
   fontIcon?: string
   hasBullet?: boolean
 }
@@ -20,6 +21,7 @@ const SidebarMenuItem: FC<Props & WithChildren> = ({
   title,
   icon,
   activeIcon,
+  hoverIcon,
   fontIcon,
   hasBullet = false,
 }) => {
@@ -27,33 +29,42 @@ const SidebarMenuItem: FC<Props & WithChildren> = ({
   const isActive = checkIsActive(pathname, to)
   const {config} = useLayout()
   const {app} = config
-
+  const [isHovered, setIsHovered] = useState(false)
   return (
     <div className='menu-item'>
-      <Link className={clsx('menu-link without-sub', {active: isActive})} to={to}>
+      <Link
+        className={clsx('menu-link without-sub', {active: isActive})}
+        to={to}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
         {hasBullet && (
           <span className='menu-bullet'>
             <span className='bullet bullet-dot'></span>
           </span>
         )}
-        {icon && activeIcon && app?.sidebar?.default?.menu?.iconType === 'svg' && (
-          <span className='menu-icon'>
-            {' '}
-            <>
-              {isActive ? (
-                <KTSVG path={activeIcon} className='svg-icon-2' />
-              ) : (
-                <KTSVG path={icon} className='svg-icon-2' />
-              )}
-            </>
+        <div className='d-flex'>
+          {icon && activeIcon && app?.sidebar?.default?.menu?.iconType === 'svg' && (
+            <span className='menu-icon'>
+              {' '}
+              <>
+                {isHovered ? (
+                  <KTSVG path={hoverIcon} className='svg-icon-2' />
+                ) : isActive ? (
+                  <KTSVG path={activeIcon} className='svg-icon-2' />
+                ) : (
+                  <KTSVG path={icon} className='svg-icon-2' />
+                )}
+              </>
+            </span>
+          )}
+          {fontIcon && app?.sidebar?.default?.menu?.iconType === 'font' && (
+            <i className={clsx('bi fs-3', fontIcon)}></i>
+          )}
+          <span className={isHovered ? 'orange-color' : isActive ? 'blue-color' : 'white-color'}>
+            {title}
           </span>
-        )}
-        {fontIcon && app?.sidebar?.default?.menu?.iconType === 'font' && (
-          <i className={clsx('bi fs-3', fontIcon)}></i>
-        )}
-        <span id={isActive ? 'text_active_tab_color' : 'text_color'} className='menu-title'>
-          {title}
-        </span>
+        </div>
       </Link>
       {children}
     </div>
