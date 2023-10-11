@@ -46,32 +46,33 @@ export const OnboardingPage = () => {
       .required(formatMessage({id: 'Linkedin Password is required'})),
   })
   const onUpgradePlan = async (planId: string) => {
-    setLoading(true)
     try {
       const planName = planId.split('-')[0]
       const {
         data: {success, errors},
       } = await updateBillingAccess(planName, planId)
       if (success) {
-        toast.success(formatMessage({id: 'Successfully Onboarded'}))
-
+        setLoading(false)
         const result: any = await getBillingDetailsAPI!()
         if (result) {
           const tokenObj = {
             token: result.token,
           }
-          saveAuth(tokenObj)
+          await saveAuth(tokenObj)
           setUserToken(result.token)
           setBillingData(result.billingDetails)
           navigate('/campaigns')
         }
+        toast.success(formatMessage({id: 'Successfully Onboarded'}))
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setLoading(false)
       }
     } catch (err) {
       console.log(err)
+      setLoading(false)
     } finally {
       setLoading(false)
     }
@@ -102,6 +103,7 @@ export const OnboardingPage = () => {
 
   const linkedinConnect = async (values: any) => {
     try {
+      setLoading(true)
       const {
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
