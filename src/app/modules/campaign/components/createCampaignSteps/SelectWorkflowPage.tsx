@@ -54,7 +54,7 @@ export const SelectWorkflowPage = ({
         }
       }
     } catch (error: any) {
-      console.log(error, 'errr')
+      console.log(error)
     }
   }
 
@@ -89,7 +89,6 @@ export const SelectWorkflowPage = ({
               <button
                 type='button'
                 className='btn btn-lg btn-light me-3 w-md-auto w-50 border font-size-13 font-weight-400'
-                // data-kt-stepper-action='previous'
                 onClick={prevStep}
               >
                 {formatMessage({id: 'Go Back'})}
