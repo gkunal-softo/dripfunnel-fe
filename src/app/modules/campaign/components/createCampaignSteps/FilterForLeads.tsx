@@ -8,10 +8,10 @@ export const FilterForLeads = ({
   setExcludeTeamCampaignLead,
   excludeTeamCampaignLead,
 }: {
-  setExcludeOtherCampaignLead?: any
-  excludeOtherCampaignLead?: any
-  setExcludeTeamCampaignLead?: any
-  excludeTeamCampaignLead?: any
+  setExcludeOtherCampaignLead?: React.Dispatch<React.SetStateAction<boolean>>
+  excludeOtherCampaignLead?: boolean
+  setExcludeTeamCampaignLead?: React.Dispatch<React.SetStateAction<boolean>>
+  excludeTeamCampaignLead?: boolean
 }) => {
   const {formatMessage} = useIntl()
 
@@ -28,7 +28,9 @@ export const FilterForLeads = ({
                 className='mt-2'
                 type='checkbox'
                 value={excludeTeamCampaignLead ? '1' : '0'}
-                onChange={(e) => setExcludeTeamCampaignLead(e.target.checked)}
+                onChange={(e) =>
+                  setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
+                }
               />{' '}
               <label>
                 {formatMessage({id: 'Same leads found in an other campaigns'})}
@@ -40,7 +42,9 @@ export const FilterForLeads = ({
                 className='mt-2'
                 type='checkbox'
                 value={excludeOtherCampaignLead ? '1' : '0'}
-                onChange={(e) => setExcludeOtherCampaignLead(e.target.checked)}
+                onChange={(e) =>
+                  setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
+                }
               />
               <label>
                 {formatMessage({id: 'Same leads found in campaigns of your team members'})}

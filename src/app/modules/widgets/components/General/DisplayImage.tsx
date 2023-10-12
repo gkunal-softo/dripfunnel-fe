@@ -1,5 +1,6 @@
 import React from 'react'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {GET_FILE_URL} from '../../../profile/core/_requests'
 
 export const DisplayImage = ({
   imgName,
@@ -20,7 +21,7 @@ export const DisplayImage = ({
     <>
       {imgName ? (
         <img
-          // src={`${GET_FILE_URL}/${imgName}`}
+          src={`${GET_FILE_URL}/${imgName}`}
           height={height}
           width={width}
           alt={alt}
