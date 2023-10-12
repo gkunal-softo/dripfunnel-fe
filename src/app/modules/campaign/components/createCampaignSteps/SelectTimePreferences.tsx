@@ -76,7 +76,7 @@ export const SelectTimePreferences = ({
 
   useEffect(() => {
     getTimeZone()
-  }, [timezoneId])
+  }, [userTimeZone])
 
   const createWorkingHour = async () => {
     try {
@@ -203,6 +203,7 @@ export const SelectTimePreferences = ({
                 textColor='#4776E6'
                 padding='12px 24px'
               />
+
               <BasicButton
                 buttonText={formatMessage({id: 'Save Changes'})}
                 onClick={createWorkingHour}
