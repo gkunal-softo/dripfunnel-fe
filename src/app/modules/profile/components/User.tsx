@@ -230,9 +230,7 @@ export function User({
                       </div>
                       <div className='font-size-14 text-muted fw-semibold my-3'>
                         {formatMessage({
-                          id: `Your LinkedIn credentials are fully encrypted and required to perform
-                        automated actions in a background. We do not have direct access and control
-                        over your LinkedIn account.`,
+                          id: 'Your LinkedIn credentials are fully encrypted and required to perform automated actions in a background. We do not have direct access and control over your LinkedIn account.',
                         })}
                       </div>
                       <div className='d-flex mt-3 text-black'>
