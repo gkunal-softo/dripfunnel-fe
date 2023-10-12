@@ -26,7 +26,7 @@ export const CampaignSettingsPage = ({
   const [excludeTeamCampaignLead, setExcludeTeamCampaignLead] = useState<boolean>(false)
   const [excludeOtherCampaignLead, setExcludeOtherCampaignLead] = useState<boolean>(false)
   const {getTimeUnit} = useTimeUnit()
-  console.log(campaignId, ' campaignid', isApiCalled, ' iscall')
+
   const getCampaignData = async () => {
     try {
       if (campaignId && isApiCalled) {
@@ -34,7 +34,6 @@ export const CampaignSettingsPage = ({
         const {
           data: {success, errors, data},
         } = await getCampaignDetails(campaignValue)
-        console.log(data, ' campaign data')
         if (success) {
           setCampaignDataList(data)
           setIsApiCalled(false)

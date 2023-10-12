@@ -35,7 +35,6 @@ export const SelectWorkflowPage = ({
       } = await getAllWorkflow()
       if (success) {
         setWorkFlowData(data)
-        // console.log(data)
       }
     } catch (error: any) {
       console.log(error)
