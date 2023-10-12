@@ -192,6 +192,9 @@
   width: 130px;
   z-index: 1;
 }
+.add-end-dropdown-style {
+  width: 140px;
+}
 
 .node-end-add {
   font-weight: bold;
@@ -200,7 +203,7 @@
   text-align: center;
   margin: 8px 2.5rem 0 2.5rem;
   max-height: 112px;
-  overflow: auto;
+  // overflow: auto;
 }
 
 .margin-conditional {
