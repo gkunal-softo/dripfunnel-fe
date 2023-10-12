@@ -8,7 +8,6 @@ import {getAllCampaign, getAllUsersOfTeam, getUserActivityLogs} from '../core/_r
 import {Activity} from '../core/models/Activity'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import NoDataPage from '../../widgets/components/NoDataPage'
-import {countReset} from 'console'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
