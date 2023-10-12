@@ -27,6 +27,7 @@ const TreeStructure = ({
   setOpenAddActionBtn,
   openAddBtnBool,
   setOpenAddBtnBool,
+  bothChildNull,
 }: {
   node: workflowSteps
   workflowId: number
@@ -42,6 +43,7 @@ const TreeStructure = ({
   setOpenAddActionBtn: (value: number | null) => void
   openAddBtnBool: boolean | null
   setOpenAddBtnBool: (value: boolean | null) => void
+  bothChildNull: boolean
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -71,7 +73,7 @@ const TreeStructure = ({
       <>
         <div
           className={`${
-            isBinary ? 'margin-conditional' : ''
+            isBinary && bothChildNull ? 'margin-conditional' : ''
           } node-end-add d-flex justify-content-center`}
         >
           <div className='card-option-wrapper'>
@@ -179,6 +181,7 @@ const TreeStructure = ({
                   setOpenAddActionBtn={setOpenAddActionBtn}
                   openAddBtnBool={openAddBtnBool}
                   setOpenAddBtnBool={setOpenAddBtnBool}
+                  bothChildNull={!node.positiveStep && !node.positiveStep}
                 />
                 <TreeStructure
                   node={node.positiveStep}
@@ -195,6 +198,7 @@ const TreeStructure = ({
                   setOpenAddActionBtn={setOpenAddActionBtn}
                   openAddBtnBool={openAddBtnBool}
                   setOpenAddBtnBool={setOpenAddBtnBool}
+                  bothChildNull={!node.positiveStep && !node.positiveStep}
                 />
               </div>
             </>
@@ -216,6 +220,7 @@ const TreeStructure = ({
                   setOpenAddActionBtn={setOpenAddActionBtn}
                   openAddBtnBool={openAddBtnBool}
                   setOpenAddBtnBool={setOpenAddBtnBool}
+                  bothChildNull={!node.positiveStep && !node.positiveStep}
                 />
               </div>
             </>
@@ -266,6 +271,7 @@ const BinaryTree = ({
         setOpenAddActionBtn={setOpenAddActionBtn}
         openAddBtnBool={openAddBtnBool}
         setOpenAddBtnBool={setOpenAddBtnBool}
+        bothChildNull={!tree.positiveStep && !tree.positiveStep}
       />
     </div>
   )
