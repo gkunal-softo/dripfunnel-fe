@@ -1,6 +1,7 @@
 import {type} from 'os'
 import {LeadObject} from '../../leads/core/model/lead'
 import {workflow} from '../../template/core/models/_workflowCard'
+import {workflowSteps} from '../../template/core/models/_treeStructure'
 
 export type Campaign = {
   campaignId: number
@@ -29,6 +30,7 @@ export type CampaignObject = {
   leadLists: LeadObject[]
   workflow: workflow
   workingHour: workingHour
+  userId: number
 }
 
 export type workingHour = {

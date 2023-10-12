@@ -209,7 +209,13 @@ const BinaryTree = ({
   )
 }
 
-const TreeDiagram = () => {
+const TreeDiagram = ({
+  workflowSteps,
+  userIdValue,
+}: {
+  workflowSteps?: any | undefined
+  userIdValue?: any
+}) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
   const [dropdownOptionsList, setDropdownOptionsList] = useState<workflowAction[]>([])
@@ -294,6 +300,16 @@ const TreeDiagram = () => {
           workflowId={parseInt(workflowId)}
           getSingleWorkflowData={getSingleWorkflowData}
           userId={singleWorkflowData?.userId}
+          createWorkflowSteps={createWorkflowSteps}
+          dropdownOptionsList={dropdownOptionsList}
+          endSequenceAction={endSequenceAction!.workflowActionId}
+        />
+      ) : workflowSteps ? (
+        <BinaryTree
+          tree={workflowSteps}
+          workflowId={parseInt(workflowId)}
+          getSingleWorkflowData={getSingleWorkflowData}
+          userId={userIdValue}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
           endSequenceAction={endSequenceAction!.workflowActionId}

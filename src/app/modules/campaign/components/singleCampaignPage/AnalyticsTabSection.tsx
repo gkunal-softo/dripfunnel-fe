@@ -1,15 +1,45 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
 import {SettingsAnalyticsPage} from './SettingsAnalyticsPage'
 import {AudiencePageAnalytics} from './AudiencePageAnalytics'
 import TreeDiagram from '../../../template/components/TreeStructure'
+import {ActivityLogs} from './ActivityLogs'
+import {CampaignObject} from '../../core/_models'
+import {useParams} from 'react-router-dom'
+import {getCampaignDetails} from '../../core/_requests'
 
 export const AnalyticsTabSection = () => {
   const {formatMessage} = useIntl()
-  // useStates
   const [key, setKey] = useState(1)
+  const [campaignDataList, setCampaignDataList] = useState<CampaignObject>()
+  const {campaignId} = useParams()
+  const [workFlowSteps, setWorkFlowSteps] = useState()
+
+  const getCampaignData = async () => {
+    try {
+      if (campaignId) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await getCampaignDetails(campaignValue)
+        if (success) {
+          setCampaignDataList(data)
+          setWorkFlowSteps(data?.workflow?.workflowSteps?.workflowSteps)
+        }
+      }
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
+  useEffect(() => {
+    getCampaignData()
+  }, [])
+
+  console.log(campaignDataList, ' campaign')
+
   return (
     <>
       <Tabs
@@ -28,12 +58,14 @@ export const AnalyticsTabSection = () => {
         }
         <Tab title={formatMessage({id: 'Workflow'})} className={`mr-3 mt-2`}>
           <div className='mt-4'>
-            <TreeDiagram />
+            <TreeDiagram workflowSteps={workFlowSteps} userIdValue={campaignDataList?.userId} />
           </div>
         </Tab>
 
         <Tab title={formatMessage({id: 'Activity Logs'})} className='mr-3 mt-2'>
-          <div className='mt-4'></div>
+          <div className='mt-4'>
+            <ActivityLogs />
+          </div>
         </Tab>
 
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>

@@ -10,7 +10,7 @@ import {useNavigate, useParams} from 'react-router-dom'
 import {getLeadList} from '../../../leads/core/_requests'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 
-export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: any}) => {
+export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const {formatMessage} = useIntl()
   const [leadlist, setLeadList] = useState<leadListObject[]>([])
   const [leadListLoader, setleadListLoader] = useState<boolean>(false)
@@ -20,7 +20,6 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
   const [linkedInURL, setLinkedInURL] = useState<string>('')
   const {campaignId} = useParams()
   const navigate = useNavigate()
-  const [isDisable, setIsDisable] = useState<boolean>(true)
 
   const checkInput = async () => {
     const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
@@ -43,8 +42,6 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
         } = await CreateLeadList(name, linkedInURL, campaignValue)
         if (success) {
           setleadListLoader(false)
-          setIsDisable(false)
-          // setLeadList(data)
           getAllLeadList()
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
@@ -107,28 +104,6 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
             ))}
           </>
         )}
-        {/* <div className='d-flex flex-stack pt-10'>
-          <div className='d-flex gap-6 justify-content-end w-100'>
-            <button
-              type='button'
-              className='border border-primary btn text-primary w-md-auto w-50 font-size-13 cursor-pointer'
-              onClick={() => navigate('/campaigns')}
-            >
-              {formatMessage({id: 'Discard'})}
-            </button>
-
-            <button
-              type='button'
-              className='btn btn-lg btn-primary w-md-auto w-50 font-size-13 cursor-pointer'
-              onClick={submitStep}
-              // disabled={isDisable}
-            >
-              <span className='indicator-label font-size-13 p-0'>
-                {formatMessage({id: 'Save changes'})}
-              </span>
-            </button>
-          </div>
-        </div> */}
         <div className='d-flex flex-stack pt-10'>
           <div className='d-flex gap-6 justify-content-end w-100'>
             <BasicButton
@@ -140,7 +115,6 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
               textColor='#4776E6'
               padding='12px 24px'
             />
-
             <BasicButton
               buttonText={formatMessage({id: 'Save Changes'})}
               onClick={submitStep}

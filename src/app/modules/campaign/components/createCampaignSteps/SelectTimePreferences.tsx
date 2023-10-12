@@ -55,10 +55,6 @@ export const SelectTimePreferences = ({
         data: {data},
       } = await getAllTimezones()
       setTimezoneOptions(data)
-      // console.log(
-      //   'filter ',
-      //   data?.filter((obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone)[0]?.timezoneId
-      // )
       setTimezonId(
         data?.filter((obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone)[0]?.timezoneId
       )
