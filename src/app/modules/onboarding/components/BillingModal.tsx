@@ -223,9 +223,9 @@ export const BillingModal = ({
                 </div>
               )}
             </div>
-            <div className='row mt-5' id='onboarding'>
+            <div className='row mt-5 d-flex justify-content-center' id='onboarding'>
               {featureList.reverse().map((featureItem: any, index: number) => (
-                <div key={index} className={'col-4'}>
+                <div key={index} className={'col-4 '}>
                   <div
                     className={`card border  ${
                       selectedCard === featureItem.id ? 'selected-card' : ''
@@ -309,7 +309,11 @@ export const BillingModal = ({
                         {formatMessage({id: '*No Credit Card Required'})}
                       </div>
                       <div className={`text-center free-trial mt-4`}>
-                        {formatMessage({id: '7 days free trial'})}
+                        {featureItem?.trial_period}{' '}
+                        {featureItem?.trial_period > 1
+                          ? `${featureItem?.trial_period_unit}s`
+                          : featureItem?.trial_period_unit}{' '}
+                        {formatMessage({id: 'free trial'})}
                       </div>
                     </div>
                   </div>

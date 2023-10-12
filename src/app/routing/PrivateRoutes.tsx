@@ -14,19 +14,14 @@ import {OnboardingPage} from '../modules/onboarding/views/OnboardingPage'
 import LeadsRoutes from '../modules/leads/LeadsRoutes'
 import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 import TemplateRoutes from '../modules/template/TemplateRoutes'
+import {LoadingPage} from '../modules/onboarding/components/LoadingPage'
 const PrivateRoutes = () => {
   const {currentUser} = useAuth()
-  const [ready, setReady] = useState(false)
 
-  useEffect(() => {
-    if (currentUser) {
-      setReady(true)
-    }
-  }, [currentUser]) // eslint-disable-line
-  return ready ? (
+  return currentUser ? (
     <Routes>
       {/* Redirect to Dashboard after success login/registartion */}
-      {currentUser && currentUser.plan ? (
+      {currentUser?.plan ? (
         <Route element={<MasterLayout />}>
           <Route index element={<Navigate to='/campaigns' />} />
           <Route path='campaigns/*' element={<CampaignRoutes />} />
@@ -49,7 +44,10 @@ const PrivateRoutes = () => {
         <>
           <Route index element={<Navigate to='/onboarding/' />} />
           <Route path='/onboarding' element={<OnboardingPage />} />
-          <Route element={<MasterLayout />}></Route>
+          <Route element={<MasterLayout />}>
+            <Route path='/campaigns' element={<LoadingPage />} />
+          </Route>
+
           <Route path='*' element={<ErrorsPage />} />
         </>
       )}

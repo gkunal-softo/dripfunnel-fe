@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
+
 import {connectLinkedin, getPlans} from '../core/_requests'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
@@ -37,40 +38,41 @@ export const OnboardingPage = () => {
   }
   const linkedinSchema = Yup.object().shape({
     linkedinEmail: Yup.string()
-      .email(formatMessage({id: 'Invalid email format'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Linkedin Email is required'})),
+      .required(formatMessage({id: 'Linkedin User is required'})),
     linkedinPassword: Yup.string()
       .min(6, formatMessage({id: 'Minimum 6 characters'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
       .required(formatMessage({id: 'Linkedin Password is required'})),
   })
   const onUpgradePlan = async (planId: string) => {
-    setLoading(true)
     try {
       const planName = planId.split('-')[0]
       const {
         data: {success, errors},
       } = await updateBillingAccess(planName, planId)
       if (success) {
-        toast.success(formatMessage({id: 'Successfully Onboarded'}))
-        navigate('/campaigns')
+        setLoading(false)
         const result: any = await getBillingDetailsAPI!()
         if (result) {
           const tokenObj = {
             token: result.token,
           }
-          saveAuth(tokenObj)
+          await saveAuth(tokenObj)
           setUserToken(result.token)
           setBillingData(result.billingDetails)
+          toast.success(formatMessage({id: 'Successfully Onboarded'}))
+          navigate('/campaigns')
         }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setLoading(false)
       }
     } catch (err) {
       console.log(err)
+      setLoading(false)
     } finally {
       setLoading(false)
     }
@@ -101,6 +103,7 @@ export const OnboardingPage = () => {
 
   const linkedinConnect = async (values: any) => {
     try {
+      setLoading(true)
       const {
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
@@ -220,11 +223,11 @@ export const OnboardingPage = () => {
                       return (
                         <Form>
                           <TextInput
-                            fieldType={'email'}
+                            fieldType={'text'}
                             fieldName={'linkedinEmail'}
                             formik={formik}
-                            placeholder={formatMessage({id: 'Linkedin email'})}
-                            label={formatMessage({id: 'Linkedin email'})}
+                            placeholder={formatMessage({id: 'Linkedin User'})}
+                            label={formatMessage({id: 'Linkedin User'})}
                             toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
                             isStarRequired={true}
                           />
