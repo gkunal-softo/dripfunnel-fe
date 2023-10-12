@@ -397,6 +397,10 @@ const TreeDiagram = ({
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
           endSequenceAction={endSequenceAction!.workflowActionId}
+          openAddActionBtn={openAddActionBtn}
+          setOpenAddActionBtn={setOpenAddActionBtn}
+          openAddBtnBool={openAddBtnBool}
+          setOpenAddBtnBool={setOpenAddBtnBool}
         />
       ) : (
         <div className='add-step-container card-option-wrapper'>
