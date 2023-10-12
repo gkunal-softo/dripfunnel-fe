@@ -10,7 +10,7 @@ import {useNavigate, useParams} from 'react-router-dom'
 import {getLeadList} from '../../../leads/core/_requests'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 
-export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: any}) => {
+export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const {formatMessage} = useIntl()
   const [leadlist, setLeadList] = useState<leadListObject[]>([])
   const [leadListLoader, setleadListLoader] = useState<boolean>(false)
@@ -115,7 +115,6 @@ export const AddLeadsPage = ({stepper, submitStep}: {stepper: any; submitStep: a
               textColor='#4776E6'
               padding='12px 24px'
             />
-
             <BasicButton
               buttonText={formatMessage({id: 'Save Changes'})}
               onClick={submitStep}

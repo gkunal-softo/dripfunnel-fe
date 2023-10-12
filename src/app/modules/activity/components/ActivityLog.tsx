@@ -20,7 +20,6 @@ export function ActivityLog() {
   const [selectedCampaignId, setSelectedCampaignId] = useState<number>(0)
   const [pageLength, setPageLength] = useState<number>(10)
   const [loader, setLoader] = useState<boolean>(true)
-  const [dataloaded, setDataLoaded] = useState<boolean>(false)
 
   useEffect(() => {
     if ((recentActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
@@ -29,18 +28,16 @@ export function ActivityLog() {
           setLoader(true)
           const {
             data: {data: data, success},
-          } = await getUserActivityLogs(page, selectedUserId, selectedCampaignId)
+          } = await getUserActivityLogs(page, selectedCampaignId, selectedUserId)
           if (success) {
             const {activities, totalActivityCount} = data
             setPageLength(activities.length)
             setTotalActivityCount(totalActivityCount)
             setRecentActivities((prevData: any) => [...prevData, ...activities])
             setLoader(false)
-            setDataLoaded(true)
           }
         } catch (error: any) {
           setLoader(false)
-          setDataLoaded(true)
           console.log(error)
         }
       }

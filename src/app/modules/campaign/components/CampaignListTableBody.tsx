@@ -7,6 +7,7 @@ import {useNavigate} from 'react-router-dom'
 export const CampaignListTableBody = ({
   key,
   name,
+  campaignId,
   progressPercent,
   listOfLeads,
   allLeads,
@@ -17,6 +18,7 @@ export const CampaignListTableBody = ({
 }: {
   key: number
   name: string
+  campaignId: number
   progressPercent: string
   listOfLeads: string
   allLeads: string
@@ -41,7 +43,7 @@ export const CampaignListTableBody = ({
           <td>
             <div
               className='d-flex justify-content-md-start cursor-pointer'
-              onClick={() => navigate('single-campaign')}
+              onClick={() => navigate(`${campaignId}`)}
             >
               <img
                 className='me-3'

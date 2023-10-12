@@ -70,6 +70,7 @@ export const CampaignListTableHead = ({campaignsData}: {campaignsData: campaignO
               <CampaignListTableBody
                 key={item.campaignId}
                 name={item.name}
+                campaignId={item.campaignId}
                 progressPercent={'40'}
                 listOfLeads={'1'}
                 allLeads={'55'}

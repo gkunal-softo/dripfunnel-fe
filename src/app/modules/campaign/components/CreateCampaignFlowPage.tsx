@@ -128,7 +128,7 @@ export const CreateCampaignFlowPage = () => {
           <div className='d-flex flex-row-fluid bg-body rounded'>
             <div className='py-2 w-100 px-3'>
               <div className='current' data-kt-stepper-element='content'>
-                <AddLeadsPage stepper={stepper} submitStep={submitStep} />
+                <AddLeadsPage submitStep={submitStep} />
               </div>
               <div data-kt-stepper-element='content'>
                 <SelectWorkflowPage
