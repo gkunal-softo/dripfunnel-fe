@@ -63,8 +63,11 @@ export const exportLeads = ({leadListId, campaignId}: {leadListId: number; campa
     },
   })
 }
-export const getLeadList = () => {
-  return axios.get(`${GET_LEAD_LIST_URL}`, {
+export const getLeadList = (campaignId?: number) => {
+  const object = {
+    campaignId: campaignId,
+  }
+  return axios.get(`${GET_LEAD_LIST_URL}?${serialize(object)}`, {
     validateStatus() {
       return true
     },

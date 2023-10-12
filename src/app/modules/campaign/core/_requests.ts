@@ -4,6 +4,9 @@ export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
 export const CREATE_LEAD_LIST_URL = `${API_URL}/campaign/add-leadlist`
 
 export const GET_ALL_TIMEZONES = `${API_URL}/timezones`
+export const GET_ALL_WORKFLOW = `${API_URL}/workflow`
+export const CREATE_WORKINGHOUR = `${API_URL}/campaign/workinghour`
+export const ADD_WORKFLOW = `${API_URL}/campaign/add-workflow`
 
 export const getAllCampaigns = () => {
   return axios.get(`${GET_CAMPAIGNS_URL}`, {
@@ -39,6 +42,71 @@ export const CreateLeadList = (name: string, linkedInURL: string, campaignId: nu
 
 export const getAllTimezones = () => {
   return axios.get(`${GET_ALL_TIMEZONES}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const getAllWorkflow = () => {
+  return axios.get(`${GET_ALL_WORKFLOW}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const createWorkingHours = (
+  startTime: string,
+  endTime: string,
+  includeWeekEnds: boolean,
+  timezoneId: number | undefined,
+  campaignId: number
+) => {
+  const payload = {
+    startTime: parseInt(startTime),
+    endTime: parseInt(endTime),
+    includeWeekEnds: includeWeekEnds,
+    timezoneId: timezoneId,
+    campaignId: campaignId,
+  }
+  return axios.post(`${CREATE_WORKINGHOUR}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const createWorkFlow = (campaignId: number, workflowId: number) => {
+  const payload = {
+    campaignId: campaignId,
+    workflowId: workflowId,
+  }
+  return axios.put(`${ADD_WORKFLOW}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const getCampaignDetails = (campaignId: number) => {
+  return axios.get(`${GET_CAMPAIGNS_URL}/${campaignId}/workflow`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateCampaign = (
+  campaignId: number,
+  excludeTeamCampaignLead: boolean,
+  excludeOtherCampaignLead: boolean
+) => {
+  const payload = {
+    excludeTeamCampaignLead: excludeTeamCampaignLead,
+    excludeOtherCampaignLead: excludeOtherCampaignLead,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/${campaignId}`, payload, {
     validateStatus() {
       return true
     },
