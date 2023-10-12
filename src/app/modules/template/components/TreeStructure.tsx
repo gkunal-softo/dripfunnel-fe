@@ -81,7 +81,7 @@ const TreeStructure = ({
               ref={setReferenceElement}
               onClick={handleButtonClick}
             >
-              Add action
+              {formatMessage({id: 'Add action'})}
             </button>
             <div ref={setPopperElement} style={styles.popper} {...attributes.popper}>
               <AddEndNodeDropdown
