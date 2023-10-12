@@ -281,8 +281,8 @@ const TreeDiagram = ({
   workflowSteps,
   userIdValue,
 }: {
-  workflowSteps?: any | undefined
-  userIdValue?: any
+  workflowSteps?: workflowSteps
+  userIdValue?: number
 }) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
@@ -393,7 +393,7 @@ const TreeDiagram = ({
           tree={workflowSteps}
           workflowId={parseInt(workflowId)}
           getSingleWorkflowData={getSingleWorkflowData}
-          userId={userIdValue}
+          userId={userIdValue ?? 0}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
           endSequenceAction={endSequenceAction!.workflowActionId}

@@ -38,8 +38,6 @@ export const AnalyticsTabSection = () => {
     getCampaignData()
   }, [])
 
-  console.log(campaignDataList, ' campaign')
-
   return (
     <>
       <Tabs
