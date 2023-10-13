@@ -5,6 +5,8 @@ import NoDataPage from '../../../widgets/components/NoDataPage'
 import {ActivityCard} from '../../../activity/components/ActivityCard'
 import {Activity} from '../../../activity/core/models/Activity'
 import {Spinner} from '../../../widgets/components/General/Spinner'
+import {toast} from 'react-toastify'
+import {useIntl} from 'react-intl'
 
 export const ActivityLogs = () => {
   const [page, setPage] = useState(1)
@@ -14,6 +16,7 @@ export const ActivityLogs = () => {
   const [totalActivityCount, setTotalActivityCount] = useState<number>(0)
   const [pageLength, setPageLength] = useState<number>(10)
   const [loader, setLoader] = useState<boolean>(false)
+  const {formatMessage} = useIntl()
 
   useEffect(() => {
     if ((allActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
@@ -23,7 +26,7 @@ export const ActivityLogs = () => {
           if (campaignId) {
             const campaignValue = parseInt(campaignId, 10)
             const {
-              data: {data: data, success},
+              data: {data: data, success, errors},
             } = await getUserActivityLogs(page, campaignValue)
             if (success) {
               const {activities, totalActivityCount} = data
@@ -31,6 +34,11 @@ export const ActivityLogs = () => {
               setAllActivities((prevData: any) => [...prevData, ...activities])
               setTotalActivityCount(totalActivityCount)
               setLoader(false)
+            } else {
+              setLoader(false)
+              errors.forEach((error: string) => {
+                toast.error(formatMessage({id: error}))
+              })
             }
           }
         } catch (error: any) {

@@ -4,6 +4,7 @@ import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
 import {getLeadList} from '../../../leads/core/_requests'
 import {useParams} from 'react-router-dom'
+import {toast} from 'react-toastify'
 
 export const AudiencePageAnalytics = () => {
   const {formatMessage} = useIntl()
@@ -17,7 +18,13 @@ export const AudiencePageAnalytics = () => {
         const {
           data: {success, errors, data},
         } = await getLeadList(campaignValue)
-        setLeadList(data)
+        if (success) {
+          setLeadList(data)
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
       }
     } catch (error: any) {
       console.log(error)

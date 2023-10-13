@@ -1,4 +1,6 @@
 import axios from 'axios'
+import {serialize} from '../../../core/_util'
+
 const API_URL = process.env.REACT_APP_BASE_API_URL
 export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
 export const CREATE_LEAD_LIST_URL = `${API_URL}/campaign/add-leadlist`
@@ -48,8 +50,12 @@ export const getAllTimezones = () => {
   })
 }
 
-export const getAllWorkflow = () => {
-  return axios.get(`${GET_ALL_WORKFLOW}`, {
+export const getAllWorkflow = (type?: string, status?: string) => {
+  const object = {
+    type,
+    status,
+  }
+  return axios.get(`${GET_ALL_WORKFLOW}?${serialize(object)}`, {
     validateStatus() {
       return true
     },
