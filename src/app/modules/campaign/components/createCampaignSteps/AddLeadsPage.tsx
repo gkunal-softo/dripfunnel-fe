@@ -9,6 +9,7 @@ import {toast} from 'react-toastify'
 import {useNavigate, useParams} from 'react-router-dom'
 import {getLeadList} from '../../../leads/core/_requests'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {Spinner} from '../../../widgets/components/General/Spinner'
 
 export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const {formatMessage} = useIntl()
@@ -20,6 +21,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const [linkedInURL, setLinkedInURL] = useState<string>('')
   const {campaignId} = useParams()
   const navigate = useNavigate()
+  const [loader, setLoader] = useState<boolean>()
 
   const checkInput = async () => {
     const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
@@ -63,6 +65,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
 
   const getAllLeadList = async () => {
     try {
+      setLoader(true)
       if (campaignId) {
         const campaignIdAsNumber = parseInt(campaignId, 10)
         const {
@@ -70,9 +73,13 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
         } = await getLeadList(campaignIdAsNumber)
         if (success) {
           setLeadList(data)
+        } else {
+          toast.error(formatMessage({id: 'something went wrong'}))
         }
       }
+      setLoader(false)
     } catch (error: any) {
+      setLoader(false)
       console.log(error)
     }
   }
@@ -83,60 +90,67 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
 
   return (
     <>
-      <div className='flex-xl-row flex-row-fluid mx-5'>
-        <div>
-          <h5>{formatMessage({id: 'Lists of leads'})}</h5>
-        </div>
-        {leadlist.length === 0 ? (
-          <div className='add-leads-container'>
-            <img className='rounded-circle' src={addImg} height='180px' width='180px' />
-            <p className='fw-bold mt-11'>
-              {formatMessage({id: 'Add leads from linkedin to this campaign'})}
-            </p>
-            <button className='btn mt-5 add-leads-btn' onClick={() => setOpenLeadsModal(true)}>
-              {formatMessage({id: 'Add leads'})}
-            </button>
+      {loader ? (
+        <Spinner />
+      ) : (
+        <>
+          {' '}
+          <div className='flex-xl-row flex-row-fluid mx-5'>
+            <div>
+              <h5>{formatMessage({id: 'Lists of leads'})}</h5>
+            </div>
+            {leadlist.length === 0 ? (
+              <div className='add-leads-container'>
+                <img className='rounded-circle' src={addImg} height='180px' width='180px' />
+                <p className='fw-bold mt-11'>
+                  {formatMessage({id: 'Add leads from linkedin to this campaign'})}
+                </p>
+                <button className='btn mt-5 add-leads-btn' onClick={() => setOpenLeadsModal(true)}>
+                  {formatMessage({id: 'Add leads'})}
+                </button>
+              </div>
+            ) : (
+              <>
+                {leadlist.map((lead: any) => (
+                  <h1>{lead.name}</h1>
+                ))}
+              </>
+            )}
+            <div className='d-flex flex-stack pt-10'>
+              <div className='d-flex gap-6 justify-content-end w-100'>
+                <BasicButton
+                  buttonText={formatMessage({id: 'Discard'})}
+                  onClick={() => navigate('/campaigns')}
+                  height='44px'
+                  border='1px solid #4776E6'
+                  color='white'
+                  textColor='#4776E6'
+                  padding='12px 24px'
+                />
+                <BasicButton
+                  buttonText={formatMessage({id: 'Save Changes'})}
+                  onClick={submitStep}
+                  height='44px'
+                  border='1px solid #ff8f55'
+                  color='#ff8f55'
+                  textColor='white'
+                  padding='12px 24px'
+                />
+              </div>
+            </div>
           </div>
-        ) : (
-          <>
-            {leadlist.map((lead: any) => (
-              <h1>{lead.name}</h1>
-            ))}
-          </>
-        )}
-        <div className='d-flex flex-stack pt-10'>
-          <div className='d-flex gap-6 justify-content-end w-100'>
-            <BasicButton
-              buttonText={formatMessage({id: 'Discard'})}
-              onClick={() => navigate('/campaigns')}
-              height='44px'
-              border='1px solid #4776E6'
-              color='white'
-              textColor='#4776E6'
-              padding='12px 24px'
-            />
-            <BasicButton
-              buttonText={formatMessage({id: 'Save Changes'})}
-              onClick={submitStep}
-              height='44px'
-              border='1px solid #ff8f55'
-              color='#ff8f55'
-              textColor='white'
-              padding='12px 24px'
-            />
-          </div>
-        </div>
-      </div>
-      <AddLeadsModal
-        openLeadsModal={openLeadsModal}
-        setOpenLeadsModal={setOpenLeadsModal}
-        handleCreateLeadList={handleCreateLeadList}
-        leadListLoader={leadListLoader}
-        linkedInURL={linkedInURL}
-        setLinkedInURL={setLinkedInURL}
-        name={name}
-        setName={setName}
-      />
+          <AddLeadsModal
+            openLeadsModal={openLeadsModal}
+            setOpenLeadsModal={setOpenLeadsModal}
+            handleCreateLeadList={handleCreateLeadList}
+            leadListLoader={leadListLoader}
+            linkedInURL={linkedInURL}
+            setLinkedInURL={setLinkedInURL}
+            name={name}
+            setName={setName}
+          />
+        </>
+      )}
     </>
   )
 }

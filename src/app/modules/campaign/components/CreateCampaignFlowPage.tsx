@@ -2,14 +2,8 @@ import React from 'react'
 import {StepperComponent} from '../../../../_metronic/assets/ts/components'
 import {useIntl} from 'react-intl'
 import {useEffect, useRef, useState} from 'react'
-import {Form, Formik} from 'formik'
-import {toast} from 'react-toastify'
-import {useAuth} from '../../auth'
-import * as Yup from 'yup'
-import {useNavigate, useParams} from 'react-router-dom'
 import {AddLeadsPage} from './createCampaignSteps/AddLeadsPage'
 import {SelectTimePreferences} from './createCampaignSteps/SelectTimePreferences'
-import {AddAccountsPage} from './createCampaignSteps/AddAccountsPage'
 import {SelectWorkflowPage} from './createCampaignSteps/SelectWorkflowPage'
 import {CampaignSettingsPage} from './createCampaignSteps/CampaignSettingsPage'
 import '../styles/_campaign.scss'
@@ -61,7 +55,7 @@ export const CreateCampaignFlowPage = () => {
         className='stepper stepper-pills stepper-column d-flex flex-column flex-xl-row flex-row-fluid mx-5 font-size-13'
         id='kt_create_account_stepper'
       >
-        <div className='card gap-5 w-100 p-4 rounded-0'>
+        <div className='card gap-5 w-100 p-4 rounded-0 spinner'>
           <div className='d-flex flex-row gap-md-20 gap-10 w-100 px-4 mt-5'>
             <div className='stepper-item current' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
