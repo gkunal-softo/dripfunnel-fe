@@ -8,12 +8,14 @@ export const FilterForLeads = ({
   setExcludeTeamCampaignLead,
   excludeTeamCampaignLead,
   setIsClicked,
+  isSetting,
 }: {
   setExcludeOtherCampaignLead?: any
   excludeOtherCampaignLead?: boolean
   setExcludeTeamCampaignLead?: any
   excludeTeamCampaignLead?: boolean
   setIsClicked?: any
+  isSetting?: boolean
 }) => {
   const {formatMessage} = useIntl()
 
@@ -31,7 +33,7 @@ export const FilterForLeads = ({
                 type='checkbox'
                 onChange={(e) => {
                   setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
-                  setIsClicked(true)
+                  isSetting && setIsClicked(true)
                 }}
                 checked={excludeTeamCampaignLead}
               />{' '}
@@ -46,7 +48,7 @@ export const FilterForLeads = ({
                 type='checkbox'
                 onChange={(e) => {
                   setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
-                  setIsClicked(true)
+                  isSetting && setIsClicked(true)
                 }}
                 checked={excludeOtherCampaignLead}
               />

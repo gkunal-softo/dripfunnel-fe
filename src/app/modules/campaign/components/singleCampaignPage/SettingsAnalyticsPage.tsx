@@ -20,6 +20,7 @@ export const SettingsAnalyticsPage = ({
   const [excludeTeamCampaignLead, setExcludeTeamCampaignLead] = useState<boolean | undefined>()
   const [excludeOtherCampaignLead, setExcludeOtherCampaignLead] = useState<boolean | undefined>()
   const [isClicked, setIsClicked] = useState<boolean>(false)
+
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -75,6 +76,7 @@ export const SettingsAnalyticsPage = ({
                   setExcludeTeamCampaignLead={setExcludeTeamCampaignLead}
                   excludeTeamCampaignLead={excludeTeamCampaignLead}
                   setIsClicked={setIsClicked}
+                  isSetting={true}
                 />
               </div>
             </div>
