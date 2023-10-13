@@ -25,10 +25,6 @@ export const AnalyticsTabSection = ({
   const {campaignId} = useParams()
   const [workFlowSteps, setWorkFlowSteps] = useState()
 
-  // console.log("============================222===============================")
-  // console.log(excludeOtherCampaignLead," other ",excludeTeamCampaignLead ," team")
-  // console.log("============================222===============================")
-
   const getCampaignData = async () => {
     try {
       if (campaignId) {
@@ -77,7 +73,9 @@ export const AnalyticsTabSection = ({
             <ActivityLogs />
           </div>
         </Tab>
-
+        <Tab title={formatMessage({id: 'Working Hours'})} className='mr-3 mt-2'>
+          <div className='mt-4'></div>
+        </Tab>
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>
           <div className='mt-4'>
             <SettingsAnalyticsPage

@@ -186,6 +186,7 @@ export function ActivityLog() {
                         activity={activity}
                         index={index}
                         length={recentActivities?.length}
+                        isCampaign={false}
                       />
                     ))}
                   </div>
