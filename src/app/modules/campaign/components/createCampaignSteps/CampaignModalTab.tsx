@@ -19,7 +19,7 @@ export const CampaignModalTab = ({
   // useStates
   const [key, setKey] = useState(1)
   const [modelStatus, setModelStatus] = useState<boolean>(false)
- 
+
   const handleOpen = () => {
     setModelStatus(true)
   }
