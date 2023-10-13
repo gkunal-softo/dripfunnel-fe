@@ -52,6 +52,13 @@
   color: #fff;
 }
 
+.card .status-title {
+  position: absolute;
+  top: 95px;
+  left: 10px;
+  color: #fff;
+}
+
 .template-card-body {
   .card-title {
     padding: 5px;
@@ -203,7 +210,6 @@
   text-align: center;
   margin: 8px 2.5rem 0 2.5rem;
   max-height: 112px;
-  // overflow: auto;
 }
 
 .margin-conditional {

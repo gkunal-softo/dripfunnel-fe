@@ -141,6 +141,7 @@ export function Template() {
                     teamId={cardData?.teamId}
                     firstStepId={cardData?.firstStepId}
                     getAllWorkflowsData={getAllWorkflowsData}
+                    status={cardData?.status}
                   />
                 ))}
               </div>
