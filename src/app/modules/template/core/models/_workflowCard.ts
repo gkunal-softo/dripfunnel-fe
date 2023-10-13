@@ -1,3 +1,5 @@
+import {workflowSteps} from './_treeStructure'
+
 interface user {
   userId: number
   firstName: string
@@ -12,4 +14,5 @@ export interface workflow {
   user: user
   firstStepId: number
   status: string
+  workflowSteps: workflowSteps
 }

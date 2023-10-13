@@ -26,11 +26,11 @@ const SidebarMenuMain = () => {
       />
 
       <SidebarMenuItem
-        to='/activity-control'
-        icon='/media/icons/sidebar/controlWhite.svg'
-        activeIcon='/media/icons/sidebar/controlBlue.svg'
-        hoverIcon='/media/icons/sidebar/control.svg'
-        title={intl.formatMessage({id: 'Activity Control'})}
+        to='/leads'
+        icon='/media/icons/sidebar/leadsWhite.svg'
+        activeIcon='/media/icons/sidebar/leadsBlue.svg'
+        hoverIcon='/media/icons/sidebar/leads.svg'
+        title={intl.formatMessage({id: 'Leads'})}
         fontIcon='bi-layers'
       />
       <SidebarMenuItem
@@ -42,11 +42,11 @@ const SidebarMenuMain = () => {
         fontIcon='bi-layers'
       />
       <SidebarMenuItem
-        to='/leads'
-        icon='/media/icons/sidebar/leadsWhite.svg'
-        activeIcon='/media/icons/sidebar/leadsBlue.svg'
-        hoverIcon='/media/icons/sidebar/leads.svg'
-        title={intl.formatMessage({id: 'Leads'})}
+        to='/activity-control'
+        icon='/media/icons/sidebar/controlWhite.svg'
+        activeIcon='/media/icons/sidebar/controlBlue.svg'
+        hoverIcon='/media/icons/sidebar/control.svg'
+        title={intl.formatMessage({id: 'Activity Control'})}
         fontIcon='bi-layers'
       />
       <SidebarMenuItem
