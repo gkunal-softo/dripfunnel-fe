@@ -16,6 +16,10 @@ export const AddLeadsModal = ({
   setLinkedInURL,
   name,
   setName,
+  leadListName,
+  setleadListName,
+  linkedinUrlFormat,
+  setLinkedinUrlFormat,
 }: {
   openLeadsModal: boolean
   setOpenLeadsModal: (value: boolean) => void
@@ -25,6 +29,10 @@ export const AddLeadsModal = ({
   setLinkedInURL: (value: string) => void
   name: string
   setName: (value: string) => void
+  leadListName: boolean
+  setleadListName: (value: boolean) => void
+  linkedinUrlFormat: boolean
+  setLinkedinUrlFormat: (value: boolean) => void
 }) => {
   const {formatMessage} = useIntl()
 
@@ -49,18 +57,27 @@ export const AddLeadsModal = ({
             </p>
             <input
               type='text'
-              className='custom-name-box'
+              className={`${leadListName ? 'border-danger' : ''} custom-name-box`}
               placeholder={formatMessage({id: 'Enter name...'})}
               required
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => {
+                setName(e.target.value)
+                setleadListName(false)
+              }}
             />
+            {leadListName && <p className='text-danger mt-1'>Please enter lead list name</p>}
           </div>
           <div>
             <div className='fw-bold mt-7 text-center'>
               {formatMessage({id: 'How would you like to add leads?'})}
             </div>
-            <CampaignModalTab linkedInURL={linkedInURL} setLinkedInURL={setLinkedInURL} />
+            <CampaignModalTab
+              linkedInURL={linkedInURL}
+              setLinkedInURL={setLinkedInURL}
+              linkedinUrlFormat={linkedinUrlFormat}
+              setLinkedinUrlFormat={setLinkedinUrlFormat}
+            />
           </div>
         </Modal.Body>
         <Modal.Footer>

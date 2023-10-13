@@ -16,6 +16,8 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const [leadListLoader, setleadListLoader] = useState<boolean>(false)
   const [openLeadsModal, setOpenLeadsModal] = useState<boolean>(false)
   const [validInput, setValidInput] = useState<boolean>(false)
+  const [leadListName, setleadListName] = useState<boolean>(false)
+  const [linkedinUrlFormat, setLinkedinUrlFormat] = useState<boolean>(false)
   const [name, setName] = useState<string>('')
   const [linkedInURL, setLinkedInURL] = useState<string>('')
   const {campaignId} = useParams()
@@ -25,9 +27,19 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
     const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
     if (name.trim() !== '' && linkedInRegex.test(linkedInURL)) {
       setValidInput(true)
+      setleadListName(false)
+      setLinkedinUrlFormat(false)
       return true
+    } else if (name.trim() === '' && linkedInRegex.test(linkedInURL)) {
+      setleadListName(true)
+      setLinkedinUrlFormat(false)
+    } else if (!linkedInRegex.test(linkedInURL) && name.trim() !== '') {
+      setLinkedinUrlFormat(true)
+      setleadListName(false)
     } else {
       setValidInput(false)
+      setleadListName(true)
+      setLinkedinUrlFormat(true)
       return false
     }
   }
@@ -53,7 +65,6 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
         }
       } else {
         setleadListLoader(false)
-        toast.error(formatMessage({id: 'something went wrong'}))
       }
     } catch (err) {
       setleadListLoader(false)
@@ -136,6 +147,10 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
         setLinkedInURL={setLinkedInURL}
         name={name}
         setName={setName}
+        leadListName={leadListName}
+        setleadListName={setleadListName}
+        linkedinUrlFormat={linkedinUrlFormat}
+        setLinkedinUrlFormat={setLinkedinUrlFormat}
       />
     </>
   )
