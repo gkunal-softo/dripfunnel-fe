@@ -96,3 +96,13 @@ export const hoursOptions = [
     name: '23:00',
   },
 ]
+
+export const templateType = {
+  user: 'user',
+  system: 'system',
+}
+
+export const templateStatus = {
+  complete: 'COMPLETE',
+  incomplete: 'INCOMPLETE',
+}
