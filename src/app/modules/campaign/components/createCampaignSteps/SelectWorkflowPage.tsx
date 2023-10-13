@@ -5,6 +5,12 @@ import {createWorkFlow, getAllWorkflow} from '../../core/_requests'
 import {workflowAction} from '../../../template/core/models/_treeStructure'
 import {useIntl} from 'react-intl'
 import {useNavigate, useParams} from 'react-router-dom'
+import Tabs, {Tab} from 'react-best-tabs'
+import {toast} from 'react-toastify'
+import NoDataPage from '../../../widgets/components/NoDataPage'
+import {templateStatus, templateType} from '../../core/_constants'
+import {Spinner} from '../../../widgets/components/General/Spinner'
+
 export const SelectWorkflowPage = ({
   setSaveBtnWorkflow,
   saveBtnWorkflow,
@@ -16,27 +22,58 @@ export const SelectWorkflowPage = ({
   prevStep: any
   submitStep: any
 }) => {
-  const [workFlowData, setWorkFlowData] = useState<workflowAction[]>([])
+  const [systemTemplates, setSystemTemplates] = useState<workflowAction[]>([])
+  const [userTemplates, setUserTemplates] = useState<workflowAction[]>([])
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
   const {campaignId} = useParams()
-
-  // useStates
+  const [key, setKey] = useState(1)
   const [selectedCardId, setSelectedCardId] = useState<string>('')
+  const [loader, setLoader] = useState<boolean>()
+
   const selectWorkFlow = (id: string) => {
     setSaveBtnWorkflow(true)
     setSelectedCardId(id)
   }
 
-  const getWorkFlow = async () => {
+  const getSystemTemplates = async () => {
     try {
+      setLoader(true)
       const {
-        data: {data: data, success},
-      } = await getAllWorkflow()
+        data: {data: data, success, errors},
+      } = await getAllWorkflow(templateType.SYSTEM, templateStatus.COMPLETE)
       if (success) {
-        setWorkFlowData(data)
+        setSystemTemplates(data)
+        setLoader(false)
+      } else {
+        setLoader(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (error: any) {
+      setLoader(false)
+      console.log(error)
+    }
+  }
+
+  const getUserTemplates = async () => {
+    try {
+      setLoader(true)
+      const {
+        data: {data: data, success, errors},
+      } = await getAllWorkflow(templateType.USER, templateStatus.COMPLETE)
+      if (success) {
+        setUserTemplates(data)
+        setLoader(false)
+      } else {
+        setLoader(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (error: any) {
+      setLoader(false)
       console.log(error)
     }
   }
@@ -47,10 +84,15 @@ export const SelectWorkflowPage = ({
         const campaignIdAsNumber = parseInt(campaignId, 10)
         const selectCard = parseInt(selectedCardId)
         const {
-          data: {data: data, success},
+          data: {data: data, success, errors},
         } = await createWorkFlow(campaignIdAsNumber, selectCard)
         if (success) {
           submitStep()
+          toast.success(formatMessage({id: 'Template Selected successfully'}))
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       }
     } catch (error: any) {
@@ -58,32 +100,108 @@ export const SelectWorkflowPage = ({
     }
   }
 
+  const handleTabClick = (tab: number) => {
+    if (tab === 1) {
+      getSystemTemplates()
+    } else {
+      getUserTemplates()
+    }
+  }
+
   useEffect(() => {
-    getWorkFlow()
+    if (key === 1) {
+      getSystemTemplates()
+    }
   }, [])
 
   return (
     <>
       <div className='gap-2 w-100'>
-        <div className='row g-6 g-xl-9 p-5'>
-          {workFlowData &&
-            workFlowData.map((item: workflowAction) => (
-              <div className='col-md-5 col-xl-3 '>
-                <button
-                  className='btn p-0 m-0'
-                  onClick={() => selectWorkFlow(item.workflowId)}
-                  key={item.workflowId}
-                >
-                  <WorkflowCards
-                    name={item.name}
-                    user={item.user}
-                    img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
-                    selectedCardId={selectedCardId}
-                    cardId={item.workflowId}
-                  />
-                </button>
+        <div className='row g-6 g-xl-9'>
+          <Tabs
+            activeTab={1}
+            className='font-size-13'
+            ulClassName='text-muted  dark-border setting-tabs'
+            activityClassName='bg-primary'
+            onClick={(event, tab) => {
+              setKey(tab)
+              handleTabClick(tab)
+            }}
+          >
+            {
+              <Tab
+                title={formatMessage({id: 'System Templates'})}
+                className={`mr-3 mt-2`}
+                key={key}
+              >
+                <div>
+                  <div className='gap-3'>
+                    <div className='row g-6 g-xl-9 p-5'>
+                      {!loader ? (
+                        !systemTemplates.length ? (
+                          <NoDataPage />
+                        ) : (
+                          systemTemplates.map((item: workflowAction) => (
+                            <div className='col-md-5 col-xl-3 ' key={item.workflowId}>
+                              <button
+                                className='btn p-0 m-0'
+                                onClick={() => selectWorkFlow(item.workflowId)}
+                              >
+                                <WorkflowCards
+                                  name={item.name}
+                                  user={item.user}
+                                  img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
+                                  selectedCardId={selectedCardId}
+                                  cardId={item.workflowId}
+                                />
+                              </button>
+                            </div>
+                          ))
+                        )
+                      ) : (
+                        <div className='spinner'>
+                          <Spinner />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </Tab>
+            }
+            <Tab title={formatMessage({id: 'User Templates'})} className={`mr-3 mt-2`}>
+              <div>
+                <div className='gap-3'>
+                  <div className='row g-6 g-xl-9 p-5'>
+                    {loader ? (
+                      <div className='spinner'>
+                        <Spinner />
+                      </div>
+                    ) : !userTemplates.length ? (
+                      <NoDataPage />
+                    ) : (
+                      userTemplates.map((item: workflowAction) => (
+                        <div className='col-md-5 col-xl-3' key={item.workflowId}>
+                          <button
+                            className='btn p-0 m-0'
+                            onClick={() => selectWorkFlow(item.workflowId)}
+                          >
+                            <WorkflowCards
+                              name={item.name}
+                              user={item.user}
+                              img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
+                              selectedCardId={selectedCardId}
+                              cardId={item.workflowId}
+                            />
+                          </button>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
               </div>
-            ))}
+            </Tab>
+          </Tabs>
+
           <div className='d-flex flex-stack pt-10'>
             <div className='d-flex gap-6 justify-content-end w-100'>
               <button
