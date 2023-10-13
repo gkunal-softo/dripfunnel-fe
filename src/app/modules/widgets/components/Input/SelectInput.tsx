@@ -68,11 +68,6 @@ export const SelectInput = ({
             'is-valid-local': formik.touched[fieldName] && !formik.errors[fieldName],
           }
         )}
-        onChange={(e: any) => {
-          const selectedId =
-            e.target.options[e.target.selectedIndex].getAttribute('data-timezone-id')
-          formik.setFieldValue(fieldName, selectedId)
-        }}
       >
         <option className='text-muted' hidden>
           {placeholder}
