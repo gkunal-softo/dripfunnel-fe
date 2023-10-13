@@ -11,26 +11,35 @@ import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
 import {workflow} from '../core/models/_workflowCard'
 import {useNavigate} from 'react-router-dom'
 import Tabs, {Tab} from 'react-best-tabs'
+import {templateType} from '../../campaign/core/_constants'
+import NoDataPage from '../../widgets/components/NoDataPage'
 
 export function Template() {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
   // useStates
-  const [workflowData, setWorkflowData] = useState<workflow[]>([])
+  const [workflowUserData, setWorkflowUserData] = useState<workflow[]>([])
+  const [workflowSystemData, setWorkflowSystemData] = useState<workflow[]>([])
   const [openCreateWorkflowModal, setOpenCreateWorkflowModal] = useState<boolean>(false)
   const [workflowName, setWorkflowName] = useState<string>('')
   const [workflowNameErr, setWorkflowNameErr] = useState<boolean>(false)
   const [creatingWorkflow, setCreatingWorkflow] = useState<boolean>(false)
   const [key, setKey] = useState(1)
 
-  const getAllWorkflowsData = async () => {
+  const getAllWorkflowsData = async (type?: string) => {
     try {
       const {
         data: {data, success, errors},
-      } = await getAllWorkflows()
+      } = await getAllWorkflows(type)
 
       if (success) {
-        setWorkflowData(data)
+        if (type === templateType.USER) {
+          setWorkflowUserData(data)
+          setWorkflowSystemData([])
+        } else if (type === templateType.SYSTEM) {
+          setWorkflowSystemData(data)
+          setWorkflowUserData([])
+        }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -68,10 +77,8 @@ export function Template() {
     }
   }
   useEffect(() => {
-    getAllWorkflowsData()
+    getAllWorkflowsData(templateType.SYSTEM)
   }, [])
-  const workflowsWithUserId = workflowData.filter((cardData) => cardData.user !== null)
-  const workflowsWithoutUserId = workflowData.filter((cardData) => cardData.user === null)
 
   return (
     <>
@@ -88,14 +95,21 @@ export function Template() {
         className='font-size-13'
         ulClassName='text-muted  dark-border setting-tabs'
         activityClassName='bg-primary'
-        onClick={(event, tab) => setKey(tab)}
+        onClick={(event, tab) => {
+          setKey(tab)
+          if (tab === 1) {
+            getAllWorkflowsData(templateType.SYSTEM)
+          } else if (tab === 2) {
+            getAllWorkflowsData(templateType.USER)
+          }
+        }}
       >
         {
           <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3 mt-2`} key={key}>
             <div>
               <div className='gap-3'>
                 <div className='row g-6 g-xl-9 p-5'>
-                  {workflowsWithoutUserId?.map((cardData: workflow) => (
+                  {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
                       thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
@@ -116,7 +130,7 @@ export function Template() {
           </Tab>
         }
         <Tab title={formatMessage({id: 'User Templates'})} className={`mr-3 mt-2`}>
-          <div className='d-flex justify-content-between'>
+          <div className='d-flex justify-content-between mb-5'>
             <div></div>
             <button
               onClick={() => setOpenCreateWorkflowModal(true)}
@@ -126,26 +140,34 @@ export function Template() {
             </button>
           </div>
           <div>
-            <div className='gap-3'>
-              <div className='row g-6 g-xl-9 p-5'>
-                {workflowsWithUserId?.map((cardData: workflow) => (
-                  <TemplateCard
-                    btnText={cardData?.name}
-                    thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
-                    lastEditedDate={cardData?.updatedAt}
-                    creationDate={cardData?.createdAt}
-                    workflowId={cardData?.workflowId}
-                    userfirstName={cardData?.user?.firstName}
-                    userLastName={cardData?.user?.lastName}
-                    userId={cardData?.user?.userId}
-                    teamId={cardData?.teamId}
-                    firstStepId={cardData?.firstStepId}
-                    getAllWorkflowsData={getAllWorkflowsData}
-                    status={cardData?.status}
-                  />
-                ))}
+            {workflowUserData.length !== 0 ? (
+              <>
+                <div className='gap-3'>
+                  <div className='row g-6 g-xl-9 p-5'>
+                    {workflowUserData?.map((cardData: workflow) => (
+                      <TemplateCard
+                        btnText={cardData?.name}
+                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
+                        lastEditedDate={cardData?.updatedAt}
+                        creationDate={cardData?.createdAt}
+                        workflowId={cardData?.workflowId}
+                        userfirstName={cardData?.user?.firstName}
+                        userLastName={cardData?.user?.lastName}
+                        userId={cardData?.user?.userId}
+                        teamId={cardData?.teamId}
+                        firstStepId={cardData?.firstStepId}
+                        getAllWorkflowsData={getAllWorkflowsData}
+                        status={cardData?.status}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className='py-14 bg-white'>
+                <NoDataPage />
               </div>
-            </div>
+            )}
           </div>
           <AddNewWorkflowModal
             openCreateWorkflowModal={openCreateWorkflowModal}
