@@ -66,7 +66,12 @@ const TreeStructure = ({
       setOpenAddBtnBool(isPositive)
     }
   }
-
+  const handleOustideClickForAdd = () => {
+    if (openAddActionBtn === parentStepId && openAddBtnBool === isPositive) {
+      setOpenAddActionBtn(0)
+      setOpenAddBtnBool(null)
+    }
+  }
   if (!node) {
     return (
       <>
@@ -76,26 +81,28 @@ const TreeStructure = ({
           } node-end-add d-flex justify-content-center`}
         >
           <div className='card-option-wrapper'>
-            <button
-              className='add-end-span cursor-pointer'
-              type='button'
-              ref={setReferenceElement}
-              onClick={handleButtonClick}
-            >
-              {formatMessage({id: 'Add action'})}
-            </button>
-            <div ref={setPopperElement} style={styles.popper} {...attributes.popper}>
-              <AddEndNodeDropdown
-                workflowId={workflowId}
-                isPositiveProp={isPositive}
-                workflowStepId={parentStepId}
-                createWorkflowSteps={createWorkflowSteps}
-                dropdownOptionsList={dropdownOptionsList}
-                openAddActionBtn={openAddActionBtn}
-                openAddBtnBool={openAddBtnBool}
-              />
-              <div ref={setArrowElement} style={styles.arrow} />
-            </div>
+            <OutsideClickHandler onOutsideClick={() => handleOustideClickForAdd()}>
+              <button
+                className='add-end-span cursor-pointer'
+                type='button'
+                ref={setReferenceElement}
+                onClick={handleButtonClick}
+              >
+                {formatMessage({id: 'Add action'})}
+              </button>
+              <div ref={setPopperElement} style={styles.popper} {...attributes.popper}>
+                <AddEndNodeDropdown
+                  workflowId={workflowId}
+                  isPositiveProp={isPositive}
+                  workflowStepId={parentStepId}
+                  createWorkflowSteps={createWorkflowSteps}
+                  dropdownOptionsList={dropdownOptionsList}
+                  openAddActionBtn={openAddActionBtn}
+                  openAddBtnBool={openAddBtnBool}
+                />
+                <div ref={setArrowElement} style={styles.arrow} />
+              </div>
+            </OutsideClickHandler>
           </div>
           <button
             className='remove-add-span cursor-pointer'
