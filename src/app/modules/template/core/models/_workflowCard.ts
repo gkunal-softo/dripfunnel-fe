@@ -11,4 +11,5 @@ export interface workflow {
   teamId: number
   user: user
   firstStepId: number
+  status: string
 }

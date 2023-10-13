@@ -47,7 +47,6 @@ const TreeStructure = ({
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
-  const [isPositiveProp, setIsPositiveProp] = useState<boolean | null>(false)
   const {formatMessage} = useIntl()
 
   const [referenceElement, setReferenceElement] = useState<any>(null)
@@ -59,13 +58,13 @@ const TreeStructure = ({
   })
 
   const handleButtonClick = () => {
-    if (openAddActionBtn === parentStepId) {
+    if (openAddActionBtn === parentStepId && openAddBtnBool === isPositive) {
       setOpenAddActionBtn(0)
+      setOpenAddBtnBool(null)
     } else {
       setOpenAddActionBtn(parentStepId)
+      setOpenAddBtnBool(isPositive)
     }
-    setOpenAddBtnBool(isPositive)
-    setIsPositiveProp(isPositive)
   }
 
   if (!node) {
@@ -88,7 +87,7 @@ const TreeStructure = ({
             <div ref={setPopperElement} style={styles.popper} {...attributes.popper}>
               <AddEndNodeDropdown
                 workflowId={workflowId}
-                isPositiveProp={isPositiveProp}
+                isPositiveProp={isPositive}
                 workflowStepId={parentStepId}
                 createWorkflowSteps={createWorkflowSteps}
                 dropdownOptionsList={dropdownOptionsList}
@@ -181,7 +180,7 @@ const TreeStructure = ({
                   setOpenAddActionBtn={setOpenAddActionBtn}
                   openAddBtnBool={openAddBtnBool}
                   setOpenAddBtnBool={setOpenAddBtnBool}
-                  bothChildNull={!node.positiveStep && !node.positiveStep}
+                  bothChildNull={!node.positiveStep && !node.negativeStep}
                 />
                 <TreeStructure
                   node={node.positiveStep}
@@ -198,7 +197,7 @@ const TreeStructure = ({
                   setOpenAddActionBtn={setOpenAddActionBtn}
                   openAddBtnBool={openAddBtnBool}
                   setOpenAddBtnBool={setOpenAddBtnBool}
-                  bothChildNull={!node.positiveStep && !node.positiveStep}
+                  bothChildNull={!node.positiveStep && !node.negativeStep}
                 />
               </div>
             </>
@@ -220,7 +219,7 @@ const TreeStructure = ({
                   setOpenAddActionBtn={setOpenAddActionBtn}
                   openAddBtnBool={openAddBtnBool}
                   setOpenAddBtnBool={setOpenAddBtnBool}
-                  bothChildNull={!node.positiveStep && !node.positiveStep}
+                  bothChildNull={!node.positiveStep && !node.negativeStep}
                 />
               </div>
             </>
