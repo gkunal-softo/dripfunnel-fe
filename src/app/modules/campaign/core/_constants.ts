@@ -98,11 +98,11 @@ export const hoursOptions = [
 ]
 
 export const templateType = {
-  user: 'user',
-  system: 'system',
+  USER: 'user',
+  SYSTEM: 'system',
 }
 
 export const templateStatus = {
-  complete: 'COMPLETE',
-  incomplete: 'INCOMPLETE',
+  COMPLETE: 'COMPLETE',
+  INCOMPLETE: 'INCOMPLETE',
 }
