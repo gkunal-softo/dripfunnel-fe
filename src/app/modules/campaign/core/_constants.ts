@@ -98,8 +98,8 @@ export const hoursOptions = [
 ]
 
 export const templateType = {
-  USER: 'user',
-  SYSTEM: 'system',
+  USER: 'USER',
+  SYSTEM: 'SYSTEM',
 }
 
 export const templateStatus = {
