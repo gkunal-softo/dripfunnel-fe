@@ -163,7 +163,7 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
             return {
               id: timeZone.timezoneId,
               name: timeZone.title,
-              value: timeZone.gmtDiff,
+              value: timeZone.timezoneId,
             }
           })
           setTimeZoneOptions(timeZoneData)
