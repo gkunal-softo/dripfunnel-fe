@@ -57,7 +57,7 @@ export const SelectWorkflowPage = ({
     }
   }
 
-  const getUsreTemplates = async () => {
+  const getUserTemplates = async () => {
     try {
       setLoader(true)
       const {
@@ -104,7 +104,7 @@ export const SelectWorkflowPage = ({
     if (tab === 1) {
       getSystemTemplates()
     } else {
-      getUsreTemplates()
+      getUserTemplates()
     }
   }
 

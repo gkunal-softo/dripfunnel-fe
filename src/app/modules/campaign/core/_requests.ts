@@ -112,7 +112,7 @@ export const updateCampaign = (
     excludeTeamCampaignLead: excludeTeamCampaignLead,
     excludeOtherCampaignLead: excludeOtherCampaignLead,
   }
-  return axios.put(`${GET_CAMPAIGNS_URL}/${campaignId}`, payload, {
+  return axios.put(`${GET_CAMPAIGNS_URL}/status/draft-to-inactive/${campaignId}`, payload, {
     validateStatus() {
       return true
     },
