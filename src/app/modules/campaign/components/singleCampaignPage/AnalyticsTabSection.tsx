@@ -10,12 +10,24 @@ import {CampaignObject} from '../../core/_models'
 import {useParams} from 'react-router-dom'
 import {getCampaignDetails} from '../../core/_requests'
 
-export const AnalyticsTabSection = () => {
+export const AnalyticsTabSection = ({
+  campaignName,
+  excludeOtherCampaignLead,
+  excludeTeamCampaignLead,
+}: {
+  campaignName: string | undefined
+  excludeOtherCampaignLead: boolean | undefined
+  excludeTeamCampaignLead: boolean | undefined
+}) => {
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
   const [campaignDataList, setCampaignDataList] = useState<CampaignObject>()
   const {campaignId} = useParams()
   const [workFlowSteps, setWorkFlowSteps] = useState()
+
+  // console.log("============================222===============================")
+  // console.log(excludeOtherCampaignLead," other ",excludeTeamCampaignLead ," team")
+  // console.log("============================222===============================")
 
   const getCampaignData = async () => {
     try {
@@ -68,7 +80,11 @@ export const AnalyticsTabSection = () => {
 
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>
           <div className='mt-4'>
-            <SettingsAnalyticsPage />
+            <SettingsAnalyticsPage
+              campaignName={campaignName}
+              excludeOtherCampaignLeadValue={excludeOtherCampaignLead}
+              excludeTeamCampaignLeadValue={excludeTeamCampaignLead}
+            />
           </div>
         </Tab>
       </Tabs>

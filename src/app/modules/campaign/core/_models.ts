@@ -12,6 +12,8 @@ export type campaignObject = {
   name: string
   status: string
   createdAt: string
+  excludeOtherCampaignLead: boolean
+  excludeTeamCampaignLead: boolean
 }
 
 export type newCampaignObject = {

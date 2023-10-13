@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import '../../styles/_campaign.scss'
 
@@ -7,11 +7,13 @@ export const FilterForLeads = ({
   excludeOtherCampaignLead,
   setExcludeTeamCampaignLead,
   excludeTeamCampaignLead,
+  setIsClicked,
 }: {
-  setExcludeOtherCampaignLead?: React.Dispatch<React.SetStateAction<boolean>>
+  setExcludeOtherCampaignLead?: any
   excludeOtherCampaignLead?: boolean
-  setExcludeTeamCampaignLead?: React.Dispatch<React.SetStateAction<boolean>>
+  setExcludeTeamCampaignLead?: any
   excludeTeamCampaignLead?: boolean
+  setIsClicked?: any
 }) => {
   const {formatMessage} = useIntl()
 
@@ -27,10 +29,11 @@ export const FilterForLeads = ({
               <input
                 className='mt-2'
                 type='checkbox'
-                value={excludeTeamCampaignLead ? '1' : '0'}
-                onChange={(e) =>
+                onChange={(e) => {
                   setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
-                }
+                  setIsClicked(true)
+                }}
+                checked={excludeTeamCampaignLead}
               />{' '}
               <label>
                 {formatMessage({id: 'Same leads found in an other campaigns'})}
@@ -41,10 +44,11 @@ export const FilterForLeads = ({
               <input
                 className='mt-2'
                 type='checkbox'
-                value={excludeOtherCampaignLead ? '1' : '0'}
-                onChange={(e) =>
+                onChange={(e) => {
                   setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
-                }
+                  setIsClicked(true)
+                }}
+                checked={excludeOtherCampaignLead}
               />
               <label>
                 {formatMessage({id: 'Same leads found in campaigns of your team members'})}
