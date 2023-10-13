@@ -20,7 +20,7 @@ export const SettingsAnalyticsPage = ({
   const [excludeTeamCampaignLead, setExcludeTeamCampaignLead] = useState<boolean | undefined>()
   const [excludeOtherCampaignLead, setExcludeOtherCampaignLead] = useState<boolean | undefined>()
   const [isClicked, setIsClicked] = useState<boolean>(false)
-
+  const [name, setName] = useState<string>()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -48,6 +48,10 @@ export const SettingsAnalyticsPage = ({
     }
   }
 
+  useEffect(() => {
+    setName(campaignName)
+  }, [campaignName])
+
   return (
     <>
       <div className='card row'>
@@ -59,9 +63,13 @@ export const SettingsAnalyticsPage = ({
                   <label className='w-100'>{formatMessage({id: 'Campaign Name'})}</label>
                   <input
                     type='text'
-                    value='Test'
+                    value={name}
+                    defaultValue={name}
                     className='change-value-box'
-                    onChange={() => setIsClicked(true)}
+                    onChange={(e) => {
+                      setIsClicked(true)
+                      setName(e.target.value)
+                    }}
                   />
                 </div>
                 <div className='d-flex justify-content-start gap-3  p-4'>

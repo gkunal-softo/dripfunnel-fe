@@ -46,41 +46,6 @@ export const SelectTimePreferences = ({
     setTimezonId(+event.target.value)
   }
 
-  const getAllTimeZones = async () => {
-    try {
-      const {
-        data: {data},
-      } = await getAllTimezones()
-      setTimezoneOptions(data)
-      setTimezonId(
-        data?.filter((obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone)[0]?.timezoneId
-      )
-    } catch (err) {
-      console.log(err)
-    }
-  }
-
-  const getTimeZone = async () => {
-    try {
-      setLoader(true)
-      const {
-        data: {
-          data: {offset},
-        },
-      } = await getLocation()
-      setUserTimeZone(offset)
-      getAllTimeZones()
-      setLoader(false)
-    } catch (err) {
-      setLoader(false)
-      console.log(err)
-    }
-  }
-
-  useEffect(() => {
-    getTimeZone()
-  }, [userTimeZone])
-
   const createWorkingHour = async () => {
     try {
       if (campaignId) {
@@ -115,125 +80,36 @@ export const SelectTimePreferences = ({
         <Spinner />
       ) : (
         <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
-          <div className='fs-6 fw-semibold pb-4'>
-            {formatMessage({id: 'Time Preferences Settings'})}
-          </div>
-          <div className='mt-md-8  w-100'>
-            <div className=' w-100'>
-              <div className=' mb-6'>
-                <label className='col-lg-4 col-form-label required'>
-                  {formatMessage({id: 'TimeZone'})}
-                </label>
+          <div className='d-md-flex justify-content-end button-margin me-10'>
+            <div className='d-flex gap-6 justify-content-end w-100'>
+              <BasicButton
+                buttonText={formatMessage({id: 'Go Back'})}
+                onClick={prevStep}
+                height='44px'
+                border='1px solid #4776E6'
+                color='white'
+                textColor='#4776E6'
+                padding='12px 24px'
+              />
 
-                <div className='col-lg-8 fv-row'>
-                  <select
-                    className='form-select form-select-solid form-select-lg'
-                    value={
-                      timezoneId
-                        ? timezoneOptions.filter(
-                            (obj: {timezoneId: number}) => obj.timezoneId === timezoneId
-                          )[0]?.timezoneId
-                        : timezoneOptions.filter(
-                            (obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone
-                          )[0]?.timezoneId
-                    }
-                    onChange={handleSelectTimeZone}
-                  >
-                    <option value=''>{formatMessage({id: 'Select timezone...'})}</option>
-                    {timezoneOptions?.map((timezone: timeZone) => (
-                      <option key={timezone.timezoneId} value={timezone.timezoneId}>
-                        {timezone.title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <div className=' mb-6'>
-                <div className='col-lg-8'>
-                  <div className='row'>
-                    <div className='col-lg-6 fv-row'>
-                      <label className='col-lg-4 col-form-label required'>
-                        {formatMessage({id: 'Start Time'})}
-                      </label>
-                      <select
-                        className='form-select form-select-solid form-select-lg'
-                        value={defaultSelectedStartTime}
-                        onChange={handleSelectChangeStartTime}
-                      >
-                        <option value=''>{formatMessage({id: 'Select start time...'})}</option>
-                        {hoursOptions.map((hours) => (
-                          <option value={hours.id}>{hours.name}</option>
-                        ))}
-                      </select>
-                    </div>
+              <BasicButton
+                buttonText={formatMessage({id: 'Save Changes'})}
+                onClick={createWorkingHour}
+                height='44px'
+                border='1px solid #ff8f55'
+                color='#ff8f55'
+                textColor='white'
+                padding='12px 24px'
+              />
 
-                    <div className='col-lg-6 fv-row'>
-                      <label className='col-lg-4 col-form-label required'>
-                        {formatMessage({id: 'End Time'})}
-                      </label>
-                      <select
-                        className='form-select form-select-solid form-select-lg'
-                        value={defaultSelectedEndTime}
-                        onChange={handleSelectChangeEndTime}
-                      >
-                        <option value=''>{formatMessage({id: 'Select end time...'})}</option>
-                        {hoursOptions.map((hours) => (
-                          <option value={hours.id}>{hours.name}</option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className=' mb-6'>
-                <div className='col-lg-8'>
-                  <div className='row'>
-                    <div className='col-lg-6 fv-row d-flex gap-2'>
-                      <label className='col-form-label required'>
-                        {formatMessage({id: 'Weekends'})}
-                      </label>
-                      <input
-                        className='form-check-input col-form-label mt-2'
-                        type='checkbox'
-                        value={isWeekendsInclude ? '1' : '0'}
-                        onChange={(e) => setIsWeekendsInclude(e.target.checked)}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className='d-md-flex justify-content-end button-margin me-10'>
-              <div className='d-flex gap-6 justify-content-end w-100'>
-                <BasicButton
-                  buttonText={formatMessage({id: 'Go Back'})}
-                  onClick={prevStep}
-                  height='44px'
-                  border='1px solid #4776E6'
-                  color='white'
-                  textColor='#4776E6'
-                  padding='12px 24px'
-                />
-
-                <BasicButton
-                  buttonText={formatMessage({id: 'Save Changes'})}
-                  onClick={createWorkingHour}
-                  height='44px'
-                  border='1px solid #ff8f55'
-                  color='#ff8f55'
-                  textColor='white'
-                  padding='12px 24px'
-                />
-
-                <BasicButton
-                  buttonText={formatMessage({id: 'Discard'})}
-                  height='44px'
-                  border='1px solid #4776E6'
-                  color='white'
-                  textColor='#4776E6'
-                  padding='12px 24px'
-                />
-              </div>
+              <BasicButton
+                buttonText={formatMessage({id: 'Discard'})}
+                height='44px'
+                border='1px solid #4776E6'
+                color='white'
+                textColor='#4776E6'
+                padding='12px 24px'
+              />
             </div>
           </div>
         </div>
