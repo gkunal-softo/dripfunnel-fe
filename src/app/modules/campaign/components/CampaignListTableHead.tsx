@@ -4,7 +4,13 @@ import {CampaignListTableBody} from './CampaignListTableBody'
 import '../styles/_campaign.scss'
 import {campaignObject} from '../core/_models'
 
-export const CampaignListTableHead = ({campaignsData}: {campaignsData: campaignObject[]}) => {
+export const CampaignListTableHead = ({
+  campaignsData,
+  getCampaignsList,
+}: {
+  campaignsData: campaignObject[]
+  getCampaignsList: () => void
+}) => {
   const {formatMessage} = useIntl()
   const tableBodyRow = [
     {
@@ -78,6 +84,7 @@ export const CampaignListTableHead = ({campaignsData}: {campaignsData: campaignO
                 replyRate={'100'}
                 createdAtDate={item.createdAt}
                 status={item.status}
+                getCampaignsList={getCampaignsList}
               />
               <div className='mt-5'></div>
             </>

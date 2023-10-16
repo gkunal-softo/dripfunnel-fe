@@ -63,6 +63,7 @@ export const AllCampaignList = () => {
       console.log(err)
     }
   }
+
   useEffect(() => {
     getCampaignsList()
   }, [])
@@ -105,7 +106,7 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='separator border-gray-200'></div>
-      <CampaignListTableHead campaignsData={campaignsData} />
+      <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList} />
       <NewCampaignModal
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}
