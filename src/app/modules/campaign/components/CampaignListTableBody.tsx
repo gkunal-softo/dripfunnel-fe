@@ -6,6 +6,8 @@ import {useNavigate} from 'react-router-dom'
 import {campaignStatus} from '../core/_constants'
 import {updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
 import {toast} from 'react-toastify'
+import OutsideClickHandler from 'react-outside-click-handler'
+import {CampaignDropdown} from './CampaignDropdown'
 
 export const CampaignListTableBody = ({
   key,
@@ -32,18 +34,16 @@ export const CampaignListTableBody = ({
   replyRate: string
   createdAtDate: string
   status: string
-  // updateActiveToInactive:(value:number)=>void
-  // updateInactiveToActive:(value:number)=>void
   getCampaignsList: () => void
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
 
   // useStates
-  // const [initialCampaignstatus, setCampaignStatus] = useState<string>(status)
   const [isToggled, setIsToggled] = useState<boolean>(
     status === campaignStatus.DRAFT || status === campaignStatus.INACTIVE ? false : true
   )
+  const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -95,7 +95,7 @@ export const CampaignListTableBody = ({
   return (
     <>
       <tbody key={key}>
-        <tr className='bg-white'>
+        <tr className='bg-white position-relative'>
           <td>
             <div
               className='d-flex justify-content-md-start cursor-pointer'
@@ -162,12 +162,28 @@ export const CampaignListTableBody = ({
               <p className='me-5 mt-n2 fw-bold active-text'>
                 {isToggled ? 'Active' : 'Not active'}
               </p>
-              <img
-                src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
-                height='15px'
-                width='15px'
-                className='mt-4'
-              />
+              <OutsideClickHandler onOutsideClick={() => setIsOpenCampaignOptions(false)}>
+                <div
+                  className=''
+                  onClick={() => {
+                    setIsOpenCampaignOptions(!isOpenCampaignOptions)
+                  }}
+                >
+                  {' '}
+                  <img
+                    src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
+                    height='15px'
+                    width='15px'
+                    className='mt-4'
+                  />
+                </div>
+                <CampaignDropdown
+                  isOpenCampaignOptions={isOpenCampaignOptions}
+                  campaignId={campaignId}
+                  status={status}
+                  getCampaignsList={getCampaignsList}
+                />
+              </OutsideClickHandler>
             </div>
             <div
               className={`toggle-button ${isToggled ? 'active' : 'not-active'} mt-n2`}
