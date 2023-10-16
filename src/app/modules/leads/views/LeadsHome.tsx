@@ -12,7 +12,14 @@ const LeadsHome = () => {
   const [campaignId, setCampaignId] = useState(0)
   const [leadsCount, setLeadsCount] = useState(0)
   const [campaignsData, setCampaignsData] = useState<campaignObject[]>([
-    {campaignId: 0, name: 'All Campaigns', status: '', createdAt: ''},
+    {
+      campaignId: 0,
+      name: 'All Campaigns',
+      status: '',
+      createdAt: '',
+      excludeOtherCampaignLead: false,
+      excludeTeamCampaignLead: false,
+    },
   ])
   const [leadData, setLeadData] = useState<LeadDataObject[]>([])
   const [leadList, setLeadList] = useState<LeadListObject[]>([

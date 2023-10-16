@@ -18,6 +18,14 @@ export const getAllCampaigns = () => {
   })
 }
 
+export const getCampaign = (campaignId: number) => {
+  return axios.get(`${GET_CAMPAIGNS_URL}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
 export const createCampaigns = (name: string) => {
   const payload = {
     name: name,
@@ -105,8 +113,8 @@ export const getCampaignDetails = (campaignId: number) => {
 
 export const updateCampaign = (
   campaignId: number,
-  excludeTeamCampaignLead: boolean,
-  excludeOtherCampaignLead: boolean
+  excludeTeamCampaignLead: boolean | undefined,
+  excludeOtherCampaignLead: boolean | undefined
 ) => {
   const payload = {
     excludeTeamCampaignLead: excludeTeamCampaignLead,
