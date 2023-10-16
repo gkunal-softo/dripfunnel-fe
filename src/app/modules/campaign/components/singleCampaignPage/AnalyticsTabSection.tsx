@@ -9,42 +9,14 @@ import {ActivityLogs} from './ActivityLogs'
 import {CampaignObject} from '../../core/_models'
 import {useParams} from 'react-router-dom'
 import {getCampaignDetails} from '../../core/_requests'
+import {timeZone} from '../../core/models/_timeZone'
+import {UpdateTimePreferences} from './UpdateTimePreferences'
 
-export const AnalyticsTabSection = ({
-  campaignName,
-  excludeOtherCampaignLead,
-  excludeTeamCampaignLead,
-}: {
-  campaignName: string | undefined
-  excludeOtherCampaignLead: boolean | undefined
-  excludeTeamCampaignLead: boolean | undefined
-}) => {
+export const AnalyticsTabSection = ({campaignData}: {campaignData: CampaignObject | undefined}) => {
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
-  const [campaignDataList, setCampaignDataList] = useState<CampaignObject>()
-  const {campaignId} = useParams()
-  const [workFlowSteps, setWorkFlowSteps] = useState()
 
-  const getCampaignData = async () => {
-    try {
-      if (campaignId) {
-        const campaignValue = parseInt(campaignId, 10)
-        const {
-          data: {success, errors, data},
-        } = await getCampaignDetails(campaignValue)
-        if (success) {
-          setCampaignDataList(data)
-          setWorkFlowSteps(data?.workflow?.workflowSteps?.workflowSteps)
-        }
-      }
-    } catch (error: any) {
-      console.log(error)
-    }
-  }
-
-  useEffect(() => {
-    getCampaignData()
-  }, [])
+  console.log(campaignData, ' campaign')
 
   return (
     <>
@@ -64,7 +36,10 @@ export const AnalyticsTabSection = ({
         }
         <Tab title={formatMessage({id: 'Workflow'})} className={`mr-3 mt-2`}>
           <div className='mt-4'>
-            <TreeDiagram workflowSteps={workFlowSteps} userIdValue={campaignDataList?.userId} />
+            <TreeDiagram
+              workflowSteps={campaignData?.workflow.workflowSteps}
+              userIdValue={campaignData?.userId}
+            />
           </div>
         </Tab>
 
@@ -74,14 +49,22 @@ export const AnalyticsTabSection = ({
           </div>
         </Tab>
         <Tab title={formatMessage({id: 'Working Hours'})} className='mr-3 mt-2'>
-          <div className='mt-4'></div>
+          <div className='mt-4'>
+            <UpdateTimePreferences
+              workingHourIdValue={campaignData?.workingHour.workingHourId}
+              startTimeValue={campaignData?.workingHour.startTime}
+              endTimeValue={campaignData?.workingHour.endTime}
+              timezoneValue={campaignData?.workingHour.timezone}
+              includeWeekEndsValue={campaignData?.workingHour?.includeWeekEnds}
+            />
+          </div>
         </Tab>
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>
           <div className='mt-4'>
             <SettingsAnalyticsPage
-              campaignName={campaignName}
-              excludeOtherCampaignLeadValue={excludeOtherCampaignLead}
-              excludeTeamCampaignLeadValue={excludeTeamCampaignLead}
+              campaignName={campaignData?.name}
+              excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
+              excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
             />
           </div>
         </Tab>

@@ -6,12 +6,20 @@ import {getLeadList} from '../../../leads/core/_requests'
 import {useParams} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../../widgets/components/General/Spinner'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {AddLeadsModal} from '../view/AddLeadsModal'
+import {CreateLeadList} from '../../core/_requests'
 
 export const AudiencePageAnalytics = () => {
   const {formatMessage} = useIntl()
   const [leadList, setLeadList] = useState([])
   const {campaignId} = useParams()
   const [loader, setLoader] = useState<boolean>()
+  const [openLeadsModal, setOpenLeadsModal] = useState<boolean>(false)
+  const [leadListLoader, setleadListLoader] = useState<boolean>(false)
+  const [name, setName] = useState<string>('')
+  const [linkedInURL, setLinkedInURL] = useState<string>('')
+  const [validInput, setValidInput] = useState<boolean>(false)
 
   const getListOfList = async () => {
     try {
@@ -36,6 +44,45 @@ export const AudiencePageAnalytics = () => {
       console.log(error)
     }
   }
+  const checkInput = async () => {
+    const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
+    if (name.trim() !== '' && linkedInRegex.test(linkedInURL)) {
+      setValidInput(true)
+      return true
+    } else {
+      setValidInput(false)
+      return false
+    }
+  }
+  const handleCreateLeadList = async () => {
+    try {
+      setleadListLoader(true)
+      const isValidInput = await checkInput()
+      if (campaignId && isValidInput) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await CreateLeadList(name, linkedInURL, campaignValue)
+        if (success) {
+          setleadListLoader(false)
+          getListOfList()
+          toast.success(formatMessage({id: 'Lead List Created successfully'}))
+          setOpenLeadsModal(false)
+        } else {
+          setleadListLoader(false)
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } else {
+        setleadListLoader(false)
+        toast.error(formatMessage({id: 'something went wrong'}))
+      }
+    } catch (err) {
+      setleadListLoader(false)
+      console.log(err)
+    }
+  }
 
   useEffect(() => {
     getListOfList()
@@ -49,9 +96,15 @@ export const AudiencePageAnalytics = () => {
         <>
           <div className='w-100 bg-white p-5 d-flex justify-content-between'>
             <h4>{formatMessage({id: 'Lists of Leads'})}</h4>
-            <button className='btn add-lead-analytics-btn text-white'>
-              {formatMessage({id: 'Add leads'})}
-            </button>
+            <BasicButton
+              buttonText={formatMessage({id: 'Add Leads'})}
+              height='44px'
+              onClick={() => setOpenLeadsModal(true)}
+              border='1px solid #ff8f55'
+              color='#ff8f55'
+              textColor='white'
+              padding='12px 24px'
+            />
           </div>
           <div className='table-responsive'>
             <table className='table table-hover campaigns-table'>
@@ -154,6 +207,16 @@ export const AudiencePageAnalytics = () => {
               </select>
             </div>
           </div>
+          <AddLeadsModal
+            openLeadsModal={openLeadsModal}
+            setOpenLeadsModal={setOpenLeadsModal}
+            handleCreateLeadList={handleCreateLeadList}
+            leadListLoader={leadListLoader}
+            linkedInURL={linkedInURL}
+            setLinkedInURL={setLinkedInURL}
+            name={name}
+            setName={setName}
+          />
         </>
       )}
     </>

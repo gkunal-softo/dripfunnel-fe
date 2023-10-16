@@ -2,10 +2,11 @@ import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
+import {CampaignObject, campaignObject} from '../../core/_models'
 
 export const AnalyticsRow = ({
   key,
-  name,
+  data,
   progressPercent,
   listOfLeads,
   allLeads,
@@ -14,7 +15,7 @@ export const AnalyticsRow = ({
   createdAtDate,
 }: {
   key: string
-  name: string
+  data: CampaignObject | undefined
   progressPercent: string
   listOfLeads: string
   allLeads: string
@@ -47,7 +48,7 @@ export const AnalyticsRow = ({
                   />
                   <div>
                     {' '}
-                    <p className='table-body-dynamic-text'>{name}</p>
+                    <p className='table-body-dynamic-text'>{data?.name}</p>
                     <div className='col-md-10 h-6px progress  w-90'>
                       <div
                         className='progress-bar'

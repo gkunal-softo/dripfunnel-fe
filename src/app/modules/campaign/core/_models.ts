@@ -33,14 +33,21 @@ export type CampaignObject = {
   workflow: workflow
   workingHour: workingHour
   userId: number
+  excludeOtherCampaignLead: boolean
+  excludeTeamCampaignLead: boolean
+  timezone: timezone
 }
 
 export type workingHour = {
+  workingHourId: number
   startTime: number
   endTime: number
   timezone: timezone
+  includeWeekEnds: boolean
 }
 
 export type timezone = {
   title: string
+  timezoneId: number
+  gmtDiff: number
 }
