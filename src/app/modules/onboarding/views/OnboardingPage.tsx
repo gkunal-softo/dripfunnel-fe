@@ -28,14 +28,17 @@ export const OnboardingPage = () => {
     selectedPlan,
     setUserToken,
     saveAuth,
+    currentUser,
     setSelectedPlan,
   } = useAuth()
+
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const initialValues = {
     linkedinEmail: '',
     linkedinPassword: '',
   }
+
   const linkedinSchema = Yup.object().shape({
     linkedinEmail: Yup.string()
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
@@ -157,18 +160,25 @@ export const OnboardingPage = () => {
               <span>{formatMessage({id: ' Login and Password'})}</span>
             </div>
             <div className=' mt-10 '>
-              <div className='d-flex flex-row justify-content-between'>
-                <div className='col-6'>
-                  <div className='d-flex justify-content-start'>
-                    <img src={plant} className='plant' alt='plant' />
-                    <div className='d-flex flex-column mb-2'>
-                      <h2 className='font-size-20 fw-bold m-0 mb-2'>{selectedPlan[0]?.title}</h2>
-                      <span className='font-size-18 fw-semibold fst-italic'>
-                        {formatMessage({
-                          id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free trial`,
-                        })}
-                      </span>
-                      {/* <div className='change-plan-button'>
+              <div
+                className={`d-flex flex-row justify-content-${
+                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
+                    ? 'between'
+                    : 'center'
+                }`}
+              >
+                {currentUser?.role === 'owner' || currentUser?.role === 'admin' ? (
+                  <div className='col-6'>
+                    <div className='d-flex justify-content-start'>
+                      <img src={plant} className='plant' alt='plant' />
+                      <div className='d-flex flex-column mb-2'>
+                        <h2 className='font-size-20 fw-bold m-0 mb-2'>{selectedPlan[0]?.title}</h2>
+                        <span className='font-size-18 fw-semibold fst-italic'>
+                          {formatMessage({
+                            id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free trial`,
+                          })}
+                        </span>
+                        {/* <div className='change-plan-button'>
                       <BasicButton
                         height='44px'
                         border='1px solid #F5F8FA'
@@ -180,23 +190,37 @@ export const OnboardingPage = () => {
                         onClick={() => setShowBillingModal(true)}
                       />
                     </div> */}
-                      {/* <span className='d-flex align-items-center gap-2'>
+                        {/* <span className='d-flex align-items-center gap-2'>
                       <p className='m-0 text-muted credit-button mt-2'>
                         {' '}
                         {formatMessage({id: '*No Credit Card Required'})}
                       </p>
                     </span> */}
+                      </div>
+                    </div>
+                    <div className=' pe-8'>
+                      {selectedPlan[0]?.features?.map((feature: any, index: number) => (
+                        <li className='plan-list' key={index}>
+                          {feature.title}
+                        </li>
+                      ))}
+                    </div>
+
+                    <div className='mt-4'>
+                      <BasicButton
+                        height='44px'
+                        border='1px solid #F5F8FA'
+                        color='#4776E6'
+                        textColor='#FFFFFF'
+                        padding='8px 20px'
+                        buttonText='Change Plan'
+                        minWidth={84}
+                        onClick={() => setShowBillingModal(true)}
+                      />
                     </div>
                   </div>
-                  <div className='mt-6 pe-8'>
-                    {selectedPlan[0]?.features?.map((feature: any, index: number) => (
-                      <li className='plan-list' key={index}>
-                        {feature.title}
-                      </li>
-                    ))}
-                  </div>
-                </div>
-                <div className='col-6 ps-6'>
+                ) : null}
+                <div className='col-6 ps-6 '>
                   <div className='font-size-14 mb-24px'>
                     <span className='fw-bold'>
                       {formatMessage({id: 'Your Linkedin credentials are fully encrypted'})}
@@ -256,6 +280,7 @@ export const OnboardingPage = () => {
                     }}
                   </Formik>
                 </div>
+
                 {/* <div className='d-flex'>
                 <img src={plant} className='align-self-start mt-2 me-4' alt='plant' />
                 <div className='d-flex flex-column mb-2'>

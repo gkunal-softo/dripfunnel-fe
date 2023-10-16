@@ -31,7 +31,7 @@ export const BillingModal = ({
   const [selectedCurrency, setSelectedCurrency] = useState('USD')
   const [currencyCode, setCurrencyCode] = useState('USD')
   const [active, setActive] = useState('Yearly')
-  const [clicked, setClickedId] = useState<string | null>(null)
+  const [clicked, setClickedId] = useState<string | null>('Professional-INR-Yearly')
 
   const handleCurrencyChange = (event: any) => {
     setSelectedCurrency(event.target.value)
@@ -45,12 +45,9 @@ export const BillingModal = ({
     setShowBillingAccessModal,
     setBillingPortalUrl,
     setSelectedPlan,
-    selectedPlan,
-    selected,
   } = useAuth()
 
   const [selectedCard, setSelectedCard] = useState<string>('')
-
   const onUpgradePlan = async () => {
     try {
       if (upgrade) {
@@ -145,13 +142,16 @@ export const BillingModal = ({
     }
   }
 
-  function handlePlanChange(period: string) {
-    plan.forEach(({id}: {id: string}) => {
-      if (id.split('-')[2] === period) {
-        setClickedId(id)
-      }
-    })
-  }
+  // function handlePlanChange(period: string) {
+  //   plan.forEach(({id}: {id: string}) => {
+  //     if (id.split('-')[2] === period) {
+  //       setClickedId(id)
+  //     }
+  //   })
+  // }
+  useEffect(() => {
+    setClickedId('Professional-INR-Yearly')
+  }, [])
 
   return (
     <>
@@ -183,7 +183,6 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Monthly')
-                    handlePlanChange('Monthly')
                   }}
                 >
                   Monthly
@@ -194,7 +193,6 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Quarterly')
-                    handlePlanChange('Quarterly')
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -208,7 +206,6 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Yearly')
-                    handlePlanChange('Yearly')
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -237,9 +234,7 @@ export const BillingModal = ({
               {featureList.reverse().map((featureItem: any, index: number) => (
                 <div key={index} className={'col-4 '}>
                   <div
-                    className={`card border  ${
-                      featureItem.id.split('-')[0] === selected ? 'selected-card' : ''
-                    }`}
+                    className={`card border  ${featureItem.id === clicked ? 'selected-card' : ''}`}
                   >
                     {selectedCard === featureItem.id}
                     <div className='card-body'>
@@ -249,7 +244,7 @@ export const BillingModal = ({
                           {featureItem.title === 'Professional' ? (
                             <div
                               className={`ps-2 pt-1 ${
-                                featureItem.id.split('-')[0] === selected
+                                featureItem.id === clicked
                                   ? 'most-popular-selected'
                                   : 'most-popular'
                               }`}
@@ -311,10 +306,10 @@ export const BillingModal = ({
                           setSelectedCard(featureItem.id)
                         }}
                         className={`col-10 btn trial-btn text-center  ${
-                          featureItem.id.split('-')[0] === selected ? 'selected-plan' : ''
+                          featureItem.id === clicked ? 'selected-plan' : ''
                         }`}
                       >
-                        {featureItem.id.split('-')[0] === selected ? (
+                        {featureItem.id === clicked ? (
                           <span className='mt-3'>
                             <FaCheck color='green' width={20} height={20} />{' '}
                             {formatMessage({id: 'Selected'})}
