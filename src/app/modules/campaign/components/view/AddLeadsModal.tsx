@@ -66,7 +66,11 @@ export const AddLeadsModal = ({
                 setleadListName(false)
               }}
             />
-            {leadListName && <p className='text-danger mt-1'>Please enter lead list name</p>}
+            {leadListName && (
+              <p className='text-danger mt-1'>
+                {formatMessage({id: 'Please enter lead list name'})}
+              </p>
+            )}
           </div>
           <div>
             <div className='fw-bold mt-7 text-center'>

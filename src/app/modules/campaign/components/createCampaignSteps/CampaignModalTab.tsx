@@ -51,7 +51,7 @@ export const CampaignModalTab = ({
                   <input
                     type='text'
                     className={`${linkedinUrlFormat ? 'border-danger' : ''} custom-url-box`}
-                    placeholder='Enter search url...'
+                    placeholder={formatMessage({id: 'Enter search url...'})}
                     value={linkedInURL}
                     onChange={(e) => {
                       setLinkedInURL(e.target.value)
@@ -59,7 +59,9 @@ export const CampaignModalTab = ({
                     }}
                   />
                   {linkedinUrlFormat && (
-                    <p className='text-danger mt-1'>Please enter valid url format</p>
+                    <p className='text-danger mt-1'>
+                      {formatMessage({id: 'Please enter valid url format'})}
+                    </p>
                   )}
                 </div>
               </div>
@@ -77,7 +79,7 @@ export const CampaignModalTab = ({
                   className='custom-profileUrl-box'
                   id='w3review'
                   name='w3review'
-                  placeholder='Enter profile URLs...'
+                  placeholder={formatMessage({id: 'Enter profile URLs...'})}
                 ></textarea>
               </div>
             </div>
