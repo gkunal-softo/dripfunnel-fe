@@ -148,7 +148,7 @@ export const BillingModal = ({
     for (const planMatch of plan) {
       const [planType, currency, periodType] = planMatch.id.split('-')
 
-      if (periodType === period && planType === clicked.split('-')[0]) {
+      if (clicked && periodType === period && planType === clicked.split('-')[0]) {
         setClickedId(planMatch.id)
         break
       }

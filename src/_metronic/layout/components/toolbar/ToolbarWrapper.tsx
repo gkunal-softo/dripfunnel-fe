@@ -295,18 +295,24 @@ const ToolbarWrapper = () => {
               </div>
             </Tab>
 
-            {
-              <Tab title={formatMessage({id: 'Billing'})} className={`mr-3 mt-2`}>
-                <div className='mt-4'>
-                  <Billing
-                    key={key}
-                    billingData={billingData}
-                    selected={selected}
-                    onAccessBillingPortal={onAccessBillingPortal}
-                  />
-                </div>
-              </Tab>
-            }
+            <Tab
+              title={formatMessage({id: 'Billing'})}
+              className={`mr-3 mt-2 ${
+                currentUser?.role === 'owner' || currentUser?.role === 'admin'
+                  ? 'd-block'
+                  : 'd-none'
+              }`}
+            >
+              <div className='mt-4'>
+                <Billing
+                  key={key}
+                  billingData={billingData}
+                  selected={selected}
+                  onAccessBillingPortal={onAccessBillingPortal}
+                />
+              </div>
+            </Tab>
+
             {/* <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
               <div className='mt-4'>
                 <Team
