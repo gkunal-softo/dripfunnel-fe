@@ -3,15 +3,16 @@ import '../../styles/_campaign.scss'
 import {AnalyticsRow} from './AnalyticsRow'
 import {AnalyticsDataCards} from './AnalyticsDataCards'
 import {AnalyticsTabSection} from './AnalyticsTabSection'
-import {getCampaign} from '../../core/_requests'
+import {getCampaign, getCampaignDetails} from '../../core/_requests'
 import {useParams} from 'react-router'
-import {campaignObject} from '../../core/_models'
+import {CampaignObject, campaignObject} from '../../core/_models'
 
 export const CampaignAnalyticsSection = () => {
   const [campaignData, setCampaignData] = useState<campaignObject>()
   const {campaignId} = useParams()
+  const [campaignDataList, setCampaignDataList] = useState<CampaignObject>()
 
-  const getCampaignDetails = async () => {
+  const getCampaignDetail = async () => {
     try {
       if (campaignId) {
         const campaignValue = parseInt(campaignId, 10)
@@ -25,8 +26,29 @@ export const CampaignAnalyticsSection = () => {
     }
   }
 
+  const getCampaignData = async () => {
+    try {
+      if (campaignId) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await getCampaignDetails(campaignValue)
+        console.log(data, ' campaign data')
+        if (success) {
+          setCampaignDataList(data)
+        }
+      }
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
   useEffect(() => {
-    getCampaignDetails()
+    getCampaignData()
+  }, [])
+
+  useEffect(() => {
+    getCampaignDetail()
   }, [])
 
   return (

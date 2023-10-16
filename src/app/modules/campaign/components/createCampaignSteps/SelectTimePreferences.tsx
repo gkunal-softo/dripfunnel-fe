@@ -12,6 +12,7 @@ import {getLocation} from '../../../auth/core/_requests'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../../widgets/components/General/Spinner'
+import {TimePreferences} from './TimePreferences'
 
 export const SelectTimePreferences = ({
   prevStep,
@@ -28,23 +29,9 @@ export const SelectTimePreferences = ({
     hoursOptions[9].id
   )
   const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
-  const [userTimeZone, setUserTimeZone] = useState<number>(0)
-  const [timezoneOptions, setTimezoneOptions] = useState<timeZone[]>([])
   const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
   const [timezoneId, setTimezonId] = useState<number | undefined>(undefined)
-  const [loader, setLoader] = useState<boolean>()
   const {campaignId} = useParams()
-
-  const handleSelectChangeStartTime = (event: ChangeEvent<HTMLSelectElement>) => {
-    setDefaultSelectedStartTime(event.target.value)
-  }
-  const handleSelectChangeEndTime = (event: ChangeEvent<HTMLSelectElement>) => {
-    setDefaultSelectedEndTime(event.target.value)
-  }
-
-  const handleSelectTimeZone = (event: ChangeEvent<HTMLSelectElement>) => {
-    setTimezonId(+event.target.value)
-  }
 
   const createWorkingHour = async () => {
     try {
@@ -76,44 +63,51 @@ export const SelectTimePreferences = ({
 
   return (
     <>
-      {loader ? (
-        <Spinner />
-      ) : (
-        <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
-          <div className='d-md-flex justify-content-end button-margin me-10'>
-            <div className='d-flex gap-6 justify-content-end w-100'>
-              <BasicButton
-                buttonText={formatMessage({id: 'Go Back'})}
-                onClick={prevStep}
-                height='44px'
-                border='1px solid #4776E6'
-                color='white'
-                textColor='#4776E6'
-                padding='12px 24px'
-              />
+      <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
+        <TimePreferences
+          timezoneId={timezoneId}
+          setTimezonId={setTimezonId}
+          defaultSelectedStartTime={defaultSelectedStartTime}
+          setDefaultSelectedStartTime={setDefaultSelectedStartTime}
+          defaultSelectedEndTime={defaultSelectedEndTime}
+          setDefaultSelectedEndTime={setDefaultSelectedEndTime}
+          isWeekendsInclude={isWeekendsInclude}
+          setIsWeekendsInclude={setIsWeekendsInclude}
+        />
 
-              <BasicButton
-                buttonText={formatMessage({id: 'Save Changes'})}
-                onClick={createWorkingHour}
-                height='44px'
-                border='1px solid #ff8f55'
-                color='#ff8f55'
-                textColor='white'
-                padding='12px 24px'
-              />
+        <div className='d-md-flex justify-content-end button-margin me-10'>
+          <div className='d-flex gap-6 justify-content-end w-100'>
+            <BasicButton
+              buttonText={formatMessage({id: 'Go Back'})}
+              onClick={prevStep}
+              height='44px'
+              border='1px solid #4776E6'
+              color='white'
+              textColor='#4776E6'
+              padding='12px 24px'
+            />
 
-              <BasicButton
-                buttonText={formatMessage({id: 'Discard'})}
-                height='44px'
-                border='1px solid #4776E6'
-                color='white'
-                textColor='#4776E6'
-                padding='12px 24px'
-              />
-            </div>
+            <BasicButton
+              buttonText={formatMessage({id: 'Save Changes'})}
+              onClick={createWorkingHour}
+              height='44px'
+              border='1px solid #ff8f55'
+              color='#ff8f55'
+              textColor='white'
+              padding='12px 24px'
+            />
+
+            <BasicButton
+              buttonText={formatMessage({id: 'Discard'})}
+              height='44px'
+              border='1px solid #4776E6'
+              color='white'
+              textColor='#4776E6'
+              padding='12px 24px'
+            />
           </div>
         </div>
-      )}
+      </div>
     </>
   )
 }
