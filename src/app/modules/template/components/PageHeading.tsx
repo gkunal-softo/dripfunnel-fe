@@ -1,0 +1,75 @@
+import {useState, useEffect} from 'react'
+import clsx from 'clsx'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {useLayout} from '../../../../_metronic/layout/core'
+import {Link} from 'react-router-dom'
+export interface PageLink {
+  title: string
+  path: string
+  isActive: boolean
+  isSeparator?: boolean
+}
+const PageHeading = ({
+  title,
+  description,
+  tooltipText,
+  breadcrumbs,
+  breadcrumbTitle,
+}: {
+  title: string
+  description: string
+  tooltipText: string
+  breadcrumbs: Array<PageLink>
+  breadcrumbTitle: string
+}) => {
+  const [pageBreadcrumbs, setPageBreadcrumbs] = useState<Array<PageLink>>([])
+  useEffect(() => {
+    setPageBreadcrumbs(breadcrumbs)
+    console.log(pageBreadcrumbs)
+  }, [breadcrumbs])
+  return (
+    <div>
+      {/* begin::Title */}
+      {title && (
+        <div className='font-size-20 fw-bold pt-2'>
+          {title}
+          {tooltipText ? (
+            <span>
+              <ToolTipUI tooltipText={tooltipText} />
+            </span>
+          ) : (
+            ''
+          )}
+          {description && <div className='font-size-14 fw-normal'>{description}</div>}
+        </div>
+      )}
+      {/* end::Title */}
+
+      <ul className='breadcrumb breadcrumb-separatorless fw-normal font-size-12 mt-6'>
+        {Array.from(pageBreadcrumbs).map((item, index) => (
+          <li
+            className={clsx('breadcrumb-item', {
+              'text-dark': !item.isSeparator && item.isActive,
+              'text-muted': !item.isSeparator && !item.isActive,
+            })}
+            key={`${item.path}${index}`}
+          >
+            {!item.isSeparator ? (
+              <Link className='text-muted' to={item.path}>
+                {item.title}
+              </Link>
+            ) : (
+              <span className='h-1px bullet'></span>
+            )}
+          </li>
+        ))}
+        {breadcrumbTitle !== 'undefined' ? (
+          <li className='breadcrumb-item text-black'>{breadcrumbTitle}</li>
+        ) : (
+          ''
+        )}
+      </ul>
+    </div>
+  )
+}
+export {PageHeading}
