@@ -11,6 +11,7 @@ export const CREATE_WORKINGHOUR = `${API_URL}/campaign/workinghour`
 export const ADD_WORKFLOW = `${API_URL}/campaign/add-workflow`
 export const ACTIVE_TO_INACTIVE_CAMPAIGN = `${API_URL}/campaign/status/active-to-inactive`
 export const INACTIVE_TO_ACTIVE_CAMPAIGN = `${API_URL}/campaign/status/inactive-to-active`
+export const DELETE_CAMPAIGN = `${API_URL}/campaign`
 
 export const getAllCampaigns = () => {
   return axios.get(`${GET_CAMPAIGNS_URL}`, {
@@ -139,6 +140,14 @@ export const updateStatusActiveToInactive = (campaignId: number) => {
 
 export const updateStatusInactiveToActive = (campaignId: number) => {
   return axios.put(`${INACTIVE_TO_ACTIVE_CAMPAIGN}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const deleteCampaign = (campaignId: number) => {
+  return axios.delete(`${DELETE_CAMPAIGN}/${campaignId}`, {
     validateStatus() {
       return true
     },
