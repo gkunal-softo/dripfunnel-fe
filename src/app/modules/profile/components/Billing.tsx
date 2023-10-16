@@ -46,7 +46,7 @@ export function Billing({
                 <p className='col-6 mb-0 font-size-13'>
                   {selected}
                   <div className='mx-2 badge badge-pill badge-success'>
-                    {billingData?.status.replace('_', ' ')}
+                    {billingData?.status?.replace('_', ' ')}
                   </div>
                 </p>
               </div>

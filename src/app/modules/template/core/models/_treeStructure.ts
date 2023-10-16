@@ -1,8 +1,12 @@
-interface workflowAction {
+export interface workflowAction {
   workflowActionId: string
   name: string
   isBinary: boolean
+  user: string
+  workflowId: string
+  campaignId: number
   isEnd: boolean
+  status: string
 }
 export interface workflowSteps {
   workflowStepId: number | null

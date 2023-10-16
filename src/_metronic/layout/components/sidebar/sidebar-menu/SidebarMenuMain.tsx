@@ -10,44 +10,50 @@ const SidebarMenuMain = () => {
     <>
       <SidebarMenuItem
         to='/campaigns'
-        icon='/media/icons/sidebar/DashboardIcon.svg'
-        activeIcon='/media/icons/sidebar/DashboardActiveIcon.svg'
+        icon='/media/icons/sidebar/campaignWhite.svg'
+        activeIcon='/media/icons/sidebar/campaignBlue.svg'
+        hoverIcon='/media/icons/sidebar/campaign.svg'
         title={intl.formatMessage({id: 'Campaigns'})}
         fontIcon='bi-app-indicator'
       />
       <SidebarMenuItem
         to='/workflow'
-        icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
-        activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
+        icon='/media/icons/sidebar/workflowWhite.svg'
+        activeIcon='/media/icons/sidebar/workflowBlue.svg'
+        hoverIcon='/media/icons/sidebar/workflow.svg'
         title={intl.formatMessage({id: 'Workflows'})}
         fontIcon='bi-layers'
       />
 
       <SidebarMenuItem
-        to='/activity-control'
-        icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
-        activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
-        title={intl.formatMessage({id: 'Activity Control'})}
-        fontIcon='bi-layers'
-      />
-      <SidebarMenuItem
-        to='/activity-log'
-        icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
-        activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
-        title={intl.formatMessage({id: 'Activity Log'})}
-        fontIcon='bi-layers'
-      />
-      <SidebarMenuItem
         to='/leads'
-        icon='/media/icons/sidebar/InvestorDatabaseIcon.svg'
-        activeIcon='/media/icons/sidebar/InvestorDatabaseActiveIcon.svg'
+        icon='/media/icons/sidebar/leadsWhite.svg'
+        activeIcon='/media/icons/sidebar/leadsBlue.svg'
+        hoverIcon='/media/icons/sidebar/leads.svg'
         title={intl.formatMessage({id: 'Leads'})}
         fontIcon='bi-layers'
       />
       <SidebarMenuItem
+        to='/activity-log'
+        icon='/media/icons/sidebar/logWhite.svg'
+        activeIcon='/media/icons/sidebar/logBlue.svg'
+        hoverIcon='/media/icons/sidebar/log.svg'
+        title={intl.formatMessage({id: 'Activity Log'})}
+        fontIcon='bi-layers'
+      />
+      <SidebarMenuItem
+        to='/activity-control'
+        icon='/media/icons/sidebar/controlWhite.svg'
+        activeIcon='/media/icons/sidebar/controlBlue.svg'
+        hoverIcon='/media/icons/sidebar/control.svg'
+        title={intl.formatMessage({id: 'Activity Control'})}
+        fontIcon='bi-layers'
+      />
+      <SidebarMenuItem
         to='/settings'
-        icon='/media/icons/sidebar/SettingIcon.svg'
-        activeIcon='/media/icons/sidebar/SettingActiveIcon.svg'
+        icon='/media/icons/sidebar/settingsWhite.svg'
+        activeIcon='/media/icons/sidebar/settingsBlue.svg'
+        hoverIcon='/media/icons/sidebar/settings.svg'
         title={intl.formatMessage({id: 'Settings'})}
         fontIcon='bi-layers'
       />

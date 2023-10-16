@@ -11,6 +11,8 @@ import {useLocation} from 'react-router-dom'
 import '../styles/onboarding.scss'
 import {getPlans} from '../core/_requests'
 import {getLocation} from '../../auth/core/_requests'
+import {FaCheck} from 'react-icons/fa'
+
 export const BillingModal = ({
   modalShow,
   setModalShow,
@@ -44,6 +46,7 @@ export const BillingModal = ({
     setBillingPortalUrl,
     setSelectedPlan,
     selectedPlan,
+    selected,
   } = useAuth()
 
   const [selectedCard, setSelectedCard] = useState<string>('')
@@ -124,10 +127,6 @@ export const BillingModal = ({
     getAllPlans()
   }, [currencyCode])
 
-  useEffect(() => {
-    setSelectedCard(selectedPlan[0]?.id)
-  }, [selectedPlan])
-
   let featureList: any = []
   if (active === 'Yearly') {
     featureList = plan.filter((item: any) => item.period_unit === 'year')
@@ -144,6 +143,14 @@ export const BillingModal = ({
     if (selectedBenfits.length > 0) {
       setSelectedPlan(selectedBenfits)
     }
+  }
+
+  function handlePlanChange(period: string) {
+    plan.forEach(({id}: {id: string}) => {
+      if (id.split('-')[2] === period) {
+        setClickedId(id)
+      }
+    })
   }
 
   return (
@@ -176,6 +183,7 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Monthly')
+                    handlePlanChange('Monthly')
                   }}
                 >
                   Monthly
@@ -186,6 +194,7 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Quarterly')
+                    handlePlanChange('Quarterly')
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -199,6 +208,7 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Yearly')
+                    handlePlanChange('Yearly')
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -223,14 +233,15 @@ export const BillingModal = ({
                 </div>
               )}
             </div>
-            <div className='row mt-5' id='onboarding'>
+            <div className='row mt-5 d-flex justify-content-center' id='onboarding'>
               {featureList.reverse().map((featureItem: any, index: number) => (
-                <div key={index} className={'col-4'}>
+                <div key={index} className={'col-4 '}>
                   <div
                     className={`card border  ${
-                      selectedCard === featureItem.id ? 'selected-card' : ''
+                      featureItem.id.split('-')[0] === selected ? 'selected-card' : ''
                     }`}
                   >
+                    {selectedCard === featureItem.id}
                     <div className='card-body'>
                       <div className='card-title'>
                         <div className='d-flex flex-row justify-content-between'>
@@ -238,7 +249,7 @@ export const BillingModal = ({
                           {featureItem.title === 'Professional' ? (
                             <div
                               className={`ps-2 pt-1 ${
-                                selectedCard === featureItem.id
+                                featureItem.id.split('-')[0] === selected
                                   ? 'most-popular-selected'
                                   : 'most-popular'
                               }`}
@@ -299,17 +310,28 @@ export const BillingModal = ({
                           setClickedId(featureItem.id)
                           setSelectedCard(featureItem.id)
                         }}
-                        className={`col-10 btn trial-btn text-center mt-5 ${
-                          selectedCard === featureItem.id ? 'selected-plan' : ''
+                        className={`col-10 btn trial-btn text-center  ${
+                          featureItem.id.split('-')[0] === selected ? 'selected-plan' : ''
                         }`}
                       >
-                        {formatMessage({id: 'Select Plan'})}
+                        {featureItem.id.split('-')[0] === selected ? (
+                          <span className='mt-3'>
+                            <FaCheck color='green' width={20} height={20} />{' '}
+                            {formatMessage({id: 'Selected'})}
+                          </span>
+                        ) : (
+                          <span>{formatMessage({id: 'Select Plan'})}</span>
+                        )}
                       </div>
                       <div className={`fst-italic text-center my-1  font-size-13`}>
                         {formatMessage({id: '*No Credit Card Required'})}
                       </div>
                       <div className={`text-center free-trial mt-4`}>
-                        {formatMessage({id: '7 days free trial'})}
+                        {featureItem?.trial_period}{' '}
+                        {featureItem?.trial_period > 1
+                          ? `${featureItem?.trial_period_unit}s`
+                          : featureItem?.trial_period_unit}{' '}
+                        {formatMessage({id: 'free trial'})}
                       </div>
                     </div>
                   </div>

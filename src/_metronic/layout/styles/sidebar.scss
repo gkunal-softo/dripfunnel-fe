@@ -17,7 +17,7 @@
 }
 
 .header_bg_color {
-  background-color: var(--gray-color) !important;
+  background-color: var(--white-color) !important;
 }
 
 #sidebar-logout {
@@ -27,4 +27,19 @@
 }
 .logout {
   margin-left: -4px;
+}
+.sidebar-menu {
+  color: #fff;
+  &:hover {
+    color: var(--orange-color) !important;
+  }
+}
+.orange-color {
+  color: var(--orange-color) !important;
+}
+.blue-color {
+  color: var(--blue-color) !important;
+}
+.white-color {
+  color: #fff !important;
 }

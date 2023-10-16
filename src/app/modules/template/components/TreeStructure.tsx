@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -10,6 +10,7 @@ import {toast} from 'react-toastify'
 import {useLocation} from 'react-router-dom'
 import {singleWorkflow, workflowSteps} from '../core/models/_treeStructure'
 import {workflowAction} from '../core/models/_actionsDropdown'
+import {usePopper} from 'react-popper'
 
 const TreeStructure = ({
   node,
@@ -22,6 +23,11 @@ const TreeStructure = ({
   isBinary,
   dropdownOptionsList,
   endSequenceAction,
+  openAddActionBtn,
+  setOpenAddActionBtn,
+  openAddBtnBool,
+  setOpenAddBtnBool,
+  bothChildNull,
 }: {
   node: workflowSteps
   workflowId: number
@@ -33,36 +39,70 @@ const TreeStructure = ({
   isBinary: boolean | undefined
   dropdownOptionsList: workflowAction[]
   endSequenceAction: string
+  openAddActionBtn: number | null
+  setOpenAddActionBtn: (value: number | null) => void
+  openAddBtnBool: boolean | null
+  setOpenAddBtnBool: (value: boolean | null) => void
+  bothChildNull: boolean
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
-  const [isPositiveProp, setIsPositiveProp] = useState<boolean | null>(false)
   const {formatMessage} = useIntl()
+
+  const [referenceElement, setReferenceElement] = useState<any>(null)
+  const [popperElement, setPopperElement] = useState<any>(null)
+  const [arrowElement, setArrowElement] = useState<any>(null)
+
+  const {styles, attributes} = usePopper(referenceElement, popperElement, {
+    modifiers: [{name: 'arrow', options: {element: arrowElement}}],
+  })
+
+  const handleButtonClick = () => {
+    if (openAddActionBtn === parentStepId && openAddBtnBool === isPositive) {
+      setOpenAddActionBtn(0)
+      setOpenAddBtnBool(null)
+    } else {
+      setOpenAddActionBtn(parentStepId)
+      setOpenAddBtnBool(isPositive)
+    }
+  }
+  const handleOustideClickForAdd = () => {
+    if (openAddActionBtn === parentStepId && openAddBtnBool === isPositive) {
+      setOpenAddActionBtn(0)
+      setOpenAddBtnBool(null)
+    }
+  }
   if (!node) {
     return (
       <>
         <div
           className={`${
-            isBinary ? 'margin-conditional' : ''
+            isBinary && bothChildNull ? 'margin-conditional' : ''
           } node-end-add d-flex justify-content-center`}
         >
           <div className='card-option-wrapper'>
-            <button
-              data-kt-menu-trigger='click'
-              data-kt-menu-placement='bottom-end'
-              data-kt-menu-flip='top-end'
-              className='add-end-span cursor-pointer'
-              onClick={() => setIsPositiveProp(isPositive)}
-            >
-              {formatMessage({id: 'Add action'})}
-            </button>
-            <AddEndNodeDropdown
-              workflowId={workflowId}
-              isPositiveProp={isPositiveProp}
-              workflowStepId={parentStepId}
-              createWorkflowSteps={createWorkflowSteps}
-              dropdownOptionsList={dropdownOptionsList}
-            />
+            <OutsideClickHandler onOutsideClick={() => handleOustideClickForAdd()}>
+              <button
+                className='add-end-span cursor-pointer'
+                type='button'
+                ref={setReferenceElement}
+                onClick={handleButtonClick}
+              >
+                {formatMessage({id: 'Add action'})}
+              </button>
+              <div ref={setPopperElement} style={styles.popper} {...attributes.popper}>
+                <AddEndNodeDropdown
+                  workflowId={workflowId}
+                  isPositiveProp={isPositive}
+                  workflowStepId={parentStepId}
+                  createWorkflowSteps={createWorkflowSteps}
+                  dropdownOptionsList={dropdownOptionsList}
+                  openAddActionBtn={openAddActionBtn}
+                  openAddBtnBool={openAddBtnBool}
+                />
+                <div ref={setArrowElement} style={styles.arrow} />
+              </div>
+            </OutsideClickHandler>
           </div>
           <button
             className='remove-add-span cursor-pointer'
@@ -83,7 +123,13 @@ const TreeStructure = ({
         <div className='node-container'>
           <div
             className={`${
-              node?.workflowAction?.isEnd ? 'end-node-value' : 'node-value'
+              node?.workflowAction?.isEnd
+                ? isBinary
+                  ? 'end-node-value'
+                  : 'end-node-value-margin'
+                : isBinary
+                ? 'node-value'
+                : 'node-value-margin'
             } d-flex justify-content-between`}
           >
             <img
@@ -137,6 +183,11 @@ const TreeStructure = ({
                   isBinary={node?.workflowAction?.isBinary}
                   dropdownOptionsList={dropdownOptionsList}
                   endSequenceAction={endSequenceAction}
+                  openAddActionBtn={openAddActionBtn}
+                  setOpenAddActionBtn={setOpenAddActionBtn}
+                  openAddBtnBool={openAddBtnBool}
+                  setOpenAddBtnBool={setOpenAddBtnBool}
+                  bothChildNull={!node.positiveStep && !node.negativeStep}
                 />
                 <TreeStructure
                   node={node.positiveStep}
@@ -149,6 +200,11 @@ const TreeStructure = ({
                   isBinary={node?.workflowAction?.isBinary}
                   dropdownOptionsList={dropdownOptionsList}
                   endSequenceAction={endSequenceAction}
+                  openAddActionBtn={openAddActionBtn}
+                  setOpenAddActionBtn={setOpenAddActionBtn}
+                  openAddBtnBool={openAddBtnBool}
+                  setOpenAddBtnBool={setOpenAddBtnBool}
+                  bothChildNull={!node.positiveStep && !node.negativeStep}
                 />
               </div>
             </>
@@ -166,6 +222,11 @@ const TreeStructure = ({
                   isBinary={node?.workflowAction?.isBinary}
                   dropdownOptionsList={dropdownOptionsList}
                   endSequenceAction={endSequenceAction}
+                  openAddActionBtn={openAddActionBtn}
+                  setOpenAddActionBtn={setOpenAddActionBtn}
+                  openAddBtnBool={openAddBtnBool}
+                  setOpenAddBtnBool={setOpenAddBtnBool}
+                  bothChildNull={!node.positiveStep && !node.negativeStep}
                 />
               </div>
             </>
@@ -182,6 +243,10 @@ const BinaryTree = ({
   createWorkflowSteps,
   dropdownOptionsList,
   endSequenceAction,
+  openAddActionBtn,
+  setOpenAddActionBtn,
+  openAddBtnBool,
+  setOpenAddBtnBool,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -190,6 +255,10 @@ const BinaryTree = ({
   createWorkflowSteps: (a: number, b: number | null, c: string, d: boolean | null) => void
   dropdownOptionsList: workflowAction[]
   endSequenceAction: string
+  openAddActionBtn: number | null
+  setOpenAddActionBtn: (value: number | null) => void
+  openAddBtnBool: boolean | null
+  setOpenAddBtnBool: (value: boolean | null) => void
 }) => {
   return (
     <div className='binary-tree'>
@@ -204,16 +273,37 @@ const BinaryTree = ({
         isBinary={tree?.workflowAction?.isBinary}
         dropdownOptionsList={dropdownOptionsList}
         endSequenceAction={endSequenceAction}
+        openAddActionBtn={openAddActionBtn}
+        setOpenAddActionBtn={setOpenAddActionBtn}
+        openAddBtnBool={openAddBtnBool}
+        setOpenAddBtnBool={setOpenAddBtnBool}
+        bothChildNull={!tree.positiveStep && !tree.positiveStep}
       />
     </div>
   )
 }
 
-const TreeDiagram = () => {
+const TreeDiagram = ({
+  workflowSteps,
+  userIdValue,
+}: {
+  workflowSteps?: workflowSteps
+  userIdValue?: number
+}) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
   const [dropdownOptionsList, setDropdownOptionsList] = useState<workflowAction[]>([])
   const [endSequenceAction, setEndSequenceAction] = useState<workflowAction>()
+  const [openAddActionBtn, setOpenAddActionBtn] = useState<number | null>(0)
+  const [openAddBtnBool, setOpenAddBtnBool] = useState<boolean | null>(false)
+  const [openFirstAddBtnBool, setOpenFirstAddBtnBool] = useState<boolean>(false)
+  const [referenceElementFirst, setReferenceElementFirst] = useState<any>(null)
+  const [popperElementFirst, setPopperElementFirst] = useState<any>(null)
+  const [arrowElementFirst, setArrowElementFirst] = useState<any>(null)
+
+  const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
+    modifiers: [{name: 'arrow', options: {element: arrowElementFirst}}],
+  })
   const {formatMessage} = useIntl()
   const location = useLocation()
   const pathname = location.pathname
@@ -248,12 +338,14 @@ const TreeDiagram = () => {
     isPositive: boolean | null
   ) => {
     try {
+      setOpenAddActionBtn(null)
       const {
         data: {success, errors},
       } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
       if (success) {
         toast.success(formatMessage({id: 'Action added successfully'}))
         getSingleWorkflowData!(workflowId)
+        getAllWorkflowActions()
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -297,28 +389,53 @@ const TreeDiagram = () => {
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
           endSequenceAction={endSequenceAction!.workflowActionId}
+          openAddActionBtn={openAddActionBtn}
+          setOpenAddActionBtn={setOpenAddActionBtn}
+          openAddBtnBool={openAddBtnBool}
+          setOpenAddBtnBool={setOpenAddBtnBool}
+        />
+      ) : workflowSteps ? (
+        <BinaryTree
+          tree={workflowSteps}
+          workflowId={parseInt(workflowId)}
+          getSingleWorkflowData={getSingleWorkflowData}
+          userId={userIdValue ?? 0}
+          createWorkflowSteps={createWorkflowSteps}
+          dropdownOptionsList={dropdownOptionsList}
+          endSequenceAction={endSequenceAction!.workflowActionId}
+          openAddActionBtn={openAddActionBtn}
+          setOpenAddActionBtn={setOpenAddActionBtn}
+          openAddBtnBool={openAddBtnBool}
+          setOpenAddBtnBool={setOpenAddBtnBool}
         />
       ) : (
         <div className='add-step-container card-option-wrapper'>
           <button
-            data-kt-menu-trigger='click'
-            data-kt-menu-placement='bottom-end'
-            data-kt-menu-flip='top-end'
+            ref={setReferenceElementFirst}
             className='btn add-step-button'
+            onClick={() => {
+              setOpenFirstAddBtnBool(!openFirstAddBtnBool)
+            }}
           >
             {formatMessage({id: 'Add'})}
           </button>
-          <AddEndNodeDropdown
-            workflowId={parseInt(workflowId)}
-            isPositiveProp={true}
-            workflowStepId={
-              singleWorkflowData?.workflowSteps
-                ? singleWorkflowData?.workflowSteps?.workflowStepId
-                : null
-            }
-            createWorkflowSteps={createWorkflowSteps}
-            dropdownOptionsList={dropdownOptionsList}
-          />
+          <div ref={setPopperElementFirst} style={styles.popper} {...attributes.popper}>
+            <AddEndNodeDropdown
+              openFirstAddBtnBool={openFirstAddBtnBool}
+              workflowId={parseInt(workflowId)}
+              isPositiveProp={true}
+              workflowStepId={
+                singleWorkflowData?.workflowSteps
+                  ? singleWorkflowData?.workflowSteps?.workflowStepId
+                  : null
+              }
+              createWorkflowSteps={createWorkflowSteps}
+              dropdownOptionsList={dropdownOptionsList}
+              openAddActionBtn={openAddActionBtn}
+              openAddBtnBool={openAddBtnBool}
+            />
+            <div ref={setArrowElementFirst} style={styles.arrow} />
+          </div>
         </div>
       )}
     </>

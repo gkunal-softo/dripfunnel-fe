@@ -52,6 +52,13 @@
   color: #fff;
 }
 
+.card .status-title {
+  position: absolute;
+  top: 95px;
+  left: 10px;
+  color: #fff;
+}
+
 .template-card-body {
   .card-title {
     padding: 5px;
@@ -77,6 +84,30 @@
   margin: 3rem 2.5rem 0 2.5rem;
   border-radius: 0 0.625rem 0 0.625rem;
   background-color: #ff8f55;
+}
+
+.node-value-margin {
+  font-weight: bold;
+  border: 1px solid transparent;
+  padding: 5px;
+  width: 10rem;
+  align-items: center;
+  text-align: center;
+  margin: 0rem 2.5rem 0 2.5rem;
+  border-radius: 0 0.625rem 0 0.625rem;
+  background-color: #ff8f55;
+}
+
+.end-node-value-margin {
+  font-weight: bold;
+  border: 1px solid transparent;
+  padding: 5px;
+  width: 10rem;
+  align-items: center;
+  text-align: center;
+  margin: 0rem 2.5rem 0 2.5rem;
+  border-radius: 0 0.625rem 0 0.625rem;
+  background-color: gray;
 }
 
 .end-node-value {
@@ -168,6 +199,9 @@
   width: 130px;
   z-index: 1;
 }
+.add-end-dropdown-style {
+  width: 150px;
+}
 
 .node-end-add {
   font-weight: bold;
@@ -176,7 +210,6 @@
   text-align: center;
   margin: 8px 2.5rem 0 2.5rem;
   max-height: 112px;
-  overflow: auto;
 }
 
 .margin-conditional {

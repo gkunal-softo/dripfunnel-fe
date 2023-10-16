@@ -21,6 +21,7 @@ export function TemplateCard({
   teamId,
   firstStepId,
   getAllWorkflowsData,
+  status,
 }: {
   btnText: string
   thumbnailImg: string
@@ -33,6 +34,7 @@ export function TemplateCard({
   teamId: number
   firstStepId: number
   getAllWorkflowsData: () => void
+  status?: string
 }) {
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
@@ -82,6 +84,15 @@ export function TemplateCard({
               {userId && fullName}
               {!userId && formatMessage({id: 'DripFunnel'})}
             </p>
+            {status && (
+              <p
+                className={`${
+                  status === 'COMPLETE' ? 'text-success' : 'text-danger'
+                } status-title bg-white fw-semibold py-2 px-3 rounded-pill`}
+              >
+                {status}
+              </p>
+            )}
             <div onClick={() => setOpenDeleteModal(true)}>
               {userId && teamId && (
                 <img
