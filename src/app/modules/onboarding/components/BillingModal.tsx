@@ -31,7 +31,7 @@ export const BillingModal = ({
   const [selectedCurrency, setSelectedCurrency] = useState('USD')
   const [currencyCode, setCurrencyCode] = useState('USD')
   const [active, setActive] = useState('Yearly')
-  const [clicked, setClickedId] = useState<string | null>('Professional-INR-Yearly')
+  const [clicked, setClickedId] = useState<string>('')
 
   const handleCurrencyChange = (event: any) => {
     setSelectedCurrency(event.target.value)
@@ -45,6 +45,7 @@ export const BillingModal = ({
     setShowBillingAccessModal,
     setBillingPortalUrl,
     setSelectedPlan,
+    selectedPlan,
   } = useAuth()
 
   const [selectedCard, setSelectedCard] = useState<string>('')
@@ -142,16 +143,23 @@ export const BillingModal = ({
     }
   }
 
-  // function handlePlanChange(period: string) {
-  //   plan.forEach(({id}: {id: string}) => {
-  //     if (id.split('-')[2] === period) {
-  //       setClickedId(id)
-  //     }
-  //   })
-  // }
+  //This function is checking which plan has period and plantype in it
+  function handlePlanChange(period: string) {
+    for (const planMatch of plan) {
+      const [planType, currency, periodType] = planMatch.id.split('-')
+
+      if (periodType === period && planType === clicked.split('-')[0]) {
+        setClickedId(planMatch.id)
+        break
+      }
+    }
+  }
+
   useEffect(() => {
-    setClickedId('Professional-INR-Yearly')
-  }, [])
+    if (selectedPlan) {
+      setClickedId(selectedPlan[0]?.id)
+    }
+  }, [selectedPlan])
 
   return (
     <>
@@ -183,6 +191,7 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Monthly')
+                    handlePlanChange('Monthly')
                   }}
                 >
                   Monthly
@@ -193,6 +202,7 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Quarterly')
+                    handlePlanChange('Quarterly')
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -206,6 +216,7 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Yearly')
+                    handlePlanChange('Yearly')
                   }}
                 >
                   <div className='d-flex flex-column'>
