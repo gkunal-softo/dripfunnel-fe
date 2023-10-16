@@ -20,8 +20,6 @@ export const CampaignListTableBody = ({
   replyRate,
   createdAtDate,
   status,
-  // updateActiveToInactive,
-  // updateInactiveToActive,
   getCampaignsList,
 }: {
   key: number
