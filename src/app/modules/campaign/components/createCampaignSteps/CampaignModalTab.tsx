@@ -7,9 +7,13 @@ import {FileUpload} from '../../../widgets/components/FileUpload'
 export const CampaignModalTab = ({
   linkedInURL,
   setLinkedInURL,
+  linkedinUrlFormat,
+  setLinkedinUrlFormat,
 }: {
   linkedInURL: string
   setLinkedInURL: (value: string) => void
+  linkedinUrlFormat: boolean
+  setLinkedinUrlFormat: (value: boolean) => void
 }) => {
   const {formatMessage} = useIntl()
   // useStates
@@ -46,11 +50,19 @@ export const CampaignModalTab = ({
                   </div>
                   <input
                     type='text'
-                    className='custom-url-box'
-                    placeholder='Enter search url...'
+                    className={`${linkedinUrlFormat ? 'border-danger' : ''} custom-url-box`}
+                    placeholder={formatMessage({id: 'Enter search url...'})}
                     value={linkedInURL}
-                    onChange={(e) => setLinkedInURL(e.target.value)}
+                    onChange={(e) => {
+                      setLinkedInURL(e.target.value)
+                      setLinkedinUrlFormat(false)
+                    }}
                   />
+                  {linkedinUrlFormat && (
+                    <p className='text-danger mt-1'>
+                      {formatMessage({id: 'Please enter valid url format'})}
+                    </p>
+                  )}
                 </div>
               </div>
             </Tab>
@@ -67,7 +79,7 @@ export const CampaignModalTab = ({
                   className='custom-profileUrl-box'
                   id='w3review'
                   name='w3review'
-                  placeholder='Enter profile URLs...'
+                  placeholder={formatMessage({id: 'Enter profile URLs...'})}
                 ></textarea>
               </div>
             </div>

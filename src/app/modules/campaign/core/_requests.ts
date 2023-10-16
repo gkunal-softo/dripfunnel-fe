@@ -9,6 +9,8 @@ export const GET_ALL_TIMEZONES = `${API_URL}/timezones`
 export const GET_ALL_WORKFLOW = `${API_URL}/workflow`
 export const CREATE_WORKINGHOUR = `${API_URL}/campaign/workinghour`
 export const ADD_WORKFLOW = `${API_URL}/campaign/add-workflow`
+export const ACTIVE_TO_INACTIVE_CAMPAIGN = `${API_URL}/campaign/status/active-to-inactive`
+export const INACTIVE_TO_ACTIVE_CAMPAIGN = `${API_URL}/campaign/status/inactive-to-active`
 
 export const getAllCampaigns = () => {
   return axios.get(`${GET_CAMPAIGNS_URL}`, {
@@ -121,6 +123,22 @@ export const updateCampaign = (
     excludeOtherCampaignLead: excludeOtherCampaignLead,
   }
   return axios.put(`${GET_CAMPAIGNS_URL}/status/draft-to-inactive/${campaignId}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateStatusActiveToInactive = (campaignId: number) => {
+  return axios.put(`${ACTIVE_TO_INACTIVE_CAMPAIGN}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateStatusInactiveToActive = (campaignId: number) => {
+  return axios.put(`${INACTIVE_TO_ACTIVE_CAMPAIGN}/${campaignId}`, {
     validateStatus() {
       return true
     },
