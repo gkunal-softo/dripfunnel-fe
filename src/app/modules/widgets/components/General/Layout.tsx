@@ -82,7 +82,7 @@ export const Layout = () => {
                 <div className='w-lg-50 mb-10'>
                   <Outlet />
                 </div>
-                <Footer color='grey' font='10' />
+                <Footer color='secondary' font='10' />
               </div>
             </div>
           </div>
