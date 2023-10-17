@@ -48,9 +48,13 @@ export const TimePreferences = ({
         data: {data},
       } = await getAllTimezones()
       setTimezoneOptions(data)
-      setTimezonId(
-        data?.filter((obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone)[0]?.timezoneId
-      )
+      if (timezoneId) {
+        setTimezonId(timezoneId)
+      } else {
+        setTimezonId(
+          data?.filter((obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone)[0]?.timezoneId
+        )
+      }
       setLoader(false)
     } catch (err) {
       setLoader(false)
@@ -165,8 +169,8 @@ export const TimePreferences = ({
                       <input
                         className='form-check-input col-form-label mt-2'
                         type='checkbox'
-                        value={isWeekendsInclude ? '1' : '0'}
                         onChange={(e) => setIsWeekendsInclude(e.target.checked)}
+                        checked={isWeekendsInclude}
                       />
                     </div>
                   </div>

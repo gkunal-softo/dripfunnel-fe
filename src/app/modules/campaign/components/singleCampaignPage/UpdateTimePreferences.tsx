@@ -2,9 +2,10 @@ import {useIntl} from 'react-intl'
 import {timezone, workingHour} from '../../core/_models'
 import {TimePreferences} from '../createCampaignSteps/TimePreferences'
 import {hoursOptions} from '../../core/_constants'
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {updateWorkingHours} from '../../core/_requests'
+import {toast} from 'react-toastify'
 
 export const UpdateTimePreferences = ({
   campaignId,
@@ -20,6 +21,46 @@ export const UpdateTimePreferences = ({
   const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
   const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
   const [timezoneId, setTimezonId] = useState<number | undefined>(undefined)
+
+  const updateWorkingHour = async () => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await updateWorkingHours(
+        +workingHour?.workingHourId!,
+        +defaultSelectedStartTime!,
+        +defaultSelectedEndTime!,
+        isWeekendsInclude,
+        +timezoneId!
+      )
+      if (success) {
+        toast.success(formatMessage({id: 'Time preferences updated successf'}))
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
+  useEffect(() => {
+    if (workingHour) {
+      setTimezonId(workingHour?.timezone?.timezoneId)
+      setDefaultSelectedStartTime(convertIntToTimeString(+workingHour?.startTime!))
+      setDefaultSelectedEndTime(convertIntToTimeString(+workingHour?.endTime!))
+      setIsWeekendsInclude(workingHour?.includeWeekEnds)
+    }
+  }, [workingHour])
+
+  const convertIntToTimeString = (time: number) => {
+    const option = hoursOptions.find((option) => option.id === time.toString())
+    if (option) {
+      return option.id
+    }
+    return ''
+  }
 
   return (
     <>
@@ -43,6 +84,7 @@ export const UpdateTimePreferences = ({
               color='#ff8f55'
               textColor='white'
               padding='12px 24px'
+              onClick={updateWorkingHour}
             />
           </div>
         </div>
