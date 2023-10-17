@@ -42,7 +42,7 @@
   position: absolute;
   top: 15px;
   left: 10px;
-  color: #fff;
+  color: var(--orange-color);
 }
 
 .card .img-title {
@@ -238,20 +238,29 @@
 
 .add-step-container {
   height: 100vh;
+  font-size: 14px;
   display: flex;
+  flex-direction: column;
+  color: #000;
+}
+.add-step-content {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
+  background-color: var(--white-color);
+  border-radius: 8px;
 }
-
 .add-step-button {
-  width: 200px;
-  background-color: #ff8f55;
-  border-radius: 5px;
+  height: 48px;
+  background-color: var(--orange-color);
+  border-radius: 4px;
   color: white;
   padding: 3px;
 
   &:hover {
-    background-color: var(--orange-color) !important;
+    background-color: var(--orange-hover-color) !important;
+    color: white !important;
   }
 }
 
@@ -273,4 +282,50 @@
   z-index: 1;
   right: -70px;
   top: 100px;
+}
+.title {
+  color: #000;
+}
+.active-primary {
+  background-color: var(--blue-color) !important;
+}
+.view-btn {
+  border: 1px solid var(--orange-color) !important;
+  height: 40px;
+}
+.view-text {
+  color: var(--orange-color);
+  margin-top: -2px;
+}
+.add-step-heading {
+  flex-grow: 0;
+}
+.add-step-content {
+  flex-grow: 1;
+}
+.modal-header {
+  border-bottom: 0;
+}
+.modal-footer {
+  border-top: 0;
+  padding-top: 0;
+}
+.modal-body {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.blue-color {
+  color: var(--blue-color);
+}
+.complete {
+  border: 1px solid #22c55e;
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+  padding-bottom: 2px;
+}
+.incomplete {
+  border: 1px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  padding-bottom: 2px;
 }

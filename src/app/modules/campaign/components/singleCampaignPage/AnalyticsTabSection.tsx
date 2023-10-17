@@ -11,37 +11,23 @@ import {useParams} from 'react-router-dom'
 import {getCampaignDetails} from '../../core/_requests'
 import {useAuth} from '../../../../../../src/app/modules/auth/core/Auth'
 import {useNavigate} from 'react-router-dom'
+import {timeZone} from '../../core/models/_timeZone'
+import {UpdateTimePreferences} from './UpdateTimePreferences'
 
-export const AnalyticsTabSection = () => {
+export const AnalyticsTabSection = ({
+  campaignData,
+  getCampaignData,
+}: {
+  campaignData: CampaignObject | undefined
+  getCampaignData: () => Promise<void>
+}) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
   const {setStepperIndex, setRunSpecificFunc, runSpecificFunc, stepperIndex} = useAuth()
   const [key, setKey] = useState(1)
-  const [campaignDataList, setCampaignDataList] = useState<CampaignObject>()
-  const {campaignId} = useParams()
-  const [workFlowSteps, setWorkFlowSteps] = useState()
 
-  const getCampaignData = async () => {
-    try {
-      if (campaignId) {
-        const campaignValue = parseInt(campaignId, 10)
-        const {
-          data: {success, errors, data},
-        } = await getCampaignDetails(campaignValue)
-        if (success) {
-          setCampaignDataList(data)
-          setWorkFlowSteps(data?.workflow?.workflowSteps?.workflowSteps)
-        }
-      }
-    } catch (error: any) {
-      console.log(error)
-    }
-  }
-
-  useEffect(() => {
-    getCampaignData()
-  }, [])
   console.log(stepperIndex)
+
   return (
     <>
       <Tabs
@@ -54,13 +40,16 @@ export const AnalyticsTabSection = () => {
         {
           <Tab title={formatMessage({id: 'Audience'})} className={`mr-3 mt-2`}>
             <div className='mt-4'>
-              <AudiencePageAnalytics />
+              <AudiencePageAnalytics leadListCountValue={campaignData?.leadLists.length} />
             </div>
           </Tab>
         }
         <Tab title={formatMessage({id: 'Workflow'})} className={`mr-3 mt-2`}>
           <div className='mt-4'>
-            <TreeDiagram workflowSteps={workFlowSteps} userIdValue={campaignDataList?.userId} />
+            <TreeDiagram
+              workflowSteps={campaignData?.workflow.workflowSteps}
+              userIdValue={campaignData?.userId}
+            />
           </div>
         </Tab>
 
@@ -69,10 +58,22 @@ export const AnalyticsTabSection = () => {
             <ActivityLogs />
           </div>
         </Tab>
-
+        <Tab title={formatMessage({id: 'Working Hours'})} className='mr-3 mt-2'>
+          <div className='mt-4'>
+            <UpdateTimePreferences
+              campaignId={campaignData?.campaignId}
+              workingHour={campaignData?.workingHour}
+            />
+          </div>
+        </Tab>
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>
           <div className='mt-4'>
-            <SettingsAnalyticsPage />
+            <SettingsAnalyticsPage
+              campaignName={campaignData?.name}
+              excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
+              excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
+              getCampaignData={getCampaignData}
+            />
           </div>
         </Tab>
       </Tabs>

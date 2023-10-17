@@ -229,6 +229,12 @@ export const CampaignListTableBody = ({
                   campaignId={campaignId}
                   status={status}
                   getCampaignsList={getCampaignsList}
+                  textMessage={formatMessage({
+                    id: 'Are you sure you want to delete this campaign?',
+                  })}
+                  headingMessage={formatMessage({
+                    id: 'Delete Campaign',
+                  })}
                 />
               </OutsideClickHandler>
             </div>

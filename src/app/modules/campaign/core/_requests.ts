@@ -21,6 +21,14 @@ export const getAllCampaigns = () => {
   })
 }
 
+export const getCampaign = (campaignId: number) => {
+  return axios.get(`${GET_CAMPAIGNS_URL}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
 export const createCampaigns = (name: string) => {
   const payload = {
     name: name,
@@ -108,8 +116,8 @@ export const getCampaignDetails = (campaignId: number) => {
 
 export const updateCampaign = (
   campaignId: number,
-  excludeTeamCampaignLead: boolean,
-  excludeOtherCampaignLead: boolean
+  excludeTeamCampaignLead: boolean | undefined,
+  excludeOtherCampaignLead: boolean | undefined
 ) => {
   const payload = {
     excludeTeamCampaignLead: excludeTeamCampaignLead,
@@ -140,6 +148,53 @@ export const updateStatusInactiveToActive = (campaignId: number) => {
 
 export const deleteCampaign = (campaignId: number) => {
   return axios.delete(`${DELETE_CAMPAIGN}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const deleteLeadList = (campaignId: number, leadListId: number) => {
+  return axios.delete(`${DELETE_CAMPAIGN}/${campaignId}/delete-leadlist/${leadListId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateCampaignDetails = (
+  campaignId: number,
+  excludeTeamCampaignLead?: boolean | undefined,
+  excludeOtherCampaignLead?: boolean | undefined,
+  name?: string | undefined
+) => {
+  const payload = {
+    excludeTeamCampaignLead: excludeTeamCampaignLead,
+    excludeOtherCampaignLead: excludeOtherCampaignLead,
+    name: name,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/update/${campaignId}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateWorkingHours = (
+  startTime: string,
+  endTime: string,
+  includeWeekEnds: boolean,
+  timezoneId: number | undefined,
+  workingHourId: number
+) => {
+  const payload = {
+    startTime: parseInt(startTime),
+    endTime: parseInt(endTime),
+    includeWeekEnds: includeWeekEnds,
+    timezoneId: timezoneId,
+    workingHourId: workingHourId,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/update-workinghour/${workingHourId}`, payload, {
     validateStatus() {
       return true
     },
