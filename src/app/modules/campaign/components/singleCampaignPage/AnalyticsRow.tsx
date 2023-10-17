@@ -79,7 +79,7 @@ export const AnalyticsRow = ({
   const toggle = () => {
     if (data?.status === campaignStatus.INACTIVE) {
       updateInactiveToActive(data?.campaignId)
-    } else {
+    } else if (data?.status === campaignStatus.ACTIVE) {
       updateActiveToInactive(data!.campaignId)
     }
   }
