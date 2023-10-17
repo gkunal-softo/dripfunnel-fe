@@ -76,6 +76,7 @@
   "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL": "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL",
   "GLOBAL.TOOLTIP.LINKEDIN.EMAIL": "Please enter your linkedin email address.",
   "GLOBAL.TOOLTIP.LINKEDIN.PASSWORD": "Please enter your linkedin password.",
+  "GLOBAL.TOOLTIP.WORKFLOW.TITLE": "GLOBAL.TOOLTIP.WORKFLOW.TITLE",
   "Submit": "Submit",
   "Forgot Password": "Forgot Password",
   "Continue": "Continue",
