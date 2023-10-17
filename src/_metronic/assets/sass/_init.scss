@@ -183,7 +183,7 @@ input[type='date']::-webkit-calendar-picker-indicator {
   width: 85%;
 }
 .setting-tabs .active {
-  color: #4776e6 !important;
+  color: var(--blue-color) !important;
 }
 .industry-focus-container {
   .card-container {
