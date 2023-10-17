@@ -166,7 +166,7 @@ export const AudiencePageAnalytics = ({
                             height='20px'
                             width='20px'
                           />
-                          <p className='fw-bold table-body-dynamic-text'>0</p>
+                          <p className='fw-bold table-body-dynamic-text'>{lead?.LeadsCount}</p>
                         </div>
                         <p className='mt-n2 table-body-fix-text'>
                           {formatMessage({id: 'All leads'})}

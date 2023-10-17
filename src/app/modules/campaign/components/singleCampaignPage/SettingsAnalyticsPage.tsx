@@ -11,11 +11,13 @@ export const SettingsAnalyticsPage = ({
   excludeOtherCampaignLeadValue,
   excludeTeamCampaignLeadValue,
   getCampaignData,
+  totalLeadsCount,
 }: {
   campaignName: string | undefined
   excludeOtherCampaignLeadValue: boolean | undefined
   excludeTeamCampaignLeadValue: boolean | undefined
   getCampaignData: () => Promise<void>
+  totalLeadsCount: number | undefined
 }) => {
   const {formatMessage} = useIntl()
   const {campaignId} = useParams()
@@ -82,7 +84,12 @@ export const SettingsAnalyticsPage = ({
                 </div>
                 <div className='d-flex justify-content-start gap-3  p-4'>
                   <label className='w-100'>{formatMessage({id: 'Leads'})}</label>
-                  <input type='text' value='250' className='change-value-box' disabled={true} />
+                  <input
+                    type='text'
+                    value={totalLeadsCount}
+                    className='change-value-box'
+                    disabled={true}
+                  />
                 </div>
               </div>
               <div className='col-md-6 w-50'>
