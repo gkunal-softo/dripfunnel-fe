@@ -4,16 +4,18 @@ import {useIntl} from 'react-intl'
 import {FilterForLeads} from '../createCampaignSteps/FilterForLeads'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {useNavigate, useParams} from 'react-router'
-import {updateCampaign} from '../../core/_requests'
+import {updateCampaign, updateCampaignDetails} from '../../core/_requests'
 
 export const SettingsAnalyticsPage = ({
   campaignName,
   excludeOtherCampaignLeadValue,
   excludeTeamCampaignLeadValue,
+  getCampaignData,
 }: {
   campaignName: string | undefined
   excludeOtherCampaignLeadValue: boolean | undefined
   excludeTeamCampaignLeadValue: boolean | undefined
+  getCampaignData: () => Promise<void>
 }) => {
   const {formatMessage} = useIntl()
   const {campaignId} = useParams()
@@ -38,8 +40,14 @@ export const SettingsAnalyticsPage = ({
         const campaignValue = parseInt(campaignId, 10)
         const {
           data: {success, errors, data},
-        } = await updateCampaign(campaignValue, excludeOtherCampaignLead, excludeTeamCampaignLead)
+        } = await updateCampaignDetails(
+          campaignValue,
+          excludeOtherCampaignLead,
+          excludeTeamCampaignLead,
+          name
+        )
         if (success) {
+          getCampaignData()
           navigate('/campaigns')
         }
       }

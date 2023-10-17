@@ -9,8 +9,14 @@ import {Spinner} from '../../../widgets/components/General/Spinner'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {AddLeadsModal} from '../view/AddLeadsModal'
 import {CreateLeadList} from '../../core/_requests'
+import {CampaignDropdown} from '../CampaignDropdown'
+import OutsideClickHandler from 'react-outside-click-handler'
 
-export const AudiencePageAnalytics = () => {
+export const AudiencePageAnalytics = ({
+  leadListCountValue,
+}: {
+  leadListCountValue: number | undefined
+}) => {
   const {formatMessage} = useIntl()
   const [leadList, setLeadList] = useState([])
   const {campaignId} = useParams()
@@ -20,6 +26,11 @@ export const AudiencePageAnalytics = () => {
   const [name, setName] = useState<string>('')
   const [linkedInURL, setLinkedInURL] = useState<string>('')
   const [validInput, setValidInput] = useState<boolean>(false)
+  const [leadListName, setleadListName] = useState<boolean>(false)
+  const [linkedinUrlFormat, setLinkedinUrlFormat] = useState<boolean>(false)
+  const [isOpenLeadOptions, setIsOpenLeadOptions] = useState<boolean>(false)
+  const [openLeadsDeleteModal, setOpenLeadsDeleteModal] = useState<number>(0)
+  const [leadListCount, setLeadListCount] = useState<number>()
 
   const getListOfList = async () => {
     try {
@@ -31,6 +42,7 @@ export const AudiencePageAnalytics = () => {
         } = await getLeadList(campaignValue)
         if (success) {
           setLeadList(data)
+          setLeadListCount(data.length)
           setLoader(false)
         } else {
           setLoader(false)
@@ -48,9 +60,19 @@ export const AudiencePageAnalytics = () => {
     const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
     if (name.trim() !== '' && linkedInRegex.test(linkedInURL)) {
       setValidInput(true)
+      setleadListName(false)
+      setLinkedinUrlFormat(false)
       return true
+    } else if (name.trim() === '' && linkedInRegex.test(linkedInURL)) {
+      setleadListName(true)
+      setLinkedinUrlFormat(false)
+    } else if (!linkedInRegex.test(linkedInURL) && name.trim() !== '') {
+      setLinkedinUrlFormat(true)
+      setleadListName(false)
     } else {
       setValidInput(false)
+      setleadListName(true)
+      setLinkedinUrlFormat(true)
       return false
     }
   }
@@ -88,6 +110,12 @@ export const AudiencePageAnalytics = () => {
     getListOfList()
   }, [])
 
+  useEffect(() => {
+    if (leadListCountValue) {
+      setLeadListCount(leadListCountValue)
+    }
+  }, [leadListCountValue])
+
   return (
     <>
       {loader ? (
@@ -111,7 +139,7 @@ export const AudiencePageAnalytics = () => {
               <tbody className=''>
                 {leadList &&
                   leadList.map((lead: any) => (
-                    <tr className='bg-white'>
+                    <tr className='bg-white position-relative' key={lead.leadListId}>
                       <td>
                         <div className='d-flex justify-content-md-start  align-items-center'>
                           <img
@@ -178,14 +206,35 @@ export const AudiencePageAnalytics = () => {
                       </td>
                       <td>
                         <p className='table-body-fix-text'>
-                          Sep 28, 2023{' '}
-                          <span>
+                          Sep 28, 2023
+                          <span
+                            onClick={() => {
+                              setOpenLeadsDeleteModal(
+                                openLeadsDeleteModal === lead.leadListId ? null : lead.leadListId
+                              )
+                            }}
+                          >
                             <img
                               className='ms-2 mt-4'
                               src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
                             />
                           </span>
+                          <CampaignDropdown
+                            key={lead.leadListId}
+                            isOpenCampaignOptions={openLeadsDeleteModal === lead.leadListId}
+                            campaignId={+campaignId!}
+                            leadListId={lead.leadListId}
+                            textMessage={formatMessage({
+                              id: 'Are you sure you want to delete this leadlist?',
+                            })}
+                            headingMessage={formatMessage({
+                              id: 'Delete Leadlist',
+                            })}
+                            getCampaignsList={getListOfList}
+                            leadListCount={leadListCount}
+                          />
                         </p>
+
                         <p className='mt-n2 table-body-fix-text'>
                           {formatMessage({id: 'Creation Date'})}
                         </p>
@@ -216,6 +265,10 @@ export const AudiencePageAnalytics = () => {
             setLinkedInURL={setLinkedInURL}
             name={name}
             setName={setName}
+            leadListName={leadListName}
+            setleadListName={setleadListName}
+            linkedinUrlFormat={linkedinUrlFormat}
+            setLinkedinUrlFormat={setLinkedinUrlFormat}
           />
         </>
       )}

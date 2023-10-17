@@ -57,7 +57,7 @@ export const CampaignAnalyticsSection = () => {
             </table>
           </div>
           <div className='bg-white'>
-            <AnalyticsTabSection campaignData={campaignData} />
+            <AnalyticsTabSection campaignData={campaignData} getCampaignData={getCampaignData} />
           </div>
         </>
       )}

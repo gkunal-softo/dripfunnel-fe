@@ -12,9 +12,17 @@ import {getCampaignDetails} from '../../core/_requests'
 import {timeZone} from '../../core/models/_timeZone'
 import {UpdateTimePreferences} from './UpdateTimePreferences'
 
-export const AnalyticsTabSection = ({campaignData}: {campaignData: CampaignObject | undefined}) => {
+export const AnalyticsTabSection = ({
+  campaignData,
+  getCampaignData,
+}: {
+  campaignData: CampaignObject | undefined
+  getCampaignData: () => Promise<void>
+}) => {
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
+
+  console.log(campaignData, ' campaign data')
 
   return (
     <>
@@ -28,7 +36,7 @@ export const AnalyticsTabSection = ({campaignData}: {campaignData: CampaignObjec
         {
           <Tab title={formatMessage({id: 'Audience'})} className={`mr-3 mt-2`}>
             <div className='mt-4'>
-              <AudiencePageAnalytics />
+              <AudiencePageAnalytics leadListCountValue={campaignData?.leadLists.length} />
             </div>
           </Tab>
         }
@@ -49,11 +57,8 @@ export const AnalyticsTabSection = ({campaignData}: {campaignData: CampaignObjec
         <Tab title={formatMessage({id: 'Working Hours'})} className='mr-3 mt-2'>
           <div className='mt-4'>
             <UpdateTimePreferences
-              workingHourIdValue={campaignData?.workingHour.workingHourId}
-              startTimeValue={campaignData?.workingHour.startTime}
-              endTimeValue={campaignData?.workingHour.endTime}
-              timezoneValue={campaignData?.workingHour.timezone}
-              includeWeekEndsValue={campaignData?.workingHour?.includeWeekEnds}
+              campaignId={campaignData?.campaignId}
+              workingHour={campaignData?.workingHour}
             />
           </div>
         </Tab>
@@ -63,6 +68,7 @@ export const AnalyticsTabSection = ({campaignData}: {campaignData: CampaignObjec
               campaignName={campaignData?.name}
               excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
               excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
+              getCampaignData={getCampaignData}
             />
           </div>
         </Tab>

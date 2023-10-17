@@ -100,10 +100,10 @@ export const TimePreferences = ({
                     className='form-select form-select-solid form-select-lg'
                     value={
                       timezoneId
-                        ? timezoneOptions.filter(
+                        ? timezoneOptions?.filter(
                             (obj: {timezoneId: number}) => obj.timezoneId === timezoneId
                           )[0]?.timezoneId
-                        : timezoneOptions.filter(
+                        : timezoneOptions?.filter(
                             (obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone
                           )[0]?.timezoneId
                     }

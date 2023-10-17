@@ -1,23 +1,17 @@
 import {useIntl} from 'react-intl'
-import {timezone} from '../../core/_models'
+import {timezone, workingHour} from '../../core/_models'
 import {TimePreferences} from '../createCampaignSteps/TimePreferences'
 import {hoursOptions} from '../../core/_constants'
 import {useState} from 'react'
-import {useParams} from 'react-router-dom'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {updateWorkingHours} from '../../core/_requests'
 
 export const UpdateTimePreferences = ({
-  workingHourIdValue,
-  startTimeValue,
-  endTimeValue,
-  timezoneValue,
-  includeWeekEndsValue,
+  campaignId,
+  workingHour,
 }: {
-  workingHourIdValue: number | undefined
-  startTimeValue: number | undefined
-  endTimeValue: number | undefined
-  timezoneValue: timezone | undefined
-  includeWeekEndsValue: boolean | undefined
+  campaignId: number | undefined
+  workingHour: workingHour | undefined
 }) => {
   const {formatMessage} = useIntl()
   const [defaultSelectedStartTime, setDefaultSelectedStartTime] = useState<string>(
@@ -26,8 +20,6 @@ export const UpdateTimePreferences = ({
   const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
   const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
   const [timezoneId, setTimezonId] = useState<number | undefined>(undefined)
-
-  const updateWorkingHour = () => {}
 
   return (
     <>
@@ -46,7 +38,6 @@ export const UpdateTimePreferences = ({
           <div className='d-flex gap-6 justify-content-end w-75'>
             <BasicButton
               buttonText={formatMessage({id: 'Save Changes'})}
-              onClick={updateWorkingHour}
               height='44px'
               border='1px solid #ff8f55'
               color='#ff8f55'
