@@ -4,20 +4,22 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
-import {getAllCampaigns, createCampaigns} from '../core/_requests'
+import {getAllCampaigns, createCampaigns, getCampaignDetails} from '../core/_requests'
 import {toast} from 'react-toastify'
-import {useNavigate} from 'react-router-dom'
+import {useNavigate,useParams} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
+  const {campaignId} = useParams()
   const [getCampaignsLoader, setGetCampaignsLoader] = useState<boolean>(true)
   const [campaignsData, setCampaignsData] = useState<campaignObject[]>([])
   const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+  
 
   const getCampaignsList = async () => {
     try {
@@ -64,6 +66,9 @@ export const AllCampaignList = () => {
     }
   }
 
+
+
+
   useEffect(() => {
     getCampaignsList()
   }, [])
@@ -106,7 +111,7 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='separator border-gray-200'></div>
-      <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList} />
+      <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList}/>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}
