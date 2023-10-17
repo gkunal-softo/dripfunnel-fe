@@ -26,15 +26,12 @@ export const CampaignAnalyticsSection = () => {
         } = await getCampaignDetails(campaignValue)
         if (success) {
           if (data.leadLists.length === 0) {
-            console.log('leads')
             setStepperIndex(1)
             navigate(`/campaigns/create-flow/${campaignValue}`)
           } else if (data.workflow.length === 0) {
-            console.log('workflow')
             setStepperIndex(2)
             navigate(`/campaigns/create-flow/${campaignValue}`)
           } else if (data.workingHour === null) {
-            console.log('hour')
             setStepperIndex(3)
             navigate(`/campaigns/create-flow/${campaignValue}`)
           }

@@ -46,8 +46,8 @@ type AuthContextProps = {
   storeTeamId: Dispatch<SetStateAction<number | undefined>>
   selectedPlan: any
   setSelectedPlan: Dispatch<SetStateAction<any>>
-  stepperIndex: any
-  setStepperIndex: Dispatch<SetStateAction<any>>
+  stepperIndex: number | undefined | null
+  setStepperIndex: Dispatch<SetStateAction<number | undefined | null>>
 }
 
 const initAuthContextPropsState = {
@@ -83,7 +83,7 @@ const initAuthContextPropsState = {
   storeTeamId: () => {},
   selectedPlan: [],
   setSelectedPlan: () => {},
-  stepperIndex: undefined,
+  stepperIndex: null,
   setStepperIndex: () => {},
 }
 
@@ -109,7 +109,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [billingPortalUrl, setBillingPortalUrl] = useState<string | undefined>()
   const [teamId, storeTeamId] = useState<any>()
   const [selectedPlan, setSelectedPlan] = useState<any>([])
-  const [stepperIndex, setStepperIndex] = useState<any>()
+  const [stepperIndex, setStepperIndex] = useState<number | undefined | null>()
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
