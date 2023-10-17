@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {useLayout} from '../../../../_metronic/layout/core'
 import {Link} from 'react-router-dom'
-import {PageLink} from '../core/_heading'
+import {PageLink} from '../core/models/_heading'
 
 const PageHeading = ({
   title,
