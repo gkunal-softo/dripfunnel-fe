@@ -420,3 +420,25 @@
 .spinner {
   min-height: 100vh;
 }
+
+// campaign dropdown
+
+.campaign-dropdown {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden;
+  position: absolute;
+  top: 40%;
+  right: 2%;
+  width: 100px;
+  z-index: 1;
+}
+
+.leadList-dropdown {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden;
+  position: absolute;
+  top: 45%;
+  right: 3%;
+  width: 100px;
+  z-index: 1;
+}

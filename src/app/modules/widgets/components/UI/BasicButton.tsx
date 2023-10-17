@@ -1,5 +1,5 @@
 import {useIntl} from 'react-intl'
-
+import {useState} from 'react'
 export const BasicButton = ({
   buttonText,
   height,
@@ -8,6 +8,7 @@ export const BasicButton = ({
   onClick,
   disabled,
   color,
+  hoverColor,
   border,
   textColor,
   minWidth,
@@ -27,6 +28,7 @@ export const BasicButton = ({
   onClick?: () => void
   disabled?: boolean
   color?: string
+  hoverColor?: string
   border?: string
   textColor?: string
   minWidth?: number
@@ -40,25 +42,30 @@ export const BasicButton = ({
   btnColor?: string
 }) => {
   const {formatMessage} = useIntl()
+  const [isHovered, setIsHovered] = useState(false)
   return (
     <button
       id={id ? id : ''}
       type='button'
       className={`h-${height} ${loading ? 'opacity-50' : ''}  ${hidden ? 'd-none' : ''}
       ${investorCard ? '' : `min-w-${minWidth ? `${minWidth}px` : '150px'} `}
-      btn custom-button-property ${btnColor} ${customClass} w-${width} ${darkTheme && 'basicDark'}`}
+      btn d-flex align-items-center custom-button-property ${btnColor} ${customClass} w-${width} ${
+        darkTheme && 'basicDark'
+      }`}
       style={{
-        backgroundColor: color,
+        backgroundColor: isHovered ? hoverColor || color : color,
         border,
         padding,
         height: height,
       }}
       onClick={onClick}
       disabled={loading || disabled}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
       {!loading && (
         <span
-          className={`indicator-label font-size-13`}
+          className={`indicator-label font-size-14`}
           style={{
             color: textColor,
           }}

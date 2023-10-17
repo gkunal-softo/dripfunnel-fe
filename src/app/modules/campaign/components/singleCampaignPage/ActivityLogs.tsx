@@ -87,6 +87,7 @@ export const ActivityLogs = () => {
                       activity={activity}
                       index={index}
                       length={allActivities?.length}
+                      isCampaign={true}
                     />
                   ))}
                 </div>

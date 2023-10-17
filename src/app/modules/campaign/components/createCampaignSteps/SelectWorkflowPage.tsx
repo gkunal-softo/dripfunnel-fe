@@ -141,7 +141,7 @@ export const SelectWorkflowPage = ({
                         !systemTemplates.length ? (
                           <NoDataPage />
                         ) : (
-                          systemTemplates.map((item: workflowAction) => (
+                          systemTemplates?.map((item: workflowAction) => (
                             <div className='col-md-5 col-xl-3 ' key={item.workflowId}>
                               <button
                                 className='btn p-0 m-0'
@@ -179,7 +179,7 @@ export const SelectWorkflowPage = ({
                     ) : !userTemplates.length ? (
                       <NoDataPage />
                     ) : (
-                      userTemplates.map((item: workflowAction) => (
+                      userTemplates?.map((item: workflowAction) => (
                         <div className='col-md-5 col-xl-3' key={item.workflowId}>
                           <button
                             className='btn p-0 m-0'
