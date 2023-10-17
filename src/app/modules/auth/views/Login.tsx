@@ -130,7 +130,7 @@ export function Login() {
           setMailValue(formik?.values?.email)
           return (
             <>
-              <Form className='form w-100 px-3' id='kt_login_signin_form'>
+              <Form className='form w-100 px-sm-3' id='kt_login_signin_form'>
                 {/* begin::Heading */}
                 <div className='text-center mb-10'>
                   <h1 className='text-black fw-bolder mb-29px'>

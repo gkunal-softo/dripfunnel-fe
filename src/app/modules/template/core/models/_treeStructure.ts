@@ -18,4 +18,5 @@ export interface singleWorkflow {
   workflowId: number
   workflowSteps: workflowSteps | null
   userId: number
+  name: string
 }

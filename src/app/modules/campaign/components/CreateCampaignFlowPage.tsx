@@ -7,18 +7,23 @@ import {SelectTimePreferences} from './createCampaignSteps/SelectTimePreferences
 import {SelectWorkflowPage} from './createCampaignSteps/SelectWorkflowPage'
 import {CampaignSettingsPage} from './createCampaignSteps/CampaignSettingsPage'
 import '../styles/_campaign.scss'
+import {useAuth} from '../../../../../src/app/modules/auth/core/Auth'
 
 export const CreateCampaignFlowPage = () => {
   const stepperRef = useRef<HTMLDivElement | null>(null)
-  const stepper = useRef<StepperComponent | null>(null)
+  const stepper = useRef<StepperComponent | null>()
   const {formatMessage} = useIntl()
+  const {stepperIndex, setStepperIndex} = useAuth()
   // useStates
   const [, setsteps] = useState<any>(stepper.current?.currentStepIndex)
   const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(false)
   const [isApiCalled, setIsApiCalled] = useState<boolean>(false)
-
   const loadStepper = () => {
     stepper.current = StepperComponent.createInsance(stepperRef.current as HTMLDivElement)
+    if (stepperIndex) {
+      stepper.current?.goto(stepperIndex)
+    }
+    setStepperIndex(null)
   }
 
   const prevStep = () => {

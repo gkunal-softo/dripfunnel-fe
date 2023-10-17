@@ -7,9 +7,6 @@ import {AudiencePageAnalytics} from './AudiencePageAnalytics'
 import TreeDiagram from '../../../template/components/TreeStructure'
 import {ActivityLogs} from './ActivityLogs'
 import {CampaignObject} from '../../core/_models'
-import {useParams} from 'react-router-dom'
-import {getCampaignDetails} from '../../core/_requests'
-import {timeZone} from '../../core/models/_timeZone'
 import {UpdateTimePreferences} from './UpdateTimePreferences'
 
 export const AnalyticsTabSection = ({

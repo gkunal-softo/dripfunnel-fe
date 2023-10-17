@@ -37,6 +37,7 @@ export type CampaignObject = {
   timezone: timezone
   campaignId: number
   totalLeadsCount: number
+  status: string
 }
 
 export type workingHour = {

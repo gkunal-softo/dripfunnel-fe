@@ -36,7 +36,6 @@ export const CampaignListTableBody = ({
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
-
   // useStates
   const [isToggled, setIsToggled] = useState<boolean>(
     status === campaignStatus.DRAFT || status === campaignStatus.INACTIVE ? false : true
