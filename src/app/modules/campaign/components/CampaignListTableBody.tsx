@@ -4,11 +4,15 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
 import {useNavigate} from 'react-router-dom'
 import {campaignStatus} from '../core/_constants'
-import {getCampaignDetails, updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
+import {
+  getCampaignDetails,
+  updateStatusActiveToInactive,
+  updateStatusInactiveToActive,
+} from '../core/_requests'
 import {toast} from 'react-toastify'
 import OutsideClickHandler from 'react-outside-click-handler'
 import {CampaignDropdown} from './CampaignDropdown'
-import { useAuth } from '../../../../../src/app/modules/auth/core/Auth'
+import {useAuth} from '../../../../../src/app/modules/auth/core/Auth'
 
 export const CampaignListTableBody = ({
   key,
@@ -37,14 +41,14 @@ export const CampaignListTableBody = ({
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
-// const{setStepperIndex,setRunSpecificFunc,runSpecificFunc}=useAuth()
+  // const{setStepperIndex,setRunSpecificFunc,runSpecificFunc}=useAuth()
   // useStates
   const [isToggled, setIsToggled] = useState<boolean>(
     status === campaignStatus.DRAFT || status === campaignStatus.INACTIVE ? false : true
   )
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
   const [campaignAllData, setCampaignAllData] = useState<any>([])
-// console.log(stepperIndex.goTo(3))
+  // console.log(stepperIndex.goTo(3))
   const updateActiveToInactive = async (campaignId: number) => {
     try {
       const {
@@ -92,42 +96,42 @@ export const CampaignListTableBody = ({
     }
   }
 
-  const getAllCampaignData = async (campaignId:number) => {
+  const getAllCampaignData = async (campaignId: number) => {
     try {
-        const {
-          data: {success, errors, data},
-        } = await getCampaignDetails(campaignId)
-        if (success) {
-          // if(data.leadLists.length!==0 && data.workingHour.length!==0&& data.workflow.length!==0){
-          //   navigate(`${campaignId}`) 
-          // }
-          // else if(data.leadLists.length===0){
-          //   setRunSpecificFunc(true)
-          //   setStepperIndex(1)
-          //   navigate(`create-flow/${campaignId}`) 
-          // }
-          // else if(data.workflow.length===0){
-          //   setRunSpecificFunc(true)
-          //   setStepperIndex(2)
-          //   navigate(`create-flow/${campaignId}`) 
-          // }
-          // else if(data.workingHour.length===0){
-          //   setRunSpecificFunc(true)
-          //   setStepperIndex(2)
-          //   navigate(`create-flow/${campaignId}`) 
-          // }
-          setCampaignAllData(data)
-        } else {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
+      const {
+        data: {success, errors, data},
+      } = await getCampaignDetails(campaignId)
+      if (success) {
+        // if(data.leadLists.length!==0 && data.workingHour.length!==0&& data.workflow.length!==0){
+        //   navigate(`${campaignId}`)
+        // }
+        // else if(data.leadLists.length===0){
+        //   setRunSpecificFunc(true)
+        //   setStepperIndex(1)
+        //   navigate(`create-flow/${campaignId}`)
+        // }
+        // else if(data.workflow.length===0){
+        //   setRunSpecificFunc(true)
+        //   setStepperIndex(2)
+        //   navigate(`create-flow/${campaignId}`)
+        // }
+        // else if(data.workingHour.length===0){
+        //   setRunSpecificFunc(true)
+        //   setStepperIndex(2)
+        //   navigate(`create-flow/${campaignId}`)
+        // }
+        setCampaignAllData(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
     } catch (error: any) {
       console.log(error)
     }
   }
-// console.log(runSpecificFunc)
-  const handleCampaignClick=()=>{
+  // console.log(runSpecificFunc)
+  const handleCampaignClick = () => {
     // getAllCampaignData(campaignId)
     navigate(`${campaignId}`)
   }
@@ -142,7 +146,7 @@ export const CampaignListTableBody = ({
           <td>
             <div
               className='d-flex justify-content-md-start cursor-pointer'
-              onClick={() =>handleCampaignClick()}
+              onClick={() => handleCampaignClick()}
             >
               <img
                 className='me-3'

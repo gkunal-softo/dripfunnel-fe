@@ -19,10 +19,12 @@ export const CreateCampaignFlowPage = () => {
   const [, setsteps] = useState<any>(stepper.current?.currentStepIndex)
   const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(false)
   const [isApiCalled, setIsApiCalled] = useState<boolean>(false)
-console.log(stepperIndex)
+  console.log(stepperIndex)
   const loadStepper = () => {
     stepper.current = StepperComponent.createInsance(stepperRef.current as HTMLDivElement)
-    if(stepperIndex){stepper.current?.goto(stepperIndex)}
+    if (stepperIndex) {
+      stepper.current?.goto(stepperIndex)
+    }
   }
   // console.log(stepper.current)
   // useEffect(() => {

@@ -9,18 +9,18 @@ import {ActivityLogs} from './ActivityLogs'
 import {CampaignObject} from '../../core/_models'
 import {useParams} from 'react-router-dom'
 import {getCampaignDetails} from '../../core/_requests'
-import { useAuth } from '../../../../../../src/app/modules/auth/core/Auth'
+import {useAuth} from '../../../../../../src/app/modules/auth/core/Auth'
 import {useNavigate} from 'react-router-dom'
 
 export const AnalyticsTabSection = () => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
-  const{setStepperIndex,setRunSpecificFunc,runSpecificFunc,stepperIndex}=useAuth()
+  const {setStepperIndex, setRunSpecificFunc, runSpecificFunc, stepperIndex} = useAuth()
   const [key, setKey] = useState(1)
   const [campaignDataList, setCampaignDataList] = useState<CampaignObject>()
   const {campaignId} = useParams()
   const [workFlowSteps, setWorkFlowSteps] = useState()
-  
+
   const getCampaignData = async () => {
     try {
       if (campaignId) {

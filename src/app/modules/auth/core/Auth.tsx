@@ -48,8 +48,8 @@ type AuthContextProps = {
   setSelectedPlan: Dispatch<SetStateAction<any>>
   stepperIndex: any
   setStepperIndex: Dispatch<SetStateAction<any>>
-  runSpecificFunc:boolean
-    setRunSpecificFunc:Dispatch<SetStateAction<boolean>>
+  runSpecificFunc: boolean
+  setRunSpecificFunc: Dispatch<SetStateAction<boolean>>
 }
 
 const initAuthContextPropsState = {
@@ -87,8 +87,8 @@ const initAuthContextPropsState = {
   setSelectedPlan: () => {},
   stepperIndex: undefined,
   setStepperIndex: () => {},
-  runSpecificFunc:false,
-  setRunSpecificFunc:()=>{}
+  runSpecificFunc: false,
+  setRunSpecificFunc: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -174,7 +174,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setSelectedPlan,
         stepperIndex,
         setStepperIndex,
-        runSpecificFunc, 
+        runSpecificFunc,
         setRunSpecificFunc,
       }}
     >
