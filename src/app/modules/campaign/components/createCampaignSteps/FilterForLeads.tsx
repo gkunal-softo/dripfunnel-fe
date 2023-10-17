@@ -35,7 +35,7 @@ export const FilterForLeads = ({
                   setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
                   isSetting && setIsClicked(true)
                 }}
-                checked={excludeTeamCampaignLead}
+                checked={excludeOtherCampaignLead}
               />{' '}
               <label>
                 {formatMessage({id: 'Same leads found in an other campaigns'})}
@@ -50,7 +50,7 @@ export const FilterForLeads = ({
                   setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
                   isSetting && setIsClicked(true)
                 }}
-                checked={excludeOtherCampaignLead}
+                checked={excludeTeamCampaignLead}
               />
               <label>
                 {formatMessage({id: 'Same leads found in campaigns of your team members'})}

@@ -38,7 +38,7 @@ export const AnalyticsTabSection = ({
         <Tab title={formatMessage({id: 'Workflow'})} className={`mr-3 mt-2`}>
           <div className='mt-4'>
             <TreeDiagram
-              workflowSteps={campaignData?.workflow.workflowSteps}
+              workflowSteps={campaignData?.workflow?.workflowSteps}
               userIdValue={campaignData?.userId}
             />
           </div>
@@ -64,6 +64,7 @@ export const AnalyticsTabSection = ({
               excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
               excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
               getCampaignData={getCampaignData}
+              totalLeadsCount={campaignData?.totalLeadsCount}
             />
           </div>
         </Tab>

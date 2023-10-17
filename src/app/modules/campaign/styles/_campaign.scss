@@ -12,6 +12,7 @@
 
 .create-campaign-btn {
   background-color: #ff8f55;
+
   &:hover {
     background-color: var(--orange-color) !important;
   }
@@ -201,9 +202,14 @@
   color: white;
   width: 148px;
   height: 40px;
+
   &:hover {
     background-color: #0173e1 !important;
   }
+}
+
+.leadList-name {
+  color: #a1a5b7;
 }
 
 //Add account

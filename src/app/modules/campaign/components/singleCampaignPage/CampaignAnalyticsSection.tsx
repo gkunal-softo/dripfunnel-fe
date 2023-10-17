@@ -66,6 +66,7 @@ export const CampaignAnalyticsSection = () => {
                 acceptanceRate='0'
                 replyRate='0'
                 createdAtDate='Sep 26, 2023'
+                getCampaignData={getCampaignData}
               />
               <AnalyticsDataCards />
             </table>

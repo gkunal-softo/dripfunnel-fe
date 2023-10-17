@@ -40,7 +40,11 @@ export const AddLeadsModal = ({
     <>
       <Modal
         show={openLeadsModal}
-        onHide={() => setOpenLeadsModal(false)}
+        onHide={() => {
+          setOpenLeadsModal(false)
+          setName('')
+          setLinkedInURL('')
+        }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
       >
@@ -93,6 +97,8 @@ export const AddLeadsModal = ({
             padding='12px 16px'
             onClick={() => {
               setOpenLeadsModal(false)
+              setLinkedInURL('')
+              setName('')
             }}
             buttonText='Cancel'
             minWidth={56}
