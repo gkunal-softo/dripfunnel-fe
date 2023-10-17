@@ -5,7 +5,7 @@ import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmati
 import {deleteCampaign, deleteLeadList} from '../core/_requests'
 import '../styles/_campaign.scss'
 import {campaignStatus} from '../core/_constants'
-;``
+
 export const CampaignDropdown = ({
   isOpenCampaignOptions,
   campaignId,
@@ -25,7 +25,7 @@ export const CampaignDropdown = ({
   textMessage: string
   headingMessage: string
   leadListCount?: number
-  key?: any
+  key?: number
 }) => {
   const {formatMessage} = useIntl()
   const [openDeleteCampaignModal, setOpenDeleteCampaignModal] = useState<boolean>(false)
