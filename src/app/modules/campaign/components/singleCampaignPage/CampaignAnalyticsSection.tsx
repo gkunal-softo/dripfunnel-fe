@@ -43,7 +43,7 @@ export const CampaignAnalyticsSection = () => {
       console.log(error)
     }
   }
-  console.log(campaignData)
+
   useEffect(() => {
     getCampaignData()
   }, [])
