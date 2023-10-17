@@ -2,7 +2,7 @@ import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
-import {campaignObject} from '../../core/_models'
+import {CampaignObject, campaignObject} from '../../core/_models'
 
 export const AnalyticsRow = ({
   key,
@@ -15,7 +15,7 @@ export const AnalyticsRow = ({
   createdAtDate,
 }: {
   key: string
-  data: campaignObject | undefined
+  data: CampaignObject | undefined
   progressPercent: string
   listOfLeads: string
   allLeads: string

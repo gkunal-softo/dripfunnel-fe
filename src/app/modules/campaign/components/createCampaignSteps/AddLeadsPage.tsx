@@ -121,11 +121,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                 </button>
               </div>
             ) : (
-              <>
-                {leadlist.map((lead: any) => (
-                  <h1>{lead.name}</h1>
-                ))}
-              </>
+              <>{leadlist?.map((lead: any) => <h1>{lead.name}</h1>)}</>
             )}
             <div className='d-flex flex-stack pt-10'>
               <div className='d-flex gap-6 justify-content-end w-100'>

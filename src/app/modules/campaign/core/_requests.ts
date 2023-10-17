@@ -153,3 +153,50 @@ export const deleteCampaign = (campaignId: number) => {
     },
   })
 }
+
+export const deleteLeadList = (campaignId: number, leadListId: number) => {
+  return axios.delete(`${DELETE_CAMPAIGN}/${campaignId}/delete-leadlist/${leadListId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateCampaignDetails = (
+  campaignId: number,
+  excludeTeamCampaignLead?: boolean | undefined,
+  excludeOtherCampaignLead?: boolean | undefined,
+  name?: string | undefined
+) => {
+  const payload = {
+    excludeTeamCampaignLead: excludeTeamCampaignLead,
+    excludeOtherCampaignLead: excludeOtherCampaignLead,
+    name: name,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/update/${campaignId}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateWorkingHours = (
+  startTime: string,
+  endTime: string,
+  includeWeekEnds: boolean,
+  timezoneId: number | undefined,
+  workingHourId: number
+) => {
+  const payload = {
+    startTime: parseInt(startTime),
+    endTime: parseInt(endTime),
+    includeWeekEnds: includeWeekEnds,
+    timezoneId: timezoneId,
+    workingHourId: workingHourId,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/update-workinghour/${workingHourId}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
