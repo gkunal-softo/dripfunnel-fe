@@ -3,13 +3,17 @@ import '../../styles/_campaign.scss'
 import {AnalyticsRow} from './AnalyticsRow'
 import {AnalyticsDataCards} from './AnalyticsDataCards'
 import {AnalyticsTabSection} from './AnalyticsTabSection'
-import {getCampaign, getCampaignDetails} from '../../core/_requests'
+import {getCampaignDetails} from '../../core/_requests'
 import {useParams} from 'react-router'
-import {CampaignObject, campaignObject} from '../../core/_models'
+import {CampaignObject} from '../../core/_models'
 import {Spinner} from '../../../widgets/components/General/Spinner'
+import {useNavigate} from 'react-router-dom'
+import {useAuth} from '../../../../../../src/app/modules/auth/core/Auth'
 
 export const CampaignAnalyticsSection = () => {
   const [campaignData, setCampaignData] = useState<CampaignObject>()
+  const navigate = useNavigate()
+  const {setStepperIndex} = useAuth()
   const {campaignId} = useParams()
   const [loader, setLoader] = useState<boolean>(false)
 
@@ -21,6 +25,16 @@ export const CampaignAnalyticsSection = () => {
           data: {success, errors, data},
         } = await getCampaignDetails(campaignValue)
         if (success) {
+          if (data.leadLists.length === 0) {
+            setStepperIndex(1)
+            navigate(`/campaigns/create-flow/${campaignValue}`)
+          } else if (data.workflow.length === 0) {
+            setStepperIndex(2)
+            navigate(`/campaigns/create-flow/${campaignValue}`)
+          } else if (data.workingHour === null) {
+            setStepperIndex(3)
+            navigate(`/campaigns/create-flow/${campaignValue}`)
+          }
           setCampaignData(data)
         }
       }
