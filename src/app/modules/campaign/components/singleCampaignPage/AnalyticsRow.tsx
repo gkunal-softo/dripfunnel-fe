@@ -48,7 +48,6 @@ export const AnalyticsRow = ({
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignData()
-        // setIsToggled(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
