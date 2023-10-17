@@ -37,9 +37,7 @@ export const CampaignListTableBody = ({
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
   // useStates
-  const [isToggled, setIsToggled] = useState<boolean>(
-    status === campaignStatus.DRAFT || status === campaignStatus.INACTIVE ? false : true
-  )
+
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
 
   const updateActiveToInactive = async (campaignId: number) => {
@@ -50,7 +48,6 @@ export const CampaignListTableBody = ({
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignsList()
-        setIsToggled(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -69,7 +66,6 @@ export const CampaignListTableBody = ({
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignsList()
-        setIsToggled(true)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -79,12 +75,10 @@ export const CampaignListTableBody = ({
       console.log(err)
     }
   }
-  const toggle = (status: string) => {
-    if (status === campaignStatus.DRAFT) {
-      setIsToggled(false)
-    } else if (status === campaignStatus.INACTIVE) {
+  const toggle = () => {
+    if (status === campaignStatus.INACTIVE) {
       updateInactiveToActive(campaignId)
-    } else {
+    } else if (status === campaignStatus.ACTIVE) {
       updateActiveToInactive(campaignId)
     }
   }
@@ -157,7 +151,11 @@ export const CampaignListTableBody = ({
           <td>
             <div className='d-flex justify-content-md-start'>
               <p className='me-5 mt-n2 fw-bold active-text'>
-                {isToggled ? 'Active' : 'Not active'}
+                {status === campaignStatus.ACTIVE
+                  ? 'Active'
+                  : status === campaignStatus.INACTIVE
+                  ? 'Inactive'
+                  : 'Draft'}
               </p>
               <OutsideClickHandler onOutsideClick={() => setIsOpenCampaignOptions(false)}>
                 <div
@@ -189,8 +187,10 @@ export const CampaignListTableBody = ({
               </OutsideClickHandler>
             </div>
             <div
-              className={`toggle-button ${isToggled ? 'active' : 'not-active'} mt-n2`}
-              onClick={() => toggle(status)}
+              className={`toggle-button ${
+                status === campaignStatus.ACTIVE ? 'active' : 'not-active'
+              } mt-n2`}
+              onClick={() => toggle()}
             >
               <div className='slider'></div>
             </div>
