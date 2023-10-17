@@ -37,6 +37,7 @@ export type CampaignObject = {
   excludeTeamCampaignLead: boolean
   timezone: timezone
   campaignId: number
+  status: string
 }
 
 export type workingHour = {
