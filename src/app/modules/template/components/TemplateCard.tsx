@@ -70,14 +70,13 @@ export function TemplateCard({
   const [formattedStatus, setFormattedStatus] = useState('')
   useEffect(() => {
     if (status) {
-      // Convert the status to lowercase and capitalize the first letter
       const formattedStatus = status.charAt(0).toUpperCase() + status.slice(1).toLowerCase()
       setFormattedStatus(formattedStatus)
     }
   }, [status])
   return (
     <>
-      <div className='col-l-4 col-md-6 col-xl-3'>
+      <div className='col-xxl-2 col-xl-3 col-lg-4 col-md-6'>
         <div className='Template-Card-Wrapper mt-5'>
           <div className='card'>
             {userId && teamId && (
@@ -96,14 +95,20 @@ export function TemplateCard({
                   className='delete-icon cursor-pointer'
                   src={toAbsoluteUrl('/media/icons/investor-updates/deleteRed.svg')}
                   alt='delete'
-                  height='20px'
-                  width='20px'
+                  height='18px'
+                  width='18px'
                 />
               )}
             </div>
-            <img src={thumbnailImg} className='img-fluid' alt='Card' />
+            <div className='d-flex justify-content-center align-items-center p-6'>
+              <img
+                src={thumbnailImg}
+                className={`img-fluid ${userId && teamId ? 'pt-6' : ''}`}
+                alt='Card'
+              />
+            </div>
             <div className='template-card-body'>
-              <div className='py-5 d-flex flex-column'>
+              <div className='pb-5 d-flex flex-column'>
                 <h5 className='card-title px-2 m-0 font-size-16'>{btnText}</h5>
                 <div className='font-size-12 px-2'>
                   {formatMessage({id: 'Save on :'})}
