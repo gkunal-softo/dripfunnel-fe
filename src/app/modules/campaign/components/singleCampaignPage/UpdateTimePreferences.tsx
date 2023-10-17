@@ -34,7 +34,7 @@ export const UpdateTimePreferences = ({
         +timezoneId!
       )
       if (success) {
-        toast.success(formatMessage({id: 'Time preferences updated successf'}))
+        toast.success(formatMessage({id: 'Time preferences updated successfully'}))
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
