@@ -22,8 +22,6 @@ export const AnalyticsTabSection = ({
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
 
-  console.log(campaignData, ' campaign data')
-
   return (
     <>
       <Tabs
