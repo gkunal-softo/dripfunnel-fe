@@ -8,30 +8,23 @@ import {SelectWorkflowPage} from './createCampaignSteps/SelectWorkflowPage'
 import {CampaignSettingsPage} from './createCampaignSteps/CampaignSettingsPage'
 import '../styles/_campaign.scss'
 import {useAuth} from '../../../../../src/app/modules/auth/core/Auth'
-import {toast} from 'react-toastify'
 
 export const CreateCampaignFlowPage = () => {
   const stepperRef = useRef<HTMLDivElement | null>(null)
   const stepper = useRef<StepperComponent | null>()
   const {formatMessage} = useIntl()
-  const {stepperIndex, runSpecificFunc} = useAuth()
+  const {stepperIndex, setStepperIndex} = useAuth()
   // useStates
   const [, setsteps] = useState<any>(stepper.current?.currentStepIndex)
   const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(false)
   const [isApiCalled, setIsApiCalled] = useState<boolean>(false)
-  console.log(stepperIndex)
   const loadStepper = () => {
     stepper.current = StepperComponent.createInsance(stepperRef.current as HTMLDivElement)
     if (stepperIndex) {
       stepper.current?.goto(stepperIndex)
     }
+    setStepperIndex(null)
   }
-  // console.log(stepper.current)
-  // useEffect(() => {
-  //   if (stepperIndex) {
-  //     stepper.current?.goto(stepperIndex)
-  //   }
-  // }, [stepperIndex])
 
   const prevStep = () => {
     if (!stepper.current) {

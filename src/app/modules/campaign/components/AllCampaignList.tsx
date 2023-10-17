@@ -4,15 +4,14 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
-import {getAllCampaigns, createCampaigns, getCampaignDetails} from '../core/_requests'
+import {getAllCampaigns, createCampaigns} from '../core/_requests'
 import {toast} from 'react-toastify'
-import {useNavigate, useParams} from 'react-router-dom'
+import {useNavigate} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
-  const {campaignId} = useParams()
   const [getCampaignsLoader, setGetCampaignsLoader] = useState<boolean>(true)
   const [campaignsData, setCampaignsData] = useState<campaignObject[]>([])
   const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)

@@ -7,11 +7,6 @@ import {AudiencePageAnalytics} from './AudiencePageAnalytics'
 import TreeDiagram from '../../../template/components/TreeStructure'
 import {ActivityLogs} from './ActivityLogs'
 import {CampaignObject} from '../../core/_models'
-import {useParams} from 'react-router-dom'
-import {getCampaignDetails} from '../../core/_requests'
-import {useAuth} from '../../../../../../src/app/modules/auth/core/Auth'
-import {useNavigate} from 'react-router-dom'
-import {timeZone} from '../../core/models/_timeZone'
 import {UpdateTimePreferences} from './UpdateTimePreferences'
 
 export const AnalyticsTabSection = ({
@@ -22,11 +17,7 @@ export const AnalyticsTabSection = ({
   getCampaignData: () => Promise<void>
 }) => {
   const {formatMessage} = useIntl()
-  const navigate = useNavigate()
-  const {setStepperIndex, setRunSpecificFunc, runSpecificFunc, stepperIndex} = useAuth()
   const [key, setKey] = useState(1)
-
-  console.log(stepperIndex)
 
   return (
     <>
