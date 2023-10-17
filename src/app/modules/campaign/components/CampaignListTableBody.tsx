@@ -78,7 +78,7 @@ export const CampaignListTableBody = ({
   const toggle = () => {
     if (status === campaignStatus.INACTIVE) {
       updateInactiveToActive(campaignId)
-    } else {
+    } else if (status === campaignStatus.ACTIVE) {
       updateActiveToInactive(campaignId)
     }
   }
