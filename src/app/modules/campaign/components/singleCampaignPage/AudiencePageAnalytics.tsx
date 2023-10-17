@@ -90,6 +90,8 @@ export const AudiencePageAnalytics = ({
           getListOfList()
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
+          setName('')
+          setLinkedInURL('')
         } else {
           setleadListLoader(false)
           errors.forEach((error: string) => {

@@ -162,7 +162,7 @@ export function Registration() {
           }
           return (
             <Form
-              className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework px-3 pe-0'
+              className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework px-3 pe-0 ps-0'
               id='kt_login_signup_form'
             >
               <div className='text-center mb-10'>
