@@ -420,3 +420,8 @@
 .spinner {
   min-height: 100vh;
 }
+
+.disabled-button {
+  background-color: #ff8f55 !important;
+  opacity: 0.2 !important;
+}
