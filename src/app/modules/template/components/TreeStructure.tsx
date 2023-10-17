@@ -287,7 +287,7 @@ const TreeDiagram = ({
   workflowSteps,
   userIdValue,
 }: {
-  workflowSteps?: workflowSteps
+  workflowSteps?: workflowSteps | undefined
   userIdValue?: number
 }) => {
   // useStates
