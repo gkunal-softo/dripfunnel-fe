@@ -37,7 +37,7 @@ export const AnalyticsRow = ({
   const toggle = () => {
     setIsToggled(!isToggled)
   }
-  console.log(data)
+
   const handleDeleteCampaignInside = async () => {
     if (data?.status === campaignStatus.ACTIVE) {
       toast.error(formatMessage({id: 'Active campaign cannot be deleted'}))
