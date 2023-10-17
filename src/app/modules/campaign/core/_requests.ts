@@ -181,15 +181,15 @@ export const updateCampaignDetails = (
 }
 
 export const updateWorkingHours = (
-  startTime: string,
-  endTime: string,
-  includeWeekEnds: boolean,
-  timezoneId: number | undefined,
-  workingHourId: number
+  workingHourId: number,
+  startTime: number,
+  endTime: number,
+  includeWeekEnds: boolean | undefined,
+  timezoneId: number
 ) => {
   const payload = {
-    startTime: parseInt(startTime),
-    endTime: parseInt(endTime),
+    startTime: startTime,
+    endTime: endTime,
     includeWeekEnds: includeWeekEnds,
     timezoneId: timezoneId,
     workingHourId: workingHourId,

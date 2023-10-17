@@ -48,7 +48,7 @@ export const AddNewWorkflowModal = ({
         aria-labelledby='contained-modal-title-vcenter'
         centered
       >
-        <Modal.Header closeButton>
+        <Modal.Header closeButton className='border-bottom-0'>
           <div className='font-size-16 fw-bold'>
             {formatMessage({id: 'Create new custom template'})}
           </div>
@@ -63,7 +63,7 @@ export const AddNewWorkflowModal = ({
         >
           {(formik) => (
             <Form>
-              <Modal.Body>
+              <Modal.Body className='pt-0 pb-0'>
                 <TextInput
                   fieldType={'text'}
                   fieldName={'workflowName'}
@@ -74,7 +74,7 @@ export const AddNewWorkflowModal = ({
                   isTooltipNotRequired={true}
                 />
               </Modal.Body>
-              <Modal.Footer>
+              <Modal.Footer className='pt-0 border-top-0'>
                 <BasicButton
                   height='48px'
                   border='1px solid var(--orange-color)'

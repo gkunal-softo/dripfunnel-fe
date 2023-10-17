@@ -3,6 +3,7 @@ import clsx from 'clsx'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {useLayout} from '../../../../_metronic/layout/core'
 import {Link} from 'react-router-dom'
+import {useIntl} from 'react-intl'
 import {PageLink} from '../core/models/_heading'
 
 const PageHeading = ({
@@ -11,20 +12,23 @@ const PageHeading = ({
   tooltipText,
   breadcrumbs,
   breadcrumbTitle,
+  workflowName,
 }: {
   title: string
   description: string
-  tooltipText: string
+  tooltipText?: string
   breadcrumbs: Array<PageLink>
-  breadcrumbTitle: string
+  breadcrumbTitle?: string
+  workflowName?: string
 }) => {
   const [pageBreadcrumbs, setPageBreadcrumbs] = useState<Array<PageLink>>([])
   useEffect(() => {
     setPageBreadcrumbs(breadcrumbs)
   }, [breadcrumbs])
+  const {formatMessage} = useIntl()
+
   return (
     <div>
-      {/* begin::Title */}
       {title && (
         <div className='font-size-20 fw-bold pt-2'>
           {title}
@@ -32,6 +36,13 @@ const PageHeading = ({
             <span>
               <ToolTipUI tooltipText={tooltipText} />
             </span>
+          ) : (
+            ''
+          )}
+          {workflowName ? (
+            <>
+              {formatMessage({id: ':'})}&nbsp;<span className='blue-color'>{workflowName}</span>
+            </>
           ) : (
             ''
           )}

@@ -111,7 +111,7 @@ export function Template() {
       </div>
       <Tabs
         activeTab={1}
-        className='font-size-14 mt-7 ms-2'
+        className='font-size-14 mt-7 px-2'
         ulClassName='text-black dark-border setting-tabs'
         activityClassName='active-primary'
         onClick={(event, tab) => {
@@ -127,11 +127,11 @@ export function Template() {
           <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3`} key={key}>
             <div>
               <div className='gap-3'>
-                <div className='row g-6 g-xl-9 p-5'>
+                <div className='row g-6 p-3'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
-                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
+                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
                       lastEditedDate={cardData?.updatedAt}
                       creationDate={cardData?.createdAt}
                       workflowId={cardData?.workflowId}
@@ -153,11 +153,11 @@ export function Template() {
             {workflowUserData.length !== 0 ? (
               <>
                 <div className='gap-3'>
-                  <div className='row g-6 g-xl-9 p-5'>
+                  <div className='row g-6 p-3'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}
-                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
+                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
                         lastEditedDate={cardData?.updatedAt}
                         creationDate={cardData?.createdAt}
                         workflowId={cardData?.workflowId}
