@@ -87,17 +87,6 @@ export function Template() {
     <div className='card m-3 p-4'>
       <div className='title d-flex justify-content-between ps-2'>
         <div className='card'>
-          {/* <PageTitle
-            breadcrumbs={profileBreadCrumbs}
-            description={formatMessage({id: 'Workflow'})}
-            definition={formatMessage({
-              id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
-            })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW'})}
-            isCard={true}
-          >
-            {formatMessage({id: 'Workflow'})}
-          </PageTitle> */}
           <PageHeading
             title={formatMessage({id: 'Workflow'})}
             description={formatMessage({
@@ -120,14 +109,6 @@ export function Template() {
           />
         </div>
       </div>
-      {/* <div className='d-flex justify-content-between'>
-            <button
-              onClick={() => setOpenCreateWorkflowModal(true)}
-              className='mt-5 border border-primary btn btn-primary height-36 d-flex align-items-center font-size-13'
-            >
-              {formatMessage({id: 'Add Workflow'})}
-            </button>
-          </div> */}
       <Tabs
         activeTab={1}
         className='font-size-14 mt-7 ms-2'

@@ -50,7 +50,7 @@ export const AddNewWorkflowModal = ({
       >
         <Modal.Header closeButton>
           <div className='font-size-16 fw-bold'>
-            {formatMessage({id: 'Add new workflow for User template'})}
+            {formatMessage({id: 'Create new custom template'})}
           </div>
         </Modal.Header>
         <Formik

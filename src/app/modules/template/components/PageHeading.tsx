@@ -3,12 +3,8 @@ import clsx from 'clsx'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {useLayout} from '../../../../_metronic/layout/core'
 import {Link} from 'react-router-dom'
-export interface PageLink {
-  title: string
-  path: string
-  isActive: boolean
-  isSeparator?: boolean
-}
+import {PageLink} from '../core/_heading'
+
 const PageHeading = ({
   title,
   description,
@@ -25,7 +21,6 @@ const PageHeading = ({
   const [pageBreadcrumbs, setPageBreadcrumbs] = useState<Array<PageLink>>([])
   useEffect(() => {
     setPageBreadcrumbs(breadcrumbs)
-    console.log(pageBreadcrumbs)
   }, [breadcrumbs])
   return (
     <div>

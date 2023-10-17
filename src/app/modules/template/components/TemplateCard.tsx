@@ -90,10 +90,6 @@ export function TemplateCard({
                 </span>
               </p>
             )}
-            {/* <p className='img-title text-light p-2 rounded' style={{backgroundColor: '#ff8f55'}}>
-              {userId && fullName}
-              {!userId && formatMessage({id: 'DripFunnel'})}
-            </p> */}
             <div onClick={() => setOpenDeleteModal(true)}>
               {userId && teamId && (
                 <img
