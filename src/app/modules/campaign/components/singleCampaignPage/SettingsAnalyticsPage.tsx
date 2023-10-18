@@ -27,6 +27,8 @@ export const SettingsAnalyticsPage = ({
   const [isClicked, setIsClicked] = useState<boolean>(false)
   const [name, setName] = useState<string>()
 
+  console.log(excludeTeamCampaignLeadValue, ' ttttt ', excludeOtherCampaignLeadValue, ' ooooo ')
+
   useEffect(() => {
     if (excludeTeamCampaignLeadValue) {
       setExcludeTeamCampaignLead(excludeTeamCampaignLeadValue)
