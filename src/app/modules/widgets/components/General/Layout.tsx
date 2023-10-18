@@ -77,7 +77,7 @@ export const Layout = () => {
             <div className='d-flex flex-column flex-lg-row-fluid w-lg-50 w-100 p-5 align-items-center justify-content-center'>
               <div className='founder-create-logo'>
                 <img
-                  src={toAbsoluteUrl('/media/logos/dripfunnelLogo.svg')}
+                  src={toAbsoluteUrl('/media/logos/DripFunnelLogo.svg')}
                   alt='Logo'
                   style={{height: '32px'}}
                 />
