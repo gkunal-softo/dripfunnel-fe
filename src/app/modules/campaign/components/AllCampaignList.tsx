@@ -8,6 +8,7 @@ import {getAllCampaigns, createCampaigns} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
+import {useAuth} from '../../auth'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -18,6 +19,7 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+  const {selected} = useAuth()
 
   const getCampaignsList = async () => {
     try {
@@ -77,8 +79,11 @@ export const AllCampaignList = () => {
         </div>
         <div>
           <button
-            className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
+            className={`campaign-btn btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn ${
+              selected === 'Starter' && campaignsData.length > 3 ? 'disabled-button' : ''
+            }`}
             onClick={() => setOpenCampaignModal(true)}
+            disabled={selected === 'Starter' && campaignsData.length > 3}
           >
             {formatMessage({id: 'New campaign'})}
           </button>

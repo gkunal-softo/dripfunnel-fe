@@ -18,6 +18,7 @@ export function Billing({
   const {formatMessage} = useIntl()
   const [accessLoading, setAccessLoading] = useState(false)
   const {setShowBillingModal, setBillingPortalUrl, setShowBillingAccessModal} = useAuth()
+  const {selectedPlan} = useAuth()
 
   const onSubmitAccess = async () => {
     try {

@@ -67,7 +67,7 @@ const initAuthContextPropsState = {
   setShowBillingModal: () => {},
   currentState: 'Monthly',
   setCurrentState: () => {},
-  selected: 'Basic',
+  selected: 'Professional',
   setSelected: () => {},
   currencyBill: 'USD',
   setCurrencyBill: () => {},

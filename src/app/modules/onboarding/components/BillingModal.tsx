@@ -375,6 +375,7 @@ export const BillingModal = ({
               onClick={() => {
                 if (location.pathname.includes('/settings')) {
                   onUpgradePlan()
+                  setPropeties()
                 } else {
                   setPropeties()
                   setShowBillingModal(false)
