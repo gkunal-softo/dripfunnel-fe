@@ -122,6 +122,20 @@
   background-color: gray;
 }
 
+.time-node {
+  font-weight: bold;
+  border: 1px solid blue;
+  padding: 5px;
+  width: 92px;
+  align-items: center;
+  text-align: center;
+  margin: 3rem 2.5rem 0 2.5rem;
+  border-radius: 4px;
+  background-color: white;
+  height: 40px;
+  color: blue;
+}
+
 .node-children {
   display: flex;
   justify-content: space-between;

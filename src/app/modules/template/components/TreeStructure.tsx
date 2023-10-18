@@ -13,6 +13,7 @@ import {workflowAction} from '../core/models/_actionsDropdown'
 import {usePopper} from 'react-popper'
 import {workflowBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from './PageHeading'
+import {actionType} from '../core/_contants'
 
 const TreeStructure = ({
   node,
@@ -125,13 +126,15 @@ const TreeStructure = ({
         <div className='node-container'>
           <div
             className={`${
-              node?.workflowAction?.isEnd
+              node?.workflowAction?.type === actionType.END
                 ? isBinary
                   ? 'end-node-value'
                   : 'end-node-value-margin'
-                : isBinary
-                ? 'node-value'
-                : 'node-value-margin'
+                : node?.workflowAction?.type === actionType.ACTION
+                ? isBinary
+                  ? 'node-value'
+                  : 'node-value-margin'
+                : 'time-node'
             } d-flex justify-content-between`}
           >
             <img
@@ -163,14 +166,16 @@ const TreeStructure = ({
               </OutsideClickHandler>
             </div>
           </div>
-          {node?.workflowAction?.isEnd ? null : <div className='vertical-line'></div>}
+          {node?.workflowAction?.type === actionType.END ? null : (
+            <div className='vertical-line'></div>
+          )}
         </div>
         {node?.workflowAction?.isBinary ? (
-          node?.workflowAction?.isEnd ? null : (
+          node?.workflowAction?.type === actionType.END ? null : (
             <div className='horizontal-line'></div>
           )
         ) : null}
-        {!node?.workflowAction?.isEnd &&
+        {node?.workflowAction?.type !== actionType.END &&
           (node?.workflowAction?.isBinary ? (
             <>
               <div className='node-children'>
@@ -363,8 +368,10 @@ const TreeDiagram = ({
       } = await getWorkflowActions()
 
       if (success) {
-        setDropdownOptionsList(data.filter((obj: {isEnd: boolean}) => !obj.isEnd))
-        setEndSequenceAction(data.find((item: {isEnd: boolean}) => item.isEnd))
+        setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type !== actionType.END))
+        // setEndSequenceAction(data.find((item: {type: string}) => item.type===actionType.END))
+        const endAction = data.find((item: {type: string}) => item.type === actionType.END)!
+        setEndSequenceAction(endAction)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -378,7 +385,7 @@ const TreeDiagram = ({
   useEffect(() => {
     getAllWorkflowActions()
   }, [])
-
+  console.log(singleWorkflowData)
   return (
     <>
       {singleWorkflowData?.workflowSteps ? (
