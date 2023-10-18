@@ -5,6 +5,7 @@ import {FilterForLeads} from '../createCampaignSteps/FilterForLeads'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {useNavigate, useParams} from 'react-router'
 import {updateCampaign, updateCampaignDetails} from '../../core/_requests'
+import {toast} from 'react-toastify'
 
 export const SettingsAnalyticsPage = ({
   campaignName,
@@ -25,7 +26,6 @@ export const SettingsAnalyticsPage = ({
   const [excludeOtherCampaignLead, setExcludeOtherCampaignLead] = useState<boolean | undefined>()
   const [isClicked, setIsClicked] = useState<boolean>(false)
   const [name, setName] = useState<string>()
-  const navigate = useNavigate()
 
   useEffect(() => {
     if (excludeTeamCampaignLeadValue) {
@@ -50,7 +50,11 @@ export const SettingsAnalyticsPage = ({
         )
         if (success) {
           getCampaignData()
-          navigate('/campaigns')
+          toast.success(formatMessage({id: 'Campaign details updated successfully'}))
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       }
     } catch (error: any) {
