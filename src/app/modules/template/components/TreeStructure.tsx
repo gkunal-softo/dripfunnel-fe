@@ -270,16 +270,7 @@ const BinaryTree = ({
   const {formatMessage} = useIntl()
   const [zoomLevel, setZoomLevel] = useState(1)
   const handle = useFullScreenHandle()
-  const handleZoomIn = () => {
-    setZoomLevel(zoomLevel + 0.1)
-  }
 
-  const handleZoomOut = () => {
-    setZoomLevel(zoomLevel - 0.1)
-  }
-  const handleResetSize = () => {
-    setZoomLevel(1)
-  }
   const handleToggleFullScreen = () => {
     if (handle.active) {
       handle.exit()
@@ -355,17 +346,26 @@ const BinaryTree = ({
           <div className='zoom text-center'>
             <button
               className='btn border border-primary zoom-in blue-color'
-              onClick={handleZoomIn}
+              onClick={() => {
+                setZoomLevel(zoomLevel + 0.1)
+              }}
               disabled={zoomLevel >= 2}
             >
               &#43;
             </button>
-            <div className='blue-color py-2 cursor-pointer' onClick={handleResetSize}>
+            <div
+              className='blue-color py-2 cursor-pointer'
+              onClick={() => {
+                setZoomLevel(1)
+              }}
+            >
               {formatMessage({id: 'Reset position'})}
             </div>
             <button
               className='btn border border-primary zoom-out blue-color'
-              onClick={handleZoomOut}
+              onClick={() => {
+                setZoomLevel(zoomLevel - 0.1)
+              }}
               disabled={zoomLevel <= 0.5}
             >
               &minus;
@@ -379,8 +379,8 @@ const BinaryTree = ({
               width='24px'
             />
           </div>
-          <div style={{transform: `scale(${zoomLevel})`}}>
-            <animated.div className='binary-tree' ref={ref} style={style}>
+          <animated.div ref={ref} style={style}>
+            <div className='binary-tree' style={{transform: `scale(${zoomLevel})`}}>
               <TreeStructure
                 node={tree}
                 workflowId={workflowId}
@@ -398,8 +398,8 @@ const BinaryTree = ({
                 setOpenAddBtnBool={setOpenAddBtnBool}
                 bothChildNull={!tree.positiveStep && !tree.positiveStep}
               />
-            </animated.div>
-          </div>
+            </div>
+          </animated.div>
         </div>
       </FullScreen>
     </div>
@@ -501,16 +501,6 @@ const TreeDiagram = ({
   }, [])
   const [zoomLevel, setZoomLevel] = useState(1)
   const handle = useFullScreenHandle()
-  const handleZoomIn = () => {
-    setZoomLevel(zoomLevel + 0.1)
-  }
-
-  const handleZoomOut = () => {
-    setZoomLevel(zoomLevel - 0.1)
-  }
-  const handleResetSize = () => {
-    setZoomLevel(1)
-  }
   const handleToggleFullScreen = () => {
     if (handle.active) {
       handle.exit()
@@ -568,17 +558,26 @@ const TreeDiagram = ({
               <div className='zoom text-center'>
                 <button
                   className='btn border border-primary zoom-in py-1 px-3 blue-color'
-                  onClick={handleZoomIn}
+                  onClick={() => {
+                    setZoomLevel(zoomLevel + 0.1)
+                  }}
                   disabled={zoomLevel >= 1.5}
                 >
                   &#43;
                 </button>
-                <div className='blue-color py-2 cursor-pointer' onClick={handleResetSize}>
+                <div
+                  className='blue-color py-2 cursor-pointer'
+                  onClick={() => {
+                    setZoomLevel(1)
+                  }}
+                >
                   {formatMessage({id: 'Reset position'})}
                 </div>
                 <button
                   className='btn border border-primary zoom-out py-1 px-3 blue-color'
-                  onClick={handleZoomOut}
+                  onClick={() => {
+                    setZoomLevel(zoomLevel - 0.1)
+                  }}
                   disabled={zoomLevel <= 0.7}
                 >
                   &minus;
