@@ -42,6 +42,8 @@ export const CampaignListTableHead = ({
                 createdAtDate={item.createdAt}
                 status={item.status}
                 getCampaignsList={getCampaignsList}
+                leadlistCount={item.leadlistCount}
+                totalLeadsCount={item.totalLeadsCount}
               />
               <div className='mt-5'></div>
             </>
