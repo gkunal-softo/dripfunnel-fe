@@ -87,13 +87,14 @@ export const OnboardingPage = () => {
       const {
         data: {data, success, errors},
       } = await getPlans(currencyCode)
+      console.log(data, 'new-rakesh')
       if (success) {
         setApiLoading(false)
         const defaultPlan = data.filter((plan: any) => {
           if (currencyCode === 'INR') {
-            return plan.id === 'Professional-INR-Yearly'
+            return plan.id === 'prod_OprCWdusDnJ2Af'
           } else if (currencyCode === 'USD') {
-            return plan.id === 'Professional-USD-Yearly'
+            return plan.id === 'prod_OprCWdusDnJ2Af'
           }
         })
         setSelectedPlan(defaultPlan)

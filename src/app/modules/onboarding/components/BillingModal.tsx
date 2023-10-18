@@ -242,7 +242,7 @@ export const BillingModal = ({
               )}
             </div>
             <div className='row mt-5 d-flex justify-content-center' id='onboarding'>
-              {featureList.reverse().map((featureItem: any, index: number) => (
+              {featureList.map((featureItem: any, index: number) => (
                 <div key={index} className={'col-4 '}>
                   <div
                     className={`card border  ${featureItem.id === clicked ? 'selected-card' : ''}`}
