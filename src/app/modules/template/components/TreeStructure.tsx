@@ -13,6 +13,9 @@ import {workflowAction} from '../core/models/_actionsDropdown'
 import {usePopper} from 'react-popper'
 import {workflowBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from './PageHeading'
+import {FullScreen, useFullScreenHandle} from 'react-full-screen'
+import {createUseGesture, dragAction, pinchAction, wheelAction} from '@use-gesture/react'
+import {useSpring, animated} from '@react-spring/web'
 
 const TreeStructure = ({
   node,
@@ -249,6 +252,7 @@ const BinaryTree = ({
   setOpenAddActionBtn,
   openAddBtnBool,
   setOpenAddBtnBool,
+  workflowName,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -261,26 +265,143 @@ const BinaryTree = ({
   setOpenAddActionBtn: (value: number | null) => void
   openAddBtnBool: boolean | null
   setOpenAddBtnBool: (value: boolean | null) => void
+  workflowName: string | undefined
 }) => {
+  const {formatMessage} = useIntl()
+  const [zoomLevel, setZoomLevel] = useState(1)
+  const handle = useFullScreenHandle()
+  const handleZoomIn = () => {
+    setZoomLevel(zoomLevel + 0.1)
+  }
+
+  const handleZoomOut = () => {
+    setZoomLevel(zoomLevel - 0.1)
+  }
+  const handleResetSize = () => {
+    setZoomLevel(1)
+  }
+  const handleToggleFullScreen = () => {
+    if (handle.active) {
+      handle.exit()
+    } else {
+      handle.enter()
+    }
+  }
+  const useGesture = createUseGesture([dragAction, pinchAction, wheelAction])
+  useEffect(() => {
+    const handler = (e: Event) => e.preventDefault()
+    document.addEventListener('gesturestart', handler)
+    document.addEventListener('gesturechange', handler)
+    document.addEventListener('gestureend', handler)
+    return () => {
+      document.removeEventListener('gesturestart', handler)
+      document.removeEventListener('gesturechange', handler)
+      document.removeEventListener('gestureend', handler)
+    }
+  }, [])
+  const [style, api] = useSpring(() => ({
+    x: 0,
+    y: 0,
+    scale: 1,
+    rotateZ: 0,
+  }))
+  const ref = React.useRef<HTMLDivElement>(null)
+  useGesture(
+    {
+      onPinch: ({origin: [ox, oy], first, movement: [ms], offset: [s, a], memo}) => {
+        if (first) {
+          const {width, height, x, y} = ref.current!.getBoundingClientRect()
+          const tx = ox - (x + width / 2)
+          const ty = oy - (y + height / 2)
+          memo = [style.x.get(), style.y.get(), tx, ty]
+        }
+
+        const x = memo[0] - (ms - 1) * memo[2]
+        const y = memo[1] - (ms - 1) * memo[3]
+        api.start({scale: s, rotateZ: a, x, y})
+        return memo
+      },
+      onWheel: ({event, memo = 0, offset: [_, y]}) => {
+        const scaleDiff = y > 0 ? 0.1 : -0.1
+        const newScale = style.scale.get() + scaleDiff
+        const minScale = 0.5
+        const maxScale = 2
+        const clampedScale = Math.min(maxScale, Math.max(minScale, newScale))
+        api.start({scale: clampedScale})
+        return memo
+      },
+    },
+    {
+      target: ref,
+      drag: {from: () => [style.x.get(), style.y.get()]},
+      pinch: {scaleBounds: {min: 0.5, max: 2}, rubberband: true},
+    }
+  )
   return (
-    <div className='binary-tree'>
-      <TreeStructure
-        node={tree}
-        workflowId={workflowId}
-        getSingleWorkflowData={getSingleWorkflowData}
-        userId={userId}
-        parentStepId={tree?.workflowStepId}
-        createWorkflowSteps={createWorkflowSteps}
-        isPositive={null}
-        isBinary={tree?.workflowAction?.isBinary}
-        dropdownOptionsList={dropdownOptionsList}
-        endSequenceAction={endSequenceAction}
-        openAddActionBtn={openAddActionBtn}
-        setOpenAddActionBtn={setOpenAddActionBtn}
-        openAddBtnBool={openAddBtnBool}
-        setOpenAddBtnBool={setOpenAddBtnBool}
-        bothChildNull={!tree.positiveStep && !tree.positiveStep}
-      />
+    <div className='card p-4 add-step-container card-option-wrapper'>
+      <div className='ps-2'>
+        <PageHeading
+          title={formatMessage({id: 'Workflow'})}
+          description={formatMessage({
+            id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+          })}
+          breadcrumbs={workflowBreadCrumbs}
+          breadcrumbTitle={workflowName}
+          workflowName={workflowName}
+        ></PageHeading>
+      </div>
+      <FullScreen handle={handle} className='mt-4'>
+        <div className='add-step-content'>
+          <div className='zoom text-center'>
+            <button
+              className='btn border border-primary zoom-in blue-color'
+              onClick={handleZoomIn}
+              disabled={zoomLevel >= 2}
+            >
+              &#43;
+            </button>
+            <div className='blue-color py-2 cursor-pointer' onClick={handleResetSize}>
+              {formatMessage({id: 'Reset position'})}
+            </div>
+            <button
+              className='btn border border-primary zoom-out blue-color'
+              onClick={handleZoomOut}
+              disabled={zoomLevel <= 0.5}
+            >
+              &minus;
+            </button>
+          </div>
+          <div className='screen-fit' onClick={handleToggleFullScreen}>
+            <img
+              src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
+              alt='screenFit'
+              height='24px'
+              width='24px'
+            />
+          </div>
+          <div style={{transform: `scale(${zoomLevel})`}}>
+            <animated.div className='binary-tree' ref={ref} style={style}>
+              <TreeStructure
+                node={tree}
+                workflowId={workflowId}
+                getSingleWorkflowData={getSingleWorkflowData}
+                userId={userId}
+                parentStepId={tree?.workflowStepId}
+                createWorkflowSteps={createWorkflowSteps}
+                isPositive={null}
+                isBinary={tree?.workflowAction?.isBinary}
+                dropdownOptionsList={dropdownOptionsList}
+                endSequenceAction={endSequenceAction}
+                openAddActionBtn={openAddActionBtn}
+                setOpenAddActionBtn={setOpenAddActionBtn}
+                openAddBtnBool={openAddBtnBool}
+                setOpenAddBtnBool={setOpenAddBtnBool}
+                bothChildNull={!tree.positiveStep && !tree.positiveStep}
+              />
+            </animated.div>
+          </div>
+        </div>
+      </FullScreen>
     </div>
   )
 }
@@ -378,7 +499,25 @@ const TreeDiagram = ({
   useEffect(() => {
     getAllWorkflowActions()
   }, [])
+  const [zoomLevel, setZoomLevel] = useState(1)
+  const handle = useFullScreenHandle()
+  const handleZoomIn = () => {
+    setZoomLevel(zoomLevel + 0.1)
+  }
 
+  const handleZoomOut = () => {
+    setZoomLevel(zoomLevel - 0.1)
+  }
+  const handleResetSize = () => {
+    setZoomLevel(1)
+  }
+  const handleToggleFullScreen = () => {
+    if (handle.active) {
+      handle.exit()
+    } else {
+      handle.enter()
+    }
+  }
   return (
     <>
       {singleWorkflowData?.workflowSteps ? (
@@ -394,6 +533,7 @@ const TreeDiagram = ({
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
           setOpenAddBtnBool={setOpenAddBtnBool}
+          workflowName={singleWorkflowData?.name}
         />
       ) : workflowSteps ? (
         <BinaryTree
@@ -408,38 +548,71 @@ const TreeDiagram = ({
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
           setOpenAddBtnBool={setOpenAddBtnBool}
+          workflowName={singleWorkflowData?.name}
         />
       ) : (
         <div className='card p-4 add-step-container card-option-wrapper'>
-          <PageHeading
-            title={formatMessage({id: 'Workflow'})}
-            description={formatMessage({
-              id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
-            })}
-            breadcrumbs={workflowBreadCrumbs}
-            breadcrumbTitle={singleWorkflowData?.name}
-            workflowName={singleWorkflowData?.name}
-          ></PageHeading>
-
-          <div className='add-step-content m-2'>
-            <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>
-            <button
-              ref={setReferenceElementFirst}
-              className='btn add-step-button fw-bold'
-              onClick={() => {
-                setOpenFirstAddBtnBool(!openFirstAddBtnBool)
-              }}
-            >
-              <img
-                src={toAbsoluteUrl('/media/icons/duotune/general/plusCircle.svg')}
-                alt='plus'
-                height='16px'
-                width='16px'
-                className='me-2'
-              />
-              {formatMessage({id: 'Add Action'})}
-            </button>
+          <div className='ps-2'>
+            <PageHeading
+              title={formatMessage({id: 'Workflow'})}
+              description={formatMessage({
+                id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+              })}
+              breadcrumbs={workflowBreadCrumbs}
+              breadcrumbTitle={singleWorkflowData?.name}
+              workflowName={singleWorkflowData?.name}
+            ></PageHeading>
           </div>
+          <FullScreen handle={handle} className='fullscreen mt-4'>
+            <div className={`add-step-content`}>
+              <div className='zoom text-center'>
+                <button
+                  className='btn border border-primary zoom-in py-1 px-3 blue-color'
+                  onClick={handleZoomIn}
+                  disabled={zoomLevel >= 1.5}
+                >
+                  &#43;
+                </button>
+                <div className='blue-color py-2 cursor-pointer' onClick={handleResetSize}>
+                  {formatMessage({id: 'Reset position'})}
+                </div>
+                <button
+                  className='btn border border-primary zoom-out py-1 px-3 blue-color'
+                  onClick={handleZoomOut}
+                  disabled={zoomLevel <= 0.7}
+                >
+                  &minus;
+                </button>
+              </div>
+              <div className='screen-fit' onClick={handleToggleFullScreen}>
+                <img
+                  src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
+                  alt='screenFit'
+                  height='24px'
+                  width='24px'
+                />
+              </div>
+              <div className='add-action text-center' style={{transform: `scale(${zoomLevel})`}}>
+                <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>
+                <button
+                  ref={setReferenceElementFirst}
+                  className='btn add-step-button fw-bold'
+                  onClick={() => {
+                    setOpenFirstAddBtnBool(!openFirstAddBtnBool)
+                  }}
+                >
+                  <img
+                    src={toAbsoluteUrl('/media/icons/duotune/general/plusCircle.svg')}
+                    alt='plus'
+                    height='16px'
+                    width='16px'
+                    className='me-2'
+                  />
+                  {formatMessage({id: 'Add Action'})}
+                </button>
+              </div>
+            </div>
+          </FullScreen>
           <div ref={setPopperElementFirst} style={styles.popper} {...attributes.popper}>
             <AddEndNodeDropdown
               openFirstAddBtnBool={openFirstAddBtnBool}

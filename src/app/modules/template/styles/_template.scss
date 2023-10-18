@@ -75,15 +75,17 @@
 }
 
 .node-value {
-  font-weight: bold;
+  font-weight: 600;
   border: 1px solid transparent;
   padding: 5px;
   width: 10rem;
+  height: 40px;
   align-items: center;
   text-align: center;
   margin: 3rem 2.5rem 0 2.5rem;
-  border-radius: 0 0.625rem 0 0.625rem;
-  background-color: #ff8f55;
+  border-radius: 4px;
+  background-color: var(--blue-color);
+  color: #fff;
 }
 
 .node-value-margin {
@@ -207,7 +209,7 @@
   font-weight: bold;
   width: 10rem;
   align-items: center;
-  text-align: center;
+  text-align: left;
   margin: 8px 2.5rem 0 2.5rem;
   max-height: 112px;
 }
@@ -237,26 +239,31 @@
 }
 
 .add-step-container {
-  height: 100vh;
   font-size: 14px;
   display: flex;
   flex-direction: column;
   color: #000;
 }
 .add-step-content {
+  height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   background-color: var(--white-color);
   border-radius: 8px;
+  flex-grow: 1;
+  position: relative;
 }
 .add-step-button {
-  height: 48px;
+  height: 40px;
   background-color: var(--orange-color);
   border-radius: 4px;
   color: white;
   padding: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
   &:hover {
     background-color: var(--orange-hover-color) !important;
@@ -300,9 +307,6 @@
 .add-step-heading {
   flex-grow: 0;
 }
-.add-step-content {
-  flex-grow: 1;
-}
 .blue-color {
   color: var(--blue-color);
 }
@@ -317,4 +321,42 @@
   background: rgba(245, 158, 11, 0.2);
   color: #f59e0b;
   padding-bottom: 2px;
+}
+.zoom {
+  width: 56px;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 4;
+}
+.screen-fit {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 4;
+}
+.zoom-in {
+  padding: 2px 9px 3px 9px !important;
+  background-color: #fff;
+  &:hover {
+    background-color: #fff;
+  }
+  &:active {
+    background-color: #fff;
+  }
+}
+.zoom-out {
+  padding: 2px 9px 3px 9px !important;
+  background-color: #fff;
+  &:hover {
+    background-color: #fff;
+  }
+  &:active {
+    background-color: #fff;
+  }
+}
+.option-action {
+  color: #808080 !important;
+  font-size: 14px;
+  font-weight: 500;
 }

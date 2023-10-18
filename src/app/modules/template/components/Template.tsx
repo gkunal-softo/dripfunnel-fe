@@ -84,19 +84,17 @@ export function Template() {
   }, [])
 
   return (
-    <div className='card m-3 p-4'>
+    <div className='card p-4'>
       <div className='title d-flex justify-content-between ps-2'>
-        <div className='card'>
-          <PageHeading
-            title={formatMessage({id: 'Workflow'})}
-            description={formatMessage({
-              id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
-            })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Workflow'})}
-          ></PageHeading>
-        </div>
+        <PageHeading
+          title={formatMessage({id: 'Workflow'})}
+          description={formatMessage({
+            id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+          })}
+          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+          breadcrumbs={profileBreadCrumbs}
+          breadcrumbTitle={formatMessage({id: 'Workflow'})}
+        ></PageHeading>
         <div className='mt-3 me-3'>
           <BasicButton
             buttonText={formatMessage({id: 'Create Workflow'})}
