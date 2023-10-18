@@ -31,6 +31,7 @@ import {toast} from 'react-toastify'
 import {CountryModel} from '../../../../app/modules/profile/core/_models'
 import useGetBillingData from '../../../../app/hooks/useGetBillingData'
 import {Team} from '../../../../app/modules/profile/components/Team'
+import {toAbsoluteUrl} from '../../../helpers'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -46,6 +47,7 @@ const ToolbarWrapper = () => {
     billingData,
     selected,
     setBillingData,
+    setShowBillingModal,
   } = useAuth()
   const [getApiLoading, setApiLoading] = useState(false)
   const [imgName, setImgName] = useState<string>()
@@ -74,6 +76,12 @@ const ToolbarWrapper = () => {
       }
     }
   }, [billingData]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (key === 3 && selected === 'Starter') {
+      setShowBillingModal(true)
+    }
+  }, [key])
 
   useEffect(() => {
     const getProfileInfo = async () => {
@@ -313,17 +321,35 @@ const ToolbarWrapper = () => {
               </div>
             </Tab>
 
-            {/* <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
-              <div className='mt-4'>
-                <Team
-                  key={key}
-                  userList={userList}
-                  pendingUserList={pendingUsersList}
-                  getUserList={getUsersList}
-                  getPendingUsers={getPendingUserList}
-                />
-              </div>
-            </Tab> */}
+            <Tab
+              title={
+                (
+                  <div>
+                    <img
+                      src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
+                      alt='lock icon'
+                      width={15}
+                      className={`me-2 mt-4${selected === 'Starter' ? 'd-block' : 'd-none'}`}
+                      height={15}
+                    />
+                    {formatMessage({id: 'Team'})}
+                  </div>
+                ) as any
+              }
+              className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
+            >
+              {selected !== 'Starter' && (
+                <div className='mt-4'>
+                  <Team
+                    key={key}
+                    userList={userList}
+                    pendingUserList={pendingUsersList}
+                    getUserList={getUsersList}
+                    getPendingUsers={getPendingUserList}
+                  />
+                </div>
+              )}
+            </Tab>
 
             <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
               <div className='mt-4'>
