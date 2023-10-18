@@ -11,10 +11,12 @@ export const ActivityCard = ({
   activity,
   index,
   length,
+  isCampaign,
 }: {
   activity: Activity
   index: number
   length: number
+  isCampaign: boolean
 }) => {
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
@@ -53,11 +55,16 @@ export const ActivityCard = ({
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          &nbsp;{formatMessage({id: 'in'})}&nbsp;
-                          <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
-                          </span>{' '}
-                          &nbsp;{formatMessage({id: 'campaign on'})}&nbsp;
+                          {!isCampaign && (
+                            <span>
+                              &nbsp;{formatMessage({id: 'in'})}&nbsp;
+                              <span className='text-info'>
+                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                              </span>{' '}
+                              &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
+                            </span>
+                          )}
+                          {formatMessage({id: 'on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -109,11 +116,16 @@ export const ActivityCard = ({
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          &nbsp;{formatMessage({id: 'in'})}&nbsp;
-                          <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
-                          </span>{' '}
-                          &nbsp;{formatMessage({id: 'campaign on'})}&nbsp;
+                          {!isCampaign && (
+                            <span>
+                              &nbsp;{formatMessage({id: 'in'})}&nbsp;
+                              <span className='text-info'>
+                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                              </span>{' '}
+                              &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
+                            </span>
+                          )}
+                          {formatMessage({id: 'on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -164,11 +176,16 @@ export const ActivityCard = ({
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          &nbsp;{formatMessage({id: 'in'})}&nbsp;
-                          <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
-                          </span>{' '}
-                          &nbsp;{formatMessage({id: 'campaign on'})}&nbsp;
+                          {!isCampaign && (
+                            <span>
+                              &nbsp;{formatMessage({id: 'in'})}&nbsp;
+                              <span className='text-info'>
+                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                              </span>{' '}
+                              &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
+                            </span>
+                          )}
+                          {formatMessage({id: 'on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -219,11 +236,16 @@ export const ActivityCard = ({
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
-                          <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
-                          </span>{' '}
-                          &nbsp;{formatMessage({id: 'campaign on'})}&nbsp;
+                          {!isCampaign && (
+                            <span>
+                              &nbsp;{formatMessage({id: 'in'})}&nbsp;
+                              <span className='text-info'>
+                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                              </span>{' '}
+                              &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
+                            </span>
+                          )}
+                          {formatMessage({id: 'on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -274,11 +296,16 @@ export const ActivityCard = ({
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          &nbsp; {formatMessage({id: 'in'})}&nbsp;
-                          <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
-                          </span>{' '}
-                          &nbsp;{formatMessage({id: 'campaign on'})}&nbsp;
+                          {!isCampaign && (
+                            <span>
+                              &nbsp;{formatMessage({id: 'in'})}&nbsp;
+                              <span className='text-info'>
+                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                              </span>{' '}
+                              &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
+                            </span>
+                          )}
+                          {formatMessage({id: 'on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -329,11 +356,16 @@ export const ActivityCard = ({
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          &nbsp;{formatMessage({id: 'in'})}&nbsp;
-                          <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
-                          </span>{' '}
-                          &nbsp;{formatMessage({id: 'campaign on'})}&nbsp;
+                          {!isCampaign && (
+                            <span>
+                              &nbsp;{formatMessage({id: 'in'})}&nbsp;
+                              <span className='text-info'>
+                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                              </span>{' '}
+                              &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
+                            </span>
+                          )}
+                          {formatMessage({id: 'on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())
@@ -384,11 +416,16 @@ export const ActivityCard = ({
                               {activity?.lead.firstName}
                             </a>
                           </span>{' '}
-                          &nbsp;{formatMessage({id: 'in'})}&nbsp;
-                          <span className='text-info'>
-                            <a href={`/campaigns`}>{activity?.campaign?.name}</a>
-                          </span>{' '}
-                          &nbsp;{formatMessage({id: 'campaign on'})}&nbsp;
+                          {!isCampaign && (
+                            <span>
+                              &nbsp;{formatMessage({id: 'in'})}&nbsp;
+                              <span className='text-info'>
+                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                              </span>{' '}
+                              &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
+                            </span>
+                          )}
+                          {formatMessage({id: 'on'})}&nbsp;
                           <span>
                             {getDateValue(activity.updatedAt?.toString())
                               ? getDateValue(activity.updatedAt?.toString())

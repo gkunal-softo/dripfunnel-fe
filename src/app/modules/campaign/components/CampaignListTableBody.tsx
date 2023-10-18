@@ -1,8 +1,13 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
 import {useNavigate} from 'react-router-dom'
+import {campaignStatus} from '../core/_constants'
+import {updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
+import {toast} from 'react-toastify'
+import OutsideClickHandler from 'react-outside-click-handler'
+import {CampaignDropdown} from './CampaignDropdown'
 
 export const CampaignListTableBody = ({
   key,
@@ -15,6 +20,7 @@ export const CampaignListTableBody = ({
   replyRate,
   createdAtDate,
   status,
+  getCampaignsList,
 }: {
   key: number
   name: string
@@ -26,20 +32,61 @@ export const CampaignListTableBody = ({
   replyRate: string
   createdAtDate: string
   status: string
+  getCampaignsList: () => void
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
-
   // useStates
-  const [isToggled, setIsToggled] = useState<boolean>(status === 'INACTIVE' ? false : true)
 
-  const toggle = () => {
-    setIsToggled(!isToggled)
+  const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
+
+  const updateActiveToInactive = async (campaignId: number) => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await updateStatusActiveToInactive(campaignId)
+      if (success) {
+        toast.success(formatMessage({id: 'Campaign updated successfully'}))
+        getCampaignsList()
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
   }
+
+  const updateInactiveToActive = async (campaignId: number) => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await updateStatusInactiveToActive(campaignId)
+      if (success) {
+        toast.success(formatMessage({id: 'Campaign updated successfully'}))
+        getCampaignsList()
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+  const toggle = () => {
+    if (status === campaignStatus.INACTIVE) {
+      updateInactiveToActive(campaignId)
+    } else if (status === campaignStatus.ACTIVE) {
+      updateActiveToInactive(campaignId)
+    }
+  }
+
   return (
     <>
       <tbody key={key}>
-        <tr className='bg-white'>
+        <tr className='bg-white position-relative'>
           <td>
             <div
               className='d-flex justify-content-md-start cursor-pointer'
@@ -104,18 +151,46 @@ export const CampaignListTableBody = ({
           <td>
             <div className='d-flex justify-content-md-start'>
               <p className='me-5 mt-n2 fw-bold active-text'>
-                {isToggled ? 'Active' : 'Not active'}
+                {status === campaignStatus.ACTIVE
+                  ? 'Active'
+                  : status === campaignStatus.INACTIVE
+                  ? 'Inactive'
+                  : 'Draft'}
               </p>
-              <img
-                src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
-                height='15px'
-                width='15px'
-                className='mt-4'
-              />
+              <OutsideClickHandler onOutsideClick={() => setIsOpenCampaignOptions(false)}>
+                <div
+                  className=''
+                  onClick={() => {
+                    setIsOpenCampaignOptions(!isOpenCampaignOptions)
+                  }}
+                >
+                  {' '}
+                  <img
+                    src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
+                    height='15px'
+                    width='15px'
+                    className='mt-4'
+                  />
+                </div>
+                <CampaignDropdown
+                  isOpenCampaignOptions={isOpenCampaignOptions}
+                  campaignId={campaignId}
+                  status={status}
+                  getCampaignsList={getCampaignsList}
+                  textMessage={formatMessage({
+                    id: 'Are you sure you want to delete this campaign?',
+                  })}
+                  headingMessage={formatMessage({
+                    id: 'Delete Campaign',
+                  })}
+                />
+              </OutsideClickHandler>
             </div>
             <div
-              className={`toggle-button ${isToggled ? 'active' : 'not-active'} mt-n2`}
-              onClick={toggle}
+              className={`toggle-button ${
+                status === campaignStatus.ACTIVE ? 'active' : 'not-active'
+              } mt-n2`}
+              onClick={() => toggle()}
             >
               <div className='slider'></div>
             </div>

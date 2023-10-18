@@ -106,3 +106,9 @@ export const templateStatus = {
   COMPLETE: 'COMPLETE',
   INCOMPLETE: 'INCOMPLETE',
 }
+
+export const campaignStatus = {
+  ACTIVE: 'ACTIVE',
+  DRAFT: 'DRAFT',
+  INACTIVE: 'INACTIVE',
+}

@@ -1,7 +1,6 @@
 import {type} from 'os'
 import {LeadObject} from '../../leads/core/model/lead'
 import {workflow} from '../../template/core/models/_workflowCard'
-import {workflowSteps} from '../../template/core/models/_treeStructure'
 
 export type Campaign = {
   campaignId: number
@@ -12,6 +11,8 @@ export type campaignObject = {
   name: string
   status: string
   createdAt: string
+  excludeOtherCampaignLead: boolean
+  excludeTeamCampaignLead: boolean
 }
 
 export type newCampaignObject = {
@@ -31,14 +32,24 @@ export type CampaignObject = {
   workflow: workflow
   workingHour: workingHour
   userId: number
+  excludeOtherCampaignLead: boolean
+  excludeTeamCampaignLead: boolean
+  timezone: timezone
+  campaignId: number
+  totalLeadsCount: number
+  status: string
 }
 
 export type workingHour = {
+  workingHourId: number
   startTime: number
   endTime: number
   timezone: timezone
+  includeWeekEnds: boolean
 }
 
 export type timezone = {
   title: string
+  timezoneId: number
+  gmtDiff: number
 }

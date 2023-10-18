@@ -17,6 +17,8 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const [leadListLoader, setleadListLoader] = useState<boolean>(false)
   const [openLeadsModal, setOpenLeadsModal] = useState<boolean>(false)
   const [validInput, setValidInput] = useState<boolean>(false)
+  const [leadListName, setleadListName] = useState<boolean>(false)
+  const [linkedinUrlFormat, setLinkedinUrlFormat] = useState<boolean>(false)
   const [name, setName] = useState<string>('')
   const [linkedInURL, setLinkedInURL] = useState<string>('')
   const {campaignId} = useParams()
@@ -27,9 +29,19 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
     const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
     if (name.trim() !== '' && linkedInRegex.test(linkedInURL)) {
       setValidInput(true)
+      setleadListName(false)
+      setLinkedinUrlFormat(false)
       return true
+    } else if (name.trim() === '' && linkedInRegex.test(linkedInURL)) {
+      setleadListName(true)
+      setLinkedinUrlFormat(false)
+    } else if (!linkedInRegex.test(linkedInURL) && name.trim() !== '') {
+      setLinkedinUrlFormat(true)
+      setleadListName(false)
     } else {
       setValidInput(false)
+      setleadListName(true)
+      setLinkedinUrlFormat(true)
       return false
     }
   }
@@ -55,7 +67,6 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
         }
       } else {
         setleadListLoader(false)
-        toast.error(formatMessage({id: 'something went wrong'}))
       }
     } catch (err) {
       setleadListLoader(false)
@@ -100,22 +111,26 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
               <h5>{formatMessage({id: 'Lists of leads'})}</h5>
             </div>
             {leadlist.length === 0 ? (
-              <div className='add-leads-container'>
-                <img className='rounded-circle' src={addImg} height='180px' width='180px' />
-                <p className='fw-bold mt-11'>
-                  {formatMessage({id: 'Add leads from linkedin to this campaign'})}
-                </p>
-                <button className='btn mt-5 add-leads-btn' onClick={() => setOpenLeadsModal(true)}>
-                  {formatMessage({id: 'Add leads'})}
-                </button>
-              </div>
+              ''
             ) : (
               <>
-                {leadlist.map((lead: any) => (
-                  <h1>{lead.name}</h1>
+                {leadlist?.map((lead: any) => (
+                  <h4 className='leadList-name'>
+                    {lead.name}
+                    <br />
+                  </h4>
                 ))}
               </>
             )}
+            <div className='add-leads-container'>
+              <img className='rounded-circle' src={addImg} height='180px' width='180px' />
+              <p className='fw-bold mt-11'>
+                {formatMessage({id: 'Add leads from linkedin to this campaign'})}
+              </p>
+              <button className='btn mt-5 add-leads-btn' onClick={() => setOpenLeadsModal(true)}>
+                {formatMessage({id: 'Add leads'})}
+              </button>
+            </div>
             <div className='d-flex flex-stack pt-10'>
               <div className='d-flex gap-6 justify-content-end w-100'>
                 <BasicButton
@@ -148,6 +163,10 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
             setLinkedInURL={setLinkedInURL}
             name={name}
             setName={setName}
+            leadListName={leadListName}
+            setleadListName={setleadListName}
+            linkedinUrlFormat={linkedinUrlFormat}
+            setLinkedinUrlFormat={setLinkedinUrlFormat}
           />
         </>
       )}

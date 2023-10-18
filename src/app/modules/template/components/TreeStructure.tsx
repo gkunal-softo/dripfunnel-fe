@@ -11,6 +11,8 @@ import {useLocation} from 'react-router-dom'
 import {singleWorkflow, workflowSteps} from '../core/models/_treeStructure'
 import {workflowAction} from '../core/models/_actionsDropdown'
 import {usePopper} from 'react-popper'
+import {workflowBreadCrumbs} from '../../profile/core/_constants'
+import {PageHeading} from './PageHeading'
 
 const TreeStructure = ({
   node,
@@ -287,7 +289,7 @@ const TreeDiagram = ({
   workflowSteps,
   userIdValue,
 }: {
-  workflowSteps?: workflowSteps
+  workflowSteps?: workflowSteps | undefined
   userIdValue?: number
 }) => {
   // useStates
@@ -309,7 +311,6 @@ const TreeDiagram = ({
   const pathname = location.pathname
   const parts = pathname.split('/')
   const workflowId = parts[parts.length - 1]
-
   const getSingleWorkflowData = async (workflowId: number) => {
     try {
       const {
@@ -409,16 +410,36 @@ const TreeDiagram = ({
           setOpenAddBtnBool={setOpenAddBtnBool}
         />
       ) : (
-        <div className='add-step-container card-option-wrapper'>
-          <button
-            ref={setReferenceElementFirst}
-            className='btn add-step-button'
-            onClick={() => {
-              setOpenFirstAddBtnBool(!openFirstAddBtnBool)
-            }}
-          >
-            {formatMessage({id: 'Add'})}
-          </button>
+        <div className='card p-4 add-step-container card-option-wrapper'>
+          <PageHeading
+            title={formatMessage({id: 'Workflow'})}
+            description={formatMessage({
+              id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+            })}
+            breadcrumbs={workflowBreadCrumbs}
+            breadcrumbTitle={singleWorkflowData?.name}
+            workflowName={singleWorkflowData?.name}
+          ></PageHeading>
+
+          <div className='add-step-content m-2'>
+            <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>
+            <button
+              ref={setReferenceElementFirst}
+              className='btn add-step-button fw-bold'
+              onClick={() => {
+                setOpenFirstAddBtnBool(!openFirstAddBtnBool)
+              }}
+            >
+              <img
+                src={toAbsoluteUrl('/media/icons/duotune/general/plusCircle.svg')}
+                alt='plus'
+                height='16px'
+                width='16px'
+                className='me-2'
+              />
+              {formatMessage({id: 'Add Action'})}
+            </button>
+          </div>
           <div ref={setPopperElementFirst} style={styles.popper} {...attributes.popper}>
             <AddEndNodeDropdown
               openFirstAddBtnBool={openFirstAddBtnBool}

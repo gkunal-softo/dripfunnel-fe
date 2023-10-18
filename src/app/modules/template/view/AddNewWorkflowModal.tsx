@@ -1,8 +1,12 @@
 import React, {Dispatch, SetStateAction} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
+import * as Yup from 'yup'
+import {Form, Formik} from 'formik'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import TextInput from '../../widgets/components/Input/TextInput'
+import {CustomButton} from '../../widgets/components/UI/CustomButton'
 
 export const AddNewWorkflowModal = ({
   openCreateWorkflowModal,
@@ -24,6 +28,15 @@ export const AddNewWorkflowModal = ({
   creatingWorkflow: boolean
 }) => {
   const {formatMessage} = useIntl()
+  const initialValues = {
+    workflowName: '',
+  }
+  const workflowSchema = Yup.object().shape({
+    workflowName: Yup.string()
+      .max(50, formatMessage({id: 'Maximum 50 characters'}))
+      .required(formatMessage({id: 'Workflow name is required'})),
+  })
+
   return (
     <>
       <Modal
@@ -35,64 +48,61 @@ export const AddNewWorkflowModal = ({
         aria-labelledby='contained-modal-title-vcenter'
         centered
       >
-        <Modal.Header closeButton>
-          <h2>{formatMessage({id: 'New Workflow'})}</h2>
-        </Modal.Header>
-        <Modal.Body>
-          <div>
-            <label htmlFor='uploadLink' className='form-label'>
-              {formatMessage({id: 'Enter name for workflow'})}
-            </label>
-            <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CREATEWORKFLOW.NAME'})} />
-            <input
-              type='text'
-              className={` ${
-                workflowNameErr
-                  ? 'form-control border border-danger font-size-13 font-weight-400'
-                  : 'form-control font-size-13 font-weight-400'
-              }`}
-              placeholder='Enter workflow name'
-              onChange={(e) => {
-                setWorkflowName(e.target.value)
-                setWorkflowNameErr(false)
-              }}
-            />
-            {workflowNameErr && (
-              <p className='text-danger'>{formatMessage({id: 'Error : Enter workflow name '})}</p>
-            )}
+        <Modal.Header closeButton className='border-bottom-0'>
+          <div className='font-size-16 fw-bold'>
+            {formatMessage({id: 'Create new custom template'})}
           </div>
-        </Modal.Body>
-        <Modal.Footer>
-          <BasicButton
-            height='44px'
-            border='none'
-            color='#F5F8FA'
-            textColor='#7E8299'
-            padding='12px 16px'
-            onClick={() => {
-              setOpenCreateWorkflowModal(false)
-              setWorkflowName('')
-              setWorkflowNameErr(false)
-            }}
-            buttonText='Cancel'
-            minWidth={56}
-          />
-
-          <BasicButton
-            height='44px'
-            border='1px solid #4776E6'
-            color='#4776E6'
-            textColor='white'
-            padding='12px 24px'
-            onClick={() => {
-              handleAddNewWorkflow(workflowName)
-            }}
-            buttonText={formatMessage({id: 'Add Workflow'})}
-            minWidth={56}
-            loading={creatingWorkflow}
-            disabled={creatingWorkflow}
-          />
-        </Modal.Footer>
+        </Modal.Header>
+        <Formik
+          initialValues={initialValues}
+          validationSchema={workflowSchema}
+          onSubmit={(values, formikHelpers) => {
+            handleAddNewWorkflow(values.workflowName)
+          }}
+          validateOnMount
+        >
+          {(formik) => (
+            <Form>
+              <Modal.Body className='pt-0 pb-0'>
+                <TextInput
+                  fieldType={'text'}
+                  fieldName={'workflowName'}
+                  formik={formik}
+                  placeholder={formatMessage({id: 'Enter workflow name'})}
+                  label={formatMessage({id: 'Enter name for workflow'})}
+                  isStarRequired={false}
+                  isTooltipNotRequired={true}
+                />
+              </Modal.Body>
+              <Modal.Footer className='pt-0 border-top-0'>
+                <BasicButton
+                  height='48px'
+                  border='1px solid var(--orange-color)'
+                  color='#fff'
+                  textColor='var(--orange-color)'
+                  padding='12px 16px'
+                  onClick={() => {
+                    setOpenCreateWorkflowModal(false)
+                    setWorkflowName('')
+                    setWorkflowNameErr(false)
+                  }}
+                  buttonText='Cancel'
+                  minWidth={56}
+                  customClass='me-4'
+                />
+                <CustomButton
+                  isSubmitting={formik.isSubmitting}
+                  isValid={formik.isValid}
+                  buttonText={formatMessage({id: 'Add Workflow'})}
+                  loading={creatingWorkflow}
+                  isdisable={creatingWorkflow}
+                  height={48}
+                  marginButtom={'mb-0'}
+                />
+              </Modal.Footer>
+            </Form>
+          )}
+        </Formik>
       </Modal>
     </>
   )

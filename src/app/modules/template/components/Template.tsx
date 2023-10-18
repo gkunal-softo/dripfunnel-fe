@@ -11,6 +11,9 @@ import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
 import {workflow} from '../core/models/_workflowCard'
 import {useNavigate} from 'react-router-dom'
 import Tabs, {Tab} from 'react-best-tabs'
+import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {PageHeading} from './PageHeading'
 import {templateType} from '../../campaign/core/_constants'
 import NoDataPage from '../../widgets/components/NoDataPage'
 
@@ -81,20 +84,36 @@ export function Template() {
   }, [])
 
   return (
-    <>
-      <div className='d-flex justify-content-between'>
-        <div>
-          <PageTitle description={formatMessage({id: 'Workflow'})}>
-            {formatMessage({id: 'Workflow'})}
-          </PageTitle>
+    <div className='card m-3 p-4'>
+      <div className='title d-flex justify-content-between ps-2'>
+        <div className='card'>
+          <PageHeading
+            title={formatMessage({id: 'Workflow'})}
+            description={formatMessage({
+              id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={formatMessage({id: 'Workflow'})}
+          ></PageHeading>
+        </div>
+        <div className='mt-3 me-3'>
+          <BasicButton
+            buttonText={formatMessage({id: 'Create Workflow'})}
+            onClick={() => setOpenCreateWorkflowModal(true)}
+            height='40px'
+            color='var(--orange-color)'
+            hoverColor='var(--orange-hover-color)'
+            textColor='#fff'
+            padding='12px 16px'
+          />
         </div>
       </div>
-
       <Tabs
         activeTab={1}
-        className='font-size-13'
-        ulClassName='text-muted  dark-border setting-tabs'
-        activityClassName='bg-primary'
+        className='font-size-14 mt-7 px-2'
+        ulClassName='text-black dark-border setting-tabs'
+        activityClassName='active-primary'
         onClick={(event, tab) => {
           setKey(tab)
           if (tab === 1) {
@@ -105,14 +124,14 @@ export function Template() {
         }}
       >
         {
-          <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3 mt-2`} key={key}>
+          <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3`} key={key}>
             <div>
               <div className='gap-3'>
-                <div className='row g-6 g-xl-9 p-5'>
+                <div className='row g-6 p-3'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
-                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
+                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
                       lastEditedDate={cardData?.updatedAt}
                       creationDate={cardData?.createdAt}
                       workflowId={cardData?.workflowId}
@@ -129,25 +148,16 @@ export function Template() {
             </div>
           </Tab>
         }
-        <Tab title={formatMessage({id: 'User Templates'})} className={`mr-3 mt-2`}>
-          <div className='d-flex justify-content-between mb-5'>
-            <div></div>
-            <button
-              onClick={() => setOpenCreateWorkflowModal(true)}
-              className='mt-5 border border-primary btn btn-primary height-36 d-flex align-items-center font-size-13'
-            >
-              {formatMessage({id: 'Add Workflow'})}
-            </button>
-          </div>
+        <Tab title={formatMessage({id: 'Custom Templates'})} className={`mr-3`}>
           <div>
             {workflowUserData.length !== 0 ? (
               <>
                 <div className='gap-3'>
-                  <div className='row g-6 g-xl-9 p-5'>
+                  <div className='row g-6 p-3'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}
-                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/upgrade-dark.svg')}
+                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
                         lastEditedDate={cardData?.updatedAt}
                         creationDate={cardData?.createdAt}
                         workflowId={cardData?.workflowId}
@@ -181,6 +191,6 @@ export function Template() {
           />
         </Tab>
       </Tabs>
-    </>
+    </div>
   )
 }
