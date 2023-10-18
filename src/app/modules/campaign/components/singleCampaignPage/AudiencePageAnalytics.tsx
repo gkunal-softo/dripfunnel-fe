@@ -29,7 +29,7 @@ export const AudiencePageAnalytics = ({
   const [leadListName, setleadListName] = useState<boolean>(false)
   const [linkedinUrlFormat, setLinkedinUrlFormat] = useState<boolean>(false)
   const [isOpenLeadOptions, setIsOpenLeadOptions] = useState<boolean>(false)
-  const [openLeadsDeleteModal, setOpenLeadsDeleteModal] = useState<number>(0)
+  const [openLeadsDeleteModal, setOpenLeadsDeleteModal] = useState<number | null>(null)
   const [leadListCount, setLeadListCount] = useState<number>()
 
   const getListOfList = async () => {
@@ -50,6 +50,8 @@ export const AudiencePageAnalytics = ({
             toast.error(formatMessage({id: error}))
           })
         }
+      } else {
+        toast.error(formatMessage({id: 'Campaign id not found'}))
       }
     } catch (error: any) {
       setLoader(false)
@@ -100,7 +102,7 @@ export const AudiencePageAnalytics = ({
         }
       } else {
         setleadListLoader(false)
-        toast.error(formatMessage({id: 'something went wrong'}))
+        toast.error(formatMessage({id: 'Campaign id not found'}))
       }
     } catch (err) {
       setleadListLoader(false)
@@ -117,6 +119,20 @@ export const AudiencePageAnalytics = ({
       setLeadListCount(leadListCountValue)
     }
   }, [leadListCountValue])
+
+  const handleOutsideClick = (lead: any) => {
+    if (openLeadsDeleteModal === lead.leadListId) {
+      setOpenLeadsDeleteModal(null)
+    }
+  }
+
+  const handleClick = (lead: any) => {
+    if (openLeadsDeleteModal === null) {
+      setOpenLeadsDeleteModal(lead.leadListId)
+    } else {
+      setOpenLeadsDeleteModal(null)
+    }
+  }
 
   return (
     <>
@@ -207,39 +223,40 @@ export const AudiencePageAnalytics = ({
                         </p>
                       </td>
                       <td>
-                        <p className='table-body-fix-text'>
-                          Sep 28, 2023
-                          <span
-                            onClick={() => {
-                              setOpenLeadsDeleteModal(
-                                openLeadsDeleteModal === lead.leadListId ? null : lead.leadListId
-                              )
-                            }}
-                          >
-                            <img
-                              className='ms-2 mt-4'
-                              src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
-                            />
-                          </span>
-                          <CampaignDropdown
-                            key={lead.leadListId}
-                            isOpenCampaignOptions={openLeadsDeleteModal === lead.leadListId}
-                            campaignId={+campaignId!}
-                            leadListId={lead.leadListId}
-                            textMessage={formatMessage({
-                              id: 'Are you sure you want to delete this leadlist?',
-                            })}
-                            headingMessage={formatMessage({
-                              id: 'Delete Leadlist',
-                            })}
-                            getCampaignsList={getListOfList}
-                            leadListCount={leadListCount}
-                          />
-                        </p>
+                        <div className='d-flex'>
+                          <div>
+                            <p className='table-body-fix-text'>Sep 28, 2023</p>
 
-                        <p className='mt-n2 table-body-fix-text'>
-                          {formatMessage({id: 'Creation Date'})}
-                        </p>
+                            <p className='mt-n2 table-body-fix-text'>
+                              {formatMessage({id: 'Creation Date'})}
+                            </p>
+                          </div>
+                          <div>
+                            <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead)}>
+                              <span onClick={() => handleClick(lead)}>
+                                <img
+                                  className='ms-2 mt-4'
+                                  src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
+                                />
+                              </span>
+                              <CampaignDropdown
+                                key={lead.leadListId}
+                                isOpenCampaignOptions={openLeadsDeleteModal === lead.leadListId}
+                                campaignId={+campaignId!}
+                                leadListId={lead.leadListId}
+                                textMessage={formatMessage({
+                                  id: 'Are you sure you want to delete this leadlist?',
+                                })}
+                                headingMessage={formatMessage({
+                                  id: 'Delete Leadlist',
+                                })}
+                                getCampaignsList={getListOfList}
+                                leadListCount={leadListCount}
+                                setOpenLeadsDeleteModal={setOpenLeadsDeleteModal}
+                              />
+                            </OutsideClickHandler>
+                          </div>
+                        </div>
                       </td>
                     </tr>
                   ))}
