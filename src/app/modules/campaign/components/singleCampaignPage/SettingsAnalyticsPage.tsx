@@ -3,8 +3,8 @@ import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {FilterForLeads} from '../createCampaignSteps/FilterForLeads'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {useNavigate, useParams} from 'react-router'
-import {updateCampaign, updateCampaignDetails} from '../../core/_requests'
+import {useParams} from 'react-router'
+import {updateCampaignDetails} from '../../core/_requests'
 import {toast} from 'react-toastify'
 
 export const SettingsAnalyticsPage = ({
@@ -26,8 +26,6 @@ export const SettingsAnalyticsPage = ({
   const [excludeOtherCampaignLead, setExcludeOtherCampaignLead] = useState<boolean | undefined>()
   const [isClicked, setIsClicked] = useState<boolean>(false)
   const [name, setName] = useState<string>()
-
-  console.log(excludeTeamCampaignLeadValue, ' ttttt ', excludeOtherCampaignLeadValue, ' ooooo ')
 
   useEffect(() => {
     if (excludeTeamCampaignLeadValue) {
