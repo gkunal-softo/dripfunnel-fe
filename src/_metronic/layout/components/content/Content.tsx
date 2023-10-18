@@ -27,7 +27,7 @@ const Content = ({children}: WithChildren) => {
           id='kt_app_content_container'
           className={clsx(classes.contentContainer.join(' '), {
             'container-xxl': appContentContainer === 'fixed',
-            'container-fluid px-5 pt-5': appContentContainer === 'fluid',
+            'container-fluid p-8 pb-0': appContentContainer === 'fluid',
           })}
         >
           {children}

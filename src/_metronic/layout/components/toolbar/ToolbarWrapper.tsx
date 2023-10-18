@@ -249,7 +249,7 @@ const ToolbarWrapper = () => {
     config.app?.pageTitle?.display
   )
   return (
-    <div id='kt_app_toolbar' className={clsx('app-toolbar pt-4')}>
+    <div id='kt_app_toolbar' className={clsx('app-toolbar')}>
       <div
         id='kt_app_toolbar_container'
         className={clsx(
