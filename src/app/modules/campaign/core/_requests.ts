@@ -164,8 +164,8 @@ export const deleteLeadList = (campaignId: number, leadListId: number) => {
 
 export const updateCampaignDetails = (
   campaignId: number,
-  excludeTeamCampaignLead?: boolean | undefined,
   excludeOtherCampaignLead?: boolean | undefined,
+  excludeTeamCampaignLead?: boolean | undefined,
   name?: string | undefined
 ) => {
   const payload = {

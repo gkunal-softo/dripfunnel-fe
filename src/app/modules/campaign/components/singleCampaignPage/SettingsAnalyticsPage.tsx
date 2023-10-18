@@ -3,8 +3,8 @@ import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {FilterForLeads} from '../createCampaignSteps/FilterForLeads'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {useNavigate, useParams} from 'react-router'
-import {updateCampaign, updateCampaignDetails} from '../../core/_requests'
+import {useParams} from 'react-router'
+import {updateCampaignDetails} from '../../core/_requests'
 import {toast} from 'react-toastify'
 
 export const SettingsAnalyticsPage = ({

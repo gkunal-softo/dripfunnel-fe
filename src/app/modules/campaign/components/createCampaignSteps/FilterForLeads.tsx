@@ -19,6 +19,8 @@ export const FilterForLeads = ({
 }) => {
   const {formatMessage} = useIntl()
 
+  console.log(excludeTeamCampaignLead, ' team ', excludeOtherCampaignLead, ' other ')
+
   return (
     <>
       <div className='filter-selection'>
@@ -32,7 +34,7 @@ export const FilterForLeads = ({
                 className='mt-2'
                 type='checkbox'
                 onChange={(e) => {
-                  setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
+                  setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
                   isSetting && setIsClicked(true)
                 }}
                 checked={excludeOtherCampaignLead}
@@ -47,7 +49,7 @@ export const FilterForLeads = ({
                 className='mt-2'
                 type='checkbox'
                 onChange={(e) => {
-                  setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
+                  setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
                   isSetting && setIsClicked(true)
                 }}
                 checked={excludeTeamCampaignLead}
