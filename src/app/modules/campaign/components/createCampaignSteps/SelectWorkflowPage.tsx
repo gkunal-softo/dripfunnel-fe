@@ -100,18 +100,8 @@ export const SelectWorkflowPage = ({
     }
   }
 
-  const handleTabClick = (tab: number) => {
-    if (tab === 1) {
-      getSystemTemplates()
-    } else {
-      getUserTemplates()
-    }
-  }
-
   useEffect(() => {
-    if (key === 1) {
-      getSystemTemplates()
-    }
+    getSystemTemplates()
   }, [])
 
   return (
@@ -120,12 +110,16 @@ export const SelectWorkflowPage = ({
         <div className='row g-6 g-xl-9'>
           <Tabs
             activeTab={1}
-            className='font-size-13'
-            ulClassName='text-muted  dark-border setting-tabs'
-            activityClassName='bg-primary'
+            className='font-size-14 mt-7 px-2'
+            ulClassName='text-black dark-border setting-tabs'
+            activityClassName='active-primary initial-width'
             onClick={(event, tab) => {
               setKey(tab)
-              handleTabClick(tab)
+              if (tab === 1) {
+                getSystemTemplates()
+              } else if (tab === 2) {
+                getUserTemplates()
+              }
             }}
           >
             {
