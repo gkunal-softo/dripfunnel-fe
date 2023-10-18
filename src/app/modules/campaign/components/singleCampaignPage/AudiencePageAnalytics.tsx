@@ -51,7 +51,7 @@ export const AudiencePageAnalytics = ({
           })
         }
       } else {
-        toast.error(formatMessage({id: 'something went wrong'}))
+        toast.error(formatMessage({id: 'Campaign id not found'}))
       }
     } catch (error: any) {
       setLoader(false)
