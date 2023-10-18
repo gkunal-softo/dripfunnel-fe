@@ -61,7 +61,7 @@ export function ForgotPassword() {
     >
       {(formik) => (
         <Form
-          className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework'
+          className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework pt-10'
           id='kt_login_password_reset_form'
         >
           <div className='mb-24px'>
