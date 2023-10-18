@@ -94,6 +94,8 @@ export const SelectWorkflowPage = ({
             toast.error(formatMessage({id: error}))
           })
         }
+      } else {
+        toast.error(formatMessage({id: 'something went wrong'}))
       }
     } catch (error: any) {
       console.log(error)

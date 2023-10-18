@@ -40,6 +40,8 @@ export const ActivityLogs = () => {
                 toast.error(formatMessage({id: error}))
               })
             }
+          } else {
+            toast.error(formatMessage({id: 'something went wrong'}))
           }
         } catch (error: any) {
           setLoader(false)

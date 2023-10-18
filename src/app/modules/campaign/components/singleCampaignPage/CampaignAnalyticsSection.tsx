@@ -9,6 +9,8 @@ import {CampaignObject} from '../../core/_models'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {useNavigate} from 'react-router-dom'
 import {useAuth} from '../../../../../../src/app/modules/auth/core/Auth'
+import {useIntl} from 'react-intl'
+import {toast} from 'react-toastify'
 
 export const CampaignAnalyticsSection = () => {
   const [campaignData, setCampaignData] = useState<CampaignObject>()
@@ -16,6 +18,7 @@ export const CampaignAnalyticsSection = () => {
   const {setStepperIndex} = useAuth()
   const {campaignId} = useParams()
   const [loader, setLoader] = useState<boolean>(false)
+  const {formatMessage} = useIntl()
 
   const getCampaignData = async () => {
     try {
@@ -37,6 +40,8 @@ export const CampaignAnalyticsSection = () => {
           }
           setCampaignData(data)
         }
+      } else {
+        toast.error(formatMessage({id: 'something went wrong'}))
       }
     } catch (error: any) {
       setLoader(false)
