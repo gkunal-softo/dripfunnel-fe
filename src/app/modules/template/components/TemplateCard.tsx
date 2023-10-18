@@ -76,7 +76,7 @@ export function TemplateCard({
   }, [status])
   return (
     <>
-      <div className='col-xxl-2 col-xl-3 col-lg-4 col-md-6'>
+      <div className='col px-3 template-col'>
         <div className='Template-Card-Wrapper mt-5'>
           <div className='card'>
             {userId && teamId && (
