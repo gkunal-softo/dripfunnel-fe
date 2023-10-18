@@ -63,7 +63,6 @@ const ToolbarWrapper = () => {
   const [linkedinEmail, setLinkedinEmail] = useState<string>('')
 
   // api calling starts
-
   //Billing API Call
 
   useEffect(() => {
@@ -76,12 +75,6 @@ const ToolbarWrapper = () => {
       }
     }
   }, [billingData]) // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    if (key === 3 && selected === 'Starter') {
-      setShowBillingModal(true)
-    }
-  }, [key])
 
   useEffect(() => {
     const getProfileInfo = async () => {
@@ -282,7 +275,12 @@ const ToolbarWrapper = () => {
             className='font-size-13'
             ulClassName='text-muted  dark-border setting-tabs'
             activityClassName='bg-primary'
-            onClick={(event, tab) => setKey(tab)}
+            onClick={(event, tab) => {
+              setKey(tab)
+              if (tab === 3 && selected === 'Starter') {
+                setShowBillingModal(true)
+              }
+            }}
           >
             <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
               <PageTitle
@@ -324,14 +322,16 @@ const ToolbarWrapper = () => {
             <Tab
               title={
                 (
-                  <div>
-                    <img
-                      src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
-                      alt='lock icon'
-                      width={15}
-                      className={`me-2 mt-4${selected === 'Starter' ? 'd-block' : 'd-none'}`}
-                      height={15}
-                    />
+                  <div className='d-flex flex-row'>
+                    <div>
+                      <img
+                        src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
+                        alt='lock icon'
+                        width={15}
+                        className={`me-2 ${selected === 'Starter' ? 'd-block' : 'd-none'}`}
+                        height={15}
+                      />
+                    </div>
                     {formatMessage({id: 'Team'})}
                   </div>
                 ) as any
