@@ -56,6 +56,7 @@ const LeadTable = ({
         document.body.appendChild(link)
         link.click()
         link.remove()
+        setGeneralShowModal(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -174,7 +175,11 @@ const LeadTable = ({
                                   />
                                 </div>
                                 <div className='d-flex justify-content-start flex-column'>
-                                  <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
+                                  <a
+                                    href={item?.profileLinkedInURL}
+                                    target='_blank'
+                                    className='text-dark fw-bold text-hover-primary fs-6'
+                                  >
                                     {item?.firstName} {item?.lastName}
                                   </a>
                                   <span className='text-muted fw-semibold text-muted d-block fs-7'>
