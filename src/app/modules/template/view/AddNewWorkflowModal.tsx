@@ -50,7 +50,7 @@ export const AddNewWorkflowModal = ({
       >
         <Modal.Header closeButton className='border-bottom-0'>
           <div className='font-size-16 fw-bold'>
-            {formatMessage({id: 'Create new custom template'})}
+            {formatMessage({id: 'Create new custom workflow'})}
           </div>
         </Modal.Header>
         <Formik
@@ -69,14 +69,14 @@ export const AddNewWorkflowModal = ({
                   fieldName={'workflowName'}
                   formik={formik}
                   placeholder={formatMessage({id: 'Enter workflow name'})}
-                  label={formatMessage({id: 'Enter name for workflow'})}
+                  label={formatMessage({id: 'Enter workflow name'})}
                   isStarRequired={false}
                   isTooltipNotRequired={true}
                 />
               </Modal.Body>
               <Modal.Footer className='pt-0 border-top-0'>
                 <BasicButton
-                  height='48px'
+                  height='40px'
                   border='1px solid var(--orange-color)'
                   color='#fff'
                   textColor='var(--orange-color)'
@@ -96,7 +96,7 @@ export const AddNewWorkflowModal = ({
                   buttonText={formatMessage({id: 'Add Workflow'})}
                   loading={creatingWorkflow}
                   isdisable={creatingWorkflow}
-                  height={48}
+                  height={40}
                   marginButtom={'mb-0'}
                 />
               </Modal.Footer>
