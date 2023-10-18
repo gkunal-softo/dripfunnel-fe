@@ -57,7 +57,7 @@ export const SettingsAnalyticsPage = ({
           })
         }
       } else {
-        toast.error(formatMessage({id: 'something went wrong'}))
+        toast.error(formatMessage({id: 'Campaign id not found'}))
       }
     } catch (error: any) {
       console.log(error)
