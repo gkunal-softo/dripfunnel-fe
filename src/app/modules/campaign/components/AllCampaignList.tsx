@@ -73,7 +73,7 @@ export const AllCampaignList = () => {
     <>
       <div className='d-flex justify-content-between px-2'>
         <div>
-          <h4 className='mb-4'> {formatMessage({id: 'Campaigns'})}</h4>
+          <h4 className='mt-3 '> {formatMessage({id: 'Campaigns'})}</h4>
         </div>
         <div>
           <button
