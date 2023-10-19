@@ -15,7 +15,7 @@ const Navbar = () => {
   const {currentUser} = useAuth()
 
   return (
-    <div className='app-navbar flex-shrink-0'>
+    <div className='app-navbar flex-shrink-0 pe-6'>
       <div className={clsx('app-navbar-item align-items-stretch', itemClass)}>
         {/* <Search /> */}
       </div>
