@@ -2,7 +2,7 @@ import {FC, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toast} from 'react-toastify'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
-import {deleteCampaign} from '../core/_requests'
+import {deleteCampaign, deleteLeadList} from '../core/_requests'
 import '../styles/_campaign.scss'
 import {campaignStatus} from '../core/_constants'
 
@@ -11,15 +11,25 @@ export const CampaignDropdown = ({
   campaignId,
   status,
   getCampaignsList,
+  leadListId,
+  textMessage,
+  headingMessage,
+  leadListCount,
+  key,
+  setOpenLeadsDeleteModal,
 }: {
   isOpenCampaignOptions: boolean
-  campaignId: number
-  status: string
+  campaignId: number | undefined
+  status?: string
   getCampaignsList: () => void
+  leadListId?: number | undefined
+  textMessage: string
+  headingMessage: string
+  leadListCount?: number
+  key?: number
+  setOpenLeadsDeleteModal?: any
 }) => {
   const {formatMessage} = useIntl()
-
-  // useStates
   const [openDeleteCampaignModal, setOpenDeleteCampaignModal] = useState<boolean>(false)
   const [deletingCampaign, setDeletingCampaign] = useState<boolean>(false)
 
@@ -31,29 +41,66 @@ export const CampaignDropdown = ({
     }
     try {
       setDeletingCampaign(true)
-      const {
-        data: {success, errors},
-      } = await deleteCampaign(campaignId)
-      if (success) {
-        setDeletingCampaign(false)
-        setOpenDeleteCampaignModal(false)
-        getCampaignsList()
-        toast.success(formatMessage({id: 'Campaign Deleted successfully'}))
-      } else {
-        setDeletingCampaign(false)
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
+      if (campaignId) {
+        const {
+          data: {success, errors},
+        } = await deleteCampaign(campaignId)
+        if (success) {
+          setDeletingCampaign(false)
+          setOpenDeleteCampaignModal(false)
+          getCampaignsList()
+          toast.success(formatMessage({id: 'Campaign Deleted successfully'}))
+        } else {
+          setDeletingCampaign(false)
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
       }
     } catch (err) {
       setDeletingCampaign(false)
       console.log(err)
     }
   }
+
+  const handleDeleteLeadList = async () => {
+    if (leadListId) {
+      if (leadListCount === 1) {
+        toast.error(formatMessage({id: 'Cannot deleted only 1 leadlist'}))
+        setOpenDeleteCampaignModal(false)
+        return
+      }
+      try {
+        if (campaignId) {
+          const {
+            data: {success, errors},
+          } = await deleteLeadList(campaignId, leadListId)
+          if (success) {
+            setOpenDeleteCampaignModal(false)
+            getCampaignsList()
+            toast.success(formatMessage({id: 'Lead list Deleted successfully'}))
+            setOpenLeadsDeleteModal(null)
+          } else {
+            errors.forEach((error: string) => {
+              toast.error(formatMessage({id: error}))
+            })
+          }
+        }
+      } catch (error: any) {
+        console.log(error)
+      }
+    }
+  }
+
   return (
     <>
       {isOpenCampaignOptions ? (
-        <div className='menu menu-sub menu-sub-dropdown data-room-option-dropdown show campaign-dropdown'>
+        <div
+          className={`menu menu-sub menu-sub-dropdown data-room-option-dropdown show  ${
+            leadListId ? 'leadList-dropdown' : 'campaign-dropdown'
+          }`}
+          key={key}
+        >
           <div className='option-padding' onClick={() => setOpenDeleteCampaignModal(true)}>
             <p className='mb-0 text-dark'>{formatMessage({id: 'Delete'})}</p>
           </div>
@@ -64,12 +111,11 @@ export const CampaignDropdown = ({
       <DeleteConfirmationModal
         showDeleteModal={openDeleteCampaignModal}
         setDeleteShowModal={setOpenDeleteCampaignModal}
-        headingMessage={formatMessage({id: 'Delete Campaign'})}
-        description={formatMessage({
-          id: 'Are you sure you want to delete this campaign?',
-        })}
-        handleDelete={handleDeleteCampaign}
+        headingMessage={headingMessage}
+        description={textMessage}
+        handleDelete={leadListId ? handleDeleteLeadList : handleDeleteCampaign}
         deleteLoading={deletingCampaign}
+        id={leadListId}
       />
     </>
   )

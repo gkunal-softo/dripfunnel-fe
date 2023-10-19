@@ -3,7 +3,7 @@ import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {FilterForLeads} from './FilterForLeads'
 import {useNavigate, useParams} from 'react-router-dom'
-import {getCampaignDetails, updateCampaign} from '../../core/_requests'
+import {getCampaignDetails, updateCampaign, updateCampaignDetails} from '../../core/_requests'
 import {CampaignObject} from '../../core/_models'
 import {useTimeUnit} from '../../../../hooks/useTimeUnit'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
@@ -60,7 +60,11 @@ export const CampaignSettingsPage = ({
         const campaignValue = parseInt(campaignId, 10)
         const {
           data: {success, errors, data},
-        } = await updateCampaign(campaignValue, excludeOtherCampaignLead, excludeTeamCampaignLead)
+        } = await updateCampaignDetails(
+          campaignValue,
+          excludeOtherCampaignLead,
+          excludeTeamCampaignLead
+        )
         if (success) {
           toast.success(formatMessage({id: 'All Steps Completed successfully'}))
           navigate('/campaigns')

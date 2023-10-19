@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useState, useEffect} from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useNavigate} from 'react-router-dom'
@@ -67,30 +67,26 @@ export function TemplateCard({
       console.log(err)
     }
   }
+  const [formattedStatus, setFormattedStatus] = useState('')
+  useEffect(() => {
+    if (status) {
+      const formattedStatus = status.charAt(0).toUpperCase() + status.slice(1).toLowerCase()
+      setFormattedStatus(formattedStatus)
+    }
+  }, [status])
   return (
     <>
-      <div className='col-md-5 col-xl-3 '>
+      <div className='col px-3 template-col'>
         <div className='Template-Card-Wrapper mt-5'>
           <div className='card'>
-            <p className='edit-icon bg-white text-dark p-2 rounded'>
-              {formatMessage({id: 'Last edited :'})}&nbsp;
-              <span>
-                {getDateValue(lastEditedDate?.toString())
-                  ? getDateValue(lastEditedDate?.toString())
-                  : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
-              </span>
-            </p>
-            <p className='img-title text-light p-2 rounded' style={{backgroundColor: '#ff8f55'}}>
-              {userId && fullName}
-              {!userId && formatMessage({id: 'DripFunnel'})}
-            </p>
-            {status && (
-              <p
-                className={`${
-                  status === 'COMPLETE' ? 'text-success' : 'text-danger'
-                } status-title bg-white fw-semibold py-2 px-3 rounded-pill`}
-              >
-                {status}
+            {userId && teamId && (
+              <p className='edit-icon font-size-12'>
+                {formatMessage({id: 'Last edited :'})}&nbsp;
+                <span>
+                  {getDateValue(lastEditedDate?.toString())
+                    ? getDateValue(lastEditedDate?.toString())
+                    : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
+                </span>
               </p>
             )}
             <div onClick={() => setOpenDeleteModal(true)}>
@@ -99,52 +95,68 @@ export function TemplateCard({
                   className='delete-icon cursor-pointer'
                   src={toAbsoluteUrl('/media/icons/investor-updates/deleteRed.svg')}
                   alt='delete'
-                  height='20px'
-                  width='20px'
+                  height='18px'
+                  width='18px'
                 />
               )}
             </div>
-            <img src={thumbnailImg} className='img-fluid' alt='Card' />
+            <div className='d-flex justify-content-center align-items-center p-6'>
+              <img
+                src={thumbnailImg}
+                className={`img-fluid ${userId && teamId ? 'pt-6' : ''}`}
+                alt='Card'
+              />
+            </div>
             <div className='template-card-body'>
-              <div className='py-5 d-flex align-items-center justify-content-between '>
-                <h5 className='card-title px-2'>{btnText}</h5>
-
-                <button className='btn btn-outline p-3 text-center ms-2'>
+              <div className='pb-5 d-flex flex-column'>
+                <h5 className='card-title px-2 m-0 font-size-16'>{btnText}</h5>
+                <div className='font-size-12 px-2'>
+                  {formatMessage({id: 'Save on :'})}
+                  <span className='ms-1'>
+                    {getDateValue(creationDate?.toString())
+                      ? getDateValue(creationDate?.toString())
+                      : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}
+                  </span>
+                </div>
+              </div>
+              <div
+                className={`d-flex ${status ? 'justify-content-between' : 'justify-content-end'}`}
+              >
+                {status && (
+                  <div
+                    className={`${
+                      status === 'COMPLETE' ? 'complete' : 'incomplete'
+                    } d-flex align-self-center rounded-pill p-2`}
+                  >
+                    {formattedStatus}
+                  </div>
+                )}
+                <button className='btn p-3 px-4 text-center ms-2 view-btn'>
                   <div
                     className='d-flex justify-space-between cursor-pointer'
                     onClick={() => navigate(`${workflowId}`)}
                   >
                     {userId && teamId ? (
                       <img
-                        src={toAbsoluteUrl('/media/icons/duotune/general/pencil.svg')}
+                        src={toAbsoluteUrl('/media/icons/duotune/general/edit.svg')}
                         alt='delete'
-                        height='20px'
-                        width='20px'
+                        height='16px'
+                        width='16px'
                         className='me-2'
                       />
                     ) : (
                       <img
-                        className='me-4'
+                        className='me-3'
                         width='18px'
                         height='18px'
-                        src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
+                        src={toAbsoluteUrl('/media/icons/duotune/general/view.svg')}
                       />
                     )}
-                    <span>
-                      {userId && teamId
-                        ? formatMessage({id: 'View/Edit'})
-                        : formatMessage({id: 'Preview'})}
+                    <span className='view-text'>
+                      {userId && teamId ? formatMessage({id: 'Edit'}) : formatMessage({id: 'View'})}
                     </span>
                   </div>
                 </button>
-              </div>
-              <div className='d-flex justify-content-start fw-light'>
-                {formatMessage({id: 'Saved on :'})}
-                <span className='ms-1'>
-                  {getDateValue(creationDate?.toString())
-                    ? getDateValue(creationDate?.toString())
-                    : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}
-                </span>
               </div>
             </div>
           </div>

@@ -31,11 +31,11 @@ const AddEndNodeDropdown = ({
       {workflowStepId ? (
         openAddActionBtn === workflowStepId && openAddBtnBool === isPositiveProp ? (
           <div className='menu menu-sub menu-sub-dropdown data-room-option-dropdown show add-end-dropdown-style'>
-            <div className='px-7 py-3'>
-              <div className='fs-5 text-dark fw-bolder'>{formatMessage({id: 'Actions'})}</div>
+            <div className='px-5 py-3'>
+              <div className='font-size-14 text-black fw-bold'>
+                {formatMessage({id: 'Actions'})}
+              </div>
             </div>
-
-            <div className='separator border-gray-200'></div>
 
             {dropdownOptionsList?.map((option: workflowAction) => (
               <>
@@ -44,11 +44,8 @@ const AddEndNodeDropdown = ({
                   key={option?.workflowActionId}
                   onClick={() => handleOptionClick(option?.workflowActionId)}
                 >
-                  <p className='mb-0 text-dark'>{option.name}</p>
+                  <p className='option-action mb-0'>{option.name}</p>
                 </div>
-
-                {dropdownOptionsList[dropdownOptionsList.length - 1].workflowActionId !==
-                  option.workflowActionId && <div className='separator border-gray-200'></div>}
               </>
             ))}
           </div>
@@ -56,11 +53,11 @@ const AddEndNodeDropdown = ({
       ) : openFirstAddBtnBool ? (
         <>
           <div className='menu menu-sub menu-sub-dropdown data-room-option-dropdown show add-end-dropdown-style'>
-            <div className='px-7 py-3'>
-              <div className='fs-5 text-dark fw-bolder'>{formatMessage({id: 'Actions'})}</div>
+            <div className='px-5 py-3'>
+              <div className='font-size-14 text-black fw-bold'>
+                {formatMessage({id: 'Actions'})}
+              </div>
             </div>
-
-            <div className='separator border-gray-200'></div>
 
             {dropdownOptionsList?.map((option: workflowAction) => (
               <>
@@ -69,11 +66,8 @@ const AddEndNodeDropdown = ({
                   key={option?.workflowActionId}
                   onClick={() => handleOptionClick(option?.workflowActionId)}
                 >
-                  <p className='mb-0 text-dark'>{option.name}</p>
+                  <p className='option-action mb-0 text-dark'>{option.name}</p>
                 </div>
-
-                {dropdownOptionsList[dropdownOptionsList.length - 1].workflowActionId !==
-                  option.workflowActionId && <div className='separator border-gray-200'></div>}
               </>
             ))}
           </div>

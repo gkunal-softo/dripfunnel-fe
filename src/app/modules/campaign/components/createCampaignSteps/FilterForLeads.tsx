@@ -32,10 +32,10 @@ export const FilterForLeads = ({
                 className='mt-2'
                 type='checkbox'
                 onChange={(e) => {
-                  setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
+                  setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
                   isSetting && setIsClicked(true)
                 }}
-                checked={excludeTeamCampaignLead}
+                checked={excludeOtherCampaignLead}
               />{' '}
               <label>
                 {formatMessage({id: 'Same leads found in an other campaigns'})}
@@ -47,10 +47,10 @@ export const FilterForLeads = ({
                 className='mt-2'
                 type='checkbox'
                 onChange={(e) => {
-                  setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
+                  setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
                   isSetting && setIsClicked(true)
                 }}
-                checked={excludeOtherCampaignLead}
+                checked={excludeTeamCampaignLead}
               />
               <label>
                 {formatMessage({id: 'Same leads found in campaigns of your team members'})}

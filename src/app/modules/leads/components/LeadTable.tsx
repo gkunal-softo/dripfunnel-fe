@@ -56,6 +56,7 @@ const LeadTable = ({
         document.body.appendChild(link)
         link.click()
         link.remove()
+        setGeneralShowModal(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))

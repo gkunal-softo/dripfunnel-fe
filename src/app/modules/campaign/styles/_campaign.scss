@@ -12,6 +12,7 @@
 
 .create-campaign-btn {
   background-color: #ff8f55;
+
   &:hover {
     background-color: var(--orange-color) !important;
   }
@@ -201,9 +202,14 @@
   color: white;
   width: 148px;
   height: 40px;
+
   &:hover {
     background-color: #0173e1 !important;
   }
+}
+
+.leadList-name {
+  color: #a1a5b7;
 }
 
 //Add account
@@ -431,4 +437,23 @@
   right: 2%;
   width: 100px;
   z-index: 1;
+}
+
+.leadList-dropdown {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden;
+  position: absolute;
+  top: 45%;
+  right: 3%;
+  width: 100px;
+  z-index: 1;
+}
+
+.active-primary {
+  background-color: var(--blue-color) !important;
+}
+
+.initial-width {
+  width: 150px !important;
+  left: 0;
 }
