@@ -172,12 +172,14 @@ export const OnboardingPage = () => {
                     <div className='mt-7'>
                       <BasicButton
                         buttonText={formatMessage({id: 'Continue'})}
+                        onClick={() => continueConnect()}
                         minWidth={89}
                         height='40px'
                         color='var(--orange-color)'
                         hoverColor='var(--orange-hover-color)'
                         textColor='#fff'
                         padding='12px 10px'
+                        disabled={false}
                       />
                     </div>
                   </div>
@@ -227,6 +229,7 @@ export const OnboardingPage = () => {
                           hoverColor='var(--orange-hover-color)'
                           textColor='#fff'
                           padding='12px 10px'
+                          disabled={false}
                         />
                       </div>
                     </div>
