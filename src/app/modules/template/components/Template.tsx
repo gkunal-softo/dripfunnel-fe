@@ -84,8 +84,10 @@ export function Template() {
   }, [])
 
   return (
-    <div className='card p-4'>
-      <div className='title d-flex justify-content-between ps-4 pt-2'>
+
+    <div className='card p-4 mt-3'>
+      <div className='title d-flex justify-content-between ps-2'>
+
         <PageHeading
           title={formatMessage({id: 'Workflow'})}
           description={formatMessage({
