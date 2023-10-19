@@ -84,8 +84,10 @@ export function Template() {
   }, [])
 
   return (
+
     <div className='card p-4 mt-3'>
       <div className='title d-flex justify-content-between ps-2'>
+
         <PageHeading
           title={formatMessage({id: 'Workflow'})}
           description={formatMessage({
@@ -95,7 +97,7 @@ export function Template() {
           breadcrumbs={profileBreadCrumbs}
           breadcrumbTitle={formatMessage({id: 'Workflow'})}
         ></PageHeading>
-        <div className='mt-3 me-3'>
+        <div className='pt-2 pe-4'>
           <BasicButton
             buttonText={formatMessage({id: 'Create Workflow'})}
             onClick={() => setOpenCreateWorkflowModal(true)}
@@ -109,7 +111,7 @@ export function Template() {
       </div>
       <Tabs
         activeTab={1}
-        className='font-size-14 mt-7 px-2'
+        className='font-size-14 mt-7 px-4'
         ulClassName='text-black dark-border setting-tabs'
         activityClassName='active-primary'
         onClick={(event, tab) => {
@@ -125,7 +127,7 @@ export function Template() {
           <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3`} key={key}>
             <div>
               <div className='gap-3'>
-                <div className='row g-5 p-3 d-flex align-content-stretch flex-wrap'>
+                <div className='row g-5 py-3 d-flex align-content-stretch flex-wrap'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
@@ -151,7 +153,7 @@ export function Template() {
             {workflowUserData.length !== 0 ? (
               <>
                 <div className='gap-3'>
-                  <div className='row g-6 p-3'>
+                  <div className='row g-5 py-3 d-flex align-content-stretch flex-wrap'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}
