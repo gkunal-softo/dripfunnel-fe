@@ -141,17 +141,6 @@ const LeadTable = ({
                   <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>
                     <thead>
                       <tr className='fw-bold text-muted'>
-                        {/* <th className='w-25px'>
-                          <div className='form-check form-check-sm form-check-custom form-check-solid'>
-                    <input
-                      className='form-check-input'
-                      type='checkbox'
-                      value='1'
-                      data-kt-check='true'
-                      data-kt-check-target='.widget-9-check'
-                    />
-                  </div>
-                        </th> */}
                         <th className='min-w-150px '>{formatMessage({id: 'Name'})}</th>
                         <th className='min-w-140px'>{formatMessage({id: 'Company'})}</th>
                         <th className='min-w-120px'>{formatMessage({id: 'Email'})}</th>
@@ -164,15 +153,6 @@ const LeadTable = ({
                         leadData.map((item: LeadDataObject) => {
                           return (
                             <tr key={item.leadId}>
-                              {/* <td>
-                                <div className='form-check form-check-sm form-check-custom form-check-solid'>
-                        <input
-                          className='form-check-input widget-9-check'
-                          type='checkbox'
-                          value='1'
-                        />
-                      </div>
-                              </td> */}
                               <td>
                                 <div className='d-flex align-items-center'>
                                   <div className='symbol symbol-45px me-5'>
