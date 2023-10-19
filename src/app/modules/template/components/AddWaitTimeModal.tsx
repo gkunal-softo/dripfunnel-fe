@@ -9,6 +9,7 @@ import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
 import {getSingleWorkflowStepValues, updateWorkflowStep} from '../core/_requests'
 import {toast} from 'react-toastify'
+import {workflowStepValue} from '../core/models/_workflowStepValues'
 
 export const AddWaitTimeModal = ({
   openTimeModal,
@@ -24,7 +25,7 @@ export const AddWaitTimeModal = ({
   workflowStepId: number | null
 }) => {
   const {formatMessage} = useIntl()
-
+  const [valueData, setValueData] = useState<workflowStepValue>()
   const initialValues = {
     delayTime: '',
     timeUnit: '',
@@ -37,25 +38,6 @@ export const AddWaitTimeModal = ({
       .max(2, formatMessage({id: 'The field may not be greater than two characters'}))
       .required('Time unit is required'),
   })
-
-  const getSingleWorkflowStepData = async (workflowStepId: number | null) => {
-    try {
-      const {
-        data: {data, success, errors},
-      } = await getSingleWorkflowStepValues(workflowStepId)
-
-      if (success) {
-        initialValues.delayTime = data?.primaryValue
-        initialValues.timeUnit = data?.secondaryValue
-      } else {
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (err) {
-      console.log(err)
-    }
-  }
 
   const handleUpdateDelayTimeValue = async (delayTime: string, unitTime: string) => {
     try {
@@ -78,16 +60,33 @@ export const AddWaitTimeModal = ({
       console.log(err)
     }
   }
+
+  const getSingleWorkflowStepData = async (workflowStepId: number | null) => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getSingleWorkflowStepValues(workflowStepId)
+
+      if (success) {
+        setValueData(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
   const unitOptions = [
     {id: '1', name: 'Days'},
     {id: '2', name: 'Hours'},
   ]
-
   useEffect(() => {
-    if (openTimeModal) {
+    if (workflowStepId) {
       getSingleWorkflowStepData(workflowStepId)
     }
-  }, [openTimeModal])
+  }, [workflowStepId])
   return (
     <>
       <Modal
@@ -111,60 +110,69 @@ export const AddWaitTimeModal = ({
           }}
           validateOnMount
         >
-          {(formik) => (
-            <Form>
-              <Modal.Body className='pt-0 pb-0'>
-                <div className='d-flex justify-content-center'>
-                  <TextInput
-                    fieldType={'number'}
-                    fieldName={'delayTime'}
-                    formik={formik}
-                    placeholder={formatMessage({id: 'Enter time'})}
-                    label={''}
-                    isStarRequired={false}
-                    isTooltipNotRequired={true}
-                    width={4}
-                  />
-                  <div className='select-time-unit'>
-                    <SelectInput
-                      label={''}
-                      isStarRequired={true}
-                      fieldName={'timeUnit'}
-                      placeholder={formatMessage({id: 'Select time Unit'})}
+          {(formik) => {
+            if (valueData) {
+              formik.initialValues.delayTime = valueData?.primaryValue
+              formik.initialValues.timeUnit = valueData?.secondaryValue
+            } else {
+              formik.initialValues.delayTime = ''
+              formik.initialValues.timeUnit = ''
+            }
+            return (
+              <Form>
+                <Modal.Body className='pt-0 pb-0'>
+                  <div className='d-flex justify-content-center'>
+                    <TextInput
+                      fieldType={'number'}
+                      fieldName={'delayTime'}
                       formik={formik}
-                      options={unitOptions}
-                      width={12}
-                      height={'50px'}
+                      placeholder={formatMessage({id: 'Enter time'})}
+                      label={''}
+                      isStarRequired={false}
+                      isTooltipNotRequired={true}
+                      width={4}
                     />
+                    <div className='select-time-unit'>
+                      <SelectInput
+                        label={''}
+                        isStarRequired={true}
+                        fieldName={'timeUnit'}
+                        placeholder={formatMessage({id: 'Select time Unit'})}
+                        formik={formik}
+                        options={unitOptions}
+                        width={12}
+                        height={'50px'}
+                      />
+                    </div>
                   </div>
-                </div>
-              </Modal.Body>
-              <Modal.Footer className='pt-0 border-top-0'>
-                <BasicButton
-                  height='40px'
-                  border='1px solid var(--orange-color)'
-                  color='#fff'
-                  textColor='var(--orange-color)'
-                  padding='12px 16px'
-                  onClick={() => {
-                    setOpenTimeModal(false)
-                  }}
-                  buttonText='Cancel'
-                  minWidth={56}
-                  customClass='me-4'
-                />
-                <CustomButton
-                  isSubmitting={formik.isSubmitting}
-                  isValid={formik.isValid}
-                  buttonText={formatMessage({id: 'Apply'})}
-                  loading={delayTimeLoader}
-                  isdisable={delayTimeLoader}
-                  height={40}
-                  marginButtom={'mb-0'}
-                />
-              </Modal.Footer>
-            </Form>
-          )}
+                </Modal.Body>
+                <Modal.Footer className='pt-0 border-top-0'>
+                  <BasicButton
+                    height='40px'
+                    border='1px solid var(--orange-color)'
+                    color='#fff'
+                    textColor='var(--orange-color)'
+                    padding='12px 16px'
+                    onClick={() => {
+                      setOpenTimeModal(false)
+                    }}
+                    buttonText='Cancel'
+                    minWidth={56}
+                    customClass='me-4'
+                  />
+                  <CustomButton
+                    isSubmitting={formik.isSubmitting}
+                    isValid={formik.isValid}
+                    buttonText={formatMessage({id: 'Apply'})}
+                    loading={delayTimeLoader}
+                    isdisable={delayTimeLoader}
+                    height={40}
+                    marginButtom={'mb-0'}
+                  />
+                </Modal.Footer>
+              </Form>
+            )
+          }}
         </Formik>
       </Modal>
     </>
