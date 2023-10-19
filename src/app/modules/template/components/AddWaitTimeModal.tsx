@@ -31,13 +31,11 @@ export const AddWaitTimeModal = ({
   }
   const workflowSchema = Yup.object().shape({
     delayTime: Yup.string()
-      .when('timeUnit', {
-        is: 'Hours',
-        then: Yup.string().max(12, 'Delay time must not exceed 12'),
-        otherwise: Yup.string().max(50, 'Delay time must not exceed 50'),
-      })
+      .max(2, formatMessage({id: 'The field may not be greater than two characters'}))
       .required('Delay time is required'),
-    timeUnit: Yup.string().required('Time unit is required'),
+    timeUnit: Yup.string()
+      .max(2, formatMessage({id: 'The field may not be greater than two characters'}))
+      .required('Time unit is required'),
   })
 
   const getSingleWorkflowStepData = async (workflowStepId: number | null) => {
