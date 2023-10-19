@@ -188,7 +188,8 @@ const LeadTable = ({
                                   </div>
                                   <div className='d-flex justify-content-start flex-column'>
                                     <a
-                                      href='#'
+                                      href={item?.profileLinkedInURL}
+                                      target='_blank'
                                       className='text-dark fw-bold text-hover-primary fs-6'
                                     >
                                       {item?.firstName} {item?.lastName}
@@ -299,7 +300,7 @@ const LeadTable = ({
                   {leadData &&
                     leadData.map((item: LeadDataObject) => {
                       return (
-                        <div key={item.leadId} className='mb-4 mobile-card'>
+                        <div key={item.leadId} className='mb-4 Template-Card-Wrapper'>
                           <div className='w-100 d-flex flex-column'>
                             <div className='d-flex flex-row justify-content-between mt-3 mx-3'>
                               <div className='d-flex flex-row'>
@@ -315,7 +316,11 @@ const LeadTable = ({
                                   style={{borderRadius: '24px'}}
                                 />
                                 <div className='mt-2 ms-1'>
-                                  <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
+                                  <a
+                                    href={item?.profileLinkedInURL}
+                                    target='_blank'
+                                    className='text-dark fw-bold text-hover-primary fs-6'
+                                  >
                                     {item?.firstName} {item?.lastName}
                                   </a>
                                 </div>
