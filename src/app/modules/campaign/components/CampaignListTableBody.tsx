@@ -21,6 +21,8 @@ export const CampaignListTableBody = ({
   createdAtDate,
   status,
   getCampaignsList,
+  leadlistCount,
+  totalLeadsCount,
 }: {
   key: number
   name: string
@@ -33,6 +35,8 @@ export const CampaignListTableBody = ({
   createdAtDate: string
   status: string
   getCampaignsList: () => void
+  leadlistCount: number | undefined
+  totalLeadsCount: number | undefined
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -120,7 +124,7 @@ export const CampaignListTableBody = ({
                 className='mt-n4 me-2'
                 src={toAbsoluteUrl('/media/icons/investor/hamburger.svg')}
               />
-              <p className='fw-bold table-body-dynamic-text'>{listOfLeads}</p>
+              <p className='fw-bold table-body-dynamic-text'>{leadlistCount}</p>
             </div>
             <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Lists of leads'})}</p>
           </td>
@@ -132,7 +136,7 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text'>{allLeads}</p>
+              <p className='fw-bold table-body-dynamic-text'>{totalLeadsCount}</p>
             </div>
             <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
           </td>

@@ -19,8 +19,6 @@ export const FilterForLeads = ({
 }) => {
   const {formatMessage} = useIntl()
 
-  console.log(excludeTeamCampaignLead, ' team ', excludeOtherCampaignLead, ' other ')
-
   return (
     <>
       <div className='filter-selection'>

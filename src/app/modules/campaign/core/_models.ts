@@ -13,6 +13,8 @@ export type campaignObject = {
   createdAt: string
   excludeOtherCampaignLead: boolean
   excludeTeamCampaignLead: boolean
+  totalLeadsCount?: number
+  leadlistCount?: number
 }
 
 export type newCampaignObject = {

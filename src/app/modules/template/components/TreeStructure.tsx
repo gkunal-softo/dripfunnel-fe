@@ -19,7 +19,7 @@ import {usePopper} from 'react-popper'
 import {workflowBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from './PageHeading'
 import {FullScreen, useFullScreenHandle} from 'react-full-screen'
-import {createUseGesture, dragAction, pinchAction, wheelAction} from '@use-gesture/react'
+import {createUseGesture, dragAction, pinchAction, wheelAction, useDrag} from '@use-gesture/react'
 import {useSpring, animated} from '@react-spring/web'
 import {actionType} from '../core/_contants'
 import {AddWaitTimeModal} from './AddWaitTimeModal'
@@ -341,9 +341,16 @@ const BinaryTree = ({
     scale: 1,
     rotateZ: 0,
   }))
+  const bind = useDrag(({down, offset: [ox, oy]}) => api.start({x: ox, y: oy, immediate: down}), {
+    bounds: {left: -350, right: 350, top: -250, bottom: 250},
+  })
   const ref = React.useRef<HTMLDivElement>(null)
   useGesture(
     {
+      onDrag: ({pinching, cancel, offset: [x, y], ...rest}) => {
+        if (pinching) return cancel()
+        api.start({x, y})
+      },
       onPinch: ({origin: [ox, oy], first, movement: [ms], offset: [s, a], memo}) => {
         if (first) {
           const {width, height, x, y} = ref.current!.getBoundingClientRect()
@@ -424,7 +431,7 @@ const BinaryTree = ({
               width='24px'
             />
           </div>
-          <animated.div>
+          <animated.div ref={ref} style={style} {...bind()}>
             <div className='binary-tree' style={{transform: `scale(${zoomLevel})`}}>
               <TreeStructure
                 node={tree}

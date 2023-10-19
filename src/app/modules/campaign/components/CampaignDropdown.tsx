@@ -16,6 +16,7 @@ export const CampaignDropdown = ({
   headingMessage,
   leadListCount,
   key,
+  setOpenLeadsDeleteModal,
 }: {
   isOpenCampaignOptions: boolean
   campaignId: number | undefined
@@ -26,6 +27,7 @@ export const CampaignDropdown = ({
   headingMessage: string
   leadListCount?: number
   key?: number
+  setOpenLeadsDeleteModal?: any
 }) => {
   const {formatMessage} = useIntl()
   const [openDeleteCampaignModal, setOpenDeleteCampaignModal] = useState<boolean>(false)
@@ -77,6 +79,7 @@ export const CampaignDropdown = ({
             setOpenDeleteCampaignModal(false)
             getCampaignsList()
             toast.success(formatMessage({id: 'Lead list Deleted successfully'}))
+            setOpenLeadsDeleteModal(null)
           } else {
             errors.forEach((error: string) => {
               toast.error(formatMessage({id: error}))
