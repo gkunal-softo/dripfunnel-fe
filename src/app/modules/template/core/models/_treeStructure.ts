@@ -5,8 +5,10 @@ export interface workflowAction {
   user: string
   workflowId: string
   campaignId: number
-  isEnd: boolean
+  type: string
   status: string
+  image: string
+  hasMessage: boolean
 }
 export interface workflowSteps {
   workflowStepId: number | null

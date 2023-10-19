@@ -16,6 +16,8 @@ import {PageHeading} from './PageHeading'
 import {FullScreen, useFullScreenHandle} from 'react-full-screen'
 import {createUseGesture, dragAction, pinchAction, wheelAction} from '@use-gesture/react'
 import {useSpring, animated} from '@react-spring/web'
+import {actionType} from '../core/_contants'
+import {AddWaitTimeModal} from './AddWaitTimeModal'
 
 const TreeStructure = ({
   node,
@@ -39,11 +41,16 @@ const TreeStructure = ({
   getSingleWorkflowData: (value: number) => void
   userId: number
   parentStepId: number | null
-  createWorkflowSteps: (a: number, b: number | null, c: string, d: boolean | null) => void
+  createWorkflowSteps: (
+    workflowId: number,
+    workflowStepId: number | null,
+    workflowActionId: string | undefined,
+    isPositive: boolean | null
+  ) => void
   isPositive: boolean | null
   isBinary: boolean | undefined
   dropdownOptionsList: workflowAction[]
-  endSequenceAction: string
+  endSequenceAction: string | undefined
   openAddActionBtn: number | null
   setOpenAddActionBtn: (value: number | null) => void
   openAddBtnBool: boolean | null
@@ -57,6 +64,8 @@ const TreeStructure = ({
   const [referenceElement, setReferenceElement] = useState<any>(null)
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
+  const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
+  const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
 
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     modifiers: [{name: 'arrow', options: {element: arrowElement}}],
@@ -122,58 +131,77 @@ const TreeStructure = ({
     )
   }
 
+  const handleAddWaitTime = (actionType: string | undefined) => {
+    if (actionType === 'WAIT') {
+      setOpenTimeModal(true)
+    }
+  }
   return (
     <>
       <div className='node'>
-        <div className='node-container'>
+        <div
+          className='node-container'
+          onClick={() => handleAddWaitTime(node?.workflowAction?.type)}
+        >
           <div
             className={`${
-              node?.workflowAction?.isEnd
+              node?.workflowAction?.type === actionType.END
                 ? isBinary
                   ? 'end-node-value'
                   : 'end-node-value-margin'
-                : isBinary
-                ? 'node-value'
-                : 'node-value-margin'
+                : node?.workflowAction?.type === actionType.ACTION
+                ? isBinary
+                  ? 'node-value'
+                  : 'node-value-margin'
+                : 'time-node'
             } d-flex justify-content-between`}
           >
             <img
-              className='ms-1'
-              width='18px'
+              src={node?.workflowAction?.image}
               height='18px'
-              src={toAbsoluteUrl('/media/icons/duotune/general/eye.png')}
-              alt='preview'
+              width='18px'
+              alt='icon'
+              className=''
+              style={{fill: 'white'}}
             />
             {node?.workflowAction?.name}
-            <div className='card-option-wrapper'>
-              <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
-                <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
-                  {' '}
-                  {userId && (
-                    <img
-                      className='me-1 cursor-pointer'
-                      src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
-                      alt='kebab-menu'
-                    ></img>
-                  )}
-                </div>{' '}
-                <TreeNodeDropdown
-                  isOpenTreeNode={isOpenTreeNode}
-                  workflowStepId={node?.workflowStepId}
-                  getSingleWorkflowData={getSingleWorkflowData}
-                  workflowId={workflowId}
-                />
-              </OutsideClickHandler>
-            </div>
+            {(node?.workflowAction?.type === actionType.END ||
+              node?.workflowAction?.type === actionType.ACTION) && (
+              <div className='card-option-wrapper'>
+                <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
+                  <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
+                    {' '}
+                    {userId && (
+                      <img
+                        className='me-1 cursor-pointer'
+                        height='18px'
+                        width='18px'
+                        src={toAbsoluteUrl('/media/icons/investor/three-dots-white.svg')}
+                        alt='kebab-menu'
+                      ></img>
+                    )}
+                  </div>{' '}
+                  <TreeNodeDropdown
+                    isOpenTreeNode={isOpenTreeNode}
+                    workflowStepId={node?.workflowStepId}
+                    getSingleWorkflowData={getSingleWorkflowData}
+                    workflowId={workflowId}
+                    hasMessage={node?.workflowAction?.hasMessage}
+                  />
+                </OutsideClickHandler>
+              </div>
+            )}
           </div>
-          {node?.workflowAction?.isEnd ? null : <div className='vertical-line'></div>}
+          {node?.workflowAction?.type === actionType.END ? null : (
+            <div className='vertical-line'></div>
+          )}
         </div>
         {node?.workflowAction?.isBinary ? (
-          node?.workflowAction?.isEnd ? null : (
+          node?.workflowAction?.type === actionType.END ? null : (
             <div className='horizontal-line'></div>
           )
         ) : null}
-        {!node?.workflowAction?.isEnd &&
+        {node?.workflowAction?.type !== actionType.END &&
           (node?.workflowAction?.isBinary ? (
             <>
               <div className='node-children'>
@@ -237,6 +265,13 @@ const TreeStructure = ({
             </>
           ))}
       </div>
+      <AddWaitTimeModal
+        openTimeModal={openTimeModal}
+        setOpenTimeModal={setOpenTimeModal}
+        delayTimeLoader={delayTimeLoader}
+        setdelayTimeLoader={setdelayTimeLoader}
+        workflowStepId={node?.workflowStepId}
+      />
     </>
   )
 }
@@ -258,9 +293,14 @@ const BinaryTree = ({
   workflowId: number
   getSingleWorkflowData: (value: number) => void
   userId: number
-  createWorkflowSteps: (a: number, b: number | null, c: string, d: boolean | null) => void
+  createWorkflowSteps: (
+    workflowId: number,
+    workflowStepId: number | null,
+    workflowActionId: string | undefined,
+    isPositive: boolean | null
+  ) => void
   dropdownOptionsList: workflowAction[]
-  endSequenceAction: string
+  endSequenceAction: string | undefined
   openAddActionBtn: number | null
   setOpenAddActionBtn: (value: number | null) => void
   openAddBtnBool: boolean | null
@@ -379,7 +419,7 @@ const BinaryTree = ({
               width='24px'
             />
           </div>
-          <animated.div ref={ref} style={style}>
+          <animated.div>
             <div className='binary-tree' style={{transform: `scale(${zoomLevel})`}}>
               <TreeStructure
                 node={tree}
@@ -456,22 +496,24 @@ const TreeDiagram = ({
   const createWorkflowSteps = async (
     workflowId: number,
     workflowStepId: number | null,
-    workflowActionId: string,
+    workflowActionId: string | undefined,
     isPositive: boolean | null
   ) => {
     try {
       setOpenAddActionBtn(null)
-      const {
-        data: {success, errors},
-      } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
-      if (success) {
-        toast.success(formatMessage({id: 'Action added successfully'}))
-        getSingleWorkflowData!(workflowId)
-        getAllWorkflowActions()
-      } else {
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
+      if (workflowId && workflowActionId) {
+        const {
+          data: {success, errors},
+        } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
+        if (success) {
+          toast.success(formatMessage({id: 'Action added successfully'}))
+          getSingleWorkflowData!(workflowId)
+          getAllWorkflowActions()
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
       }
     } catch (err) {
       console.log(err)
@@ -484,8 +526,9 @@ const TreeDiagram = ({
       } = await getWorkflowActions()
 
       if (success) {
-        setDropdownOptionsList(data.filter((obj: {isEnd: boolean}) => !obj.isEnd))
-        setEndSequenceAction(data.find((item: {isEnd: boolean}) => item.isEnd))
+        setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type !== actionType.END))
+        const endAction = data.filter((item: {type: string}) => item.type === actionType.END)!
+        setEndSequenceAction(endAction)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -499,6 +542,7 @@ const TreeDiagram = ({
   useEffect(() => {
     getAllWorkflowActions()
   }, [])
+
   const [zoomLevel, setZoomLevel] = useState(1)
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
@@ -518,7 +562,7 @@ const TreeDiagram = ({
           userId={singleWorkflowData?.userId}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
-          endSequenceAction={endSequenceAction!.workflowActionId}
+          endSequenceAction={endSequenceAction?.workflowActionId}
           openAddActionBtn={openAddActionBtn}
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
