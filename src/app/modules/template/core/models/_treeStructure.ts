@@ -7,6 +7,8 @@ export interface workflowAction {
   campaignId: number
   type: string
   status: string
+  image: string
+  hasMessage: boolean
 }
 export interface workflowSteps {
   workflowStepId: number | null

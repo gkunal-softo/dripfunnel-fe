@@ -3,4 +3,5 @@ export interface workflowAction {
   isBinary: boolean
   name: string
   type: string
+  image: string
 }
