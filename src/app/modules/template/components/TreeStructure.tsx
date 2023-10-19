@@ -5,7 +5,12 @@ import OutsideClickHandler from 'react-outside-click-handler'
 import {TreeNodeDropdown} from './TreeNodeDropdown'
 import {AddEndNodeDropdown} from './AddEndNodeDropdown'
 import {useIntl} from 'react-intl'
-import {createWorkflowStep, getSingleWorkflow, getWorkflowActions} from '../core/_requests'
+import {
+  createWorkflowStep,
+  getSingleWorkflow,
+  getSingleWorkflowStepValues,
+  getWorkflowActions,
+} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useLocation} from 'react-router-dom'
 import {singleWorkflow, workflowSteps} from '../core/models/_treeStructure'
