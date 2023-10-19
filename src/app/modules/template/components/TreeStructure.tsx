@@ -1,4 +1,3 @@
-import React, {useEffect, useRef, useState} from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -18,6 +17,8 @@ import {createUseGesture, dragAction, pinchAction, wheelAction, useDrag} from '@
 import {useSpring, animated} from '@react-spring/web'
 import {actionType} from '../core/_contants'
 import {AddWaitTimeModal} from './AddWaitTimeModal'
+import {useEffect, useState} from 'react'
+import React from 'react'
 
 const TreeStructure = ({
   node,
