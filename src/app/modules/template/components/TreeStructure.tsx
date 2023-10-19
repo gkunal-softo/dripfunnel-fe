@@ -1,4 +1,3 @@
-import React, {useEffect, useRef, useState} from 'react'
 import '../styles/_template.scss'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -23,6 +22,8 @@ import {createUseGesture, dragAction, pinchAction, wheelAction, useDrag} from '@
 import {useSpring, animated} from '@react-spring/web'
 import {actionType} from '../core/_contants'
 import {AddWaitTimeModal} from './AddWaitTimeModal'
+import {useEffect, useState} from 'react'
+import React from 'react'
 
 const TreeStructure = ({
   node,
@@ -461,9 +462,11 @@ const BinaryTree = ({
 const TreeDiagram = ({
   workflowSteps,
   userIdValue,
+  isCampaign,
 }: {
   workflowSteps?: workflowSteps | undefined
   userIdValue?: number
+  isCampaign?: boolean
 }) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
@@ -484,12 +487,12 @@ const TreeDiagram = ({
   const pathname = location.pathname
   const parts = pathname.split('/')
   const workflowId = parts[parts.length - 1]
+
   const getSingleWorkflowData = async (workflowId: number) => {
     try {
       const {
         data: {data, success, errors},
       } = await getSingleWorkflow(workflowId)
-
       if (success) {
         setSingleWorkflowData(data)
       } else {
@@ -502,7 +505,11 @@ const TreeDiagram = ({
     }
   }
   useEffect(() => {
-    getSingleWorkflowData(parseInt(workflowId))
+    if (isCampaign) {
+      null
+    } else {
+      getSingleWorkflowData(parseInt(workflowId))
+    }
   }, [])
 
   const createWorkflowSteps = async (

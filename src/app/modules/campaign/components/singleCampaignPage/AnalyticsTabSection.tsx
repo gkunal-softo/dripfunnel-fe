@@ -40,6 +40,7 @@ export const AnalyticsTabSection = ({
             <TreeDiagram
               workflowSteps={campaignData?.workflow?.workflowSteps}
               userIdValue={campaignData?.userId}
+              isCampaign={true}
             />
           </div>
         </Tab>
