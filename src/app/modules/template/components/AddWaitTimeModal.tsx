@@ -34,9 +34,7 @@ export const AddWaitTimeModal = ({
     delayTime: Yup.string()
       .max(2, formatMessage({id: 'The field may not be greater than two characters'}))
       .required('Delay time is required'),
-    timeUnit: Yup.string()
-      .max(2, formatMessage({id: 'The field may not be greater than two characters'}))
-      .required('Time unit is required'),
+    timeUnit: Yup.string().required('Time unit is required'),
   })
 
   const handleUpdateDelayTimeValue = async (delayTime: string, unitTime: string) => {
@@ -114,9 +112,6 @@ export const AddWaitTimeModal = ({
             if (valueData) {
               formik.initialValues.delayTime = valueData?.primaryValue
               formik.initialValues.timeUnit = valueData?.secondaryValue
-            } else {
-              formik.initialValues.delayTime = ''
-              formik.initialValues.timeUnit = ''
             }
             return (
               <Form>
