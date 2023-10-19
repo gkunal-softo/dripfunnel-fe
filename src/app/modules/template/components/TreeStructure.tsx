@@ -449,9 +449,11 @@ const BinaryTree = ({
 const TreeDiagram = ({
   workflowSteps,
   userIdValue,
+  isCampaign,
 }: {
   workflowSteps?: workflowSteps | undefined
   userIdValue?: number
+  isCampaign?: boolean
 }) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
@@ -472,12 +474,12 @@ const TreeDiagram = ({
   const pathname = location.pathname
   const parts = pathname.split('/')
   const workflowId = parts[parts.length - 1]
+
   const getSingleWorkflowData = async (workflowId: number) => {
     try {
       const {
         data: {data, success, errors},
       } = await getSingleWorkflow(workflowId)
-
       if (success) {
         setSingleWorkflowData(data)
       } else {
@@ -490,7 +492,11 @@ const TreeDiagram = ({
     }
   }
   useEffect(() => {
-    getSingleWorkflowData(parseInt(workflowId))
+    if (isCampaign) {
+      null
+    } else {
+      getSingleWorkflowData(parseInt(workflowId))
+    }
   }, [])
 
   const createWorkflowSteps = async (
