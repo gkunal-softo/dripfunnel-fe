@@ -1,21 +1,15 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import Accordion from 'react-bootstrap/Accordion'
-import {connectLinkedin, getPlans} from '../core/_requests'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
+import {connectLinkedin, getPlans} from '../../onboarding/core/_requests'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {updateBillingAccess} from '../../profile/core/_requests'
 import {toast} from 'react-toastify'
-import TextInput from '../../widgets/components/Input/TextInput'
-import {Form, Formik} from 'formik'
-import * as Yup from 'yup'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {getLocation} from '../../auth/core/_requests'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers/AssetHelpers'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
