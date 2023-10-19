@@ -14,11 +14,13 @@ const TreeNodeDropdown = ({
   workflowStepId,
   getSingleWorkflowData,
   workflowId,
+  hasMessage,
 }: {
   isOpenTreeNode: boolean
   workflowStepId: number | null
   getSingleWorkflowData: (value: number) => void
   workflowId: number
+  hasMessage: boolean
 }) => {
   const {formatMessage} = useIntl()
 
@@ -101,17 +103,21 @@ const TreeNodeDropdown = ({
     <>
       {isOpenTreeNode ? (
         <div className='menu menu-sub menu-sub-dropdown data-room-option-dropdown show tree-node-dropdown'>
-          <div
-            className='option-padding'
-            onClick={() => {
-              setOpenInputBoxModal(true)
-              getSingleWorkflowStepData(workflowStepId)
-            }}
-          >
-            <p className='mb-0 text-dark'>{formatMessage({id: 'Customise'})}</p>
-          </div>
+          {hasMessage ? (
+            <>
+              <div
+                className='option-padding'
+                onClick={() => {
+                  setOpenInputBoxModal(true)
+                  getSingleWorkflowStepData(workflowStepId)
+                }}
+              >
+                <p className='mb-0 text-dark'>{formatMessage({id: 'Customise'})}</p>
+              </div>
 
-          <div className='separator border-gray-200'></div>
+              <div className='separator border-gray-200'></div>
+            </>
+          ) : null}
           <div className='option-padding' onClick={() => setShowDeleteStepModal(true)}>
             <p className='mb-0 text-dark'>{formatMessage({id: 'Remove'})}</p>
           </div>

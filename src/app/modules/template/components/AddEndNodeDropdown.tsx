@@ -44,7 +44,16 @@ const AddEndNodeDropdown = ({
                   key={option?.workflowActionId}
                   onClick={() => handleOptionClick(option?.workflowActionId)}
                 >
-                  <p className='option-action mb-0'>{option.name}</p>
+                  <p className='option-action mb-0'>
+                    <img
+                      src={option?.image}
+                      width='18px'
+                      height='18px'
+                      alt='action-icon'
+                      className='me-3'
+                    />
+                    {option.name}
+                  </p>
                 </div>
               </>
             ))}
