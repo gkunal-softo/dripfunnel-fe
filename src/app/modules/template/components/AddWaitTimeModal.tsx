@@ -78,13 +78,13 @@ export const AddWaitTimeModal = ({
       console.log(err)
     }
   }
-  var unitOptions = [
+  const unitOptions = [
     {id: '1', name: 'Days'},
     {id: '2', name: 'Hours'},
   ]
 
   useEffect(() => {
-    if (openTimeModal === true) {
+    if (openTimeModal) {
       getSingleWorkflowStepData(workflowStepId)
     }
   }, [openTimeModal])

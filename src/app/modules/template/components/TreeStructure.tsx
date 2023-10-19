@@ -42,10 +42,10 @@ const TreeStructure = ({
   userId: number
   parentStepId: number | null
   createWorkflowSteps: (
-    a: number,
-    b: number | null,
-    c: string | undefined,
-    d: boolean | null
+    workflowId: number,
+    workflowStepId: number | null,
+    workflowActionId: string | undefined,
+    isPositive: boolean | null
   ) => void
   isPositive: boolean | null
   isBinary: boolean | undefined
@@ -294,10 +294,10 @@ const BinaryTree = ({
   getSingleWorkflowData: (value: number) => void
   userId: number
   createWorkflowSteps: (
-    a: number,
-    b: number | null,
-    c: string | undefined,
-    d: boolean | null
+    workflowId: number,
+    workflowStepId: number | null,
+    workflowActionId: string | undefined,
+    isPositive: boolean | null
   ) => void
   dropdownOptionsList: workflowAction[]
   endSequenceAction: string | undefined
@@ -527,7 +527,7 @@ const TreeDiagram = ({
 
       if (success) {
         setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type !== actionType.END))
-        const endAction = await data.filter((item: {type: string}) => item.type === actionType.END)!
+        const endAction = data.filter((item: {type: string}) => item.type === actionType.END)!
         setEndSequenceAction(endAction)
       } else {
         errors.forEach((error: string) => {
