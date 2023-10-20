@@ -69,15 +69,19 @@ export const AllCampaignList = () => {
 
   const checkButton = async () => {
     try {
-      const {
-        data: {success, errors, data},
-      } = await checkLinkedIn()
-      if (success) {
-        if (!data.isLinkedInCredsAvailable) {
-          setOpenLinkedInModal(true)
-        } else {
-          setOpenCampaignModal(true)
+      if (campaignsData.length == 0) {
+        const {
+          data: {success, errors, data},
+        } = await checkLinkedIn()
+        if (success) {
+          if (!data.isLinkedInCredsAvailable) {
+            setOpenLinkedInModal(true)
+          } else {
+            setOpenCampaignModal(true)
+          }
         }
+      } else {
+        setOpenCampaignModal(true)
       }
     } catch (err) {
       console.log(err)
@@ -146,6 +150,7 @@ export const AllCampaignList = () => {
       <LinkedInModal
         openLinkedInModal={openLinkedInModal}
         setOpenLinkedInModal={setOpenLinkedInModal}
+        setOpenLinkedIn={setOpenLinkedInModal}
       ></LinkedInModal>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}

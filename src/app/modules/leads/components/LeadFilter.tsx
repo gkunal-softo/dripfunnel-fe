@@ -51,7 +51,7 @@ const LeadFilter = ({
       {windowSize.width > 450 ? (
         <>
           <div className='col-12 row d-flex  ms-0 '>
-            <div className='align-self-center col-lg-5 col-md-5 col-xl-5 col-12 d-flex ps-0'>
+            <div className='col-lg-5 col-md-5 col-xl-5 col-12 d-flex ps-0'>
               <div>
                 <form
                   data-kt-search-element='form'
@@ -121,7 +121,7 @@ const LeadFilter = ({
           </div> */}
               <div className='w-25  '>
                 <select
-                  className=' form-select mt-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
+                  className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
                   onChange={(e) => handleLeadListChange(parseInt(e.target.value))}
                   value={leadListId}
                 >
@@ -136,7 +136,7 @@ const LeadFilter = ({
 
               <div className='w-25  '>
                 <select
-                  className=' form-select mt-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
+                  className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
                   onChange={(e) => handleChangeCampaign(parseInt(e.target.value))}
                   value={campaignId}
                 >
