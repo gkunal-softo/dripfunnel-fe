@@ -764,5 +764,15 @@
   "Sign Up": "Sign Up",
   "System Templates": "System Templates",
   "User Templates": "User Templates",
-  "Selected": "Selected"
+  "Selected": "Selected",
+  "Linkedin User": "Linkedin User",
+  "Linkedin Password": "Linkedin Password",
+  "Enter your Linkedin": "Enter your Linkedin",
+  "Your Linkedin credentials are fully encrypted": "Your Linkedin credentials are fully encrypted",
+  " and required to perform automated actions in background.": " and required to perform automated actions in background.",
+  " We do not have direct access and control over your Linkedin": " We do not have direct access and control over your Linkedin",
+  " account and you can deactivate this connection in your settings anytime": " account and you can deactivate this connection in your settings anytime",
+  " Login and Password": " Login and Password",
+  "Linkedin User is required": "Linkedin User is required",
+  "Linkedin Password is required": "Linkedin Password is required"
 }

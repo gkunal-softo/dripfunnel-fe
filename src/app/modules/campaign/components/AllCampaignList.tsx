@@ -4,10 +4,11 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
-import {getAllCampaigns, createCampaigns} from '../core/_requests'
+import {getAllCampaigns, createCampaigns, checkLinkedIn} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
+import {LinkedInModal} from './view/LinkedInModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -64,21 +65,39 @@ export const AllCampaignList = () => {
     }
   }
 
+  const checkButton = async () => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await checkLinkedIn()
+      if (success) {
+        if (!data.isLinkedInCredsAvailable) {
+          setOpenLinkedInModal(true)
+        } else {
+          setOpenCampaignModal(true)
+        }
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
   useEffect(() => {
     getCampaignsList()
   }, [])
 
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
+  const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
+
   return (
     <>
       <div className='d-flex justify-content-between px-2'>
         <div>
-          <h4 className='mb-4'> {formatMessage({id: 'Campaigns'})}</h4>
+          <h4 className='mt-3 '> {formatMessage({id: 'Campaigns'})}</h4>
         </div>
         <div>
           <button
             className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
-            onClick={() => setOpenCampaignModal(true)}
+            onClick={() => checkButton()}
           >
             {formatMessage({id: 'New campaign'})}
           </button>
@@ -107,6 +126,10 @@ export const AllCampaignList = () => {
       </div>
       <div className='separator border-gray-200'></div>
       <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList} />
+      <LinkedInModal
+        openLinkedInModal={openLinkedInModal}
+        setOpenLinkedInModal={setOpenLinkedInModal}
+      ></LinkedInModal>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}
