@@ -270,7 +270,6 @@
   border-radius: 8px;
   flex-grow: 1;
   position: relative;
-  z-index: 100;
 }
 
 .add-step-button {
@@ -406,4 +405,13 @@
   height: 48px;
   width: 100px;
   margin-top: 8px;
+}
+.drag-action {
+  touch-action: none;
+  will-change: transform;
+  user-select: none;
+}
+.main-screen {
+  width: 100vw;
+  height: 100vh;
 }
