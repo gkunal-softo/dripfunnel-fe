@@ -48,8 +48,6 @@ type AuthContextProps = {
   setSelectedPlan: Dispatch<SetStateAction<any>>
   stepperIndex: number | undefined | null
   setStepperIndex: Dispatch<SetStateAction<number | undefined | null>>
-  plan: any
-  setPlans: Dispatch<SetStateAction<any>>
 }
 
 const initAuthContextPropsState = {
@@ -87,8 +85,6 @@ const initAuthContextPropsState = {
   setSelectedPlan: () => {},
   stepperIndex: null,
   setStepperIndex: () => {},
-  plan: [],
-  setPlans: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -106,7 +102,6 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [showBillingModal, setShowBillingModal] = useState<boolean>(false)
   const [currentState, setCurrentState] = useState<string>('Monthly')
   const [selected, setSelected] = useState('Professional')
-  const [plan, setPlans] = useState<any>([])
   const [currencyBill, setCurrencyBill] = useState('USD')
   const [billingData, setBillingData] = useState<any>()
   const [role, setRole] = useState<any>()
@@ -174,8 +169,6 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setSelectedPlan,
         stepperIndex,
         setStepperIndex,
-        plan,
-        setPlans,
       }}
     >
       {children}

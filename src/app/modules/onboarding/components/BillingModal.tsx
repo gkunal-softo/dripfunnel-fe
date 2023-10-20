@@ -33,6 +33,7 @@ export const BillingModal = ({
   const [clicked, setClickedId] = useState<string>('')
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
+  const [plans, setPlans] = useState<any>([])
 
   const handleCurrencyChange = (event: any) => {
     setSelectedCurrency(event.target.value)
@@ -48,8 +49,6 @@ export const BillingModal = ({
     setSelectedPlan,
     selectedPlan,
     setSelected,
-    plan,
-    setPlans,
     selected,
     billingData,
   } = useAuth()
@@ -61,23 +60,23 @@ export const BillingModal = ({
   }, [billingData?.plan?.id])
 
   useEffect(() => {
-    if (plan) {
+    if (plans) {
       if (active === 'Yearly') {
-        const selectedFeaturelist = plan.filter((item: any) => item.period_unit === 'year')
+        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'year')
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       } else if (active === 'Quarterly') {
-        const selectedFeaturelist = plan.filter((item: any) => item.period_unit === 'quarter')
+        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'quarter')
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       }
       if (active === 'Monthly') {
-        const selectedFeaturelist = plan.filter((item: any) => item.period_unit === 'month')
+        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'month')
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       }
     }
-  }, [active, plan])
+  }, [active, plans])
 
   // const [selectedCard, setSelectedCard] = useState<string>('')
   const onUpgradePlan = async (selected: string, price_id: string) => {
