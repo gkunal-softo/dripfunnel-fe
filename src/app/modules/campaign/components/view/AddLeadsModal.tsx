@@ -91,9 +91,9 @@ export const AddLeadsModal = ({
         <Modal.Footer className='pt-0 border-top-0'>
           <BasicButton
             height='44px'
-            border='none'
-            color='#F5F8FA'
-            textColor='#7E8299'
+            border='1px solid var(--orange-color)'
+            color='#fff'
+            textColor='var(--orange-color)'
             padding='12px 16px'
             onClick={() => {
               setOpenLeadsModal(false)
@@ -106,11 +106,11 @@ export const AddLeadsModal = ({
 
           <BasicButton
             height='44px'
-            border='1px solid #4776E6'
-            color='#4776E6'
+            border='none'
+            color='#e88b5b'
             textColor='white'
             padding='12px 24px'
-            buttonText='Create'
+            buttonText='Create a list'
             minWidth={56}
             onClick={() => handleCreateLeadList()}
             loading={leadListLoader}

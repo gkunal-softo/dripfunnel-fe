@@ -4,6 +4,7 @@ import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
 import {FileUpload} from '../../../widgets/components/FileUpload'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 
 export const CampaignModalTab = ({
   linkedInURL,
@@ -54,7 +55,7 @@ export const CampaignModalTab = ({
                     type='text'
                     className={`${
                       linkedinUrlFormat ? 'border-danger' : ''
-                    } ps-5 mt-3 custom-url-box`}
+                    } ps-5 mt-3 py-6 custom-url-box`}
                     placeholder={formatMessage({id: 'https:'})}
                     value={linkedInURL}
                     onChange={(e) => {
@@ -100,15 +101,24 @@ export const CampaignModalTab = ({
                 </div>
                 <input
                   type='text'
-                  className='custom-url-box mt-3 ps-6'
+                  className='custom-url-box mt-3 ps-6 py-6'
                   placeholder='Enter file name'
                   required
                 />
-                <div className='d-flex flex-column align-items-center' onClick={handleOpen}>
+                <div className='d-flex flex-column align-items-end mt-8' onClick={handleOpen}>
                   {' '}
-                  <button className='btn custom-btn-upload-csv'>
-                    {formatMessage({id: 'Upload CSV'})}
-                  </button>
+                  {/* <button className='btn custom-btn-upload-csv'>
+                    {formatMessage({ id: 'Upload CSV' })}
+                  </button> */}
+                  <BasicButton
+                    height='48px'
+                    border='1px solid var(--orange-color)'
+                    color='#fff'
+                    textColor='var(--orange-color)'
+                    padding='12px 16px'
+                    buttonText='Upload CSV'
+                    minWidth={56}
+                  />
                 </div>
                 <FileUpload
                   fileSize={2097152}
