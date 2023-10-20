@@ -18,7 +18,6 @@ export function Billing({
   const {formatMessage} = useIntl()
   const [accessLoading, setAccessLoading] = useState(false)
   const {setShowBillingModal, setBillingPortalUrl, setShowBillingAccessModal} = useAuth()
-  const {selectedPlan} = useAuth()
 
   const onSubmitAccess = async () => {
     try {
@@ -56,10 +55,10 @@ export function Billing({
                   {formatMessage({id: 'Amount'})}
                 </p>
                 <p className='col-6 mb-0 font-size-13'>
-                  {billingData?.currency_code === 'INR' ? ' ₹' : ' $'}
-                  {billingData?.subscription_items[0].amount > 0
-                    ? (billingData?.subscription_items[0].amount / 100)?.toFixed(2)
-                    : billingData?.subscription_items[0].amount?.toFixed(2)}
+                  {billingData?.currency === 'inr' ? ' ₹' : ' $'}
+                  {billingData?.plan?.amount_decimal > 0
+                    ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
+                    : billingData?.plan?.amount_decimal?.toFixed(2)}
                 </p>
               </div>
               <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
@@ -67,11 +66,11 @@ export function Billing({
                   {' '}
                   {formatMessage({id: 'Next Billing Amount'})}
                 </p>
-                <p className='col-6 mb-0  font-size-13'>
-                  {billingData?.currency_code === 'INR' ? ' ₹' : ' $'}
-                  {billingData?.subscription_items[0].amount > 0
-                    ? (billingData?.subscription_items[0].amount / 100)?.toFixed(2)
-                    : billingData?.subscription_items[0].amount?.toFixed(2)}
+                <p className='col-6 mb-0 font-size-13'>
+                  {billingData?.currency === 'inr' ? ' ₹' : ' $'}
+                  {billingData?.plan?.amount_decimal > 0
+                    ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
+                    : billingData?.plan?.amount_decimal?.toFixed(2)}
                 </p>
               </div>
               <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
@@ -81,9 +80,9 @@ export function Billing({
                 </p>
 
                 <p className='col-6 mb-0 font-size-13'>
-                  {isNaN(billingData?.next_billing_at)
+                  {isNaN(billingData?.current_period_start)
                     ? '-'
-                    : new Date(billingData?.next_billing_at * 1000).toDateString()}
+                    : new Date(billingData?.current_period_start * 1000).toDateString()}
                 </p>
               </div>
             </div>

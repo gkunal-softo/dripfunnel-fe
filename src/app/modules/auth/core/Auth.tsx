@@ -101,7 +101,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [newTeam, setNewTeam] = useState<boolean | undefined>()
   const [showBillingModal, setShowBillingModal] = useState<boolean>(false)
   const [currentState, setCurrentState] = useState<string>('Monthly')
-  const [selected, setSelected] = useState('Professionl')
+  const [selected, setSelected] = useState('Professional')
   const [currencyBill, setCurrencyBill] = useState('USD')
   const [billingData, setBillingData] = useState<any>()
   const [role, setRole] = useState<any>()

@@ -3,7 +3,7 @@ const API_URL = process.env.REACT_APP_BASE_API_URL
 const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
 
 export const GET_FILE_URL = `${API_URL}/file`
-const GET_PLAN_URL = `${API_URL}/plans`
+const GET_PLAN_URL = `${API_URL}/stripe/plans`
 //getLocation
 
 //get all plans
