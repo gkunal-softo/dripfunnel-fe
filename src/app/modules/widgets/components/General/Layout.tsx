@@ -74,16 +74,16 @@ export const Layout = () => {
       ) : (
         <>
           <div>
-            <div className='d-flex flex-column flex-lg-row-fluid w-lg-50 w-100 p-5 align-items-center justify-content-center'>
+            <div className='min-vh-100 d-flex flex-column p-5 align-items-center justify-content-center'>
               <div className='founder-create-logo'>
                 <img
-                  src={toAbsoluteUrl('/media/logos/dripfunnelLogo.svg')}
+                  src={toAbsoluteUrl('/media/logos/DripFunnelLogo.svg')}
                   alt='Logo'
                   style={{height: '32px'}}
                 />
               </div>
-              <div className='d-flex flex-center flex-column flex-lg-row-fluid w-100'>
-                <div className='w-lg-50 mb-10 mt-10 w-100'>
+              <div className='d-flex flex-center flex-column w-100'>
+                <div className='w-lg-50 mb-10 w-100'>
                   <Outlet />
                 </div>
                 <Footer color='gray' font='10' />

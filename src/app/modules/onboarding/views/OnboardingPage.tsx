@@ -180,6 +180,36 @@ export const OnboardingPage = () => {
                           })}
                         </span>
                         {/* <div className='change-plan-button'>
+        <>
+          {windowSize.width > 450 ? (
+            <div className='d-flex justify-content-center align-items-center min-vh-100 text-black'>
+              <div className='company-container container-border d-flex flex-column justify-content-end'>
+                <div className='font-size-24 text-center'>
+                  <span className='fw-bold'>{formatMessage({id: 'Enter your Linkedin'})}</span>
+                  <span>{formatMessage({id: ' Login and Password'})}</span>
+                </div>
+                <div className=' mt-10 '>
+                  <div
+                    className={`d-flex flex-row justify-content-${
+                      currentUser?.role === 'owner' || currentUser?.role === 'admin'
+                        ? 'between'
+                        : 'center'
+                    }`}
+                  >
+                    {currentUser?.role === 'owner' || currentUser?.role === 'admin' ? (
+                      <div className='col-6'>
+                        <div className='d-flex justify-content-start'>
+                          <img src={plant} className='plant' alt='plant' />
+                          <div className='d-flex flex-column mb-2'>
+                            <h2 className='font-size-20 fw-bold m-0 mb-2'>
+                              {selectedPlan[0]?.title}
+                            </h2>
+                            <span className='font-size-18 fw-semibold fst-italic'>
+                              {formatMessage({
+                                id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free trial`,
+                              })}
+                            </span>
+                            {/* <div className='change-plan-button'>
                       <BasicButton
                         height='44px'
                         border='1px solid #F5F8FA'

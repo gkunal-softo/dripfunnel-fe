@@ -59,6 +59,8 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
           getAllLeadList()
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
+          setLinkedInURL('')
+          setName('')
         } else {
           setleadListLoader(false)
           errors.forEach((error: string) => {
