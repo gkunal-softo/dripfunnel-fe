@@ -612,27 +612,31 @@ const TreeDiagram = ({
   useGesture(
     {
       onDrag: ({pinching, cancel, offset: [x, y], ...rest}) => {
-        console.log('ondrag')
         if (pinching) return cancel()
         api.start({x, y})
       },
-      onPinch: ({origin: [ox, oy], first, movement: [ms], offset: [s, a], memo}) => {
-        console.log('onpinch')
-        if (first) {
-          const {width, height, x, y} = ref.current!.getBoundingClientRect()
-          const tx = ox - (x + width / 2)
-          const ty = oy - (y + height / 2)
-          memo = [style.x.get(), style.y.get(), tx, ty]
+      onPinch: ({origin: [ox, oy], movement: [s, a], memo}) => {
+        if (!memo) {
+          memo = {
+            scale: style.scale.get(),
+            rotateZ: 0,
+          }
         }
 
-        const x = memo[0] - (ms - 1) * memo[2]
-        const y = memo[1] - (ms - 1) * memo[3]
-        api.start({scale: s, rotateZ: a, x, y})
-        setZoomLevel(s)
+        const scale = memo.scale * s
+
+        api.start({
+          scale,
+          rotateZ: memo.rotateZ,
+          x: style.x.get(),
+          y: style.y.get(),
+        })
+
+        setZoomLevel(scale)
+
         return memo
       },
       onWheel: ({event, memo = 0, offset: [_, y]}) => {
-        console.log('onwheel')
         const isMouseOrTouchpad = event && event.deltaY !== undefined
 
         if (!isMouseOrTouchpad) {
