@@ -265,6 +265,7 @@ export const sendTestMail = (mailType: string) => {
 
 export const getBillingData = () => {
   return axios.get(`${BILLING_DATA}`, {
+    timeout: 10000,
     validateStatus() {
       return true
     },
@@ -278,13 +279,10 @@ export const getBillingAccess = () => {
   })
 }
 
-export const updateBillingAccess = (
-  planName: string | undefined,
-  chargebeePlanId: string | null
-) => {
+export const updateBillingAccess = (planName: string | undefined, priceId: string | null) => {
   return axios.put(
     `${BILLING_DATA}`,
-    {planName, chargebeePlanId},
+    {planName, priceId},
     {
       validateStatus() {
         return true

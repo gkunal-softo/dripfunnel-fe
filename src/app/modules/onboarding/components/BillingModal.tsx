@@ -26,12 +26,13 @@ export const BillingModal = ({
   getBillingDetails?: () => Promise<void>
   onAccessBillingPortal?: () => Promise<void>
 }) => {
-  const [plan, setPlans] = useState<any>([])
   const [loading, setLoading] = useState(false)
-  const [selectedCurrency, setSelectedCurrency] = useState('USD')
-  const [currencyCode, setCurrencyCode] = useState('USD')
+  const [selectedCurrency, setSelectedCurrency] = useState('INR')
+  const [currencyCode, setCurrencyCode] = useState('INR')
   const [active, setActive] = useState('Yearly')
   const [clicked, setClickedId] = useState<string>('')
+  const [featureList, setFeatureList] = useState<any>([])
+  const [selectedCard, setSelectedCard] = useState<string>('')
 
   const handleCurrencyChange = (event: any) => {
     setSelectedCurrency(event.target.value)
@@ -46,17 +47,46 @@ export const BillingModal = ({
     setBillingPortalUrl,
     setSelectedPlan,
     selectedPlan,
+    setSelected,
+    plan,
+    setPlans,
+    selected,
+    billingData,
   } = useAuth()
 
-  const [selectedCard, setSelectedCard] = useState<string>('')
-  const onUpgradePlan = async () => {
+  useEffect(() => {
+    if (billingData?.plan?.id) {
+      setClickedId(billingData?.plan?.id)
+    }
+  }, [billingData?.plan?.id])
+
+  useEffect(() => {
+    if (plan) {
+      if (active === 'Yearly') {
+        const selectedFeaturelist = plan.filter((item: any) => item.period_unit === 'year')
+        setFeatureList(selectedFeaturelist)
+        handlePlanChange(selectedFeaturelist)
+      } else if (active === 'Quarterly') {
+        const selectedFeaturelist = plan.filter((item: any) => item.period_unit === 'quarter')
+        setFeatureList(selectedFeaturelist)
+        handlePlanChange(selectedFeaturelist)
+      }
+      if (active === 'Monthly') {
+        const selectedFeaturelist = plan.filter((item: any) => item.period_unit === 'month')
+        setFeatureList(selectedFeaturelist)
+        handlePlanChange(selectedFeaturelist)
+      }
+    }
+  }, [active, plan])
+
+  // const [selectedCard, setSelectedCard] = useState<string>('')
+  const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
       if (upgrade) {
-        const planName = clicked?.split('-')[0]
         setLoading(true)
         const {
           data: {success, errors},
-        } = await updateBillingAccess(planName, clicked)
+        } = await updateBillingAccess(selected, price_id)
         if (success) {
           setLoading(false)
           setModalShow(false)
@@ -125,41 +155,26 @@ export const BillingModal = ({
     getAllPlans()
   }, [currencyCode])
 
-  let featureList: any = []
-  if (active === 'Yearly') {
-    featureList = plan.filter((item: any) => item.period_unit === 'year')
-  }
-  if (active === 'Quarterly') {
-    featureList = plan.filter((item: any) => item.period_unit === 'quarter')
-  }
-  if (active === 'Monthly') {
-    featureList = plan.filter((item: any) => item.period_unit === 'month')
-  }
+  //This function is checking which plan has period and plantype in it
 
   const setPropeties = () => {
-    const selectedBenfits = featureList?.filter((features: any) => features.id === clicked)
+    const selectedBenfits = featureList?.filter((features: any) => features?.price_id === clicked)
     if (selectedBenfits.length > 0) {
       setSelectedPlan(selectedBenfits)
+      setSelected(selectedBenfits[0]?.title)
     }
   }
 
-  //This function is checking which plan has period and plantype in it
-  function handlePlanChange(period: string) {
-    for (const planMatch of plan) {
-      const [planType, currency, periodType] = planMatch.id.split('-')
-
-      if (clicked && periodType === period && planType === clicked.split('-')[0]) {
-        setClickedId(planMatch.id)
-        break
-      }
+  function handlePlanChange(selectedFeaturelist: any) {
+    const selectedCard1 = selectedFeaturelist?.filter(
+      (features: any) => features?.id === selectedCard
+    )
+    if (selectedCard1) {
+      setClickedId(selectedCard1[0]?.price_id)
     }
   }
 
-  useEffect(() => {
-    if (selectedPlan) {
-      setClickedId(selectedPlan[0]?.id)
-    }
-  }, [selectedPlan])
+  console.log(billingData?.plan?.id, 'billingdata_id')
 
   return (
     <>
@@ -191,7 +206,6 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Monthly')
-                    handlePlanChange('Monthly')
                   }}
                 >
                   Monthly
@@ -202,7 +216,6 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Quarterly')
-                    handlePlanChange('Quarterly')
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -216,7 +229,6 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive('Yearly')
-                    handlePlanChange('Yearly')
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -242,107 +254,115 @@ export const BillingModal = ({
               )}
             </div>
             <div className='row mt-5 d-flex justify-content-center' id='onboarding'>
-              {featureList.map((featureItem: any, index: number) => (
-                <div key={index} className={'col-4 '}>
-                  <div
-                    className={`card border  ${featureItem.id === clicked ? 'selected-card' : ''}`}
-                  >
-                    {selectedCard === featureItem.id}
-                    <div className='card-body'>
-                      <div className='card-title'>
-                        <div className='d-flex flex-row justify-content-between'>
-                          <div className={'price-header'}>{featureItem.title}</div>
-                          {featureItem.title === 'Professional' ? (
-                            <div
-                              className={`ps-2 pt-1 ${
-                                featureItem.id === clicked
-                                  ? 'most-popular-selected'
-                                  : 'most-popular'
-                              }`}
-                            >
-                              {formatMessage({id: 'most popular'})}
-                            </div>
+              {featureList.length > 0 &&
+                featureList.map((featureItem: any, index: number) => (
+                  <div key={index} className={'col-4 '}>
+                    <div
+                      className={`card border  ${
+                        featureItem?.price_id === clicked ? 'selected-card' : ''
+                      }`}
+                    >
+                      <div className='card-body'>
+                        <div className='card-title'>
+                          <div className='d-flex flex-row justify-content-between'>
+                            <div className={'price-header'}>{featureItem.title}</div>
+                            {featureItem.title === 'Professional' ? (
+                              <div
+                                className={`ps-2 pt-1 ${
+                                  featureItem?.id === clicked
+                                    ? 'most-popular-selected'
+                                    : 'most-popular'
+                                }`}
+                              >
+                                {formatMessage({id: 'most popular'})}
+                              </div>
+                            ) : (
+                              ''
+                            )}
+                          </div>
+                          <div className='price'>
+                            <span className={`align-top`}>
+                              {currencyCode === 'INR' ? '₹' : '$'}
+                            </span>
+                            <span className='price-text'>
+                              {currencyCode === 'INR' ? (
+                                <span className={`price-text`}>
+                                  {featureItem.period_unit === 'year' ? (
+                                    <span className='price-text'>
+                                      {Math.ceil(featureItem.price / 12)}
+                                    </span>
+                                  ) : featureItem.period_unit === 'quarter' ? (
+                                    <span className='price-text'>
+                                      {Math.ceil(featureItem.price / 3)}
+                                    </span>
+                                  ) : (
+                                    <span className='price-text'>
+                                      {Math.ceil(featureItem.price)}
+                                    </span>
+                                  )}
+                                </span>
+                              ) : (
+                                <span className={`price-text`}>
+                                  {featureItem.period_unit === 'year' ? (
+                                    <span className='price-text'>
+                                      {Math.ceil(featureItem.price / 12)}
+                                    </span>
+                                  ) : featureItem.period_unit === 'quarter' ? (
+                                    <span className='price-text'>
+                                      {Math.ceil(featureItem.price / 3)}
+                                    </span>
+                                  ) : (
+                                    <span className='price-text'>
+                                      {Math.ceil(featureItem.price)}
+                                    </span>
+                                  )}
+                                </span>
+                              )}
+                            </span>
+                            <span className={`after-text`}> {formatMessage({id: '/month'})}</span>
+                          </div>
+                        </div>
+                        <div className='card-text card-list'>
+                          <ul className='feature mt-2'>
+                            {featureItem?.features?.map((feature: any, featureIndex: number) => (
+                              <li key={featureIndex} className={`my-2`}>
+                                {feature.title}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div
+                          onClick={() => {
+                            setClickedId(featureItem?.price_id)
+                            setSelectedCard(featureItem?.id)
+                          }}
+                          className={`col-10 btn trial-btn text-center  ${
+                            featureItem?.price_id === clicked ? 'selected-plan' : ''
+                          }`}
+                        >
+                          {featureItem?.price_id === clicked ? (
+                            <span className='mt-3'>
+                              <FaCheck color='green' width={20} height={20} />{' '}
+                              {formatMessage({id: 'Selected'})}
+                            </span>
                           ) : (
-                            ''
+                            <span>{formatMessage({id: 'Select Plan'})}</span>
                           )}
                         </div>
-                        <div className='price'>
-                          <span className={`align-top`}>{currencyCode === 'INR' ? '₹' : '$'}</span>
-                          <span className='price-text'>
-                            {currencyCode === 'INR' ? (
-                              <span className={`price-text`}>
-                                {featureItem.period_unit === 'year' ? (
-                                  <span className='price-text'>
-                                    {Math.ceil(featureItem.price / 12)}
-                                  </span>
-                                ) : featureItem.period_unit === 'quarter' ? (
-                                  <span className='price-text'>
-                                    {Math.ceil(featureItem.price / 3)}
-                                  </span>
-                                ) : (
-                                  <span className='price-text'>{Math.ceil(featureItem.price)}</span>
-                                )}
-                              </span>
-                            ) : (
-                              <span className={`price-text`}>
-                                {featureItem.period_unit === 'year' ? (
-                                  <span className='price-text'>
-                                    {Math.ceil(featureItem.price / 12)}
-                                  </span>
-                                ) : featureItem.period_unit === 'quarter' ? (
-                                  <span className='price-text'>
-                                    {Math.ceil(featureItem.price / 3)}
-                                  </span>
-                                ) : (
-                                  <span className='price-text'>{Math.ceil(featureItem.price)}</span>
-                                )}
-                              </span>
-                            )}
-                          </span>
-                          <span className={`after-text`}> {formatMessage({id: '/month'})}</span>
+                        <div className={`fst-italic text-center my-1  font-size-13`}>
+                          {formatMessage({id: '*No Credit Card Required'})}
                         </div>
-                      </div>
-                      <div className='card-text card-list'>
-                        <ul className='feature mt-2'>
-                          {featureItem.features.map((feature: any, featureIndex: number) => (
-                            <li key={featureIndex} className={`my-2`}>
-                              {feature.title}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div
-                        onClick={() => {
-                          setClickedId(featureItem.id)
-                          setSelectedCard(featureItem.id)
-                        }}
-                        className={`col-10 btn trial-btn text-center  ${
-                          featureItem.id === clicked ? 'selected-plan' : ''
-                        }`}
-                      >
-                        {featureItem.id === clicked ? (
-                          <span className='mt-3'>
-                            <FaCheck color='green' width={20} height={20} />{' '}
-                            {formatMessage({id: 'Selected'})}
-                          </span>
-                        ) : (
-                          <span>{formatMessage({id: 'Select Plan'})}</span>
-                        )}
-                      </div>
-                      <div className={`fst-italic text-center my-1  font-size-13`}>
-                        {formatMessage({id: '*No Credit Card Required'})}
-                      </div>
-                      <div className={`text-center free-trial mt-4`}>
-                        {featureItem?.trial_period}{' '}
-                        {featureItem?.trial_period > 1
-                          ? `${featureItem?.trial_period_unit}s`
-                          : featureItem?.trial_period_unit}{' '}
-                        {formatMessage({id: 'free trial'})}
+                        <div className={`text-center free-trial mt-4`}>
+                          {featureItem?.trial_period}{' '}
+                          {featureItem?.trial_period > 1
+                            ? `${featureItem?.trial_period_unit}s`
+                            : featureItem?.trial_period_unit}{' '}
+                          {formatMessage({id: 'free trial'})}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
             </div>
           </div>
         </Modal.Body>
@@ -374,8 +394,8 @@ export const BillingModal = ({
               minWidth={137}
               onClick={() => {
                 if (location.pathname.includes('/settings')) {
-                  onUpgradePlan()
                   setPropeties()
+                  onUpgradePlan(selected, clicked)
                 } else {
                   setPropeties()
                   setShowBillingModal(false)

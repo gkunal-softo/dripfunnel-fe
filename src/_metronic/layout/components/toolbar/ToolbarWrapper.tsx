@@ -67,12 +67,9 @@ const ToolbarWrapper = () => {
 
   useEffect(() => {
     if (billingData && Object.keys(billingData).length !== 0) {
-      const plan: any = billingData && billingData?.subscription_items[0]?.item_price_id?.split('-')
-      if (plan) {
-        setSelected(plan[0])
-        setCurrencyBill(plan[1])
-        setCurrentState(plan[2])
-      }
+      setSelected(billingData?.productName)
+      setCurrencyBill(billingData?.plan?.currency.toUpperCase())
+      setCurrentState(billingData?.plan?.interval)
     }
   }, [billingData]) // eslint-disable-line react-hooks/exhaustive-deps
 

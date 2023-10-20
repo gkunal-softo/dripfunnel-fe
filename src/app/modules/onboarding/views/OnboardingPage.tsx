@@ -29,6 +29,7 @@ export const OnboardingPage = () => {
     setUserToken,
     saveAuth,
     currentUser,
+    selected,
     setSelectedPlan,
   } = useAuth()
 
@@ -48,12 +49,11 @@ export const OnboardingPage = () => {
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
       .required(formatMessage({id: 'Linkedin Password is required'})),
   })
-  const onUpgradePlan = async (planId: string) => {
+  const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
-      const planName = planId.split('-')[0]
       const {
         data: {success, errors},
-      } = await updateBillingAccess(planName, planId)
+      } = await updateBillingAccess(selected, price_id)
       if (success) {
         setLoading(false)
         const result: any = await getBillingDetailsAPI!()
@@ -112,7 +112,7 @@ export const OnboardingPage = () => {
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
-        await onUpgradePlan(selectedPlan[0]?.id)
+        await onUpgradePlan(selected, selectedPlan[0]?.price_id)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -176,7 +176,7 @@ export const OnboardingPage = () => {
                         <h2 className='font-size-20 fw-bold m-0 mb-2'>{selectedPlan[0]?.title}</h2>
                         <span className='font-size-18 fw-semibold fst-italic'>
                           {formatMessage({
-                            id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free trial`,
+                            id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit} Free trial`,
                           })}
                         </span>
                         {/* <div className='change-plan-button'>
