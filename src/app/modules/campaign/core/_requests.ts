@@ -13,8 +13,11 @@ export const ACTIVE_TO_INACTIVE_CAMPAIGN = `${API_URL}/campaign/status/active-to
 export const INACTIVE_TO_ACTIVE_CAMPAIGN = `${API_URL}/campaign/status/inactive-to-active`
 export const DELETE_CAMPAIGN = `${API_URL}/campaign`
 export const CHECK_LINKEDIN = `${API_URL}/campaign/check-linkedIn-creds`
-export const getAllCampaigns = () => {
-  return axios.get(`${GET_CAMPAIGNS_URL}`, {
+export const getAllCampaigns = (status?: string) => {
+  const object = {
+    status,
+  }
+  return axios.get(`${GET_CAMPAIGNS_URL}?${serialize(object)}`, {
     validateStatus() {
       return true
     },

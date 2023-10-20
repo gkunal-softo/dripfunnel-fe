@@ -481,10 +481,12 @@ const TreeDiagram = ({
   workflowSteps,
   userIdValue,
   isCampaign,
+  workflowName,
 }: {
   workflowSteps?: workflowSteps | undefined
   userIdValue?: number
   isCampaign?: boolean
+  workflowName?: string
 }) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
@@ -619,7 +621,7 @@ const TreeDiagram = ({
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
           setOpenAddBtnBool={setOpenAddBtnBool}
-          workflowName={singleWorkflowData?.name}
+          workflowName={workflowName}
         />
       ) : (
         <div className='card p-4 add-step-container card-option-wrapper'>
