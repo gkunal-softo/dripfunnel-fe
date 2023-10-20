@@ -73,9 +73,7 @@ export const CampaignListTableBody = ({
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignsList()
-        console.log(errors, ' succ')
       } else {
-        console.log(errors, ' erererer')
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
