@@ -21,6 +21,7 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+  const [checkedValue, setcheckedValue] = useState(true)
 
   const getCampaignsList = async (status?: string) => {
     try {
@@ -91,19 +92,14 @@ export const AllCampaignList = () => {
     getCampaignsList()
   }, [])
 
-  const checkbox = document.getElementById('activeOnlyCheckbox')
-  if (checkbox instanceof HTMLInputElement) {
-    checkbox?.addEventListener('change', function () {
-      if (getCampaignsLoader) {
-        null
-      } else {
-        if (checkbox?.checked) {
-          getCampaignsList('ACTIVE')
-        } else {
-          getCampaignsList()
-        }
-      }
-    })
+  const handleToggleResponseClick = (e: any) => {
+    if (e.target.checked) {
+      setcheckedValue(true)
+      getCampaignsList('ACTIVE')
+    } else {
+      setcheckedValue(false)
+      getCampaignsList()
+    }
   }
 
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
@@ -137,8 +133,8 @@ export const AllCampaignList = () => {
                 id='activeOnlyCheckbox'
                 className='form-check-input custom-checkbox'
                 type='checkbox'
-                // value={item.contentId}
-                // onChange={handleToggleResponseClick}
+                checked={checkedValue}
+                onChange={(e) => handleToggleResponseClick(e)}
               />
               <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
             </div>
