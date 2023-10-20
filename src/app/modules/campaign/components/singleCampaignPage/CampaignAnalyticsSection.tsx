@@ -31,7 +31,7 @@ export const CampaignAnalyticsSection = () => {
           if (data.leadLists.length === 0) {
             setStepperIndex(1)
             navigate(`/campaigns/create-flow/${campaignValue}`)
-          } else if (data.workflow.length === 0) {
+          } else if (data.workflow === null) {
             setStepperIndex(2)
             navigate(`/campaigns/create-flow/${campaignValue}`)
           } else if (data.workingHour === null) {
@@ -39,6 +39,10 @@ export const CampaignAnalyticsSection = () => {
             navigate(`/campaigns/create-flow/${campaignValue}`)
           }
           setCampaignData(data)
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       } else {
         toast.error(formatMessage({id: 'Campaign id not found'}))

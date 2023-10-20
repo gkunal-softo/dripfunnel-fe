@@ -11,23 +11,10 @@ export const CampaignListTableHead = ({
   campaignsData: campaignObject[]
   getCampaignsList: () => void
 }) => {
-  const {formatMessage} = useIntl()
   return (
     <>
-      <div className=' table-responsive'>
+      <div className='table-responsive'>
         <table className='table table-hover campaigns-table'>
-          <thead>
-            <tr className='bg-white p-3 table-head-text'>
-              <th>{formatMessage({id: 'Name'})}</th>
-              <th>{formatMessage({id: 'List of leads'})}</th>
-              <th>{formatMessage({id: 'All leads'})}</th>
-              <th>{formatMessage({id: 'Acceptance rate'})}</th>
-              <th>{formatMessage({id: 'Reply rate'})}</th>
-              <th>{formatMessage({id: 'Created'})}</th>
-              <th>{formatMessage({id: 'Status'})}</th>
-            </tr>
-          </thead>
-          <div className='mt-5'></div>
           {campaignsData.map((item: campaignObject) => (
             <>
               <CampaignListTableBody

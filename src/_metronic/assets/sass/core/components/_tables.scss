@@ -12,8 +12,8 @@
   --#{$prefix}table-striped-bg: var(--kt-table-striped-bg);
   --#{$prefix}table-active-color: var(--kt-table-active-color);
   --#{$prefix}table-active-bg: var(--kt-table-active-bg);
-  --#{$prefix}table-hover-color: var(--kt-table-hover-color);
-  --#{$prefix}table-hover-bg: var(--kt-table-hover-bg);
+  --#{$prefix}table-hover-color: #fff;
+  --#{$prefix}table-hover-bg: #fff;
 
   // Fix for BS 5.1.2 update
   & > :not(:first-child) {

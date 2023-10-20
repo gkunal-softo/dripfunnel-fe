@@ -88,7 +88,9 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
         if (success) {
           setLeadList(data)
         } else {
-          toast.error(formatMessage({id: 'something went wrong'}))
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       }
       setLoader(false)
@@ -166,6 +168,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                   color='#ff8f55'
                   textColor='white'
                   padding='12px 24px'
+                  disabled={leadlist.length <= 0}
                 />
               </div>
             </div> */}

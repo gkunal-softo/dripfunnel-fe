@@ -1,3 +1,5 @@
+import {PageLink} from '../../template/core/models/_heading'
+
 export const hoursOptions = [
   {
     id: '0',
@@ -112,3 +114,18 @@ export const campaignStatus = {
   DRAFT: 'DRAFT',
   INACTIVE: 'INACTIVE',
 }
+
+export const campaignBreadcrumbs: Array<PageLink> = [
+  {
+    title: 'Home',
+    path: '/',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: 'Campaign',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]

@@ -10,6 +10,7 @@ import {getUserActivity, updateUserActivity} from '../core/_requests'
 import {Limit, LimitType} from '../core/models/LimitType'
 import {ActivityTypeMessage} from './ActivityTypeMessage'
 import {Spinner} from '../../widgets/components/General/Spinner'
+import {toast} from 'react-toastify'
 
 export function Activity() {
   const {formatMessage} = useIntl()
@@ -46,11 +47,15 @@ export function Activity() {
   const updateUserLimit = async (body: Record<string, string | number>) => {
     try {
       const {
-        data: {success},
+        data: {success, errors},
       } = await updateUserActivity(body)
       if (success) {
         getActivity()
         setDragged(false)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (error) {
       console.log(error)
@@ -60,7 +65,7 @@ export function Activity() {
   const getActivity = async () => {
     try {
       const {
-        data: {data: data, success},
+        data: {data: data, success, errors},
       } = await getUserActivity()
       if (success) {
         setLoader(false)
@@ -69,6 +74,10 @@ export function Activity() {
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (err: any) {
       setLoader(false)

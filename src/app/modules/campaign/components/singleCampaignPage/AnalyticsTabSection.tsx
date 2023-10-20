@@ -41,6 +41,7 @@ export const AnalyticsTabSection = ({
               workflowSteps={campaignData?.workflow?.workflowSteps}
               userIdValue={campaignData?.userId}
               isCampaign={true}
+              workflowName={campaignData?.workflow?.name}
             />
           </div>
         </Tab>
