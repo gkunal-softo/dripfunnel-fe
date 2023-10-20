@@ -3,13 +3,14 @@ import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
-import {getAllCampaigns, createCampaigns} from '../core/_requests'
+import {getAllCampaigns, createCampaigns, checkLinkedIn} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {LinkedInModal} from './view/LinkedInModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -66,11 +67,29 @@ export const AllCampaignList = () => {
     }
   }
 
+  const checkButton = async () => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await checkLinkedIn()
+      if (success) {
+        if (!data.isLinkedInCredsAvailable) {
+          setOpenLinkedInModal(true)
+        } else {
+          setOpenCampaignModal(true)
+        }
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
   useEffect(() => {
     getCampaignsList()
   }, [])
 
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
+  const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
+
   return (
     <>
       <div className='bg-white p-5 mt-5 bar mb-5'>
@@ -103,6 +122,10 @@ export const AllCampaignList = () => {
       </div>
       <div className='border-gray-200'></div>
       <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList} />
+      <LinkedInModal
+        openLinkedInModal={openLinkedInModal}
+        setOpenLinkedInModal={setOpenLinkedInModal}
+      ></LinkedInModal>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}

@@ -87,7 +87,9 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
         if (success) {
           setLeadList(data)
         } else {
-          toast.error(formatMessage({id: 'something went wrong'}))
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       }
       setLoader(false)

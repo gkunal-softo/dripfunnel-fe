@@ -39,6 +39,10 @@ export const CampaignAnalyticsSection = () => {
             navigate(`/campaigns/create-flow/${campaignValue}`)
           }
           setCampaignData(data)
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       } else {
         toast.error(formatMessage({id: 'Campaign id not found'}))

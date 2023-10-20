@@ -130,7 +130,7 @@ export const AnalyticsRow = ({
                   <div>
                     {' '}
                     <p className='table-body-dynamic-text'>{data?.name}</p>
-                    <div className='col-md-10 h-6px progress  w-90'>
+                    <div className='col-md-10 h-6px progress  w-85'>
                       <div
                         className='progress-bar'
                         role='progressbar'

@@ -73,7 +73,9 @@ export const CampaignListTableBody = ({
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignsList()
+        console.log(errors, ' succ')
       } else {
+        console.log(errors, ' erererer')
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
@@ -93,7 +95,7 @@ export const CampaignListTableBody = ({
   return (
     <>
       <tbody key={key}>
-        <tr className='bg-white position-relative'>
+        <tr className='campaign-row bg-white position-relative'>
           <td className='p-10'>
             <div
               className='d-flex justify-content-md-start cursor-pointer'
