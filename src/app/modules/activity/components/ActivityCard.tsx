@@ -51,8 +51,8 @@ export const ActivityCard = ({
                         <p className='fs-6 fw-semibold m-0 pt-3'>
                           &nbsp;{formatMessage({id: 'Sent an InMail to'})}&nbsp;
                           <span className='text-info'>
-                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
-                              {activity?.lead.firstName}
+                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead?.firstName}
                             </a>
                           </span>{' '}
                           {!isCampaign && (
@@ -66,18 +66,19 @@ export const ActivityCard = ({
                           )}
                           {formatMessage({id: 'on'})}&nbsp;
                           <span>
-                            {getDateValue(activity.updatedAt?.toString())
-                              ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                            {getDateValue(activity?.updatedAt?.toString())
+                              ? getDateValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
                                   DateTime.DATE_MED
                                 )}
-                            {activity.updatedAt && getTimeZoneValue(activity.updatedAt?.toString())}
+                            {activity?.updatedAt &&
+                              getTimeZoneValue(activity?.updatedAt?.toString())}
                           </span>
                           &nbsp;{formatMessage({id: 'at'})}&nbsp;
                           <span>
-                            {getTimeValue(activity.updatedAt?.toString())
-                              ? getTimeValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                            {getTimeValue(activity?.updatedAt?.toString())
+                              ? getTimeValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
                           </span>
                         </p>
                       </div>
@@ -112,8 +113,8 @@ export const ActivityCard = ({
                         <p className='fs-6 fw-semibold m-0 pt-3'>
                           &nbsp;{formatMessage({id: 'Sent a message to'})}&nbsp;
                           <span className='text-info'>
-                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
-                              {activity?.lead.firstName}
+                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead?.firstName}
                             </a>
                           </span>{' '}
                           {!isCampaign && (
@@ -127,17 +128,17 @@ export const ActivityCard = ({
                           )}
                           {formatMessage({id: 'on'})}&nbsp;
                           <span>
-                            {getDateValue(activity.updatedAt?.toString())
-                              ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                            {getDateValue(activity?.updatedAt?.toString())
+                              ? getDateValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
                                   DateTime.DATE_MED
                                 )}
                           </span>
                           &nbsp; {formatMessage({id: 'at'})}&nbsp;
                           <span>
-                            {getTimeValue(activity.updatedAt?.toString())
-                              ? getTimeValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                            {getTimeValue(activity?.updatedAt?.toString())
+                              ? getTimeValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
                           </span>
                         </p>
                       </div>
@@ -172,8 +173,8 @@ export const ActivityCard = ({
                         <p className='fs-6 fw-semibold m-0 pt-3'>
                           &nbsp;{formatMessage({id: 'Your profile has been endorsed by'})}&nbsp;
                           <span className='text-info'>
-                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
-                              {activity?.lead.firstName}
+                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead?.firstName}
                             </a>
                           </span>{' '}
                           {!isCampaign && (
@@ -187,17 +188,17 @@ export const ActivityCard = ({
                           )}
                           {formatMessage({id: 'on'})}&nbsp;
                           <span>
-                            {getDateValue(activity.updatedAt?.toString())
-                              ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                            {getDateValue(activity?.updatedAt?.toString())
+                              ? getDateValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
                                   DateTime.DATE_MED
                                 )}
                           </span>
                           &nbsp;{formatMessage({id: 'at'})}&nbsp;
                           <span>
-                            {getTimeValue(activity.updatedAt?.toString())
-                              ? getTimeValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                            {getTimeValue(activity?.updatedAt?.toString())
+                              ? getTimeValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
                           </span>
                         </p>
                       </div>
@@ -232,8 +233,8 @@ export const ActivityCard = ({
                         <p className='fs-6 fw-semibold m-0 pt-3'>
                           &nbsp;{formatMessage({id: 'Liked a post of'})}&nbsp;
                           <span className='text-info'>
-                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
-                              {activity?.lead.firstName}
+                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead?.firstName}
                             </a>
                           </span>{' '}
                           {!isCampaign && (
@@ -247,17 +248,17 @@ export const ActivityCard = ({
                           )}
                           {formatMessage({id: 'on'})}&nbsp;
                           <span>
-                            {getDateValue(activity.updatedAt?.toString())
-                              ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                            {getDateValue(activity?.updatedAt?.toString())
+                              ? getDateValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
                                   DateTime.DATE_MED
                                 )}
                           </span>
                           &nbsp;{formatMessage({id: 'at'})}&nbsp;
                           <span>
-                            {getTimeValue(activity.updatedAt?.toString())
-                              ? getTimeValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                            {getTimeValue(activity?.updatedAt?.toString())
+                              ? getTimeValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
                           </span>
                         </p>
                       </div>
@@ -292,8 +293,8 @@ export const ActivityCard = ({
                         <p className='fs-6 fw-semibold m-0 pt-3'>
                           &nbsp; {formatMessage({id: 'follow'})}&nbsp;
                           <span className='text-info'>
-                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
-                              {activity?.lead.firstName}
+                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead?.firstName}
                             </a>
                           </span>{' '}
                           {!isCampaign && (
@@ -307,17 +308,17 @@ export const ActivityCard = ({
                           )}
                           {formatMessage({id: 'on'})}&nbsp;
                           <span>
-                            {getDateValue(activity.updatedAt?.toString())
-                              ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                            {getDateValue(activity?.updatedAt?.toString())
+                              ? getDateValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
                                   DateTime.DATE_MED
                                 )}
                           </span>
                           &nbsp;{formatMessage({id: 'at'})}&nbsp;
                           <span>
-                            {getTimeValue(activity.updatedAt?.toString())
-                              ? getTimeValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                            {getTimeValue(activity?.updatedAt?.toString())
+                              ? getTimeValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
                           </span>
                         </p>
                       </div>
@@ -352,8 +353,8 @@ export const ActivityCard = ({
                         <p className='fs-6 fw-semibold m-0 pt-3'>
                           &nbsp;{formatMessage({id: 'Connection request was sent to'})}&nbsp;
                           <span className='text-info'>
-                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
-                              {activity?.lead.firstName}
+                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead?.firstName}
                             </a>
                           </span>{' '}
                           {!isCampaign && (
@@ -367,17 +368,17 @@ export const ActivityCard = ({
                           )}
                           {formatMessage({id: 'on'})}&nbsp;
                           <span>
-                            {getDateValue(activity.updatedAt?.toString())
-                              ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                            {getDateValue(activity?.updatedAt?.toString())
+                              ? getDateValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
                                   DateTime.DATE_MED
                                 )}
                           </span>
                           &nbsp;{formatMessage({id: 'at'})}&nbsp;
                           <span>
-                            {getTimeValue(activity.updatedAt?.toString())
-                              ? getTimeValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                            {getTimeValue(activity?.updatedAt?.toString())
+                              ? getTimeValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
                           </span>
                         </p>
                       </div>
@@ -412,8 +413,8 @@ export const ActivityCard = ({
                         <p className='fs-6 fw-semibold m-0 pt-3'>
                           &nbsp;{formatMessage({id: 'Email request sent to'})}&nbsp;
                           <span className='text-info'>
-                            <a href={`${activity?.lead.profileLinkedInURL}`} target='blank'>
-                              {activity?.lead.firstName}
+                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead?.firstName}
                             </a>
                           </span>{' '}
                           {!isCampaign && (
@@ -427,17 +428,17 @@ export const ActivityCard = ({
                           )}
                           {formatMessage({id: 'on'})}&nbsp;
                           <span>
-                            {getDateValue(activity.updatedAt?.toString())
-                              ? getDateValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt?.toString()).toLocaleString(
+                            {getDateValue(activity?.updatedAt?.toString())
+                              ? getDateValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
                                   DateTime.DATE_MED
                                 )}
                           </span>
                           &nbsp;{formatMessage({id: 'at'})}&nbsp;
                           <span>
-                            {getTimeValue(activity.updatedAt?.toString())
-                              ? getTimeValue(activity.updatedAt?.toString())
-                              : DateTime.fromISO(activity.updatedAt).toFormat('H:m:s')}
+                            {getTimeValue(activity?.updatedAt?.toString())
+                              ? getTimeValue(activity?.updatedAt?.toString())
+                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
                           </span>
                         </p>
                       </div>

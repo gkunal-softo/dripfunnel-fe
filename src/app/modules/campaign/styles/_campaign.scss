@@ -12,7 +12,6 @@
 
 .create-campaign-btn {
   background-color: #ff8f55;
-
   &:hover {
     background-color: var(--orange-color) !important;
   }
@@ -29,17 +28,22 @@
 }
 
 .campaigns-table tbody tr td:first-child {
-  padding-left: 16px;
+  padding-left: 32px;
   padding-right: 12px;
   min-width: 270px;
   border-radius: 10px 0 0 10px;
 }
-
+.campaign-row {
+  background-color: #0173e1 !important;
+}
 .campaigns-table thead tr th:first-child {
   padding-left: 16px;
   padding-right: 12px;
   min-width: 270px;
   border-radius: 0 0 0 10px;
+  &:hover {
+    background-color: green !important;
+  }
 }
 
 .campaigns-table thead .table-head-text {
@@ -74,6 +78,9 @@
   padding-left: 16px;
   padding-right: 12px;
   border-radius: 0 0 10px 0;
+  &:hover {
+    background-color: green !important;
+  }
 }
 
 .campaigns-table tbody tr {
@@ -139,7 +146,7 @@
   align-items: center;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  border-radius: 4px;
+  border-radius: 20px;
 }
 
 .toggle-button.active {
@@ -152,7 +159,7 @@
   background-color: #8ac44c;
   margin: 0 3px 0 3px;
   transition: transform 0.3s ease;
-  border-radius: 4px;
+  border-radius: 50%;
 }
 
 .toggle-button.active .slider {
@@ -160,7 +167,7 @@
 }
 
 .toggle-button.not-active .slider {
-  background-color: #ff8f55;
+  background-color: var(--orange-color) !important;
 }
 
 .progress-vertical {
@@ -433,8 +440,8 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
   overflow: hidden;
   position: absolute;
-  top: 40%;
-  right: 2%;
+  top: 55%;
+  right: 3%;
   width: 100px;
   z-index: 1;
 }
@@ -456,6 +463,18 @@
 .initial-width {
   width: 150px !important;
   left: 0;
+}
+
+.bar {
+  border-radius: 10px 10px 10px 10px;
+}
+
+.custom-checkbox:checked {
+  background-color: var(--orange-color) !important;
+}
+
+.custom-checkbox {
+  border-color: var(--orange-color) !important;
 }
 
 .modal-50w {
