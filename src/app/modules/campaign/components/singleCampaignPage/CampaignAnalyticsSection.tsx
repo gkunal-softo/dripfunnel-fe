@@ -31,7 +31,7 @@ export const CampaignAnalyticsSection = () => {
           if (data.leadLists.length === 0) {
             setStepperIndex(1)
             navigate(`/campaigns/create-flow/${campaignValue}`)
-          } else if (data.workflow.length === 0) {
+          } else if (data.workflow === null) {
             setStepperIndex(2)
             navigate(`/campaigns/create-flow/${campaignValue}`)
           } else if (data.workingHour === null) {
