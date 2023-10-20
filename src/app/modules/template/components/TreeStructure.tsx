@@ -408,7 +408,7 @@ const BinaryTree = ({
         ></PageHeading>
       </div>
       <FullScreen handle={handle} className='mt-4'>
-        <div className='add-step-content' style={{overflow: 'hidden'}}>
+        <div className='add-step-content' style={{overflow: 'clip'}}>
           <div className='zoom text-center'>
             <button
               className='btn border border-primary zoom-in blue-color'
@@ -580,7 +580,6 @@ const TreeDiagram = ({
     getAllWorkflowActions()
   }, [])
 
-  const [zoomLevel, setZoomLevel] = useState(1)
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
@@ -589,75 +588,7 @@ const TreeDiagram = ({
       handle.enter()
     }
   }
-  const useGesture = createUseGesture([dragAction, pinchAction, wheelAction])
-  useEffect(() => {
-    const handler = (e: Event) => e.preventDefault()
-    document.addEventListener('gesturestart', handler)
-    document.addEventListener('gesturechange', handler)
-    document.addEventListener('gestureend', handler)
-    return () => {
-      document.removeEventListener('gesturestart', handler)
-      document.removeEventListener('gesturechange', handler)
-      document.removeEventListener('gestureend', handler)
-    }
-  }, [])
-  const [style, api] = useSpring(() => ({
-    x: 0,
-    y: 0,
-    scale: 1,
-    rotateZ: 0,
-  }))
-  const ref = React.useRef<HTMLDivElement>(null)
 
-  useGesture(
-    {
-      onDrag: ({pinching, cancel, offset: [x, y], ...rest}) => {
-        if (pinching) return cancel()
-        api.start({x, y})
-      },
-      onPinch: ({origin: [ox, oy], movement: [s, a], memo}) => {
-        if (!memo) {
-          memo = {
-            scale: style.scale.get(),
-            rotateZ: 0,
-          }
-        }
-
-        const scale = memo.scale * s
-
-        api.start({
-          scale,
-          rotateZ: memo.rotateZ,
-          x: style.x.get(),
-          y: style.y.get(),
-        })
-
-        setZoomLevel(scale)
-
-        return memo
-      },
-      onWheel: ({event, memo = 0, offset: [_, y]}) => {
-        const isMouseOrTouchpad = event && event.deltaY !== undefined
-
-        if (!isMouseOrTouchpad) {
-          const scaleDiff = y > 0 ? 0.1 : -0.1
-          const newScale = style.scale.get() + scaleDiff
-          const minScale = 0.5
-          const maxScale = 2
-          const clampedScale = Math.min(maxScale, Math.max(minScale, newScale))
-          api.start({scale: clampedScale})
-          setZoomLevel(clampedScale)
-        }
-
-        return memo
-      },
-    },
-    {
-      target: ref,
-      drag: {from: () => [style.x.get(), style.y.get()]},
-      pinch: {scaleBounds: {min: 0.5, max: 2}, rubberband: true},
-    }
-  )
   return (
     <>
       {singleWorkflowData?.workflowSteps ? (
@@ -708,30 +639,16 @@ const TreeDiagram = ({
               <div className='zoom text-center'>
                 <button
                   className='btn border border-primary zoom-in py-1 px-3 blue-color'
-                  onClick={() => {
-                    setZoomLevel(zoomLevel + 0.1)
-                    api.start({scale: style.scale.get() + 0.1})
-                  }}
-                  disabled={zoomLevel >= 2}
+                  disabled={true}
                 >
                   &#43;
                 </button>
-                <div
-                  className='blue-color py-2 cursor-pointer'
-                  onClick={() => {
-                    setZoomLevel(1)
-                    api.start({scale: 1, x: 0, y: 0})
-                  }}
-                >
+                <div className='blue-color py-2 cursor-pointer'>
                   {formatMessage({id: 'Reset position'})}
                 </div>
                 <button
                   className='btn border border-primary zoom-out py-1 px-3 blue-color'
-                  onClick={() => {
-                    setZoomLevel(zoomLevel - 0.1)
-                    api.start({scale: style.scale.get() - 0.1})
-                  }}
-                  disabled={zoomLevel <= 0.5}
+                  disabled={true}
                 >
                   &minus;
                 </button>
@@ -744,29 +661,25 @@ const TreeDiagram = ({
                   width='24px'
                 />
               </div>
-              <animated.div ref={ref} style={style} className='drag-action'>
-                <div className='main-screen d-flex justify-content-center align-items-center'>
-                  <div className='add-action text-center'>
-                    <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>
-                    <button
-                      ref={setReferenceElementFirst}
-                      className='btn add-step-button fw-bold'
-                      onClick={() => {
-                        setOpenFirstAddBtnBool(!openFirstAddBtnBool)
-                      }}
-                    >
-                      <img
-                        src={toAbsoluteUrl('/media/icons/duotune/general/plusCircle.svg')}
-                        alt='plus'
-                        height='16px'
-                        width='16px'
-                        className='me-2'
-                      />
-                      {formatMessage({id: 'Add Action'})}
-                    </button>
-                  </div>
-                </div>
-              </animated.div>
+              <div className='add-action text-center'>
+                <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>
+                <button
+                  ref={setReferenceElementFirst}
+                  className='btn add-step-button fw-bold'
+                  onClick={() => {
+                    setOpenFirstAddBtnBool(!openFirstAddBtnBool)
+                  }}
+                >
+                  <img
+                    src={toAbsoluteUrl('/media/icons/duotune/general/plusCircle.svg')}
+                    alt='plus'
+                    height='16px'
+                    width='16px'
+                    className='me-2'
+                  />
+                  {formatMessage({id: 'Add Action'})}
+                </button>
+              </div>
             </div>
           </FullScreen>
           <div ref={setPopperElementFirst} style={styles.popper} {...attributes.popper}>
