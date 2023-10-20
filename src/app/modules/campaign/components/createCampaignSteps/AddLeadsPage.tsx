@@ -152,6 +152,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                   color='#ff8f55'
                   textColor='white'
                   padding='12px 24px'
+                  disabled={leadlist.length <= 0}
                 />
               </div>
             </div>

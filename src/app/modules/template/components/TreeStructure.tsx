@@ -50,13 +50,13 @@ const TreeStructure = ({
   createWorkflowSteps: (
     workflowId: number,
     workflowStepId: number | null,
-    workflowActionId: string | undefined,
+    workflowActionId: string,
     isPositive: boolean | null
   ) => void
   isPositive: boolean | null
   isBinary: boolean | undefined
   dropdownOptionsList: workflowAction[]
-  endSequenceAction: string | undefined
+  endSequenceAction: string
   openAddActionBtn: number | null
   setOpenAddActionBtn: (value: number | null) => void
   openAddBtnBool: boolean | null
@@ -302,11 +302,11 @@ const BinaryTree = ({
   createWorkflowSteps: (
     workflowId: number,
     workflowStepId: number | null,
-    workflowActionId: string | undefined,
+    workflowActionId: string,
     isPositive: boolean | null
   ) => void
   dropdownOptionsList: workflowAction[]
-  endSequenceAction: string | undefined
+  endSequenceAction: string
   openAddActionBtn: number | null
   setOpenAddActionBtn: (value: number | null) => void
   openAddBtnBool: boolean | null
@@ -471,7 +471,7 @@ const TreeDiagram = ({
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
   const [dropdownOptionsList, setDropdownOptionsList] = useState<workflowAction[]>([])
-  const [endSequenceAction, setEndSequenceAction] = useState<workflowAction>()
+  const [endSequenceAction, setEndSequenceAction] = useState<workflowAction[]>([])
   const [openAddActionBtn, setOpenAddActionBtn] = useState<number | null>(0)
   const [openAddBtnBool, setOpenAddBtnBool] = useState<boolean | null>(false)
   const [openFirstAddBtnBool, setOpenFirstAddBtnBool] = useState<boolean>(false)
@@ -515,7 +515,7 @@ const TreeDiagram = ({
   const createWorkflowSteps = async (
     workflowId: number,
     workflowStepId: number | null,
-    workflowActionId: string | undefined,
+    workflowActionId: string,
     isPositive: boolean | null
   ) => {
     try {
@@ -581,7 +581,7 @@ const TreeDiagram = ({
           userId={singleWorkflowData?.userId}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
-          endSequenceAction={endSequenceAction?.workflowActionId}
+          endSequenceAction={endSequenceAction[0]?.workflowActionId}
           openAddActionBtn={openAddActionBtn}
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
@@ -596,7 +596,7 @@ const TreeDiagram = ({
           userId={userIdValue ?? 0}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
-          endSequenceAction={endSequenceAction!.workflowActionId}
+          endSequenceAction={endSequenceAction[0]?.workflowActionId}
           openAddActionBtn={openAddActionBtn}
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
