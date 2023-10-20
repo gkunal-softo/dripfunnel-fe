@@ -22,12 +22,12 @@ export const AllCampaignList = () => {
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
 
-  const getCampaignsList = async () => {
+  const getCampaignsList = async (status?: string) => {
     try {
       setGetCampaignsLoader(true)
       const {
         data: {success, errors, data},
-      } = await getAllCampaigns()
+      } = await getAllCampaigns(status)
       if (success) {
         setCampaignsData(data)
         setGetCampaignsLoader(false)
@@ -87,6 +87,21 @@ export const AllCampaignList = () => {
     getCampaignsList()
   }, [])
 
+  const checkbox = document.getElementById('activeOnlyCheckbox')
+  if (checkbox instanceof HTMLInputElement) {
+    checkbox?.addEventListener('change', function () {
+      if (getCampaignsLoader) {
+        null
+      } else {
+        if (checkbox?.checked) {
+          getCampaignsList('ACTIVE')
+        } else {
+          getCampaignsList()
+        }
+      }
+    })
+  }
+
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
 
@@ -114,7 +129,13 @@ export const AllCampaignList = () => {
               padding='12px 16px'
             />
             <div className='d-flex align-items-center gap-3 px-3 rounded-1 h-40px font-size-12 rounded-start-0 mt-md-4'>
-              <input className='form-check-input custom-checkbox' type='checkbox' />
+              <input
+                id='activeOnlyCheckbox'
+                className='form-check-input custom-checkbox'
+                type='checkbox'
+                // value={item.contentId}
+                // onChange={handleToggleResponseClick}
+              />
               <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
             </div>
           </div>
