@@ -43,7 +43,6 @@ export const CampaignListTableBody = ({
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
-  // useStates
   const {getDateValue} = useDateFormat()
 
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
@@ -103,7 +102,7 @@ export const CampaignListTableBody = ({
               <div className='mt-md-1'>
                 <img
                   className='me-3'
-                  src={toAbsoluteUrl('/media/icons/investor/dummy_profile_user.svg')}
+                  src={toAbsoluteUrl('/media/campaign/campaign_icon.svg')}
                   height='64px'
                   width='64px'
                 />

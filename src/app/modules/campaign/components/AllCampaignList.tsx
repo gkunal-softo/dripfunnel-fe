@@ -1,18 +1,15 @@
 import React, {useEffect, useState} from 'react'
 import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
-import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
-import {campaignBreadcrumbs} from '../core/_constants'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -98,18 +95,13 @@ export const AllCampaignList = () => {
               padding='12px 16px'
             />
             <div className='d-flex align-items-center gap-3 px-3 rounded-1 h-40px font-size-12 rounded-start-0 mt-md-4'>
-              {/* <input type='checkbox' id='active-checkbox' /> */}
-              <input
-                className='form-check-input custom-checkbox'
-                type='checkbox'
-                id='active-checkbox'
-              />
+              <input className='form-check-input custom-checkbox' type='checkbox' />
               <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
             </div>
           </div>
         </div>
       </div>
-      <div className='separator border-gray-200'></div>
+      <div className='border-gray-200'></div>
       <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList} />
       <NewCampaignModal
         openCampaignModal={openCampaignModal}

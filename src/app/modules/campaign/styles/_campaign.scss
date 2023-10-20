@@ -12,7 +12,6 @@
 
 .create-campaign-btn {
   background-color: #ff8f55;
-
   &:hover {
     background-color: var(--orange-color) !important;
   }
@@ -33,6 +32,9 @@
   padding-right: 12px;
   min-width: 270px;
   border-radius: 10px 0 0 10px;
+  &:hover {
+    background-color: green !important;
+  }
 }
 
 .campaigns-table thead tr th:first-child {
@@ -40,6 +42,9 @@
   padding-right: 12px;
   min-width: 270px;
   border-radius: 0 0 0 10px;
+  &:hover {
+    background-color: green !important;
+  }
 }
 
 .campaigns-table thead .table-head-text {
@@ -74,6 +79,9 @@
   padding-left: 16px;
   padding-right: 12px;
   border-radius: 0 0 10px 0;
+  &:hover {
+    background-color: green !important;
+  }
 }
 
 .campaigns-table tbody tr {
@@ -160,7 +168,7 @@
 }
 
 .toggle-button.not-active .slider {
-  background-color: #ff8f55;
+  background-color: var(--orange-color) !important;
 }
 
 .progress-vertical {
@@ -462,6 +470,10 @@
   border-radius: 10px 10px 10px 10px;
 }
 
+.custom-checkbox:checked {
+  background-color: var(--orange-color) !important;
+}
+
 .custom-checkbox {
-  background-color: #ff8f55 !important;
+  border-color: var(--orange-color) !important;
 }

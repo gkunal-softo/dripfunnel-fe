@@ -11,12 +11,10 @@ export const CampaignListTableHead = ({
   campaignsData: campaignObject[]
   getCampaignsList: () => void
 }) => {
-  const {formatMessage} = useIntl()
   return (
     <>
-      <div className=' table-responsive'>
+      <div className='table-responsive'>
         <table className='table table-hover campaigns-table'>
-          {/* <div className='mt-5'></div> */}
           {campaignsData.map((item: campaignObject) => (
             <>
               <CampaignListTableBody
