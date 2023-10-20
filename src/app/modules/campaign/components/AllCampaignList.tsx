@@ -1,13 +1,15 @@
 import React, {useEffect, useState} from 'react'
 import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns, checkLinkedIn} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
+import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {PageHeading} from '../../template/components/PageHeading'
+import {profileBreadCrumbs} from '../../profile/core/_constants'
 import {LinkedInModal} from './view/LinkedInModal'
 
 export const AllCampaignList = () => {
@@ -19,13 +21,14 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+  const [checkedValue, setcheckedValue] = useState(false)
 
-  const getCampaignsList = async () => {
+  const getCampaignsList = async (status?: string) => {
     try {
       setGetCampaignsLoader(true)
       const {
         data: {success, errors, data},
-      } = await getAllCampaigns()
+      } = await getAllCampaigns(status)
       if (success) {
         setCampaignsData(data)
         setGetCampaignsLoader(false)
@@ -89,6 +92,16 @@ export const AllCampaignList = () => {
     getCampaignsList()
   }, [])
 
+  const handleToggleResponseClick = (e: any) => {
+    if (e.target.checked) {
+      setcheckedValue(true)
+      getCampaignsList('ACTIVE')
+    } else {
+      setcheckedValue(false)
+      getCampaignsList()
+    }
+  }
+
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
 
@@ -115,20 +128,18 @@ export const AllCampaignList = () => {
                 <img src={toAbsoluteUrl('/media/icons/investor/search.svg')} alt='search icon' />
               </div>
               <input
-                type='search'
-                className='w-100 h-40px  border border-gray-300 rounded-end  ps-12 d-md-block d-none font-size-13 tabs-investordb form-label'
-                id='placeholder_text_color'
-                placeholder='Search Campaigns '
+                id='activeOnlyCheckbox'
+                className='form-check-input custom-checkbox'
+                type='checkbox'
+                checked={checkedValue}
+                onChange={(e) => handleToggleResponseClick(e)}
               />
+              <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
             </div>
-          </div>
-          <div className='d-flex align-items-center gap-3 px-3 rounded-1 h-40px font-size-12 rounded-start-0'>
-            <input type='checkbox' id='active-checkbox' />
-            <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
           </div>
         </div>
       </div>
-      <div className='separator border-gray-200'></div>
+      <div className='border-gray-200'></div>
       <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList} />
       <LinkedInModal
         openLinkedInModal={openLinkedInModal}

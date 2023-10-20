@@ -39,47 +39,60 @@ export const AnalyticsRow = ({
   // useStates
   const [openDeleteModal, setOpenDeleteModal] = useState<boolean>(false)
   const [deletingCampaignInside, setDeletingCampaignInside] = useState<boolean>(false)
+  const [updateToggle, setUpdateToggle] = useState<boolean>(false)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
+      setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusActiveToInactive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignData()
+        setUpdateToggle(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setUpdateToggle(false)
       }
     } catch (err) {
       console.log(err)
+      setUpdateToggle(false)
     }
   }
 
   const updateInactiveToActive = async (campaignId: number) => {
     try {
+      setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusInactiveToActive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignData()
+        setUpdateToggle(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setUpdateToggle(false)
       }
     } catch (err) {
       console.log(err)
+      setUpdateToggle(false)
     }
   }
   const toggle = () => {
-    if (data?.status === campaignStatus.INACTIVE) {
-      updateInactiveToActive(data?.campaignId)
-    } else if (data?.status === campaignStatus.ACTIVE) {
-      updateActiveToInactive(data!.campaignId)
+    if (updateToggle) {
+      return null
+    } else {
+      if (data?.status === campaignStatus.INACTIVE) {
+        updateInactiveToActive(data?.campaignId)
+      } else if (data?.status === campaignStatus.ACTIVE) {
+        updateActiveToInactive(data!.campaignId)
+      }
     }
   }
 

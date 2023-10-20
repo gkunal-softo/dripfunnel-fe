@@ -8,6 +8,7 @@ import {getAllCampaign, getAllUsersOfTeam, getUserActivityLogs} from '../core/_r
 import {Activity} from '../core/models/Activity'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import NoDataPage from '../../widgets/components/NoDataPage'
+import {toast} from 'react-toastify'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
@@ -27,7 +28,7 @@ export function ActivityLog() {
         try {
           setLoader(true)
           const {
-            data: {data: data, success},
+            data: {data: data, success, errors},
           } = await getUserActivityLogs(page, selectedCampaignId, selectedUserId)
           if (success) {
             const {activities, totalActivityCount} = data
@@ -35,6 +36,10 @@ export function ActivityLog() {
             setTotalActivityCount(totalActivityCount)
             setRecentActivities((prevData: any) => [...prevData, ...activities])
             setLoader(false)
+          } else {
+            errors.forEach((error: string) => {
+              toast.error(formatMessage({id: error}))
+            })
           }
         } catch (error: any) {
           setLoader(false)
@@ -70,7 +75,7 @@ export function ActivityLog() {
   const getAllUsers = async () => {
     try {
       const {
-        data: {data: data, success},
+        data: {data: data, success, errors},
       } = await getAllUsersOfTeam()
       if (success) {
         setUserList([{userId: 0, userName: 'All users'}])
@@ -79,6 +84,10 @@ export function ActivityLog() {
           userName: user.firstName,
         }))
         setUserList((prev: any) => [...prev, ...newData])
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (error: any) {
       console.log(error)
@@ -88,7 +97,7 @@ export function ActivityLog() {
   const getAllCampaignList = async () => {
     try {
       const {
-        data: {data: data, success},
+        data: {data: data, success, errors},
       } = await getAllCampaign()
       if (success) {
         setCampaignList([{campaignId: 0, campaignName: 'All campaign'}])
@@ -97,6 +106,10 @@ export function ActivityLog() {
           campaignName: campaign?.name,
         }))
         setCampaignList((prev) => [...prev, ...newData])
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (error: any) {
       console.log(error)

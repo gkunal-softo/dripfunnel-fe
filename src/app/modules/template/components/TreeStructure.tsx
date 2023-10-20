@@ -50,13 +50,13 @@ const TreeStructure = ({
   createWorkflowSteps: (
     workflowId: number,
     workflowStepId: number | null,
-    workflowActionId: string | undefined,
+    workflowActionId: string,
     isPositive: boolean | null
   ) => void
   isPositive: boolean | null
   isBinary: boolean | undefined
   dropdownOptionsList: workflowAction[]
-  endSequenceAction: string | undefined
+  endSequenceAction: string
   openAddActionBtn: number | null
   setOpenAddActionBtn: (value: number | null) => void
   openAddBtnBool: boolean | null
@@ -302,11 +302,11 @@ const BinaryTree = ({
   createWorkflowSteps: (
     workflowId: number,
     workflowStepId: number | null,
-    workflowActionId: string | undefined,
+    workflowActionId: string,
     isPositive: boolean | null
   ) => void
   dropdownOptionsList: workflowAction[]
-  endSequenceAction: string | undefined
+  endSequenceAction: string
   openAddActionBtn: number | null
   setOpenAddActionBtn: (value: number | null) => void
   openAddBtnBool: boolean | null
@@ -342,36 +342,49 @@ const BinaryTree = ({
     scale: 1,
     rotateZ: 0,
   }))
-  const bind = useDrag(({down, offset: [ox, oy]}) => api.start({x: ox, y: oy, immediate: down}), {
-    bounds: {left: -350, right: 350, top: -250, bottom: 250},
-  })
   const ref = React.useRef<HTMLDivElement>(null)
+
   useGesture(
     {
       onDrag: ({pinching, cancel, offset: [x, y], ...rest}) => {
         if (pinching) return cancel()
         api.start({x, y})
       },
-      onPinch: ({origin: [ox, oy], first, movement: [ms], offset: [s, a], memo}) => {
-        if (first) {
-          const {width, height, x, y} = ref.current!.getBoundingClientRect()
-          const tx = ox - (x + width / 2)
-          const ty = oy - (y + height / 2)
-          memo = [style.x.get(), style.y.get(), tx, ty]
+      onPinch: ({origin: [ox, oy], movement: [s, a], memo}) => {
+        if (!memo) {
+          memo = {
+            scale: style.scale.get(),
+            rotateZ: 0,
+          }
         }
 
-        const x = memo[0] - (ms - 1) * memo[2]
-        const y = memo[1] - (ms - 1) * memo[3]
-        api.start({scale: s, rotateZ: a, x, y})
+        const scale = memo.scale * s
+
+        api.start({
+          scale,
+          rotateZ: memo.rotateZ,
+          x: style.x.get(),
+          y: style.y.get(),
+        })
+
+        setZoomLevel(scale)
+
         return memo
       },
+
       onWheel: ({event, memo = 0, offset: [_, y]}) => {
-        const scaleDiff = y > 0 ? 0.1 : -0.1
-        const newScale = style.scale.get() + scaleDiff
-        const minScale = 0.5
-        const maxScale = 2
-        const clampedScale = Math.min(maxScale, Math.max(minScale, newScale))
-        api.start({scale: clampedScale})
+        const isMouseOrTouchpad = event && event.deltaY !== undefined
+
+        if (!isMouseOrTouchpad) {
+          const scaleDiff = y > 0 ? 0.1 : -0.1
+          const newScale = style.scale.get() + scaleDiff
+          const minScale = 0.5
+          const maxScale = 2
+          const clampedScale = Math.min(maxScale, Math.max(minScale, newScale))
+          api.start({scale: clampedScale})
+          setZoomLevel(clampedScale)
+        }
+
         return memo
       },
     },
@@ -395,12 +408,13 @@ const BinaryTree = ({
         ></PageHeading>
       </div>
       <FullScreen handle={handle} className='mt-4'>
-        <div className='add-step-content'>
+        <div className='add-step-content' style={{overflow: 'clip'}}>
           <div className='zoom text-center'>
             <button
               className='btn border border-primary zoom-in blue-color'
               onClick={() => {
-                setZoomLevel(zoomLevel + 0.1)
+                setZoomLevel(style.scale.get() + 0.1)
+                api.start({scale: style.scale.get() + 0.1})
               }}
               disabled={zoomLevel >= 2}
             >
@@ -410,6 +424,7 @@ const BinaryTree = ({
               className='blue-color py-2 cursor-pointer'
               onClick={() => {
                 setZoomLevel(1)
+                api.start({scale: 1, x: 0, y: 0})
               }}
             >
               {formatMessage({id: 'Reset position'})}
@@ -417,14 +432,15 @@ const BinaryTree = ({
             <button
               className='btn border border-primary zoom-out blue-color'
               onClick={() => {
-                setZoomLevel(zoomLevel - 0.1)
+                setZoomLevel(style.scale.get() - 0.1)
+                api.start({scale: style.scale.get() - 0.1})
               }}
               disabled={zoomLevel <= 0.5}
             >
               &minus;
             </button>
           </div>
-          <div className='screen-fit' onClick={handleToggleFullScreen}>
+          <div className='screen-fit cursor-pointer' onClick={handleToggleFullScreen}>
             <img
               src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
               alt='screenFit'
@@ -432,25 +448,27 @@ const BinaryTree = ({
               width='24px'
             />
           </div>
-          <animated.div ref={ref} style={style} {...bind()}>
-            <div className='binary-tree' style={{transform: `scale(${zoomLevel})`}}>
-              <TreeStructure
-                node={tree}
-                workflowId={workflowId}
-                getSingleWorkflowData={getSingleWorkflowData}
-                userId={userId}
-                parentStepId={tree?.workflowStepId}
-                createWorkflowSteps={createWorkflowSteps}
-                isPositive={null}
-                isBinary={tree?.workflowAction?.isBinary}
-                dropdownOptionsList={dropdownOptionsList}
-                endSequenceAction={endSequenceAction}
-                openAddActionBtn={openAddActionBtn}
-                setOpenAddActionBtn={setOpenAddActionBtn}
-                openAddBtnBool={openAddBtnBool}
-                setOpenAddBtnBool={setOpenAddBtnBool}
-                bothChildNull={!tree.positiveStep && !tree.positiveStep}
-              />
+          <animated.div ref={ref} style={style} className='drag-action'>
+            <div className='main-screen d-flex justify-content-center align-items-center'>
+              <div className='binary-tree'>
+                <TreeStructure
+                  node={tree}
+                  workflowId={workflowId}
+                  getSingleWorkflowData={getSingleWorkflowData}
+                  userId={userId}
+                  parentStepId={tree?.workflowStepId}
+                  createWorkflowSteps={createWorkflowSteps}
+                  isPositive={null}
+                  isBinary={tree?.workflowAction?.isBinary}
+                  dropdownOptionsList={dropdownOptionsList}
+                  endSequenceAction={endSequenceAction}
+                  openAddActionBtn={openAddActionBtn}
+                  setOpenAddActionBtn={setOpenAddActionBtn}
+                  openAddBtnBool={openAddBtnBool}
+                  setOpenAddBtnBool={setOpenAddBtnBool}
+                  bothChildNull={!tree.positiveStep && !tree.positiveStep}
+                />
+              </div>
             </div>
           </animated.div>
         </div>
@@ -463,15 +481,17 @@ const TreeDiagram = ({
   workflowSteps,
   userIdValue,
   isCampaign,
+  workflowName,
 }: {
   workflowSteps?: workflowSteps | undefined
   userIdValue?: number
   isCampaign?: boolean
+  workflowName?: string
 }) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
   const [dropdownOptionsList, setDropdownOptionsList] = useState<workflowAction[]>([])
-  const [endSequenceAction, setEndSequenceAction] = useState<workflowAction>()
+  const [endSequenceAction, setEndSequenceAction] = useState<workflowAction[]>([])
   const [openAddActionBtn, setOpenAddActionBtn] = useState<number | null>(0)
   const [openAddBtnBool, setOpenAddBtnBool] = useState<boolean | null>(false)
   const [openFirstAddBtnBool, setOpenFirstAddBtnBool] = useState<boolean>(false)
@@ -515,7 +535,7 @@ const TreeDiagram = ({
   const createWorkflowSteps = async (
     workflowId: number,
     workflowStepId: number | null,
-    workflowActionId: string | undefined,
+    workflowActionId: string,
     isPositive: boolean | null
   ) => {
     try {
@@ -562,7 +582,6 @@ const TreeDiagram = ({
     getAllWorkflowActions()
   }, [])
 
-  const [zoomLevel, setZoomLevel] = useState(1)
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
@@ -571,6 +590,7 @@ const TreeDiagram = ({
       handle.enter()
     }
   }
+
   return (
     <>
       {singleWorkflowData?.workflowSteps ? (
@@ -581,7 +601,7 @@ const TreeDiagram = ({
           userId={singleWorkflowData?.userId}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
-          endSequenceAction={endSequenceAction?.workflowActionId}
+          endSequenceAction={endSequenceAction[0]?.workflowActionId}
           openAddActionBtn={openAddActionBtn}
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
@@ -596,12 +616,12 @@ const TreeDiagram = ({
           userId={userIdValue ?? 0}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
-          endSequenceAction={endSequenceAction!.workflowActionId}
+          endSequenceAction={endSequenceAction[0]?.workflowActionId}
           openAddActionBtn={openAddActionBtn}
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
           setOpenAddBtnBool={setOpenAddBtnBool}
-          workflowName={singleWorkflowData?.name}
+          workflowName={workflowName}
         />
       ) : (
         <div className='card p-4 add-step-container card-option-wrapper'>
@@ -617,36 +637,25 @@ const TreeDiagram = ({
             ></PageHeading>
           </div>
           <FullScreen handle={handle} className='fullscreen mt-4'>
-            <div className={`add-step-content`}>
+            <div className={`add-step-content`} style={{overflow: 'hidden'}}>
               <div className='zoom text-center'>
                 <button
                   className='btn border border-primary zoom-in py-1 px-3 blue-color'
-                  onClick={() => {
-                    setZoomLevel(zoomLevel + 0.1)
-                  }}
-                  disabled={zoomLevel >= 1.5}
+                  disabled={true}
                 >
                   &#43;
                 </button>
-                <div
-                  className='blue-color py-2 cursor-pointer'
-                  onClick={() => {
-                    setZoomLevel(1)
-                  }}
-                >
+                <div className='blue-color py-2 cursor-pointer'>
                   {formatMessage({id: 'Reset position'})}
                 </div>
                 <button
                   className='btn border border-primary zoom-out py-1 px-3 blue-color'
-                  onClick={() => {
-                    setZoomLevel(zoomLevel - 0.1)
-                  }}
-                  disabled={zoomLevel <= 0.7}
+                  disabled={true}
                 >
                   &minus;
                 </button>
               </div>
-              <div className='screen-fit' onClick={handleToggleFullScreen}>
+              <div className='screen-fit cursor-pointer' onClick={handleToggleFullScreen}>
                 <img
                   src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
                   alt='screenFit'
@@ -654,7 +663,7 @@ const TreeDiagram = ({
                   width='24px'
                 />
               </div>
-              <div className='add-action text-center' style={{transform: `scale(${zoomLevel})`}}>
+              <div className='add-action text-center'>
                 <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>
                 <button
                   ref={setReferenceElementFirst}
