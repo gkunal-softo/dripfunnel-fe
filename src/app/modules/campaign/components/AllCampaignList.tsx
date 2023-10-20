@@ -21,7 +21,7 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
-  const [checkedValue, setcheckedValue] = useState(true)
+  const [checkedValue, setcheckedValue] = useState(false)
 
   const getCampaignsList = async (status?: string) => {
     try {
