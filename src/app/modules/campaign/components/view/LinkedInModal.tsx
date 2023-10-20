@@ -47,7 +47,7 @@ export const LinkedInModal = ({
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
-        toast.success(formatMessage({id: 'LinkedIn Account SuccessFully'}))
+        toast.success(formatMessage({id: 'LinkedIn account added successfully!'}))
         setOpenLinkedIn(false)
       } else {
         errors.forEach((error: string) => {
