@@ -57,11 +57,11 @@ export const CreateCampaignFlowPage = () => {
     <>
       <div
         ref={stepperRef}
-        className='stepper stepper-pills stepper-column d-flex flex-column flex-xl-row flex-row-fluid mx-5 font-size-13'
+        className='stepper stepper-pills stepper-column d-flex flex-column flex-row-fluid mx-5 font-size-13'
         id='kt_create_account_stepper'
       >
-        <div className='card gap-5 w-100 p-4 rounded-0 spinner'>
-          <div className='d-flex flex-row gap-md-20 gap-10 w-100 px-4 mt-5'>
+        <div className='card gap-5 w-100 p-4 rounded-3'>
+          <div className='d-flex flex-row gap-md-20 gap-10 w-100 px-4 mt-1 justify-content-between'>
             <div className='stepper-item current' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
                 <div className='stepper-icon w-40px h-40px ms-md-0 ms-n8'>
@@ -76,7 +76,7 @@ export const CreateCampaignFlowPage = () => {
                   </div>
                 </div>
               </div>
-              <div className='stepper-line h-40px'></div>
+              <div className='stepper-line'></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
@@ -91,7 +91,7 @@ export const CreateCampaignFlowPage = () => {
                   </div>
                 </div>
               </div>
-              <div className='stepper-line h-40px'></div>
+              <div className='stepper-line'></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
@@ -106,7 +106,7 @@ export const CreateCampaignFlowPage = () => {
                   </div>
                 </div>
               </div>
-              <div className='stepper-line h-40px'></div>
+              <div className='stepper-line '></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
@@ -121,9 +121,11 @@ export const CreateCampaignFlowPage = () => {
                   </div>
                 </div>
               </div>
-              <div className='stepper-line h-40px'></div>
+              <div className='stepper-line'></div>
             </div>
           </div>
+        </div>
+        <div className='card gap-5 w-100 p-4 rounded-3 spinner mt-5'>
           <div className='d-flex flex-row-fluid bg-body rounded'>
             <div className='py-2 w-100 px-3'>
               <div className='current' data-kt-stepper-element='content'>

@@ -48,12 +48,12 @@ export const AddLeadsModal = ({
         aria-labelledby='contained-modal-title-vcenter'
         centered
       >
-        <Modal.Header className='modal-head-leads' closeButton>
-          <h2>{formatMessage({id: 'Add Leads'})}</h2>
+        <Modal.Header closeButton className='border-bottom-0 pb-0'>
+          <div className='font-size-16 fw-bold'>{formatMessage({id: 'Add new campaign'})}</div>
         </Modal.Header>
         <Modal.Body>
           <div>
-            <p>
+            <p className='mb-0'>
               <label htmlFor='uploadLink' className='form-label custom-label-leads'>
                 {formatMessage({id: 'Give your list a name'})}
               </label>
@@ -61,8 +61,8 @@ export const AddLeadsModal = ({
             </p>
             <input
               type='text'
-              className={`${leadListName ? 'border-danger' : ''} custom-name-box`}
-              placeholder={formatMessage({id: 'Enter name...'})}
+              className={`${leadListName ? 'border-danger' : ''} ps-6 custom-name-box`}
+              placeholder={formatMessage({id: 'Enter name'})}
               required
               value={name}
               onChange={(e) => {
@@ -88,7 +88,7 @@ export const AddLeadsModal = ({
             />
           </div>
         </Modal.Body>
-        <Modal.Footer>
+        <Modal.Footer className='pt-0 border-top-0'>
           <BasicButton
             height='44px'
             border='none'

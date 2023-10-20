@@ -3,6 +3,7 @@ import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
 import {FileUpload} from '../../../widgets/components/FileUpload'
+import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 
 export const CampaignModalTab = ({
   linkedInURL,
@@ -42,16 +43,19 @@ export const CampaignModalTab = ({
                 <div className='mt-4'>
                   <div className='mt-5'>
                     {formatMessage({id: 'Filter profiles in the '})}
-                    <span className='text-add-search'>
+                    <span className='text-add-search text-decoration-underline'>
                       {formatMessage({id: 'Linkedin search'})}
                     </span>
                     &nbsp;{formatMessage({id: 'and paste the URL below '})}
                     <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
+                    <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.NAME'})} />
                   </div>
                   <input
                     type='text'
-                    className={`${linkedinUrlFormat ? 'border-danger' : ''} custom-url-box`}
-                    placeholder={formatMessage({id: 'Enter search url...'})}
+                    className={`${
+                      linkedinUrlFormat ? 'border-danger' : ''
+                    } ps-5 mt-3 custom-url-box`}
+                    placeholder={formatMessage({id: 'https:'})}
                     value={linkedInURL}
                     onChange={(e) => {
                       setLinkedInURL(e.target.value)
@@ -71,15 +75,16 @@ export const CampaignModalTab = ({
             <div className='mt-4'>
               <div>
                 <div className='mt-5'>
-                  {formatMessage({id: 'Insert the LinkedIn profile URLs into this field'})}
+                  {formatMessage({id: 'Insert the LinkedIn profile URLs'})}
                   <span className='text-danger'>{formatMessage({id: '*'})}</span>
+                  <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.NAME'})} />
                 </div>
                 <textarea
                   required
-                  className='custom-profileUrl-box'
+                  className='custom-profileUrl-box mt-3 ps-6'
                   id='w3review'
                   name='w3review'
-                  placeholder={formatMessage({id: 'Enter profile URLs...'})}
+                  placeholder={formatMessage({id: 'https:'})}
                 ></textarea>
               </div>
             </div>
@@ -88,10 +93,15 @@ export const CampaignModalTab = ({
           <Tab title={formatMessage({id: 'Upload CSV file'})} className='mr-3 mt-2'>
             <div className='mt-4'>
               <div>
+                <div className='mt-5'>
+                  {formatMessage({id: 'Enter name of the file'})}
+                  <span className='text-danger'>{formatMessage({id: '*'})}</span>
+                  <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.NAME'})} />
+                </div>
                 <input
                   type='text'
-                  className='custom-url-box'
-                  placeholder='Enter file name...'
+                  className='custom-url-box mt-3 ps-6'
+                  placeholder='Enter file name'
                   required
                 />
                 <div className='d-flex flex-column align-items-center' onClick={handleOpen}>

@@ -103,7 +103,7 @@ export const AllCampaignList = () => {
             className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
             onClick={() => checkButton()}
           >
-            {formatMessage({id: 'New campaign'})}
+            {formatMessage({id: 'Create campaign'})}
           </button>
         </div>
       </div>
