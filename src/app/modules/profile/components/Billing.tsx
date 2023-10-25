@@ -1,8 +1,15 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useState} from 'react'
+import {useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useAuth} from '../../auth'
+import {CardElement, useStripe, useElements} from '@stripe/react-stripe-js'
+import {AddCardModal} from '../../onboarding/views/AddCardModal'
+import {useNavigate} from 'react-router'
+import {useSearchParams} from 'react-router-dom'
+import {toast} from 'react-toastify'
+import {cancelSubscription} from '../core/_requests'
+import useGetBillingData from '../../../hooks/useGetBillingData'
 
 export function Billing({
   key,
@@ -18,17 +25,32 @@ export function Billing({
   const {formatMessage} = useIntl()
   const [accessLoading, setAccessLoading] = useState(false)
   const {setShowBillingModal, setBillingPortalUrl, setShowBillingAccessModal} = useAuth()
+  const [modalShow, setModalShow] = useState(false)
+  const {getBillingDetailsAPI} = useGetBillingData()
+  const {setBillingData} = useAuth()
 
-  const onSubmitAccess = async () => {
+  async function onCancelSubscription() {
     try {
-      setAccessLoading(true)
-      const urlData = await onAccessBillingPortal()
-      setBillingPortalUrl(urlData)
-      setShowBillingAccessModal(true)
-      setAccessLoading(false)
-    } catch (err) {
-      setAccessLoading(false)
-      console.log(err)
+      const {
+        data: {success, data},
+      } = await cancelSubscription()
+      if (success) {
+        toast.success(data)
+        getBillingDetails()
+      }
+    } catch (error) {
+      toast.error(error as string)
+      console.log(error)
+    }
+  }
+
+  const getBillingDetails = async () => {
+    try {
+      const result = await getBillingDetailsAPI()
+
+      setBillingData(result?.billingDetails)
+    } catch (error) {
+      console.log(error)
     }
   }
 
@@ -105,22 +127,30 @@ export function Billing({
                 btnColor='btn_bg_color'
               />
               <BasicButton
-                buttonText={formatMessage({id: 'Access billing portal'})}
+                buttonText={formatMessage({id: 'Cancel Subscription'})}
                 height='44px'
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
-                onClick={() => {
-                  onSubmitAccess()
-                }}
-                loading={accessLoading}
-                disabled={accessLoading}
+                disabled={billingData?.status === 'canceled'}
+                onClick={onCancelSubscription}
+                btnColor='btn_bg_color'
+              />
+              <BasicButton
+                buttonText={formatMessage({id: 'Proceed to Payment'})}
+                height='44px'
+                color='#4776E6'
+                textColor='white'
+                padding='12px 24px'
+                disabled={billingData?.status === 'canceled'}
+                onClick={() => setModalShow(true)}
                 btnColor='btn_bg_color'
               />
             </div>
           </div>
         </div>
       )}
+      <AddCardModal modalShow={modalShow} setModalShow={setModalShow} />
     </>
   )
 }

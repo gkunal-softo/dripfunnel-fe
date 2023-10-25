@@ -11,6 +11,12 @@ import useAxiosResponse from './modules/widgets/components/General/useAxiosRespo
 import {BillingAccessModal} from './modules/profile/views/BillingAccessModal'
 import {BillingModal} from './modules/onboarding/components/BillingModal'
 import useGetBillingData from './hooks/useGetBillingData'
+import {Elements} from '@stripe/react-stripe-js'
+import {loadStripe} from '@stripe/stripe-js'
+
+const stripePromise = loadStripe(
+  'pk_test_51N3wHTSHrVcy9GyqYkoQupFosE55SNOz1jiRm7wiw40n9NIeDr0VJAuXd5qC2CHwMeLvHE7p4F1uHCZzzWBTaWWX002dSgelTF'
+)
 
 const App = () => {
   const {
@@ -139,20 +145,23 @@ const App = () => {
         <I18nProvider>
           <LayoutProvider>
             <AuthInit>
-              <Outlet />
-              <MasterInit />
-              <BillingModal
-                setModalShow={setShowBillingModal}
-                modalShow={showBillingModal}
-                upgrade={true}
-                getBillingDetails={getBillingDetailsAPI}
-                onAccessBillingPortal={onAccessBillingPortal}
-              />
-              <BillingAccessModal
-                showBillingAccessModal={showBillingAccessModal}
-                setShowBillingAccessModal={setShowBillingAccessModal}
-                billingPortalUrl={billingPortalUrl}
-              />
+              <Elements stripe={stripePromise}>
+                <Outlet />
+                <MasterInit />
+
+                <BillingModal
+                  setModalShow={setShowBillingModal}
+                  modalShow={showBillingModal}
+                  upgrade={true}
+                  getBillingDetails={getBillingDetailsAPI}
+                  onAccessBillingPortal={onAccessBillingPortal}
+                />
+                <BillingAccessModal
+                  showBillingAccessModal={showBillingAccessModal}
+                  setShowBillingAccessModal={setShowBillingAccessModal}
+                  billingPortalUrl={billingPortalUrl}
+                />
+              </Elements>
             </AuthInit>
           </LayoutProvider>
         </I18nProvider>

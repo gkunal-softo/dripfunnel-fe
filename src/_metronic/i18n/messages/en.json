@@ -765,5 +765,10 @@
   "System Templates": "System Templates",
   "User Templates": "User Templates",
   "Selected": "Selected",
-  "Only 3 campaigns are allowed in starter plan": "only 3 campaigns are alllowed in starter plan"
+  "Only 3 campaigns are allowed in starter plan": "only 3 campaigns are alllowed in starter plan",
+  "Add Card Details": "Add Card Details",
+  "Transaction ID": "Transaction ID",
+  "Invoice": "Invoice",
+  "Transactions": "Transactions",
+  "Cancel Subscription": "Cancel Subscription"
 }

@@ -78,7 +78,6 @@ export const BillingModal = ({
     }
   }, [active, plans])
 
-  // const [selectedCard, setSelectedCard] = useState<string>('')
   const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
       if (upgrade) {
@@ -173,7 +172,7 @@ export const BillingModal = ({
     }
   }
 
-  console.log(billingData?.plan?.id, 'billingdata_id')
+  console.log(featureList)
 
   return (
     <>
@@ -258,7 +257,7 @@ export const BillingModal = ({
                   <div key={index} className={'col-4 '}>
                     <div
                       className={`card border  ${
-                        featureItem?.price_id === clicked ? 'selected-card' : ''
+                        featureItem?.title === selected ? 'selected-card' : ''
                       }`}
                     >
                       <div className='card-body'>
@@ -268,7 +267,7 @@ export const BillingModal = ({
                             {featureItem.title === 'Professional' ? (
                               <div
                                 className={`ps-2 pt-1 ${
-                                  featureItem?.id === clicked
+                                  featureItem?.title === selected
                                     ? 'most-popular-selected'
                                     : 'most-popular'
                                 }`}
@@ -332,14 +331,14 @@ export const BillingModal = ({
                         </div>
                         <div
                           onClick={() => {
-                            setClickedId(featureItem?.price_id)
-                            setSelectedCard(featureItem?.id)
+                            setClickedId(featureItem?.title)
+                            setSelected(featureItem?.title)
                           }}
                           className={`col-10 btn trial-btn text-center  ${
-                            featureItem?.price_id === clicked ? 'selected-plan' : ''
+                            featureItem?.title === selected ? 'selected-plan' : ''
                           }`}
                         >
-                          {featureItem?.price_id === clicked ? (
+                          {featureItem?.title === selected ? (
                             <span className='mt-3'>
                               <FaCheck color='green' width={20} height={20} />{' '}
                               {formatMessage({id: 'Selected'})}
