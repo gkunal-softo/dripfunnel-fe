@@ -5,6 +5,8 @@ import {timeZone} from '../../core/models/_timeZone'
 import {getLocation} from '../../../auth/core/_requests'
 import {hoursOptions} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
+import {PageHeading} from '../../../template/components/PageHeading'
+import {profileBreadCrumbs} from '../../../profile/core/_constants'
 
 export const TimePreferences = ({
   timezoneId,
@@ -89,9 +91,17 @@ export const TimePreferences = ({
       ) : (
         <>
           {' '}
-          <div className='fs-6 fw-semibold pb-4'>
-            {formatMessage({id: 'Time Preferences Settings'})}
-          </div>
+          <PageHeading
+            title={formatMessage({id: 'Time preference setting'})}
+            description={formatMessage({
+              id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={
+              formatMessage({id: 'Campaign'}) + ' - Test campaign - Time preference setting'
+            }
+          ></PageHeading>
           <div className='mt-md-8  w-100'>
             <div className=' w-100'>
               <div className=' mb-6'>
@@ -163,15 +173,15 @@ export const TimePreferences = ({
                 <div className='col-lg-8'>
                   <div className='row'>
                     <div className='col-lg-6 fv-row d-flex gap-2'>
-                      <label className='col-form-label required'>
-                        {formatMessage({id: 'Weekends'})}
-                      </label>
                       <input
                         className='form-check-input col-form-label mt-2'
                         type='checkbox'
                         onChange={(e) => setIsWeekendsInclude(e.target.checked)}
                         checked={isWeekendsInclude}
                       />
+                      <label className='col-form-label required pt-3'>
+                        {formatMessage({id: 'Weekends'})}
+                      </label>
                     </div>
                   </div>
                 </div>

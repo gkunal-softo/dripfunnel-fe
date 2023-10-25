@@ -16,7 +16,7 @@ export const CreateCampaignFlowPage = () => {
   const {stepperIndex, setStepperIndex} = useAuth()
   // useStates
   const [, setsteps] = useState<any>(stepper.current?.currentStepIndex)
-  const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(false)
+  const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(true)
   const [isApiCalled, setIsApiCalled] = useState<boolean>(false)
   const loadStepper = () => {
     stepper.current = StepperComponent.createInsance(stepperRef.current as HTMLDivElement)
@@ -57,7 +57,7 @@ export const CreateCampaignFlowPage = () => {
     <>
       <div
         ref={stepperRef}
-        className='stepper stepper-pills stepper-column d-flex flex-column flex-row-fluid mx-5 font-size-13'
+        className='stepper stepper-pills stepper-column d-flex flex-column flex-row-fluid font-size-13'
         id='kt_create_account_stepper'
       >
         <div className='card gap-5 w-100 p-4 rounded-3'>
