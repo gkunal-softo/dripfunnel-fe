@@ -26,6 +26,7 @@ export const CampaignListTableBody = ({
   getCampaignsList,
   leadlistCount,
   totalLeadsCount,
+  checkedValue,
 }: {
   key: number
   name: string
@@ -37,56 +38,77 @@ export const CampaignListTableBody = ({
   replyRate: string
   createdAtDate: string
   status: string
-  getCampaignsList: () => void
+  getCampaignsList: (value?: string) => void
   leadlistCount: number | undefined
   totalLeadsCount: number | undefined
+  checkedValue: boolean
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
   const {getDateValue} = useDateFormat()
 
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
+  const [updateToggle, setUpdateToggle] = useState<boolean>(false)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
+      setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusActiveToInactive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
-        getCampaignsList()
+        setUpdateToggle(false)
+        if (checkedValue) {
+          getCampaignsList('ACTIVE')
+        } else {
+          getCampaignsList()
+        }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setUpdateToggle(false)
       }
     } catch (err) {
       console.log(err)
+      setUpdateToggle(false)
     }
   }
 
   const updateInactiveToActive = async (campaignId: number) => {
     try {
+      setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusInactiveToActive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
-        getCampaignsList()
+        setUpdateToggle(false)
+        if (checkedValue) {
+          getCampaignsList('ACTIVE')
+        } else {
+          getCampaignsList()
+        }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setUpdateToggle(false)
       }
     } catch (err) {
       console.log(err)
     }
   }
   const toggle = () => {
-    if (status === campaignStatus.INACTIVE) {
-      updateInactiveToActive(campaignId)
-    } else if (status === campaignStatus.ACTIVE) {
-      updateActiveToInactive(campaignId)
+    if (updateToggle) {
+      return null
+    } else {
+      if (status === campaignStatus.INACTIVE) {
+        updateInactiveToActive(campaignId)
+      } else if (status === campaignStatus.ACTIVE) {
+        updateActiveToInactive(campaignId)
+      }
     }
   }
 
@@ -129,20 +151,18 @@ export const CampaignListTableBody = ({
             <div className='d-flex justify-content-md-start mb-0'>
               <img className='mt-n4 me-2' src={toAbsoluteUrl('/media/campaign/filter.svg')} />
               <p className='fw-bold table-body-dynamic-text text-black font-size-14 font-weight-600'>
-                {leadlistCount}
+                {leadlistCount}{' '}
+                <span className='ms-2'>
+                  {' '}
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.LEAD_LIST',
+                    })}
+                  />
+                </span>
               </p>
             </div>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'Lists of leads'})}
-              <span>
-                {' '}
-                <ToolTipUI
-                  tooltipText={formatMessage({
-                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT',
-                  })}
-                />
-              </span>
-            </p>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Lists of leads'})}</p>
           </td>
           <td className='pt-md-13'>
             <div className='d-flex justify-content-md-start'>
@@ -154,65 +174,85 @@ export const CampaignListTableBody = ({
               />
               <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
                 {totalLeadsCount}
+                <span className='ps-2'>
+                  {' '}
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.ALL_LEADS',
+                    })}
+                  />
+                </span>
               </p>
             </div>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'All leads'})}
-              <span>
-                {' '}
-                <ToolTipUI
-                  tooltipText={formatMessage({
-                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT',
-                  })}
-                />
-              </span>
-            </p>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
           </td>
           <td className='pt-md-13'>
-            <p className='fw-bold text-black font-size-14 font-weight-600'>{acceptanceRate}%</p>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'Acceptance rate'})}
-              <span>
-                {' '}
-                <ToolTipUI
-                  tooltipText={formatMessage({
-                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT',
-                  })}
-                />
-              </span>
-            </p>
+            <div className='d-flex justify-content-md-start'>
+              <img
+                className='me-2'
+                src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
+                height='20px '
+                width='20px'
+              />
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+                {acceptanceRate}%{' '}
+                <span className='ps-2'>
+                  {' '}
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACCEPTANCE_RATE',
+                    })}
+                  />
+                </span>
+              </p>
+            </div>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Acceptance rate'})}</p>
           </td>
           <td className='pt-md-13'>
-            <p className='fw-bold text-black font-size-14 font-weight-600'>{replyRate}%</p>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'Reply rate'})}
-              <span>
-                {' '}
-                <ToolTipUI
-                  tooltipText={formatMessage({
-                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT',
-                  })}
-                />
-              </span>
-            </p>
+            <div className='d-flex justify-content-md-start'>
+              <img
+                className='me-2'
+                src={toAbsoluteUrl('/media/campaign/reply_rate.svg')}
+                height='20px '
+                width='20px'
+              />
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+                {replyRate}%
+                <span className='ps-2'>
+                  {' '}
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.REPLY_RATE',
+                    })}
+                  />
+                </span>
+              </p>
+            </div>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Reply rate'})}</p>
           </td>
-          <td className='pt-md-13'>
-            <p className='table-body-fix-text text-black font-size-14 font-weight-600'>
-              {getDateValue(createdAtDate?.toString())
-                ? getDateValue(createdAtDate?.toString())
-                : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}
-            </p>
-            <p className='mt-n2 table-body-fix-text'>
-              {formatMessage({id: 'Created'})}
-              <span>
-                {' '}
-                <ToolTipUI
-                  tooltipText={formatMessage({
-                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT',
-                  })}
-                />
-              </span>
-            </p>
+          <td className='pt-md-13 p-0'>
+            <div className='d-flex justify-content-md-start'>
+              <img
+                className='me-2'
+                src={toAbsoluteUrl('/media/campaign/calendar.svg')}
+                height='20px '
+                width='20px'
+              />
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+                {getDateValue(createdAtDate?.toString())
+                  ? getDateValue(createdAtDate?.toString())
+                  : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
+                <span className=''>
+                  {' '}
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
+                    })}
+                  />
+                </span>
+              </p>
+            </div>
+            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
           </td>
           <td className='pt-md-13'>
             <div className='d-flex flex-column'>

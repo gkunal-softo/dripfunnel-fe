@@ -240,13 +240,6 @@
   padding: 5px;
 }
 
-.add-first-step {
-  border: 1px dashed #ff8f55;
-  border-radius: 0.625rem 0.625rem 0.625rem 0.625rem;
-  padding: 5px;
-  width: 150px;
-}
-
 .remove-add-span {
   border: 1px dashed #ff8f55;
   border-left: none;
@@ -293,7 +286,7 @@
   width: 100px;
   padding: 7px;
   border-radius: 0.625rem 0.625rem 0.625rem 0.625rem;
-  background-color: #ff8f55;
+  background-color: var(--orange-color);
   border: none;
   color: white;
   font-weight: 500;

@@ -126,10 +126,10 @@ const LeadTable = ({
               >
                 <a
                   href='#'
-                  className='btn btn-sm create-campaign-btn text-white'
+                  className='btn btn-sm create-campaign-btn '
                   onClick={() => setGeneralShowModal(true)}
                 >
-                  <KTSVG path='/media/icons/duotune/arrows/arr078.svg' className='svg-icon-2' />
+                  <KTSVG path='/media/icons/duotune/arrows/upload.svg' className='svg-icon-2' />
                   {formatMessage({id: 'Export Leads'})}
                 </a>
               </div>

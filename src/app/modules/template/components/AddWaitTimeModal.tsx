@@ -47,6 +47,7 @@ export const AddWaitTimeModal = ({
         setOpenTimeModal(false)
         setdelayTimeLoader(false)
         toast.success(formatMessage({id: 'Message saved successfully'}))
+        getSingleWorkflowStepData(workflowStepId)
       } else {
         setOpenTimeModal(false)
         errors.forEach((error: string) => {
