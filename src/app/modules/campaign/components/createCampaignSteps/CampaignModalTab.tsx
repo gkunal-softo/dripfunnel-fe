@@ -107,9 +107,6 @@ export const CampaignModalTab = ({
                 />
                 <div className='d-flex flex-column align-items-end mt-8' onClick={handleOpen}>
                   {' '}
-                  {/* <button className='btn custom-btn-upload-csv'>
-                    {formatMessage({ id: 'Upload CSV' })}
-                  </button> */}
                   <BasicButton
                     height='48px'
                     border='1px solid var(--orange-color)'
