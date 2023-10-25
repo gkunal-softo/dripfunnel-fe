@@ -32,6 +32,8 @@ const TreeNodeDropdown = ({
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
   const [workflowStepData, setWorkflowStepData] = useState<workflowStepData[]>([])
+  const [msgErr, setMsgErr] = useState<boolean>(false)
+  const [altMsgErr, setAltMsgErr] = useState<boolean>(false)
 
   const getSingleWorkflowStepData = async (workflowStepId: number | null) => {
     try {
@@ -54,6 +56,13 @@ const TreeNodeDropdown = ({
   }
 
   const handleUpdateWorkflowStepValue = async () => {
+    if (!primaryMsg) {
+      setMsgErr(true)
+      return
+    } else if (!secondaryMsg) {
+      setAltMsgErr(true)
+      return
+    }
     try {
       setSaveMessageLoading(true)
       const {
@@ -64,11 +73,13 @@ const TreeNodeDropdown = ({
         setPrimaryMsg('')
         setPrimaryMsg('')
         toast.success(formatMessage({id: 'Message saved successfully'}))
+        setSaveMessageLoading(false)
       } else {
         setOpenInputBoxModal(false)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setSaveMessageLoading(false)
       }
     } catch (err) {
       setSaveMessageLoading(false)
@@ -133,6 +144,10 @@ const TreeNodeDropdown = ({
         setSecondaryMsg={setSecondaryMsg}
         handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
         workflowStepData={workflowStepData}
+        msgErr={msgErr}
+        altMsgErr={altMsgErr}
+        setMsgErr={setMsgErr}
+        setAltMsgErr={setAltMsgErr}
       />
       <DeleteConfirmationModal
         showDeleteModal={showDeleteStepModal}

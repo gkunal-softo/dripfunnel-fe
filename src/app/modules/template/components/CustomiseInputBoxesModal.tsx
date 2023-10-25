@@ -19,6 +19,10 @@ export const CustomiseInputBoxesModal = ({
   setSecondaryMsg,
   handleUpdateWorkflowStepValue,
   workflowStepData,
+  msgErr,
+  altMsgErr,
+  setMsgErr,
+  setAltMsgErr,
 }: {
   openInputBoxModal: boolean
   setOpenInputBoxModal: Dispatch<SetStateAction<boolean>>
@@ -29,6 +33,10 @@ export const CustomiseInputBoxesModal = ({
   setSecondaryMsg: Dispatch<SetStateAction<string>>
   handleUpdateWorkflowStepValue: () => void
   workflowStepData: workflowStepData[]
+  msgErr: boolean
+  altMsgErr: boolean
+  setMsgErr: Dispatch<SetStateAction<boolean>>
+  setAltMsgErr: Dispatch<SetStateAction<boolean>>
 }) => {
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
@@ -98,6 +106,8 @@ export const CustomiseInputBoxesModal = ({
             setOpenInputBoxModal(false)
             setPrimaryMsg('')
             setSecondaryMsg('')
+            setAltMsgErr(false)
+            setMsgErr(false)
           }}
           aria-labelledby='contained-modal-title-vcenter'
           centered
@@ -166,17 +176,21 @@ export const CustomiseInputBoxesModal = ({
               <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.MESSAGE_NODE'})} />
               <textarea
                 required
-                className='form-control font-size-13 font-weight-400'
+                className={`form-control font-size-13 font-weight-400 ${
+                  msgErr ? 'border border-danger' : ''
+                }`}
                 id='message'
                 name='message'
                 placeholder={formatMessage({id: 'Message*'})}
                 onChange={(e) => {
                   setPrimaryMsg(e.target.value)
+                  setMsgErr(false)
                 }}
                 value={primaryMsg}
                 ref={textAreaRef}
                 onFocus={handleInputFocus}
               ></textarea>
+              {msgErr && <p className='text-danger'>Please enter message.</p>}
             </div>
             <div className='mt-5'>
               <label htmlFor='uploadLink' className='form-label'>
@@ -184,17 +198,21 @@ export const CustomiseInputBoxesModal = ({
               </label>
               <textarea
                 required
-                className='form-control font-size-13 font-weight-400'
+                className={`form-control font-size-13 font-weight-400 ${
+                  altMsgErr ? 'border border-danger' : ''
+                }`}
                 id='alternateMsg'
                 name='alternateMsg'
                 placeholder={formatMessage({id: 'Message*'})}
                 onChange={(e) => {
                   setSecondaryMsg(e.target.value)
+                  setAltMsgErr(false)
                 }}
                 value={secondaryMsg}
                 ref={textAreaRefSecondaryMsg}
                 onFocus={handleInputFocus}
               ></textarea>
+              {altMsgErr && <p className='text-danger'>Please enter alternate message as well.</p>}
             </div>
           </Modal.Body>
           <Modal.Footer>
@@ -206,6 +224,8 @@ export const CustomiseInputBoxesModal = ({
               padding='12px 16px'
               onClick={() => {
                 setOpenInputBoxModal(false)
+                setAltMsgErr(false)
+                setMsgErr(false)
               }}
               buttonText='Cancel'
               minWidth={56}
@@ -223,7 +243,7 @@ export const CustomiseInputBoxesModal = ({
               buttonText={formatMessage({id: 'Add Message'})}
               minWidth={56}
               loading={saveMessageLoading}
-              disabled={saveMessageLoading || primaryMsg === '' || secondaryMsg === ''}
+              disabled={saveMessageLoading || msgErr || altMsgErr}
             />
           </Modal.Footer>
         </Modal>
