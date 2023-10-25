@@ -7,9 +7,11 @@ import {campaignObject} from '../core/_models'
 export const CampaignListTableHead = ({
   campaignsData,
   getCampaignsList,
+  checkedValue,
 }: {
   campaignsData: campaignObject[]
-  getCampaignsList: () => void
+  getCampaignsList: (value?: string) => void
+  checkedValue: boolean
 }) => {
   return (
     <>
@@ -31,6 +33,7 @@ export const CampaignListTableHead = ({
                 getCampaignsList={getCampaignsList}
                 leadlistCount={item.leadlistCount}
                 totalLeadsCount={item.totalLeadsCount}
+                checkedValue={checkedValue}
               />
               <div className='mt-5'></div>
             </>
