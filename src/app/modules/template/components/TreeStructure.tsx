@@ -94,20 +94,23 @@ const TreeStructure = ({
   }
   if (!node) {
     return (
-      <>
-        <div
-          className={`${
-            isBinary && bothChildNull ? 'margin-conditional' : ''
-          } node-end-add d-flex justify-content-center`}
-        >
+      <div className='node-temp'>
+        <div className={`node-end-add-temp d-flex justify-content-center`}>
           <div className='card-option-wrapper'>
             <OutsideClickHandler onOutsideClick={() => handleOustideClickForAdd()}>
               <button
-                className='add-end-span cursor-pointer'
+                className='add-end-span-new cursor-pointer'
                 type='button'
                 ref={setReferenceElement}
                 onClick={handleButtonClick}
               >
+                <img
+                  src={toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')}
+                  alt='plus'
+                  height='16px'
+                  width='16px'
+                  className='mx-2'
+                />
                 {formatMessage({id: 'Add action'})}
               </button>
               <div ref={setPopperElement} style={styles.popper} {...attributes.popper}>
@@ -125,7 +128,7 @@ const TreeStructure = ({
             </OutsideClickHandler>
           </div>
           <button
-            className='remove-add-span cursor-pointer'
+            className='remove-add-span-temp cursor-pointer'
             onClick={() =>
               createWorkflowSteps(workflowId, parentStepId, endSequenceAction, isPositive)
             }
@@ -133,7 +136,7 @@ const TreeStructure = ({
             {formatMessage({id: 'End'})}
           </button>
         </div>
-      </>
+      </div>
     )
   }
 
@@ -144,45 +147,57 @@ const TreeStructure = ({
   }
   return (
     <>
-      <div className='node'>
-        <div
-          className='node-container'
-          onClick={() => handleAddWaitTime(node?.workflowAction?.type)}
-        >
+      <div
+        className={`${
+          node?.workflowAction?.isBinary
+            ? 'binary-node'
+            : node?.workflowAction?.type === actionType.END
+            ? 'end-node'
+            : 'action-node'
+        } node-temp`}
+      >
+        {node?.workflowAction?.isBinary ? (
+          <img
+            src={toAbsoluteUrl('/media/icons/duotune/general/rejected.svg')}
+            alt='screenFit'
+            height='24px'
+            width='24px'
+            className='rejected'
+          />
+        ) : (
+          ''
+        )}
+        <div className='d-flex' onClick={() => handleAddWaitTime(node?.workflowAction?.type)}>
           <div
             className={`${
-              node?.workflowAction?.type === actionType.END
-                ? isBinary
-                  ? 'end-node-value'
-                  : 'end-node-value-margin'
-                : node?.workflowAction?.type === actionType.ACTION
-                ? isBinary
-                  ? 'node-value'
-                  : 'node-value-margin'
-                : 'time-node'
-            } d-flex justify-content-between`}
+              node?.workflowAction?.type === actionType.WAIT
+                ? 'wait-item'
+                : node?.workflowAction?.type === actionType.END
+                ? 'end-item'
+                : 'action-item'
+            } value-item font-size-14 fw-bold px-2`}
           >
             <img
               src={node?.workflowAction?.image}
-              height='18px'
-              width='18px'
+              height='16px'
+              width='16px'
               alt='icon'
-              className=''
+              className='ms-1 me-2'
               style={{fill: 'white'}}
             />
             {node?.workflowAction?.name}
             {(node?.workflowAction?.type === actionType.END ||
               node?.workflowAction?.type === actionType.ACTION) && (
-              <div className='card-option-wrapper'>
+              <div className='card-option-wrapper mb-1 ms-1'>
                 <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
                   <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
                     {' '}
                     {userId && (
                       <img
-                        className='me-1 cursor-pointer'
+                        className='cursor-pointer'
                         height='18px'
                         width='18px'
-                        src={toAbsoluteUrl('/media/icons/investor/three-dots-white.svg')}
+                        src={toAbsoluteUrl('/media/icons/duotune/general/kebab-menu.svg')}
                         alt='kebab-menu'
                       ></img>
                     )}
@@ -198,58 +213,66 @@ const TreeStructure = ({
               </div>
             )}
           </div>
-          {node?.workflowAction?.type === actionType.END ? null : (
-            <div className='vertical-line'></div>
-          )}
         </div>
         {node?.workflowAction?.isBinary ? (
-          node?.workflowAction?.type === actionType.END ? null : (
-            <div className='horizontal-line'></div>
-          )
-        ) : null}
+          <img
+            src={toAbsoluteUrl('/media/icons/duotune/general/accepted.svg')}
+            alt='screenFit'
+            height='24px'
+            width='24px'
+            className='accepted'
+          />
+        ) : (
+          ''
+        )}
+
         {node?.workflowAction?.type !== actionType.END &&
           (node?.workflowAction?.isBinary ? (
             <>
-              <div className='node-children'>
-                <TreeStructure
-                  node={node.negativeStep}
-                  workflowId={workflowId}
-                  getSingleWorkflowData={getSingleWorkflowData}
-                  userId={userId}
-                  parentStepId={node?.workflowStepId}
-                  createWorkflowSteps={createWorkflowSteps}
-                  isPositive={false}
-                  isBinary={node?.workflowAction?.isBinary}
-                  dropdownOptionsList={dropdownOptionsList}
-                  endSequenceAction={endSequenceAction}
-                  openAddActionBtn={openAddActionBtn}
-                  setOpenAddActionBtn={setOpenAddActionBtn}
-                  openAddBtnBool={openAddBtnBool}
-                  setOpenAddBtnBool={setOpenAddBtnBool}
-                  bothChildNull={!node.positiveStep && !node.negativeStep}
-                />
-                <TreeStructure
-                  node={node.positiveStep}
-                  workflowId={workflowId}
-                  getSingleWorkflowData={getSingleWorkflowData}
-                  userId={userId}
-                  parentStepId={node?.workflowStepId}
-                  createWorkflowSteps={createWorkflowSteps}
-                  isPositive={true}
-                  isBinary={node?.workflowAction?.isBinary}
-                  dropdownOptionsList={dropdownOptionsList}
-                  endSequenceAction={endSequenceAction}
-                  openAddActionBtn={openAddActionBtn}
-                  setOpenAddActionBtn={setOpenAddActionBtn}
-                  openAddBtnBool={openAddBtnBool}
-                  setOpenAddBtnBool={setOpenAddBtnBool}
-                  bothChildNull={!node.positiveStep && !node.negativeStep}
-                />
+              <div className='node-binary-children-temp'>
+                <div className='left-branch'>
+                  <TreeStructure
+                    node={node.negativeStep}
+                    workflowId={workflowId}
+                    getSingleWorkflowData={getSingleWorkflowData}
+                    userId={userId}
+                    parentStepId={node?.workflowStepId}
+                    createWorkflowSteps={createWorkflowSteps}
+                    isPositive={false}
+                    isBinary={node?.workflowAction?.isBinary}
+                    dropdownOptionsList={dropdownOptionsList}
+                    endSequenceAction={endSequenceAction}
+                    openAddActionBtn={openAddActionBtn}
+                    setOpenAddActionBtn={setOpenAddActionBtn}
+                    openAddBtnBool={openAddBtnBool}
+                    setOpenAddBtnBool={setOpenAddBtnBool}
+                    bothChildNull={!node.positiveStep && !node.negativeStep}
+                  />
+                </div>
+                <div className='right-branch'>
+                  <TreeStructure
+                    node={node.positiveStep}
+                    workflowId={workflowId}
+                    getSingleWorkflowData={getSingleWorkflowData}
+                    userId={userId}
+                    parentStepId={node?.workflowStepId}
+                    createWorkflowSteps={createWorkflowSteps}
+                    isPositive={true}
+                    isBinary={node?.workflowAction?.isBinary}
+                    dropdownOptionsList={dropdownOptionsList}
+                    endSequenceAction={endSequenceAction}
+                    openAddActionBtn={openAddActionBtn}
+                    setOpenAddActionBtn={setOpenAddActionBtn}
+                    openAddBtnBool={openAddBtnBool}
+                    setOpenAddBtnBool={setOpenAddBtnBool}
+                    bothChildNull={!node.positiveStep && !node.negativeStep}
+                  />
+                </div>
               </div>
             </>
           ) : (
             <>
-              <div className='node-children'>
+              <div className='node-children-temp'>
                 <TreeStructure
                   node={node.positiveStep}
                   workflowId={workflowId}
