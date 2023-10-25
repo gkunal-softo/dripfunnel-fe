@@ -149,29 +149,6 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                   {formatMessage({id: 'Add new campaign'})}
                 </p>
               </div>
-              {/* <div className='d-flex flex-stack pt-10'>
-              <div className='d-flex gap-6 justify-content-end w-100'>
-                <BasicButton
-                  buttonText={formatMessage({id: 'Discard'})}
-                  onClick={() => navigate('/campaigns')}
-                  height='44px'
-                  border='1px solid #4776E6'
-                  color='white'
-                  textColor='#4776E6'
-                  padding='12px 24px'
-                />
-                <BasicButton
-                  buttonText={formatMessage({id: 'Save Changes'})}
-                  onClick={submitStep}
-                  height='44px'
-                  border='1px solid #ff8f55'
-                  color='#ff8f55'
-                  textColor='white'
-                  padding='12px 24px'
-                  disabled={leadlist.length <= 0}
-                />
-              </div>
-            </div> */}
             </div>
             <div className='ms-auto'>
               <BasicButton
