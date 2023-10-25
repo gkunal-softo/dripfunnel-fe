@@ -7,6 +7,7 @@ import {hoursOptions} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import '../../../campaign/styles/_campaign.scss'
 
 export const TimePreferences = ({
   timezoneId,
@@ -174,7 +175,7 @@ export const TimePreferences = ({
                   <div className='row'>
                     <div className='col-lg-6 fv-row d-flex gap-2'>
                       <input
-                        className='form-check-input col-form-label mt-2'
+                        className='form-check-input col-form-label mt-2 form-check-input custom-checkbox'
                         type='checkbox'
                         onChange={(e) => setIsWeekendsInclude(e.target.checked)}
                         checked={isWeekendsInclude}

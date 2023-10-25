@@ -39,9 +39,6 @@
   padding-right: 12px;
   min-width: 270px;
   border-radius: 0 0 0 10px;
-  &:hover {
-    background-color: green !important;
-  }
 }
 
 .campaigns-table thead .table-head-text {
@@ -65,7 +62,7 @@
 }
 
 .campaigns-table thead tr th:nth-child(6) {
-  width: 30%;
+  width: 40%;
 }
 
 .campaigns-table thead tr th:nth-child(7) {

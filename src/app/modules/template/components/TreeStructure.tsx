@@ -294,6 +294,7 @@ const BinaryTree = ({
   openAddBtnBool,
   setOpenAddBtnBool,
   workflowName,
+  showDescription,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -312,6 +313,7 @@ const BinaryTree = ({
   openAddBtnBool: boolean | null
   setOpenAddBtnBool: (value: boolean | null) => void
   workflowName: string | undefined
+  showDescription?: boolean
 }) => {
   const {formatMessage} = useIntl()
   const [zoomLevel, setZoomLevel] = useState(1)
@@ -405,6 +407,7 @@ const BinaryTree = ({
           breadcrumbs={workflowBreadCrumbs}
           breadcrumbTitle={workflowName}
           workflowName={workflowName}
+          showDescription={showDescription}
         ></PageHeading>
       </div>
       <FullScreen handle={handle} className='mt-4'>
@@ -481,11 +484,13 @@ const TreeDiagram = ({
   workflowSteps,
   userIdValue,
   isCampaign,
+  showDescription,
   workflowName,
 }: {
   workflowSteps?: workflowSteps | undefined
   userIdValue?: number
   isCampaign?: boolean
+  showDescription?: boolean
   workflowName?: string
 }) => {
   // useStates
@@ -621,7 +626,8 @@ const TreeDiagram = ({
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
           setOpenAddBtnBool={setOpenAddBtnBool}
-          workflowName={workflowName}
+          workflowName={singleWorkflowData?.name}
+          showDescription={showDescription}
         />
       ) : (
         <div className='card p-4 add-step-container card-option-wrapper'>
