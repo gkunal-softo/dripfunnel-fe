@@ -26,6 +26,7 @@ export const CampaignListTableBody = ({
   getCampaignsList,
   leadlistCount,
   totalLeadsCount,
+  checkedValue,
 }: {
   key: number
   name: string
@@ -37,9 +38,10 @@ export const CampaignListTableBody = ({
   replyRate: string
   createdAtDate: string
   status: string
-  getCampaignsList: () => void
+  getCampaignsList: (value?: string) => void
   leadlistCount: number | undefined
   totalLeadsCount: number | undefined
+  checkedValue: boolean
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -56,8 +58,12 @@ export const CampaignListTableBody = ({
       } = await updateStatusActiveToInactive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
-        getCampaignsList()
         setUpdateToggle(false)
+        if (checkedValue) {
+          getCampaignsList('ACTIVE')
+        } else {
+          getCampaignsList()
+        }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -78,8 +84,12 @@ export const CampaignListTableBody = ({
       } = await updateStatusInactiveToActive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
-        getCampaignsList()
         setUpdateToggle(false)
+        if (checkedValue) {
+          getCampaignsList('ACTIVE')
+        } else {
+          getCampaignsList()
+        }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))

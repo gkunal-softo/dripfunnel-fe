@@ -142,7 +142,11 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='border-gray-200'></div>
-      <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList} />
+      <CampaignListTableHead
+        campaignsData={campaignsData}
+        getCampaignsList={getCampaignsList}
+        checkedValue={checkedValue}
+      />
       <LinkedInModal
         openLinkedInModal={openLinkedInModal}
         setOpenLinkedInModal={setOpenLinkedInModal}
