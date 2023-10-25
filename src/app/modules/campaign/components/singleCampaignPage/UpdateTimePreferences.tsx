@@ -65,6 +65,7 @@ export const UpdateTimePreferences = ({
   return (
     <>
       <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
+        <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Working hours'})}</div>
         <TimePreferences
           timezoneId={timezoneId}
           setTimezonId={setTimezonId}

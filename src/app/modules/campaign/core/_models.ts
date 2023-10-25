@@ -40,6 +40,7 @@ export type CampaignObject = {
   campaignId: number
   totalLeadsCount: number
   status: string
+  createdAt: string
 }
 
 export type workingHour = {
