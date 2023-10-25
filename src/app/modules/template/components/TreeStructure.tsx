@@ -627,6 +627,7 @@ const TreeDiagram = ({
           openAddBtnBool={openAddBtnBool}
           setOpenAddBtnBool={setOpenAddBtnBool}
           workflowName={singleWorkflowData?.name}
+          showDescription={showDescription}
         />
       ) : (
         <div className='card p-4 add-step-container card-option-wrapper'>
