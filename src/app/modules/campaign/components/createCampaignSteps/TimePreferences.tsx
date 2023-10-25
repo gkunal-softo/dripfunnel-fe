@@ -5,6 +5,7 @@ import {timeZone} from '../../core/models/_timeZone'
 import {getLocation} from '../../../auth/core/_requests'
 import {hoursOptions} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
+import '../../../campaign/styles/_campaign.scss'
 
 export const TimePreferences = ({
   timezoneId,
@@ -89,10 +90,7 @@ export const TimePreferences = ({
       ) : (
         <>
           {' '}
-          <div className='fs-6 fw-semibold pb-4'>
-            {formatMessage({id: 'Time Preferences Settings'})}
-          </div>
-          <div className='mt-md-8  w-100'>
+          <div className='w-100'>
             <div className=' w-100'>
               <div className=' mb-6'>
                 <label className='col-lg-4 col-form-label required'>
@@ -163,15 +161,15 @@ export const TimePreferences = ({
                 <div className='col-lg-8'>
                   <div className='row'>
                     <div className='col-lg-6 fv-row d-flex gap-2'>
-                      <label className='col-form-label required'>
-                        {formatMessage({id: 'Weekends'})}
-                      </label>
                       <input
-                        className='form-check-input col-form-label mt-2'
+                        className='form-check-input col-form-label mt-2 form-check-input custom-checkbox'
                         type='checkbox'
                         onChange={(e) => setIsWeekendsInclude(e.target.checked)}
                         checked={isWeekendsInclude}
                       />
+                      <label className='col-form-label required'>
+                        {formatMessage({id: 'Weekends'})}
+                      </label>
                     </div>
                   </div>
                 </div>
