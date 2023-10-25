@@ -21,13 +21,14 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+  const [checkedValue, setcheckedValue] = useState(false)
 
-  const getCampaignsList = async () => {
+  const getCampaignsList = async (status?: string) => {
     try {
       setGetCampaignsLoader(true)
       const {
         data: {success, errors, data},
-      } = await getAllCampaigns()
+      } = await getAllCampaigns(status)
       if (success) {
         setCampaignsData(data)
         setGetCampaignsLoader(false)
@@ -69,15 +70,19 @@ export const AllCampaignList = () => {
 
   const checkButton = async () => {
     try {
-      const {
-        data: {success, errors, data},
-      } = await checkLinkedIn()
-      if (success) {
-        if (!data.isLinkedInCredsAvailable) {
-          setOpenLinkedInModal(true)
-        } else {
-          setOpenCampaignModal(true)
+      if (campaignsData.length == 0) {
+        const {
+          data: {success, errors, data},
+        } = await checkLinkedIn()
+        if (success) {
+          if (!data.isLinkedInCredsAvailable) {
+            setOpenLinkedInModal(true)
+          } else {
+            setOpenCampaignModal(true)
+          }
         }
+      } else {
+        setOpenCampaignModal(true)
       }
     } catch (err) {
       console.log(err)
@@ -86,6 +91,16 @@ export const AllCampaignList = () => {
   useEffect(() => {
     getCampaignsList()
   }, [])
+
+  const handleToggleResponseClick = (e: any) => {
+    if (e.target.checked) {
+      setcheckedValue(true)
+      getCampaignsList('ACTIVE')
+    } else {
+      setcheckedValue(false)
+      getCampaignsList()
+    }
+  }
 
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
@@ -114,7 +129,13 @@ export const AllCampaignList = () => {
               padding='12px 16px'
             />
             <div className='d-flex align-items-center gap-3 px-3 rounded-1 h-40px font-size-12 rounded-start-0 mt-md-4'>
-              <input className='form-check-input custom-checkbox' type='checkbox' />
+              <input
+                id='activeOnlyCheckbox'
+                className='form-check-input custom-checkbox'
+                type='checkbox'
+                checked={checkedValue}
+                onChange={(e) => handleToggleResponseClick(e)}
+              />
               <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
             </div>
           </div>
@@ -125,6 +146,7 @@ export const AllCampaignList = () => {
       <LinkedInModal
         openLinkedInModal={openLinkedInModal}
         setOpenLinkedInModal={setOpenLinkedInModal}
+        setOpenLinkedIn={setOpenLinkedInModal}
       ></LinkedInModal>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}

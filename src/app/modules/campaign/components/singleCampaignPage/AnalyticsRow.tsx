@@ -45,47 +45,60 @@ export const AnalyticsRow = ({
   const [openDeleteModal, setOpenDeleteModal] = useState<boolean>(false)
   const [deletingCampaignInside, setDeletingCampaignInside] = useState<boolean>(false)
   const {getDateValue} = useDateFormat()
+  const [updateToggle, setUpdateToggle] = useState<boolean>(false)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
+      setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusActiveToInactive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignData()
+        setUpdateToggle(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setUpdateToggle(false)
       }
     } catch (err) {
       console.log(err)
+      setUpdateToggle(false)
     }
   }
 
   const updateInactiveToActive = async (campaignId: number) => {
     try {
+      setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusInactiveToActive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignData()
+        setUpdateToggle(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setUpdateToggle(false)
       }
     } catch (err) {
       console.log(err)
+      setUpdateToggle(false)
     }
   }
   const toggle = () => {
-    if (data?.status === campaignStatus.INACTIVE) {
-      updateInactiveToActive(data?.campaignId)
-    } else if (data?.status === campaignStatus.ACTIVE) {
-      updateActiveToInactive(data!.campaignId)
+    if (updateToggle) {
+      return null
+    } else {
+      if (data?.status === campaignStatus.INACTIVE) {
+        updateInactiveToActive(data?.campaignId)
+      } else if (data?.status === campaignStatus.ACTIVE) {
+        updateActiveToInactive(data!.campaignId)
+      }
     }
   }
 
@@ -258,7 +271,7 @@ export const AnalyticsRow = ({
                     </div>
                     <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Reply rate'})}</p>
                   </td>
-                  <td className='p-0'>
+                  <td className='pe-0 ps-0'>
                     <div className='d-flex justify-content-md-start'>
                       <img
                         className='me-2'

@@ -18,9 +18,11 @@ import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 export const LinkedInModal = ({
   openLinkedInModal,
   setOpenLinkedInModal,
+  setOpenLinkedIn,
 }: {
   openLinkedInModal: boolean
   setOpenLinkedInModal: (value: boolean) => void
+  setOpenLinkedIn: (value: boolean) => void
 }) => {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
@@ -45,17 +47,18 @@ export const LinkedInModal = ({
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
-        setLoading(false)
-        setOpenLinkedInModal(false)
+        toast.success(formatMessage({id: 'LinkedIn account added successfully!'}))
+        setOpenLinkedIn(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
+      console.log(err)
+    } finally {
       setOpenLinkedInModal(false)
       setLoading(false)
-      console.log(err)
     }
   }
   return (
@@ -121,7 +124,23 @@ export const LinkedInModal = ({
                       })}
                       isStarRequired={true}
                     />
+
                     <div className='d-flex justify-content-end'>
+                      <div className='me-3'>
+                        <BasicButton
+                          height='48px'
+                          border='none'
+                          color='#F5F8FA'
+                          textColor='#7E8299'
+                          padding='12px 16px'
+                          onClick={() => {
+                            setOpenLinkedInModal(false)
+                            setLoading(false)
+                          }}
+                          buttonText='Cancel'
+                          minWidth={56}
+                        />
+                      </div>
                       <CustomButton
                         isSubmitting={formik.isSubmitting}
                         isValid={formik.isValid}

@@ -46,47 +46,59 @@ export const CampaignListTableBody = ({
   const {getDateValue} = useDateFormat()
 
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
+  const [updateToggle, setUpdateToggle] = useState<boolean>(false)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
+      setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusActiveToInactive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignsList()
+        setUpdateToggle(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setUpdateToggle(false)
       }
     } catch (err) {
       console.log(err)
+      setUpdateToggle(false)
     }
   }
 
   const updateInactiveToActive = async (campaignId: number) => {
     try {
+      setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusInactiveToActive(campaignId)
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         getCampaignsList()
+        setUpdateToggle(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setUpdateToggle(false)
       }
     } catch (err) {
       console.log(err)
     }
   }
   const toggle = () => {
-    if (status === campaignStatus.INACTIVE) {
-      updateInactiveToActive(campaignId)
-    } else if (status === campaignStatus.ACTIVE) {
-      updateActiveToInactive(campaignId)
+    if (updateToggle) {
+      return null
+    } else {
+      if (status === campaignStatus.INACTIVE) {
+        updateInactiveToActive(campaignId)
+      } else if (status === campaignStatus.ACTIVE) {
+        updateActiveToInactive(campaignId)
+      }
     }
   }
 
