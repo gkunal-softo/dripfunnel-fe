@@ -68,18 +68,7 @@ export const AnalyticsDataCards = () => {
                   width='23px'
                 />
                 <p className='fw-bold fs-4 me-4'>{data?.dataNumber}</p>
-                {/* {data?.showImg ? (
-                  <img
-                    src={toAbsoluteUrl('/media/icons/investor/user_icon_with_background.svg')}
-                    alt='icon-1'
-                    height='23px'
-                    width='23px'
-                  />
-                ) : (
-                  ''
-                )} */}
               </div>
-              {/* <p className='fw-semibold small-heading'>{data?.smallHeading}</p> */}
               <div>
                 <p className='mt-n2 table-body-fix-text font-size-14 font-weight-500 text-muted'>
                   {data.smallHeading}
