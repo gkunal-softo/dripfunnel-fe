@@ -4,6 +4,7 @@ import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
+import TextInput from '../../../widgets/components/Input/TextInput'
 
 export const NewCampaignModal = ({
   openCampaignModal,
@@ -30,45 +31,45 @@ export const NewCampaignModal = ({
         aria-labelledby='contained-modal-title-vcenter'
         centered
       >
-        <Modal.Header className='modal-head-campaign' closeButton>
-          <h2>{formatMessage({id: 'Campaign'})}</h2>
+        <Modal.Header closeButton className='border-bottom-0 pb-0'>
+          <div className='font-size-16 fw-bold'>{formatMessage({id: 'Create new campaign'})}</div>
         </Modal.Header>
         <Modal.Body>
           <div>
-            <p>
-              <label htmlFor='uploadLink' className='form-label custom-label-campaign '>
-                {formatMessage({id: 'Enter campaign name'})}
+            <p className='mb-0'>
+              <label htmlFor='uploadLink' className='form-label custom-label-campaign font-size-14'>
+                {formatMessage({id: 'Enter name for campaign '})}
               </label>
-              <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CREATE_CAMPAIGN.NAME'})} />
             </p>
             <input
               type='text'
-              className='custom-name-box'
-              placeholder={formatMessage({id: 'Enter name for your campaign'})}
+              className='custom-name-box ps-7'
+              placeholder={formatMessage({id: 'Campaign name'})}
               onChange={(e) => setCampaignName(e.target.value)}
               value={campaignName}
             />
           </div>
         </Modal.Body>
-        <Modal.Footer>
+        <Modal.Footer className='pt-0 border-top-0'>
+          <div className='me-3'>
+            <BasicButton
+              height='48px'
+              border='1px solid var(--orange-color)'
+              color='#fff'
+              textColor='var(--orange-color)'
+              padding='12px 16px'
+              onClick={() => {
+                setOpenCampaignModal(false)
+                setCampaignName('')
+              }}
+              buttonText='Cancel'
+              minWidth={56}
+            />
+          </div>
           <BasicButton
-            height='44px'
+            height='48px'
             border='none'
-            color='#F5F8FA'
-            textColor='#7E8299'
-            padding='12px 16px'
-            onClick={() => {
-              setOpenCampaignModal(false)
-              setCampaignName('')
-            }}
-            buttonText='Cancel'
-            minWidth={56}
-          />
-
-          <BasicButton
-            height='44px'
-            border='1px solid #4776E6'
-            color='#4776E6'
+            color='#e88b5b'
             textColor='white'
             padding='12px 24px'
             buttonText='Create'
