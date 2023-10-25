@@ -78,35 +78,38 @@ export const SelectTimePreferences = ({
           setIsWeekendsInclude={setIsWeekendsInclude}
         />
 
-        <div className='d-md-flex justify-content-end button-margin me-10'>
-          <div className='d-flex gap-6 justify-content-end w-100'>
+        <div className='d-md-flex justify-content-end button-margin me-10 mt-20 min-vh-50'>
+          <div className='d-flex gap-6 justify-content-end w-100 mt-20'>
             <BasicButton
               buttonText={formatMessage({id: 'Go Back'})}
               onClick={prevStep}
-              height='44px'
-              border='1px solid #4776E6'
+              height='40px'
+              border='1px solid #ff8f55'
               color='white'
-              textColor='#4776E6'
+              textColor='#ff8f55'
               padding='12px 24px'
+              minWidth={100}
             />
 
             <BasicButton
-              buttonText={formatMessage({id: 'Save Changes'})}
+              buttonText={formatMessage({id: 'Cancel'})}
+              height='40px'
+              border='1px solid #ff8f55'
+              color='white'
+              textColor='#ff8f55'
+              padding='12px 24px'
+              minWidth={100}
+            />
+
+            <BasicButton
+              buttonText={formatMessage({id: 'Save'})}
               onClick={createWorkingHour}
-              height='44px'
+              height='40px'
               border='1px solid #ff8f55'
               color='#ff8f55'
               textColor='white'
               padding='12px 24px'
-            />
-
-            <BasicButton
-              buttonText={formatMessage({id: 'Discard'})}
-              height='44px'
-              border='1px solid #4776E6'
-              color='white'
-              textColor='#4776E6'
-              padding='12px 24px'
+              minWidth={100}
             />
           </div>
         </div>
