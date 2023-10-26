@@ -142,7 +142,6 @@ export function Billing({
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
-                disabled={billingData?.status === 'canceled'}
                 onClick={() => setModalShow(true)}
                 btnColor='btn_bg_color'
               />
