@@ -116,7 +116,7 @@ export const CampaignListTableBody = ({
     <>
       <tbody key={key}>
         <tr className='campaign-row bg-white position-relative'>
-          <td className='p-10'>
+          <td className='p-8'>
             <div
               className='d-flex justify-content-md-start cursor-pointer'
               onClick={() => navigate(`${campaignId}`)}
@@ -275,7 +275,7 @@ export const CampaignListTableBody = ({
               </div>
             </div>
           </td>
-          <td className='pt-md-13 pe-10'>
+          <td className='pt-md-13 pe-8'>
             <OutsideClickHandler onOutsideClick={() => setIsOpenCampaignOptions(false)}>
               <div
                 className=''
