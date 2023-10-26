@@ -134,8 +134,8 @@ export const AnalyticsRow = ({
 
   return (
     <>
-      <div className='bg-white mt-5'>
-        <div className='px-8'>
+      <div className='bg-white'>
+        <div className=''>
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
