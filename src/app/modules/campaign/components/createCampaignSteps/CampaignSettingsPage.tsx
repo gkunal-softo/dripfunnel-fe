@@ -96,7 +96,6 @@ export const CampaignSettingsPage = ({
               <div>
                 <h4 className='card-label'>{formatMessage({id: 'You are Done!'})}</h4>
               </div>
-
               <div className='row mt-4 mb-4'>
                 <div className='col-md-6 w-50'>
                   <div className='d-flex justify-content-start gap-3 summary-box p-4'>

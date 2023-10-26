@@ -475,3 +475,22 @@
 .modal-50w {
   width: 50% !important;
 }
+
+.setting-page {
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 10px;
+}
+
+.campaigns-setting-table tbody tr td:nth-child(1) {
+  width: 26%;
+  padding-bottom: 24px;
+}
+
+.campaigns-setting-table tbody tr td:nth-child(3) {
+  padding-bottom: 24px;
+  padding-left: 24px;
+}
+
+.campaigns-setting-table tbody tr td:nth-child(2) {
+  padding-bottom: 24px;
+}
