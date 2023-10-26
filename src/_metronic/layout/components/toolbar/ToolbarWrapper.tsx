@@ -361,7 +361,9 @@ const ToolbarWrapper = () => {
                         src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
                         alt='lock icon'
                         width={15}
-                        className={`me-2 ${selected === 'Starter' ? 'd-block' : 'd-none'}`}
+                        className={`me-2 ${
+                          billingData?.productName === 'Starter' ? 'd-block' : 'd-none'
+                        }`}
                         height={15}
                       />
                     </div>
@@ -371,7 +373,7 @@ const ToolbarWrapper = () => {
               }
               className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
             >
-              {selected !== 'Starter' && (
+              {billingData?.productName !== 'Starter' && (
                 <div className='mt-4'>
                   <Team
                     key={key}

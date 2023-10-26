@@ -47,10 +47,11 @@ export const BillingModal = ({
     setShowBillingAccessModal,
     setBillingPortalUrl,
     setSelectedPlan,
-    selectedPlan,
     setSelected,
     selected,
     billingData,
+    paymentModal,
+    setPaymentModal,
   } = useAuth()
 
   useEffect(() => {
@@ -386,7 +387,9 @@ export const BillingModal = ({
             <BasicButton
               disabled={clicked === null}
               buttonText={
-                location.pathname.includes('/settings')
+                location.pathname.includes('/settings') && billingData?.status === 'canceled'
+                  ? formatMessage({id: 'Proceed to Payment'})
+                  : location.pathname.includes('/settings')
                   ? formatMessage({id: 'Update Plan'})
                   : formatMessage({id: 'Continue'})
               }
@@ -397,7 +400,11 @@ export const BillingModal = ({
               padding='12px 24px'
               minWidth={137}
               onClick={() => {
-                if (location.pathname.includes('/settings')) {
+                if (location.pathname.includes('/settings') && billingData?.status === 'canceled') {
+                  setPropeties()
+                  setPaymentModal(true)
+                  setShowBillingModal(false)
+                } else if (location.pathname.includes('/settings')) {
                   setPropeties()
                   onUpgradePlan(selected, clicked)
                 } else {

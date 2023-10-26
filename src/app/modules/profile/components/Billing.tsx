@@ -24,8 +24,13 @@ export function Billing({
 }) {
   const {formatMessage} = useIntl()
   const [accessLoading, setAccessLoading] = useState(false)
-  const {setShowBillingModal, setBillingPortalUrl, setShowBillingAccessModal} = useAuth()
-  const [modalShow, setModalShow] = useState(false)
+  const {
+    setShowBillingModal,
+    setBillingPortalUrl,
+    setShowBillingAccessModal,
+    paymentModal,
+    setPaymentModal,
+  } = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
   const {setBillingData} = useAuth()
 
@@ -52,7 +57,6 @@ export function Billing({
       console.log(error)
     }
   }
-  console.log(billingData, 'billingdata')
 
   return (
     <>
@@ -179,14 +183,14 @@ export function Billing({
                 textColor='white'
                 padding='12px 24px'
                 disabled={billingData?.status === 'canceled'}
-                onClick={() => setModalShow(true)}
+                onClick={() => setPaymentModal(true)}
                 btnColor='btn_bg_color'
               />
             </div>
           </div>
         </div>
       )}
-      <AddCardModal modalShow={modalShow} setModalShow={setModalShow} />
+      <AddCardModal modalShow={paymentModal} setModalShow={setPaymentModal} />
     </>
   )
 }
