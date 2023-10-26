@@ -18,6 +18,7 @@ export const TimePreferences = ({
   setDefaultSelectedEndTime,
   isWeekendsInclude,
   setIsWeekendsInclude,
+  isCampaignDetails,
 }: {
   timezoneId: number | undefined
   setTimezonId: React.Dispatch<React.SetStateAction<number | undefined>>
@@ -27,6 +28,7 @@ export const TimePreferences = ({
   setDefaultSelectedEndTime: React.Dispatch<React.SetStateAction<string>>
   isWeekendsInclude: boolean
   setIsWeekendsInclude: React.Dispatch<React.SetStateAction<boolean>>
+  isCampaignDetails: boolean
 }) => {
   const {formatMessage} = useIntl()
   const [timezoneOptions, setTimezoneOptions] = useState<timeZone[]>([])
@@ -91,19 +93,20 @@ export const TimePreferences = ({
         <Spinner />
       ) : (
         <>
-          {' '}
-          <PageHeading
-            title={formatMessage({id: 'Time preference setting'})}
-            description={formatMessage({
-              id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
-            })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={
-              formatMessage({id: 'Campaign'}) + ' - Test campaign - Time preference setting'
-            }
-          ></PageHeading>
-          <div className='mt-md-8  w-100'>
+          {!isCampaignDetails && (
+            <PageHeading
+              title={formatMessage({id: 'Time preference setting'})}
+              description={formatMessage({
+                id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+              })}
+              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+              breadcrumbs={profileBreadCrumbs}
+              breadcrumbTitle={
+                formatMessage({id: 'Campaign'}) + ' - Test campaign - Time preference setting'
+              }
+            ></PageHeading>
+          )}
+          <div className={`${!isCampaignDetails ? 'mt-md-8' : ''} w-100`}>
             <div className=' w-100'>
               <div className=' mb-6'>
                 <label className='col-lg-4 col-form-label required'>
