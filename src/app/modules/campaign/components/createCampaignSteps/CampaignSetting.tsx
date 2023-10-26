@@ -1,4 +1,3 @@
-import {FilterForLeads} from './FilterForLeads'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {useTimeUnit} from '../../../../hooks/useTimeUnit'
@@ -8,7 +7,6 @@ import {useParams} from 'react-router-dom'
 import {useState} from 'react'
 import {updateCampaignDetails} from '../../core/_requests'
 import {toast} from 'react-toastify'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {workingHour} from '../../core/_models'
 
@@ -89,7 +87,6 @@ export const CampaignSettings = ({
                         <td className=''>{formatMessage({id: 'Campaign name'})}</td>
                         <td className=''>-</td>
                         <td>
-                          {' '}
                           <TextInput
                             fieldType={'name'}
                             fieldName={'name'}

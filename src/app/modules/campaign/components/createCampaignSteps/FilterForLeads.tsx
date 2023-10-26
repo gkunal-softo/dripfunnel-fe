@@ -28,12 +28,6 @@ export const FilterForLeads = ({
               {formatMessage({id: 'Do not add a lead to the Campaign if:'})}
             </div>
             <div className='d-flex justify-content-start gap-5 mt-8'>
-              {/* <input
-                        className='form-check-input col-form-label mt-2 form-check-input custom-checkbox'
-                        type='checkbox'
-                        onChange={(e) => setIsWeekendsInclude(e.target.checked)}
-                        checked={isWeekendsInclude}
-                      /> */}
               <input
                 className='form-check-input col-form-label form-check-input custom-checkbox'
                 type='checkbox'
