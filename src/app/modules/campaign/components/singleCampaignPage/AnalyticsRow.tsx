@@ -135,7 +135,7 @@ export const AnalyticsRow = ({
   return (
     <>
       <div className='bg-white'>
-        <div className=''>
+        <div className='px-8 pt-8'>
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
@@ -317,7 +317,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className='pe-10'>
+                  <td className='pe-8 pt-2'>
                     <div
                       className='d-flex justify-content-md-start'
                       onClick={() => {

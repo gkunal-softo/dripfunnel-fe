@@ -80,7 +80,7 @@ export const CampaignAnalyticsSection = () => {
               <AnalyticsDataCards />
             </table>
           </div>
-          <div className='bg-white'>
+          <div className='bg-white bar'>
             <AnalyticsTabSection campaignData={campaignData} getCampaignData={getCampaignData} />
           </div>
         </>

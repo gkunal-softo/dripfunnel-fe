@@ -32,48 +32,38 @@ export const AnalyticsTabSection = ({
       >
         {
           <Tab title={formatMessage({id: 'Audience'})} className={`mr-3 mt-2`}>
-            <div className='mt-4'>
-              <AudiencePageAnalytics leadListCountValue={campaignData?.leadLists.length} />
-            </div>
+            <AudiencePageAnalytics leadListCountValue={campaignData?.leadLists.length} />
           </Tab>
         }
         <Tab title={formatMessage({id: 'Workflow'})} className={`mr-3 mt-2`}>
-          <div className='mt-4'>
-            <TreeDiagram
-              workflowSteps={campaignData?.workflow?.workflowSteps}
-              userIdValue={campaignData?.userId}
-              isCampaign={true}
-              showDescription={true}
-              workflowName={campaignData?.workflow?.name}
-            />
-          </div>
+          <TreeDiagram
+            workflowSteps={campaignData?.workflow?.workflowSteps}
+            userIdValue={campaignData?.userId}
+            isCampaign={true}
+            showDescription={true}
+            workflowName={campaignData?.workflow?.name}
+          />
         </Tab>
 
         <Tab title={formatMessage({id: 'Activity Logs'})} className='mr-3 mt-2'>
-          <div className='mt-4'>
-            <ActivityLogs />
-          </div>
+          <ActivityLogs />
         </Tab>
         <Tab title={formatMessage({id: 'Working Hours'})} className='mr-3 mt-2'>
-          <div className='mt-4'>
-            <UpdateTimePreferences
-              campaignId={campaignData?.campaignId}
-              workingHour={campaignData?.workingHour}
-            />
-          </div>
+          <UpdateTimePreferences
+            campaignId={campaignData?.campaignId}
+            workingHour={campaignData?.workingHour}
+          />
         </Tab>
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>
-          <div className='mt-4 m-10'>
-            <SettingsAnalyticsPage
-              campaignName={campaignData?.name}
-              excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
-              excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
-              getCampaignData={getCampaignData}
-              totalLeadsCount={campaignData?.totalLeadsCount}
-              workingHour={campaignData?.workingHour}
-              workflowName={campaignData?.workflow.name}
-            />
-          </div>
+          <SettingsAnalyticsPage
+            campaignName={campaignData?.name}
+            excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
+            excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
+            getCampaignData={getCampaignData}
+            totalLeadsCount={campaignData?.totalLeadsCount}
+            workingHour={campaignData?.workingHour}
+            workflowName={campaignData?.workflow.name}
+          />
         </Tab>
       </Tabs>
     </>

@@ -35,7 +35,6 @@ export const CampaignSettings = ({
   const {campaignId} = useParams()
   const navigate = useNavigate()
 
-  console.log(isCampaignDetails, ' ,gnk')
   const updateCampaignData = async (values: any) => {
     try {
       if (campaignId) {
@@ -170,7 +169,7 @@ export const CampaignSettings = ({
                   </div>
                 </div>
               </div>
-              <div className='d-md-flex justify-content-end button-margin me-10 pb-10'>
+              <div className='d-md-flex justify-content-end button-margin pb-10'>
                 <div className='d-flex gap-6 justify-content-end w-100'>
                   <CustomButton
                     isSubmitting={formik.isSubmitting}
