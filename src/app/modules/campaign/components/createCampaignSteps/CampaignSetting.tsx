@@ -35,7 +35,6 @@ export const CampaignSettings = ({
   const {campaignId} = useParams()
   const navigate = useNavigate()
 
-  console.log(isCampaignDetails, ' ,gnk')
   const updateCampaignData = async (values: any) => {
     try {
       if (campaignId) {
