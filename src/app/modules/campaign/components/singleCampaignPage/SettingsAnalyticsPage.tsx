@@ -51,59 +51,15 @@ export const SettingsAnalyticsPage = ({
         <CampaignSettings
           campaignName={campaignName}
           totalLeadsCount={totalLeadsCount}
-          setExcludeOtherCampaignLead={setExcludeOtherCampaignLead}
           excludeOtherCampaignLead={excludeOtherCampaignLead}
-          setExcludeTeamCampaignLead={setExcludeTeamCampaignLead}
           excludeTeamCampaignLead={excludeTeamCampaignLead}
           workingHour={workingHour}
           workflowName={workflowName}
           isCampaignDetails={true}
-          setName={setName}
           name={name}
-          isSetting={true}
           getCampaignData={getCampaignData}
         />
       </div>
-      {/* <div className='row'>
-        <div className='row mb-4'>
-          <div className='col-md-6 w-50 mt-5'>
-            <div className='d-flex justify-content-start gap-3  p-4'>
-              <label className='w-100'>{formatMessage({id: 'Campaign Name'})}</label>
-              <input
-                type='text'
-                value={name}
-                defaultValue={name}
-                className='change-value-box'
-                onChange={(e) => {
-                  setIsClicked(true)
-                  setName(e.target.value)
-                }}
-              />
-            </div>
-            <div className='d-flex justify-content-start gap-3  p-4'>
-              <label className='w-100'>{formatMessage({id: 'Leads'})}</label>
-              <input
-                type='text'
-                value={totalLeadsCount}
-                className='change-value-box'
-                disabled={true}
-              />
-            </div>
-          </div>
-          <div className='col-md-6 w-50'>
-            <FilterForLeads
-              setExcludeOtherCampaignLead={setExcludeOtherCampaignLead}
-              excludeOtherCampaignLead={excludeOtherCampaignLead}
-              setExcludeTeamCampaignLead={setExcludeTeamCampaignLead}
-              excludeTeamCampaignLead={excludeTeamCampaignLead}
-              setIsClicked={setIsClicked}
-              isSetting={true}
-            />
-          </div>
-        </div>
-      </div>
-     
-      </div> */}
     </>
   )
 }
