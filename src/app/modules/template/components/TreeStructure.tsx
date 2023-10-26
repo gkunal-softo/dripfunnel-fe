@@ -421,8 +421,8 @@ const BinaryTree = ({
     }
   )
   return (
-    <div className='card p-4 add-step-container card-option-wrapper'>
-      <div className='ps-2'>
+    <div className='card p-8 add-step-container card-option-wrapper'>
+      <div>
         <PageHeading
           title={formatMessage({id: 'Workflow'})}
           description={formatMessage({
@@ -434,7 +434,7 @@ const BinaryTree = ({
           showDescription={showDescription}
         ></PageHeading>
       </div>
-      <FullScreen handle={handle} className='mt-4'>
+      <FullScreen handle={handle} className='mt-8'>
         <div className='add-step-content' style={{overflow: 'clip'}}>
           <div className='zoom text-center'>
             <button
@@ -654,8 +654,8 @@ const TreeDiagram = ({
           showDescription={showDescription}
         />
       ) : (
-        <div className='card p-4 add-step-container card-option-wrapper'>
-          <div className='ps-2'>
+        <div className='card p-8 add-step-container card-option-wrapper'>
+          <div>
             <PageHeading
               title={formatMessage({id: 'Workflow'})}
               description={formatMessage({
@@ -666,7 +666,7 @@ const TreeDiagram = ({
               workflowName={singleWorkflowData?.name}
             ></PageHeading>
           </div>
-          <FullScreen handle={handle} className='fullscreen mt-4'>
+          <FullScreen handle={handle} className='fullscreen mt-8'>
             <div className={`add-step-content`} style={{overflow: 'hidden'}}>
               <div className='zoom text-center'>
                 <button

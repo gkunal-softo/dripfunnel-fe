@@ -111,7 +111,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
       ) : (
         <>
           {' '}
-          <div className='w-100'>
+          <div className='p-8 w-100'>
             <div className='d-flex flex-row w-100'>
               <div className='col-10'>
                 <div>
