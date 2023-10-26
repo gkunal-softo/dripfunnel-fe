@@ -263,6 +263,8 @@ const ToolbarWrapper = () => {
     getTransactions()
   }, [])
 
+  console.log(billingData, 'billingdata')
+
   const isPageTitleVisible = showPageTitle(
     config.app?.toolbar?.layout,
     config.app?.pageTitle?.display

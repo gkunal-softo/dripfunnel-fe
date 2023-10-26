@@ -47,12 +47,12 @@ export function Billing({
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
-
       setBillingData(result?.billingDetails)
     } catch (error) {
       console.log(error)
     }
   }
+  console.log(billingData, 'billingdata')
 
   return (
     <>
@@ -60,52 +60,84 @@ export function Billing({
         <div className='card card-custom mx-1 rounded-1 mt-0 row'>
           <div className='card-body'>
             <h4 className='card-label fs-5'>{formatMessage({id: 'Billing'})}</h4>
-            <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px'>
-              <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                  {formatMessage({id: 'Current Plan'})}
-                </p>
-                <p className='col-6 mb-0 font-size-13'>
-                  {selected}
-                  <div className='mx-2 badge badge-pill badge-success'>
-                    {billingData?.status?.replace('_', ' ')}
-                  </div>
-                </p>
-              </div>
-              <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                  {formatMessage({id: 'Amount'})}
-                </p>
-                <p className='col-6 mb-0 font-size-13'>
-                  {billingData?.currency === 'inr' ? ' ₹' : ' $'}
-                  {billingData?.plan?.amount_decimal > 0
-                    ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
-                    : billingData?.plan?.amount_decimal?.toFixed(2)}
-                </p>
-              </div>
-              <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                  {' '}
-                  {formatMessage({id: 'Next Billing Amount'})}
-                </p>
-                <p className='col-6 mb-0 font-size-13'>
-                  {billingData?.currency === 'inr' ? ' ₹' : ' $'}
-                  {billingData?.plan?.amount_decimal > 0
-                    ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
-                    : billingData?.plan?.amount_decimal?.toFixed(2)}
-                </p>
-              </div>
-              <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                  {' '}
-                  {formatMessage({id: 'Next Billing Date'})}
-                </p>
+            <div className='d-flex flex-row justify-content-between'>
+              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px'>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {formatMessage({id: 'Current Plan'})}
+                  </p>
+                  <p className='col-6 mb-0 font-size-13'>
+                    {billingData?.productName}
+                    <div className='mx-2 badge badge-pill badge-success'>
+                      {billingData?.status?.replace('_', ' ')}
+                    </div>
+                  </p>
+                </div>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {formatMessage({id: 'Amount'})}
+                  </p>
+                  <p className='col-6 mb-0 font-size-13'>
+                    {billingData?.currency === 'inr' ? ' ₹' : ' $'}
+                    {billingData?.plan?.amount_decimal > 0
+                      ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
+                      : billingData?.plan?.amount_decimal?.toFixed(2)}
+                  </p>
+                </div>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {' '}
+                    {formatMessage({id: 'Next Billing Amount'})}
+                  </p>
+                  <p className='col-6 mb-0 font-size-13'>
+                    {billingData?.currency === 'inr' ? ' ₹' : ' $'}
+                    {billingData?.plan?.amount_decimal > 0
+                      ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
+                      : billingData?.plan?.amount_decimal?.toFixed(2)}
+                  </p>
+                </div>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {' '}
+                    {formatMessage({id: 'Next Billing Date'})}
+                  </p>
 
-                <p className='col-6 mb-0 font-size-13'>
-                  {isNaN(billingData?.current_period_start)
-                    ? '-'
-                    : new Date(billingData?.current_period_start * 1000).toDateString()}
-                </p>
+                  <p className='col-6 mb-0 font-size-13'>
+                    {isNaN(billingData?.current_period_start)
+                      ? '-'
+                      : new Date(billingData?.current_period_start * 1000).toDateString()}
+                  </p>
+                </div>
+              </div>
+              <div className='col-md-5 d-flex flex-column align-items-center justify-content-center '>
+                <div className=' row bg-gray-100 mx-0 gap-3 padding-16px h-100 mb-5'>
+                  <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
+                    <p className='col-6 mb-0 text-gray-700 font-size-13'>
+                      {formatMessage({id: 'Card Number'})}
+                    </p>
+                    <p className='col-6 mb-0 font-size-13'>
+                      <span className='me-3'>1234</span>
+                      <span className='me-3'>5678</span>91234
+                    </p>
+                  </div>
+                  <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
+                    <p className='col-6 mb-0  text-gray-700 font-size-13'>
+                      {formatMessage({id: 'Expiry Date'})}
+                    </p>
+                    <p className='col-6 mb-0 font-size-13'>12/24</p>
+                  </div>
+                </div>
+                <div className='mt-5'>
+                  <BasicButton
+                    buttonText={formatMessage({id: 'Change Payment Method'})}
+                    height='44px'
+                    color='#4776E6'
+                    textColor='white'
+                    padding='12px 24px'
+                    onClick={() => {}}
+                    btnColor='btn_bg_color'
+                  />
+                </div>
               </div>
             </div>
 
@@ -116,7 +148,11 @@ export function Billing({
             </h6>
             <div className='d-flex my-5 gap-3 flex-wrap'>
               <BasicButton
-                buttonText={formatMessage({id: 'Update Subscription'})}
+                buttonText={
+                  billingData?.status === 'canceled'
+                    ? formatMessage({id: 'Activate Subscription'})
+                    : formatMessage({id: 'Update Subscription'})
+                }
                 height='44px'
                 color='#4776E6'
                 textColor='white'
