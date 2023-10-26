@@ -78,7 +78,7 @@ export function TemplateCard({
   return (
     <>
       <div className='col px-3 template-col'>
-        <div className='Template-Card-Wrapper mt-5'>
+        <div className='Template-Card-Wrapper mt-4'>
           <div className='card'>
             {userId && teamId && (
               <p className='edit-icon font-size-12'>

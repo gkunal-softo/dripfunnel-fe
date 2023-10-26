@@ -84,8 +84,8 @@ export function Template() {
   }, [])
 
   return (
-    <div className='card p-4'>
-      <div className='title d-flex justify-content-between ps-2'>
+    <div className='card p-8'>
+      <div className='title d-flex justify-content-between'>
         <PageHeading
           title={formatMessage({id: 'Workflow'})}
           description={formatMessage({
@@ -95,7 +95,7 @@ export function Template() {
           breadcrumbs={profileBreadCrumbs}
           breadcrumbTitle={formatMessage({id: 'Workflow'})}
         ></PageHeading>
-        <div className='pt-2 pe-4'>
+        <div>
           <BasicButton
             buttonText={formatMessage({id: 'Create Workflow'})}
             onClick={() => setOpenCreateWorkflowModal(true)}
@@ -109,7 +109,7 @@ export function Template() {
       </div>
       <Tabs
         activeTab={1}
-        className='font-size-14 mt-7 px-4'
+        className='font-size-14 mt-5'
         ulClassName='text-black dark-border setting-tabs'
         activityClassName='active-primary'
         onClick={(event, tab) => {
@@ -125,7 +125,7 @@ export function Template() {
           <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3`} key={key}>
             <div>
               <div className='gap-3'>
-                <div className='row g-5 py-3 pb-4 d-flex align-content-stretch flex-wrap'>
+                <div className='row g-5 pt-4 d-flex align-content-stretch flex-wrap'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
@@ -151,7 +151,7 @@ export function Template() {
             {workflowUserData.length !== 0 ? (
               <>
                 <div className='gap-3'>
-                  <div className='row g-5 py-3 pb-4 d-flex align-content-stretch flex-wrap'>
+                  <div className='row g-5 pt-4 d-flex align-content-stretch flex-wrap'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}
