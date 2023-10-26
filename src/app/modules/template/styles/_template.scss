@@ -74,120 +74,10 @@
   padding: 4px;
 }
 
-// .node-value {
-//   font-weight: 600;
-//   border: 1px solid transparent;
-//   padding: 5px;
-//   width: 10rem;
-//   height: 40px;
-//   align-items: center;
-//   text-align: center;
-//   margin: 3rem 2.5rem 0 2.5rem;
-//   border-radius: 4px;
-//   background-color: var(--blue-color);
-//   color: #fff;
-// }
-
-// .node-value-margin {
-//   font-weight: bold;
-//   border: 1px solid transparent;
-//   padding: 5px;
-//   width: 10rem;
-//   align-items: center;
-//   text-align: center;
-//   margin: 0rem 2.5rem 0 2.5rem;
-//   border-radius: 0 0.625rem 0 0.625rem;
-//   background-color: var(--blue-color);
-//   color: #fff;
-// }
-
-// .end-node-value-margin {
-//   font-weight: bold;
-//   border: 1px solid transparent;
-//   padding: 5px;
-//   width: 10rem;
-//   align-items: center;
-//   text-align: center;
-//   margin: 0rem 2.5rem 0 2.5rem;
-//   border-radius: 0 0.625rem 0 0.625rem;
-//   background-color: gray;
-// }
-
-// .end-node-value {
-//   font-weight: bold;
-//   border: 1px solid transparent;
-//   padding: 5px;
-//   width: 10rem;
-//   align-items: center;
-//   text-align: center;
-//   margin: 3rem 2.5rem 0 2.5rem;
-//   border-radius: 0 0.625rem 0 0.625rem;
-//   background-color: gray;
-// }
-
-// .time-node {
-//   font-weight: bold;
-//   border: 1px solid blue;
-//   padding: 5px;
-//   width: 92px;
-//   align-items: center;
-//   text-align: center;
-//   margin: 3rem 2.5rem 0 2.5rem;
-//   border-radius: 4px;
-//   background-color: white;
-//   height: 40px;
-//   color: blue;
-// }
-
-// .node-children {
-//   display: flex;
-//   justify-content: space-between;
-// }
-
 .binary-tree {
   display: flex;
   justify-content: center;
 }
-
-// .node-container {
-//   text-align: -webkit-center;
-// }
-
-// .vertical-line {
-//   margin-top: 8px;
-//   width: 1px;
-//   height: 3rem;
-//   background-color: #000;
-// }
-
-// .horizontal-line {
-//   width: 50%;
-//   height: 1px;
-//   background-color: #000;
-//   position: relative;
-// }
-
-// .horizontal-line::after {
-//   content: '';
-//   position: absolute;
-//   right: 0;
-//   top: 0;
-//   bottom: 0;
-//   width: 1px;
-//   height: 3rem;
-//   background-color: #000;
-// }
-
-// .horizontal-line::before {
-//   content: '';
-//   position: absolute;
-//   left: 0;
-//   top: 0;
-//   bottom: 0;
-//   width: 1px;
-//   height: 3rem;
-//   background-color: #000;
-// }
 
 .card-option-wrapper {
   position: relative;
@@ -515,15 +405,3 @@
   margin: 0 2.5rem 0 2.5rem;
   z-index: 10;
 }
-// .node-binary-children-temp::before{
-//   content: '';
-//   height: 5rem;
-//   width: 25%;
-//   border: 1px solid var(--orange-color);
-//   border-bottom: 0;
-//   border-right: 0;
-//   position: absolute;
-//   top: -4.5rem;
-//   left: calc(24% + 10px);
-//   z-index: -5;
-// }
