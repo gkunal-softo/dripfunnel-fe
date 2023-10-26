@@ -84,7 +84,7 @@ export function Template() {
   }, [])
 
   return (
-    <div className='card p-4 mt-3'>
+    <div className='card p-4'>
       <div className='title d-flex justify-content-between ps-2'>
         <PageHeading
           title={formatMessage({id: 'Workflow'})}
@@ -125,7 +125,7 @@ export function Template() {
           <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3`} key={key}>
             <div>
               <div className='gap-3'>
-                <div className='row g-5 py-3 d-flex align-content-stretch flex-wrap'>
+                <div className='row g-5 py-3 pb-4 d-flex align-content-stretch flex-wrap'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
@@ -151,7 +151,7 @@ export function Template() {
             {workflowUserData.length !== 0 ? (
               <>
                 <div className='gap-3'>
-                  <div className='row g-5 py-3 d-flex align-content-stretch flex-wrap'>
+                  <div className='row g-5 py-3 pb-4 d-flex align-content-stretch flex-wrap'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}

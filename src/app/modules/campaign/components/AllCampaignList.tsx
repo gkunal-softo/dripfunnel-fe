@@ -107,8 +107,8 @@ export const AllCampaignList = () => {
 
   return (
     <>
-      <div className='bg-white p-5 mt-5 bar mb-5'>
-        <div className='title d-md-flex justify-content-md-between ps-5'>
+      <div className='bg-white p-4 bar mb-5'>
+        <div className='title d-md-flex justify-content-md-between ps-4'>
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({

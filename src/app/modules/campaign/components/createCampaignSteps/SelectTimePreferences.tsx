@@ -76,6 +76,7 @@ export const SelectTimePreferences = ({
           setDefaultSelectedEndTime={setDefaultSelectedEndTime}
           isWeekendsInclude={isWeekendsInclude}
           setIsWeekendsInclude={setIsWeekendsInclude}
+          isCampaignDetails={false}
         />
 
         <div className='d-md-flex justify-content-end button-margin me-10 mt-20 min-vh-50'>

@@ -348,7 +348,7 @@ export function User({
                         width={2}
                         widthLoading={2}
                         margin={'me-3'}
-                        height={44}
+                        height={40}
                       />
                     </div>
                   </Form>

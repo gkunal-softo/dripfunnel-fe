@@ -146,7 +146,7 @@ export const LinkedInModal = ({
                         isValid={formik.isValid}
                         buttonText={formatMessage({id: 'Continue'})}
                         loading={loading}
-                        height={48}
+                        height={40}
                         marginButtom={'m-0'}
                       />
                     </div>

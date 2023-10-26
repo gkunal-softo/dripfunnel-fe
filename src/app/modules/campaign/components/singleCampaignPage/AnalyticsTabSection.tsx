@@ -19,6 +19,8 @@ export const AnalyticsTabSection = ({
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
 
+  console.log(campaignData, ' camp')
+
   return (
     <>
       <Tabs
@@ -61,13 +63,15 @@ export const AnalyticsTabSection = ({
           </div>
         </Tab>
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>
-          <div className='mt-4'>
+          <div className='mt-4 m-10'>
             <SettingsAnalyticsPage
               campaignName={campaignData?.name}
               excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
               excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
               getCampaignData={getCampaignData}
               totalLeadsCount={campaignData?.totalLeadsCount}
+              workingHour={campaignData?.workingHour}
+              workflowName={campaignData?.workflow.name}
             />
           </div>
         </Tab>

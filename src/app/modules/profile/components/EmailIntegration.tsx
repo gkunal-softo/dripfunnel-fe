@@ -391,6 +391,7 @@ export const EmailIntegration = ({
                             widthLoading={2}
                             width={3}
                             onSubmit={formik.handleSubmit}
+                            height={40}
                           />
                         </div>
                       </Form>
@@ -601,6 +602,7 @@ export const EmailIntegration = ({
                                       widthLoading={2}
                                       width={3}
                                       onSubmit={formik.handleSubmit}
+                                      height={40}
                                     />
                                   </div>
                                 </div>
@@ -716,6 +718,7 @@ export const EmailIntegration = ({
                                     widthLoading={2}
                                     width={3}
                                     onSubmit={formik.handleSubmit}
+                                    height={40}
                                   />
                                 </div>
                               </div>
@@ -895,6 +898,7 @@ export const EmailIntegration = ({
                                     widthLoading={2}
                                     width={3}
                                     onSubmit={formik.handleSubmit}
+                                    height={40}
                                   />
                                 </div>
                               </div>
