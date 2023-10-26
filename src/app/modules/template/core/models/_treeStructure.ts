@@ -9,6 +9,7 @@ export interface workflowAction {
   status: string
   image: string
   hasMessage: boolean
+  updatedAt: string | null
 }
 export interface workflowSteps {
   workflowStepId: number | null

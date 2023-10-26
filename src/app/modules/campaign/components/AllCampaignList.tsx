@@ -121,7 +121,7 @@ export const AllCampaignList = () => {
           <div className='mt-3 me-3 d-flex align-items-md-end flex-md-column'>
             <BasicButton
               buttonText={formatMessage({id: 'Create campaign'})}
-              onClick={() => setOpenCampaignModal(true)}
+              onClick={() => checkButton()}
               height='40px'
               color='var(--orange-color)'
               hoverColor='var(--orange-hover-color)'
@@ -142,7 +142,11 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='border-gray-200'></div>
-      <CampaignListTableHead campaignsData={campaignsData} getCampaignsList={getCampaignsList} />
+      <CampaignListTableHead
+        campaignsData={campaignsData}
+        getCampaignsList={getCampaignsList}
+        checkedValue={checkedValue}
+      />
       <LinkedInModal
         openLinkedInModal={openLinkedInModal}
         setOpenLinkedInModal={setOpenLinkedInModal}

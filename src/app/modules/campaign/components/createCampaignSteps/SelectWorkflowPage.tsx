@@ -1,7 +1,7 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {WorkflowCards} from './WorkflowCards'
-import {createWorkFlow, getAllWorkflow} from '../../core/_requests'
+import {createWorkFlow, getAllWorkflow, getCampaign} from '../../core/_requests'
 import {workflowAction} from '../../../template/core/models/_treeStructure'
 import {useIntl} from 'react-intl'
 import {useNavigate, useParams} from 'react-router-dom'
@@ -10,7 +10,10 @@ import {toast} from 'react-toastify'
 import NoDataPage from '../../../widgets/components/NoDataPage'
 import {templateStatus, templateType} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
-
+import {PageHeading} from '../../../template/components/PageHeading'
+import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {KTSVG} from '../../../../../_metronic/helpers'
 export const SelectWorkflowPage = ({
   setSaveBtnWorkflow,
   saveBtnWorkflow,
@@ -29,10 +32,11 @@ export const SelectWorkflowPage = ({
   const {campaignId} = useParams()
   const [key, setKey] = useState(1)
   const [selectedCardId, setSelectedCardId] = useState<string>('')
+  const [campaignName, setCampaignName] = useState<string>('')
   const [loader, setLoader] = useState<boolean>()
 
   const selectWorkFlow = (id: string) => {
-    setSaveBtnWorkflow(true)
+    setSaveBtnWorkflow(false)
     setSelectedCardId(id)
   }
 
@@ -109,6 +113,15 @@ export const SelectWorkflowPage = ({
   return (
     <>
       <div className='gap-2 w-100'>
+        <PageHeading
+          title={formatMessage({id: 'Select a template'})}
+          description={formatMessage({
+            id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+          })}
+          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+          breadcrumbs={profileBreadCrumbs}
+          breadcrumbTitle={formatMessage({id: 'Campaign'}) + ' - Test campaign - Select a template'}
+        ></PageHeading>
         <div className='row g-6 g-xl-9'>
           <Tabs
             activeTab={1}
@@ -149,6 +162,7 @@ export const SelectWorkflowPage = ({
                                   img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
                                   selectedCardId={selectedCardId}
                                   cardId={item.workflowId}
+                                  saveOn={item.updatedAt ? item.updatedAt : ''}
                                 />
                               </button>
                             </div>
@@ -187,6 +201,7 @@ export const SelectWorkflowPage = ({
                               img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
                               selectedCardId={selectedCardId}
                               cardId={item.workflowId}
+                              saveOn={item.updatedAt ? item.updatedAt : ''}
                             />
                           </button>
                         </div>
@@ -200,29 +215,38 @@ export const SelectWorkflowPage = ({
 
           <div className='d-flex flex-stack pt-10'>
             <div className='d-flex gap-6 justify-content-end w-100'>
-              <button
-                type='button'
-                className='btn btn-lg btn-light me-3 w-md-auto w-50 border font-size-13 font-weight-400'
+              <BasicButton
+                height='44px'
+                border='1px solid var(--orange-color)'
+                color='#fff'
+                textColor='var(--orange-color)'
+                padding='12px 16px'
                 onClick={prevStep}
-              >
-                {formatMessage({id: 'Go Back'})}
-              </button>
-              <button
-                type='button'
-                className={`${
-                  saveBtnWorkflow ? '' : 'disabled'
-                } btn btn-primary text-white fw-bold w-md-auto w-50 font-size-13 font-weight-400`}
-                onClick={selectWorkflow}
-              >
-                {formatMessage({id: 'Select'})}
-              </button>
-              <button
-                type='button'
-                className='border border-primary btn text-primary w-md-auto w-50 font-size-13 font-weight-400'
+                buttonText='Go Back'
+                minWidth={56}
+              />
+              <BasicButton
+                height='44px'
+                border='1px solid var(--orange-color)'
+                color='#fff'
+                textColor='var(--orange-color)'
+                padding='12px 16px'
                 onClick={() => navigate('/updates/templates')}
-              >
-                {formatMessage({id: 'Discard'})}
-              </button>
+                buttonText='Cancel'
+                minWidth={56}
+              />
+
+              <BasicButton
+                height='44px'
+                border='none'
+                color='#e88b5b'
+                textColor='white'
+                padding='12px 24px'
+                buttonText='Select template'
+                minWidth={56}
+                onClick={selectWorkflow}
+                disabled={saveBtnWorkflow}
+              />
             </div>
           </div>
         </div>
