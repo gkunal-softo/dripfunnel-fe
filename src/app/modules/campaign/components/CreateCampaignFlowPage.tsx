@@ -125,9 +125,9 @@ export const CreateCampaignFlowPage = () => {
             </div>
           </div>
         </div>
-        <div className='card gap-5 w-100 p-4 rounded-3 spinner mt-5'>
+        <div className='card gap-5 w-100 rounded-3 spinner mt-5'>
           <div className='d-flex flex-row-fluid bg-body rounded'>
-            <div className='py-2 w-100 px-3'>
+            <div className='w-100'>
               <div className='current' data-kt-stepper-element='content'>
                 <AddLeadsPage submitStep={submitStep} />
               </div>

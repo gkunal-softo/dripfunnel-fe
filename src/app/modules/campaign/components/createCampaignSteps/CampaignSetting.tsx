@@ -34,6 +34,8 @@ export const CampaignSettings = ({
   const {getTimeUnit} = useTimeUnit()
   const {campaignId} = useParams()
   const navigate = useNavigate()
+
+  console.log(isCampaignDetails, ' ,gnk')
   const updateCampaignData = async (values: any) => {
     try {
       if (campaignId) {
@@ -126,7 +128,10 @@ export const CampaignSettings = ({
                       <tr>
                         <td>{formatMessage({id: 'Workflow'})}</td>
                         <td>-</td>
-                        <td>{workflowName}</td>
+                        <td>
+                          {workflowName}
+                          {formik.dirty}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -172,7 +177,7 @@ export const CampaignSettings = ({
                     buttonText={formatMessage({id: 'Save'})}
                     height={48}
                     isValid={formik.isValid}
-                    isdisable={!formik.dirty || !isCampaignDetails}
+                    isdisable={isCampaignDetails ? !formik.dirty : false}
                   />
                 </div>
               </div>

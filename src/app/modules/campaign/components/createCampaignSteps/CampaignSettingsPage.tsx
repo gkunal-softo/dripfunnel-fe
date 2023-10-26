@@ -10,6 +10,8 @@ import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
 import {CampaignSettings} from './CampaignSetting'
+import {PageHeading} from '../../../template/components/PageHeading'
+import {profileBreadCrumbs} from '../../../profile/core/_constants'
 
 export const CampaignSettingsPage = ({
   prevStep,
@@ -147,19 +149,29 @@ export const CampaignSettingsPage = ({
         //   </div>
         // </div>
 
-        <div className='w-100'>
-          <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Settings'})}</div>
-          <CampaignSettings
-            campaignName={campaignDataList?.name}
-            totalLeadsCount={campaignDataList?.leadLists.length}
-            excludeOtherCampaignLead={excludeOtherCampaignLead}
-            excludeTeamCampaignLead={excludeTeamCampaignLead}
-            workingHour={campaignDataList?.workingHour}
-            workflowName={campaignDataList?.workflow.name}
-            isCampaignDetails={false}
-            name={campaignDataList?.name}
-            getCampaignData={getCampaignData}
-          />
+        <div className='w-100 p-8'>
+          <PageHeading
+            title={formatMessage({id: 'Setting'})}
+            description={formatMessage({
+              id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={formatMessage({id: 'Campaign'}) + ' - Test campaign - Setting'}
+          ></PageHeading>
+          <div className='pt-8'>
+            <CampaignSettings
+              campaignName={campaignDataList?.name}
+              totalLeadsCount={campaignDataList?.leadLists.length}
+              excludeOtherCampaignLead={excludeOtherCampaignLead}
+              excludeTeamCampaignLead={excludeTeamCampaignLead}
+              workingHour={campaignDataList?.workingHour}
+              workflowName={campaignDataList?.workflow.name}
+              isCampaignDetails={false}
+              name={campaignDataList?.name}
+              getCampaignData={getCampaignData}
+            />
+          </div>
         </div>
       )}
     </>
