@@ -333,7 +333,7 @@ export function User({
                           onClick={getForgotedPassword}
                           disabled={changePasswordLoading}
                           loading={changePasswordLoading}
-                          height='44px'
+                          height='40px'
                           border='1px solid #4776E6'
                           color='white'
                           textColor='#4776E6'
@@ -348,7 +348,7 @@ export function User({
                         width={2}
                         widthLoading={2}
                         margin={'me-3'}
-                        height={44}
+                        height={40}
                       />
                     </div>
                   </Form>

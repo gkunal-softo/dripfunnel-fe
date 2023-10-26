@@ -261,7 +261,7 @@ export function Registration() {
                   buttonText={formatMessage({id: 'Sign Up'})}
                   loading={loading}
                   isAcceptTermsPresent={true}
-                  height={48}
+                  height={40}
                   marginButtom={'m-0'}
                 />
               </div>

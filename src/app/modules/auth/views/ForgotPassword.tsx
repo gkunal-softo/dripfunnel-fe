@@ -107,7 +107,7 @@ export function ForgotPassword() {
               isValid={formik.isValid}
               buttonText={formatMessage({id: 'Submit'})}
               loading={loading}
-              height={48}
+              height={40}
               marginButtom={'mb-0'}
             />
           </div>
