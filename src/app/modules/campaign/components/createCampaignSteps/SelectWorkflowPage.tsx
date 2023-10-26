@@ -112,7 +112,7 @@ export const SelectWorkflowPage = ({
 
   return (
     <>
-      <div className='gap-2 w-100'>
+      <div className='gap-2 w-100 p-8'>
         <PageHeading
           title={formatMessage({id: 'Select a template'})}
           description={formatMessage({
