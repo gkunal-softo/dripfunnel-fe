@@ -56,6 +56,13 @@ export const BillingModal = ({
   useEffect(() => {
     if (billingData?.plan?.id) {
       setClickedId(billingData?.plan?.id)
+      if (billingData?.plan?.interval_count === 1) {
+        setActive('Monthly')
+      } else if (billingData?.plan?.interval_count === 3) {
+        setActive('Quarterly')
+      } else if (billingData?.plan?.interval_count === 12) {
+        setActive('Yearly')
+      }
     }
   }, [billingData?.plan?.id])
 
@@ -156,7 +163,7 @@ export const BillingModal = ({
   //This function is checking which plan has period and plantype in it
 
   const setPropeties = () => {
-    const selectedBenfits = featureList?.filter((features: any) => features?.price_id === clicked)
+    const selectedBenfits = featureList?.filter((features: any) => features?.title === clicked)
     if (selectedBenfits.length > 0) {
       setSelectedPlan(selectedBenfits)
       setSelected(selectedBenfits[0]?.title)
@@ -171,8 +178,6 @@ export const BillingModal = ({
       setClickedId(selectedCard1[0]?.price_id)
     }
   }
-
-  console.log(featureList)
 
   return (
     <>
@@ -331,8 +336,9 @@ export const BillingModal = ({
                         </div>
                         <div
                           onClick={() => {
-                            setClickedId(featureItem?.title)
+                            setClickedId(featureItem?.price_id)
                             setSelected(featureItem?.title)
+                            setSelectedCard(featureItem?.id)
                           }}
                           className={`col-10 btn trial-btn text-center  ${
                             featureItem?.title === selected ? 'selected-plan' : ''
