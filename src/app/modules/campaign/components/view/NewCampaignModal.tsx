@@ -38,7 +38,7 @@ export const NewCampaignModal = ({
           <div>
             <p className='mb-0'>
               <label htmlFor='uploadLink' className='form-label custom-label-campaign font-size-14'>
-                {formatMessage({id: 'Enter name for campaign '})}
+                {formatMessage({id: 'Enter name for campaign'})}
               </label>
             </p>
             <input
