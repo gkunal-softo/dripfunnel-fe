@@ -141,7 +141,7 @@
   font-size: 14px;
   display: flex;
   flex-direction: column;
-  color: #000;
+  color: var(--plain-black);
 }
 
 .add-step-content {
@@ -193,7 +193,7 @@
 }
 
 .title {
-  color: #000;
+  color: var(--plain-black);
 }
 
 .active-primary {
@@ -249,27 +249,27 @@
 
 .zoom-in {
   padding: 2px 9px 3px 9px !important;
-  background-color: #fff;
+  background-color: var(--plain-white);
 
   &:hover {
-    background-color: #fff;
+    background-color: var(--plain-white);
   }
 
   &:active {
-    background-color: #fff;
+    background-color: var(--plain-white);
   }
 }
 
 .zoom-out {
   padding: 2px 9px 3px 9px !important;
-  background-color: #fff;
+  background-color: var(--plain-white);
 
   &:hover {
-    background-color: #fff;
+    background-color: var(--plain-white);
   }
 
   &:active {
-    background-color: #fff;
+    background-color: var(--plain-white);
   }
 }
 
@@ -312,19 +312,19 @@
 }
 .action-item {
   background-color: var(--blue-color);
-  color: #fff;
+  color: var(--plain-white);
 }
 .wait-item {
-  background-color: #fff;
+  background-color: var(--plain-white);
   color: var(--blue-color);
   border: 1px solid var(--blue-color);
 }
 .end-item {
   background-color: var(--gray-color);
-  color: #fff;
+  color: var(--plain-white);
 }
 .add-end-span-new {
-  background-color: #fff;
+  background-color: var(--plain-white);
   color: var(--blue-color);
   border: 1px solid var(--blue-color);
   border-radius: 4px 0 0 4px;
@@ -338,7 +338,7 @@
   white-space: nowrap;
 }
 .remove-add-span-temp {
-  background-color: #fff;
+  background-color: var(--plain-white);
   color: var(--blue-color);
   border: 1px solid var(--blue-color);
   border-left: none;
