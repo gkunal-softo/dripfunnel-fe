@@ -791,5 +791,7 @@
   "Enter name for campaign": "Enter name for campaign",
   "Campaign name": "Campaign name",
   "Are you sure you want to delete this campaign?": "Are you sure you want to delete this campaign?",
-  "Delete Campaign": "Delete Campaign"
+  "Delete Campaign": "Delete Campaign",
+  "Total Paid Users": "Total Paid Users",
+  "Total Users on Trial": "Total Users on Trial"
 }

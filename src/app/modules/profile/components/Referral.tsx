@@ -13,12 +13,16 @@ export function Referral({
   totalReferred,
   setPaypalId,
   paypalId,
+  totalPaidUsers,
+  totalTrialUsers,
 }: {
   paypalId?: string
   referral?: string
   totalEarning?: string
   totalReferred?: string
   setPaypalId: React.Dispatch<React.SetStateAction<string | undefined>>
+  totalPaidUsers?: string
+  totalTrialUsers?: string
 }) {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
@@ -233,6 +237,24 @@ export function Referral({
                 />
                 <h4>{totalReferred}</h4>
                 <p>{formatMessage({id: 'Total Referred Users'})}</p>
+              </div>
+              <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
+                <img
+                  src={toAbsoluteUrl('/media/icons/setting/hand_holding.svg')}
+                  alt=''
+                  className='button-icon'
+                />
+                <h4>{`$${totalTrialUsers}`}</h4>
+                <p>{formatMessage({id: 'Total Users on Trial'})}</p>
+              </div>
+              <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
+                <img
+                  src={toAbsoluteUrl('/media/icons/setting/hand_holding.svg')}
+                  alt=''
+                  className='button-icon'
+                />
+                <h4>{`$${totalPaidUsers}`}</h4>
+                <p>{formatMessage({id: 'Total Paid Users'})}</p>
               </div>{' '}
             </div>
 
