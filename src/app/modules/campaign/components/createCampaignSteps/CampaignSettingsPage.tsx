@@ -55,31 +55,6 @@ export const CampaignSettingsPage = ({
     }
   }
 
-  const updateCampaignData = async () => {
-    try {
-      if (campaignId) {
-        const campaignValue = parseInt(campaignId, 10)
-        const {
-          data: {success, errors, data},
-        } = await updateCampaignDetails(
-          campaignValue,
-          excludeOtherCampaignLead,
-          excludeTeamCampaignLead
-        )
-        if (success) {
-          toast.success(formatMessage({id: 'All Steps Completed successfully'}))
-          navigate('/campaigns')
-        } else {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      }
-    } catch (error: any) {
-      console.log(error)
-    }
-  }
-
   useEffect(() => {
     if (isApiCalled && campaignId) {
       getCampaignData()
