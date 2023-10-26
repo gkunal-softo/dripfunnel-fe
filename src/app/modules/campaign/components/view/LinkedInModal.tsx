@@ -128,7 +128,7 @@ export const LinkedInModal = ({
                     <div className='d-flex justify-content-end'>
                       <div className='me-3'>
                         <BasicButton
-                          height='48px'
+                          height='40px'
                           border='none'
                           color='#F5F8FA'
                           textColor='#7E8299'

@@ -243,7 +243,7 @@ const UserModal = ({
                         color='#F5F8FA'
                         textColor='#5E6278'
                         minWidth={90}
-                        height='44px'
+                        height='40px'
                         onClick={() => formik.resetForm()}
                       />
 

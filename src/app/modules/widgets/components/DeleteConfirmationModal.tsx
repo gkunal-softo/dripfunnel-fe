@@ -47,7 +47,7 @@ export const DeleteConfirmationModal = ({
       </Modal.Body>
       <Modal.Footer>
         <BasicButton
-          height='44px'
+          height='40px'
           border='none'
           color='#F5F8FA'
           textColor='#7E8299'
@@ -61,7 +61,7 @@ export const DeleteConfirmationModal = ({
 
         {headingMessage === 'Remove Image' && (
           <BasicButton
-            height='44px'
+            height='40px'
             border='1px solid #FF0000'
             color='#FF0000'
             textColor='white'
@@ -78,7 +78,7 @@ export const DeleteConfirmationModal = ({
 
         {headingMessage !== 'Remove Image' && (
           <BasicButton
-            height='44px'
+            height='40px'
             border='1px solid #4776E6'
             color='#4776E6'
             textColor='white'

@@ -115,7 +115,7 @@ export const SettingsAnalyticsPage = ({
               <BasicButton
                 buttonText={formatMessage({id: 'Save Changes'})}
                 onClick={updateCampaignData}
-                height='44px'
+                height='40px'
                 border='1px solid #ff8f55'
                 color='#ff8f55'
                 textColor='white'

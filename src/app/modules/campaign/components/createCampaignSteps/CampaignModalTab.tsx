@@ -108,7 +108,7 @@ export const CampaignModalTab = ({
                 <div className='d-flex flex-column align-items-end mt-8' onClick={handleOpen}>
                   {' '}
                   <BasicButton
-                    height='48px'
+                    height='40px'
                     border='1px solid var(--orange-color)'
                     color='#fff'
                     textColor='var(--orange-color)'

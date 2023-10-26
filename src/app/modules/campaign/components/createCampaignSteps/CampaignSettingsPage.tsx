@@ -141,7 +141,7 @@ export const CampaignSettingsPage = ({
                 <BasicButton
                   buttonText={formatMessage({id: 'Go Back'})}
                   onClick={prevStep}
-                  height='44px'
+                  height='40px'
                   border='1px solid #4776E6'
                   color='white'
                   textColor='#4776E6'
@@ -151,7 +151,7 @@ export const CampaignSettingsPage = ({
                 <BasicButton
                   buttonText={formatMessage({id: 'Save Changes'})}
                   onClick={updateCampaignData}
-                  height='44px'
+                  height='40px'
                   border='1px solid #ff8f55'
                   color='#ff8f55'
                   textColor='white'
@@ -161,7 +161,7 @@ export const CampaignSettingsPage = ({
                 <BasicButton
                   buttonText={formatMessage({id: 'Discard'})}
                   onClick={() => navigate('/updates/templates')}
-                  height='44px'
+                  height='40px'
                   border='1px solid #4776E6'
                   color='white'
                   textColor='#4776E6'
