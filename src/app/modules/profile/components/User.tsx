@@ -283,7 +283,7 @@ export function User({
                               {linkedinEmail ? linkedinEmail : linkedinEmail1}
                             </div>
                             <BasicButton
-                              height='36px'
+                              height='40px'
                               border='none'
                               color='#e88b5b'
                               textColor='white'

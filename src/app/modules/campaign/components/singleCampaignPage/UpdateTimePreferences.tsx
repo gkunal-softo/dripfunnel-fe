@@ -81,7 +81,7 @@ export const UpdateTimePreferences = ({
           <div className='d-flex gap-6 justify-content-end w-75'>
             <BasicButton
               buttonText={formatMessage({id: 'Save Changes'})}
-              height='44px'
+              height='40px'
               border='1px solid #ff8f55'
               color='#ff8f55'
               textColor='white'

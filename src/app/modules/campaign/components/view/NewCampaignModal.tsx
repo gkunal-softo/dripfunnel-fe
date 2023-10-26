@@ -53,7 +53,7 @@ export const NewCampaignModal = ({
         <Modal.Footer className='pt-0 border-top-0'>
           <div className='me-3'>
             <BasicButton
-              height='48px'
+              height='40px'
               border='1px solid var(--orange-color)'
               color='#fff'
               textColor='var(--orange-color)'
@@ -67,7 +67,7 @@ export const NewCampaignModal = ({
             />
           </div>
           <BasicButton
-            height='48px'
+            height='40px'
             border='none'
             color='#e88b5b'
             textColor='white'

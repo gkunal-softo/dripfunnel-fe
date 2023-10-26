@@ -90,7 +90,7 @@ export const AddLeadsModal = ({
         </Modal.Body>
         <Modal.Footer className='pt-0 border-top-0'>
           <BasicButton
-            height='44px'
+            height='40px'
             border='1px solid var(--orange-color)'
             color='#fff'
             textColor='var(--orange-color)'
@@ -105,7 +105,7 @@ export const AddLeadsModal = ({
           />
 
           <BasicButton
-            height='44px'
+            height='40px'
             border='none'
             color='#e88b5b'
             textColor='white'

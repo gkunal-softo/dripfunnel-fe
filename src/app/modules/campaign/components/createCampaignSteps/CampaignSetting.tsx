@@ -63,7 +63,7 @@ export const CampaignSettings = ({
   }
 
   const initialValues = {
-    name: '',
+    name: '' || campaignName,
     excludeOtherCampaign: false,
     excludeTeamCampaign: false,
   }
