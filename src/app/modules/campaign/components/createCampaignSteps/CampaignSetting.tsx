@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {useTimeUnit} from '../../../../hooks/useTimeUnit'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {Form, Formik} from 'formik'
-import {useParams} from 'react-router-dom'
+import {useNavigate, useParams} from 'react-router-dom'
 import {useState} from 'react'
 import {updateCampaignDetails} from '../../core/_requests'
 import {toast} from 'react-toastify'
@@ -33,7 +33,7 @@ export const CampaignSettings = ({
   const {formatMessage} = useIntl()
   const {getTimeUnit} = useTimeUnit()
   const {campaignId} = useParams()
-
+  const navigate = useNavigate()
   const updateCampaignData = async (values: any) => {
     try {
       if (campaignId) {
@@ -49,6 +49,7 @@ export const CampaignSettings = ({
         if (success) {
           getCampaignData()
           toast.success(formatMessage({id: 'Campaign details updated successfully'}))
+          if (!isCampaignDetails) navigate('/campaigns')
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -87,15 +88,19 @@ export const CampaignSettings = ({
                         <td className=''>{formatMessage({id: 'Campaign name'})}</td>
                         <td className=''>-</td>
                         <td>
-                          <TextInput
-                            fieldType={'name'}
-                            fieldName={'name'}
-                            formik={formik}
-                            placeholder={formatMessage({id: 'Campaign name'})}
-                            isStarRequired={false}
-                            margin='mb-0'
-                            isTooltipNotRequired={true}
-                          />
+                          {!isCampaignDetails ? (
+                            campaignName
+                          ) : (
+                            <TextInput
+                              fieldType={'name'}
+                              fieldName={'name'}
+                              formik={formik}
+                              placeholder={formatMessage({id: 'Campaign name'})}
+                              isStarRequired={false}
+                              margin='mb-0'
+                              isTooltipNotRequired={true}
+                            />
+                          )}
                         </td>
                       </tr>
                       <tr>
@@ -167,7 +172,7 @@ export const CampaignSettings = ({
                     buttonText={formatMessage({id: 'Save'})}
                     height={48}
                     isValid={formik.isValid}
-                    isdisable={!formik.dirty}
+                    isdisable={!formik.dirty || !isCampaignDetails}
                   />
                 </div>
               </div>
