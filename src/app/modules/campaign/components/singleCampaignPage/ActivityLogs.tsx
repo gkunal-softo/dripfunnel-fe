@@ -77,7 +77,7 @@ export const ActivityLogs = () => {
       {loader ? (
         <Spinner />
       ) : (
-        <div className='settings-profile-container p-8'>
+        <div className='p-8'>
           <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Activity logs'})}</div>
 
           <div className='card row'>
