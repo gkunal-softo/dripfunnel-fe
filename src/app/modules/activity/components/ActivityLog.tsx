@@ -9,6 +9,8 @@ import {Activity} from '../core/models/Activity'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import NoDataPage from '../../widgets/components/NoDataPage'
 import {toast} from 'react-toastify'
+import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {PageHeading} from '../../template/components/PageHeading'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
@@ -142,16 +144,20 @@ export function ActivityLog() {
       {loader ? (
         <Spinner />
       ) : (
-        <>
-          <PageTitle
-            // breadcrumbs={<></>}
-            description={formatMessage({id: 'Activity'})}
-          >
-            {formatMessage({id: 'Activity'})}
-          </PageTitle>
-          <div className='settings-profile-container'>
-            <div className='card row'>
-              <div className='card-body'>
+        <div className='card p-8'>
+          <PageHeading
+            title={formatMessage({id: 'Activity Log'})}
+            description={formatMessage({
+              id: 'An activity log tracks user actions and system events in chronological order, offering a detailed history of changes.',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ACTIVITY.LOG.TITLE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={formatMessage({id: 'Activity Log'})}
+          ></PageHeading>
+
+          <div className='settings-profile-container me-0 mt-6'>
+            <div className='row'>
+              <div className='px-0'>
                 <div className='d-md-flex justify-content-md-end gap-4'>
                   <div className='w-md-25'>
                     <select
@@ -184,14 +190,10 @@ export function ActivityLog() {
                     </select>
                   </div>
                 </div>
-                <div className='pt-6'>
-                  <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
-                    {formatMessage({id: 'Recent Activity'})}
-                  </h1>
-                </div>
-
                 {!recentActivities.length ? (
-                  <NoDataPage />
+                  <div className='pb-2'>
+                    <NoDataPage />
+                  </div>
                 ) : (
                   <div className='activity-log-container' ref={containerRef}>
                     {recentActivities.map((activity: Activity, index: number) => (
@@ -207,7 +209,7 @@ export function ActivityLog() {
               </div>
             </div>
           </div>
-        </>
+        </div>
       )}
     </>
   )
