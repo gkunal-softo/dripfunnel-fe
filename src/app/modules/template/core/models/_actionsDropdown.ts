@@ -4,4 +4,6 @@ export interface workflowAction {
   name: string
   type: string
   image: string
+  imageOnHover: string
+  imageOnSteps: string
 }

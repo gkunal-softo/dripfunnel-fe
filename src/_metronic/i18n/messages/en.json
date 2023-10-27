@@ -76,6 +76,9 @@
   "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL": "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL",
   "GLOBAL.TOOLTIP.LINKEDIN.EMAIL": "Please enter your linkedin email address.",
   "GLOBAL.TOOLTIP.LINKEDIN.PASSWORD": "Please enter your linkedin password.",
+  "GLOBAL.TOOLTIP.LEADS.TITLE": "GLOBAL.TOOLTIP.LEADS.TITLE",
+  "GLOBAL.TOOLTIP.ACTIVITY.CONTROL.TITLE": "GLOBAL.TOOLTIP.ACTIVITY.CONTROL.TITLE",
+  "GLOBAL.TOOLTIP.ACTIVITY.LOG.TITLE": "GLOBAL.TOOLTIP.ACTIVITY.LOG.TITLE",
   "GLOBAL.TOOLTIP.SETTINGS.TITLE": "GLOBAL.TOOLTIP.SETTINGS.TITLE",
   "Submit": "Submit",
   "Forgot Password": "Forgot Password",
@@ -802,4 +805,10 @@
   "GLOBAL.TOOLTIP.ADD_LEADS.NAME": "GLOBAL.TOOLTIP.ADD_LEADS.NAME",
   "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL": "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL",
   "Settings in a web app provide users with customizable options to tailor their experience and preferences.": "Settings in a web app provide users with customizable options to tailor their experience and preferences."
+  "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL": "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL",
+  "Leads represent the individuals with whom users connect and network.": "Leads represent the individuals with whom users connect and network.",
+  "Activity control is a fundamental aspect of ensuring data privacy and user security in a web app.": "Activity control is a fundamental aspect of ensuring data privacy and user security in a web app.",
+  "An activity log tracks user actions and system events in chronological order, offering a detailed history of changes.": "An activity log tracks user actions and system events in chronological order, offering a detailed history of changes.",
+  "End": "End",
+  "Add action": "Add action"
 }
