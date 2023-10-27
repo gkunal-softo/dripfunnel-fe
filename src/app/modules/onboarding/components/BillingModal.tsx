@@ -166,7 +166,7 @@ export const BillingModal = ({
   //This function is checking which plan has period and plantype in it
 
   const setPropeties = () => {
-    const selectedBenfits = featureList?.filter((features: any) => features?.title === clicked)
+    const selectedBenfits = featureList?.filter((features: any) => features?.price_id === clicked)
     if (selectedBenfits.length > 0) {
       setSelectedPlan(selectedBenfits)
       setSelected(selectedBenfits[0]?.title)

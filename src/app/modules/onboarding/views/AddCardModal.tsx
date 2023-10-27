@@ -9,7 +9,7 @@ import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 
-export const AddCardModal = ({modalShow, setModalShow}: any) => {
+export const AddCardModal = ({modalShow, setModalShow, billingStatus}: any) => {
   const stripe: any = useStripe()
   const elements: any = useElements()
   const sourceToken = useRef<any>(null)
@@ -47,11 +47,16 @@ export const AddCardModal = ({modalShow, setModalShow}: any) => {
         data: {data: client_secret, success, errors},
       } = await postProceedToPayment(id, priceId)
       if (success) {
-        const result = await stripe.confirmCardPayment(client_secret)
-        if (result.paymentIntent.status === 'succeeded') {
-          toast.success('Payment Added Successfully')
+        if (billingStatus !== 'canceled') {
+          toast.success(client_secret)
           setModalShow(false)
-          getBillingDetails()
+        } else {
+          const result = await stripe.confirmCardPayment(client_secret)
+          if (result.paymentIntent.status === 'succeeded') {
+            toast.success('Payment Added Successfully')
+            setModalShow(false)
+            getBillingDetails()
+          }
         }
       }
     } catch (err: any) {

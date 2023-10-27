@@ -190,7 +190,11 @@ export function Billing({
           </div>
         </div>
       )}
-      <AddCardModal modalShow={paymentModal} setModalShow={setPaymentModal} />
+      <AddCardModal
+        modalShow={paymentModal}
+        setModalShow={setPaymentModal}
+        billingStatus={billingData?.status}
+      />
     </>
   )
 }
