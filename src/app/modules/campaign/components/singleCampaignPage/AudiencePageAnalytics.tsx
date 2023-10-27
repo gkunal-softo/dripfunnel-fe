@@ -158,7 +158,7 @@ export const AudiencePageAnalytics = ({
               {leadList &&
                 leadList.map((lead: any) => {
                   return (
-                    <div key={lead.leadId} className='mb-4 Template-Card-Wrapper'>
+                    <div key={lead.leadId} className='mb-4 Template-Card-Wrapper position-relative'>
                       <div className='w-100 d-flex flex-column'>
                         <div className='d-flex flex-row justify-content-between m-8'>
                           <div className='d-flex flex-row'>
