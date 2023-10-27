@@ -222,7 +222,7 @@ export function Referral({
             <div className='row py-2 mt-4'>
               <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
                 <img
-                  src={toAbsoluteUrl('/media/icons/setting/hand_holding.svg')}
+                  src={toAbsoluteUrl('/media/icons/setting/handHoldingBlack.svg')}
                   alt=''
                   className='button-icon'
                 />
@@ -231,7 +231,7 @@ export function Referral({
               </div>
               <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4  m-2'>
                 <img
-                  src={toAbsoluteUrl('/media/icons/setting/people.svg')}
+                  src={toAbsoluteUrl('/media/icons/setting/peopleBlack.svg')}
                   alt=''
                   className='button-icon'
                 />
@@ -240,7 +240,7 @@ export function Referral({
               </div>
               <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
                 <img
-                  src={toAbsoluteUrl('/media/icons/setting/hand_holding.svg')}
+                  src={toAbsoluteUrl('/media/icons/setting/unsubscribedUsers.svg')}
                   alt=''
                   className='button-icon'
                 />
@@ -249,7 +249,7 @@ export function Referral({
               </div>
               <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
                 <img
-                  src={toAbsoluteUrl('/media/icons/setting/hand_holding.svg')}
+                  src={toAbsoluteUrl('/media/icons/setting/subscribedUsers.svg')}
                   alt=''
                   className='button-icon'
                 />

@@ -11,8 +11,8 @@
 }
 
 .create-campaign-btn {
-  border: 1px solid #ff8f55 !important;
-  color: #ff8f55 !important;
+  border: 1px solid var(--orange-color) !important;
+  color: var(--orange-color) !important;
 }
 
 .campaigns-table tbody tr td {
@@ -39,10 +39,6 @@
   padding-right: 12px;
   min-width: 270px;
   border-radius: 0 0 0 10px;
-}
-
-.campaigns-table thead .table-head-text {
-  color: #ff8f55;
 }
 
 .campaigns-table thead tr th:nth-child(2) {
