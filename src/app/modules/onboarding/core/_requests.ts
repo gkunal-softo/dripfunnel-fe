@@ -4,6 +4,7 @@ const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
 
 export const GET_FILE_URL = `${API_URL}/file`
 const GET_PLAN_URL = `${API_URL}/stripe/plans`
+const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 //getLocation
 
 //get all plans
@@ -22,6 +23,19 @@ export const connectLinkedin = (linkedInEmail: string, linkedInPassword: string)
     linkedInPassword,
   }
   return axios.put(LINKEDIN_CONNECT, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+//proceed to payment
+export const postProceedToPayment = (paymentToken: string, priceId?: string) => {
+  const payload = {
+    paymentToken,
+    priceId,
+  }
+  return axios.post(PROCEED_TO_PAYMENT, payload, {
     validateStatus() {
       return true
     },

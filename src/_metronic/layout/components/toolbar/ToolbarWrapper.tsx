@@ -50,6 +50,8 @@ const ToolbarWrapper = () => {
     selected,
     setBillingData,
     setShowBillingModal,
+    priceId,
+    setPriceId,
   } = useAuth()
   const [getApiLoading, setApiLoading] = useState(false)
   const [imgName, setImgName] = useState<string>()
@@ -203,6 +205,7 @@ const ToolbarWrapper = () => {
     const getBillingDetails = async () => {
       const result = await getBillingDetailsAPI()
       setBillingData(result?.billingDetails)
+      setPriceId(result?.billingDetails?.plan?.id)
     }
     getBillingDetails()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps

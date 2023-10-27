@@ -30,7 +30,6 @@ export const BillingModal = ({
   const [selectedCurrency, setSelectedCurrency] = useState('INR')
   const [currencyCode, setCurrencyCode] = useState('INR')
   const [active, setActive] = useState('Yearly')
-  const [clicked, setClickedId] = useState<string>('')
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
   const [plans, setPlans] = useState<any>([])
@@ -50,8 +49,11 @@ export const BillingModal = ({
     setSelected,
     selected,
     billingData,
-    paymentModal,
     setPaymentModal,
+    clicked,
+    setClickedId,
+    priceId,
+    setPriceId,
   } = useAuth()
 
   useEffect(() => {
@@ -340,6 +342,7 @@ export const BillingModal = ({
                             setClickedId(featureItem?.price_id)
                             setSelected(featureItem?.title)
                             setSelectedCard(featureItem?.id)
+                            setPriceId(featureItem?.price_id)
                           }}
                           className={`col-10 btn trial-btn text-center  ${
                             featureItem?.title === selected ? 'selected-plan' : ''

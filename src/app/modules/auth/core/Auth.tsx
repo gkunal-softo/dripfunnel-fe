@@ -50,6 +50,10 @@ type AuthContextProps = {
   setStepperIndex: Dispatch<SetStateAction<number | undefined | null>>
   paymentModal: boolean
   setPaymentModal: Dispatch<SetStateAction<boolean>>
+  clicked: string
+  setClickedId: Dispatch<SetStateAction<string>>
+  priceId: string
+  setPriceId: Dispatch<SetStateAction<string>>
 }
 
 const initAuthContextPropsState = {
@@ -89,6 +93,10 @@ const initAuthContextPropsState = {
   setStepperIndex: () => {},
   paymentModal: false,
   setPaymentModal: () => {},
+  clicked: '',
+  setClickedId: () => {},
+  priceId: '',
+  setPriceId: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -115,6 +123,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [selectedPlan, setSelectedPlan] = useState<any>([])
   const [stepperIndex, setStepperIndex] = useState<number | undefined | null>()
   const [paymentModal, setPaymentModal] = useState<boolean>(false)
+  const [clicked, setClickedId] = useState<string>('')
+  const [priceId, setPriceId] = useState<string>('')
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -176,6 +186,10 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setStepperIndex,
         paymentModal,
         setPaymentModal,
+        clicked,
+        setClickedId,
+        priceId,
+        setPriceId,
       }}
     >
       {children}
