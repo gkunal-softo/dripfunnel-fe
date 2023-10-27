@@ -107,8 +107,8 @@ export const AllCampaignList = () => {
 
   return (
     <>
-      <div className='bg-white p-5 bar mb-5'>
-        <div className='title d-md-flex justify-content-md-between ps-5'>
+      <div className='bg-white bar mb-5'>
+        <div className='title d-md-flex justify-content-md-between p-8'>
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
@@ -118,7 +118,7 @@ export const AllCampaignList = () => {
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Campaign'})}
           ></PageHeading>
-          <div className='mt-3 me-3 d-flex align-items-md-end flex-md-column'>
+          <div className='d-flex align-items-md-end flex-md-column'>
             <BasicButton
               buttonText={formatMessage({id: 'Create campaign'})}
               onClick={() => checkButton()}
@@ -128,7 +128,7 @@ export const AllCampaignList = () => {
               textColor='#fff'
               padding='12px 16px'
             />
-            <div className='d-flex align-items-center gap-3 px-3 rounded-1 h-40px font-size-12 rounded-start-0 mt-md-4'>
+            <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0'>
               <input
                 id='activeOnlyCheckbox'
                 className='form-check-input custom-checkbox'

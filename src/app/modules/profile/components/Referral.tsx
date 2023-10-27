@@ -285,7 +285,7 @@ export function Referral({
                           disabled={loading}
                           loading={loading}
                           buttonText={formatMessage({id: 'Save'})}
-                          height='36px'
+                          height='40px'
                           border='none'
                           color='#4776E6'
                           textColor='#FFFFFF'

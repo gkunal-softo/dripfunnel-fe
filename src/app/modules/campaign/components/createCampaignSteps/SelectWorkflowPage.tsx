@@ -112,7 +112,7 @@ export const SelectWorkflowPage = ({
 
   return (
     <>
-      <div className='gap-2 w-100'>
+      <div className='gap-2 w-100 p-8'>
         <PageHeading
           title={formatMessage({id: 'Select a template'})}
           description={formatMessage({
@@ -216,7 +216,7 @@ export const SelectWorkflowPage = ({
           <div className='d-flex flex-stack pt-10'>
             <div className='d-flex gap-6 justify-content-end w-100'>
               <BasicButton
-                height='44px'
+                height='40px'
                 border='1px solid var(--orange-color)'
                 color='#fff'
                 textColor='var(--orange-color)'
@@ -226,7 +226,7 @@ export const SelectWorkflowPage = ({
                 minWidth={56}
               />
               <BasicButton
-                height='44px'
+                height='40px'
                 border='1px solid var(--orange-color)'
                 color='#fff'
                 textColor='var(--orange-color)'
@@ -237,7 +237,7 @@ export const SelectWorkflowPage = ({
               />
 
               <BasicButton
-                height='44px'
+                height='40px'
                 border='none'
                 color='#e88b5b'
                 textColor='white'
