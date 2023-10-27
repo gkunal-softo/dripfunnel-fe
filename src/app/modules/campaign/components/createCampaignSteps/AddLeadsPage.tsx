@@ -158,11 +158,12 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                   buttonText={formatMessage({id: 'Add leads'})}
                   onClick={() => setOpenLeadsModal(true)}
                   height='40px'
-                  border='1px solid #ff8f55'
-                  color='#ff8f55'
+                  border='1px solid var(--orange-color)'
+                  color='var(--orange-color)'
                   textColor='white'
                   padding='12px 24px'
                   minWidth={100}
+                  hoverColor='var(--orange-hover-color)'
                 />
               </div>
             </div>
