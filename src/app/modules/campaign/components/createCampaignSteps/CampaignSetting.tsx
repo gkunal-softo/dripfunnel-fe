@@ -169,12 +169,12 @@ export const CampaignSettings = ({
                   </div>
                 </div>
               </div>
-              <div className='d-md-flex justify-content-end button-margin me-10 pb-10'>
+              <div className='d-md-flex justify-content-end button-margin pb-10'>
                 <div className='d-flex gap-6 justify-content-end w-100'>
                   <CustomButton
                     isSubmitting={formik.isSubmitting}
                     buttonText={formatMessage({id: 'Save'})}
-                    height={48}
+                    height={40}
                     isValid={formik.isValid}
                     isdisable={isCampaignDetails ? !formik.dirty : false}
                   />

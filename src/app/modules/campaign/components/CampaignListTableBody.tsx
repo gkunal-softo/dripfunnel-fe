@@ -131,7 +131,7 @@ export const CampaignListTableBody = ({
               </div>
               <div>
                 {' '}
-                <p className='table-body-dynamic-text text-black font-size-14 font-weight-600'>
+                <p className='table-body-dynamic-text text-black font-size-16 font-weight-600'>
                   {name}
                 </p>
                 <div className='col-md-10 h-6px progress w-150px'>
@@ -172,7 +172,7 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
                 {totalLeadsCount}
                 <span className='ps-2'>
                   {' '}
@@ -194,7 +194,7 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
                 {acceptanceRate}%{' '}
                 <span className='ps-2'>
                   {' '}
@@ -216,7 +216,7 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
                 {replyRate}%
                 <span className='ps-2'>
                   {' '}
@@ -238,7 +238,7 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
                 {getDateValue(createdAtDate?.toString())
                   ? getDateValue(createdAtDate?.toString())
                   : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
