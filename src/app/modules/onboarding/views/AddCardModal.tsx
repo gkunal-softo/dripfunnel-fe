@@ -33,31 +33,29 @@ export const AddCardModal = ({modalShow, setModalShow}: any) => {
       address_country: cardAddress.address.country,
       address_zip: cardAddress.address.postal_code,
     })
-    console.log(token)
-
-    setModalShow(false)
-
     if (error) {
-      return error.message
+      toast.error(error.message)
     } else {
       sourceToken.current = token.id
-      console.log('Token ID:', token.id) // Log the token ID
       proceedToPayment(token.id, priceId)
-      return null
     }
   }
 
   const proceedToPayment = async (id: string, priceId: string) => {
     try {
       const {
-        data: {data, success, errors},
+        data: {data: client_secret, success, errors},
       } = await postProceedToPayment(id, priceId)
       if (success) {
-        toast.success(data)
-        getBillingDetails()
+        const result = await stripe.confirmCardPayment(client_secret)
+        if (result.paymentIntent.status === 'succeeded') {
+          toast.success('Payment Added Successfully')
+          setModalShow(false)
+          getBillingDetails()
+        }
       }
-    } catch (err) {
-      console.log(err)
+    } catch (err: any) {
+      toast.error(err.message)
     }
   }
   const getBillingDetails = async () => {
