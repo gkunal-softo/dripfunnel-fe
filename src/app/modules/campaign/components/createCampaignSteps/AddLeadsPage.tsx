@@ -158,11 +158,12 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                   buttonText={formatMessage({id: 'Add leads'})}
                   onClick={() => setOpenLeadsModal(true)}
                   height='40px'
-                  border='1px solid #ff8f55'
-                  color='#ff8f55'
+                  border='1px solid var(--orange-color)'
+                  color='var(--orange-color)'
                   textColor='white'
                   padding='12px 24px'
                   minWidth={100}
+                  hoverColor='var(--orange-hover-color)'
                 />
               </div>
             </div>
@@ -179,15 +180,15 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                   minWidth={100}
                 />
                 <BasicButton
-                  buttonText={formatMessage({id: 'Save Changes'})}
+                  buttonText={formatMessage({id: 'Save'})}
                   onClick={submitStep}
                   height='40px'
-                  border='1px solid #ff8f55'
-                  color='#ff8f55'
+                  border='1px solid var(--orange-color)'
+                  color='var(--orange-color)'
                   textColor='white'
-                  padding='12px 24px'
                   disabled={leadlist.length <= 0}
-                  minWidth={100}
+                  minWidth={75}
+                  hoverColor='var(--orange-hover-color)'
                 />
               </div>
             </div>
