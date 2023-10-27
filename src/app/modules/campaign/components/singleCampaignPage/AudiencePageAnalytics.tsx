@@ -140,109 +140,111 @@ export const AudiencePageAnalytics = ({
         <Spinner />
       ) : (
         <>
-          <div className='w-100 bg-white p-5 d-flex justify-content-between'>
-            <h4>{formatMessage({id: 'Lists of Leads'})}</h4>
-            <BasicButton
-              buttonText={formatMessage({id: 'Add Leads'})}
-              height='40px'
-              onClick={() => setOpenLeadsModal(true)}
-              border='1px solid #ff8f55'
-              color='#ff8f55'
-              textColor='white'
-              padding='12px 24px'
-              minWidth={100}
-            />
-          </div>
-          <div>
-            {leadList &&
-              leadList.map((lead: any) => {
-                return (
-                  <div key={lead.leadId} className='mb-4 Template-Card-Wrapper mx-5'>
-                    <div className='w-100 d-flex flex-column'>
-                      <div className='d-flex flex-row justify-content-between m-8'>
-                        <div className='d-flex flex-row'>
-                          <img
-                            src={toAbsoluteUrl('/media/icons/duotune/general/user1.svg')}
-                            alt='No Image'
-                            height='55px'
-                            width='55px'
-                          />
-                          <div className='d-flex flex-center ms-3'>
-                            <span className='text-dark fw-bold fs-6'>{lead?.name}</span>
-                          </div>
-                        </div>
-                        <div className='my-3'>
-                          <div className='d-flex justify-content-md-start mb-0'>
+          <div className='px-8 pt-8'>
+            <div className='w-100 bg-white d-flex justify-content-between'>
+              <h4>{formatMessage({id: 'Lists of Leads'})}</h4>
+              <BasicButton
+                buttonText={formatMessage({id: 'Add Leads'})}
+                height='40px'
+                onClick={() => setOpenLeadsModal(true)}
+                border='1px solid var(--orange-color)'
+                color='var(--orange-color)'
+                textColor='white'
+                minWidth={100}
+                hoverColor='var(--orange-hover-color)'
+              />
+            </div>
+            <div className='py-4'>
+              {leadList &&
+                leadList.map((lead: any) => {
+                  return (
+                    <div key={lead.leadId} className='mb-4 Template-Card-Wrapper'>
+                      <div className='w-100 d-flex flex-column'>
+                        <div className='d-flex flex-row justify-content-between m-8'>
+                          <div className='d-flex flex-row'>
                             <img
-                              className='me-2'
-                              src={toAbsoluteUrl('/media/icons/investor/user_with_bg.svg')}
-                              height='16px'
-                              width='16px'
+                              src={toAbsoluteUrl('/media/icons/duotune/general/user1.svg')}
+                              alt='No Image'
+                              height='55px'
+                              width='55px'
                             />
-                            <span className='fw-bold font-size-14 font-weight-600'>
-                              {lead?.LeadsCount} Leads
-                            </span>
+                            <div className='d-flex flex-center ms-3'>
+                              <span className='text-dark fw-bold fs-6'>{lead?.name}</span>
+                            </div>
                           </div>
-                          <span className='font-size-12 font-weight-400 text-muted'>
-                            {formatMessage({id: 'All leads'})}
-                          </span>
-                        </div>
-                        <div className='my-3'>
-                          <div className='d-flex justify-content-md-start mb-0'>
-                            <img
-                              className='me-2'
-                              src={toAbsoluteUrl('/media/icons/investor/share_icon.svg')}
-                              height='20px'
-                              width='20px'
-                            />
-                            <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
-                              LinkedIn
-                            </span>
-                          </div>
-                          <span className='font-size-12 font-weight-400 text-muted'>
-                            {formatMessage({id: 'Added from'})}
-                          </span>
-                        </div>
-                        <div className='my-3'>
-                          <div className='d-flex justify-content-md-start mb-0'>
-                            <span className='fw-bold font-size-14 font-weight-600'>
-                              {dateConvert(lead?.createdAt)}
-                            </span>
-                          </div>
-                          <span className='font-size-12 font-weight-400 text-muted'>
-                            {formatMessage({id: 'Created'})}
-                          </span>
-                        </div>
-                        <div className='my-3'>
-                          <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead)}>
-                            <span onClick={() => handleClick(lead)}>
+                          <div className='my-3'>
+                            <div className='d-flex justify-content-md-start mb-0'>
                               <img
-                                className='ms-2 mt-4'
-                                src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
+                                className='me-2'
+                                src={toAbsoluteUrl('/media/icons/investor/user_with_bg.svg')}
+                                height='16px'
+                                width='16px'
                               />
+                              <span className='fw-bold font-size-14 font-weight-600'>
+                                {lead?.LeadsCount} Leads
+                              </span>
+                            </div>
+                            <span className='font-size-12 font-weight-400 text-muted'>
+                              {formatMessage({id: 'All leads'})}
                             </span>
-                            <CampaignDropdown
-                              key={lead.leadListId}
-                              isOpenCampaignOptions={openLeadsDeleteModal === lead.leadListId}
-                              campaignId={+campaignId!}
-                              leadListId={lead.leadListId}
-                              textMessage={formatMessage({
-                                id: 'Are you sure you want to delete this leadlist?',
-                              })}
-                              headingMessage={formatMessage({
-                                id: 'Delete Leadlist',
-                              })}
-                              getCampaignsList={getListOfList}
-                              leadListCount={leadListCount}
-                              setOpenLeadsDeleteModal={setOpenLeadsDeleteModal}
-                            />
-                          </OutsideClickHandler>
+                          </div>
+                          <div className='my-3'>
+                            <div className='d-flex justify-content-md-start mb-0'>
+                              <img
+                                className='me-2'
+                                src={toAbsoluteUrl('/media/icons/investor/share_icon.svg')}
+                                height='20px'
+                                width='20px'
+                              />
+                              <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
+                                LinkedIn
+                              </span>
+                            </div>
+                            <span className='font-size-12 font-weight-400 text-muted'>
+                              {formatMessage({id: 'Added from'})}
+                            </span>
+                          </div>
+                          <div className='my-3'>
+                            <div className='d-flex justify-content-md-start mb-0'>
+                              <span className='fw-bold font-size-14 font-weight-600'>
+                                {dateConvert(lead?.createdAt)}
+                              </span>
+                            </div>
+                            <span className='font-size-12 font-weight-400 text-muted'>
+                              {formatMessage({id: 'Created'})}
+                            </span>
+                          </div>
+                          <div className='my-3'>
+                            <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead)}>
+                              <span onClick={() => handleClick(lead)}>
+                                <img
+                                  className='ms-2 mt-4'
+                                  src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
+                                />
+                              </span>
+                              <CampaignDropdown
+                                key={lead.leadListId}
+                                isOpenCampaignOptions={openLeadsDeleteModal === lead.leadListId}
+                                campaignId={+campaignId!}
+                                leadListId={lead.leadListId}
+                                textMessage={formatMessage({
+                                  id: 'Are you sure you want to delete this leadlist?',
+                                })}
+                                headingMessage={formatMessage({
+                                  id: 'Delete Leadlist',
+                                })}
+                                getCampaignsList={getListOfList}
+                                leadListCount={leadListCount}
+                                setOpenLeadsDeleteModal={setOpenLeadsDeleteModal}
+                              />
+                            </OutsideClickHandler>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+            </div>
           </div>
 
           <AddLeadsModal
