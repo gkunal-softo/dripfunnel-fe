@@ -106,11 +106,11 @@ export const SelectTimePreferences = ({
               buttonText={formatMessage({id: 'Save'})}
               onClick={createWorkingHour}
               height='40px'
-              border='1px solid #ff8f55'
-              color='#ff8f55'
+              border='1px solid var(--orange-color)'
+              color='var(--orange-color)'
               textColor='white'
-              padding='12px 24px'
               minWidth={52}
+              hoverColor='var(--orange-hover-color)'
             />
           </div>
         </div>
