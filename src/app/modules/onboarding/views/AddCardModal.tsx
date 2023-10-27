@@ -4,12 +4,18 @@ import {Modal} from 'react-bootstrap'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
-import {postProceedToPayment} from '../core/_requests'
+import {cardDetails, postProceedToPayment} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 
-export const AddCardModal = ({modalShow, setModalShow}: any) => {
+export const AddCardModal = ({
+  modalShow,
+  setModalShow,
+  setExpiryDate,
+  setCardDigits,
+  getCardDetails,
+}: any) => {
   const stripe: any = useStripe()
   const elements: any = useElements()
   const sourceToken = useRef<any>(null)
@@ -19,8 +25,10 @@ export const AddCardModal = ({modalShow, setModalShow}: any) => {
   const {formatMessage} = useIntl()
   const {getBillingDetailsAPI} = useGetBillingData()
   const {priceId, setBillingData} = useAuth()
+  const [loading, setLoading] = useState<boolean>(false)
 
   const getStripeToken = async () => {
+    setLoading(true)
     if (!stripe && !elements) {
       return
     }
@@ -34,6 +42,7 @@ export const AddCardModal = ({modalShow, setModalShow}: any) => {
       address_zip: cardAddress.address.postal_code,
     })
     if (error) {
+      setLoading(false)
       toast.error(error.message)
     } else {
       sourceToken.current = token.id
@@ -49,15 +58,20 @@ export const AddCardModal = ({modalShow, setModalShow}: any) => {
       if (success) {
         const result = await stripe.confirmCardPayment(client_secret)
         if (result.paymentIntent.status === 'succeeded') {
+          getCardDetails()
           toast.success('Payment Added Successfully')
           setModalShow(false)
           getBillingDetails()
+          setLoading(false)
         }
       }
     } catch (err: any) {
       toast.error(err.message)
+    } finally {
+      setLoading(false)
     }
   }
+
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
@@ -116,6 +130,7 @@ export const AddCardModal = ({modalShow, setModalShow}: any) => {
             disabled={!isCardAddressFilled || !isCardFilled}
             onClick={getStripeToken}
             btnColor='btn_bg_color'
+            loading={loading}
           />
         </div>
       </Modal.Footer>

@@ -54,6 +54,7 @@ export const BillingModal = ({
     setClickedId,
     priceId,
     setPriceId,
+    showBillingModal,
   } = useAuth()
 
   useEffect(() => {
@@ -67,7 +68,7 @@ export const BillingModal = ({
         setActive('Yearly')
       }
     }
-  }, [billingData?.plan?.id])
+  }, [billingData?.plan?.id, showBillingModal])
 
   useEffect(() => {
     if (plans) {
@@ -166,7 +167,7 @@ export const BillingModal = ({
   //This function is checking which plan has period and plantype in it
 
   const setPropeties = () => {
-    const selectedBenfits = featureList?.filter((features: any) => features?.title === clicked)
+    const selectedBenfits = featureList?.filter((features: any) => features?.price_id === clicked)
     if (selectedBenfits.length > 0) {
       setSelectedPlan(selectedBenfits)
       setSelected(selectedBenfits[0]?.title)
