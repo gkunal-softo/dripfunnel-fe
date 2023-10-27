@@ -80,7 +80,7 @@ export const UpdateTimePreferences = ({
         <div className='d-md-flex button-margin justify-content-end'>
           <div className='d-flex gap-6 justify-content-end w-75'>
             <BasicButton
-              buttonText={formatMessage({id: 'Save Changes'})}
+              buttonText={formatMessage({id: 'Save'})}
               height='40px'
               border='1px solid var(--orange-color)'
               color='var(--orange-color)'
