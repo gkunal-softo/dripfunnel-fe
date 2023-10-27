@@ -25,7 +25,7 @@ export const AnalyticsTabSection = ({
     <>
       <Tabs
         activeTab={1}
-        className='font-size-13 px-8'
+        className='font-size-13'
         ulClassName='text-muted  dark-border setting-tabs'
         activityClassName='bg-primary'
         onClick={(event, tab) => setKey(tab)}
