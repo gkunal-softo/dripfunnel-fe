@@ -122,6 +122,7 @@ const TreeStructure = ({
                   dropdownOptionsList={dropdownOptionsList}
                   openAddActionBtn={openAddActionBtn}
                   openAddBtnBool={openAddBtnBool}
+                  setOpenAddBtnBool={setOpenAddBtnBool}
                 />
                 <div ref={setArrowElement} style={styles.arrow} />
               </div>
@@ -178,7 +179,7 @@ const TreeStructure = ({
             } value-item font-size-14 fw-bold px-2`}
           >
             <img
-              src={node?.workflowAction?.image}
+              src={node?.workflowAction?.imageOnSteps}
               height='16px'
               width='16px'
               alt='icon'
@@ -727,6 +728,8 @@ const TreeDiagram = ({
               dropdownOptionsList={dropdownOptionsList}
               openAddActionBtn={openAddActionBtn}
               openAddBtnBool={openAddBtnBool}
+              setOpenAddBtnBool={setOpenAddBtnBool}
+              setOpenFirstAddBtnBool={setOpenFirstAddBtnBool}
             />
             <div ref={setArrowElementFirst} style={styles.arrow} />
           </div>
