@@ -11,7 +11,7 @@ import {AddLeadsModal} from '../view/AddLeadsModal'
 import {CreateLeadList} from '../../core/_requests'
 import {CampaignDropdown} from '../CampaignDropdown'
 import OutsideClickHandler from 'react-outside-click-handler'
-
+import {dateConvert} from '../../core/models/_dateConvert'
 export const AudiencePageAnalytics = ({
   leadListCountValue,
 }: {
@@ -206,7 +206,7 @@ export const AudiencePageAnalytics = ({
                         <div className='my-3'>
                           <div className='d-flex justify-content-md-start mb-0'>
                             <span className='fw-bold font-size-14 font-weight-600'>
-                              10 oct 2023
+                              {dateConvert(lead?.createdAt)}
                             </span>
                           </div>
                           <span className='font-size-12 font-weight-400 text-muted'>
