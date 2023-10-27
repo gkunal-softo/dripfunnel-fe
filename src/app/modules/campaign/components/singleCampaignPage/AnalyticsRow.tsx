@@ -13,7 +13,7 @@ import {
 } from '../../core/_requests'
 import {useNavigate} from 'react-router-dom'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/core/_constants'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {DateTime} from 'luxon'
@@ -142,8 +142,8 @@ export const AnalyticsRow = ({
               id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGN.TITLE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Campaign'})}
+            breadcrumbs={campaignDetailsBreadCrumbs}
+            breadcrumbTitle={data?.name}
           ></PageHeading>
         </div>
 
