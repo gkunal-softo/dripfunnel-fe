@@ -76,6 +76,7 @@
   "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL": "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL",
   "GLOBAL.TOOLTIP.LINKEDIN.EMAIL": "Please enter your linkedin email address.",
   "GLOBAL.TOOLTIP.LINKEDIN.PASSWORD": "Please enter your linkedin password.",
+  "GLOBAL.TOOLTIP.SETTINGS.TITLE": "GLOBAL.TOOLTIP.SETTINGS.TITLE",
   "Submit": "Submit",
   "Forgot Password": "Forgot Password",
   "Continue": "Continue",
@@ -797,5 +798,6 @@
   "GLOBAL.TOOLTIP.CAMPAIGNS.TIME": "GLOBAL.TOOLTIP.CAMPAIGNS.TIME",
   "GLOBAL.TOOLTIP.CAMPAIGNS.SETTING": "GLOBAL.TOOLTIP.CAMPAIGNS.SETTING",
   "GLOBAL.TOOLTIP.ADD_LEADS.NAME": "GLOBAL.TOOLTIP.ADD_LEADS.NAME",
-  "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL": "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL"
+  "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL": "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL",
+  "Settings in a web app provide users with customizable options to tailor their experience and preferences.": "Settings in a web app provide users with customizable options to tailor their experience and preferences."
 }
