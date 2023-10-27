@@ -76,7 +76,6 @@
   "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL": "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL",
   "GLOBAL.TOOLTIP.LINKEDIN.EMAIL": "Please enter your linkedin email address.",
   "GLOBAL.TOOLTIP.LINKEDIN.PASSWORD": "Please enter your linkedin password.",
-  "GLOBAL.TOOLTIP.WORKFLOW.TITLE": "GLOBAL.TOOLTIP.WORKFLOW.TITLE",
   "Submit": "Submit",
   "Forgot Password": "Forgot Password",
   "Continue": "Continue",
@@ -791,5 +790,12 @@
   "Enter name for campaign": "Enter name for campaign",
   "Campaign name": "Campaign name",
   "Are you sure you want to delete this campaign?": "Are you sure you want to delete this campaign?",
-  "Delete Campaign": "Delete Campaign"
+  "Delete Campaign": "Delete Campaign",
+  "GLOBAL.TOOLTIP.CAMPAIGNS.TITLE": "GLOBAL.TOOLTIP.CAMPAIGNS.TITLE",
+  "GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS": "GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS",
+  "GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE": "GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE",
+  "GLOBAL.TOOLTIP.CAMPAIGNS.TIME": "GLOBAL.TOOLTIP.CAMPAIGNS.TIME",
+  "GLOBAL.TOOLTIP.CAMPAIGNS.SETTING": "GLOBAL.TOOLTIP.CAMPAIGNS.SETTING",
+  "GLOBAL.TOOLTIP.ADD_LEADS.NAME": "GLOBAL.TOOLTIP.ADD_LEADS.NAME",
+  "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL": "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL"
 }

@@ -89,7 +89,7 @@ export const SelectTimePreferences = ({
               color='white'
               textColor='#ff8f55'
               padding='12px 24px'
-              minWidth={100}
+              minWidth={52}
             />
 
             <BasicButton
@@ -99,7 +99,7 @@ export const SelectTimePreferences = ({
               color='white'
               textColor='#ff8f55'
               padding='12px 24px'
-              minWidth={100}
+              minWidth={52}
             />
 
             <BasicButton
@@ -110,7 +110,7 @@ export const SelectTimePreferences = ({
               color='#ff8f55'
               textColor='white'
               padding='12px 24px'
-              minWidth={100}
+              minWidth={52}
             />
           </div>
         </div>
