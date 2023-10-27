@@ -109,7 +109,7 @@ export const TimePreferences = ({
           <div className={`${!isCampaignDetails ? 'mt-md-8' : ''} w-100`}>
             <div className=' w-100'>
               <div className=' mb-6'>
-                <label className='col-lg-4 col-form-label required'>
+                <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
                   {formatMessage({id: 'TimeZone'})}
                 </label>
 
@@ -140,7 +140,7 @@ export const TimePreferences = ({
                 <div className='col-lg-8'>
                   <div className='row'>
                     <div className='col-lg-6 fv-row'>
-                      <label className='col-lg-4 col-form-label required'>
+                      <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
                         {formatMessage({id: 'Start Time'})}
                       </label>
                       <select
@@ -156,7 +156,7 @@ export const TimePreferences = ({
                     </div>
 
                     <div className='col-lg-6 fv-row'>
-                      <label className='col-lg-4 col-form-label required'>
+                      <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
                         {formatMessage({id: 'End Time'})}
                       </label>
                       <select
@@ -178,12 +178,12 @@ export const TimePreferences = ({
                   <div className='row'>
                     <div className='col-lg-6 fv-row d-flex gap-2'>
                       <input
-                        className='form-check-input col-form-label mt-2 form-check-input custom-checkbox'
+                        className='form-check-input col-form-label mt-2 form-check-input custom-checkbox cursor-pointer'
                         type='checkbox'
                         onChange={(e) => setIsWeekendsInclude(e.target.checked)}
                         checked={isWeekendsInclude}
                       />
-                      <label className='col-form-label required pt-3'>
+                      <label className='col-form-label required pt-3 font-size-14 font-weight-400equired'>
                         {formatMessage({id: 'Weekends'})}
                       </label>
                     </div>

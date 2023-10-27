@@ -174,7 +174,7 @@ export const CampaignSettings = ({
                   <CustomButton
                     isSubmitting={formik.isSubmitting}
                     buttonText={formatMessage({id: 'Save'})}
-                    height={48}
+                    height={40}
                     isValid={formik.isValid}
                     isdisable={isCampaignDetails ? !formik.dirty : false}
                   />

@@ -141,7 +141,7 @@ export const AnalyticsRow = ({
             description={formatMessage({
               id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
             })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGN.TITLE'})}
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Campaign'})}
           ></PageHeading>
@@ -296,7 +296,7 @@ export const AnalyticsRow = ({
                     </div>
                     <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
                   </td>
-                  <td className=''>
+                  <td className='pt-3'>
                     <div className='d-flex flex-column'>
                       <div
                         className={`toggle-button ${
@@ -307,7 +307,7 @@ export const AnalyticsRow = ({
                         <div className='slider'></div>
                       </div>
                       <div className='mt-4'>
-                        <p className='me-5 mt-n2 table-body-fix-text active-text font-size-12 font-weight-400'>
+                        <p className='me-5 mt-n2 table-body-fix-text active-text'>
                           {data?.status === campaignStatus.ACTIVE
                             ? 'Active'
                             : data?.status === campaignStatus.INACTIVE
@@ -325,7 +325,7 @@ export const AnalyticsRow = ({
                       }}
                     >
                       <img
-                        className=''
+                        className='cursor-pointer'
                         src={toAbsoluteUrl('/media/campaign/trash.svg')}
                         height='32px '
                         width='32px'

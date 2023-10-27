@@ -77,16 +77,17 @@ export const UpdateTimePreferences = ({
           setIsWeekendsInclude={setIsWeekendsInclude}
           isCampaignDetails={true}
         />
-        <div className='d-md-flex button-margin me-10'>
+        <div className='d-md-flex button-margin justify-content-end'>
           <div className='d-flex gap-6 justify-content-end w-75'>
             <BasicButton
               buttonText={formatMessage({id: 'Save Changes'})}
               height='40px'
-              border='1px solid #ff8f55'
-              color='#ff8f55'
+              border='1px solid var(--orange-color)'
+              color='var(--orange-color)'
               textColor='white'
-              padding='12px 24px'
               onClick={updateWorkingHour}
+              hoverColor='var(--orange-hover-color)'
+              minWidth={75}
             />
           </div>
         </div>
