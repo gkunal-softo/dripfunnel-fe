@@ -118,7 +118,9 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                   <div>
                     <span className='font-size-20 font-weight-600 mt-2'>Test campaign</span>
                     <span className='ms-1'>
-                      <ToolTipUI tooltipText={'Test campaign'} />
+                      <ToolTipUI
+                        tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
+                      />
                     </span>
                   </div>
                   <span className='font-size-14 font-weight-400'>

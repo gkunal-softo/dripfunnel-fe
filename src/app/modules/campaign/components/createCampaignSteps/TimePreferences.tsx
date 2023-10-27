@@ -99,7 +99,7 @@ export const TimePreferences = ({
               description={formatMessage({
                 id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
               })}
-              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TIME'})}
               breadcrumbs={profileBreadCrumbs}
               breadcrumbTitle={
                 formatMessage({id: 'Campaign'}) + ' - Test campaign - Time preference setting'

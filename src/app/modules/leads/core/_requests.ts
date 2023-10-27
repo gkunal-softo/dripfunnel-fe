@@ -6,7 +6,7 @@ export const GET_LEADS_URL = `${API_URL}/leads`
 export const DELETE_LEAD_URL = `${API_URL}/lead`
 export const EXPORT_LEAD_URL = `${API_URL}/leads/export`
 export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
-export const GET_LEAD_LIST_URL = `${API_URL}/leadList`
+export const GET_LEAD_LIST_URL = `${API_URL}/lead-list`
 
 export const getAllCampaigns = () => {
   return axios.get(`${GET_CAMPAIGNS_URL}`, {
