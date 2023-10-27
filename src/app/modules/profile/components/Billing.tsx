@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useRef, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useAuth} from '../../auth'
@@ -10,6 +10,7 @@ import {useSearchParams} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {cancelSubscription} from '../core/_requests'
 import useGetBillingData from '../../../hooks/useGetBillingData'
+import {cardDetails} from '../../onboarding/core/_requests'
 
 export function Billing({
   key,
@@ -23,18 +24,15 @@ export function Billing({
   onAccessBillingPortal: any
 }) {
   const {formatMessage} = useIntl()
-  const [accessLoading, setAccessLoading] = useState(false)
-  const {
-    setShowBillingModal,
-    setBillingPortalUrl,
-    setShowBillingAccessModal,
-    paymentModal,
-    setPaymentModal,
-  } = useAuth()
+  const [loading, setLoading] = useState<boolean>(false)
+  const [cardDigits, setCardDigits] = useState<string>('')
+  const [expiryDate, setExpiryDate] = useState<string>('')
+  const {setShowBillingModal, paymentModal, setPaymentModal} = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
   const {setBillingData} = useAuth()
 
   async function onCancelSubscription() {
+    setLoading(true)
     try {
       const {
         data: {success, data},
@@ -46,6 +44,8 @@ export function Billing({
     } catch (error) {
       toast.error(error as string)
       console.log(error)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -57,6 +57,26 @@ export function Billing({
       console.log(error)
     }
   }
+
+  const getCardDetails = async () => {
+    try {
+      const {
+        data: {data, success},
+      } = await cardDetails()
+      if (success) {
+        setCardDigits(data?.card?.last4)
+        setExpiryDate(data?.card?.exp_month + '/' + data?.card?.exp_year)
+      }
+    } catch (err: any) {
+      toast.error(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    getCardDetails()
+  }, [])
 
   return (
     <>
@@ -113,36 +133,40 @@ export function Billing({
                   </p>
                 </div>
               </div>
-              <div className='col-md-5 d-flex flex-column align-items-center justify-content-center '>
-                <div className=' row bg-gray-100 mx-0 gap-3 padding-16px h-100 mb-5'>
-                  <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
-                    <p className='col-6 mb-0 text-gray-700 font-size-13'>
-                      {formatMessage({id: 'Card Number'})}
-                    </p>
-                    <p className='col-6 mb-0 font-size-13'>
-                      <span className='me-3'>1234</span>
-                      <span className='me-3'>5678</span>91234
-                    </p>
+              {billingData?.status !== 'canceled' ? (
+                <div className='col-md-5 d-flex flex-column align-items-center justify-content-center'>
+                  <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-100 mb-5'>
+                    <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
+                      <p className='col-6 mb-0 text-gray-700 font-size-13'>
+                        {formatMessage({id: 'Card Number'})}
+                      </p>
+                      <p className='col-6 mb-0 font-size-13'>
+                        <span className='me-3'>....</span>
+                        <span className='me-3'>....</span>
+                        <span className='me-3'>....</span>
+                        <span className='me-3'>{cardDigits}</span>
+                      </p>
+                    </div>
+                    <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
+                      <p className='col-6 mb-0 text-gray-700 font-size-13'>
+                        {formatMessage({id: 'Expiry Date'})}
+                      </p>
+                      <p className='col-6 mb-0 font-size-13'>{expiryDate}</p>
+                    </div>
                   </div>
-                  <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
-                    <p className='col-6 mb-0  text-gray-700 font-size-13'>
-                      {formatMessage({id: 'Expiry Date'})}
-                    </p>
-                    <p className='col-6 mb-0 font-size-13'>12/24</p>
+                  <div className='mt-5'>
+                    <BasicButton
+                      buttonText={formatMessage({id: 'Change Payment Method'})}
+                      height='44px'
+                      color='#4776E6'
+                      textColor='white'
+                      padding='12px 24px'
+                      onClick={() => setPaymentModal(true)}
+                      btnColor='btn_bg_color'
+                    />
                   </div>
                 </div>
-                <div className='mt-5'>
-                  <BasicButton
-                    buttonText={formatMessage({id: 'Change Payment Method'})}
-                    height='44px'
-                    color='#4776E6'
-                    textColor='white'
-                    padding='12px 24px'
-                    onClick={() => {}}
-                    btnColor='btn_bg_color'
-                  />
-                </div>
-              </div>
+              ) : null}
             </div>
 
             <h6 className='my-4 font-size-13'>
@@ -175,6 +199,7 @@ export function Billing({
                 disabled={billingData?.status === 'canceled'}
                 onClick={onCancelSubscription}
                 btnColor='btn_bg_color'
+                loading={loading}
               />
               <BasicButton
                 buttonText={formatMessage({id: 'Proceed to Payment'})}
@@ -182,7 +207,7 @@ export function Billing({
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
-                disabled={billingData?.status === 'canceled'}
+                disabled={billingData?.status === 'canceled' || billingData?.status === 'active'}
                 onClick={() => setPaymentModal(true)}
                 btnColor='btn_bg_color'
               />
@@ -193,6 +218,9 @@ export function Billing({
       <AddCardModal
         modalShow={paymentModal}
         setModalShow={setPaymentModal}
+        setCardDigits={setCardDigits}
+        setExpiryDate={setExpiryDate}
+        getCardDetails={getCardDetails}
         billingStatus={billingData?.status}
       />
     </>

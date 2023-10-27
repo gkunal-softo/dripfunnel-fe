@@ -54,6 +54,7 @@ export const BillingModal = ({
     setClickedId,
     priceId,
     setPriceId,
+    showBillingModal,
   } = useAuth()
 
   useEffect(() => {
@@ -67,7 +68,7 @@ export const BillingModal = ({
         setActive('Yearly')
       }
     }
-  }, [billingData?.plan?.id])
+  }, [billingData?.plan?.id, showBillingModal])
 
   useEffect(() => {
     if (plans) {
