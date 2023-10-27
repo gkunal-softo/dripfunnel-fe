@@ -9,7 +9,7 @@ import {useNavigate} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
-import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../profile/core/_constants'
+import {profileBreadCrumbs} from '../../profile/core/_constants'
 import {LinkedInModal} from './view/LinkedInModal'
 
 export const AllCampaignList = () => {
