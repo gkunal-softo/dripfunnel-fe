@@ -31,6 +31,7 @@ import {toast} from 'react-toastify'
 import {CountryModel} from '../../../../app/modules/profile/core/_models'
 import useGetBillingData from '../../../../app/hooks/useGetBillingData'
 import {Team} from '../../../../app/modules/profile/components/Team'
+import {PageHeading} from '../../../../app/modules/template/components/PageHeading'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -271,7 +272,17 @@ const ToolbarWrapper = () => {
           {isPageTitleVisible && <PageTitleWrapper />}
           <Toolbar />
         </div>
-
+        <div className='card p-8 w-100'>
+          <PageHeading
+            title={formatMessage({id: 'Settings'})}
+            description={formatMessage({
+              id: 'Settings in a web app provide users with customizable options to tailor their experience and preferences.',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.SETTINGS.TITLE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={formatMessage({id: 'Settings'})}
+          ></PageHeading>
+        </div>
         {location.pathname.includes('settings') && (
           <Tabs
             activeTab={1}
@@ -281,12 +292,6 @@ const ToolbarWrapper = () => {
             onClick={(event, tab) => setKey(tab)}
           >
             <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-              <PageTitle
-                breadcrumbs={profileBreadCrumbs}
-                description={formatMessage({id: 'Settings'})}
-              >
-                {formatMessage({id: 'Settings'})}
-              </PageTitle>
               <div className='mt-4 '>
                 <User
                   key={key}

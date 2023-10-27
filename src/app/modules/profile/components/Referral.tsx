@@ -53,8 +53,8 @@ export function Referral({
 
   return (
     <>
-      <div className='card card-custom row'>
-        <div className='card-body'>
+      <div className='card p-8'>
+        <div className='card-body p-0'>
           <div className='d-flex justify-content-between'>
             <div>
               <h4 className='card-label'>
@@ -123,7 +123,7 @@ export function Referral({
                 </div>
               </div>
 
-              <div className='align-self-center col-lg-2 col-md-2 col-xl-2 col-12 d-flex flex-column px-4'>
+              <div className='align-self-center col-lg-2 col-md-2 col-xl-2 col-12 d-flex flex-column'>
                 <div>
                   <label className=''>
                     {formatMessage({id: 'Share'})}{' '}
