@@ -57,6 +57,8 @@ const ToolbarWrapper = () => {
   const [paypalId, setPaypalId] = useState<string>()
   const [totalEarning, setTotalEarning] = useState<string>()
   const [totalReferred, setTotalReferred] = useState<string>()
+  const [totalPaidUsers, setTotalPaidUsers] = useState<string>()
+  const [totalTrialUsers, setTotalTrialUsers] = useState<string>()
   const [userList, setUserList] = useState<any[]>([])
   const [pendingUsersList, setPendingUsersList] = useState<any[]>([])
   const [linkedinEmail, setLinkedinEmail] = useState<string>('')
@@ -181,8 +183,10 @@ const ToolbarWrapper = () => {
         data: {success, data, errors},
       } = await getTotalReferralEarning()
       if (success) {
-        setTotalEarning(data.earnings)
+        setTotalEarning(data.totalEarnings)
         setTotalReferred(data.totalReferred)
+        setTotalPaidUsers(data.user_trail_referred)
+        setTotalTrialUsers(data.user_subscribed_referred)
       } else {
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -339,6 +343,8 @@ const ToolbarWrapper = () => {
                   totalEarning={totalEarning}
                   totalReferred={totalReferred}
                   setPaypalId={setPaypalId}
+                  totalPaidUsers={totalPaidUsers}
+                  totalTrialUsers={totalTrialUsers}
                 />
               </div>
             </Tab>
