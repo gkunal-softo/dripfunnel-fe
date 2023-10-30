@@ -6,11 +6,13 @@ import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns, checkLinkedIn} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {LinkedInModal} from './view/LinkedInModal'
 import {campaignObject, newCampaignObject} from '../core/_models'
+import {useAuth} from '../../auth'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
-import {LinkedInModal} from './view/LinkedInModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -21,6 +23,7 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+  const {selected} = useAuth()
   const [checkedValue, setcheckedValue] = useState(false)
 
   const getCampaignsList = async (status?: string) => {

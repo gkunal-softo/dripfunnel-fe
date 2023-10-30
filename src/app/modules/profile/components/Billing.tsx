@@ -1,8 +1,16 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useAuth} from '../../auth'
+import {CardElement, useStripe, useElements} from '@stripe/react-stripe-js'
+import {AddCardModal} from '../../onboarding/views/AddCardModal'
+import {useNavigate} from 'react-router'
+import {useSearchParams} from 'react-router-dom'
+import {toast} from 'react-toastify'
+import {cancelSubscription} from '../core/_requests'
+import useGetBillingData from '../../../hooks/useGetBillingData'
+import {cardDetails} from '../../onboarding/core/_requests'
 
 export function Billing({
   key,
@@ -16,21 +24,59 @@ export function Billing({
   onAccessBillingPortal: any
 }) {
   const {formatMessage} = useIntl()
-  const [accessLoading, setAccessLoading] = useState(false)
-  const {setShowBillingModal, setBillingPortalUrl, setShowBillingAccessModal} = useAuth()
+  const [loading, setLoading] = useState<boolean>(false)
+  const [cardDigits, setCardDigits] = useState<string>('')
+  const [expiryDate, setExpiryDate] = useState<string>('')
+  const {setShowBillingModal, paymentModal, setPaymentModal} = useAuth()
+  const {getBillingDetailsAPI} = useGetBillingData()
+  const {setBillingData} = useAuth()
 
-  const onSubmitAccess = async () => {
+  async function onCancelSubscription() {
+    setLoading(true)
     try {
-      setAccessLoading(true)
-      const urlData = await onAccessBillingPortal()
-      setBillingPortalUrl(urlData)
-      setShowBillingAccessModal(true)
-      setAccessLoading(false)
-    } catch (err) {
-      setAccessLoading(false)
-      console.log(err)
+      const {
+        data: {success, data},
+      } = await cancelSubscription()
+      if (success) {
+        toast.success(data)
+        getBillingDetails()
+      }
+    } catch (error) {
+      toast.error(error as string)
+      console.log(error)
+    } finally {
+      setLoading(false)
     }
   }
+
+  const getBillingDetails = async () => {
+    try {
+      const result = await getBillingDetailsAPI()
+      setBillingData(result?.billingDetails)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  const getCardDetails = async () => {
+    try {
+      const {
+        data: {data, success},
+      } = await cardDetails()
+      if (success) {
+        setCardDigits(data?.card?.last4)
+        setExpiryDate(data?.card?.exp_month + '/' + data?.card?.exp_year)
+      }
+    } catch (err: any) {
+      toast.error(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    getCardDetails()
+  }, [])
 
   return (
     <>
@@ -38,53 +84,89 @@ export function Billing({
         <div className='card card-custom mx-1 rounded-1 mt-0 row'>
           <div className='card-body'>
             <h4 className='card-label fs-5'>{formatMessage({id: 'Billing'})}</h4>
-            <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px'>
-              <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                  {formatMessage({id: 'Current Plan'})}
-                </p>
-                <p className='col-6 mb-0 font-size-13'>
-                  {selected}
-                  <div className='mx-2 badge badge-pill badge-success'>
-                    {billingData?.status?.replace('_', ' ')}
-                  </div>
-                </p>
-              </div>
-              <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                  {formatMessage({id: 'Amount'})}
-                </p>
-                <p className='col-6 mb-0 font-size-13'>
-                  {billingData?.currency_code === 'INR' ? ' ₹' : ' $'}
-                  {billingData?.subscription_items[0].amount > 0
-                    ? (billingData?.subscription_items[0].amount / 100)?.toFixed(2)
-                    : billingData?.subscription_items[0].amount?.toFixed(2)}
-                </p>
-              </div>
-              <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                  {' '}
-                  {formatMessage({id: 'Next Billing Amount'})}
-                </p>
-                <p className='col-6 mb-0  font-size-13'>
-                  {billingData?.currency_code === 'INR' ? ' ₹' : ' $'}
-                  {billingData?.subscription_items[0].amount > 0
-                    ? (billingData?.subscription_items[0].amount / 100)?.toFixed(2)
-                    : billingData?.subscription_items[0].amount?.toFixed(2)}
-                </p>
-              </div>
-              <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                  {' '}
-                  {formatMessage({id: 'Next Billing Date'})}
-                </p>
+            <div className='d-flex flex-row justify-content-between'>
+              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px'>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {formatMessage({id: 'Current Plan'})}
+                  </p>
+                  <p className='col-6 mb-0 font-size-13'>
+                    {billingData?.productName}
+                    <div className='mx-2 badge badge-pill badge-success'>
+                      {billingData?.status?.replace('_', ' ')}
+                    </div>
+                  </p>
+                </div>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {formatMessage({id: 'Amount'})}
+                  </p>
+                  <p className='col-6 mb-0 font-size-13'>
+                    {billingData?.currency === 'inr' ? ' ₹' : ' $'}
+                    {billingData?.plan?.amount_decimal > 0
+                      ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
+                      : billingData?.plan?.amount_decimal?.toFixed(2)}
+                  </p>
+                </div>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {' '}
+                    {formatMessage({id: 'Next Billing Amount'})}
+                  </p>
+                  <p className='col-6 mb-0 font-size-13'>
+                    {billingData?.currency === 'inr' ? ' ₹' : ' $'}
+                    {billingData?.plan?.amount_decimal > 0
+                      ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
+                      : billingData?.plan?.amount_decimal?.toFixed(2)}
+                  </p>
+                </div>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {' '}
+                    {formatMessage({id: 'Next Billing Date'})}
+                  </p>
 
-                <p className='col-6 mb-0 font-size-13'>
-                  {isNaN(billingData?.next_billing_at)
-                    ? '-'
-                    : new Date(billingData?.next_billing_at * 1000).toDateString()}
-                </p>
+                  <p className='col-6 mb-0 font-size-13'>
+                    {isNaN(billingData?.current_period_start)
+                      ? '-'
+                      : new Date(billingData?.current_period_start * 1000).toDateString()}
+                  </p>
+                </div>
               </div>
+              {billingData?.status !== 'canceled' ? (
+                <div className='col-md-5 d-flex flex-column align-items-center justify-content-center'>
+                  <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-100 mb-5'>
+                    <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
+                      <p className='col-6 mb-0 text-gray-700 font-size-13'>
+                        {formatMessage({id: 'Card Number'})}
+                      </p>
+                      <p className='col-6 mb-0 font-size-13'>
+                        <span className='me-3'>....</span>
+                        <span className='me-3'>....</span>
+                        <span className='me-3'>....</span>
+                        <span className='me-3'>{cardDigits}</span>
+                      </p>
+                    </div>
+                    <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
+                      <p className='col-6 mb-0 text-gray-700 font-size-13'>
+                        {formatMessage({id: 'Expiry Date'})}
+                      </p>
+                      <p className='col-6 mb-0 font-size-13'>{expiryDate}</p>
+                    </div>
+                  </div>
+                  <div className='mt-5'>
+                    <BasicButton
+                      buttonText={formatMessage({id: 'Change Payment Method'})}
+                      height='44px'
+                      color='#4776E6'
+                      textColor='white'
+                      padding='12px 24px'
+                      onClick={() => setPaymentModal(true)}
+                      btnColor='btn_bg_color'
+                    />
+                  </div>
+                </div>
+              ) : null}
             </div>
 
             <h6 className='my-4 font-size-13'>
@@ -94,8 +176,12 @@ export function Billing({
             </h6>
             <div className='d-flex mt-5 gap-3 flex-wrap'>
               <BasicButton
-                buttonText={formatMessage({id: 'Update Subscription'})}
-                height='40px'
+                buttonText={
+                  billingData?.status === 'canceled'
+                    ? formatMessage({id: 'Activate Subscription'})
+                    : formatMessage({id: 'Update Subscription'})
+                }
+                height='44px'
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
@@ -105,22 +191,38 @@ export function Billing({
                 btnColor='btn_bg_color'
               />
               <BasicButton
-                buttonText={formatMessage({id: 'Access billing portal'})}
-                height='40px'
+                buttonText={formatMessage({id: 'Cancel Subscription'})}
+                height='44px'
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
-                onClick={() => {
-                  onSubmitAccess()
-                }}
-                loading={accessLoading}
-                disabled={accessLoading}
+                disabled={billingData?.status === 'canceled'}
+                onClick={onCancelSubscription}
+                btnColor='btn_bg_color'
+                loading={loading}
+              />
+              <BasicButton
+                buttonText={formatMessage({id: 'Proceed to Payment'})}
+                height='44px'
+                color='#4776E6'
+                textColor='white'
+                padding='12px 24px'
+                disabled={billingData?.status === 'canceled' || billingData?.status === 'active'}
+                onClick={() => setPaymentModal(true)}
                 btnColor='btn_bg_color'
               />
             </div>
           </div>
         </div>
       )}
+      <AddCardModal
+        modalShow={paymentModal}
+        setModalShow={setPaymentModal}
+        setCardDigits={setCardDigits}
+        setExpiryDate={setExpiryDate}
+        getCardDetails={getCardDetails}
+        billingStatus={billingData?.status}
+      />
     </>
   )
 }

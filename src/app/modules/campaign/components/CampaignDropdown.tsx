@@ -101,7 +101,7 @@ export const CampaignDropdown = ({
     <>
       {isOpenCampaignOptions ? (
         <div
-          className={`menu menu-sub menu-sub-dropdown data-room-option-dropdown show  ${
+          className={`menu menu-sub menu-sub-dropdown data-room-option-dropdown show top-1 ${
             leadListId ? 'leadList-dropdown' : 'campaign-dropdown'
           }`}
           key={key}

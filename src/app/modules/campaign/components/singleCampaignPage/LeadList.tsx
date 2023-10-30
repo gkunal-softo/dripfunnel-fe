@@ -1,0 +1,125 @@
+import {useIntl} from 'react-intl'
+import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import OutsideClickHandler from 'react-outside-click-handler'
+import {CampaignDropdown} from '../CampaignDropdown'
+import {dateConvert} from '../../core/models/_dateConvert'
+import {useState} from 'react'
+import {leadListObject} from '../../core/_models'
+
+export const LeadList = ({
+  lead,
+  campaignId,
+  getListOfList,
+  leadListCount,
+}: {
+  lead: leadListObject
+  campaignId: string | undefined
+  getListOfList: () => Promise<void>
+  leadListCount: number | undefined
+}) => {
+  const [openLeadsDeleteModal, setOpenLeadsDeleteModal] = useState<number | null>(null)
+  const {formatMessage} = useIntl()
+
+  const handleClick = (leadListId: number) => {
+    if (openLeadsDeleteModal === null) {
+      setOpenLeadsDeleteModal(leadListId)
+    } else {
+      setOpenLeadsDeleteModal(null)
+    }
+  }
+
+  const handleOutsideClick = (leadListId: number) => {
+    if (openLeadsDeleteModal === leadListId) {
+      setOpenLeadsDeleteModal(null)
+    }
+  }
+
+  return (
+    <>
+      <div key={lead.leadListId} className='mb-4 Template-Card-Wrapper'>
+        <div className='w-100 d-flex flex-column'>
+          <div className='d-flex flex-row justify-content-between m-8'>
+            <div className='d-flex flex-row'>
+              <img
+                src={toAbsoluteUrl('/media/icons/duotune/general/user1.svg')}
+                alt='No Image'
+                height='55px'
+                width='55px'
+              />
+              <div className='d-flex flex-center ms-3'>
+                <span className='text-dark fw-bold fs-6'>{lead?.name}</span>
+              </div>
+            </div>
+            <div className='my-3'>
+              <div className='d-flex justify-content-md-start mb-0'>
+                <img
+                  className='me-2'
+                  src={toAbsoluteUrl('/media/icons/investor/user_with_bg.svg')}
+                  height='16px'
+                  width='16px'
+                />
+                <span className='fw-bold font-size-14 font-weight-600'>
+                  {lead?.leadsCount} {formatMessage({id: 'Leads'})}
+                </span>
+              </div>
+              <span className='font-size-12 font-weight-400 text-muted'>
+                {formatMessage({id: 'All leads'})}
+              </span>
+            </div>
+            <div className='my-3'>
+              <div className='d-flex justify-content-md-start mb-0'>
+                <img
+                  className='me-2'
+                  src={toAbsoluteUrl('/media/icons/investor/share_icon.svg')}
+                  height='20px'
+                  width='20px'
+                />
+                <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
+                  {formatMessage({id: 'LinkedIn'})}
+                </span>
+              </div>
+              <span className='font-size-12 font-weight-400 text-muted'>
+                {formatMessage({id: 'Added from'})}
+              </span>
+            </div>
+            <div className='my-3'>
+              <div className='d-flex justify-content-md-start mb-0'>
+                <span className='fw-bold font-size-14 font-weight-600'>
+                  {dateConvert(lead?.createdAt)}
+                </span>
+              </div>
+              <span className='font-size-12 font-weight-400 text-muted'>
+                {formatMessage({id: 'Created'})}
+              </span>
+            </div>
+            <div className='my-3'>
+              <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead.leadListId)}>
+                <span onClick={() => handleClick(lead.leadListId)}>
+                  <img
+                    className='ms-2 mt-4'
+                    src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
+                  />
+                </span>
+                <CampaignDropdown
+                  key={lead.leadListId}
+                  isOpenCampaignOptions={openLeadsDeleteModal === lead.leadListId}
+                  campaignId={+campaignId!}
+                  leadListId={lead.leadListId}
+                  textMessage={formatMessage({
+                    id: 'Are you sure you want to delete this leadlist?',
+                  })}
+                  headingMessage={formatMessage({
+                    id: 'Delete Leadlist',
+                  })}
+                  getCampaignsList={getListOfList}
+                  leadListCount={leadListCount}
+                  setOpenLeadsDeleteModal={setOpenLeadsDeleteModal}
+                />
+              </OutsideClickHandler>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
