@@ -33,6 +33,7 @@ export const OnboardingPage = () => {
   }
   const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
+      setLoading(true)
       const {
         data: {success, errors},
       } = await updateBillingAccess(selected, price_id)
@@ -199,6 +200,7 @@ export const OnboardingPage = () => {
                         textColor='#fff'
                         padding='12px 10px'
                         disabled={false}
+                        loading={loading}
                       />
                     </div>
                   </div>
