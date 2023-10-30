@@ -14,9 +14,7 @@ import useGetBillingData from './hooks/useGetBillingData'
 import {Elements} from '@stripe/react-stripe-js'
 import {loadStripe} from '@stripe/stripe-js'
 
-const stripePromise = loadStripe(
-  'pk_test_51N3wHTSHrVcy9GyqYkoQupFosE55SNOz1jiRm7wiw40n9NIeDr0VJAuXd5qC2CHwMeLvHE7p4F1uHCZzzWBTaWWX002dSgelTF'
-)
+const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_KEY!)
 
 const App = () => {
   const {

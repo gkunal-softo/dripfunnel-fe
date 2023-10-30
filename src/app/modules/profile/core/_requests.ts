@@ -284,7 +284,6 @@ export const getBillingAccess = () => {
 
 export const getTransactionData = () => {
   return axios.get(`${TRANSACTION_URL}`, {
-    timeout: 10000,
     validateStatus() {
       return true
     },
