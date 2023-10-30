@@ -89,7 +89,7 @@ export const OnboardingPage = () => {
   const continueConnect = async () => {
     try {
       setLoading(true)
-      await onUpgradePlan(selectedPlan[0]?.id, selectedPlan[0]?.price_id)
+      await onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id)
     } catch (err) {
       console.log(err)
     }
