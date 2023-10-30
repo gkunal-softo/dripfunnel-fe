@@ -25,7 +25,7 @@ const TreeNodeDropdown = ({
   secondaryValue: string
 }) => {
   const {formatMessage} = useIntl()
-
+  console.log(primaryValue)
   // useStates
   const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
@@ -51,8 +51,6 @@ const TreeNodeDropdown = ({
       } = await updateWorkflowStep(primaryMsg, secondaryMsg, workflowStepId)
       if (success) {
         setOpenInputBoxModal(false)
-        setPrimaryMsg('')
-        setPrimaryMsg('')
         toast.success(formatMessage({id: 'Message saved successfully'}))
         setSaveMessageLoading(false)
         getSingleWorkflowData(workflowId)
