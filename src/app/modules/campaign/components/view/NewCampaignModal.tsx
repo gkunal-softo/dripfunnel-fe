@@ -10,6 +10,7 @@ import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {createCampaigns} from '../../core/_requests'
 import {newCampaignObject} from '../../core/_models'
+import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 
 export const NewCampaignModal = ({
   openCampaignModal,
@@ -35,28 +36,29 @@ export const NewCampaignModal = ({
     name: '',
   }
 
-  const createCampaignName = async () => {
-    try {
-      setCampaignModalLoader(true)
-      const {
-        data: {success, errors, data},
-      } = await createCampaigns(campaignName)
-      if (success) {
-        setCampaignModalLoader(false)
-        setNewCampaign(data)
-        toast.success(formatMessage({id: 'Campaign created successfully'}))
-        setCampaignName('')
-        navigate(`create-flow/${data.campaignId}`)
-      } else {
-        setCampaignModalLoader(false)
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (err) {
-      setCampaignModalLoader(false)
-      console.log(err)
-    }
+  const createCampaignName = async (values: any) => {
+    console.log(values, ' dmdm')
+    // try {
+    //   setCampaignModalLoader(true)
+    //   const {
+    //     data: {success, errors, data},
+    //   } = await createCampaigns(campaignName)
+    //   if (success) {
+    //     setCampaignModalLoader(false)
+    //     setNewCampaign(data)
+    //     toast.success(formatMessage({id: 'Campaign created successfully'}))
+    //     setCampaignName('')
+    //     navigate(`create-flow/${data.campaignId}`)
+    //   } else {
+    //     setCampaignModalLoader(false)
+    //     errors.forEach((error: string) => {
+    //       toast.error(formatMessage({id: error}))
+    //     })
+    //   }
+    // } catch (err) {
+    //   setCampaignModalLoader(false)
+    //   console.log(err)
+    // }
   }
 
   return (
@@ -173,7 +175,7 @@ export const NewCampaignModal = ({
                     minWidth={56}
                   />
                 </div>
-                <BasicButton
+                {/* <BasicButton
                   height='40px'
                   border='none'
                   color='#e88b5b'
@@ -186,6 +188,15 @@ export const NewCampaignModal = ({
                   }}
                   loading={campaignModalLoader}
                   disabled={campaignModalLoader || campaignName === ''}
+                /> */}
+                <CustomButton
+                  isSubmitting={formik.isSubmitting}
+                  isValid={formik.isValid}
+                  buttonText={formatMessage({id: 'Create'})}
+                  loading={campaignModalLoader}
+                  height={40}
+                  marginButtom={'mb-0'}
+                  isdisable={campaignModalLoader || campaignName === ''}
                 />
               </Modal.Footer>
             </Modal>
