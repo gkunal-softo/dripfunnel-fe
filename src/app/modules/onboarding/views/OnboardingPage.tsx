@@ -154,7 +154,7 @@ export const OnboardingPage = () => {
                           </h2>
                           <span className='font-size-18 fw-semibold fst-italic'>
                             {formatMessage({
-                              id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free trial`,
+                              id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit} Free trial`,
                             })}
                           </span>
                         </div>
