@@ -9,6 +9,7 @@ import {updateCampaignDetails} from '../../core/_requests'
 import {toast} from 'react-toastify'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {workingHour} from '../../core/_models'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 
 export const CampaignSettings = ({
   campaignName,
@@ -19,6 +20,8 @@ export const CampaignSettings = ({
   workflowName,
   isCampaignDetails,
   getCampaignData,
+  prevStep,
+  submitStep,
 }: {
   campaignName: string | undefined
   totalLeadsCount: number | undefined
@@ -29,6 +32,8 @@ export const CampaignSettings = ({
   isCampaignDetails: boolean | undefined
   name: string | undefined
   getCampaignData: () => Promise<void>
+  prevStep?: any
+  submitStep?: any
 }) => {
   const {formatMessage} = useIntl()
   const {getTimeUnit} = useTimeUnit()
@@ -74,10 +79,11 @@ export const CampaignSettings = ({
     <>
       <Formik initialValues={initialValues} onSubmit={updateCampaignData}>
         {(formik) => {
-          if (campaignName && excludeOtherCampaignLead && excludeTeamCampaignLead) {
+          if (campaignName) {
             formik.initialValues.name = campaignName
-            formik.initialValues.excludeOtherCampaign = excludeOtherCampaignLead
-            formik.initialValues.excludeTeamCampaign = excludeTeamCampaignLead
+            formik.initialValues.excludeOtherCampaign = excludeOtherCampaignLead ?? false
+
+            formik.initialValues.excludeTeamCampaign = excludeTeamCampaignLead ?? false
           }
           return (
             <Form>
@@ -171,6 +177,30 @@ export const CampaignSettings = ({
               </div>
               <div className='d-md-flex justify-content-end button-margin pb-10'>
                 <div className='d-flex gap-6 justify-content-end w-100'>
+                  {!isCampaignDetails && (
+                    <>
+                      <BasicButton
+                        buttonText={formatMessage({id: 'Go Back'})}
+                        onClick={prevStep}
+                        height='40px'
+                        border='1px solid #ff8f55'
+                        color='white'
+                        textColor='#ff8f55'
+                        padding='12px 24px'
+                        minWidth={52}
+                      />
+                      <BasicButton
+                        buttonText={formatMessage({id: 'Cancel'})}
+                        height='40px'
+                        border='1px solid #ff8f55'
+                        color='white'
+                        textColor='#ff8f55'
+                        padding='12px 24px'
+                        minWidth={52}
+                      />
+                    </>
+                  )}
+
                   <CustomButton
                     isSubmitting={formik.isSubmitting}
                     buttonText={formatMessage({id: 'Save'})}

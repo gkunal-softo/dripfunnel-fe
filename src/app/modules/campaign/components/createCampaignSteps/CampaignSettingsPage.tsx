@@ -89,6 +89,8 @@ export const CampaignSettingsPage = ({
               isCampaignDetails={false}
               name={campaignDataList?.name}
               getCampaignData={getCampaignData}
+              prevStep={prevStep}
+              submitStep={submitStep}
             />
           </div>
         </div>

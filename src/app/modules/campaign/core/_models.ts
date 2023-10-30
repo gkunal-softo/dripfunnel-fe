@@ -26,6 +26,8 @@ export type leadListObject = {
   leadListId: number
   name: string
   linkedInURL: string
+  createdAt: string
+  leadsCount: number
 }
 
 export type CampaignObject = {
