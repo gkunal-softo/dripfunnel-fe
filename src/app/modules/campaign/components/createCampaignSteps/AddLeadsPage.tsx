@@ -11,6 +11,7 @@ import {getLeadList} from '../../../leads/core/_requests'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
+import {LeadList} from '../singleCampaignPage/LeadList'
 
 export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const {formatMessage} = useIntl()
@@ -25,6 +26,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const {campaignId} = useParams()
   const navigate = useNavigate()
   const [loader, setLoader] = useState<boolean>()
+  const [leadListCount, setLeadListCount] = useState<number>()
 
   const checkInput = async () => {
     const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
@@ -87,6 +89,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
         } = await getLeadList(campaignIdAsNumber)
         if (success) {
           setLeadList(data)
+          setLeadListCount(data.length)
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -113,58 +116,70 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
           {' '}
           <div className='p-8 w-100'>
             <div className='d-flex flex-row w-100'>
-              <div className='col-10'>
-                <div>
+              <div className='col-12'>
+                <div className='d-flex justify-content-between'>
                   <div>
-                    <span className='font-size-20 font-weight-600 mt-2'>Test campaign</span>
-                    <span className='ms-1'>
-                      <ToolTipUI
-                        tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
-                      />
+                    <div>
+                      <span className='font-size-20 font-weight-600 mt-2'>
+                        {formatMessage({id: 'Test campaign'})}
+                      </span>
+                      <span className='ms-1'>
+                        <ToolTipUI
+                          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
+                        />
+                      </span>
+                    </div>
+                    <span className='font-size-14 font-weight-400'>
+                      {' '}
+                      {formatMessage({
+                        id: ' A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+                      })}
                     </span>
+                    <div className='mt-5'>
+                      <span className='font-size-14 font-weight-400 text-black-50'>
+                        {formatMessage({id: 'Home - Campaign'})}
+                      </span>
+                      <span className='font-size-14 font-weight-500 fw-bold '>
+                        {' '}
+                        {formatMessage({id: '- Test campaign'})}
+                      </span>
+                    </div>
                   </div>
-                  <span className='font-size-14 font-weight-400'>
-                    A campaign is a series of steps related to processing data. It is similar to the
-                    closely related concept of a business process.{' '}
-                  </span>
-                  <div className='mt-5'>
-                    <span className='font-size-14 font-weight-400 text-black-50'>
-                      Home - Campaign
-                    </span>
-                    <span className='font-size-14 font-weight-500 fw-bold '> - Test campaign</span>
+                  <div>
+                    <BasicButton
+                      buttonText={formatMessage({id: 'Add leads'})}
+                      onClick={() => setOpenLeadsModal(true)}
+                      height='40px'
+                      border='1px solid var(--orange-color)'
+                      color='var(--orange-color)'
+                      textColor='white'
+                      padding='12px 24px'
+                      minWidth={100}
+                      hoverColor='var(--orange-hover-color)'
+                    />
                   </div>
                 </div>
-                {leadlist.length === 0 ? (
-                  ''
-                ) : (
-                  <>
-                    {leadlist?.map((lead: any) => (
-                      <h4 className='leadList-name'>
-                        {lead.name}
-                        <br />
-                      </h4>
+                {leadlist.length !== 0 && (
+                  <div className='mt-8'>
+                    {leadlist?.map((lead: leadListObject) => (
+                      <LeadList
+                        key={lead.leadListId}
+                        lead={lead}
+                        campaignId={campaignId}
+                        getListOfList={getAllLeadList}
+                        leadListCount={leadListCount}
+                      ></LeadList>
                     ))}
-                  </>
+                  </div>
                 )}
-                <div className='add-leads-container ms-15'>
-                  <img src={addImg} height='280px' width='290px' />
-                  <p className='fw-bold mt-11 font-weight-600 font-size-14'>
-                    {formatMessage({id: 'Add new campaign'})}
-                  </p>
-                </div>
-              </div>
-              <div className='ms-auto'>
-                <BasicButton
-                  buttonText={formatMessage({id: 'Add leads'})}
-                  onClick={() => setOpenLeadsModal(true)}
-                  height='40px'
-                  border='1px solid var(--orange-color)'
-                  color='var(--orange-color)'
-                  textColor='white'
-                  padding='12px 24px'
-                  minWidth={100}
-                  hoverColor='var(--orange-hover-color)'
-                />
+                {leadlist.length === 0 && (
+                  <div className='add-leads-container ms-15'>
+                    <img src={addImg} height='280px' width='290px' />
+                    <p className='fw-bold mt-11 font-weight-600 font-size-14'>
+                      {formatMessage({id: 'Add new campaign'})}
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
             <div className='d-flex flex-stack pt-10'>
