@@ -120,7 +120,9 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                 <div className='d-flex justify-content-between'>
                   <div>
                     <div>
-                      <span className='font-size-20 font-weight-600 mt-2'>Test campaign</span>
+                      <span className='font-size-20 font-weight-600 mt-2'>
+                        {formatMessage({id: 'Test campaign'})}
+                      </span>
                       <span className='ms-1'>
                         <ToolTipUI
                           tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
@@ -128,16 +130,18 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                       </span>
                     </div>
                     <span className='font-size-14 font-weight-400'>
-                      A campaign is a series of steps related to processing data. It is similar to
-                      the closely related concept of a business process.{' '}
+                      {' '}
+                      {formatMessage({
+                        id: ' A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+                      })}
                     </span>
                     <div className='mt-5'>
                       <span className='font-size-14 font-weight-400 text-black-50'>
-                        Home - Campaign
+                        {formatMessage({id: 'Home - Campaign'})}
                       </span>
                       <span className='font-size-14 font-weight-500 fw-bold '>
                         {' '}
-                        - Test campaign
+                        {formatMessage({id: '- Test campaign'})}
                       </span>
                     </div>
                   </div>
@@ -155,12 +159,11 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                     />
                   </div>
                 </div>
-                {leadlist.length === 0 ? (
-                  ''
-                ) : (
+                {leadlist.length !== 0 && (
                   <div className='mt-8'>
                     {leadlist?.map((lead: leadListObject) => (
                       <LeadList
+                        key={lead.leadListId}
                         lead={lead}
                         campaignId={campaignId}
                         getListOfList={getAllLeadList}

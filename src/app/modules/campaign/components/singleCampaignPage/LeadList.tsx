@@ -20,16 +20,16 @@ export const LeadList = ({
   const [openLeadsDeleteModal, setOpenLeadsDeleteModal] = useState<number | null>(null)
   const {formatMessage} = useIntl()
 
-  const handleClick = (lead: any) => {
+  const handleClick = (leadListId: number) => {
     if (openLeadsDeleteModal === null) {
-      setOpenLeadsDeleteModal(lead.leadListId)
+      setOpenLeadsDeleteModal(leadListId)
     } else {
       setOpenLeadsDeleteModal(null)
     }
   }
 
-  const handleOutsideClick = (lead: any) => {
-    if (openLeadsDeleteModal === lead.leadListId) {
+  const handleOutsideClick = (leadListId: number) => {
+    if (openLeadsDeleteModal === leadListId) {
       setOpenLeadsDeleteModal(null)
     }
   }
@@ -75,7 +75,7 @@ export const LeadList = ({
                   width='20px'
                 />
                 <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
-                  LinkedIn
+                  {formatMessage({id: 'LinkedIn'})}
                 </span>
               </div>
               <span className='font-size-12 font-weight-400 text-muted'>
@@ -93,8 +93,8 @@ export const LeadList = ({
               </span>
             </div>
             <div className='my-3'>
-              <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead)}>
-                <span onClick={() => handleClick(lead)}>
+              <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead.leadListId)}>
+                <span onClick={() => handleClick(lead.leadListId)}>
                   <img
                     className='ms-2 mt-4'
                     src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
