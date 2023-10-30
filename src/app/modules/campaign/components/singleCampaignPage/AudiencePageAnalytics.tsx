@@ -141,6 +141,7 @@ export const AudiencePageAnalytics = ({
                 leadList.map((lead: any) => {
                   return (
                     <LeadList
+                      key={lead.leadListId}
                       lead={lead}
                       campaignId={campaignId}
                       getListOfList={getListOfList}
