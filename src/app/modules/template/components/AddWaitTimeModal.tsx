@@ -7,9 +7,8 @@ import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import TextInput from '../../widgets/components/Input/TextInput'
 import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
-import {getSingleWorkflowStepValues, updateWorkflowStep} from '../core/_requests'
+import {updateWorkflowStep} from '../core/_requests'
 import {toast} from 'react-toastify'
-import {workflowStepValue} from '../core/models/_workflowStepValues'
 
 export const AddWaitTimeModal = ({
   openTimeModal,
@@ -17,15 +16,22 @@ export const AddWaitTimeModal = ({
   delayTimeLoader,
   setdelayTimeLoader,
   workflowStepId,
+  primaryValue,
+  secondaryValue,
+  getSingleWorkflowData,
+  workflowId,
 }: {
   openTimeModal: boolean
   setOpenTimeModal: Dispatch<SetStateAction<boolean>>
   delayTimeLoader: boolean
   setdelayTimeLoader: Dispatch<SetStateAction<boolean>>
   workflowStepId: number | null
+  primaryValue: string
+  secondaryValue: string
+  getSingleWorkflowData: (value: number) => void
+  workflowId: number
 }) => {
   const {formatMessage} = useIntl()
-  const [valueData, setValueData] = useState<workflowStepValue>()
   const initialValues = {
     delayTime: '',
     timeUnit: '',
@@ -47,7 +53,7 @@ export const AddWaitTimeModal = ({
         setOpenTimeModal(false)
         setdelayTimeLoader(false)
         toast.success(formatMessage({id: 'Message saved successfully'}))
-        getSingleWorkflowStepData(workflowStepId)
+        getSingleWorkflowData(workflowId)
       } else {
         setOpenTimeModal(false)
         errors.forEach((error: string) => {
@@ -60,32 +66,11 @@ export const AddWaitTimeModal = ({
     }
   }
 
-  const getSingleWorkflowStepData = async (workflowStepId: number | null) => {
-    try {
-      const {
-        data: {data, success, errors},
-      } = await getSingleWorkflowStepValues(workflowStepId)
-
-      if (success) {
-        setValueData(data)
-      } else {
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (err) {
-      console.log(err)
-    }
-  }
   const unitOptions = [
     {id: '1', name: 'Days'},
     {id: '2', name: 'Hours'},
   ]
-  useEffect(() => {
-    if (workflowStepId) {
-      getSingleWorkflowStepData(workflowStepId)
-    }
-  }, [workflowStepId])
+
   return (
     <>
       <Modal
@@ -110,9 +95,9 @@ export const AddWaitTimeModal = ({
           validateOnMount
         >
           {(formik) => {
-            if (valueData) {
-              formik.initialValues.delayTime = valueData?.primaryValue
-              formik.initialValues.timeUnit = valueData?.secondaryValue
+            if (primaryValue && secondaryValue) {
+              formik.initialValues.delayTime = primaryValue
+              formik.initialValues.timeUnit = secondaryValue
             }
             return (
               <Form>

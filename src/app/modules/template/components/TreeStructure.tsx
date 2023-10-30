@@ -4,12 +4,7 @@ import OutsideClickHandler from 'react-outside-click-handler'
 import {TreeNodeDropdown} from './TreeNodeDropdown'
 import {AddEndNodeDropdown} from './AddEndNodeDropdown'
 import {useIntl} from 'react-intl'
-import {
-  createWorkflowStep,
-  getSingleWorkflow,
-  getSingleWorkflowStepValues,
-  getWorkflowActions,
-} from '../core/_requests'
+import {createWorkflowStep, getSingleWorkflow, getWorkflowActions} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useLocation} from 'react-router-dom'
 import {singleWorkflow, workflowSteps} from '../core/models/_treeStructure'
@@ -186,7 +181,17 @@ const TreeStructure = ({
               className='ms-1 me-2'
               style={{fill: 'white'}}
             />
-            {node?.workflowAction?.name}
+            {node?.workflowAction?.type === actionType.WAIT
+              ? parseInt(node?.primaryValue) < 1
+                ? formatMessage({id: 'No Delay'})
+                : parseInt(node?.primaryValue) == 1
+                ? node?.primaryValue +
+                  ' ' +
+                  (node?.secondaryValue === 'Days'
+                    ? formatMessage({id: 'Day'})
+                    : formatMessage({id: 'Hour'}))
+                : node?.primaryValue + ' ' + node?.secondaryValue
+              : node?.workflowAction?.name}
             {(node?.workflowAction?.type === actionType.END ||
               node?.workflowAction?.type === actionType.ACTION) && (
               <div className='card-option-wrapper mb-1 ms-1'>
@@ -209,6 +214,8 @@ const TreeStructure = ({
                     getSingleWorkflowData={getSingleWorkflowData}
                     workflowId={workflowId}
                     hasMessage={node?.workflowAction?.hasMessage}
+                    primaryValue={node?.primaryValue}
+                    secondaryValue={node?.secondaryValue}
                   />
                 </OutsideClickHandler>
               </div>
@@ -301,6 +308,10 @@ const TreeStructure = ({
         delayTimeLoader={delayTimeLoader}
         setdelayTimeLoader={setdelayTimeLoader}
         workflowStepId={node?.workflowStepId}
+        primaryValue={node?.primaryValue}
+        secondaryValue={node?.secondaryValue}
+        getSingleWorkflowData={getSingleWorkflowData}
+        workflowId={workflowId}
       />
     </>
   )
@@ -650,7 +661,7 @@ const TreeDiagram = ({
           setOpenAddActionBtn={setOpenAddActionBtn}
           openAddBtnBool={openAddBtnBool}
           setOpenAddBtnBool={setOpenAddBtnBool}
-          workflowName={singleWorkflowData?.name}
+          workflowName={workflowName}
           showDescription={showDescription}
         />
       ) : (

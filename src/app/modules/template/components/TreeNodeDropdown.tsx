@@ -6,8 +6,6 @@ import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
 import {toast} from 'react-toastify'
 import {updateWorkflowStep, deleteWorkflowStep} from '../core/_requests'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
-import {getSingleWorkflowStepValues} from '../core/_requests'
-import {workflowStepData} from '../core/models/_workflowStep'
 
 const TreeNodeDropdown = ({
   isOpenTreeNode,
@@ -15,45 +13,28 @@ const TreeNodeDropdown = ({
   getSingleWorkflowData,
   workflowId,
   hasMessage,
+  primaryValue,
+  secondaryValue,
 }: {
   isOpenTreeNode: boolean
   workflowStepId: number | null
   getSingleWorkflowData: (value: number) => void
   workflowId: number
   hasMessage: boolean
+  primaryValue: string
+  secondaryValue: string
 }) => {
   const {formatMessage} = useIntl()
 
   // useStates
   const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
-  const [primaryMsg, setPrimaryMsg] = useState<string>('')
-  const [secondaryMsg, setSecondaryMsg] = useState<string>('')
+  const [primaryMsg, setPrimaryMsg] = useState<string>(primaryValue)
+  const [secondaryMsg, setSecondaryMsg] = useState<string>(secondaryValue)
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
-  const [workflowStepData, setWorkflowStepData] = useState<workflowStepData[]>([])
   const [msgErr, setMsgErr] = useState<boolean>(false)
   const [altMsgErr, setAltMsgErr] = useState<boolean>(false)
-
-  const getSingleWorkflowStepData = async (workflowStepId: number | null) => {
-    try {
-      const {
-        data: {data, success, errors},
-      } = await getSingleWorkflowStepValues(workflowStepId)
-
-      if (success) {
-        setWorkflowStepData(data)
-        setPrimaryMsg(data?.primaryValue)
-        setSecondaryMsg(data?.secondaryValue)
-      } else {
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (err) {
-      console.log(err)
-    }
-  }
 
   const handleUpdateWorkflowStepValue = async () => {
     if (!primaryMsg) {
@@ -74,6 +55,7 @@ const TreeNodeDropdown = ({
         setPrimaryMsg('')
         toast.success(formatMessage({id: 'Message saved successfully'}))
         setSaveMessageLoading(false)
+        getSingleWorkflowData(workflowId)
       } else {
         setOpenInputBoxModal(false)
         errors.forEach((error: string) => {
@@ -120,7 +102,6 @@ const TreeNodeDropdown = ({
                 className='option-padding'
                 onClick={() => {
                   setOpenInputBoxModal(true)
-                  getSingleWorkflowStepData(workflowStepId)
                 }}
               >
                 <p className='mb-0 text-dark'>{formatMessage({id: 'Customise'})}</p>
@@ -143,7 +124,6 @@ const TreeNodeDropdown = ({
         secondaryMsg={secondaryMsg}
         setSecondaryMsg={setSecondaryMsg}
         handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
-        workflowStepData={workflowStepData}
         msgErr={msgErr}
         altMsgErr={altMsgErr}
         setMsgErr={setMsgErr}
