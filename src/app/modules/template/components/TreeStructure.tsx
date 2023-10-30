@@ -587,7 +587,6 @@ const TreeDiagram = ({
         if (success) {
           toast.success(formatMessage({id: 'Action added successfully'}))
           getSingleWorkflowData!(workflowId)
-          getAllWorkflowActions()
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
