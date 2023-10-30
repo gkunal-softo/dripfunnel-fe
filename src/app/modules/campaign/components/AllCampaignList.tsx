@@ -15,7 +15,6 @@ import {PageHeading} from '../../template/components/PageHeading'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
-  const navigate = useNavigate()
   const [getCampaignsLoader, setGetCampaignsLoader] = useState<boolean>(true)
   const [campaignsData, setCampaignsData] = useState<campaignObject[]>([])
   const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
@@ -42,30 +41,6 @@ export const AllCampaignList = () => {
       }
     } catch (err) {
       setGetCampaignsLoader(false)
-      console.log(err)
-    }
-  }
-
-  const createCampaignName = async () => {
-    try {
-      setCampaignModalLoader(true)
-      const {
-        data: {success, errors, data},
-      } = await createCampaigns(campaignName)
-      if (success) {
-        setCampaignModalLoader(false)
-        setNewCampaign(data)
-        toast.success(formatMessage({id: 'Campaign created successfully'}))
-        setCampaignName('')
-        navigate(`create-flow/${data.campaignId}`)
-      } else {
-        setCampaignModalLoader(false)
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (err) {
-      setCampaignModalLoader(false)
       console.log(err)
     }
   }
@@ -158,7 +133,8 @@ export const AllCampaignList = () => {
         campaignModalLoader={campaignModalLoader}
         campaignName={campaignName}
         setCampaignName={setCampaignName}
-        createCampaignName={createCampaignName}
+        setCampaignModalLoader={setCampaignModalLoader}
+        setNewCampaign={setNewCampaign}
       />
     </>
   )

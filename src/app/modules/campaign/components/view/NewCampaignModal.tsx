@@ -6,6 +6,10 @@ import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {Formik} from 'formik'
+import {toast} from 'react-toastify'
+import {useNavigate} from 'react-router-dom'
+import {createCampaigns} from '../../core/_requests'
+import {newCampaignObject} from '../../core/_models'
 
 export const NewCampaignModal = ({
   openCampaignModal,
@@ -13,19 +17,46 @@ export const NewCampaignModal = ({
   campaignModalLoader,
   campaignName,
   setCampaignName,
-  createCampaignName,
+  setCampaignModalLoader,
+  setNewCampaign,
 }: {
   openCampaignModal: boolean
   setOpenCampaignModal: (value: boolean) => void
   campaignModalLoader: boolean
   campaignName: string
   setCampaignName: (value: string) => void
-  createCampaignName: () => Promise<void>
+  setCampaignModalLoader: React.Dispatch<React.SetStateAction<boolean>>
+  setNewCampaign: React.Dispatch<React.SetStateAction<newCampaignObject | undefined>>
 }) => {
   const {formatMessage} = useIntl()
+  const navigate = useNavigate()
 
   const initialValues = {
     name: '',
+  }
+
+  const createCampaignName = async () => {
+    try {
+      setCampaignModalLoader(true)
+      const {
+        data: {success, errors, data},
+      } = await createCampaigns(campaignName)
+      if (success) {
+        setCampaignModalLoader(false)
+        setNewCampaign(data)
+        toast.success(formatMessage({id: 'Campaign created successfully'}))
+        setCampaignName('')
+        navigate(`create-flow/${data.campaignId}`)
+      } else {
+        setCampaignModalLoader(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setCampaignModalLoader(false)
+      console.log(err)
+    }
   }
 
   return (
@@ -121,7 +152,7 @@ export const NewCampaignModal = ({
                     formik={formik}
                     placeholder={formatMessage({id: 'Campaign name'})}
                     label={formatMessage({id: 'Enter name for campaign'})}
-                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.CMAM PAIGN'})}
+                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGN.NAME'})}
                     isStarRequired={true}
                   />
                 </div>
