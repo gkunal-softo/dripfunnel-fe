@@ -11,6 +11,7 @@ import {toast} from 'react-toastify'
 import {cancelSubscription} from '../core/_requests'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {cardDetails} from '../../onboarding/core/_requests'
+import {Status} from '../core/_constants'
 
 export function Billing({
   key,
@@ -26,7 +27,8 @@ export function Billing({
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
   const [cardDigits, setCardDigits] = useState<string>('')
-  const [expiryDate, setExpiryDate] = useState<string>('')
+  const [expiryDateMonth, setExpiryDateMonth] = useState<string>('')
+  const [expiryDateYear, setExpiryDateYear] = useState<string>('')
   const {setShowBillingModal, paymentModal, setPaymentModal} = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
   const {setBillingData} = useAuth()
@@ -65,7 +67,8 @@ export function Billing({
       } = await cardDetails()
       if (success) {
         setCardDigits(data?.card?.last4)
-        setExpiryDate(data?.card?.exp_month + '/' + data?.card?.exp_year)
+        setExpiryDateMonth(data?.card?.exp_month)
+        setExpiryDateYear(data?.card?.exp_year)
       }
     } catch (err: any) {
       toast.error(err.message)
@@ -133,7 +136,7 @@ export function Billing({
                   </p>
                 </div>
               </div>
-              {billingData?.status !== 'canceled' ? (
+              {billingData?.status !== Status.CANCELED ? (
                 <div className='col-md-5 d-flex flex-column align-items-center justify-content-center'>
                   <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-100 mb-5'>
                     <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
@@ -151,7 +154,9 @@ export function Billing({
                       <p className='col-6 mb-0 text-gray-700 font-size-13'>
                         {formatMessage({id: 'Expiry Date'})}
                       </p>
-                      <p className='col-6 mb-0 font-size-13'>{expiryDate}</p>
+                      <p className='col-6 mb-0 font-size-13'>
+                        {expiryDateMonth}+'/'+{expiryDateYear}
+                      </p>
                     </div>
                   </div>
                   <div className='mt-5'>
@@ -177,7 +182,7 @@ export function Billing({
             <div className='d-flex mt-5 gap-3 flex-wrap'>
               <BasicButton
                 buttonText={
-                  billingData?.status === 'canceled'
+                  billingData?.status === Status.CANCELED
                     ? formatMessage({id: 'Activate Subscription'})
                     : formatMessage({id: 'Update Subscription'})
                 }
@@ -196,7 +201,7 @@ export function Billing({
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
-                disabled={billingData?.status === 'canceled'}
+                disabled={billingData?.status === Status.CANCELED}
                 onClick={onCancelSubscription}
                 btnColor='btn_bg_color'
                 loading={loading}
@@ -207,7 +212,9 @@ export function Billing({
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
-                disabled={billingData?.status === 'canceled' || billingData?.status === 'active'}
+                disabled={
+                  billingData?.status === Status.CANCELED || billingData?.status === Status.ACTIVE
+                }
                 onClick={() => setPaymentModal(true)}
                 btnColor='btn_bg_color'
               />
@@ -219,7 +226,6 @@ export function Billing({
         modalShow={paymentModal}
         setModalShow={setPaymentModal}
         setCardDigits={setCardDigits}
-        setExpiryDate={setExpiryDate}
         getCardDetails={getCardDetails}
         billingStatus={billingData?.status}
       />

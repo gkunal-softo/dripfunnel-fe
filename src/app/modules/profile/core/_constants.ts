@@ -1162,3 +1162,8 @@ export const senderInitialValues = {
   replyToName: '',
   replyToEmail: '',
 }
+
+export enum Status {
+  ACTIVE = 'active',
+  CANCELED = 'canceled',
+}
