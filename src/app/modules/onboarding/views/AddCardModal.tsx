@@ -15,6 +15,7 @@ export const AddCardModal = ({
   setExpiryDate,
   setCardDigits,
   getCardDetails,
+  billingStatus,
 }: any) => {
   const stripe: any = useStripe()
   const elements: any = useElements()
@@ -56,14 +57,18 @@ export const AddCardModal = ({
         data: {data: client_secret, success, errors},
       } = await postProceedToPayment(id, priceId)
       if (success) {
-        const result = await stripe.confirmCardPayment(client_secret)
-        if (result.paymentIntent.status === 'succeeded') {
-          getCardDetails()
-          toast.success('Payment Added Successfully')
+        if (billingStatus !== 'canceled') {
+          toast.success(client_secret)
           setModalShow(false)
-          getBillingDetails()
-          setLoading(false)
+        } else {
+          const result = await stripe.confirmCardPayment(client_secret)
+          if (result.paymentIntent.status === 'succeeded') {
+            toast.success('Payment Added Successfully')
+            setModalShow(false)
+            getBillingDetails()
+          }
         }
+        getCardDetails()
       }
     } catch (err: any) {
       toast.error(err.message)

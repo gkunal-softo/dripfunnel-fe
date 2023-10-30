@@ -207,7 +207,7 @@ export function Billing({
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
-                disabled={billingData?.status === 'canceled'}
+                disabled={billingData?.status === 'canceled' || billingData?.status === 'active'}
                 onClick={() => setPaymentModal(true)}
                 btnColor='btn_bg_color'
               />
@@ -221,6 +221,7 @@ export function Billing({
         setCardDigits={setCardDigits}
         setExpiryDate={setExpiryDate}
         getCardDetails={getCardDetails}
+        billingStatus={billingData?.status}
       />
     </>
   )
