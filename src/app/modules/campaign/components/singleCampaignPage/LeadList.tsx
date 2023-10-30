@@ -59,7 +59,7 @@ export const LeadList = ({
                   width='16px'
                 />
                 <span className='fw-bold font-size-14 font-weight-600'>
-                  {lead?.leadsCount} Leads
+                  {lead?.leadsCount} {formatMessage({id: 'Leads'})}
                 </span>
               </div>
               <span className='font-size-12 font-weight-400 text-muted'>
