@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import {PageTitle, ToolbarType, useLayout} from '../../core'
 import {Toolbar} from './Toolbar'
 import {PageTitleWrapper} from './page-title'
-import {useLocation} from 'react-router-dom'
+import {useLocation, useSearchParams} from 'react-router-dom'
 import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
 import 'react-best-tabs/dist/index.css'
@@ -16,7 +16,7 @@ import {
   userInitialValues,
   localeInitialValues,
 } from '../../../../app/modules/profile/core/_constants'
-import {useEffect, useState} from 'react'
+import {useEffect, useMemo, useState} from 'react'
 import {useAuth} from '../../../../app/modules/auth'
 import {
   getCountry,
@@ -26,11 +26,14 @@ import {
   getTotalReferralEarning,
   getUserList,
   getPendingUsers,
+  getTransactionData,
 } from '../../../../app/modules/profile/core/_requests'
 import {toast} from 'react-toastify'
 import {CountryModel} from '../../../../app/modules/profile/core/_models'
 import useGetBillingData from '../../../../app/hooks/useGetBillingData'
 import {Team} from '../../../../app/modules/profile/components/Team'
+import {toAbsoluteUrl} from '../../../helpers'
+import {Transaction} from '../../../../app/modules/profile/components/Transaction'
 import {PageHeading} from '../../../../app/modules/template/components/PageHeading'
 
 const ToolbarWrapper = () => {
@@ -47,6 +50,9 @@ const ToolbarWrapper = () => {
     billingData,
     selected,
     setBillingData,
+    setShowBillingModal,
+    priceId,
+    setPriceId,
   } = useAuth()
   const [getApiLoading, setApiLoading] = useState(false)
   const [imgName, setImgName] = useState<string>()
@@ -62,19 +68,18 @@ const ToolbarWrapper = () => {
   const [userList, setUserList] = useState<any[]>([])
   const [pendingUsersList, setPendingUsersList] = useState<any[]>([])
   const [linkedinEmail, setLinkedinEmail] = useState<string>('')
+  const [transactionData, setTransactionData] = useState<any[] | string | undefined>([])
+  const [searchParams] = useSearchParams()
+  const tabKey = useMemo(() => searchParams.get('tabKey'), [])
 
   // api calling starts
-
   //Billing API Call
 
   useEffect(() => {
     if (billingData && Object.keys(billingData).length !== 0) {
-      const plan: any = billingData && billingData?.subscription_items[0]?.item_price_id?.split('-')
-      if (plan) {
-        setSelected(plan[0])
-        setCurrencyBill(plan[1])
-        setCurrentState(plan[2])
-      }
+      setSelected(billingData?.productName)
+      setCurrencyBill(billingData?.plan?.currency.toUpperCase())
+      setCurrentState(billingData?.plan?.interval)
     }
   }, [billingData]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -205,6 +210,7 @@ const ToolbarWrapper = () => {
     const getBillingDetails = async () => {
       const result = await getBillingDetailsAPI()
       setBillingData(result?.billingDetails)
+      setPriceId(result?.billingDetails?.plan?.id)
     }
     getBillingDetails()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -249,6 +255,22 @@ const ToolbarWrapper = () => {
     return null
   }
 
+  async function getTransactions() {
+    try {
+      const {
+        data: {data},
+      } = await getTransactionData()
+
+      setTransactionData(data)
+    } catch (error) {
+      console.log(error)
+    }
+  }
+
+  useEffect(() => {
+    getTransactions()
+  }, [])
+
   const isPageTitleVisible = showPageTitle(
     config.app?.toolbar?.layout,
     config.app?.pageTitle?.display
@@ -286,13 +308,24 @@ const ToolbarWrapper = () => {
               ></PageHeading>
             </div>
             <Tabs
-              activeTab={1}
+              activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
               className='font-size-13'
               ulClassName='text-muted  dark-border setting-tabs'
               activityClassName='bg-primary'
-              onClick={(event, tab) => setKey(tab)}
+              onClick={(event, tab) => {
+                setKey(tab)
+                if (tab === 4 && selected === 'Starter') {
+                  setShowBillingModal(true)
+                }
+              }}
             >
               <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
+                <PageTitle
+                  breadcrumbs={profileBreadCrumbs}
+                  description={formatMessage({id: 'Settings'})}
+                >
+                  {formatMessage({id: 'Settings'})}
+                </PageTitle>
                 <div className='mt-4 '>
                   <User
                     key={key}
@@ -305,29 +338,70 @@ const ToolbarWrapper = () => {
                 </div>
               </Tab>
 
-              {
-                <Tab title={formatMessage({id: 'Billing'})} className={`mr-3 mt-2`}>
+              <Tab
+                title={formatMessage({id: 'Billing'})}
+                className={`mr-3 mt-2 ${
+                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
+                    ? 'd-block'
+                    : 'd-none'
+                }`}
+              >
+                <div className='mt-4'>
+                  <Billing
+                    key={key}
+                    billingData={billingData}
+                    selected={selected}
+                    onAccessBillingPortal={onAccessBillingPortal}
+                  />
+                </div>
+              </Tab>
+
+              <Tab
+                title={formatMessage({id: 'Transactions'})}
+                className={`mr-3 mt-2 ${
+                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
+                    ? 'd-block'
+                    : 'd-none'
+                }`}
+              >
+                <div className='mt-4'>
+                  <Transaction key={key} transactionData={transactionData} />
+                </div>
+              </Tab>
+
+              <Tab
+                title={
+                  (
+                    <div className='d-flex flex-row'>
+                      <div>
+                        <img
+                          src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
+                          alt='lock icon'
+                          width={15}
+                          className={`me-2 ${
+                            billingData?.productName === 'Starter' ? 'd-block' : 'd-none'
+                          }`}
+                          height={15}
+                        />
+                      </div>
+                      {formatMessage({id: 'Team'})}
+                    </div>
+                  ) as any
+                }
+                className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
+              >
+                {billingData?.productName !== 'Starter' && (
                   <div className='mt-4'>
-                    <Billing
+                    <Team
                       key={key}
-                      billingData={billingData}
-                      selected={selected}
-                      onAccessBillingPortal={onAccessBillingPortal}
+                      userList={userList}
+                      pendingUserList={pendingUsersList}
+                      getUserList={getUsersList}
+                      getPendingUsers={getPendingUserList}
                     />
                   </div>
-                </Tab>
-              }
-              {/* <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
-              <div className='mt-4'>
-                <Team
-                  key={key}
-                  userList={userList}
-                  pendingUserList={pendingUsersList}
-                  getUserList={getUsersList}
-                  getPendingUsers={getPendingUserList}
-                />
-              </div>
-            </Tab> */}
+                )}
+              </Tab>
 
               <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
                 <div className='mt-4'>

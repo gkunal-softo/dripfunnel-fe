@@ -6,11 +6,12 @@ import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns, checkLinkedIn} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {LinkedInModal} from './view/LinkedInModal'
 import {campaignObject, newCampaignObject} from '../core/_models'
+import {useAuth} from '../../auth'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
-import {profileBreadCrumbs} from '../../profile/core/_constants'
-import {LinkedInModal} from './view/LinkedInModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -21,6 +22,7 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+  const {selected} = useAuth()
   const [checkedValue, setcheckedValue] = useState(false)
 
   const getCampaignsList = async (status?: string) => {
@@ -107,28 +109,26 @@ export const AllCampaignList = () => {
 
   return (
     <>
-      <div className='bg-white bar mb-5'>
-        <div className='title d-md-flex justify-content-md-between p-8'>
-          <PageHeading
-            title={formatMessage({id: 'Campaign'})}
-            description={formatMessage({
-              id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
-            })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Campaign'})}
-          ></PageHeading>
-          <div className='d-flex align-items-md-end flex-md-column'>
-            <BasicButton
-              buttonText={formatMessage({id: 'Create campaign'})}
-              onClick={() => checkButton()}
-              height='40px'
-              color='var(--orange-color)'
-              hoverColor='var(--orange-hover-color)'
-              textColor='#fff'
-              padding='12px 16px'
-            />
-            <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0'>
+      <div className='d-flex justify-content-between px-2'>
+        <div>
+          <h4 className='mb-4'> {formatMessage({id: 'Campaigns'})}</h4>
+        </div>
+        <div>
+          <button
+            className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
+            onClick={() => setOpenCampaignModal(true)}
+          >
+            {formatMessage({id: 'New campaign'})}
+          </button>
+        </div>
+      </div>
+      <div className='d-flex justify-content-md-start align-items-center gap-3 flex-md-row flex-column bg-white p-5 mt-5 top-bar'>
+        <div className='d-flex'>
+          <div>
+            <div className='position-relative w-100 search-container'>
+              <div className='search-icon'>
+                <img src={toAbsoluteUrl('/media/icons/investor/search.svg')} alt='search icon' />
+              </div>
               <input
                 id='activeOnlyCheckbox'
                 className='form-check-input custom-checkbox'
