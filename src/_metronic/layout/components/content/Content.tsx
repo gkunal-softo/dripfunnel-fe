@@ -17,7 +17,7 @@ const Content = ({children}: WithChildren) => {
     <div
       id='kt_app_content'
       className={clsx(
-        'app-content flex-column-fluid',
+        'app-content flex-column-fluid pb-0',
         classes.content.join(' '),
         config?.app?.content?.class
       )}
@@ -27,7 +27,7 @@ const Content = ({children}: WithChildren) => {
           id='kt_app_content_container'
           className={clsx(classes.contentContainer.join(' '), {
             'container-xxl': appContentContainer === 'fixed',
-            'container-fluid': appContentContainer === 'fluid',
+            'container-fluid p-8': appContentContainer === 'fluid',
           })}
         >
           {children}

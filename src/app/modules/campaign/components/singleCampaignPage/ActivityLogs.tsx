@@ -40,6 +40,8 @@ export const ActivityLogs = () => {
                 toast.error(formatMessage({id: error}))
               })
             }
+          } else {
+            toast.error(formatMessage({id: 'Campaign id not found'}))
           }
         } catch (error: any) {
           setLoader(false)
@@ -75,9 +77,11 @@ export const ActivityLogs = () => {
       {loader ? (
         <Spinner />
       ) : (
-        <div className='settings-profile-container'>
+        <div className='settings-profile-container p-8 me-0'>
+          <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Activity logs'})}</div>
+
           <div className='card row'>
-            <div className='card-body'>
+            <div className='card-body p-0 m-0'>
               {!allActivities.length ? (
                 <NoDataPage />
               ) : (

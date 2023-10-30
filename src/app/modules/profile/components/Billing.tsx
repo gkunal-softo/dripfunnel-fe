@@ -92,10 +92,10 @@ export function Billing({
                 id: 'You can manage your subscription, payment menthod, and download invoices from your billing portal.',
               })}
             </h6>
-            <div className='d-flex my-5 gap-3 flex-wrap'>
+            <div className='d-flex mt-5 gap-3 flex-wrap'>
               <BasicButton
                 buttonText={formatMessage({id: 'Update Subscription'})}
-                height='44px'
+                height='40px'
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'
@@ -106,7 +106,7 @@ export function Billing({
               />
               <BasicButton
                 buttonText={formatMessage({id: 'Access billing portal'})}
-                height='44px'
+                height='40px'
                 color='#4776E6'
                 textColor='white'
                 padding='12px 24px'

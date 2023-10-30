@@ -3,25 +3,33 @@ import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {FilterForLeads} from '../createCampaignSteps/FilterForLeads'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {useNavigate, useParams} from 'react-router'
-import {updateCampaign} from '../../core/_requests'
+import {useParams} from 'react-router'
+import {updateCampaignDetails} from '../../core/_requests'
+import {toast} from 'react-toastify'
+import {CampaignSettings} from '../createCampaignSteps/CampaignSetting'
+import {workingHour} from '../../core/_models'
 
 export const SettingsAnalyticsPage = ({
   campaignName,
   excludeOtherCampaignLeadValue,
   excludeTeamCampaignLeadValue,
+  getCampaignData,
+  totalLeadsCount,
+  workingHour,
+  workflowName,
 }: {
   campaignName: string | undefined
   excludeOtherCampaignLeadValue: boolean | undefined
   excludeTeamCampaignLeadValue: boolean | undefined
+  getCampaignData: () => Promise<void>
+  totalLeadsCount: number | undefined
+  workingHour: workingHour | undefined
+  workflowName: string | undefined
 }) => {
   const {formatMessage} = useIntl()
-  const {campaignId} = useParams()
   const [excludeTeamCampaignLead, setExcludeTeamCampaignLead] = useState<boolean | undefined>()
   const [excludeOtherCampaignLead, setExcludeOtherCampaignLead] = useState<boolean | undefined>()
-  const [isClicked, setIsClicked] = useState<boolean>(false)
-
-  const navigate = useNavigate()
+  const [name, setName] = useState<string>()
 
   useEffect(() => {
     if (excludeTeamCampaignLeadValue) {
@@ -32,70 +40,25 @@ export const SettingsAnalyticsPage = ({
     }
   }, [excludeTeamCampaignLeadValue, excludeOtherCampaignLeadValue])
 
-  const updateCampaignData = async () => {
-    try {
-      if (campaignId) {
-        const campaignValue = parseInt(campaignId, 10)
-        const {
-          data: {success, errors, data},
-        } = await updateCampaign(campaignValue, excludeOtherCampaignLead, excludeTeamCampaignLead)
-        if (success) {
-          navigate('/campaigns')
-        }
-      }
-    } catch (error: any) {
-      console.log(error)
-    }
-  }
+  useEffect(() => {
+    setName(campaignName)
+  }, [campaignName])
 
   return (
     <>
-      <div className='card row'>
-        <div className='card-body'>
-          <div>
-            <div className='row mb-4'>
-              <div className='col-md-6 w-50 mt-5'>
-                <div className='d-flex justify-content-start gap-3  p-4'>
-                  <label className='w-100'>{formatMessage({id: 'Campaign Name'})}</label>
-                  <input
-                    type='text'
-                    value='Test'
-                    className='change-value-box'
-                    onChange={() => setIsClicked(true)}
-                  />
-                </div>
-                <div className='d-flex justify-content-start gap-3  p-4'>
-                  <label className='w-100'>{formatMessage({id: 'Leads'})}</label>
-                  <input type='text' value='250' className='change-value-box' disabled={true} />
-                </div>
-              </div>
-              <div className='col-md-6 w-50'>
-                <FilterForLeads
-                  setExcludeOtherCampaignLead={setExcludeOtherCampaignLead}
-                  excludeOtherCampaignLead={excludeOtherCampaignLead}
-                  setExcludeTeamCampaignLead={setExcludeTeamCampaignLead}
-                  excludeTeamCampaignLead={excludeTeamCampaignLead}
-                  setIsClicked={setIsClicked}
-                  isSetting={true}
-                />
-              </div>
-            </div>
-          </div>
-          <div className='d-md-flex justify-content-end button-margin me-10'>
-            <div className='d-flex gap-6 justify-content-end w-100'>
-              <BasicButton
-                buttonText={formatMessage({id: 'Save Changes'})}
-                onClick={updateCampaignData}
-                height='44px'
-                border='1px solid #ff8f55'
-                color='#ff8f55'
-                textColor='white'
-                padding='12px 24px'
-                disabled={!isClicked}
-              />
-            </div>
-          </div>
-        </div>
+      <div className='p-8'>
+        <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Settings'})}</div>
+        <CampaignSettings
+          campaignName={campaignName}
+          totalLeadsCount={totalLeadsCount}
+          excludeOtherCampaignLead={excludeOtherCampaignLead}
+          excludeTeamCampaignLead={excludeTeamCampaignLead}
+          workingHour={workingHour}
+          workflowName={workflowName}
+          isCampaignDetails={true}
+          name={name}
+          getCampaignData={getCampaignData}
+        />
       </div>
     </>
   )

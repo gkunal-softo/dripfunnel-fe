@@ -7,44 +7,17 @@ import {AudiencePageAnalytics} from './AudiencePageAnalytics'
 import TreeDiagram from '../../../template/components/TreeStructure'
 import {ActivityLogs} from './ActivityLogs'
 import {CampaignObject} from '../../core/_models'
-import {useParams} from 'react-router-dom'
-import {getCampaignDetails} from '../../core/_requests'
+import {UpdateTimePreferences} from './UpdateTimePreferences'
 
 export const AnalyticsTabSection = ({
-  campaignName,
-  excludeOtherCampaignLead,
-  excludeTeamCampaignLead,
+  campaignData,
+  getCampaignData,
 }: {
-  campaignName: string | undefined
-  excludeOtherCampaignLead: boolean | undefined
-  excludeTeamCampaignLead: boolean | undefined
+  campaignData: CampaignObject | undefined
+  getCampaignData: () => Promise<void>
 }) => {
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
-  const [campaignDataList, setCampaignDataList] = useState<CampaignObject>()
-  const {campaignId} = useParams()
-  const [workFlowSteps, setWorkFlowSteps] = useState()
-
-  const getCampaignData = async () => {
-    try {
-      if (campaignId) {
-        const campaignValue = parseInt(campaignId, 10)
-        const {
-          data: {success, errors, data},
-        } = await getCampaignDetails(campaignValue)
-        if (success) {
-          setCampaignDataList(data)
-          setWorkFlowSteps(data?.workflow?.workflowSteps?.workflowSteps)
-        }
-      }
-    } catch (error: any) {
-      console.log(error)
-    }
-  }
-
-  useEffect(() => {
-    getCampaignData()
-  }, [])
 
   return (
     <>
@@ -57,33 +30,38 @@ export const AnalyticsTabSection = ({
       >
         {
           <Tab title={formatMessage({id: 'Audience'})} className={`mr-3 mt-2`}>
-            <div className='mt-4'>
-              <AudiencePageAnalytics />
-            </div>
+            <AudiencePageAnalytics leadListCountValue={campaignData?.leadLists.length} />
           </Tab>
         }
         <Tab title={formatMessage({id: 'Workflow'})} className={`mr-3 mt-2`}>
-          <div className='mt-4'>
-            <TreeDiagram workflowSteps={workFlowSteps} userIdValue={campaignDataList?.userId} />
-          </div>
+          <TreeDiagram
+            workflowSteps={campaignData?.workflow?.workflowSteps}
+            userIdValue={campaignData?.userId}
+            isCampaign={true}
+            showDescription={true}
+            workflowName={campaignData?.workflow?.name}
+          />
         </Tab>
 
         <Tab title={formatMessage({id: 'Activity Logs'})} className='mr-3 mt-2'>
-          <div className='mt-4'>
-            <ActivityLogs />
-          </div>
+          <ActivityLogs />
         </Tab>
         <Tab title={formatMessage({id: 'Working Hours'})} className='mr-3 mt-2'>
-          <div className='mt-4'></div>
+          <UpdateTimePreferences
+            campaignId={campaignData?.campaignId}
+            workingHour={campaignData?.workingHour}
+          />
         </Tab>
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>
-          <div className='mt-4'>
-            <SettingsAnalyticsPage
-              campaignName={campaignName}
-              excludeOtherCampaignLeadValue={excludeOtherCampaignLead}
-              excludeTeamCampaignLeadValue={excludeTeamCampaignLead}
-            />
-          </div>
+          <SettingsAnalyticsPage
+            campaignName={campaignData?.name}
+            excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
+            excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
+            getCampaignData={getCampaignData}
+            totalLeadsCount={campaignData?.totalLeadsCount}
+            workingHour={campaignData?.workingHour}
+            workflowName={campaignData?.workflow.name}
+          />
         </Tab>
       </Tabs>
     </>

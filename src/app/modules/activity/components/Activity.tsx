@@ -10,6 +10,9 @@ import {getUserActivity, updateUserActivity} from '../core/_requests'
 import {Limit, LimitType} from '../core/models/LimitType'
 import {ActivityTypeMessage} from './ActivityTypeMessage'
 import {Spinner} from '../../widgets/components/General/Spinner'
+import {toast} from 'react-toastify'
+import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {PageHeading} from '../../template/components/PageHeading'
 
 export function Activity() {
   const {formatMessage} = useIntl()
@@ -46,11 +49,15 @@ export function Activity() {
   const updateUserLimit = async (body: Record<string, string | number>) => {
     try {
       const {
-        data: {success},
+        data: {success, errors},
       } = await updateUserActivity(body)
       if (success) {
         getActivity()
         setDragged(false)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (error) {
       console.log(error)
@@ -60,7 +67,7 @@ export function Activity() {
   const getActivity = async () => {
     try {
       const {
-        data: {data: data, success},
+        data: {data: data, success, errors},
       } = await getUserActivity()
       if (success) {
         setLoader(false)
@@ -69,6 +76,10 @@ export function Activity() {
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
     } catch (err: any) {
       setLoader(false)
@@ -93,15 +104,20 @@ export function Activity() {
         <Spinner />
       ) : (
         <>
-          <PageTitle
-            // breadcrumbs={<></>}
-            description={formatMessage({id: 'Activity'})}
-          >
-            {formatMessage({id: 'Activity'})}
-          </PageTitle>
-          <div className='d-md-flex flex-md-row d-flex flex-column'>
-            <div className='settings-profile-container activity-control'>
-              <div className='card row'>
+          <div className='card p-8'>
+            <PageHeading
+              title={formatMessage({id: 'Activity Control'})}
+              description={formatMessage({
+                id: 'Activity control is a fundamental aspect of ensuring data privacy and user security in a web app.',
+              })}
+              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ACTIVITY.CONTROL.TITLE'})}
+              breadcrumbs={profileBreadCrumbs}
+              breadcrumbTitle={formatMessage({id: 'Activity Control'})}
+            ></PageHeading>
+          </div>
+          <div className='d-md-flex flex-md-row d-flex flex-column pt-8 acivity-main-block'>
+            <div className='activity-control settings-profile-container'>
+              <div className='card row ms-0'>
                 <div className='card-body'>
                   <div className='d-md-flex justify-content-between'>
                     <div>
@@ -127,7 +143,7 @@ export function Activity() {
                     </div>
                   </div>
 
-                  <div className='table table-responsive h-100'>
+                  <div className='table table-responsive h-100 pt-8'>
                     <Table className='w-100'>
                       <tbody>
                         {userActivityControl &&
@@ -167,7 +183,7 @@ export function Activity() {
                 </div>
               </div>
             </div>
-            <div className='settings-profile-container profile-shield'>
+            <div className='profile-shield ms-8 settings-profile-container'>
               <div className='card row'>
                 <div className='card-body'>
                   <div>

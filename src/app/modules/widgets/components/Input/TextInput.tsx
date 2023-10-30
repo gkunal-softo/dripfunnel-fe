@@ -116,7 +116,7 @@ const TextInput = ({
             <Field
               // id='t_login_toc_agree'
               className={`${
-                isCheckbox ? 'form-check-input ' : clsx('form-control h-40px font-size-12')
+                isCheckbox ? 'form-check-input' : clsx('form-control h-40px font-size-12')
               }`}
               type={fieldType}
               name={fieldName}
@@ -127,7 +127,7 @@ const TextInput = ({
               // id='t_login_toc_agree'
               className={`${
                 isCheckbox
-                  ? 'form-check-input terms mb-n1'
+                  ? 'form-check-input terms mb-n1 cursor-pointer'
                   : clsx(
                       'form-control font-size-14 login-input',
                       {

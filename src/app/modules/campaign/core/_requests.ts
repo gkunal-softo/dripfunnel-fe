@@ -9,9 +9,15 @@ export const GET_ALL_TIMEZONES = `${API_URL}/timezones`
 export const GET_ALL_WORKFLOW = `${API_URL}/workflow`
 export const CREATE_WORKINGHOUR = `${API_URL}/campaign/workinghour`
 export const ADD_WORKFLOW = `${API_URL}/campaign/add-workflow`
-
-export const getAllCampaigns = () => {
-  return axios.get(`${GET_CAMPAIGNS_URL}`, {
+export const ACTIVE_TO_INACTIVE_CAMPAIGN = `${API_URL}/campaign/status/active-to-inactive`
+export const INACTIVE_TO_ACTIVE_CAMPAIGN = `${API_URL}/campaign/status/inactive-to-active`
+export const DELETE_CAMPAIGN = `${API_URL}/campaign`
+export const CHECK_LINKEDIN = `${API_URL}/campaign/check-linkedIn-creds`
+export const getAllCampaigns = (status?: string) => {
+  const object = {
+    status,
+  }
+  return axios.get(`${GET_CAMPAIGNS_URL}?${serialize(object)}`, {
     validateStatus() {
       return true
     },
@@ -121,6 +127,85 @@ export const updateCampaign = (
     excludeOtherCampaignLead: excludeOtherCampaignLead,
   }
   return axios.put(`${GET_CAMPAIGNS_URL}/status/draft-to-inactive/${campaignId}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateStatusActiveToInactive = (campaignId: number) => {
+  return axios.put(`${ACTIVE_TO_INACTIVE_CAMPAIGN}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateStatusInactiveToActive = (campaignId: number) => {
+  return axios.put(`${INACTIVE_TO_ACTIVE_CAMPAIGN}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const deleteCampaign = (campaignId: number) => {
+  return axios.delete(`${DELETE_CAMPAIGN}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const deleteLeadList = (campaignId: number, leadListId: number) => {
+  return axios.delete(`${DELETE_CAMPAIGN}/${campaignId}/delete-leadlist/${leadListId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateCampaignDetails = (
+  campaignId: number,
+  excludeOtherCampaignLead?: boolean | undefined,
+  excludeTeamCampaignLead?: boolean | undefined,
+  name?: string | undefined
+) => {
+  const payload = {
+    excludeTeamCampaignLead: excludeTeamCampaignLead,
+    excludeOtherCampaignLead: excludeOtherCampaignLead,
+    name: name,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/update/${campaignId}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateWorkingHours = (
+  workingHourId: number,
+  startTime: number,
+  endTime: number,
+  includeWeekEnds: boolean | undefined,
+  timezoneId: number
+) => {
+  const payload = {
+    startTime: startTime,
+    endTime: endTime,
+    includeWeekEnds: includeWeekEnds,
+    timezoneId: timezoneId,
+    workingHourId: workingHourId,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/update-workinghour/${workingHourId}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const checkLinkedIn = () => {
+  return axios.get(`${CHECK_LINKEDIN}`, {
     validateStatus() {
       return true
     },

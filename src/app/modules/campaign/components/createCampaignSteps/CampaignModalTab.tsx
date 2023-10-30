@@ -3,13 +3,19 @@ import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
 import {FileUpload} from '../../../widgets/components/FileUpload'
+import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 
 export const CampaignModalTab = ({
   linkedInURL,
   setLinkedInURL,
+  linkedinUrlFormat,
+  setLinkedinUrlFormat,
 }: {
   linkedInURL: string
   setLinkedInURL: (value: string) => void
+  linkedinUrlFormat: boolean
+  setLinkedinUrlFormat: (value: boolean) => void
 }) => {
   const {formatMessage} = useIntl()
   // useStates
@@ -38,19 +44,32 @@ export const CampaignModalTab = ({
                 <div className='mt-4'>
                   <div className='mt-5'>
                     {formatMessage({id: 'Filter profiles in the '})}
-                    <span className='text-add-search'>
+                    <span className='text-add-search text-decoration-underline'>
                       {formatMessage({id: 'Linkedin search'})}
                     </span>
                     &nbsp;{formatMessage({id: 'and paste the URL below '})}
                     <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
+                    <ToolTipUI
+                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                    />
                   </div>
                   <input
                     type='text'
-                    className='custom-url-box'
-                    placeholder='Enter search url...'
+                    className={`${
+                      linkedinUrlFormat ? 'border-danger' : ''
+                    } ps-5 mt-3 py-6 custom-url-box`}
+                    placeholder={formatMessage({id: 'https:'})}
                     value={linkedInURL}
-                    onChange={(e) => setLinkedInURL(e.target.value)}
+                    onChange={(e) => {
+                      setLinkedInURL(e.target.value)
+                      setLinkedinUrlFormat(false)
+                    }}
                   />
+                  {linkedinUrlFormat && (
+                    <p className='text-danger mt-1'>
+                      {formatMessage({id: 'Please enter valid url format'})}
+                    </p>
+                  )}
                 </div>
               </div>
             </Tab>
@@ -59,15 +78,18 @@ export const CampaignModalTab = ({
             <div className='mt-4'>
               <div>
                 <div className='mt-5'>
-                  {formatMessage({id: 'Insert the LinkedIn profile URLs into this field'})}
+                  {formatMessage({id: 'Insert the LinkedIn profile URLs'})}
                   <span className='text-danger'>{formatMessage({id: '*'})}</span>
+                  <ToolTipUI
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                  />
                 </div>
                 <textarea
                   required
-                  className='custom-profileUrl-box'
+                  className='custom-profileUrl-box mt-3 ps-6'
                   id='w3review'
                   name='w3review'
-                  placeholder='Enter profile URLs...'
+                  placeholder={formatMessage({id: 'https:'})}
                 ></textarea>
               </div>
             </div>
@@ -76,17 +98,30 @@ export const CampaignModalTab = ({
           <Tab title={formatMessage({id: 'Upload CSV file'})} className='mr-3 mt-2'>
             <div className='mt-4'>
               <div>
+                <div className='mt-5'>
+                  {formatMessage({id: 'Enter name of the file'})}
+                  <span className='text-danger'>{formatMessage({id: '*'})}</span>
+                  <ToolTipUI
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                  />
+                </div>
                 <input
                   type='text'
-                  className='custom-url-box'
-                  placeholder='Enter file name...'
+                  className='custom-url-box mt-3 ps-6 py-6'
+                  placeholder='Enter file name'
                   required
                 />
-                <div className='d-flex flex-column align-items-center' onClick={handleOpen}>
+                <div className='d-flex flex-column align-items-end mt-8' onClick={handleOpen}>
                   {' '}
-                  <button className='btn custom-btn-upload-csv'>
-                    {formatMessage({id: 'Upload CSV'})}
-                  </button>
+                  <BasicButton
+                    height='40px'
+                    border='1px solid var(--orange-color)'
+                    color='#fff'
+                    textColor='var(--orange-color)'
+                    padding='12px 16px'
+                    buttonText='Upload CSV'
+                    minWidth={56}
+                  />
                 </div>
                 <FileUpload
                   fileSize={2097152}

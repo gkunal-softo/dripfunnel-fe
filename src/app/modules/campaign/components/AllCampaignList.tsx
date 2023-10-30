@@ -1,13 +1,16 @@
 import React, {useEffect, useState} from 'react'
 import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
-import {getAllCampaigns, createCampaigns} from '../core/_requests'
+import {getAllCampaigns, createCampaigns, checkLinkedIn} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {campaignObject, newCampaignObject} from '../core/_models'
+import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {PageHeading} from '../../template/components/PageHeading'
+import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {LinkedInModal} from './view/LinkedInModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -18,13 +21,14 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
+  const [checkedValue, setcheckedValue] = useState(false)
 
-  const getCampaignsList = async () => {
+  const getCampaignsList = async (status?: string) => {
     try {
       setGetCampaignsLoader(true)
       const {
         data: {success, errors, data},
-      } = await getAllCampaigns()
+      } = await getAllCampaigns(status)
       if (success) {
         setCampaignsData(data)
         setGetCampaignsLoader(false)
@@ -63,49 +67,91 @@ export const AllCampaignList = () => {
       console.log(err)
     }
   }
+
+  const checkButton = async () => {
+    try {
+      if (campaignsData.length == 0) {
+        const {
+          data: {success, errors, data},
+        } = await checkLinkedIn()
+        if (success) {
+          if (!data.isLinkedInCredsAvailable) {
+            setOpenLinkedInModal(true)
+          } else {
+            setOpenCampaignModal(true)
+          }
+        }
+      } else {
+        setOpenCampaignModal(true)
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
   useEffect(() => {
     getCampaignsList()
   }, [])
 
+  const handleToggleResponseClick = (e: any) => {
+    if (e.target.checked) {
+      setcheckedValue(true)
+      getCampaignsList('ACTIVE')
+    } else {
+      setcheckedValue(false)
+      getCampaignsList()
+    }
+  }
+
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
+  const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
+
   return (
     <>
-      <div className='d-flex justify-content-between px-2'>
-        <div>
-          <h4 className='mb-4'> {formatMessage({id: 'Campaigns'})}</h4>
-        </div>
-        <div>
-          <button
-            className='btn height-36 d-flex align-items-center font-size-13 text-white create-campaign-btn'
-            onClick={() => setOpenCampaignModal(true)}
-          >
-            {formatMessage({id: 'New campaign'})}
-          </button>
-        </div>
-      </div>
-      <div className='d-flex justify-content-md-start align-items-center gap-3 flex-md-row flex-column bg-white p-5 mt-5 top-bar'>
-        <div className='d-flex'>
-          <div>
-            <div className='position-relative w-100 search-container'>
-              <div className='search-icon'>
-                <img src={toAbsoluteUrl('/media/icons/investor/search.svg')} alt='search icon' />
-              </div>
+      <div className='bg-white bar mb-5'>
+        <div className='title d-md-flex justify-content-md-between p-8'>
+          <PageHeading
+            title={formatMessage({id: 'Campaign'})}
+            description={formatMessage({
+              id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={formatMessage({id: 'Campaign'})}
+          ></PageHeading>
+          <div className='d-flex align-items-md-end flex-md-column'>
+            <BasicButton
+              buttonText={formatMessage({id: 'Create campaign'})}
+              onClick={() => checkButton()}
+              height='40px'
+              color='var(--orange-color)'
+              hoverColor='var(--orange-hover-color)'
+              textColor='#fff'
+              padding='12px 16px'
+            />
+            <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0'>
               <input
-                type='search'
-                className='w-100 h-40px  border border-gray-300 rounded-end  ps-12 d-md-block d-none font-size-13 tabs-investordb form-label'
-                id='placeholder_text_color'
-                placeholder='Search Campaigns '
+                id='activeOnlyCheckbox'
+                className='form-check-input custom-checkbox'
+                type='checkbox'
+                checked={checkedValue}
+                onChange={(e) => handleToggleResponseClick(e)}
               />
+              <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
             </div>
           </div>
-          <div className='d-flex align-items-center gap-3 px-3 rounded-1 h-40px font-size-12 rounded-start-0'>
-            <input type='checkbox' id='active-checkbox' />
-            <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
-          </div>
         </div>
       </div>
-      <div className='separator border-gray-200'></div>
-      <CampaignListTableHead campaignsData={campaignsData} />
+      <div className='border-gray-200'></div>
+      <CampaignListTableHead
+        campaignsData={campaignsData}
+        getCampaignsList={getCampaignsList}
+        checkedValue={checkedValue}
+      />
+      <LinkedInModal
+        openLinkedInModal={openLinkedInModal}
+        setOpenLinkedInModal={setOpenLinkedInModal}
+        setOpenLinkedIn={setOpenLinkedInModal}
+      ></LinkedInModal>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}

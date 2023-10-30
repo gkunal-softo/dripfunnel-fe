@@ -177,9 +177,9 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
   return (
     <>
       {getLocaleApiLoading ? <Spinner /> : null}
-      <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
-        <div className='fs-6 fw-semibold pb-4'>{formatMessage({id: 'Locale Settings'})}</div>
-        <div className='mt-md-8  w-100'>
+      <div className='p-8 locale-container'>
+        <div className='fs-6 fw-semibold pb-8'>{formatMessage({id: 'Locale Settings'})}</div>
+        <div className='w-100'>
           <Formik
             initialValues={localeInitialValues}
             validationSchema={localSchema}
@@ -234,7 +234,7 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
                       width={5}
                     />
                   </div>
-                  <div className='d-flex justify-content-end button-margin me-10'>
+                  <div className='d-flex justify-content-end button-margin'>
                     <CustomButton
                       isSubmitting={formik.isSubmitting}
                       isValid={formik.isValid}
@@ -242,8 +242,9 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
                       loading={loading}
                       width={2}
                       widthLoading={2}
-                      margin={'me-3'}
+                      margin={'me-0'}
                       height={44}
+                      marginButtom='mb-0'
                     />
                   </div>
                 </Form>

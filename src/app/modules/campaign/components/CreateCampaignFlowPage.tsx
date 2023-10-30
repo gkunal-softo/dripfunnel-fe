@@ -7,18 +7,23 @@ import {SelectTimePreferences} from './createCampaignSteps/SelectTimePreferences
 import {SelectWorkflowPage} from './createCampaignSteps/SelectWorkflowPage'
 import {CampaignSettingsPage} from './createCampaignSteps/CampaignSettingsPage'
 import '../styles/_campaign.scss'
+import {useAuth} from '../../../../../src/app/modules/auth/core/Auth'
 
 export const CreateCampaignFlowPage = () => {
   const stepperRef = useRef<HTMLDivElement | null>(null)
-  const stepper = useRef<StepperComponent | null>(null)
+  const stepper = useRef<StepperComponent | null>()
   const {formatMessage} = useIntl()
+  const {stepperIndex, setStepperIndex} = useAuth()
   // useStates
   const [, setsteps] = useState<any>(stepper.current?.currentStepIndex)
-  const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(false)
+  const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(true)
   const [isApiCalled, setIsApiCalled] = useState<boolean>(false)
-
   const loadStepper = () => {
     stepper.current = StepperComponent.createInsance(stepperRef.current as HTMLDivElement)
+    if (stepperIndex) {
+      stepper.current?.goto(stepperIndex)
+    }
+    setStepperIndex(null)
   }
 
   const prevStep = () => {
@@ -52,11 +57,11 @@ export const CreateCampaignFlowPage = () => {
     <>
       <div
         ref={stepperRef}
-        className='stepper stepper-pills stepper-column d-flex flex-column flex-xl-row flex-row-fluid mx-5 font-size-13'
+        className='stepper stepper-pills stepper-column d-flex flex-column flex-row-fluid font-size-13'
         id='kt_create_account_stepper'
       >
-        <div className='card gap-5 w-100 p-4 rounded-0 spinner'>
-          <div className='d-flex flex-row gap-md-20 gap-10 w-100 px-4 mt-5'>
+        <div className='card gap-5 w-100 p-4 rounded-3'>
+          <div className='d-flex flex-row gap-md-20 gap-10 w-100 px-4 mt-1 justify-content-between'>
             <div className='stepper-item current' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
                 <div className='stepper-icon w-40px h-40px ms-md-0 ms-n8'>
@@ -71,7 +76,7 @@ export const CreateCampaignFlowPage = () => {
                   </div>
                 </div>
               </div>
-              <div className='stepper-line h-40px'></div>
+              <div className='stepper-line'></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
@@ -86,7 +91,7 @@ export const CreateCampaignFlowPage = () => {
                   </div>
                 </div>
               </div>
-              <div className='stepper-line h-40px'></div>
+              <div className='stepper-line'></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
@@ -101,7 +106,7 @@ export const CreateCampaignFlowPage = () => {
                   </div>
                 </div>
               </div>
-              <div className='stepper-line h-40px'></div>
+              <div className='stepper-line '></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
@@ -116,11 +121,13 @@ export const CreateCampaignFlowPage = () => {
                   </div>
                 </div>
               </div>
-              <div className='stepper-line h-40px'></div>
+              <div className='stepper-line'></div>
             </div>
           </div>
+        </div>
+        <div className='card gap-5 w-100 rounded-3 spinner mt-5'>
           <div className='d-flex flex-row-fluid bg-body rounded'>
-            <div className='py-2 w-100 px-3'>
+            <div className='w-100'>
               <div className='current' data-kt-stepper-element='content'>
                 <AddLeadsPage submitStep={submitStep} />
               </div>

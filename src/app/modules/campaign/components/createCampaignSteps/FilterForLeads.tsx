@@ -21,41 +21,45 @@ export const FilterForLeads = ({
 
   return (
     <>
-      <div className='filter-selection'>
-        <div className='card mt-0 fs-6 flex-row mb-md-4 mb-8 '>
+      <div className=''>
+        <div className='mt-0 fs-6 flex-row mb-md-4 mb-8 '>
           <div className='ms-8'>
             <div className=' fw-bold mb-1'>
               {formatMessage({id: 'Do not add a lead to the Campaign if:'})}
             </div>
             <div className='d-flex justify-content-start gap-5 mt-8'>
               <input
-                className='mt-2'
-                type='checkbox'
-                onChange={(e) => {
-                  setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
-                  isSetting && setIsClicked(true)
-                }}
-                checked={excludeTeamCampaignLead}
-              />{' '}
-              <label>
-                {formatMessage({id: 'Same leads found in an other campaigns'})}
-                <span>{formatMessage({id: '(recommended)'})}</span>
-              </label>
-            </div>
-            <div className='d-flex justify-content-start gap-5 mt-8'>
-              <input
-                className='mt-2'
+                className='form-check-input col-form-label form-check-input custom-checkbox'
                 type='checkbox'
                 onChange={(e) => {
                   setExcludeOtherCampaignLead && setExcludeOtherCampaignLead(e.target.checked)
                   isSetting && setIsClicked(true)
                 }}
                 checked={excludeOtherCampaignLead}
+              />{' '}
+              <div>
+                <span className='fw-bold'>
+                  {formatMessage({id: 'Same leads found in an other campaigns'})}
+                </span>
+                <span className='fw-normal'>{formatMessage({id: '(recommended)'})}</span>
+              </div>
+            </div>
+            <div className='d-flex justify-content-start gap-5 mt-8'>
+              <input
+                className='form-check-input col-form-label form-check-input custom-checkbox'
+                type='checkbox'
+                onChange={(e) => {
+                  setExcludeTeamCampaignLead && setExcludeTeamCampaignLead(e.target.checked)
+                  isSetting && setIsClicked(true)
+                }}
+                checked={excludeTeamCampaignLead}
               />
-              <label>
-                {formatMessage({id: 'Same leads found in campaigns of your team members'})}
-                <span>{formatMessage({id: '(recommended)'})}</span>
-              </label>
+              <div>
+                <span className='fw-bold'>
+                  {formatMessage({id: 'Same leads found in campaigns of your team members'})}
+                </span>
+                <span className='fw-normal'>{formatMessage({id: '(recommended)'})}</span>
+              </div>
             </div>
           </div>
         </div>

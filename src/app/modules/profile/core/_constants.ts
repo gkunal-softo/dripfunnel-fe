@@ -16,6 +16,59 @@ export const profileBreadCrumbs: Array<PageLink> = [
   },
 ]
 
+export const campaignDetailsBreadCrumbs: Array<PageLink> = [
+  {
+    title: 'Home',
+    path: '/',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+  {
+    title: 'Campaign',
+    path: '/campaigns',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
+export const workflowBreadCrumbs: Array<PageLink> = [
+  {
+    title: 'Home',
+    path: '/',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+  {
+    title: 'Workflow',
+    path: '/workflow',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
+
 export const socialMediaData = [
   {
     id: 1,

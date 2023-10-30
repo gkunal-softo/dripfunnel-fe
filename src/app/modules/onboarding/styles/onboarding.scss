@@ -222,3 +222,15 @@
   width: 50px;
   height: 50px;
 }
+
+.accordion-item {
+  border-radius: 4px !important;
+  border-width: 1px !important;
+  border-color: #145da3 !important;
+}
+
+.accordion-button:not(.collapsed) {
+  color: #000 !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+}

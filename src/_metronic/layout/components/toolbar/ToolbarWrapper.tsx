@@ -31,6 +31,7 @@ import {toast} from 'react-toastify'
 import {CountryModel} from '../../../../app/modules/profile/core/_models'
 import useGetBillingData from '../../../../app/hooks/useGetBillingData'
 import {Team} from '../../../../app/modules/profile/components/Team'
+import {PageHeading} from '../../../../app/modules/template/components/PageHeading'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -56,6 +57,8 @@ const ToolbarWrapper = () => {
   const [paypalId, setPaypalId] = useState<string>()
   const [totalEarning, setTotalEarning] = useState<string>()
   const [totalReferred, setTotalReferred] = useState<string>()
+  const [totalPaidUsers, setTotalPaidUsers] = useState<string>()
+  const [totalTrialUsers, setTotalTrialUsers] = useState<string>()
   const [userList, setUserList] = useState<any[]>([])
   const [pendingUsersList, setPendingUsersList] = useState<any[]>([])
   const [linkedinEmail, setLinkedinEmail] = useState<string>('')
@@ -180,8 +183,10 @@ const ToolbarWrapper = () => {
         data: {success, data, errors},
       } = await getTotalReferralEarning()
       if (success) {
-        setTotalEarning(data.earnings)
+        setTotalEarning(data.totalEarnings)
         setTotalReferred(data.totalReferred)
+        setTotalPaidUsers(data.user_trail_referred)
+        setTotalTrialUsers(data.user_subscribed_referred)
       } else {
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -249,7 +254,7 @@ const ToolbarWrapper = () => {
     config.app?.pageTitle?.display
   )
   return (
-    <div id='kt_app_toolbar' className={clsx('app-toolbar pt-4')}>
+    <div id='kt_app_toolbar' className={clsx('app-toolbar')}>
       <div
         id='kt_app_toolbar_container'
         className={clsx(
@@ -267,47 +272,52 @@ const ToolbarWrapper = () => {
           {isPageTitleVisible && <PageTitleWrapper />}
           <Toolbar />
         </div>
-
         {location.pathname.includes('settings') && (
-          <Tabs
-            activeTab={1}
-            className='font-size-13'
-            ulClassName='text-muted  dark-border setting-tabs'
-            activityClassName='bg-primary'
-            onClick={(event, tab) => setKey(tab)}
-          >
-            <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-              <PageTitle
+          <>
+            <div className='card p-8 w-100'>
+              <PageHeading
+                title={formatMessage({id: 'Settings'})}
+                description={formatMessage({
+                  id: 'Settings in a web app provide users with customizable options to tailor their experience and preferences.',
+                })}
+                tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.SETTINGS.TITLE'})}
                 breadcrumbs={profileBreadCrumbs}
-                description={formatMessage({id: 'Settings'})}
-              >
-                {formatMessage({id: 'Settings'})}
-              </PageTitle>
-              <div className='mt-4 '>
-                <User
-                  key={key}
-                  getApiLoading={getApiLoading}
-                  setImgName={setImgName}
-                  imgName={imgName}
-                  countryOptions={countryOptions}
-                  linkedinEmail={linkedinEmail}
-                />
-              </div>
-            </Tab>
-
-            {
-              <Tab title={formatMessage({id: 'Billing'})} className={`mr-3 mt-2`}>
-                <div className='mt-4'>
-                  <Billing
+                breadcrumbTitle={formatMessage({id: 'Settings'})}
+              ></PageHeading>
+            </div>
+            <Tabs
+              activeTab={1}
+              className='font-size-13'
+              ulClassName='text-muted  dark-border setting-tabs'
+              activityClassName='bg-primary'
+              onClick={(event, tab) => setKey(tab)}
+            >
+              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
+                <div className='mt-4 '>
+                  <User
                     key={key}
-                    billingData={billingData}
-                    selected={selected}
-                    onAccessBillingPortal={onAccessBillingPortal}
+                    getApiLoading={getApiLoading}
+                    setImgName={setImgName}
+                    imgName={imgName}
+                    countryOptions={countryOptions}
+                    linkedinEmail={linkedinEmail}
                   />
                 </div>
               </Tab>
-            }
-            {/* <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
+
+              {
+                <Tab title={formatMessage({id: 'Billing'})} className={`mr-3 mt-2`}>
+                  <div className='mt-4'>
+                    <Billing
+                      key={key}
+                      billingData={billingData}
+                      selected={selected}
+                      onAccessBillingPortal={onAccessBillingPortal}
+                    />
+                  </div>
+                </Tab>
+              }
+              {/* <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
               <div className='mt-4'>
                 <Team
                   key={key}
@@ -319,25 +329,28 @@ const ToolbarWrapper = () => {
               </div>
             </Tab> */}
 
-            <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
-              <div className='mt-4'>
-                <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
-              </div>
-            </Tab>
+              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
+                <div className='mt-4'>
+                  <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
+                </div>
+              </Tab>
 
-            <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
-              <div className='mt-4'>
-                <Referral
-                  key={key}
-                  paypalId={paypalId}
-                  referral={referral}
-                  totalEarning={totalEarning}
-                  totalReferred={totalReferred}
-                  setPaypalId={setPaypalId}
-                />
-              </div>
-            </Tab>
-          </Tabs>
+              <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
+                <div className='mt-4'>
+                  <Referral
+                    key={key}
+                    paypalId={paypalId}
+                    referral={referral}
+                    totalEarning={totalEarning}
+                    totalReferred={totalReferred}
+                    setPaypalId={setPaypalId}
+                    totalPaidUsers={totalPaidUsers}
+                    totalTrialUsers={totalTrialUsers}
+                  />
+                </div>
+              </Tab>
+            </Tabs>
+          </>
         )}
       </div>
     </div>

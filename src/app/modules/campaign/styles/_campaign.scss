@@ -11,10 +11,8 @@
 }
 
 .create-campaign-btn {
-  background-color: #ff8f55;
-  &:hover {
-    background-color: var(--orange-color) !important;
-  }
+  border: 1px solid var(--orange-color) !important;
+  color: var(--orange-color) !important;
 }
 
 .campaigns-table tbody tr td {
@@ -28,21 +26,19 @@
 }
 
 .campaigns-table tbody tr td:first-child {
-  padding-left: 16px;
+  padding-left: 26px;
   padding-right: 12px;
   min-width: 270px;
   border-radius: 10px 0 0 10px;
 }
-
+.campaign-row {
+  background-color: #0173e1 !important;
+}
 .campaigns-table thead tr th:first-child {
   padding-left: 16px;
   padding-right: 12px;
   min-width: 270px;
   border-radius: 0 0 0 10px;
-}
-
-.campaigns-table thead .table-head-text {
-  color: #ff8f55;
 }
 
 .campaigns-table thead tr th:nth-child(2) {
@@ -62,7 +58,7 @@
 }
 
 .campaigns-table thead tr th:nth-child(6) {
-  width: 30%;
+  width: 40%;
 }
 
 .campaigns-table thead tr th:nth-child(7) {
@@ -73,6 +69,9 @@
   padding-left: 16px;
   padding-right: 12px;
   border-radius: 0 0 10px 0;
+  &:hover {
+    background-color: green !important;
+  }
 }
 
 .campaigns-table tbody tr {
@@ -138,7 +137,7 @@
   align-items: center;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  border-radius: 4px;
+  border-radius: 20px;
 }
 
 .toggle-button.active {
@@ -151,7 +150,7 @@
   background-color: #8ac44c;
   margin: 0 3px 0 3px;
   transition: transform 0.3s ease;
-  border-radius: 4px;
+  border-radius: 50%;
 }
 
 .toggle-button.active .slider {
@@ -159,7 +158,7 @@
 }
 
 .toggle-button.not-active .slider {
-  background-color: #ff8f55;
+  background-color: var(--orange-color) !important;
 }
 
 .progress-vertical {
@@ -201,9 +200,14 @@
   color: white;
   width: 148px;
   height: 40px;
+
   &:hover {
     background-color: #0173e1 !important;
   }
+}
+
+.leadList-name {
+  color: #a1a5b7;
 }
 
 //Add account
@@ -295,16 +299,16 @@
 
 .custom-name-box {
   padding: 10px;
-  border-radius: 5px;
+  border-radius: 10px;
   width: 100%;
-  border: 1px solid #0173e1;
-  height: 30px;
+  border: 1px solid #808080;
+  height: 40px;
 }
 
 .custom-name-box:focus {
   outline: none;
-  border-color: #0173e1;
-  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+  border-color: #808080;
+  box-shadow: 0 0 2px #808080;
 }
 
 .modal-head-campaign {
@@ -339,33 +343,33 @@
   padding: 10px;
   border-radius: 5px;
   width: 100%;
-  border: 1px solid #0173e1;
+  border: 1px solid #808080;
   height: 30px;
   margin-top: 1.5rem;
 }
 
 .custom-url-box:focus {
   outline: none;
-  border-color: #0173e1;
-  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+  border-color: #808080;
+  box-shadow: 0 0 2px #808080;
 }
 
 .text-add-search {
-  color: #ff8f55;
+  color: #145da3;
 }
 
 .custom-profileUrl-box {
   padding: 10px;
   border-radius: 5px;
   width: 100%;
-  border: 1px solid #0173e1;
+  border: 1px solid #808080;
   margin-top: 1.5rem;
 }
 
 .custom-profileUrl-box {
   outline: none;
-  border-color: #0173e1;
-  box-shadow: 0 0 2px rgba(0, 0, 255, 0.5);
+  border-color: #808080;
+  box-shadow: 0 0 2px #808080;
 }
 
 .custom-btn-upload-csv {
@@ -419,4 +423,76 @@
 
 .spinner {
   min-height: 100vh;
+}
+
+// campaign dropdown
+
+.campaign-dropdown {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden;
+  position: absolute;
+  top: 55%;
+  right: 3%;
+  width: 100px;
+  z-index: 1;
+}
+
+.leadList-dropdown {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden;
+  position: absolute;
+  top: 45%;
+  right: 3%;
+  width: 100px;
+  z-index: 1;
+}
+
+.active-primary {
+  background-color: var(--blue-color) !important;
+}
+
+.initial-width {
+  width: 150px !important;
+  left: 0;
+}
+
+.bar {
+  border-radius: 10px 10px 10px 10px;
+}
+
+.custom-checkbox:checked {
+  background-color: var(--orange-color) !important;
+}
+
+.custom-checkbox {
+  border-color: var(--orange-color) !important;
+}
+
+.modal-50w {
+  width: 50% !important;
+}
+
+.setting-page {
+  border: 1px solid rgba(128, 128, 128, 0.5);
+  border-radius: 10px;
+}
+
+.campaigns-setting-table tbody tr td:nth-child(1) {
+  width: 26%;
+  padding-bottom: 24px;
+}
+
+.campaigns-setting-table tbody tr td:nth-child(3) {
+  padding-bottom: 24px;
+  padding-left: 24px;
+}
+
+.campaigns-setting-table tbody tr td:nth-child(2) {
+  padding-bottom: 24px;
+}
+
+.bottom-bar {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  color: var(--);
 }

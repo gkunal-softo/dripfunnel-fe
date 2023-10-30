@@ -132,6 +132,7 @@ export function ResetPassword() {
                 isValid={formik.isValid}
                 buttonText={formatMessage({id: 'Update Password Now'})}
                 loading={loading}
+                height={40}
               />
             </Form>
           )}

@@ -162,7 +162,7 @@ export function Registration() {
           }
           return (
             <Form
-              className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework px-3 pe-0'
+              className='form w-100 fv-plugins-bootstrap5 fv-plugins-framework px-3 pe-0 ps-0'
               id='kt_login_signup_form'
             >
               <div className='text-center mb-10'>
@@ -178,8 +178,8 @@ export function Registration() {
 
               {errorsArray?.map((error: string) => <CustomToast status={error} />)}
 
-              <div className='row d-md-flex justify-content-between'>
-                <div className='col-md-6 ps1'>
+              <div className='row d-flex justify-content-between'>
+                <div className='col-6 ps1'>
                   <TextInput
                     fieldType={'text'}
                     label={formatMessage({id: 'First Name'})}
@@ -191,7 +191,7 @@ export function Registration() {
                     isStarRequired={true}
                   />
                 </div>
-                <div className='col-md-6'>
+                <div className='col-6'>
                   <TextInput
                     fieldType={'text'}
                     label={formatMessage({id: 'Last Name'})}
@@ -261,7 +261,7 @@ export function Registration() {
                   buttonText={formatMessage({id: 'Sign Up'})}
                   loading={loading}
                   isAcceptTermsPresent={true}
-                  height={48}
+                  height={40}
                   marginButtom={'m-0'}
                 />
               </div>

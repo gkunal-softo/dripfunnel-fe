@@ -60,7 +60,7 @@ export const getSingleWorkflow = (workflowId: number) => {
 export const createWorkflowStep = (
   workflowId: number,
   workflowStepId: number | null,
-  workflowActionId: string,
+  workflowActionId: string | undefined,
   isPositive: boolean | null
 ) => {
   if (workflowStepId) {
