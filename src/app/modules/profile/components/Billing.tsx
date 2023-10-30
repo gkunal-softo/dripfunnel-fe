@@ -174,7 +174,7 @@ export function Billing({
                 id: 'You can manage your subscription, payment menthod, and download invoices from your billing portal.',
               })}
             </h6>
-            <div className='d-flex my-5 gap-3 flex-wrap'>
+            <div className='d-flex mt-5 gap-3 flex-wrap'>
               <BasicButton
                 buttonText={
                   billingData?.status === 'canceled'

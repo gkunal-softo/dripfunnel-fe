@@ -1,10 +1,14 @@
 import React, {useEffect, useRef, useState} from 'react'
+import {useIntl} from 'react-intl'
 import LeadTable from '../components/LeadTable'
 import LeadFilter from '../components/LeadFilter'
 import {getAllCampaigns, getLeadList, getLeads} from '../core/_requests'
 import {LeadDataObject, LeadListObject} from '../core/model/lead'
 import {campaignObject} from '../../campaign/core/_models'
+import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {PageHeading} from '../../template/components/PageHeading'
 const LeadsHome = () => {
+  const {formatMessage} = useIntl()
   let debounceTimeout: NodeJS.Timeout
   const [getLeadsLoader, setGetLeadsLoader] = useState(true)
   const [searchLead, setSearchLead] = useState('')
@@ -95,6 +99,17 @@ const LeadsHome = () => {
 
   return (
     <>
+      <div className='card p-8 mb-4'>
+        <PageHeading
+          title={formatMessage({id: 'Leads'})}
+          description={formatMessage({
+            id: 'Leads represent the individuals with whom users connect and network.',
+          })}
+          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.LEADS.TITLE'})}
+          breadcrumbs={profileBreadCrumbs}
+          breadcrumbTitle={formatMessage({id: 'Leads'})}
+        ></PageHeading>
+      </div>
       <LeadFilter
         searchLead={searchLead}
         setSearchLead={setSearchLead}

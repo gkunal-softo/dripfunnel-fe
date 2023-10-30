@@ -182,7 +182,7 @@ export function Login() {
                     loading={loading}
                     width={2}
                     widthLoading={2}
-                    height={48}
+                    height={40}
                     marginButtom={'m-0'}
                   />
                 </div>
@@ -254,6 +254,7 @@ export function Login() {
                     widthLoading={2}
                     width={2}
                     margin={'me-5 mt-5'}
+                    height={40}
                   />
                 </Modal.Footer>
               </Form>

@@ -5,6 +5,9 @@ import {timeZone} from '../../core/models/_timeZone'
 import {getLocation} from '../../../auth/core/_requests'
 import {hoursOptions} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
+import {PageHeading} from '../../../template/components/PageHeading'
+import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import '../../../campaign/styles/_campaign.scss'
 
 export const TimePreferences = ({
   timezoneId,
@@ -15,6 +18,7 @@ export const TimePreferences = ({
   setDefaultSelectedEndTime,
   isWeekendsInclude,
   setIsWeekendsInclude,
+  isCampaignDetails,
 }: {
   timezoneId: number | undefined
   setTimezonId: React.Dispatch<React.SetStateAction<number | undefined>>
@@ -24,6 +28,7 @@ export const TimePreferences = ({
   setDefaultSelectedEndTime: React.Dispatch<React.SetStateAction<string>>
   isWeekendsInclude: boolean
   setIsWeekendsInclude: React.Dispatch<React.SetStateAction<boolean>>
+  isCampaignDetails: boolean
 }) => {
   const {formatMessage} = useIntl()
   const [timezoneOptions, setTimezoneOptions] = useState<timeZone[]>([])
@@ -88,14 +93,23 @@ export const TimePreferences = ({
         <Spinner />
       ) : (
         <>
-          {' '}
-          <div className='fs-6 fw-semibold pb-4'>
-            {formatMessage({id: 'Time Preferences Settings'})}
-          </div>
-          <div className='mt-md-8  w-100'>
+          {!isCampaignDetails && (
+            <PageHeading
+              title={formatMessage({id: 'Time preference setting'})}
+              description={formatMessage({
+                id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+              })}
+              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TIME'})}
+              breadcrumbs={profileBreadCrumbs}
+              breadcrumbTitle={
+                formatMessage({id: 'Campaign'}) + ' - Test campaign - Time preference setting'
+              }
+            ></PageHeading>
+          )}
+          <div className={`${!isCampaignDetails ? 'mt-md-8' : ''} w-100`}>
             <div className=' w-100'>
               <div className=' mb-6'>
-                <label className='col-lg-4 col-form-label required'>
+                <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
                   {formatMessage({id: 'TimeZone'})}
                 </label>
 
@@ -126,7 +140,7 @@ export const TimePreferences = ({
                 <div className='col-lg-8'>
                   <div className='row'>
                     <div className='col-lg-6 fv-row'>
-                      <label className='col-lg-4 col-form-label required'>
+                      <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
                         {formatMessage({id: 'Start Time'})}
                       </label>
                       <select
@@ -142,7 +156,7 @@ export const TimePreferences = ({
                     </div>
 
                     <div className='col-lg-6 fv-row'>
-                      <label className='col-lg-4 col-form-label required'>
+                      <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
                         {formatMessage({id: 'End Time'})}
                       </label>
                       <select
@@ -163,15 +177,15 @@ export const TimePreferences = ({
                 <div className='col-lg-8'>
                   <div className='row'>
                     <div className='col-lg-6 fv-row d-flex gap-2'>
-                      <label className='col-form-label required'>
-                        {formatMessage({id: 'Weekends'})}
-                      </label>
                       <input
-                        className='form-check-input col-form-label mt-2'
+                        className='form-check-input col-form-label mt-2 form-check-input custom-checkbox cursor-pointer'
                         type='checkbox'
                         onChange={(e) => setIsWeekendsInclude(e.target.checked)}
                         checked={isWeekendsInclude}
                       />
+                      <label className='col-form-label required pt-3 font-size-14 font-weight-400equired'>
+                        {formatMessage({id: 'Weekends'})}
+                      </label>
                     </div>
                   </div>
                 </div>

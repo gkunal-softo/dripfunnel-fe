@@ -11,7 +11,7 @@ import {AddLeadsModal} from '../view/AddLeadsModal'
 import {CreateLeadList} from '../../core/_requests'
 import {CampaignDropdown} from '../CampaignDropdown'
 import OutsideClickHandler from 'react-outside-click-handler'
-
+import {dateConvert} from '../../core/models/_dateConvert'
 export const AudiencePageAnalytics = ({
   leadListCountValue,
 }: {
@@ -140,98 +140,81 @@ export const AudiencePageAnalytics = ({
         <Spinner />
       ) : (
         <>
-          <div className='w-100 bg-white p-5 d-flex justify-content-between'>
-            <h4>{formatMessage({id: 'Lists of Leads'})}</h4>
-            <BasicButton
-              buttonText={formatMessage({id: 'Add Leads'})}
-              height='44px'
-              onClick={() => setOpenLeadsModal(true)}
-              border='1px solid #ff8f55'
-              color='#ff8f55'
-              textColor='white'
-              padding='12px 24px'
-            />
-          </div>
-          <div className='table-responsive'>
-            <table className='table table-hover campaigns-table'>
-              <tbody className=''>
-                {leadList &&
-                  leadList.map((lead: any) => (
-                    <tr className='bg-white position-relative' key={lead.leadListId}>
-                      <td>
-                        <div className='d-flex justify-content-md-start  align-items-center'>
-                          <img
-                            className='me-3 rounded-circle'
-                            src={toAbsoluteUrl('/media/icons/investor/dummy_profile_user.svg')}
-                            height='55px'
-                            width='55px'
-                          />
-                          <div>
-                            {' '}
-                            <p className='table-body-dynamic-text'>{lead?.name}</p>
+          <div className='px-8 pt-8'>
+            <div className='w-100 bg-white d-flex justify-content-between'>
+              <h4>{formatMessage({id: 'Lists of Leads'})}</h4>
+              <BasicButton
+                buttonText={formatMessage({id: 'Add Leads'})}
+                height='40px'
+                onClick={() => setOpenLeadsModal(true)}
+                border='1px solid var(--orange-color)'
+                color='var(--orange-color)'
+                textColor='white'
+                minWidth={100}
+                hoverColor='var(--orange-hover-color)'
+              />
+            </div>
+            <div className='py-4'>
+              {leadList &&
+                leadList.map((lead: any) => {
+                  return (
+                    <div key={lead.leadId} className='mb-4 Template-Card-Wrapper position-relative'>
+                      <div className='w-100 d-flex flex-column'>
+                        <div className='d-flex flex-row justify-content-between m-8'>
+                          <div className='d-flex flex-row'>
+                            <img
+                              src={toAbsoluteUrl('/media/icons/duotune/general/user1.svg')}
+                              alt='No Image'
+                              height='55px'
+                              width='55px'
+                            />
+                            <div className='d-flex flex-center ms-3'>
+                              <span className='text-dark fw-bold fs-6'>{lead?.name}</span>
+                            </div>
                           </div>
-                        </div>
-                      </td>
-                      <td>
-                        <div className='d-flex justify-content-md-start mb-0'>
-                          <img
-                            className='me-2'
-                            src={toAbsoluteUrl(
-                              '/media/icons/investor/user_icon_with_background.svg'
-                            )}
-                            height='20px'
-                            width='20px'
-                          />
-                          <p className='fw-bold table-body-dynamic-text'>{lead?.LeadsCount}</p>
-                        </div>
-                        <p className='mt-n2 table-body-fix-text'>
-                          {formatMessage({id: 'All leads'})}
-                        </p>
-                      </td>
-                      <td className='w-25'>
-                        <div className='d-flex justify-content-md-start'>
-                          <img
-                            className='me-3 rounded-circle'
-                            src={toAbsoluteUrl('/media/icons/investor/dummy_profile_user.svg')}
-                            height='55px'
-                            width='55px'
-                          />
-                          <div>
-                            {' '}
-                            <p>
-                              {formatMessage({id: 'Retreived from'})}
-                              <span className='table-body-dynamic-text'>
-                                {formatMessage({id: ' URLs'})}
+                          <div className='my-3'>
+                            <div className='d-flex justify-content-md-start mb-0'>
+                              <img
+                                className='me-2'
+                                src={toAbsoluteUrl('/media/icons/investor/user_with_bg.svg')}
+                                height='16px'
+                                width='16px'
+                              />
+                              <span className='fw-bold font-size-14 font-weight-600'>
+                                {lead?.LeadsCount} Leads
                               </span>
-                            </p>
-                            <p className='mt-n3 table-body-dynamic-text'>
-                              {formatMessage({id: 'View report'})}
-                            </p>
+                            </div>
+                            <span className='font-size-12 font-weight-400 text-muted'>
+                              {formatMessage({id: 'All leads'})}
+                            </span>
                           </div>
-                        </div>
-                      </td>
-                      <td>
-                        <p className='fw-bold'>0%</p>
-                        <p className='mt-n2 table-body-fix-text'>
-                          {formatMessage({id: 'Acceptance rate'})}
-                        </p>
-                      </td>
-                      <td>
-                        <p className='fw-bold'>0%</p>
-                        <p className='mt-n2 table-body-fix-text'>
-                          {formatMessage({id: 'Reply rate'})}
-                        </p>
-                      </td>
-                      <td>
-                        <div className='d-flex'>
-                          <div>
-                            <p className='table-body-fix-text'>Sep 28, 2023</p>
-
-                            <p className='mt-n2 table-body-fix-text'>
-                              {formatMessage({id: 'Creation Date'})}
-                            </p>
+                          <div className='my-3'>
+                            <div className='d-flex justify-content-md-start mb-0'>
+                              <img
+                                className='me-2'
+                                src={toAbsoluteUrl('/media/icons/investor/share_icon.svg')}
+                                height='20px'
+                                width='20px'
+                              />
+                              <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
+                                LinkedIn
+                              </span>
+                            </div>
+                            <span className='font-size-12 font-weight-400 text-muted'>
+                              {formatMessage({id: 'Added from'})}
+                            </span>
                           </div>
-                          <div>
+                          <div className='my-3'>
+                            <div className='d-flex justify-content-md-start mb-0'>
+                              <span className='fw-bold font-size-14 font-weight-600'>
+                                {dateConvert(lead?.createdAt)}
+                              </span>
+                            </div>
+                            <span className='font-size-12 font-weight-400 text-muted'>
+                              {formatMessage({id: 'Created'})}
+                            </span>
+                          </div>
+                          <div className='my-3'>
                             <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead)}>
                               <span onClick={() => handleClick(lead)}>
                                 <img
@@ -257,24 +240,13 @@ export const AudiencePageAnalytics = ({
                             </OutsideClickHandler>
                           </div>
                         </div>
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
-          <div className='d-flex justify-content-start p-5'>
-            <div className='dropdown-text'>{formatMessage({id: 'View:'})}</div>
-            <div className='mt-n3 ms-4 custom-dropdown'>
-              <select className='form-select form-select-solid form-select-lg bg-white'>
-                <option value=''>{formatMessage({id: '10'})}</option>
-                <option value=''>{formatMessage({id: '25'})}</option>
-                <option value=''>{formatMessage({id: '50'})}</option>
-                <option value=''>{formatMessage({id: '75'})}</option>
-                <option value=''>{formatMessage({id: '100'})}</option>
-              </select>
+                      </div>
+                    </div>
+                  )
+                })}
             </div>
           </div>
+
           <AddLeadsModal
             openLeadsModal={openLeadsModal}
             setOpenLeadsModal={setOpenLeadsModal}

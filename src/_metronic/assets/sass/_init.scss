@@ -171,8 +171,12 @@ input[type='date']::-webkit-calendar-picker-indicator {
   }
 }
 
-.w-90 {
+.w-85 {
   width: 85%;
+}
+
+.w-90 {
+  width: 90% !important;
 }
 
 .bg-clrf5f8 {

@@ -13,12 +13,16 @@ export function Referral({
   totalReferred,
   setPaypalId,
   paypalId,
+  totalPaidUsers,
+  totalTrialUsers,
 }: {
   paypalId?: string
   referral?: string
   totalEarning?: string
   totalReferred?: string
   setPaypalId: React.Dispatch<React.SetStateAction<string | undefined>>
+  totalPaidUsers?: string
+  totalTrialUsers?: string
 }) {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
@@ -49,8 +53,8 @@ export function Referral({
 
   return (
     <>
-      <div className='card card-custom row'>
-        <div className='card-body'>
+      <div className='card p-8'>
+        <div className='card-body p-0'>
           <div className='d-flex justify-content-between'>
             <div>
               <h4 className='card-label'>
@@ -119,7 +123,7 @@ export function Referral({
                 </div>
               </div>
 
-              <div className='align-self-center col-lg-2 col-md-2 col-xl-2 col-12 d-flex flex-column px-4'>
+              <div className='align-self-center col-lg-2 col-md-2 col-xl-2 col-12 d-flex flex-column'>
                 <div>
                   <label className=''>
                     {formatMessage({id: 'Share'})}{' '}
@@ -218,7 +222,7 @@ export function Referral({
             <div className='row py-2 mt-4'>
               <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
                 <img
-                  src={toAbsoluteUrl('/media/icons/setting/hand_holding.svg')}
+                  src={toAbsoluteUrl('/media/icons/setting/handHoldingBlack.svg')}
                   alt=''
                   className='button-icon'
                 />
@@ -227,12 +231,30 @@ export function Referral({
               </div>
               <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4  m-2'>
                 <img
-                  src={toAbsoluteUrl('/media/icons/setting/people.svg')}
+                  src={toAbsoluteUrl('/media/icons/setting/peopleBlack.svg')}
                   alt=''
                   className='button-icon'
                 />
                 <h4>{totalReferred}</h4>
                 <p>{formatMessage({id: 'Total Referred Users'})}</p>
+              </div>
+              <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
+                <img
+                  src={toAbsoluteUrl('/media/icons/setting/unsubscribedUsers.svg')}
+                  alt=''
+                  className='button-icon'
+                />
+                <h4>{`$${totalTrialUsers}`}</h4>
+                <p>{formatMessage({id: 'Total Users on Trial'})}</p>
+              </div>
+              <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
+                <img
+                  src={toAbsoluteUrl('/media/icons/setting/subscribedUsers.svg')}
+                  alt=''
+                  className='button-icon'
+                />
+                <h4>{`$${totalPaidUsers}`}</h4>
+                <p>{formatMessage({id: 'Total Paid Users'})}</p>
               </div>{' '}
             </div>
 
@@ -263,7 +285,7 @@ export function Referral({
                           disabled={loading}
                           loading={loading}
                           buttonText={formatMessage({id: 'Save'})}
-                          height='36px'
+                          height='40px'
                           border='none'
                           color='#4776E6'
                           textColor='#FFFFFF'

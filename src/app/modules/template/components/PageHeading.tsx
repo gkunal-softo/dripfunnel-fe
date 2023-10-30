@@ -13,6 +13,7 @@ const PageHeading = ({
   breadcrumbs,
   breadcrumbTitle,
   workflowName,
+  showDescription,
 }: {
   title: string
   description: string
@@ -20,6 +21,7 @@ const PageHeading = ({
   breadcrumbs: Array<PageLink>
   breadcrumbTitle?: string
   workflowName?: string
+  showDescription?: boolean
 }) => {
   const [pageBreadcrumbs, setPageBreadcrumbs] = useState<Array<PageLink>>([])
   useEffect(() => {
@@ -28,9 +30,9 @@ const PageHeading = ({
   const {formatMessage} = useIntl()
 
   return (
-    <div>
+    <div className='p-0'>
       {title && (
-        <div className='font-size-20 fw-bold pt-2'>
+        <div className='font-size-20 fw-bold'>
           {title}
           {tooltipText ? (
             <span>
@@ -46,12 +48,18 @@ const PageHeading = ({
           ) : (
             ''
           )}
-          {description && <div className='font-size-14 fw-normal'>{description}</div>}
+          {!showDescription && description && (
+            <div className='font-size-14 fw-normal'>{description}</div>
+          )}
         </div>
       )}
       {/* end::Title */}
 
-      <ul className='breadcrumb breadcrumb-separatorless fw-normal font-size-12 mt-6'>
+      <ul
+        className={`breadcrumb breadcrumb-separatorless fw-normal font-size-12 mt-6 ${
+          showDescription ? 'd-none' : ''
+        }`}
+      >
         {Array.from(pageBreadcrumbs).map((item, index) => (
           <li
             className={clsx('breadcrumb-item', {

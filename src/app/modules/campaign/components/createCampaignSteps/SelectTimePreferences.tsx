@@ -64,6 +64,9 @@ export const SelectTimePreferences = ({
   return (
     <>
       <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
+        <div className='fs-6 fw-semibold pb-4'>
+          {formatMessage({id: 'Time Preferences Settings'})}
+        </div>
         <TimePreferences
           timezoneId={timezoneId}
           setTimezonId={setTimezonId}
@@ -73,37 +76,41 @@ export const SelectTimePreferences = ({
           setDefaultSelectedEndTime={setDefaultSelectedEndTime}
           isWeekendsInclude={isWeekendsInclude}
           setIsWeekendsInclude={setIsWeekendsInclude}
+          isCampaignDetails={false}
         />
 
-        <div className='d-md-flex justify-content-end button-margin me-10'>
-          <div className='d-flex gap-6 justify-content-end w-100'>
+        <div className='d-md-flex justify-content-end button-margin me-10 mt-20 min-vh-50'>
+          <div className='d-flex gap-6 justify-content-end w-100 mt-20'>
             <BasicButton
               buttonText={formatMessage({id: 'Go Back'})}
               onClick={prevStep}
-              height='44px'
-              border='1px solid #4776E6'
-              color='white'
-              textColor='#4776E6'
-              padding='12px 24px'
-            />
-
-            <BasicButton
-              buttonText={formatMessage({id: 'Save Changes'})}
-              onClick={createWorkingHour}
-              height='44px'
+              height='40px'
               border='1px solid #ff8f55'
-              color='#ff8f55'
-              textColor='white'
+              color='white'
+              textColor='#ff8f55'
               padding='12px 24px'
+              minWidth={52}
             />
 
             <BasicButton
-              buttonText={formatMessage({id: 'Discard'})}
-              height='44px'
-              border='1px solid #4776E6'
+              buttonText={formatMessage({id: 'Cancel'})}
+              height='40px'
+              border='1px solid #ff8f55'
               color='white'
-              textColor='#4776E6'
+              textColor='#ff8f55'
               padding='12px 24px'
+              minWidth={52}
+            />
+
+            <BasicButton
+              buttonText={formatMessage({id: 'Save'})}
+              onClick={createWorkingHour}
+              height='40px'
+              border='1px solid var(--orange-color)'
+              color='var(--orange-color)'
+              textColor='white'
+              minWidth={52}
+              hoverColor='var(--orange-hover-color)'
             />
           </div>
         </div>

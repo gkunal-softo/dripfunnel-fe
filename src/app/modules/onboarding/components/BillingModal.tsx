@@ -384,7 +384,7 @@ export const BillingModal = ({
               border='none'
               color='#F5F8FA'
               textColor='#5E6278'
-              height='44'
+              height='40'
               padding='12px 22px'
               minWidth={91}
             />
@@ -401,7 +401,7 @@ export const BillingModal = ({
               border='none'
               color='#4776E6'
               textColor='#FFFFFF'
-              height='44'
+              height='40'
               padding='12px 24px'
               minWidth={137}
               onClick={() => {

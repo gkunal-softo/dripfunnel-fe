@@ -8,6 +8,7 @@ import {DateTime} from 'luxon'
 import {deleteWorkflow} from '../core/_requests'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
 import {toast} from 'react-toastify'
+import {templateType} from '../../campaign/core/_constants'
 
 export function TemplateCard({
   btnText,
@@ -33,7 +34,7 @@ export function TemplateCard({
   userId: number
   teamId: number
   firstStepId: number
-  getAllWorkflowsData: () => void
+  getAllWorkflowsData: (value: string) => void
   status?: string
 }) {
   const navigate = useNavigate()
@@ -54,7 +55,7 @@ export function TemplateCard({
       if (success) {
         setDeleteLoading(false)
         setOpenDeleteModal(false)
-        getAllWorkflowsData()
+        getAllWorkflowsData(templateType.USER)
         toast.success(formatMessage({id: 'Workflow Deleted successfully'}))
       } else {
         setDeleteLoading(false)
@@ -77,7 +78,7 @@ export function TemplateCard({
   return (
     <>
       <div className='col px-3 template-col'>
-        <div className='Template-Card-Wrapper mt-5'>
+        <div className='Template-Card-Wrapper mt-4'>
           <div className='card'>
             {userId && teamId && (
               <p className='edit-icon font-size-12'>

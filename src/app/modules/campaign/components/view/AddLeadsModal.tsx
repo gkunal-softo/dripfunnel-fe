@@ -48,12 +48,12 @@ export const AddLeadsModal = ({
         aria-labelledby='contained-modal-title-vcenter'
         centered
       >
-        <Modal.Header className='modal-head-leads' closeButton>
-          <h2>{formatMessage({id: 'Add Leads'})}</h2>
+        <Modal.Header closeButton className='border-bottom-0 pb-0'>
+          <div className='font-size-16 fw-bold'>{formatMessage({id: 'Add new campaign'})}</div>
         </Modal.Header>
         <Modal.Body>
           <div>
-            <p>
+            <p className='mb-0'>
               <label htmlFor='uploadLink' className='form-label custom-label-leads'>
                 {formatMessage({id: 'Give your list a name'})}
               </label>
@@ -61,8 +61,8 @@ export const AddLeadsModal = ({
             </p>
             <input
               type='text'
-              className={`${leadListName ? 'border-danger' : ''} custom-name-box`}
-              placeholder={formatMessage({id: 'Enter name...'})}
+              className={`${leadListName ? 'border-danger' : ''} ps-6 custom-name-box`}
+              placeholder={formatMessage({id: 'Enter name'})}
               required
               value={name}
               onChange={(e) => {
@@ -88,12 +88,12 @@ export const AddLeadsModal = ({
             />
           </div>
         </Modal.Body>
-        <Modal.Footer>
+        <Modal.Footer className='pt-0 border-top-0'>
           <BasicButton
-            height='44px'
-            border='none'
-            color='#F5F8FA'
-            textColor='#7E8299'
+            height='40px'
+            border='1px solid var(--orange-color)'
+            color='#fff'
+            textColor='var(--orange-color)'
             padding='12px 16px'
             onClick={() => {
               setOpenLeadsModal(false)
@@ -105,12 +105,12 @@ export const AddLeadsModal = ({
           />
 
           <BasicButton
-            height='44px'
-            border='1px solid #4776E6'
-            color='#4776E6'
+            height='40px'
+            border='none'
+            color='#e88b5b'
             textColor='white'
             padding='12px 24px'
-            buttonText='Create'
+            buttonText='Create a list'
             minWidth={56}
             onClick={() => handleCreateLeadList()}
             loading={leadListLoader}

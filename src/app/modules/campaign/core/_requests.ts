@@ -12,9 +12,12 @@ export const ADD_WORKFLOW = `${API_URL}/campaign/add-workflow`
 export const ACTIVE_TO_INACTIVE_CAMPAIGN = `${API_URL}/campaign/status/active-to-inactive`
 export const INACTIVE_TO_ACTIVE_CAMPAIGN = `${API_URL}/campaign/status/inactive-to-active`
 export const DELETE_CAMPAIGN = `${API_URL}/campaign`
-
-export const getAllCampaigns = () => {
-  return axios.get(`${GET_CAMPAIGNS_URL}`, {
+export const CHECK_LINKEDIN = `${API_URL}/campaign/check-linkedIn-creds`
+export const getAllCampaigns = (status?: string) => {
+  const object = {
+    status,
+  }
+  return axios.get(`${GET_CAMPAIGNS_URL}?${serialize(object)}`, {
     validateStatus() {
       return true
     },
@@ -195,6 +198,14 @@ export const updateWorkingHours = (
     workingHourId: workingHourId,
   }
   return axios.put(`${GET_CAMPAIGNS_URL}/update-workinghour/${workingHourId}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const checkLinkedIn = () => {
+  return axios.get(`${CHECK_LINKEDIN}`, {
     validateStatus() {
       return true
     },

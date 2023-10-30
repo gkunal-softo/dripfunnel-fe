@@ -17,6 +17,8 @@ import {DisplayImage} from '../../widgets/components/General/DisplayImage'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
+import {checkLinkedIn} from '../../campaign/core/_requests'
 
 export function User({
   key,
@@ -41,7 +43,9 @@ export function User({
   const [loading, setLoading] = useState(false)
   const [changePasswordLoading, setChangePasswordLoading] = useState(false)
   const [, setHasErrors] = useState<boolean | undefined>()
-
+  const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
+  const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
+  const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -136,13 +140,51 @@ export function User({
     setModelStatus(false)
   }
 
+  useEffect(() => {
+    const checkButton = async () => {
+      try {
+        const {
+          data: {success, errors, data},
+        } = await checkLinkedIn()
+        if (success) {
+          if (!data.isLinkedInCredsAvailable) {
+            setOpenLinkedIn(true)
+          } else {
+            setOpenLinkedIn(false)
+          }
+        }
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    checkButton()
+  }, [])
+  useEffect(() => {
+    const getProfileInfo = async () => {
+      try {
+        const {
+          data: {success, data, errors},
+        } = await profileData()
+        if (success) {
+          setLinkedinEmail1(data.linkedInEmail)
+        } else if (errors) {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } catch (err) {
+        console.log(err)
+      }
+    }
+    getProfileInfo()
+  }, [openLinkedIn])
   return (
     <>
       {getApiLoading ? <Spinner /> : null}
-      <div className='g-5 g-xxl-8 settings-container'>
-        <div className='col-xl-12 d-md-flex mt-0 px-2'>
+      <div className='g-5 g-xxl-8 p-8 settings-container'>
+        <div className='col-xl-12 d-md-flex mt-0'>
           {/* file upload  */}
-          <div className='pt-1'>
+          <div>
             <div
               className={`card position-relative d-flex justify-content-center`}
               onClick={handleOpen}
@@ -151,7 +193,7 @@ export function User({
             </div>
           </div>
 
-          <div className='mt-md-8 ms-md-16 w-100'>
+          <div className='ms-md-16 w-100'>
             <Formik
               initialValues={userInitialValues}
               validationSchema={userSchema}
@@ -192,13 +234,14 @@ export function User({
                         toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.EMAIL'})}
                         width={5}
                         isStarRequired={true}
+                        margin='me-6'
                       />
                       <TextInput
                         fieldType={'number'}
                         fieldName={'contact'}
                         formik={formik}
                         placeholder={''}
-                        margin='me-6'
+                        margin='me-4'
                         label={formatMessage({id: 'Contact Number'})}
                         toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.CONTACT_NUMBER'})}
                         width={5}
@@ -233,30 +276,64 @@ export function User({
                           id: 'Your LinkedIn credentials are fully encrypted and required to perform automated actions in a background. We do not have direct access and control over your LinkedIn account.',
                         })}
                       </div>
-                      <div className='d-flex mt-3 text-black'>
-                        <div className='col-6'>
-                          {formatMessage({id: 'Your current Linkedin account'})}
+                      {openLinkedIn ? (
+                        <div className='d-flex mt-3 text-black'>
+                          <div className='d-flex flex-row justify-content-end w-100 me-5'>
+                            <div className='me-2'>
+                              {linkedinEmail ? linkedinEmail : linkedinEmail1}
+                            </div>
+                            <BasicButton
+                              height='40px'
+                              border='none'
+                              color='#e88b5b'
+                              textColor='white'
+                              padding='12px 18px'
+                              onClick={() => {
+                                setOpenLinkedInModal(true)
+                              }}
+                              buttonText='Connect LinkedIn Account'
+                              minWidth={56}
+                            />
+                          </div>
                         </div>
-                        <div className='d-flex align-items-center col-5'>
-                          <div className='me-2'>{linkedinEmail}</div>
-                          <img
-                            src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
-                            height='18px'
-                            width='18px'
-                            alt='img_icon'
-                            className='rounded-1'
+                      ) : (
+                        <div className='d-flex mt-3 text-black'>
+                          <div className='col-6 mt-3'>
+                            {formatMessage({id: 'Your current Linkedin account'})}
+                          </div>
+                          <div className='d-flex align-items-center col-4'>
+                            <div className='me-2'>
+                              {linkedinEmail ? linkedinEmail : linkedinEmail1}
+                            </div>
+                            <img
+                              src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
+                              height='18px'
+                              width='18px'
+                              alt='img_icon'
+                              className='rounded-1'
+                            />
+                          </div>
+                          <BasicButton
+                            height='40px'
+                            border='1px solid var(--orange-color)'
+                            color='#fff'
+                            textColor='var(--orange-color)'
+                            padding='12px 16px'
+                            buttonText='Disconnect'
+                            minWidth={56}
+                            customClass='me-4'
                           />
                         </div>
-                      </div>
+                      )}
                     </div>
-                    <div className='d-md-flex justify-content-end button-margin me-10'>
-                      <div className='d-grid mb-10 me-3 '>
+                    <div className='d-md-flex justify-content-end align-items-end button-margin'>
+                      <div className='d-grid me-3'>
                         <BasicButton
                           buttonText={formatMessage({id: 'Change password'})}
                           onClick={getForgotedPassword}
                           disabled={changePasswordLoading}
                           loading={changePasswordLoading}
-                          height='44px'
+                          height='40px'
                           border='1px solid #4776E6'
                           color='white'
                           textColor='#4776E6'
@@ -270,8 +347,8 @@ export function User({
                         loading={loading}
                         width={2}
                         widthLoading={2}
-                        margin={'me-3'}
-                        height={44}
+                        height={40}
+                        marginButtom='mb-0'
                       />
                     </div>
                   </Form>
@@ -285,6 +362,11 @@ export function User({
           handleClose={() => setShowModal(false)}
           setShowModal={setShowModal}
         />
+        <LinkedInModal
+          openLinkedInModal={openLinkedInModal}
+          setOpenLinkedIn={setOpenLinkedIn}
+          setOpenLinkedInModal={setOpenLinkedInModal}
+        ></LinkedInModal>
       </div>
     </>
   )
