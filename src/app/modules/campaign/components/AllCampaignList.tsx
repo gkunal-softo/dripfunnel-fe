@@ -156,9 +156,9 @@ export const AllCampaignList = () => {
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}
         campaignModalLoader={campaignModalLoader}
-        createCampaignName={createCampaignName}
         campaignName={campaignName}
         setCampaignName={setCampaignName}
+        createCampaignName={createCampaignName}
       />
     </>
   )
