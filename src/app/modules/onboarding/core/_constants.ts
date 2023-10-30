@@ -192,3 +192,12 @@ export const plans = [
     ],
   },
 ]
+
+export enum PlanCycle {
+  MONTHLY = 'MONTHLY',
+  QUARTERLY = 'QUARTERLY',
+  YEARLY = 'YEARLY',
+}
+export enum Status {
+  CANCELED = 'canceled',
+}

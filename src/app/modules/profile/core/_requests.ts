@@ -23,6 +23,9 @@ const BILLING_PORTAL = `${API_URL}/billing/access`
 const PENDING_USERS = `${API_URL}/team/pending-invite`
 const COUNTRY_URL = `${API_URL}/country`
 const TIME_ZONE_URL = `${API_URL}/timezones`
+const TRANSACTION_URL = `${API_URL}/billing/transactions`
+const CANCEL_SUBSCRIPTION = `${API_URL}/subscription/cancel`
+
 export const profileData = () => {
   return axios.get(`${GET_PROFILE_DATA}`, {
     validateStatus() {
@@ -279,6 +282,14 @@ export const getBillingAccess = () => {
   })
 }
 
+export const getTransactionData = () => {
+  return axios.get(`${TRANSACTION_URL}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
 export const updateBillingAccess = (planName: string | undefined, priceId: string | null) => {
   return axios.put(
     `${BILLING_DATA}`,
@@ -314,4 +325,12 @@ export const getCountry = () => {
 //get timezone
 export const getTimeZone = () => {
   return axios.get(TIME_ZONE_URL)
+}
+
+export const cancelSubscription = () => {
+  return axios.delete(CANCEL_SUBSCRIPTION, {
+    validateStatus() {
+      return true
+    },
+  })
 }

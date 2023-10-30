@@ -12,6 +12,7 @@ import '../styles/onboarding.scss'
 import {getPlans} from '../core/_requests'
 import {getLocation} from '../../auth/core/_requests'
 import {FaCheck} from 'react-icons/fa'
+import {PlanCycle, Status} from '../core/_constants'
 
 export const BillingModal = ({
   modalShow,
@@ -29,8 +30,7 @@ export const BillingModal = ({
   const [loading, setLoading] = useState(false)
   const [selectedCurrency, setSelectedCurrency] = useState('INR')
   const [currencyCode, setCurrencyCode] = useState('INR')
-  const [active, setActive] = useState('Yearly')
-  const [clicked, setClickedId] = useState<string>('')
+  const [active, setActive] = useState(PlanCycle.YEARLY)
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
   const [plans, setPlans] = useState<any>([])
@@ -47,30 +47,42 @@ export const BillingModal = ({
     setShowBillingAccessModal,
     setBillingPortalUrl,
     setSelectedPlan,
-    selectedPlan,
     setSelected,
     selected,
     billingData,
+    setPaymentModal,
+    clicked,
+    setClickedId,
+    priceId,
+    setPriceId,
+    showBillingModal,
   } = useAuth()
 
   useEffect(() => {
     if (billingData?.plan?.id) {
       setClickedId(billingData?.plan?.id)
+      if (billingData?.plan?.interval_count === 1) {
+        setActive(PlanCycle.MONTHLY)
+      } else if (billingData?.plan?.interval_count === 3) {
+        setActive(PlanCycle.QUARTERLY)
+      } else if (billingData?.plan?.interval_count === 12) {
+        setActive(PlanCycle.YEARLY)
+      }
     }
-  }, [billingData?.plan?.id])
+  }, [billingData?.plan?.id, showBillingModal])
 
   useEffect(() => {
     if (plans) {
-      if (active === 'Yearly') {
+      if (active === PlanCycle.YEARLY) {
         const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'year')
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
-      } else if (active === 'Quarterly') {
+      } else if (active === PlanCycle.QUARTERLY) {
         const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'quarter')
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       }
-      if (active === 'Monthly') {
+      if (active === PlanCycle.MONTHLY) {
         const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'month')
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
@@ -78,7 +90,6 @@ export const BillingModal = ({
     }
   }, [active, plans])
 
-  // const [selectedCard, setSelectedCard] = useState<string>('')
   const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
       if (upgrade) {
@@ -173,8 +184,6 @@ export const BillingModal = ({
     }
   }
 
-  console.log(billingData?.plan?.id, 'billingdata_id')
-
   return (
     <>
       <Toaster />
@@ -201,20 +210,20 @@ export const BillingModal = ({
               <div className='d-flex border border-dark main-block rounded-4'>
                 <div
                   className={`${
-                    active === 'Monthly' ? 'active-button' : 'inactive-button'
+                    active === PlanCycle.MONTHLY ? 'active-button' : 'inactive-button'
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
-                    setActive('Monthly')
+                    setActive(PlanCycle.MONTHLY)
                   }}
                 >
                   Monthly
                 </div>
                 <div
                   className={`${
-                    active === 'Quarterly' ? 'active-button' : 'inactive-button'
+                    active === PlanCycle.QUARTERLY ? 'active-button' : 'inactive-button'
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
-                    setActive('Quarterly')
+                    setActive(PlanCycle.QUARTERLY)
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -224,10 +233,10 @@ export const BillingModal = ({
                 </div>
                 <div
                   className={`${
-                    active === 'Yearly' ? 'active-button' : 'inactive-button'
+                    active === PlanCycle.YEARLY ? 'active-button' : 'inactive-button'
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
-                    setActive('Yearly')
+                    setActive(PlanCycle.YEARLY)
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -258,7 +267,7 @@ export const BillingModal = ({
                   <div key={index} className={'col-4 '}>
                     <div
                       className={`card border  ${
-                        featureItem?.price_id === clicked ? 'selected-card' : ''
+                        featureItem?.title === selected ? 'selected-card' : ''
                       }`}
                     >
                       <div className='card-body'>
@@ -268,7 +277,7 @@ export const BillingModal = ({
                             {featureItem.title === 'Professional' ? (
                               <div
                                 className={`ps-2 pt-1 ${
-                                  featureItem?.id === clicked
+                                  featureItem?.title === selected
                                     ? 'most-popular-selected'
                                     : 'most-popular'
                                 }`}
@@ -333,13 +342,15 @@ export const BillingModal = ({
                         <div
                           onClick={() => {
                             setClickedId(featureItem?.price_id)
+                            setSelected(featureItem?.title)
                             setSelectedCard(featureItem?.id)
+                            setPriceId(featureItem?.price_id)
                           }}
                           className={`col-10 btn trial-btn text-center  ${
-                            featureItem?.price_id === clicked ? 'selected-plan' : ''
+                            featureItem?.title === selected ? 'selected-plan' : ''
                           }`}
                         >
-                          {featureItem?.price_id === clicked ? (
+                          {featureItem?.title === selected ? (
                             <span className='mt-3'>
                               <FaCheck color='green' width={20} height={20} />{' '}
                               {formatMessage({id: 'Selected'})}
@@ -381,7 +392,9 @@ export const BillingModal = ({
             <BasicButton
               disabled={clicked === null}
               buttonText={
-                location.pathname.includes('/settings')
+                location.pathname.includes('/settings') && billingData?.status === Status.CANCELED
+                  ? formatMessage({id: 'Proceed to Payment'})
+                  : location.pathname.includes('/settings')
                   ? formatMessage({id: 'Update Plan'})
                   : formatMessage({id: 'Continue'})
               }
@@ -392,7 +405,14 @@ export const BillingModal = ({
               padding='12px 24px'
               minWidth={137}
               onClick={() => {
-                if (location.pathname.includes('/settings')) {
+                if (
+                  location.pathname.includes('/settings') &&
+                  billingData?.status === Status.CANCELED
+                ) {
+                  setPropeties()
+                  setPaymentModal(true)
+                  setShowBillingModal(false)
+                } else if (location.pathname.includes('/settings')) {
                   setPropeties()
                   onUpgradePlan(selected, clicked)
                 } else {
