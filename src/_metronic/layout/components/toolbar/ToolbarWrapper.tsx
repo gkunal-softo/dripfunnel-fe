@@ -272,51 +272,52 @@ const ToolbarWrapper = () => {
           {isPageTitleVisible && <PageTitleWrapper />}
           <Toolbar />
         </div>
-        <div className='card p-8 w-100'>
-          <PageHeading
-            title={formatMessage({id: 'Settings'})}
-            description={formatMessage({
-              id: 'Settings in a web app provide users with customizable options to tailor their experience and preferences.',
-            })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.SETTINGS.TITLE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Settings'})}
-          ></PageHeading>
-        </div>
         {location.pathname.includes('settings') && (
-          <Tabs
-            activeTab={1}
-            className='font-size-13'
-            ulClassName='text-muted  dark-border setting-tabs'
-            activityClassName='bg-primary'
-            onClick={(event, tab) => setKey(tab)}
-          >
-            <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-              <div className='mt-4 '>
-                <User
-                  key={key}
-                  getApiLoading={getApiLoading}
-                  setImgName={setImgName}
-                  imgName={imgName}
-                  countryOptions={countryOptions}
-                  linkedinEmail={linkedinEmail}
-                />
-              </div>
-            </Tab>
-
-            {
-              <Tab title={formatMessage({id: 'Billing'})} className={`mr-3 mt-2`}>
-                <div className='mt-4'>
-                  <Billing
+          <>
+            <div className='card p-8 w-100'>
+              <PageHeading
+                title={formatMessage({id: 'Settings'})}
+                description={formatMessage({
+                  id: 'Settings in a web app provide users with customizable options to tailor their experience and preferences.',
+                })}
+                tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.SETTINGS.TITLE'})}
+                breadcrumbs={profileBreadCrumbs}
+                breadcrumbTitle={formatMessage({id: 'Settings'})}
+              ></PageHeading>
+            </div>
+            <Tabs
+              activeTab={1}
+              className='font-size-13'
+              ulClassName='text-muted  dark-border setting-tabs'
+              activityClassName='bg-primary'
+              onClick={(event, tab) => setKey(tab)}
+            >
+              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
+                <div className='mt-4 '>
+                  <User
                     key={key}
-                    billingData={billingData}
-                    selected={selected}
-                    onAccessBillingPortal={onAccessBillingPortal}
+                    getApiLoading={getApiLoading}
+                    setImgName={setImgName}
+                    imgName={imgName}
+                    countryOptions={countryOptions}
+                    linkedinEmail={linkedinEmail}
                   />
                 </div>
               </Tab>
-            }
-            {/* <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
+
+              {
+                <Tab title={formatMessage({id: 'Billing'})} className={`mr-3 mt-2`}>
+                  <div className='mt-4'>
+                    <Billing
+                      key={key}
+                      billingData={billingData}
+                      selected={selected}
+                      onAccessBillingPortal={onAccessBillingPortal}
+                    />
+                  </div>
+                </Tab>
+              }
+              {/* <Tab title={formatMessage({id: 'Team'})} className={`mr-3 mt-2`}>
               <div className='mt-4'>
                 <Team
                   key={key}
@@ -328,27 +329,28 @@ const ToolbarWrapper = () => {
               </div>
             </Tab> */}
 
-            <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
-              <div className='mt-4'>
-                <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
-              </div>
-            </Tab>
+              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
+                <div className='mt-4'>
+                  <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
+                </div>
+              </Tab>
 
-            <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
-              <div className='mt-4'>
-                <Referral
-                  key={key}
-                  paypalId={paypalId}
-                  referral={referral}
-                  totalEarning={totalEarning}
-                  totalReferred={totalReferred}
-                  setPaypalId={setPaypalId}
-                  totalPaidUsers={totalPaidUsers}
-                  totalTrialUsers={totalTrialUsers}
-                />
-              </div>
-            </Tab>
-          </Tabs>
+              <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
+                <div className='mt-4'>
+                  <Referral
+                    key={key}
+                    paypalId={paypalId}
+                    referral={referral}
+                    totalEarning={totalEarning}
+                    totalReferred={totalReferred}
+                    setPaypalId={setPaypalId}
+                    totalPaidUsers={totalPaidUsers}
+                    totalTrialUsers={totalTrialUsers}
+                  />
+                </div>
+              </Tab>
+            </Tabs>
+          </>
         )}
       </div>
     </div>

@@ -15,6 +15,33 @@ export const profileBreadCrumbs: Array<PageLink> = [
     isActive: false,
   },
 ]
+
+export const campaignDetailsBreadCrumbs: Array<PageLink> = [
+  {
+    title: 'Home',
+    path: '/',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+  {
+    title: 'Campaign',
+    path: '/campaigns',
+    isSeparator: false,
+    isActive: false,
+  },
+  {
+    title: '',
+    path: '',
+    isSeparator: true,
+    isActive: false,
+  },
+]
 export const workflowBreadCrumbs: Array<PageLink> = [
   {
     title: 'Home',
