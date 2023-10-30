@@ -31,7 +31,7 @@ export const CampaignAnalyticsSection = () => {
           if (data.leadLists.length === 0) {
             setStepperIndex(1)
             navigate(`/campaigns/create-flow/${campaignValue}`)
-          } else if (data.workflow.length === 0) {
+          } else if (data.workflow === null) {
             setStepperIndex(2)
             navigate(`/campaigns/create-flow/${campaignValue}`)
           } else if (data.workingHour === null) {
@@ -39,6 +39,10 @@ export const CampaignAnalyticsSection = () => {
             navigate(`/campaigns/create-flow/${campaignValue}`)
           }
           setCampaignData(data)
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
         }
       } else {
         toast.error(formatMessage({id: 'Campaign id not found'}))
@@ -60,8 +64,8 @@ export const CampaignAnalyticsSection = () => {
       ) : (
         <>
           {' '}
-          <div className=' table-responsive'>
-            <table className='table table-hover campaigns-table p-5'>
+          <div className='table-responsive bar'>
+            <table className='table table-hover campaigns-table'>
               <AnalyticsRow
                 key='1'
                 data={campaignData}
@@ -76,7 +80,7 @@ export const CampaignAnalyticsSection = () => {
               <AnalyticsDataCards />
             </table>
           </div>
-          <div className='bg-white'>
+          <div className='bg-white bar'>
             <AnalyticsTabSection campaignData={campaignData} getCampaignData={getCampaignData} />
           </div>
         </>

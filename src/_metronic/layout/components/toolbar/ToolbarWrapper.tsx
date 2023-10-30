@@ -34,6 +34,7 @@ import useGetBillingData from '../../../../app/hooks/useGetBillingData'
 import {Team} from '../../../../app/modules/profile/components/Team'
 import {toAbsoluteUrl} from '../../../helpers'
 import {Transaction} from '../../../../app/modules/profile/components/Transaction'
+import {PageHeading} from '../../../../app/modules/template/components/PageHeading'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -62,6 +63,8 @@ const ToolbarWrapper = () => {
   const [paypalId, setPaypalId] = useState<string>()
   const [totalEarning, setTotalEarning] = useState<string>()
   const [totalReferred, setTotalReferred] = useState<string>()
+  const [totalPaidUsers, setTotalPaidUsers] = useState<string>()
+  const [totalTrialUsers, setTotalTrialUsers] = useState<string>()
   const [userList, setUserList] = useState<any[]>([])
   const [pendingUsersList, setPendingUsersList] = useState<any[]>([])
   const [linkedinEmail, setLinkedinEmail] = useState<string>('')
@@ -185,8 +188,10 @@ const ToolbarWrapper = () => {
         data: {success, data, errors},
       } = await getTotalReferralEarning()
       if (success) {
-        setTotalEarning(data.earnings)
+        setTotalEarning(data.totalEarnings)
         setTotalReferred(data.totalReferred)
+        setTotalPaidUsers(data.user_trail_referred)
+        setTotalTrialUsers(data.user_subscribed_referred)
       } else {
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -289,123 +294,137 @@ const ToolbarWrapper = () => {
           {isPageTitleVisible && <PageTitleWrapper />}
           <Toolbar />
         </div>
-
         {location.pathname.includes('settings') && (
-          <Tabs
-            activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
-            className='font-size-13'
-            ulClassName='text-muted  dark-border setting-tabs'
-            activityClassName='bg-primary'
-            onClick={(event, tab) => {
-              setKey(tab)
-              if (tab === 4 && selected === 'Starter') {
-                setShowBillingModal(true)
-              }
-            }}
-          >
-            <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-              <PageTitle
+          <>
+            <div className='card p-8 w-100'>
+              <PageHeading
+                title={formatMessage({id: 'Settings'})}
+                description={formatMessage({
+                  id: 'Settings in a web app provide users with customizable options to tailor their experience and preferences.',
+                })}
+                tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.SETTINGS.TITLE'})}
                 breadcrumbs={profileBreadCrumbs}
-                description={formatMessage({id: 'Settings'})}
-              >
-                {formatMessage({id: 'Settings'})}
-              </PageTitle>
-              <div className='mt-4 '>
-                <User
-                  key={key}
-                  getApiLoading={getApiLoading}
-                  setImgName={setImgName}
-                  imgName={imgName}
-                  countryOptions={countryOptions}
-                  linkedinEmail={linkedinEmail}
-                />
-              </div>
-            </Tab>
-
-            <Tab
-              title={formatMessage({id: 'Billing'})}
-              className={`mr-3 mt-2 ${
-                currentUser?.role === 'owner' || currentUser?.role === 'admin'
-                  ? 'd-block'
-                  : 'd-none'
-              }`}
+                breadcrumbTitle={formatMessage({id: 'Settings'})}
+              ></PageHeading>
+            </div>
+            <Tabs
+              activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
+              className='font-size-13'
+              ulClassName='text-muted  dark-border setting-tabs'
+              activityClassName='bg-primary'
+              onClick={(event, tab) => {
+                setKey(tab)
+                if (tab === 4 && selected === 'Starter') {
+                  setShowBillingModal(true)
+                }
+              }}
             >
-              <div className='mt-4'>
-                <Billing
-                  key={key}
-                  billingData={billingData}
-                  selected={selected}
-                  onAccessBillingPortal={onAccessBillingPortal}
-                />
-              </div>
-            </Tab>
-
-            <Tab
-              title={formatMessage({id: 'Transactions'})}
-              className={`mr-3 mt-2 ${
-                currentUser?.role === 'owner' || currentUser?.role === 'admin'
-                  ? 'd-block'
-                  : 'd-none'
-              }`}
-            >
-              <div className='mt-4'>
-                <Transaction key={key} transactionData={transactionData} />
-              </div>
-            </Tab>
-
-            <Tab
-              title={
-                (
-                  <div className='d-flex flex-row'>
-                    <div>
-                      <img
-                        src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
-                        alt='lock icon'
-                        width={15}
-                        className={`me-2 ${
-                          billingData?.productName === 'Starter' ? 'd-block' : 'd-none'
-                        }`}
-                        height={15}
-                      />
-                    </div>
-                    {formatMessage({id: 'Team'})}
-                  </div>
-                ) as any
-              }
-              className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
-            >
-              {billingData?.productName !== 'Starter' && (
-                <div className='mt-4'>
-                  <Team
+              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
+                <PageTitle
+                  breadcrumbs={profileBreadCrumbs}
+                  description={formatMessage({id: 'Settings'})}
+                >
+                  {formatMessage({id: 'Settings'})}
+                </PageTitle>
+                <div className='mt-4 '>
+                  <User
                     key={key}
-                    userList={userList}
-                    pendingUserList={pendingUsersList}
-                    getUserList={getUsersList}
-                    getPendingUsers={getPendingUserList}
+                    getApiLoading={getApiLoading}
+                    setImgName={setImgName}
+                    imgName={imgName}
+                    countryOptions={countryOptions}
+                    linkedinEmail={linkedinEmail}
                   />
                 </div>
-              )}
-            </Tab>
+              </Tab>
 
-            <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
-              <div className='mt-4'>
-                <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
-              </div>
-            </Tab>
+              <Tab
+                title={formatMessage({id: 'Billing'})}
+                className={`mr-3 mt-2 ${
+                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
+                    ? 'd-block'
+                    : 'd-none'
+                }`}
+              >
+                <div className='mt-4'>
+                  <Billing
+                    key={key}
+                    billingData={billingData}
+                    selected={selected}
+                    onAccessBillingPortal={onAccessBillingPortal}
+                  />
+                </div>
+              </Tab>
 
-            <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
-              <div className='mt-4'>
-                <Referral
-                  key={key}
-                  paypalId={paypalId}
-                  referral={referral}
-                  totalEarning={totalEarning}
-                  totalReferred={totalReferred}
-                  setPaypalId={setPaypalId}
-                />
-              </div>
-            </Tab>
-          </Tabs>
+              <Tab
+                title={formatMessage({id: 'Transactions'})}
+                className={`mr-3 mt-2 ${
+                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
+                    ? 'd-block'
+                    : 'd-none'
+                }`}
+              >
+                <div className='mt-4'>
+                  <Transaction key={key} transactionData={transactionData} />
+                </div>
+              </Tab>
+
+              <Tab
+                title={
+                  (
+                    <div className='d-flex flex-row'>
+                      <div>
+                        <img
+                          src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
+                          alt='lock icon'
+                          width={15}
+                          className={`me-2 ${
+                            billingData?.productName === 'Starter' ? 'd-block' : 'd-none'
+                          }`}
+                          height={15}
+                        />
+                      </div>
+                      {formatMessage({id: 'Team'})}
+                    </div>
+                  ) as any
+                }
+                className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
+              >
+                {billingData?.productName !== 'Starter' && (
+                  <div className='mt-4'>
+                    <Team
+                      key={key}
+                      userList={userList}
+                      pendingUserList={pendingUsersList}
+                      getUserList={getUsersList}
+                      getPendingUsers={getPendingUserList}
+                    />
+                  </div>
+                )}
+              </Tab>
+
+              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
+                <div className='mt-4'>
+                  <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
+                </div>
+              </Tab>
+
+              <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
+                <div className='mt-4'>
+                  <Referral
+                    key={key}
+                    paypalId={paypalId}
+                    referral={referral}
+                    totalEarning={totalEarning}
+                    totalReferred={totalReferred}
+                    setPaypalId={setPaypalId}
+                    totalPaidUsers={totalPaidUsers}
+                    totalTrialUsers={totalTrialUsers}
+                  />
+                </div>
+              </Tab>
+            </Tabs>
+          </>
         )}
       </div>
     </div>

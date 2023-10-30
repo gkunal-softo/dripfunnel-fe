@@ -35,22 +35,22 @@ export const DeleteConfirmationModal = ({
       aria-labelledby='contained-modal-title-vcenter'
       centered
     >
-      <Modal.Header closeButton>
-        <h2>{formatMessage({id: headingMessage})}</h2>
+      <Modal.Header closeButton className='border-bottom-0'>
+        <h2 className='text-black'>{formatMessage({id: headingMessage})}</h2>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body className='py-1 font-size-14 text-black'>
         <p>
           {formatMessage({
             id: description,
           })}
         </p>
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer className='pt-0 border-top-0'>
         <BasicButton
-          height='44px'
-          border='none'
-          color='#F5F8FA'
-          textColor='#7E8299'
+          height='40px'
+          border='1px solid var(--orange-color)'
+          color='#fff'
+          textColor='var(--orange-color)'
           padding='12px 16px'
           onClick={() => {
             setDeleteShowModal(false)
@@ -61,7 +61,7 @@ export const DeleteConfirmationModal = ({
 
         {headingMessage === 'Remove Image' && (
           <BasicButton
-            height='44px'
+            height='40px'
             border='1px solid #FF0000'
             color='#FF0000'
             textColor='white'
@@ -78,10 +78,11 @@ export const DeleteConfirmationModal = ({
 
         {headingMessage !== 'Remove Image' && (
           <BasicButton
-            height='44px'
-            border='1px solid #4776E6'
-            color='#4776E6'
-            textColor='white'
+            height='40px'
+            border='1px solid var(--orange-color)'
+            color='var(--orange-color)'
+            hoverColor='var(--orange-hover-color)'
+            textColor='#fff'
             padding='12px 24px'
             onClick={() => {
               if (activeContentId === companyFolderContentId) {
