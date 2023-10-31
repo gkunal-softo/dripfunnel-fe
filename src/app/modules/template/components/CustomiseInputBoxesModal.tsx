@@ -95,13 +95,10 @@ export const CustomiseInputBoxesModal = ({
   const [isOpenVariables, setIsOpenVariables] = useState<boolean>(false)
   return (
     <>
-      {/* {primaryMsg && secondaryMsg ? ( */}
       <Modal
         show={openInputBoxModal}
         onHide={() => {
           setOpenInputBoxModal(false)
-          // setPrimaryMsg('')
-          // setSecondaryMsg('')
           setAltMsgErr(false)
           setMsgErr(false)
         }}
@@ -186,7 +183,9 @@ export const CustomiseInputBoxesModal = ({
               ref={textAreaRef}
               onFocus={handleInputFocus}
             ></textarea>
-            {msgErr && <p className='text-danger'>Please enter message.</p>}
+            {msgErr && (
+              <p className='text-danger'>{formatMessage({id: 'Please enter message.'})}</p>
+            )}
           </div>
           <div className='mt-5'>
             <label htmlFor='uploadLink' className='form-label'>
@@ -208,7 +207,11 @@ export const CustomiseInputBoxesModal = ({
               ref={textAreaRefSecondaryMsg}
               onFocus={handleInputFocus}
             ></textarea>
-            {altMsgErr && <p className='text-danger'>Please enter alternate message as well.</p>}
+            {altMsgErr && (
+              <p className='text-danger'>
+                {formatMessage({id: 'Please enter alternate message as well.'})}
+              </p>
+            )}
           </div>
         </Modal.Body>
         <Modal.Footer>
@@ -243,7 +246,6 @@ export const CustomiseInputBoxesModal = ({
           />
         </Modal.Footer>
       </Modal>
-      {/* ) : null} */}
     </>
   )
 }

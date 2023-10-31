@@ -174,7 +174,12 @@ const TreeStructure = ({
         ) : (
           ''
         )}
-        <div className='d-flex' onClick={() => handleAddWaitTime(node?.workflowAction?.type)}>
+        <div
+          className={`${
+            node?.workflowAction?.type === actionType.WAIT ? 'cursor-pointer' : ''
+          } d-flex`}
+          onClick={() => handleAddWaitTime(node?.workflowAction?.type)}
+        >
           <div
             className={`${
               node?.workflowAction?.type === actionType.WAIT
@@ -195,7 +200,7 @@ const TreeStructure = ({
             {node?.workflowAction?.type === actionType.WAIT
               ? parseInt(node?.primaryValue) < 1
                 ? formatMessage({id: 'No Delay'})
-                : parseInt(node?.primaryValue) == 1
+                : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
                   (node?.secondaryValue === 'Days'
@@ -607,7 +612,7 @@ const TreeDiagram = ({
       } = await getWorkflowActions()
 
       if (success) {
-        setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type !== actionType.END))
+        setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type === actionType.ACTION))
         const endAction = data.filter((item: {type: string}) => item.type === actionType.END)!
         setEndSequenceAction(endAction)
       } else {
