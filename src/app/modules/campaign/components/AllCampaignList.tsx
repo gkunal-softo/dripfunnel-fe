@@ -13,6 +13,7 @@ import {useAuth} from '../../auth'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
+import NoDataPage from '../../widgets/components/NoDataPage'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -145,11 +146,17 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='border-gray-200'></div>
-      <CampaignListTableHead
-        campaignsData={campaignsData}
-        getCampaignsList={getCampaignsList}
-        checkedValue={checkedValue}
-      />
+      {campaignsData.length !== 0 ? (
+        <CampaignListTableHead
+          campaignsData={campaignsData}
+          getCampaignsList={getCampaignsList}
+          checkedValue={checkedValue}
+        />
+      ) : (
+        <div className='p-8 bg-white no-data-radius'>
+          <NoDataPage />
+        </div>
+      )}
       <LinkedInModal
         openLinkedInModal={openLinkedInModal}
         setOpenLinkedInModal={setOpenLinkedInModal}

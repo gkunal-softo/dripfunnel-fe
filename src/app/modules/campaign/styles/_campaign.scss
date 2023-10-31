@@ -186,6 +186,9 @@
   width: max-content;
 }
 
+.no-data-radius {
+  border-radius: 0.625rem;
+}
 // Add Leads Page
 .add-leads-container {
   margin-top: 3rem;
@@ -460,7 +463,7 @@
 }
 
 .bar {
-  border-radius: 10px 10px 10px 10px;
+  border-radius: 0.625rem;
 }
 
 .custom-checkbox:checked {
