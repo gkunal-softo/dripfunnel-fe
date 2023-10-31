@@ -177,7 +177,7 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
 
   return (
     <>
-      {getLocaleApiLoading ? <Spinner /> : null}
+      {getLocaleApiLoading && <Spinner />}
       <div className='p-8 locale-container'>
         <div className='fs-6 fw-semibold pb-8'>{formatMessage({id: 'Locale Settings'})}</div>
         <div className='w-100'>
