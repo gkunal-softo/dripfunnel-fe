@@ -25,7 +25,7 @@ const TreeNodeDropdown = ({
   secondaryValue: string
 }) => {
   const {formatMessage} = useIntl()
-  console.log(primaryValue)
+
   // useStates
   const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)

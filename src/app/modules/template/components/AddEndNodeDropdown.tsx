@@ -52,7 +52,7 @@ const AddEndNodeDropdown = ({
                   alt='close'
                   height='16px'
                   width='16px'
-                  className='mt-1'
+                  className='mt-1 cursor-pointer'
                 />
               </div>
             </div>
@@ -142,7 +142,7 @@ const AddEndNodeDropdown = ({
                   alt='close'
                   height='16px'
                   width='16px'
-                  className='mt-1'
+                  className='mt-1 cursor-pointer'
                 />
               </div>
             </div>
