@@ -34,14 +34,10 @@ const TreeNodeDropdown = ({
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
   const [msgErr, setMsgErr] = useState<boolean>(false)
-  const [altMsgErr, setAltMsgErr] = useState<boolean>(false)
 
   const handleUpdateWorkflowStepValue = async () => {
     if (!primaryMsg) {
       setMsgErr(true)
-      return
-    } else if (!secondaryMsg) {
-      setAltMsgErr(true)
       return
     }
     try {
@@ -123,9 +119,7 @@ const TreeNodeDropdown = ({
         setSecondaryMsg={setSecondaryMsg}
         handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
         msgErr={msgErr}
-        altMsgErr={altMsgErr}
         setMsgErr={setMsgErr}
-        setAltMsgErr={setAltMsgErr}
       />
       <DeleteConfirmationModal
         showDeleteModal={showDeleteStepModal}
