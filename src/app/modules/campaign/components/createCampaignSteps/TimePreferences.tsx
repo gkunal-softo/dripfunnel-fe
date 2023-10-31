@@ -1,5 +1,5 @@
 import {useIntl} from 'react-intl'
-import {getAllTimezones} from '../../core/_requests'
+import {createWorkingHours, getAllTimezones, updateWorkingHours} from '../../core/_requests'
 import {ChangeEvent, useEffect, useState} from 'react'
 import {timeZone} from '../../core/models/_timeZone'
 import {getLocation} from '../../../auth/core/_requests'
@@ -8,6 +8,14 @@ import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../../profile/core/_constants'
 import '../../../campaign/styles/_campaign.scss'
+import {Form, Formik} from 'formik'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {SelectInput} from '../../../widgets/components/Input/SelectInput'
+import {TimeZoneCustomType, TimeZoneType} from '../../../profile/core/_models'
+import {CustomButton} from '../../../widgets/components/UI/CustomButton'
+import TextInput from '../../../widgets/components/Input/TextInput'
+import {toast} from 'react-toastify'
+import {useParams} from 'react-router-dom'
 
 export const TimePreferences = ({
   timezoneId,
@@ -19,6 +27,10 @@ export const TimePreferences = ({
   isWeekendsInclude,
   setIsWeekendsInclude,
   isCampaignDetails,
+  workingHourId,
+  prevStep,
+  submitStep,
+  setIsApiCalled,
 }: {
   timezoneId: number | undefined
   setTimezonId: React.Dispatch<React.SetStateAction<number | undefined>>
@@ -29,11 +41,16 @@ export const TimePreferences = ({
   isWeekendsInclude: boolean
   setIsWeekendsInclude: React.Dispatch<React.SetStateAction<boolean>>
   isCampaignDetails: boolean
+  workingHourId?: number | undefined
+  prevStep?: any
+  submitStep?: any
+  setIsApiCalled?: any
 }) => {
   const {formatMessage} = useIntl()
-  const [timezoneOptions, setTimezoneOptions] = useState<timeZone[]>([])
+  const [timeZoneOptions, setTimezoneOptions] = useState<[]>([])
   const [userTimeZone, setUserTimeZone] = useState<number>(0)
   const [loader, setLoader] = useState<boolean>(false)
+  const {campaignId} = useParams()
 
   const handleSelectChangeStartTime = (event: ChangeEvent<HTMLSelectElement>) => {
     setDefaultSelectedStartTime(event.target.value)
@@ -52,7 +69,14 @@ export const TimePreferences = ({
       const {
         data: {data},
       } = await getAllTimezones()
-      setTimezoneOptions(data)
+      const timeZoneData = data.map((timeZone: TimeZoneType) => {
+        return {
+          id: timeZone.timezoneId,
+          name: timeZone.title,
+          value: timeZone.timezoneId,
+        }
+      })
+      setTimezoneOptions(timeZoneData)
       if (timezoneId) {
         setTimezonId(timezoneId)
       } else {
@@ -83,8 +107,77 @@ export const TimePreferences = ({
     }
   }
 
+  const initialValues = {
+    timezone: '',
+    startTime: '',
+    endTime: '',
+    weekend: false,
+  }
+
+  const updateWorkingHour = async (values: any) => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await updateWorkingHours(
+        workingHourId!,
+        values.startTime,
+        values.endTime,
+        values.weekend,
+        values.timezone
+      )
+      if (success) {
+        toast.success(formatMessage({id: 'Time preferences updated successfully'}))
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
+  const createWorkingHour = async (values: any) => {
+    try {
+      if (campaignId) {
+        const campaignIdAsNumber = parseInt(campaignId, 10)
+        const {
+          data: {data, success, errors},
+        } = await createWorkingHours(
+          values.startTime,
+          values.endTime,
+          values.weekend,
+          values.timezone,
+          campaignIdAsNumber
+        )
+        if (success) {
+          setIsApiCalled(true)
+          submitStep()
+          toast.success(formatMessage({id: 'Time Selected successfully'}))
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      }
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
   useEffect(() => {
     getTimeZone()
+  }, [userTimeZone])
+
+  const timezoneDefaultValue = () => {
+    const result: {id?: number; gmtDiff?: number}[] = timezoneId
+      ? timeZoneOptions?.filter((obj: any) => obj?.id === timezoneId)
+      : timeZoneOptions?.filter((obj: any) => obj?.gmtDiff === userTimeZone)
+    return result[0]?.id?.toString()
+  }
+
+  useEffect(() => {
+    timezoneDefaultValue()
   }, [userTimeZone])
 
   return (
@@ -106,92 +199,126 @@ export const TimePreferences = ({
               }
             ></PageHeading>
           )}
-          <div className={`${!isCampaignDetails ? 'mt-md-8' : ''} w-100`}>
-            <div className=' w-100'>
-              <div className=' mb-6'>
-                <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
-                  {formatMessage({id: 'TimeZone'})}
-                </label>
+          <Formik
+            initialValues={initialValues}
+            onSubmit={isCampaignDetails ? updateWorkingHour : createWorkingHour}
+          >
+            {(formik) => {
+              if (timezoneId) {
+                formik.initialValues.timezone = timezoneDefaultValue() || ''
+                formik.initialValues.startTime = '1'
+                formik.initialValues.endTime = defaultSelectedEndTime
+                formik.initialValues.weekend = isWeekendsInclude
+              }
+              return (
+                <>
+                  <Form>
+                    <div className={`${!isCampaignDetails ? 'mt-md-8' : ''} w-100`}>
+                      <div className=' w-100'>
+                        <div>
+                          <div className='col-md-8'>
+                            <div className='row'>
+                              <SelectInput
+                                label={formatMessage({id: 'Time Zone'})}
+                                fieldName='timezone'
+                                placeholder={formatMessage({id: 'Select the Time Zone'})}
+                                formik={formik}
+                                isStarRequired={true}
+                                options={timeZoneOptions}
+                                width={10}
+                                isTooltipNotRequired={true}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className='mb-6 '>
+                          <div className='col-md-8'>
+                            <div className='row'>
+                              <SelectInput
+                                label={formatMessage({id: 'Start Time'})}
+                                fieldName='startTime'
+                                placeholder={formatMessage({id: 'Select start time...'})}
+                                formik={formik}
+                                isStarRequired={true}
+                                options={hoursOptions}
+                                width={5}
+                                isTooltipNotRequired={true}
+                              />
+                              <SelectInput
+                                label={formatMessage({id: 'End Time'})}
+                                fieldName='endTime'
+                                placeholder={formatMessage({id: 'Select end time...'})}
+                                formik={formik}
+                                isStarRequired={true}
+                                options={hoursOptions}
+                                margin='me-6'
+                                width={5}
+                                isTooltipNotRequired={true}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div className=' mb-6'>
+                          <div className='col-lg-8'>
+                            <div className='row'>
+                              <div className='col-lg-6 fv-row d-flex gap-2'>
+                                <TextInput
+                                  fieldName={'weekend'}
+                                  formik={formik}
+                                  customText={formatMessage({
+                                    id: 'Weekends',
+                                  })}
+                                  placeholder=''
+                                  fieldType={'checkbox'}
+                                  isCheckbox={true}
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className='d-md-flex button-margin justify-content-end'>
+                      <div className='d-flex gap-6 justify-content-end w-75'>
+                        {!isCampaignDetails && (
+                          <>
+                            <BasicButton
+                              buttonText={formatMessage({id: 'Go Back'})}
+                              onClick={prevStep}
+                              height='40px'
+                              border='1px solid #ff8f55'
+                              color='white'
+                              textColor='#ff8f55'
+                              padding='12px 24px'
+                              minWidth={52}
+                            />
 
-                <div className='col-lg-8 fv-row'>
-                  <select
-                    className='form-select form-select-solid form-select-lg'
-                    value={
-                      timezoneId
-                        ? timezoneOptions?.filter(
-                            (obj: {timezoneId: number}) => obj.timezoneId === timezoneId
-                          )[0]?.timezoneId
-                        : timezoneOptions?.filter(
-                            (obj: {gmtDiff: number}) => obj.gmtDiff === userTimeZone
-                          )[0]?.timezoneId
-                    }
-                    onChange={handleSelectTimeZone}
-                  >
-                    <option value=''>{formatMessage({id: 'Select timezone...'})}</option>
-                    {timezoneOptions?.map((timezone: timeZone) => (
-                      <option key={timezone.timezoneId} value={timezone.timezoneId}>
-                        {timezone.title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-              <div className=' mb-6'>
-                <div className='col-lg-8'>
-                  <div className='row'>
-                    <div className='col-lg-6 fv-row'>
-                      <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
-                        {formatMessage({id: 'Start Time'})}
-                      </label>
-                      <select
-                        className='form-select form-select-solid form-select-lg'
-                        value={defaultSelectedStartTime}
-                        onChange={handleSelectChangeStartTime}
-                      >
-                        <option value=''>{formatMessage({id: 'Select start time...'})}</option>
-                        {hoursOptions?.map((hours) => (
-                          <option value={hours.id}>{hours.name}</option>
-                        ))}
-                      </select>
-                    </div>
+                            <BasicButton
+                              buttonText={formatMessage({id: 'Cancel'})}
+                              height='40px'
+                              border='1px solid #ff8f55'
+                              color='white'
+                              textColor='#ff8f55'
+                              padding='12px 24px'
+                              minWidth={52}
+                            />
+                          </>
+                        )}
 
-                    <div className='col-lg-6 fv-row'>
-                      <label className='col-lg-4 col-form-label required fw-bold font-size-14 font-weight-600'>
-                        {formatMessage({id: 'End Time'})}
-                      </label>
-                      <select
-                        className='form-select form-select-solid form-select-lg'
-                        value={defaultSelectedEndTime}
-                        onChange={handleSelectChangeEndTime}
-                      >
-                        <option value=''>{formatMessage({id: 'Select end time...'})}</option>
-                        {hoursOptions?.map((hours) => (
-                          <option value={hours.id}>{hours.name}</option>
-                        ))}
-                      </select>
+                        <CustomButton
+                          isSubmitting={formik.isSubmitting}
+                          isValid={formik.isValid}
+                          buttonText={formatMessage({id: 'Save'})}
+                          height={40}
+                          marginButtom={'m-0'}
+                        />
+                      </div>
                     </div>
-                  </div>
-                </div>
-              </div>
-              <div className=' mb-6'>
-                <div className='col-lg-8'>
-                  <div className='row'>
-                    <div className='col-lg-6 fv-row d-flex gap-2'>
-                      <input
-                        className='form-check-input col-form-label mt-2 form-check-input custom-checkbox cursor-pointer'
-                        type='checkbox'
-                        onChange={(e) => setIsWeekendsInclude(e.target.checked)}
-                        checked={isWeekendsInclude}
-                      />
-                      <label className='col-form-label required pt-3 font-size-14 font-weight-400equired'>
-                        {formatMessage({id: 'Weekends'})}
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+                  </Form>
+                </>
+              )
+            }}
+          </Formik>
         </>
       )}
     </>

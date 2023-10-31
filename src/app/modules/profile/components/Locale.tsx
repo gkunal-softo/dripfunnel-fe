@@ -174,6 +174,7 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
     }
     handleTimeZone()
   }, [])
+
   return (
     <>
       {getLocaleApiLoading ? <Spinner /> : null}
