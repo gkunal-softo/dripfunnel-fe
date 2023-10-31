@@ -82,7 +82,6 @@ export const CampaignSettings = ({
           if (campaignName) {
             formik.initialValues.name = campaignName
             formik.initialValues.excludeOtherCampaign = excludeOtherCampaignLead ?? false
-
             formik.initialValues.excludeTeamCampaign = excludeTeamCampaignLead ?? false
           }
           return (
@@ -200,7 +199,6 @@ export const CampaignSettings = ({
                       />
                     </>
                   )}
-
                   <CustomButton
                     isSubmitting={formik.isSubmitting}
                     buttonText={formatMessage({id: 'Save'})}
