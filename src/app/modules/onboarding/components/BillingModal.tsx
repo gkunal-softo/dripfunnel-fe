@@ -14,6 +14,7 @@ import {getLocation} from '../../auth/core/_requests'
 import {FaCheck} from 'react-icons/fa'
 import {PlanCycle} from '../core/_constants'
 import {Status} from '../../../core/_constants'
+import {BillingSummaryModal} from './BillingSummaryModal'
 
 export const BillingModal = ({
   modalShow,
@@ -57,16 +58,20 @@ export const BillingModal = ({
     priceId,
     setPriceId,
     showBillingModal,
+    setShowBillingSummary,
   } = useAuth()
 
   useEffect(() => {
     if (billingData?.plan?.id) {
       setClickedId(billingData?.plan?.id)
-      if (billingData?.plan?.interval_count === 1) {
+      if (billingData?.plan?.interval_count === 1 && billingData?.plan?.interval === 'month') {
         setActive(PlanCycle.MONTHLY)
       } else if (billingData?.plan?.interval_count === 3) {
         setActive(PlanCycle.QUARTERLY)
-      } else if (billingData?.plan?.interval_count === 12) {
+      } else if (
+        billingData?.plan?.interval_count === 1 &&
+        billingData?.plan?.interval === 'year'
+      ) {
         setActive(PlanCycle.YEARLY)
       }
     }
@@ -393,10 +398,8 @@ export const BillingModal = ({
             <BasicButton
               disabled={clicked === null}
               buttonText={
-                location.pathname.includes('/settings') && billingData?.status === Status.CANCELED
-                  ? formatMessage({id: 'Proceed to Payment'})
-                  : location.pathname.includes('/settings')
-                  ? formatMessage({id: 'Update Plan'})
+                location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
+                  ? formatMessage({id: 'Billing Summary'})
                   : formatMessage({id: 'Continue'})
               }
               border='none'
@@ -406,16 +409,10 @@ export const BillingModal = ({
               padding='12px 24px'
               minWidth={137}
               onClick={() => {
-                if (
-                  location.pathname.includes('/settings') &&
-                  billingData?.status === Status.CANCELED
-                ) {
+                if (location.pathname.includes('/settings')) {
                   setPropeties()
-                  setPaymentModal(true)
                   setShowBillingModal(false)
-                } else if (location.pathname.includes('/settings')) {
-                  setPropeties()
-                  onUpgradePlan(selected, clicked)
+                  setShowBillingSummary(true)
                 } else {
                   setPropeties()
                   setShowBillingModal(false)
@@ -426,6 +423,13 @@ export const BillingModal = ({
           </div>
         </Modal.Footer>
       </Modal>
+      <BillingSummaryModal
+        currentPeriodStart={billingData?.current_period_start}
+        currentPeriodEnd={billingData?.current_period_end}
+        amount={billingData?.plan?.amount}
+        currency={billingData?.currency}
+        taxRate={billingData?.default_tax_rates[0].effective_percentage}
+      />
     </>
   )
 }

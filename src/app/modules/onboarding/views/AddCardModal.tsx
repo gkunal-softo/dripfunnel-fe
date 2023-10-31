@@ -10,13 +10,7 @@ import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {Status} from '../../../core/_constants'
 
-export const AddCardModal = ({
-  modalShow,
-  setModalShow,
-  setCardDigits,
-  getCardDetails,
-  billingStatus,
-}: any) => {
+export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) => {
   const stripe: any = useStripe()
   const elements: any = useElements()
   const sourceToken = useRef<any>(null)
@@ -25,7 +19,7 @@ export const AddCardModal = ({
   const [cardAddress, setCardAddress] = useState<any>()
   const {formatMessage} = useIntl()
   const {getBillingDetailsAPI} = useGetBillingData()
-  const {priceId, setBillingData} = useAuth()
+  const {priceId, setBillingData, paymentModal, setPaymentModal} = useAuth()
   const [loading, setLoading] = useState<boolean>(false)
 
   const getStripeToken = async () => {
@@ -55,16 +49,16 @@ export const AddCardModal = ({
     try {
       const {
         data: {data: client_secret, success, errors},
-      } = await postProceedToPayment(id, priceId)
+      } = await postProceedToPayment(id, priceId, currencyId === 'inr' ? 'IN' : 'US')
       if (success) {
         if (billingStatus != Status.CANCELED) {
           toast.success(client_secret)
-          setModalShow(false)
+          setPaymentModal(false)
         } else {
           const result = await stripe.confirmCardPayment(client_secret)
           if (result.paymentIntent.status === 'succeeded') {
             toast.success('Payment Added Successfully')
-            setModalShow(false)
+            setPaymentModal(false)
             getBillingDetails()
           }
         }
@@ -87,8 +81,8 @@ export const AddCardModal = ({
   }
   return (
     <Modal
-      show={modalShow}
-      onHide={() => setModalShow(false)}
+      show={paymentModal}
+      onHide={() => setPaymentModal(false)}
       aria-labelledby='contained-modal-title-vcenter'
       centered
       className='px-3'
