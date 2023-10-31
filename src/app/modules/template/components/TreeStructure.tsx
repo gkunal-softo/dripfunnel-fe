@@ -607,7 +607,7 @@ const TreeDiagram = ({
       } = await getWorkflowActions()
 
       if (success) {
-        setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type !== actionType.END))
+        setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type === actionType.ACTION))
         const endAction = data.filter((item: {type: string}) => item.type === actionType.END)!
         setEndSequenceAction(endAction)
       } else {
