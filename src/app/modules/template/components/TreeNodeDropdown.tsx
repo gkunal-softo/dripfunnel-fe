@@ -15,6 +15,7 @@ const TreeNodeDropdown = ({
   hasMessage,
   primaryValue,
   secondaryValue,
+  showDescription,
 }: {
   isOpenTreeNode: boolean
   workflowStepId: number | null
@@ -23,6 +24,7 @@ const TreeNodeDropdown = ({
   hasMessage: boolean
   primaryValue: string
   secondaryValue: string
+  showDescription?: boolean
 }) => {
   const {formatMessage} = useIntl()
 
@@ -104,9 +106,11 @@ const TreeNodeDropdown = ({
               <div className='separator border-gray-200'></div>
             </>
           ) : null}
-          <div className='option-padding' onClick={() => setShowDeleteStepModal(true)}>
-            <p className='mb-0 text-dark'>{formatMessage({id: 'Remove'})}</p>
-          </div>
+          {!showDescription && (
+            <div className='option-padding' onClick={() => setShowDeleteStepModal(true)}>
+              <p className='mb-0 text-dark'>{formatMessage({id: 'Remove'})}</p>
+            </div>
+          )}
         </div>
       ) : null}
       <CustomiseInputBoxesModal
