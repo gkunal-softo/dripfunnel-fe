@@ -16,6 +16,7 @@ import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {toast} from 'react-toastify'
 import {useParams} from 'react-router-dom'
+import {WorkingHourValue} from '../../core/_models'
 
 export const TimePreferences = ({
   timezoneId,
@@ -42,9 +43,9 @@ export const TimePreferences = ({
   setIsWeekendsInclude: React.Dispatch<React.SetStateAction<boolean>>
   isCampaignDetails: boolean
   workingHourId?: number | undefined
-  prevStep?: any
-  submitStep?: any
-  setIsApiCalled?: any
+  prevStep?: () => void
+  submitStep?: () => void | undefined
+  setIsApiCalled?: React.Dispatch<React.SetStateAction<boolean>> | undefined
 }) => {
   const {formatMessage} = useIntl()
   const [timeZoneOptions, setTimezoneOptions] = useState<[]>([])
@@ -114,16 +115,16 @@ export const TimePreferences = ({
     weekend: false,
   }
 
-  const updateWorkingHour = async (values: any) => {
+  const updateWorkingHour = async (values: WorkingHourValue) => {
     try {
       const {
         data: {success, errors, data},
       } = await updateWorkingHours(
         workingHourId!,
-        values.startTime,
-        values.endTime,
+        +values.startTime,
+        +values.endTime,
         values.weekend,
-        values.timezone
+        +values.timezone
       )
       if (success) {
         toast.success(formatMessage({id: 'Time preferences updated successfully'}))
@@ -137,7 +138,7 @@ export const TimePreferences = ({
     }
   }
 
-  const createWorkingHour = async (values: any) => {
+  const createWorkingHour = async (values: WorkingHourValue) => {
     try {
       if (campaignId) {
         const campaignIdAsNumber = parseInt(campaignId, 10)
@@ -147,12 +148,16 @@ export const TimePreferences = ({
           values.startTime,
           values.endTime,
           values.weekend,
-          values.timezone,
+          +values.timezone,
           campaignIdAsNumber
         )
         if (success) {
-          setIsApiCalled(true)
-          submitStep()
+          if (setIsApiCalled) {
+            setIsApiCalled(true)
+          }
+          if (submitStep) {
+            submitStep()
+          }
           toast.success(formatMessage({id: 'Time Selected successfully'}))
         } else {
           errors.forEach((error: string) => {
@@ -206,7 +211,7 @@ export const TimePreferences = ({
             {(formik) => {
               if (timezoneId) {
                 formik.initialValues.timezone = timezoneDefaultValue() || ''
-                formik.initialValues.startTime = '1'
+                formik.initialValues.startTime = defaultSelectedStartTime
                 formik.initialValues.endTime = defaultSelectedEndTime
                 formik.initialValues.weekend = isWeekendsInclude
               }

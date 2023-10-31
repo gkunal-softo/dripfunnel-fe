@@ -17,7 +17,6 @@ export const SelectInput = ({
   isSearchIcon,
   disabled,
   height,
-  defaultValue,
 }: {
   fieldName: string
   label?: string
@@ -33,9 +32,7 @@ export const SelectInput = ({
   isSearchIcon?: boolean
   disabled?: boolean
   height?: string
-  defaultValue?: any
 }) => {
-  console.log(defaultValue, ' mnm')
   const FieldArrayErrorMessage = ({name}: any) => (
     <Field
       name={name}
@@ -70,7 +67,6 @@ export const SelectInput = ({
       <Field
         as='select'
         name={fieldName}
-        defaultValue={defaultValue}
         disabled={disabled}
         className={clsx(
           `${isSearchIcon && 'form-search-select'} form-select ${

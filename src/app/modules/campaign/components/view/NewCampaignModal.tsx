@@ -8,7 +8,7 @@ import TextInput from '../../../widgets/components/Input/TextInput'
 import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {createCampaigns} from '../../core/_requests'
-import {newCampaignObject} from '../../core/_models'
+import {CampaignFormValue, newCampaignObject} from '../../core/_models'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
@@ -39,7 +39,7 @@ export const NewCampaignModal = ({
       .required(formatMessage({id: 'Campaign name is required'})),
   })
 
-  const createCampaignName = async (values: any) => {
+  const createCampaignName = async (values: CampaignFormValue) => {
     try {
       setCampaignModalLoader(true)
       const {

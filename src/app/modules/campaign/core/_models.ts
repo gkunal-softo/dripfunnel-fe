@@ -58,3 +58,14 @@ export type timezone = {
   timezoneId: number
   gmtDiff: number
 }
+
+export type WorkingHourValue = {
+  timezone: string
+  startTime: string
+  endTime: string
+  weekend: boolean
+}
+
+export type CampaignFormValue = {
+  campaignName: string
+}
