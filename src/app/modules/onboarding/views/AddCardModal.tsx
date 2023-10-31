@@ -8,7 +8,7 @@ import {cardDetails, postProceedToPayment} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
-import {Status} from '../core/_constants'
+import {Status} from '../../../core/_constants'
 
 export const AddCardModal = ({
   modalShow,

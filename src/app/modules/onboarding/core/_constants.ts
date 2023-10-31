@@ -198,7 +198,3 @@ export enum PlanCycle {
   QUARTERLY = 'QUARTERLY',
   YEARLY = 'YEARLY',
 }
-export enum Status {
-  ACTIVE = 'active',
-  CANCELED = 'canceled',
-}

@@ -11,7 +11,7 @@ import {toast} from 'react-toastify'
 import {cancelSubscription} from '../core/_requests'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {cardDetails} from '../../onboarding/core/_requests'
-import {Status} from '../core/_constants'
+import {Status} from '../../../core/_constants'
 
 export function Billing({
   key,
@@ -155,7 +155,7 @@ export function Billing({
                         {formatMessage({id: 'Expiry Date'})}
                       </p>
                       <p className='col-6 mb-0 font-size-13'>
-                        {expiryDateMonth}+'/'+{expiryDateYear}
+                        {`${expiryDateMonth} / ${expiryDateYear}`}
                       </p>
                     </div>
                   </div>
