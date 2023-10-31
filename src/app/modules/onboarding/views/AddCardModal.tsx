@@ -8,11 +8,11 @@ import {cardDetails, postProceedToPayment} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
+import {Status} from '../../../core/_constants'
 
 export const AddCardModal = ({
   modalShow,
   setModalShow,
-  setExpiryDate,
   setCardDigits,
   getCardDetails,
   billingStatus,
@@ -57,7 +57,7 @@ export const AddCardModal = ({
         data: {data: client_secret, success, errors},
       } = await postProceedToPayment(id, priceId)
       if (success) {
-        if (billingStatus !== 'canceled') {
+        if (billingStatus != Status.CANCELED) {
           toast.success(client_secret)
           setModalShow(false)
         } else {

@@ -1,1 +1,4 @@
-export const dummy = ''
+export enum Status {
+  ACTIVE = 'active',
+  CANCELED = 'canceled',
+}
