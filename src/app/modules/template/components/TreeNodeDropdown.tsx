@@ -15,6 +15,7 @@ const TreeNodeDropdown = ({
   hasMessage,
   primaryValue,
   secondaryValue,
+  showDescription,
 }: {
   isOpenTreeNode: boolean
   workflowStepId: number | null
@@ -23,6 +24,7 @@ const TreeNodeDropdown = ({
   hasMessage: boolean
   primaryValue: string
   secondaryValue: string
+  showDescription?: boolean
 }) => {
   const {formatMessage} = useIntl()
 
@@ -34,14 +36,10 @@ const TreeNodeDropdown = ({
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
   const [msgErr, setMsgErr] = useState<boolean>(false)
-  const [altMsgErr, setAltMsgErr] = useState<boolean>(false)
 
   const handleUpdateWorkflowStepValue = async () => {
     if (!primaryMsg) {
       setMsgErr(true)
-      return
-    } else if (!secondaryMsg) {
-      setAltMsgErr(true)
       return
     }
     try {
@@ -108,9 +106,11 @@ const TreeNodeDropdown = ({
               <div className='separator border-gray-200'></div>
             </>
           ) : null}
-          <div className='option-padding' onClick={() => setShowDeleteStepModal(true)}>
-            <p className='mb-0 text-dark'>{formatMessage({id: 'Remove'})}</p>
-          </div>
+          {!showDescription && (
+            <div className='option-padding' onClick={() => setShowDeleteStepModal(true)}>
+              <p className='mb-0 text-dark'>{formatMessage({id: 'Remove'})}</p>
+            </div>
+          )}
         </div>
       ) : null}
       <CustomiseInputBoxesModal
@@ -123,9 +123,7 @@ const TreeNodeDropdown = ({
         setSecondaryMsg={setSecondaryMsg}
         handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
         msgErr={msgErr}
-        altMsgErr={altMsgErr}
         setMsgErr={setMsgErr}
-        setAltMsgErr={setAltMsgErr}
       />
       <DeleteConfirmationModal
         showDeleteModal={showDeleteStepModal}
