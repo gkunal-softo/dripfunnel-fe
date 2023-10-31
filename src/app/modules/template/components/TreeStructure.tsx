@@ -200,7 +200,7 @@ const TreeStructure = ({
             {node?.workflowAction?.type === actionType.WAIT
               ? parseInt(node?.primaryValue) < 1
                 ? formatMessage({id: 'No Delay'})
-                : parseInt(node?.primaryValue) == 1
+                : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
                   (node?.secondaryValue === 'Days'
