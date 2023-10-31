@@ -243,17 +243,19 @@ export const CampaignListTableBody = ({
                 {getDateValue(createdAtDate?.toString())
                   ? getDateValue(createdAtDate?.toString())
                   : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
-                <span className=''>
-                  {' '}
-                  <ToolTipUI
-                    tooltipText={formatMessage({
-                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
-                    })}
-                  />
-                </span>
               </p>
             </div>
-            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
+            <p className='mt-n2 table-body-fix-text'>
+              {formatMessage({id: 'Created At'})}
+              <span>
+                {' '}
+                <ToolTipUI
+                  tooltipText={formatMessage({
+                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
+                  })}
+                />
+              </span>
+            </p>
           </td>
           <td className='pt-md-13'>
             <div className='d-flex flex-column'>
