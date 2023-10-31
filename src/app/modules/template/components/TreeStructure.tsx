@@ -174,7 +174,12 @@ const TreeStructure = ({
         ) : (
           ''
         )}
-        <div className='d-flex' onClick={() => handleAddWaitTime(node?.workflowAction?.type)}>
+        <div
+          className={`${
+            node?.workflowAction?.type === actionType.WAIT ? 'cursor-pointer' : ''
+          } d-flex`}
+          onClick={() => handleAddWaitTime(node?.workflowAction?.type)}
+        >
           <div
             className={`${
               node?.workflowAction?.type === actionType.WAIT
