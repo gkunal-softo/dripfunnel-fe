@@ -74,9 +74,20 @@ const TreeStructure = ({
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
 
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
-    modifiers: [{name: 'arrow', options: {element: arrowElement}}],
+    placement: 'right',
+    modifiers: [
+      {
+        name: 'arrow',
+        options: {element: arrowElement},
+      },
+      {name: 'preventOverflow', options: {mainAxis: true}},
+      {name: 'flip', options: {fallbackPlacements: ['left', 'top', 'bottom']}},
+    ],
   })
-
+  const popperStyles = {
+    ...styles.popper,
+    zIndex: 999,
+  }
   const handleButtonClick = () => {
     if (openAddActionBtn === parentStepId && openAddBtnBool === isPositive) {
       setOpenAddActionBtn(0)
@@ -113,7 +124,7 @@ const TreeStructure = ({
                 />
                 {formatMessage({id: 'Add action'})}
               </button>
-              <div ref={setPopperElement} style={styles.popper} {...attributes.popper}>
+              <div ref={setPopperElement} style={popperStyles} {...attributes.popper}>
                 <AddEndNodeDropdown
                   workflowId={workflowId}
                   isPositiveProp={isPositive}
@@ -365,36 +376,19 @@ const BinaryTree = ({
   const [style, api] = useSpring(() => ({
     x: 0,
     y: 0,
-    scale: 1,
+    scale: 0.9,
     rotateZ: 0,
   }))
   const ref = React.useRef<HTMLDivElement>(null)
-
   useGesture(
     {
       onDrag: ({pinching, cancel, offset: [x, y], ...rest}) => {
         if (pinching) return cancel()
         api.start({x, y})
       },
-      onPinch: ({origin: [ox, oy], movement: [s, a], memo}) => {
-        if (!memo) {
-          memo = {
-            scale: style.scale.get(),
-            rotateZ: 0,
-          }
-        }
-
-        const scale = memo.scale * s
-
-        api.start({
-          scale,
-          rotateZ: memo.rotateZ,
-          x: style.x.get(),
-          y: style.y.get(),
-        })
-
-        setZoomLevel(scale)
-
+      onPinch: ({origin: [ox, oy], first, movement: [ms], offset: [s, a], memo}) => {
+        setZoomLevel(s)
+        api.start({scale: s})
         return memo
       },
 
@@ -450,8 +444,8 @@ const BinaryTree = ({
             <div
               className='blue-color py-2 cursor-pointer'
               onClick={() => {
-                setZoomLevel(1)
-                api.start({scale: 1, x: 0, y: 0})
+                setZoomLevel(0.9)
+                api.start({scale: 0.9, x: 0, y: 0})
               }}
             >
               {formatMessage({id: 'Reset position'})}
@@ -529,8 +523,17 @@ const TreeDiagram = ({
   const [arrowElementFirst, setArrowElementFirst] = useState<any>(null)
 
   const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
-    modifiers: [{name: 'arrow', options: {element: arrowElementFirst}}],
+    placement: 'right',
+    modifiers: [
+      {
+        name: 'arrow',
+        options: {element: arrowElementFirst},
+      },
+      {name: 'preventOverflow', options: {mainAxis: true}},
+      {name: 'flip', options: {fallbackPlacements: ['left', 'top', 'bottom']}},
+    ],
   })
+
   const {formatMessage} = useIntl()
   const location = useLocation()
   const pathname = location.pathname
@@ -667,7 +670,7 @@ const TreeDiagram = ({
             ></PageHeading>
           </div>
           <FullScreen handle={handle} className='fullscreen mt-8'>
-            <div className={`add-step-content`} style={{overflow: 'hidden'}}>
+            <div className={`add-step-content`}>
               <div className='zoom text-center'>
                 <button
                   className='btn border border-primary zoom-in py-1 px-3 blue-color'
@@ -713,26 +716,26 @@ const TreeDiagram = ({
                 </button>
               </div>
             </div>
+            <div ref={setPopperElementFirst} style={styles.popper} {...attributes.popper}>
+              <AddEndNodeDropdown
+                openFirstAddBtnBool={openFirstAddBtnBool}
+                workflowId={parseInt(workflowId)}
+                isPositiveProp={true}
+                workflowStepId={
+                  singleWorkflowData?.workflowSteps
+                    ? singleWorkflowData?.workflowSteps?.workflowStepId
+                    : null
+                }
+                createWorkflowSteps={createWorkflowSteps}
+                dropdownOptionsList={dropdownOptionsList}
+                openAddActionBtn={openAddActionBtn}
+                openAddBtnBool={openAddBtnBool}
+                setOpenAddBtnBool={setOpenAddBtnBool}
+                setOpenFirstAddBtnBool={setOpenFirstAddBtnBool}
+              />
+              <div ref={setArrowElementFirst} style={styles.arrow} />
+            </div>
           </FullScreen>
-          <div ref={setPopperElementFirst} style={styles.popper} {...attributes.popper}>
-            <AddEndNodeDropdown
-              openFirstAddBtnBool={openFirstAddBtnBool}
-              workflowId={parseInt(workflowId)}
-              isPositiveProp={true}
-              workflowStepId={
-                singleWorkflowData?.workflowSteps
-                  ? singleWorkflowData?.workflowSteps?.workflowStepId
-                  : null
-              }
-              createWorkflowSteps={createWorkflowSteps}
-              dropdownOptionsList={dropdownOptionsList}
-              openAddActionBtn={openAddActionBtn}
-              openAddBtnBool={openAddBtnBool}
-              setOpenAddBtnBool={setOpenAddBtnBool}
-              setOpenFirstAddBtnBool={setOpenFirstAddBtnBool}
-            />
-            <div ref={setArrowElementFirst} style={styles.arrow} />
-          </div>
         </div>
       )}
     </>

@@ -31,12 +31,12 @@ export const OnboardingPage = () => {
     linkedinEmail: '',
     linkedinPassword: '',
   }
-  const onUpgradePlan = async (planId: string) => {
+  const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
-      const planName = planId.split('-')[0]
+      setLoading(true)
       const {
         data: {success, errors},
-      } = await updateBillingAccess(planName, planId)
+      } = await updateBillingAccess(selected, price_id)
       if (success) {
         setLoading(false)
         const result: any = await getBillingDetailsAPI!()
@@ -74,9 +74,9 @@ export const OnboardingPage = () => {
         setApiLoading(false)
         const defaultPlan = data.filter((plan: any) => {
           if (currencyCode === 'INR') {
-            return plan.id === 'Professional-INR-Yearly'
+            return plan.id === 'prod_OprCWdusDnJ2Af'
           } else if (currencyCode === 'USD') {
-            return plan.id === 'Professional-USD-Yearly'
+            return plan.id === 'prod_OprCWdusDnJ2Af'
           }
         })
         setSelectedPlan(defaultPlan)
@@ -90,7 +90,7 @@ export const OnboardingPage = () => {
   const continueConnect = async () => {
     try {
       setLoading(true)
-      await onUpgradePlan(selectedPlan[0]?.id)
+      await onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id)
     } catch (err) {
       console.log(err)
     }
@@ -154,7 +154,7 @@ export const OnboardingPage = () => {
                           </h2>
                           <span className='font-size-18 fw-semibold fst-italic'>
                             {formatMessage({
-                              id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free trial`,
+                              id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit} Free trial`,
                             })}
                           </span>
                         </div>
@@ -168,18 +168,39 @@ export const OnboardingPage = () => {
                       </div>
                     </div>
                   </div>
-                  <div className='d-flex flex-row justify-content-end'>
-                    <div className='mt-7'>
+                  <div className='d-flex flex-row justify-content-between mt-7'>
+                    <div>
+                      <div className=''>
+                        <BasicButton
+                          height='44px'
+                          border='1px solid #F5F8FA'
+                          color='#4776E6'
+                          textColor='#FFFFFF'
+                          padding='8px 20px'
+                          buttonText='Change Plan'
+                          minWidth={84}
+                          onClick={() => setShowBillingModal(true)}
+                        />
+                      </div>
+                      <span className='d-flex align-items-center gap-2'>
+                        <p className='m-0 text-muted credit-button mt-2'>
+                          {' '}
+                          {formatMessage({id: '*No Credit Card Required'})}
+                        </p>
+                      </span>
+                    </div>
+                    <div>
                       <BasicButton
                         buttonText={formatMessage({id: 'Continue'})}
                         onClick={() => continueConnect()}
                         minWidth={89}
-                        height='40px'
+                        height='44px'
                         color='var(--orange-color)'
                         hoverColor='var(--orange-hover-color)'
                         textColor='#fff'
                         padding='12px 10px'
                         disabled={false}
+                        loading={loading}
                       />
                     </div>
                   </div>
