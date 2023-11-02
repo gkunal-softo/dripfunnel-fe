@@ -81,7 +81,7 @@ export const CampaignModalTab = ({
                   {formatMessage({id: 'Insert the LinkedIn profile URLs'})}
                   <span className='text-danger'>{formatMessage({id: '*'})}</span>
                   <ToolTipUI
-                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PASTE_PROFILE_URL'})}
                   />
                 </div>
                 <textarea
@@ -102,7 +102,7 @@ export const CampaignModalTab = ({
                   {formatMessage({id: 'Enter name of the file'})}
                   <span className='text-danger'>{formatMessage({id: '*'})}</span>
                   <ToolTipUI
-                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.UPLOAD_CSV_FILE'})}
                   />
                 </div>
                 <input
