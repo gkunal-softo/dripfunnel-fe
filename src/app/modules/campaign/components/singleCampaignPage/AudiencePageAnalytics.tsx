@@ -151,7 +151,7 @@ export const AudiencePageAnalytics = ({
                 })}
             </div>
           </div>
-          <AddLeadsModal
+          {/* <AddLeadsModal
             openLeadsModal={openLeadsModal}
             setOpenLeadsModal={setOpenLeadsModal}
             handleCreateLeadList={handleCreateLeadList}
@@ -164,7 +164,7 @@ export const AudiencePageAnalytics = ({
             setleadListName={setleadListName}
             linkedinUrlFormat={linkedinUrlFormat}
             setLinkedinUrlFormat={setLinkedinUrlFormat}
-          />
+          /> */}
         </>
       )}
     </>
