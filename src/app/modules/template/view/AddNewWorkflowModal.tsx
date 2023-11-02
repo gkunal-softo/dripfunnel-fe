@@ -71,7 +71,7 @@ export const AddNewWorkflowModal = ({
                   placeholder={formatMessage({id: 'Enter workflow name'})}
                   label={formatMessage({id: 'Enter workflow name'})}
                   isStarRequired={false}
-                  isTooltipNotRequired={true}
+                  toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.CREATE.WORKFLOW'})}
                 />
               </Modal.Body>
               <Modal.Footer className='pt-0 border-top-0'>

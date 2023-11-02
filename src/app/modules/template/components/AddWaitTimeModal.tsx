@@ -122,7 +122,7 @@ export const AddWaitTimeModal = ({
                         formik={formik}
                         options={unitOptions}
                         width={12}
-                        heightCustom={'50px'}
+                        heightCustom={true}
                       />
                     </div>
                   </div>

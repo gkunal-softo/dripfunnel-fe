@@ -33,7 +33,7 @@ export const SelectInput = ({
   isSearchIcon?: boolean
   disabled?: boolean
   height?: string
-  heightCustom?: string
+  heightCustom?: boolean
 }) => {
   const FieldArrayErrorMessage = ({name}: any) => (
     <Field
