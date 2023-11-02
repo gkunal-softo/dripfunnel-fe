@@ -1,4 +1,3 @@
-import React, {Dispatch, SetStateAction} from 'react'
 import {Modal} from 'react-bootstrap'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
@@ -17,6 +16,8 @@ export const BillingSummaryModal = ({
   currency: string
   taxRate: number
 }) => {
+  console.log(amount, 'amount')
+
   const {formatMessage} = useIntl()
   const {selected} = useAuth()
   const {setPaymentModal, setShowBillingSummary, showBillingSummary} = useAuth()
@@ -63,7 +64,7 @@ export const BillingSummaryModal = ({
           <span className=' font-size-16 '>Total: </span>{' '}
           <span className='font-size-16'>
             {currency === 'inr' ? '₹' : '$'}
-            {amount / 100 + (taxRate / 100) * (amount / 100)}
+            {(amount / 100 + (taxRate / 100) * (amount / 100)).toFixed(2)}
           </span>
         </div>
       </Modal.Body>

@@ -32,11 +32,13 @@ export const OnboardingPage = () => {
     linkedinPassword: '',
   }
   const onUpgradePlan = async (selected: string, price_id: string) => {
+    console.log(price_id)
+
     try {
       setLoading(true)
       const {
         data: {success, errors},
-      } = await updateBillingAccess(selected, price_id)
+      } = await updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD')
       if (success) {
         setLoading(false)
         const result: any = await getBillingDetailsAPI!()

@@ -105,7 +105,6 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
                   color: '#9e2146',
                 },
               },
-              hidePostalCode: true,
             }}
           />
         </div>

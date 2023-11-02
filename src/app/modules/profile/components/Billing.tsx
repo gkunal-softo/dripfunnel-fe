@@ -32,8 +32,8 @@ export function Billing({
   const [expiryDateYear, setExpiryDateYear] = useState<string>('')
   const {setShowBillingModal, paymentModal, setPaymentModal} = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
-  const {setBillingData} = useAuth()
-  const {showBillingSummary} = useAuth()
+  const {setBillingData, setShowBillingSummary} = useAuth()
+  const [modal, setModal] = useState(false)
 
   async function onCancelSubscription() {
     setLoading(true)
@@ -201,12 +201,12 @@ export function Billing({
                 <>
                   {!(billingData?.status === Status.ACTIVE) && (
                     <BasicButton
-                      buttonText={formatMessage({id: 'Proceed to Payment'})}
+                      buttonText={formatMessage({id: 'Billing Summary'})}
                       height='44px'
                       color='#4776E6'
                       textColor='white'
                       padding='12px 24px'
-                      onClick={() => setPaymentModal(true)}
+                      onClick={() => setShowBillingSummary(true)}
                       btnColor='btn_bg_color'
                     />
                   )}
