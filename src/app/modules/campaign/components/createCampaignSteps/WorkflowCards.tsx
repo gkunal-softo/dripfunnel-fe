@@ -1,18 +1,19 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import '../../styles/_campaign.scss'
-import {KTSVG} from '../../../../../_metronic/helpers'
+import '../../../template/styles/_template.scss'
+
 export const WorkflowCards = ({
   name,
   user,
-  img,
+  thumbnailImg,
   selectedCardId,
   cardId,
   saveOn,
 }: {
   name: string
   user: any
-  img: string
+  thumbnailImg: string
   selectedCardId: string
   cardId: string
   saveOn: string
@@ -35,7 +36,7 @@ export const WorkflowCards = ({
           {/* <p className='edit-icon text-white p-2 rounded card-top-text'>
             {user ? user.firstName : formatMessage({id: 'DripFunnel'})}
           </p> */}
-          <img src={img} className='img-fluid' alt='Card' />
+          <img src={thumbnailImg} className='img-fluid m-8' alt='Card' />
           <div className='workflow-card-body'>
             <div className='py-2 d-flex align-items-start flex-column justify-content-start '>
               <h5 className='mb-3'>{name}</h5>
