@@ -320,12 +320,6 @@ const ToolbarWrapper = () => {
               }}
             >
               <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-                <PageTitle
-                  breadcrumbs={profileBreadCrumbs}
-                  description={formatMessage({id: 'Settings'})}
-                >
-                  {formatMessage({id: 'Settings'})}
-                </PageTitle>
                 <div className='mt-4 '>
                   <User
                     key={key}
