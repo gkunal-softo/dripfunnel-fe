@@ -17,9 +17,7 @@ export const CustomiseInputBoxesModal = ({
   setSecondaryMsg,
   handleUpdateWorkflowStepValue,
   msgErr,
-  altMsgErr,
   setMsgErr,
-  setAltMsgErr,
 }: {
   openInputBoxModal: boolean
   setOpenInputBoxModal: Dispatch<SetStateAction<boolean>>
@@ -30,9 +28,7 @@ export const CustomiseInputBoxesModal = ({
   setSecondaryMsg: Dispatch<SetStateAction<string>>
   handleUpdateWorkflowStepValue: () => void
   msgErr: boolean
-  altMsgErr: boolean
   setMsgErr: Dispatch<SetStateAction<boolean>>
-  setAltMsgErr: Dispatch<SetStateAction<boolean>>
 }) => {
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
@@ -99,7 +95,6 @@ export const CustomiseInputBoxesModal = ({
         show={openInputBoxModal}
         onHide={() => {
           setOpenInputBoxModal(false)
-          setAltMsgErr(false)
           setMsgErr(false)
         }}
         aria-labelledby='contained-modal-title-vcenter'
@@ -193,25 +188,17 @@ export const CustomiseInputBoxesModal = ({
             </label>
             <textarea
               required
-              className={`form-control font-size-13 font-weight-400 ${
-                altMsgErr ? 'border border-danger' : ''
-              }`}
+              className='form-control font-size-13 font-weight-400'
               id='alternateMsg'
               name='alternateMsg'
               placeholder={formatMessage({id: 'Message*'})}
               onChange={(e) => {
                 setSecondaryMsg(e.target.value)
-                setAltMsgErr(false)
               }}
               value={secondaryMsg}
               ref={textAreaRefSecondaryMsg}
               onFocus={handleInputFocus}
             ></textarea>
-            {altMsgErr && (
-              <p className='text-danger'>
-                {formatMessage({id: 'Please enter alternate message as well.'})}
-              </p>
-            )}
           </div>
         </Modal.Body>
         <Modal.Footer>
@@ -223,7 +210,6 @@ export const CustomiseInputBoxesModal = ({
             padding='12px 16px'
             onClick={() => {
               setOpenInputBoxModal(false)
-              setAltMsgErr(false)
               setMsgErr(false)
             }}
             buttonText='Cancel'
@@ -242,7 +228,7 @@ export const CustomiseInputBoxesModal = ({
             buttonText={formatMessage({id: 'Add Message'})}
             minWidth={56}
             loading={saveMessageLoading}
-            disabled={saveMessageLoading || msgErr || altMsgErr}
+            disabled={saveMessageLoading || msgErr}
           />
         </Modal.Footer>
       </Modal>

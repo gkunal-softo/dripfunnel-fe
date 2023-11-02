@@ -36,6 +36,7 @@ const TreeStructure = ({
   openAddBtnBool,
   setOpenAddBtnBool,
   bothChildNull,
+  showDescription,
 }: {
   node: workflowSteps
   workflowId: number
@@ -57,6 +58,7 @@ const TreeStructure = ({
   openAddBtnBool: boolean | null
   setOpenAddBtnBool: (value: boolean | null) => void
   bothChildNull: boolean
+  showDescription?: boolean
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -214,15 +216,17 @@ const TreeStructure = ({
                 <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
                   <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
                     {' '}
-                    {userId && (
-                      <img
-                        className='cursor-pointer'
-                        height='18px'
-                        width='18px'
-                        src={toAbsoluteUrl('/media/icons/duotune/general/kebab-menu.svg')}
-                        alt='kebab-menu'
-                      ></img>
-                    )}
+                    {userId &&
+                      ((showDescription && node?.workflowAction?.hasMessage) ||
+                        !showDescription) && (
+                        <img
+                          className='cursor-pointer'
+                          height='18px'
+                          width='18px'
+                          src={toAbsoluteUrl('/media/icons/duotune/general/kebab-menu.svg')}
+                          alt='kebab-menu'
+                        ></img>
+                      )}
                   </div>{' '}
                   <TreeNodeDropdown
                     isOpenTreeNode={isOpenTreeNode}
@@ -232,6 +236,7 @@ const TreeStructure = ({
                     hasMessage={node?.workflowAction?.hasMessage}
                     primaryValue={node?.primaryValue}
                     secondaryValue={node?.secondaryValue}
+                    showDescription={showDescription}
                   />
                 </OutsideClickHandler>
               </div>
@@ -271,6 +276,7 @@ const TreeStructure = ({
                     openAddBtnBool={openAddBtnBool}
                     setOpenAddBtnBool={setOpenAddBtnBool}
                     bothChildNull={!node.positiveStep && !node.negativeStep}
+                    showDescription={showDescription}
                   />
                 </div>
                 <div className='right-branch'>
@@ -290,6 +296,7 @@ const TreeStructure = ({
                     openAddBtnBool={openAddBtnBool}
                     setOpenAddBtnBool={setOpenAddBtnBool}
                     bothChildNull={!node.positiveStep && !node.negativeStep}
+                    showDescription={showDescription}
                   />
                 </div>
               </div>
@@ -313,6 +320,7 @@ const TreeStructure = ({
                   openAddBtnBool={openAddBtnBool}
                   setOpenAddBtnBool={setOpenAddBtnBool}
                   bothChildNull={!node.positiveStep && !node.negativeStep}
+                  showDescription={showDescription}
                 />
               </div>
             </>
@@ -504,6 +512,7 @@ const BinaryTree = ({
                   openAddBtnBool={openAddBtnBool}
                   setOpenAddBtnBool={setOpenAddBtnBool}
                   bothChildNull={!tree.positiveStep && !tree.positiveStep}
+                  showDescription={showDescription}
                 />
               </div>
             </div>
