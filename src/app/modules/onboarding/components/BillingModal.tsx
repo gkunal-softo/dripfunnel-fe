@@ -62,11 +62,14 @@ export const BillingModal = ({
   useEffect(() => {
     if (billingData?.plan?.id) {
       setClickedId(billingData?.plan?.id)
-      if (billingData?.plan?.interval_count === 1) {
+      if (billingData?.plan?.interval_count === 1 && billingData?.plan?.interval === 'month') {
         setActive(PlanCycle.MONTHLY)
       } else if (billingData?.plan?.interval_count === 3) {
         setActive(PlanCycle.QUARTERLY)
-      } else if (billingData?.plan?.interval_count === 12) {
+      } else if (
+        billingData?.plan?.interval_count === 12 &&
+        billingData?.plan?.interval === 'year'
+      ) {
         setActive(PlanCycle.YEARLY)
       }
     }
@@ -142,7 +145,7 @@ export const BillingModal = ({
           setCurrencyCode('USD')
         }
       } catch (err) {
-        setCurrencyCode('USD')
+        setCurrencyCode('INR')
         console.log(err)
       }
     }
@@ -182,6 +185,7 @@ export const BillingModal = ({
     )
     if (selectedCard1) {
       setClickedId(selectedCard1[0]?.price_id)
+      setPriceId(selectedCard1[0]?.price_id)
     }
   }
 
@@ -205,10 +209,10 @@ export const BillingModal = ({
             />
           </div>
         </Modal.Header>
-        <Modal.Body className='py-3'>
+        <Modal.Body className='py-2'>
           <div className='pb-4'>
-            <div className='d-flex justify-content-center'>
-              <div className='d-flex border border-dark main-block rounded-4'>
+            <div className='d-flex flex-row justify-content-between align-items-center'>
+              <div className='d-flex border border-dark main-block rounded-4 mx-auto'>
                 <div
                   className={`${
                     active === PlanCycle.MONTHLY ? 'active-button' : 'inactive-button'
@@ -246,26 +250,28 @@ export const BillingModal = ({
                   </div>
                 </div>
               </div>
-              {location.pathname.includes('/settings') ? (
-                ''
-              ) : (
-                <div className='ms-4 mt-4'>
-                  <select
-                    id='currency'
-                    className='currency-width'
-                    value={selectedCurrency}
-                    onChange={handleCurrencyChange}
-                  >
-                    <option value='USD'>{formatMessage({id: 'USD'})}</option>
-                    <option value='INR'>{formatMessage({id: 'INR'})}</option>
-                  </select>
-                </div>
-              )}
+              <div className='text-right'>
+                {location.pathname.includes('/settings') ? (
+                  ''
+                ) : (
+                  <div className='ms-4 mt-2'>
+                    <select
+                      id='currency'
+                      className='currency-width'
+                      value={selectedCurrency}
+                      onChange={handleCurrencyChange}
+                    >
+                      <option value='USD'>{formatMessage({id: 'USD'})}</option>
+                      <option value='INR'>{formatMessage({id: 'INR'})}</option>
+                    </select>
+                  </div>
+                )}
+              </div>
             </div>
             <div className='row mt-5 d-flex justify-content-center' id='onboarding'>
               {featureList.length > 0 &&
                 featureList.map((featureItem: any, index: number) => (
-                  <div key={index} className={'col-4 '}>
+                  <div key={index} className={'col-4'}>
                     <div
                       className={`card border  ${
                         featureItem?.title === selected ? 'selected-card' : ''
@@ -283,7 +289,7 @@ export const BillingModal = ({
                                     : 'most-popular'
                                 }`}
                               >
-                                {formatMessage({id: 'most popular'})}
+                                {formatMessage({id: 'Most Popular'})}
                               </div>
                             ) : (
                               ''
@@ -329,12 +335,19 @@ export const BillingModal = ({
                               )}
                             </span>
                             <span className={`after-text`}> {formatMessage({id: '/month'})}</span>
+                            <span className='ms-3'>
+                              {featureItem.period_unit === 'quarter'
+                                ? formatMessage({id: '(Billed Quarterly)'})
+                                : featureItem.period_unit === 'year'
+                                ? formatMessage({id: '(Billed Yearly)'})
+                                : null}
+                            </span>
                           </div>
                         </div>
                         <div className='card-text card-list'>
-                          <ul className='feature mt-2'>
+                          <ul className='feature mt-1'>
                             {featureItem?.features?.map((feature: any, featureIndex: number) => (
-                              <li key={featureIndex} className={`my-2`}>
+                              <li key={featureIndex} className={`my-1`}>
                                 {feature.title}
                               </li>
                             ))}
@@ -366,7 +379,7 @@ export const BillingModal = ({
                         <div className={`text-center free-trial mt-4`}>
                           {featureItem?.trial_period}{' '}
                           {featureItem?.trial_period > 1
-                            ? `${featureItem?.trial_period_unit}s`
+                            ? `${featureItem?.trial_period_unit}`
                             : featureItem?.trial_period_unit}{' '}
                           {formatMessage({id: 'free trial'})}
                         </div>
@@ -400,7 +413,7 @@ export const BillingModal = ({
                   : formatMessage({id: 'Continue'})
               }
               border='none'
-              color='#4776E6'
+              color='var(--orange-color)'
               textColor='#FFFFFF'
               height='40'
               padding='12px 24px'

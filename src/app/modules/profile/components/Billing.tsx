@@ -132,11 +132,11 @@ export function Billing({
                   <p className='col-6 mb-0 font-size-13'>
                     {isNaN(billingData?.current_period_start)
                       ? '-'
-                      : new Date(billingData?.current_period_start * 1000).toDateString()}
+                      : new Date(billingData?.current_period_end * 1000).toDateString()}
                   </p>
                 </div>
               </div>
-              {billingData?.status !== Status.CANCELED ? (
+              {billingData?.status !== 'canceled' && cardDigits ? (
                 <div className='col-md-5 d-flex flex-column align-items-center justify-content-center'>
                   <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-100 mb-5'>
                     <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
@@ -144,9 +144,9 @@ export function Billing({
                         {formatMessage({id: 'Card Number'})}
                       </p>
                       <p className='col-6 mb-0 font-size-13'>
-                        <span className='me-3'>....</span>
-                        <span className='me-3'>....</span>
-                        <span className='me-3'>....</span>
+                        <span className='me-3'>****</span>
+                        <span className='me-3'>****</span>
+                        <span className='me-3'>****</span>
                         <span className='me-3'>{cardDigits}</span>
                       </p>
                     </div>
@@ -176,7 +176,7 @@ export function Billing({
 
             <h6 className='my-4 font-size-13'>
               {formatMessage({
-                id: 'You can manage your subscription, payment menthod, and download invoices from your billing portal.',
+                id: 'You can manage your subscription, payment method, and download invoices from your billing portal.',
               })}
             </h6>
             <div className='d-flex mt-5 gap-3 flex-wrap'>

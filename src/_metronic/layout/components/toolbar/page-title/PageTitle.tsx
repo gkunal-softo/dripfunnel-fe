@@ -31,7 +31,7 @@ const PageTitle = () => {
             'align-items-center': !appPageTitleDirection,
           })}
         >
-          {pageTitle}
+          {/* {pageTitle} */}
           {pageDescription && config.app?.pageTitle && config.app?.pageTitle?.description && (
             <span
               className={clsx('page-desc text-muted fs-7 fw-semibold', {
@@ -56,7 +56,7 @@ const PageTitle = () => {
             {config.app?.pageTitle?.direction === 'row' && (
               <span className='h-20px border-gray-300 border-start mx-4'></span>
             )}
-            <ul className='breadcrumb breadcrumb-separatorless fw-semibold font-size-12 my-2'>
+            {/* <ul className='breadcrumb breadcrumb-separatorless fw-semibold font-size-12 my-2'>
               {Array.from(pageBreadcrumbs).map((item, index) => (
                 <li
                   className={clsx('breadcrumb-item', {
@@ -79,7 +79,7 @@ const PageTitle = () => {
               ) : (
                 ''
               )}
-            </ul>
+            </ul> */}
           </>
         )}
     </div>
