@@ -92,7 +92,7 @@ export const LeadList = ({
                 </span>
               </div>
               <span className='font-size-12 font-weight-400 text-muted'>
-                {formatMessage({id: 'Created'})}
+                {formatMessage({id: 'Created At'})}
               </span>
             </div>
             <div className='my-3'>
