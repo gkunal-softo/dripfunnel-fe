@@ -5,6 +5,7 @@ import {CampaignDropdown} from '../CampaignDropdown'
 import {dateConvert} from '../../core/models/_dateConvert'
 import {useState} from 'react'
 import {leadListObject} from '../../core/_models'
+import {Link} from 'react-router-dom'
 
 export const LeadList = ({
   lead,
@@ -67,17 +68,19 @@ export const LeadList = ({
               </span>
             </div>
             <div className='my-3'>
-              <div className='d-flex justify-content-md-start mb-0'>
-                <img
-                  className='me-2'
-                  src={toAbsoluteUrl('/media/icons/investor/share_icon.svg')}
-                  height='20px'
-                  width='20px'
-                />
-                <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
-                  {formatMessage({id: 'LinkedIn'})}
-                </span>
-              </div>
+              <Link to={lead?.linkedInURL} className='text-black' target='_blank'>
+                <div className='d-flex justify-content-md-start mb-0'>
+                  <img
+                    className='me-2'
+                    src={toAbsoluteUrl('/media/icons/investor/share_icon.svg')}
+                    height='20px'
+                    width='20px'
+                  />
+                  <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
+                    {formatMessage({id: 'LinkedIn'})}
+                  </span>
+                </div>
+              </Link>
               <span className='font-size-12 font-weight-400 text-muted'>
                 {formatMessage({id: 'Added from'})}
               </span>

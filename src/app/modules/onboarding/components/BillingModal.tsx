@@ -12,7 +12,8 @@ import '../styles/onboarding.scss'
 import {getPlans} from '../core/_requests'
 import {getLocation} from '../../auth/core/_requests'
 import {FaCheck} from 'react-icons/fa'
-import {PlanCycle, Status} from '../core/_constants'
+import {PlanCycle} from '../core/_constants'
+import {Status} from '../../../core/_constants'
 
 export const BillingModal = ({
   modalShow,

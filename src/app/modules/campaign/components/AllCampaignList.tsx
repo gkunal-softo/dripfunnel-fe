@@ -13,10 +13,10 @@ import {useAuth} from '../../auth'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
+import NoDataPage from '../../widgets/components/NoDataPage'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
-  const navigate = useNavigate()
   const [getCampaignsLoader, setGetCampaignsLoader] = useState<boolean>(true)
   const [campaignsData, setCampaignsData] = useState<campaignObject[]>([])
   const [campaignModalLoader, setCampaignModalLoader] = useState<boolean>(false)
@@ -43,30 +43,6 @@ export const AllCampaignList = () => {
       }
     } catch (err) {
       setGetCampaignsLoader(false)
-      console.log(err)
-    }
-  }
-
-  const createCampaignName = async () => {
-    try {
-      setCampaignModalLoader(true)
-      const {
-        data: {success, errors, data},
-      } = await createCampaigns(campaignName)
-      if (success) {
-        setCampaignModalLoader(false)
-        setNewCampaign(data)
-        toast.success(formatMessage({id: 'Campaign created successfully'}))
-        setCampaignName('')
-        navigate(`create-flow/${data.campaignId}`)
-      } else {
-        setCampaignModalLoader(false)
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (err) {
-      setCampaignModalLoader(false)
       console.log(err)
     }
   }
@@ -145,11 +121,17 @@ export const AllCampaignList = () => {
         </div>
       </div>
       <div className='border-gray-200'></div>
-      <CampaignListTableHead
-        campaignsData={campaignsData}
-        getCampaignsList={getCampaignsList}
-        checkedValue={checkedValue}
-      />
+      {campaignsData.length !== 0 ? (
+        <CampaignListTableHead
+          campaignsData={campaignsData}
+          getCampaignsList={getCampaignsList}
+          checkedValue={checkedValue}
+        />
+      ) : (
+        <div className='p-8 bg-white no-data-radius'>
+          <NoDataPage />
+        </div>
+      )}
       <LinkedInModal
         openLinkedInModal={openLinkedInModal}
         setOpenLinkedInModal={setOpenLinkedInModal}
@@ -159,9 +141,10 @@ export const AllCampaignList = () => {
         openCampaignModal={openCampaignModal}
         setOpenCampaignModal={setOpenCampaignModal}
         campaignModalLoader={campaignModalLoader}
-        createCampaignName={createCampaignName}
         campaignName={campaignName}
         setCampaignName={setCampaignName}
+        setCampaignModalLoader={setCampaignModalLoader}
+        setNewCampaign={setNewCampaign}
       />
     </>
   )
