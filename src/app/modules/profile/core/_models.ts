@@ -108,7 +108,7 @@ export interface TimeZoneCustomType {
 }
 
 export interface TimeZoneType {
-  timezoneId: string
+  timezoneId: number
   title: string
   gmtDiff: number
 }

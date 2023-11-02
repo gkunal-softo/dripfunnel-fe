@@ -53,8 +53,13 @@ export const SelectInput = ({
               {label}
               {!isStarRequired && '*'} <ToolTipUI tooltipText={toolTipText} />
             </>
+          ) : isStarRequired ? (
+            <>
+              {label}
+              {'*'}
+            </>
           ) : (
-            <>{label}</>
+            label
           )}
         </label>
       )}

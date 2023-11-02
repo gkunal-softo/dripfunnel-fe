@@ -21,7 +21,7 @@ export const SelectTimePreferences = ({
 }: {
   prevStep: any
   submitStep: any
-  setIsApiCalled: any
+  setIsApiCalled: React.Dispatch<React.SetStateAction<boolean>>
 }) => {
   const {formatMessage} = useIntl()
   // useStates
@@ -31,39 +31,10 @@ export const SelectTimePreferences = ({
   const [defaultSelectedEndTime, setDefaultSelectedEndTime] = useState<string>(hoursOptions[18].id)
   const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
   const [timezoneId, setTimezonId] = useState<number | undefined>(undefined)
-  const {campaignId} = useParams()
-
-  const createWorkingHour = async () => {
-    try {
-      if (campaignId) {
-        const campaignIdAsNumber = parseInt(campaignId, 10)
-        const {
-          data: {data, success, errors},
-        } = await createWorkingHours(
-          defaultSelectedStartTime,
-          defaultSelectedEndTime,
-          isWeekendsInclude,
-          timezoneId,
-          campaignIdAsNumber
-        )
-        if (success) {
-          setIsApiCalled(true)
-          submitStep()
-          toast.success(formatMessage({id: 'Time Selected successfully'}))
-        } else {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      }
-    } catch (error: any) {
-      console.log(error)
-    }
-  }
 
   return (
     <>
-      <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
+      <div className='locale-container mt-0 p-8'>
         <div className='fs-6 fw-semibold pb-4'>
           {formatMessage({id: 'Time Preferences Settings'})}
         </div>
@@ -77,43 +48,10 @@ export const SelectTimePreferences = ({
           isWeekendsInclude={isWeekendsInclude}
           setIsWeekendsInclude={setIsWeekendsInclude}
           isCampaignDetails={false}
+          prevStep={prevStep}
+          submitStep={submitStep}
+          setIsApiCalled={setIsApiCalled}
         />
-
-        <div className='d-md-flex justify-content-end button-margin me-10 mt-20 min-vh-50'>
-          <div className='d-flex gap-6 justify-content-end w-100 mt-20'>
-            <BasicButton
-              buttonText={formatMessage({id: 'Go Back'})}
-              onClick={prevStep}
-              height='40px'
-              border='1px solid #ff8f55'
-              color='white'
-              textColor='#ff8f55'
-              padding='12px 24px'
-              minWidth={52}
-            />
-
-            <BasicButton
-              buttonText={formatMessage({id: 'Cancel'})}
-              height='40px'
-              border='1px solid #ff8f55'
-              color='white'
-              textColor='#ff8f55'
-              padding='12px 24px'
-              minWidth={52}
-            />
-
-            <BasicButton
-              buttonText={formatMessage({id: 'Save'})}
-              onClick={createWorkingHour}
-              height='40px'
-              border='1px solid var(--orange-color)'
-              color='var(--orange-color)'
-              textColor='white'
-              minWidth={52}
-              hoverColor='var(--orange-hover-color)'
-            />
-          </div>
-        </div>
       </div>
     </>
   )

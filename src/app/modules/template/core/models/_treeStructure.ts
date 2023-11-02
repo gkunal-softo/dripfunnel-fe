@@ -17,6 +17,8 @@ export interface workflowSteps {
   workflowAction: workflowAction | null
   positiveStep: workflowSteps
   negativeStep: workflowSteps
+  primaryValue: string
+  secondaryValue: string
 }
 export interface singleWorkflow {
   workflowId: number
