@@ -69,7 +69,6 @@ const TreeStructure = ({
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
-
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -154,6 +153,28 @@ const TreeStructure = ({
       setOpenTimeModal(true)
     }
   }
+  const countBinaryChildrenForNode = (node: workflowSteps): {left: number; right: number} => {
+    if (!node) {
+      return {left: 0, right: 1}
+    }
+    if (node?.workflowAction?.type === actionType.WAIT) {
+      return countBinaryChildrenForNode(node.positiveStep)
+    }
+    let binaryCount = {left: 0, right: 0}
+
+    if (node.negativeStep) {
+      const leftCounts = countBinaryChildrenForNode(node.negativeStep)
+      binaryCount.left = leftCounts.left + leftCounts.right
+    }
+    if (node.positiveStep) {
+      const rightCounts = countBinaryChildrenForNode(node.positiveStep)
+      binaryCount.right = rightCounts.left + rightCounts.right
+    }
+    return binaryCount
+  }
+  const binaryCounts = countBinaryChildrenForNode(node)
+  const leftColumnWidth = `${binaryCounts.left * 250 + 15}px`
+  const rightColumnWidth = `${binaryCounts.right * 250 + 15}px`
   return (
     <>
       <div
@@ -165,23 +186,23 @@ const TreeStructure = ({
             : 'action-node'
         } node-temp`}
       >
-        {node?.workflowAction?.isBinary ? (
-          <img
-            src={toAbsoluteUrl('/media/icons/duotune/general/rejected.svg')}
-            alt='screenFit'
-            height='24px'
-            width='24px'
-            className='rejected'
-          />
-        ) : (
-          ''
-        )}
         <div
           className={`${
             node?.workflowAction?.type === actionType.WAIT ? 'cursor-pointer' : ''
-          } d-flex`}
+          } d-flex first-row`}
           onClick={() => handleAddWaitTime(node?.workflowAction?.type)}
         >
+          {node?.workflowAction?.isBinary ? (
+            <img
+              src={toAbsoluteUrl('/media/icons/duotune/general/rejected.svg')}
+              alt='rejected'
+              height='18px'
+              width='18px'
+              className='rejected'
+            />
+          ) : (
+            ''
+          )}
           <div
             className={`${
               node?.workflowAction?.type === actionType.WAIT
@@ -242,24 +263,27 @@ const TreeStructure = ({
               </div>
             )}
           </div>
+          {node?.workflowAction?.isBinary ? (
+            <img
+              src={toAbsoluteUrl('/media/icons/duotune/general/accepted.svg')}
+              alt='accepted'
+              height='18px'
+              width='18px'
+              className='accepted'
+            />
+          ) : (
+            ''
+          )}
         </div>
-        {node?.workflowAction?.isBinary ? (
-          <img
-            src={toAbsoluteUrl('/media/icons/duotune/general/accepted.svg')}
-            alt='screenFit'
-            height='24px'
-            width='24px'
-            className='accepted'
-          />
-        ) : (
-          ''
-        )}
 
         {node?.workflowAction?.type !== actionType.END &&
           (node?.workflowAction?.isBinary ? (
             <>
-              <div className='node-binary-children-temp'>
-                <div className='left-branch'>
+              <div
+                className='node-binary-children-temp'
+                style={{gridTemplateColumns: `${leftColumnWidth} ${rightColumnWidth}`}}
+              >
+                <div className='left-branch' style={{width: `${leftColumnWidth}`}}>
                   <TreeStructure
                     node={node.negativeStep}
                     workflowId={workflowId}
@@ -279,7 +303,7 @@ const TreeStructure = ({
                     showDescription={showDescription}
                   />
                 </div>
-                <div className='right-branch'>
+                <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
                   <TreeStructure
                     node={node.positiveStep}
                     workflowId={workflowId}
@@ -375,9 +399,8 @@ const BinaryTree = ({
   showDescription?: boolean
 }) => {
   const {formatMessage} = useIntl()
-  const [zoomLevel, setZoomLevel] = useState(1)
+  const [zoomLevel, setZoomLevel] = useState(0.9)
   const handle = useFullScreenHandle()
-
   const handleToggleFullScreen = () => {
     if (handle.active) {
       handle.exit()
@@ -422,7 +445,7 @@ const BinaryTree = ({
         if (!isMouseOrTouchpad) {
           const scaleDiff = y > 0 ? 0.1 : -0.1
           const newScale = style.scale.get() + scaleDiff
-          const minScale = 0.5
+          const minScale = 0.2
           const maxScale = 2
           const clampedScale = Math.min(maxScale, Math.max(minScale, newScale))
           api.start({scale: clampedScale})
@@ -435,7 +458,7 @@ const BinaryTree = ({
     {
       target: ref,
       drag: {from: () => [style.x.get(), style.y.get()]},
-      pinch: {scaleBounds: {min: 0.5, max: 2}, rubberband: true},
+      pinch: {scaleBounds: {min: 0.2, max: 2}, rubberband: true},
     }
   )
   return (
@@ -480,7 +503,7 @@ const BinaryTree = ({
                 setZoomLevel(style.scale.get() - 0.1)
                 api.start({scale: style.scale.get() - 0.1})
               }}
-              disabled={zoomLevel <= 0.5}
+              disabled={zoomLevel <= 0.2}
             >
               &minus;
             </button>
