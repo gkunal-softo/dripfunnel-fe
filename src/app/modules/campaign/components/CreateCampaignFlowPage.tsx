@@ -11,6 +11,7 @@ import {useAuth} from '../../../../../src/app/modules/auth/core/Auth'
 
 export const CreateCampaignFlowPage = () => {
   const stepperRef = useRef<HTMLDivElement | null>(null)
+  const [campaignName, setCampaignName] = useState<string>()
   const stepper = useRef<StepperComponent | null>()
   const {formatMessage} = useIntl()
   const {stepperIndex, setStepperIndex} = useAuth()
@@ -53,6 +54,7 @@ export const CreateCampaignFlowPage = () => {
     }
     loadStepper()
   }, [stepperRef])
+
   return (
     <>
       <div
@@ -129,7 +131,11 @@ export const CreateCampaignFlowPage = () => {
           <div className='d-flex flex-row-fluid bg-body rounded'>
             <div className='w-100'>
               <div className='current' data-kt-stepper-element='content'>
-                <AddLeadsPage submitStep={submitStep} />
+                <AddLeadsPage
+                  submitStep={submitStep}
+                  setCampaignName={setCampaignName}
+                  campaignName={campaignName}
+                />
               </div>
               <div data-kt-stepper-element='content'>
                 <SelectWorkflowPage
@@ -137,6 +143,7 @@ export const CreateCampaignFlowPage = () => {
                   saveBtnWorkflow={saveBtnWorkflow}
                   prevStep={prevStep}
                   submitStep={submitStep}
+                  campaignName={campaignName}
                 />
               </div>
               <div data-kt-stepper-element='content'>

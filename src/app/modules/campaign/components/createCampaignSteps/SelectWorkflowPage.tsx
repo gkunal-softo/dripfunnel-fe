@@ -19,11 +19,13 @@ export const SelectWorkflowPage = ({
   saveBtnWorkflow,
   prevStep,
   submitStep,
+  campaignName,
 }: {
   setSaveBtnWorkflow: Dispatch<SetStateAction<boolean>>
   saveBtnWorkflow: any
   prevStep: any
   submitStep: any
+  campaignName: string | undefined
 }) => {
   const [systemTemplates, setSystemTemplates] = useState<workflowAction[]>([])
   const [userTemplates, setUserTemplates] = useState<workflowAction[]>([])
@@ -32,7 +34,6 @@ export const SelectWorkflowPage = ({
   const {campaignId} = useParams()
   const [key, setKey] = useState(1)
   const [selectedCardId, setSelectedCardId] = useState<string>('')
-  const [campaignName, setCampaignName] = useState<string>('')
   const [loader, setLoader] = useState<boolean>()
 
   const selectWorkFlow = (id: string) => {
