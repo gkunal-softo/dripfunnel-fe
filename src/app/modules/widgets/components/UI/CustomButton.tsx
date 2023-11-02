@@ -41,7 +41,7 @@ export const CustomButton = ({
   widthLoading?: number
   height?: number
   marginButtom?: string
-  onSubmit?: () => void
+  onSubmit?: any
   onSkip?: () => void
   isdisable?: boolean
 }) => {

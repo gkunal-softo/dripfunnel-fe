@@ -18,9 +18,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
   const [leadlist, setLeadList] = useState<leadListObject[]>([])
   const [leadListLoader, setleadListLoader] = useState<boolean>(false)
   const [openLeadsModal, setOpenLeadsModal] = useState<boolean>(false)
-  const [leadListName, setleadListName] = useState<boolean>(false)
   const [linkedinUrlFormat, setLinkedinUrlFormat] = useState<boolean>(false)
-  const [name, setName] = useState<string>('')
   const [linkedInURL, setLinkedInURL] = useState<string>('')
   const {campaignId} = useParams()
   const navigate = useNavigate()
@@ -209,32 +207,10 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
               </div>
             </div>
           </div>
-          {/* <AddLeadsModal
-            openLeadsModal={openLeadsModal}
-            setOpenLeadsModal={setOpenLeadsModal}
-            handleCreateLeadList={handleCreateLeadList}
-            leadListLoader={leadListLoader}
-            linkedInURL={linkedInURL}
-            setLinkedInURL={setLinkedInURL}
-            name={name}
-            setName={setName}
-            leadListName={leadListName}
-            setleadListName={setleadListName}
-            linkedinUrlFormat={linkedinUrlFormat}
-            setLinkedinUrlFormat={setLinkedinUrlFormat}
-          /> */}
           <AddLeadsModal
             openLeadsModal={openLeadsModal}
             setOpenLeadsModal={setOpenLeadsModal}
             leadListLoader={leadListLoader}
-            linkedInURL={linkedInURL}
-            setLinkedInURL={setLinkedInURL}
-            name={name}
-            setName={setName}
-            leadListName={leadListName}
-            setleadListName={setleadListName}
-            linkedinUrlFormat={linkedinUrlFormat}
-            setLinkedinUrlFormat={setLinkedinUrlFormat}
             setleadListLoader={setleadListLoader}
             campaignId={campaignId}
             getAllLeadList={getAllLeadList}
