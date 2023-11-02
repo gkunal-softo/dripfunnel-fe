@@ -50,58 +50,6 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
     }
   }
 
-  // const checkInput = async () => {
-  //   const linkedInRegex = /^https:\/\/www\.linkedin\.com\/.*/
-  //   if (name.trim() !== '' && linkedInRegex.test(linkedInURL)) {
-  //     setValidInput(true)
-  //     setleadListName(false)
-  //     setLinkedinUrlFormat(false)
-  //     return true
-  //   } else if (name.trim() === '' && linkedInRegex.test(linkedInURL)) {
-  //     setleadListName(true)
-  //     setLinkedinUrlFormat(false)
-  //   } else if (!linkedInRegex.test(linkedInURL) && name.trim() !== '') {
-  //     setLinkedinUrlFormat(true)
-  //     setleadListName(false)
-  //   } else {
-  //     setValidInput(false)
-  //     setleadListName(true)
-  //     setLinkedinUrlFormat(true)
-  //     return false
-  //   }
-  // }
-
-  // const handleCreateLeadList = async () => {
-  //   try {
-  //     setleadListLoader(true)
-  //     const isValidInput = await checkInput()
-  //     if (campaignId && isValidInput) {
-  //       const campaignValue = parseInt(campaignId, 10)
-  //       const {
-  //         data: {success, errors, data},
-  //       } = await CreateLeadList(name, linkedInURL, campaignValue)
-  //       if (success) {
-  //         setleadListLoader(false)
-  //         getAllLeadList()
-  //         toast.success(formatMessage({id: 'Lead List Created successfully'}))
-  //         setOpenLeadsModal(false)
-  //         setLinkedInURL('')
-  //         setName('')
-  //       } else {
-  //         setleadListLoader(false)
-  //         errors.forEach((error: string) => {
-  //           toast.error(formatMessage({id: error}))
-  //         })
-  //       }
-  //     } else {
-  //       setleadListLoader(false)
-  //     }
-  //   } catch (err) {
-  //     setleadListLoader(false)
-  //     console.log(err)
-  //   }
-  // }
-
   useEffect(() => {
     getAllLeadList()
   }, [])
