@@ -121,7 +121,9 @@ export const SelectWorkflowPage = ({
           })}
           tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
           breadcrumbs={profileBreadCrumbs}
-          breadcrumbTitle={formatMessage({id: 'Campaign'}) + ' - Test campaign - Select a template'}
+          breadcrumbTitle={
+            formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a template`
+          }
         ></PageHeading>
         <div className='row g-6 g-xl-9'>
           <Tabs

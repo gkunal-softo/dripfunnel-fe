@@ -151,6 +151,7 @@ export const CreateCampaignFlowPage = () => {
                   prevStep={prevStep}
                   submitStep={submitStep}
                   setIsApiCalled={setIsApiCalled}
+                  campaignName={campaignName}
                 />
               </div>
               {/* <div data-kt-stepper-element='content'>
@@ -162,6 +163,7 @@ export const CreateCampaignFlowPage = () => {
                   submitStep={submitStep}
                   isApiCalled={isApiCalled}
                   setIsApiCalled={setIsApiCalled}
+                  campaignName={campaignName}
                 />
               </div>
             </div>

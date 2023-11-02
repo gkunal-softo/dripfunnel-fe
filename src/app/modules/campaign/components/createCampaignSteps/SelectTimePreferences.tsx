@@ -18,10 +18,12 @@ export const SelectTimePreferences = ({
   prevStep,
   submitStep,
   setIsApiCalled,
+  campaignName,
 }: {
   prevStep: any
   submitStep: any
   setIsApiCalled: React.Dispatch<React.SetStateAction<boolean>>
+  campaignName: string | undefined
 }) => {
   const {formatMessage} = useIntl()
   // useStates
@@ -51,6 +53,7 @@ export const SelectTimePreferences = ({
           prevStep={prevStep}
           submitStep={submitStep}
           setIsApiCalled={setIsApiCalled}
+          campaignName={campaignName}
         />
       </div>
     </>
