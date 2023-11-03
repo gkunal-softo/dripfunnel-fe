@@ -75,7 +75,10 @@ export const BillingSummaryModal = ({
             height='44px'
             color='#4776E6'
             textColor='white'
-            onClick={() => setPaymentModal(true)}
+            onClick={() => {
+              setShowBillingSummary(false)
+              setPaymentModal(true)
+            }}
             padding='12px 24px'
             btnColor='btn_bg_color'
           />

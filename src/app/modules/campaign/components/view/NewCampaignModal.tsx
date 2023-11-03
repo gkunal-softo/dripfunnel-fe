@@ -62,7 +62,6 @@ export const NewCampaignModal = ({
       console.log(err)
     }
   }
-
   const initialValues = {
     campaignName: '',
   }

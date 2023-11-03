@@ -13,7 +13,7 @@ import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../../profile/core/_constants'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {KTSVG} from '../../../../../_metronic/helpers'
+import {KTSVG, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 export const SelectWorkflowPage = ({
   setSaveBtnWorkflow,
   saveBtnWorkflow,
@@ -151,15 +151,17 @@ export const SelectWorkflowPage = ({
                           <NoDataPage />
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
-                            <div className='col-md-5 col-xl-3 ' key={item.workflowId}>
+                            <div className='col-md-5 col-xl-3' key={item.workflowId}>
                               <button
-                                className='btn p-0 m-0'
+                                className='btn p-0 m-0 w-100'
                                 onClick={() => selectWorkFlow(item.workflowId)}
                               >
                                 <WorkflowCards
                                   name={item.name}
                                   user={item.user}
-                                  img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
+                                  thumbnailImg={toAbsoluteUrl(
+                                    '/media/illustrations/misc/workflow.svg'
+                                  )}
                                   selectedCardId={selectedCardId}
                                   cardId={item.workflowId}
                                   saveOn={item.updatedAt ? item.updatedAt : ''}
@@ -198,7 +200,7 @@ export const SelectWorkflowPage = ({
                             <WorkflowCards
                               name={item.name}
                               user={item.user}
-                              img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
+                              thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
                               selectedCardId={selectedCardId}
                               cardId={item.workflowId}
                               saveOn={item.updatedAt ? item.updatedAt : ''}

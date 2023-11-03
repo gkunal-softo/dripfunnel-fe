@@ -10,6 +10,7 @@ import {updateBillingAccess} from '../../profile/core/_requests'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {getLocation} from '../../auth/core/_requests'
+import {Link} from 'react-router-dom'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
@@ -136,12 +137,12 @@ export const OnboardingPage = () => {
   return (
     <>
       {getApiLoading ? (
-        <Spinner />
+        <Spinner placement={true} />
       ) : (
         <>
           {windowSize.width > 450 ? (
             <div className='d-flex justify-content-center align-items-center min-vh-100 text-black'>
-              <div className='company-container container-border d-flex flex-column justify-content-center w-50 px-17'>
+              <div className='company-container container-border d-flex flex-column justify-content-center w-lg-35 px-17'>
                 <div className='font-size-24 text-center'>
                   <span className='fw-bold'>{formatMessage({id: 'Subscription plan'})}</span>
                 </div>
@@ -149,16 +150,31 @@ export const OnboardingPage = () => {
                   <div className='d-flex flex-row justify-content-start'>
                     <div className='col-12'>
                       <div className='d-flex justify-content-start'>
-                        <img src={plant} className='plant' alt='plant' />
+                        <img src={plant} className='plant mb-1' alt='plant' />
                         <div className='d-flex flex-column mb-2'>
-                          <h2 className='font-size-20 fw-bold m-0 mb-2'>
+                          <span className='font-size-20 fw-bold m-0 mb-2'>
                             {selectedPlan[0]?.title}
-                          </h2>
+                          </span>
                           <span className='font-size-18 fw-semibold fst-italic'>
                             {formatMessage({
                               id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit} Free trial`,
                             })}
                           </span>
+                          <span className='d-flex align-items-center gap-2'>
+                            <p className='m-0 text-muted credit-button mt-1'>
+                              {' '}
+                              {formatMessage({id: '*No Credit Card Required'})}
+                            </p>
+                          </span>
+                        </div>
+                        <div className='fw-bold font-size-14 text-black mt-2'>
+                          <Link
+                            to=''
+                            onClick={() => setShowBillingModal(true)}
+                            className='link-primary'
+                          >
+                            {formatMessage({id: 'Change Plan'})}
+                          </Link>
                         </div>
                       </div>
                       <div className='mt-6 pe-8'>
@@ -170,39 +186,20 @@ export const OnboardingPage = () => {
                       </div>
                     </div>
                   </div>
-                  <div className='d-flex flex-row justify-content-between mt-7'>
-                    <div>
-                      <div className=''>
-                        <BasicButton
-                          height='44px'
-                          border='1px solid #F5F8FA'
-                          color='#4776E6'
-                          textColor='#FFFFFF'
-                          padding='8px 20px'
-                          buttonText='Change Plan'
-                          minWidth={84}
-                          onClick={() => setShowBillingModal(true)}
-                        />
-                      </div>
-                      <span className='d-flex align-items-center gap-2'>
-                        <p className='m-0 text-muted credit-button mt-2'>
-                          {' '}
-                          {formatMessage({id: '*No Credit Card Required'})}
-                        </p>
-                      </span>
-                    </div>
+                  <div className='d-flex flex-row justify-content-end mt-7'>
                     <div>
                       <BasicButton
                         buttonText={formatMessage({id: 'Continue'})}
                         onClick={() => continueConnect()}
                         minWidth={89}
-                        height='44px'
+                        height='40px'
                         color='var(--orange-color)'
                         hoverColor='var(--orange-hover-color)'
-                        textColor='#fff'
+                        textColor='#FFFFFF'
                         padding='12px 10px'
                         disabled={false}
                         loading={loading}
+                        border='1px solid #F5F8FA'
                       />
                     </div>
                   </div>
@@ -227,9 +224,26 @@ export const OnboardingPage = () => {
                             </h2>
                             <span className='font-size-14 fw-semibold fst-italic'>
                               {formatMessage({
-                                id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit}s Free trial`,
+                                id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit} Free trial`,
                               })}
                             </span>
+                            <div>
+                              <span className='d-flex align-items-center gap-2'>
+                                <p className='m-0 text-muted credit-button mt-2'>
+                                  {' '}
+                                  {formatMessage({id: '*No Credit Card Required'})}
+                                </p>
+                              </span>
+                            </div>
+                          </div>
+                          <div className=' fw-bold font-size-14 text-black mt-2'>
+                            <Link
+                              to=''
+                              onClick={() => setShowBillingModal(true)}
+                              className='link-primary'
+                            >
+                              {formatMessage({id: 'Change Plan'})}
+                            </Link>
                           </div>
                         </div>
                         <div className='mt-6 pe-8'>

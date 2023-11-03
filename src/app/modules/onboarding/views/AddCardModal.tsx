@@ -51,7 +51,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
         data: {data: client_secret, success, errors},
       } = await postProceedToPayment(id, priceId, currencyId === 'inr' ? 'IN' : 'US')
       if (success) {
-        if (billingStatus != Status.CANCELED) {
+        if (billingStatus === Status.ACTIVE) {
           toast.success(client_secret)
           setPaymentModal(false)
         } else {
@@ -105,6 +105,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
                   color: '#9e2146',
                 },
               },
+              hidePostalCode: true,
             }}
           />
         </div>

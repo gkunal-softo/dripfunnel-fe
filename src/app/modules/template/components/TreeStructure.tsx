@@ -157,6 +157,9 @@ const TreeStructure = ({
     if (!node) {
       return {left: 0, right: 1}
     }
+    if (node?.workflowAction?.type === actionType.END) {
+      return {left: 0, right: 1}
+    }
     if (node?.workflowAction?.type === actionType.WAIT) {
       return countBinaryChildrenForNode(node.positiveStep)
     }
