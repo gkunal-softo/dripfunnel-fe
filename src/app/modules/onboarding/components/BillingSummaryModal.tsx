@@ -16,8 +16,6 @@ export const BillingSummaryModal = ({
   currency: string
   taxRate: number
 }) => {
-  console.log(amount, 'amount')
-
   const {formatMessage} = useIntl()
   const {selected} = useAuth()
   const {setPaymentModal, setShowBillingSummary, showBillingSummary} = useAuth()
