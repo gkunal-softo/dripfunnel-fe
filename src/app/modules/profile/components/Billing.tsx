@@ -12,6 +12,7 @@ import {cancelSubscription} from '../core/_requests'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {cardDetails} from '../../onboarding/core/_requests'
 import {Status} from '../../../core/_constants'
+import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 
 export function Billing({
   key,
@@ -31,7 +32,8 @@ export function Billing({
   const [expiryDateYear, setExpiryDateYear] = useState<string>('')
   const {setShowBillingModal, paymentModal, setPaymentModal} = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
-  const {setBillingData} = useAuth()
+  const {setBillingData, setShowBillingSummary} = useAuth()
+  const [modal, setModal] = useState(false)
 
   async function onCancelSubscription() {
     setLoading(true)
@@ -200,39 +202,50 @@ export function Billing({
                 }}
                 btnColor='btn_bg_color'
               />
-              <BasicButton
-                buttonText={formatMessage({id: 'Cancel Subscription'})}
-                height='44px'
-                color='#4776E6'
-                textColor='white'
-                padding='12px 24px'
-                disabled={billingData?.status === Status.CANCELED}
-                onClick={onCancelSubscription}
-                btnColor='btn_bg_color'
-                loading={loading}
-              />
-              <BasicButton
-                buttonText={formatMessage({id: 'Proceed to Payment'})}
-                height='44px'
-                color='#4776E6'
-                textColor='white'
-                padding='12px 24px'
-                disabled={
-                  billingData?.status === Status.CANCELED || billingData?.status === Status.ACTIVE
-                }
-                onClick={() => setPaymentModal(true)}
-                btnColor='btn_bg_color'
-              />
+              {!(billingData?.status === Status.CANCELED) && (
+                <>
+                  {!(billingData?.status === Status.ACTIVE) && (
+                    <BasicButton
+                      buttonText={formatMessage({id: 'Billing Summary'})}
+                      height='44px'
+                      color='#4776E6'
+                      textColor='white'
+                      padding='12px 24px'
+                      onClick={() => setShowBillingSummary(true)}
+                      btnColor='btn_bg_color'
+                    />
+                  )}
+                  <BasicButton
+                    buttonText={formatMessage({id: 'Cancel Subscription'})}
+                    height='44px'
+                    color='#4776E6'
+                    textColor='white'
+                    padding='12px 24px'
+                    onClick={onCancelSubscription}
+                    btnColor='btn_bg_color'
+                    loading={loading}
+                  />
+                </>
+              )}
             </div>
           </div>
         </div>
       )}
+      <BillingSummaryModal
+        currentPeriodStart={billingData?.current_period_start}
+        currentPeriodEnd={billingData?.current_period_end}
+        amount={billingData?.plan?.amount}
+        currency={billingData?.currency}
+        taxRate={
+          billingData?.default_tax_rates.length > 0
+            ? billingData?.default_tax_rates[0].effective_percentage
+            : 18
+        }
+      />
       <AddCardModal
-        modalShow={paymentModal}
-        setModalShow={setPaymentModal}
-        setCardDigits={setCardDigits}
         getCardDetails={getCardDetails}
         billingStatus={billingData?.status}
+        currencyId={billingData?.currency}
       />
     </>
   )

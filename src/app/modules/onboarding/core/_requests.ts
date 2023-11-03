@@ -31,10 +31,11 @@ export const connectLinkedin = (linkedInEmail: string, linkedInPassword: string)
 }
 
 //proceed to payment
-export const postProceedToPayment = (paymentToken: string, priceId?: string) => {
+export const postProceedToPayment = (paymentToken: string, priceId: string, currencyId: string) => {
   const payload = {
     paymentToken,
     priceId,
+    currencyId,
   }
   return axios.post(PROCEED_TO_PAYMENT, payload, {
     validateStatus() {
