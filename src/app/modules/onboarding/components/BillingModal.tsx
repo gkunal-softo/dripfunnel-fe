@@ -14,6 +14,7 @@ import {getLocation} from '../../auth/core/_requests'
 import {FaCheck} from 'react-icons/fa'
 import {PlanCycle} from '../core/_constants'
 import {Status} from '../../../core/_constants'
+import {BillingSummaryModal} from './BillingSummaryModal'
 
 export const BillingModal = ({
   modalShow,
@@ -35,6 +36,9 @@ export const BillingModal = ({
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
   const [plans, setPlans] = useState<any>([])
+  const [amount, setAmount] = useState(0)
+  const [selectedCurrencyCode, setSelectedCurrencyCode] = useState('inr')
+  const [productName, setProductName] = useState('Professional')
 
   const handleCurrencyChange = (event: any) => {
     setSelectedCurrency(event.target.value)
@@ -51,26 +55,29 @@ export const BillingModal = ({
     setSelected,
     selected,
     billingData,
-    setPaymentModal,
     clicked,
     setClickedId,
     priceId,
     setPriceId,
     showBillingModal,
+    setShowBillingSummary,
   } = useAuth()
 
   useEffect(() => {
-    if (billingData?.plan?.id) {
+    if (billingData?.plan?.id && showBillingModal) {
       setClickedId(billingData?.plan?.id)
       if (billingData?.plan?.interval_count === 1 && billingData?.plan?.interval === 'month') {
         setActive(PlanCycle.MONTHLY)
+        setSelectedCard(billingData.plan.product)
       } else if (billingData?.plan?.interval_count === 3) {
         setActive(PlanCycle.QUARTERLY)
+        setSelectedCard(billingData.plan.product)
       } else if (
-        billingData?.plan?.interval_count === 12 &&
+        billingData?.plan?.interval_count === 1 &&
         billingData?.plan?.interval === 'year'
       ) {
         setActive(PlanCycle.YEARLY)
+        setSelectedCard(billingData.plan.product)
       }
     }
   }, [billingData?.plan?.id, showBillingModal])
@@ -100,7 +107,7 @@ export const BillingModal = ({
         setLoading(true)
         const {
           data: {success, errors},
-        } = await updateBillingAccess(selected, price_id)
+        } = await updateBillingAccess(selected, price_id, currencyCode)
         if (success) {
           setLoading(false)
           setModalShow(false)
@@ -176,6 +183,7 @@ export const BillingModal = ({
     if (selectedBenfits.length > 0) {
       setSelectedPlan(selectedBenfits)
       setSelected(selectedBenfits[0]?.title)
+      setProductName(selectedBenfits.productName)
     }
   }
 
@@ -183,10 +191,33 @@ export const BillingModal = ({
     const selectedCard1 = selectedFeaturelist?.filter(
       (features: any) => features?.id === selectedCard
     )
+
     if (selectedCard1) {
       setClickedId(selectedCard1[0]?.price_id)
       setPriceId(selectedCard1[0]?.price_id)
+      setAmount(selectedCard1[0]?.price)
+      setSelectedCurrencyCode(selectedCard1[0]?.currency_code.toLowerCase())
     }
+  }
+
+  function getFutureDate(): number {
+    const currentDate = new Date()
+
+    if (active === PlanCycle.MONTHLY) {
+      currentDate.setDate(currentDate.getDate() + 30)
+    } else if (active === PlanCycle.QUARTERLY) {
+      currentDate.setDate(currentDate.getDate() + 90)
+    } else {
+      currentDate.setDate(currentDate.getDate() + 365)
+    }
+
+    // Extract year, month, and day
+    const futureYear = currentDate.getFullYear()
+    const futureMonth = currentDate.getMonth()
+    const futureDay = currentDate.getDate()
+
+    // Return a new Date object with the future date only
+    return new Date(futureYear, futureMonth, futureDay).getTime() / 1000
   }
 
   return (
@@ -304,15 +335,15 @@ export const BillingModal = ({
                                 <span className={`price-text`}>
                                   {featureItem.period_unit === 'year' ? (
                                     <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 12)}
+                                      {Math.ceil(featureItem.price / 100 / 12)}
                                     </span>
                                   ) : featureItem.period_unit === 'quarter' ? (
                                     <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 3)}
+                                      {Math.ceil(featureItem.price / 100 / 3)}
                                     </span>
                                   ) : (
                                     <span className='price-text'>
-                                      {Math.ceil(featureItem.price)}
+                                      {Math.ceil(featureItem.price / 100)}
                                     </span>
                                   )}
                                 </span>
@@ -320,15 +351,15 @@ export const BillingModal = ({
                                 <span className={`price-text`}>
                                   {featureItem.period_unit === 'year' ? (
                                     <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 12)}
+                                      {Math.ceil(featureItem.price / 100 / 12)}
                                     </span>
                                   ) : featureItem.period_unit === 'quarter' ? (
                                     <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 3)}
+                                      {Math.ceil(featureItem.price / 100 / 3)}
                                     </span>
                                   ) : (
                                     <span className='price-text'>
-                                      {Math.ceil(featureItem.price)}
+                                      {Math.ceil(featureItem.price / 100)}
                                     </span>
                                   )}
                                 </span>
@@ -359,6 +390,8 @@ export const BillingModal = ({
                             setSelected(featureItem?.title)
                             setSelectedCard(featureItem?.id)
                             setPriceId(featureItem?.price_id)
+                            setSelectedCurrencyCode(featureItem?.currency_code.toLowerCase())
+                            setAmount(featureItem?.price)
                           }}
                           className={`col-10 btn trial-btn text-center  ${
                             featureItem?.title === selected ? 'selected-plan' : ''
@@ -406,10 +439,8 @@ export const BillingModal = ({
             <BasicButton
               disabled={clicked === null}
               buttonText={
-                location.pathname.includes('/settings') && billingData?.status === Status.CANCELED
-                  ? formatMessage({id: 'Proceed to Payment'})
-                  : location.pathname.includes('/settings')
-                  ? formatMessage({id: 'Update Plan'})
+                location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
+                  ? formatMessage({id: 'Billing Summary'})
                   : formatMessage({id: 'Continue'})
               }
               border='none'
@@ -419,16 +450,10 @@ export const BillingModal = ({
               padding='12px 24px'
               minWidth={137}
               onClick={() => {
-                if (
-                  location.pathname.includes('/settings') &&
-                  billingData?.status === Status.CANCELED
-                ) {
+                if (location.pathname.includes('/settings')) {
                   setPropeties()
-                  setPaymentModal(true)
                   setShowBillingModal(false)
-                } else if (location.pathname.includes('/settings')) {
-                  setPropeties()
-                  onUpgradePlan(selected, clicked)
+                  setShowBillingSummary(true)
                 } else {
                   setPropeties()
                   setShowBillingModal(false)
@@ -439,6 +464,31 @@ export const BillingModal = ({
           </div>
         </Modal.Footer>
       </Modal>
+      <BillingSummaryModal
+        currentPeriodStart={
+          billingData && priceId === billingData?.plan?.id
+            ? billingData.current_period_start
+            : new Date().getTime() / 1000
+        }
+        currentPeriodEnd={
+          billingData && priceId === billingData?.plan?.id
+            ? billingData.current_period_end
+            : getFutureDate()
+        }
+        amount={billingData && priceId === billingData?.plan?.id ? billingData.plan.amount : amount}
+        currency={
+          billingData && priceId === billingData?.plan?.id
+            ? billingData.plan.currency
+            : selectedCurrencyCode
+        }
+        taxRate={
+          billingData &&
+          billingData?.default_tax_rates.length > 0 &&
+          billingData?.default_tax_rates[0]?.effective_percentage
+            ? billingData?.default_tax_rates[0]?.effective_percentage
+            : 18
+        }
+      />
     </>
   )
 }

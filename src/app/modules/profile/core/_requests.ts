@@ -290,10 +290,14 @@ export const getTransactionData = () => {
   })
 }
 
-export const updateBillingAccess = (planName: string | undefined, priceId: string | null) => {
+export const updateBillingAccess = (
+  planName: string | undefined,
+  priceId: string | null,
+  currencyId: string
+) => {
   return axios.put(
     `${BILLING_DATA}`,
-    {planName, priceId},
+    {planName, priceId, currencyId},
     {
       validateStatus() {
         return true
