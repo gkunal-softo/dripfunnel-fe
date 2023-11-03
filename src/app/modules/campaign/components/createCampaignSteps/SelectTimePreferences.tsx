@@ -35,9 +35,6 @@ export const SelectTimePreferences = ({
   return (
     <>
       <div className='locale-container mt-0 p-8'>
-        <div className='fs-6 fw-semibold pb-4'>
-          {formatMessage({id: 'Time Preferences Settings'})}
-        </div>
         <TimePreferences
           timezoneId={timezoneId}
           setTimezonId={setTimezonId}
