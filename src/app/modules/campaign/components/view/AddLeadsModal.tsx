@@ -21,7 +21,6 @@ export const AddLeadsModal = ({
 }: {
   openLeadsModal: boolean
   setOpenLeadsModal: (value: boolean) => void
-  leadListLoader: boolean
   setleadListLoader: React.Dispatch<React.SetStateAction<boolean>>
   campaignId: string | undefined
   getAllLeadList: () => Promise<void>
@@ -127,7 +126,7 @@ export const AddLeadsModal = ({
                     <CustomButton
                       isSubmitting={formik.isSubmitting}
                       isValid={formik.isValid}
-                      buttonText={formatMessage({id: 'Create a list'})}
+                      buttonText={formatMessage({id: 'Create lead list'})}
                       width={2}
                       widthLoading={2}
                       height={40}

@@ -158,7 +158,6 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
           <AddLeadsModal
             openLeadsModal={openLeadsModal}
             setOpenLeadsModal={setOpenLeadsModal}
-            leadListLoader={leadListLoader}
             setleadListLoader={setleadListLoader}
             campaignId={campaignId}
             getAllLeadList={getAllLeadList}

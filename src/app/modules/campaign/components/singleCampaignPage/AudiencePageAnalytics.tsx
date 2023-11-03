@@ -97,7 +97,6 @@ export const AudiencePageAnalytics = ({
           <AddLeadsModal
             openLeadsModal={openLeadsModal}
             setOpenLeadsModal={setOpenLeadsModal}
-            leadListLoader={leadListLoader}
             setleadListLoader={setleadListLoader}
             campaignId={campaignId}
             getAllLeadList={getListOfList}
