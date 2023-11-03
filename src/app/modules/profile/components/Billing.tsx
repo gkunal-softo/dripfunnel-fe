@@ -96,7 +96,12 @@ export function Billing({
                   <p className='col-6 mb-0 font-size-13'>
                     {billingData?.productName}
                     <div className='mx-2 badge badge-pill badge-success'>
-                      {billingData?.status?.replace('_', ' ')}
+                      {`${
+                        billingData?.status === 'trialing'
+                          ? 'In Trail'
+                          : billingData?.status?.replace('_', ' ').charAt(0).toUpperCase() +
+                            billingData?.status?.replace('_', ' ').slice(1)
+                      }`}
                     </div>
                   </p>
                 </div>
