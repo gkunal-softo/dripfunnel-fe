@@ -19,6 +19,7 @@ import {actionType} from '../core/_contants'
 import {AddWaitTimeModal} from './AddWaitTimeModal'
 import {useEffect, useState} from 'react'
 import React from 'react'
+import AddEndNodeDrawer from './AddEndNodeDrawer'
 
 const TreeStructure = ({
   node,
@@ -37,6 +38,10 @@ const TreeStructure = ({
   setOpenAddBtnBool,
   bothChildNull,
   showDescription,
+  isDrawerOpen,
+  setIsDrawerOpen,
+  setIsPositiveDrawer,
+  setParentStepIdDrawer,
 }: {
   node: workflowSteps
   workflowId: number
@@ -59,6 +64,10 @@ const TreeStructure = ({
   setOpenAddBtnBool: (value: boolean | null) => void
   bothChildNull: boolean
   showDescription?: boolean
+  isDrawerOpen: boolean
+  setIsDrawerOpen: (value: boolean) => void
+  setIsPositiveDrawer: (value: boolean | null) => void
+  setParentStepIdDrawer: (value: number | null) => void
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -99,6 +108,11 @@ const TreeStructure = ({
       setOpenAddBtnBool(null)
     }
   }
+  const handleDrawerOpen = () => {
+    setIsDrawerOpen(!isDrawerOpen)
+    setIsPositiveDrawer(isPositive)
+    setParentStepIdDrawer(parentStepId)
+  }
   if (!node) {
     return (
       <div className='node-temp'>
@@ -109,7 +123,7 @@ const TreeStructure = ({
                 className='add-end-span-new cursor-pointer'
                 type='button'
                 ref={setReferenceElement}
-                onClick={handleButtonClick}
+                onClick={handleDrawerOpen}
               >
                 <img
                   src={toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')}
@@ -120,19 +134,6 @@ const TreeStructure = ({
                 />
                 {formatMessage({id: 'Add action'})}
               </button>
-              <div ref={setPopperElement} style={popperStyles} {...attributes.popper}>
-                <AddEndNodeDropdown
-                  workflowId={workflowId}
-                  isPositiveProp={isPositive}
-                  workflowStepId={parentStepId}
-                  createWorkflowSteps={createWorkflowSteps}
-                  dropdownOptionsList={dropdownOptionsList}
-                  openAddActionBtn={openAddActionBtn}
-                  openAddBtnBool={openAddBtnBool}
-                  setOpenAddBtnBool={setOpenAddBtnBool}
-                />
-                <div ref={setArrowElement} style={styles.arrow} />
-              </div>
             </OutsideClickHandler>
           </div>
           <button
@@ -304,6 +305,10 @@ const TreeStructure = ({
                     setOpenAddBtnBool={setOpenAddBtnBool}
                     bothChildNull={!node.positiveStep && !node.negativeStep}
                     showDescription={showDescription}
+                    isDrawerOpen={isDrawerOpen}
+                    setIsDrawerOpen={setIsDrawerOpen}
+                    setIsPositiveDrawer={setIsPositiveDrawer}
+                    setParentStepIdDrawer={setParentStepIdDrawer}
                   />
                 </div>
                 <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
@@ -324,6 +329,10 @@ const TreeStructure = ({
                     setOpenAddBtnBool={setOpenAddBtnBool}
                     bothChildNull={!node.positiveStep && !node.negativeStep}
                     showDescription={showDescription}
+                    isDrawerOpen={isDrawerOpen}
+                    setIsDrawerOpen={setIsDrawerOpen}
+                    setIsPositiveDrawer={setIsPositiveDrawer}
+                    setParentStepIdDrawer={setParentStepIdDrawer}
                   />
                 </div>
               </div>
@@ -348,6 +357,10 @@ const TreeStructure = ({
                   setOpenAddBtnBool={setOpenAddBtnBool}
                   bothChildNull={!node.positiveStep && !node.negativeStep}
                   showDescription={showDescription}
+                  isDrawerOpen={isDrawerOpen}
+                  setIsDrawerOpen={setIsDrawerOpen}
+                  setIsPositiveDrawer={setIsPositiveDrawer}
+                  setParentStepIdDrawer={setParentStepIdDrawer}
                 />
               </div>
             </>
@@ -403,6 +416,10 @@ const BinaryTree = ({
 }) => {
   const {formatMessage} = useIntl()
   const [zoomLevel, setZoomLevel] = useState(0.9)
+  const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
+  const [isPositiveDrawer, setIsPositiveDrawer] = useState<boolean | null>(false)
+  const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
+
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
@@ -539,11 +556,24 @@ const BinaryTree = ({
                   setOpenAddBtnBool={setOpenAddBtnBool}
                   bothChildNull={!tree.positiveStep && !tree.positiveStep}
                   showDescription={showDescription}
+                  isDrawerOpen={isDrawerOpen}
+                  setIsDrawerOpen={setIsDrawerOpen}
+                  setIsPositiveDrawer={setIsPositiveDrawer}
+                  setParentStepIdDrawer={setParentStepIdDrawer}
                 />
               </div>
             </div>
           </animated.div>
         </div>
+        <AddEndNodeDrawer
+          isDrawerOpen={isDrawerOpen}
+          setIsDrawerOpen={setIsDrawerOpen}
+          workflowId={workflowId}
+          isPositiveProp={isPositiveDrawer}
+          workflowStepId={parentStepIdDrawer}
+          createWorkflowSteps={createWorkflowSteps}
+          dropdownOptionsList={dropdownOptionsList}
+        />
       </FullScreen>
     </div>
   )
@@ -572,7 +602,7 @@ const TreeDiagram = ({
   const [referenceElementFirst, setReferenceElementFirst] = useState<any>(null)
   const [popperElementFirst, setPopperElementFirst] = useState<any>(null)
   const [arrowElementFirst, setArrowElementFirst] = useState<any>(null)
-
+  const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
   const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
     placement: 'right',
     modifiers: [
@@ -672,6 +702,9 @@ const TreeDiagram = ({
       handle.enter()
     }
   }
+  const handleDrawerOpen = () => {
+    setIsDrawerOpen(!isDrawerOpen)
+  }
 
   return (
     <>
@@ -751,9 +784,7 @@ const TreeDiagram = ({
                 <button
                   ref={setReferenceElementFirst}
                   className='btn add-step-button fw-bold'
-                  onClick={() => {
-                    setOpenFirstAddBtnBool(!openFirstAddBtnBool)
-                  }}
+                  onClick={handleDrawerOpen}
                 >
                   <img
                     src={toAbsoluteUrl('/media/icons/duotune/general/plusCircle.svg')}
@@ -766,25 +797,15 @@ const TreeDiagram = ({
                 </button>
               </div>
             </div>
-            <div ref={setPopperElementFirst} style={styles.popper} {...attributes.popper}>
-              <AddEndNodeDropdown
-                openFirstAddBtnBool={openFirstAddBtnBool}
-                workflowId={parseInt(workflowId)}
-                isPositiveProp={true}
-                workflowStepId={
-                  singleWorkflowData?.workflowSteps
-                    ? singleWorkflowData?.workflowSteps?.workflowStepId
-                    : null
-                }
-                createWorkflowSteps={createWorkflowSteps}
-                dropdownOptionsList={dropdownOptionsList}
-                openAddActionBtn={openAddActionBtn}
-                openAddBtnBool={openAddBtnBool}
-                setOpenAddBtnBool={setOpenAddBtnBool}
-                setOpenFirstAddBtnBool={setOpenFirstAddBtnBool}
-              />
-              <div ref={setArrowElementFirst} style={styles.arrow} />
-            </div>
+            <AddEndNodeDrawer
+              isDrawerOpen={isDrawerOpen}
+              setIsDrawerOpen={setIsDrawerOpen}
+              workflowId={parseInt(workflowId)}
+              isPositiveProp={true}
+              workflowStepId={null}
+              createWorkflowSteps={createWorkflowSteps}
+              dropdownOptionsList={dropdownOptionsList}
+            />
           </FullScreen>
         </div>
       )}
