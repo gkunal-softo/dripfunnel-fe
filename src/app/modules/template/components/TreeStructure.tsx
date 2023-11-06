@@ -444,7 +444,7 @@ const BinaryTree = ({
         <PageHeading
           title={formatMessage({id: 'Workflow'})}
           description={formatMessage({
-            id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+            id: 'A workflow is like a carefully planned set of steps that decide how and when you connect with potential customers in a campaign.',
           })}
           breadcrumbs={workflowBreadCrumbs}
           breadcrumbTitle={workflowName}
@@ -686,7 +686,7 @@ const TreeDiagram = ({
             <PageHeading
               title={formatMessage({id: 'Workflow'})}
               description={formatMessage({
-                id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+                id: 'A workflow is like a carefully planned set of steps that decide how and when you connect with potential customers in a campaign.',
               })}
               breadcrumbs={workflowBreadCrumbs}
               breadcrumbTitle={singleWorkflowData?.name}
