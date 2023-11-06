@@ -7,7 +7,9 @@ import React, {useEffect, useState} from 'react'
 import {
   checkChallenge,
   connectLinkedin,
+  getLinkedinMessage,
   getPlans,
+  postLinkedinMessage,
   putLinkedInOTP,
 } from '../../../onboarding/core/_requests'
 import {useNavigate} from 'react-router'
@@ -33,6 +35,7 @@ export const LinkedInModal = ({
   const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
+  let intervalId: any
   const initialValues = {
     linkedinEmail: '' || email,
     linkedinPassword: '' || password,
@@ -109,10 +112,41 @@ export const LinkedInModal = ({
       console.log(err)
     }
   }
+  const getMessage = async () => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getLinkedinMessage()
+      if (success) {
+        if (data.linkedInError != null) {
+          toast.error(data.linkedInError)
+          await postLinkedinMessage()
+        }
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
   useEffect(() => {
-    setInterval(async () => {
-      await getCheckChallenge()
-    }, 10000)
+    if (openLinkedInModal) {
+      const intervalId = setInterval(async () => {
+        await getMessage()
+      }, 5000)
+      return () => {
+        clearInterval(intervalId)
+      }
+    }
+  }, [])
+  useEffect(() => {
+    if (openLinkedInModal) {
+      intervalId = setInterval(async () => {
+        await getCheckChallenge()
+      }, 10000)
+      return () => {
+        clearInterval(intervalId)
+      }
+    }
   }, [])
   return (
     <>
