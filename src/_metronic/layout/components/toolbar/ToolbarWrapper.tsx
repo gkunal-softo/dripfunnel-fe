@@ -71,6 +71,9 @@ const ToolbarWrapper = () => {
   const [transactionData, setTransactionData] = useState<any[] | string | undefined>([])
   const [searchParams] = useSearchParams()
   const tabKey = useMemo(() => searchParams.get('tabKey'), [])
+  const [runTimezoneApi, setRunTimezoneApi] = useState<boolean>(false)
+  const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(false)
+  const [runCardDetailsApi, setRunCardDetailsApi] = useState<boolean>(false)
 
   // api calling starts
   //Billing API Call
@@ -310,8 +313,14 @@ const ToolbarWrapper = () => {
               activityClassName='bg-primary'
               onClick={(event, tab) => {
                 setKey(tab)
-                if (tab === 4 && selected === 'Starter') {
+                if (tab === 1) {
+                  setRunUserDetailsApi(true)
+                } else if (tab === 2) {
+                  setRunCardDetailsApi(true)
+                } else if (tab === 4 && selected === 'Starter') {
                   setShowBillingModal(true)
+                } else if (tab === 5) {
+                  setRunTimezoneApi(true)
                 }
               }}
             >
@@ -324,6 +333,8 @@ const ToolbarWrapper = () => {
                     imgName={imgName}
                     countryOptions={countryOptions}
                     linkedinEmail={linkedinEmail}
+                    runUserDetailsApi={runUserDetailsApi}
+                    setRunUserDetailsApi={setRunUserDetailsApi}
                   />
                 </div>
               </Tab>
@@ -342,6 +353,8 @@ const ToolbarWrapper = () => {
                     billingData={billingData}
                     selected={selected}
                     onAccessBillingPortal={onAccessBillingPortal}
+                    runCardDetailsApi={runCardDetailsApi}
+                    setRunCardDetailsApi={setRunCardDetailsApi}
                   />
                 </div>
               </Tab>
@@ -395,7 +408,12 @@ const ToolbarWrapper = () => {
 
               <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
                 <div className='mt-4'>
-                  <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
+                  <Locale
+                    key={key}
+                    getLocaleApiLoading={getLocaleApiLoading}
+                    setRunTimezoneApi={setRunTimezoneApi}
+                    runTimezoneApi={runTimezoneApi}
+                  />
                 </div>
               </Tab>
 
