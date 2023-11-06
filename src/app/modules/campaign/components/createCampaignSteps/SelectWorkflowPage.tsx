@@ -13,17 +13,19 @@ import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../../profile/core/_constants'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {KTSVG} from '../../../../../_metronic/helpers'
+import {KTSVG, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 export const SelectWorkflowPage = ({
   setSaveBtnWorkflow,
   saveBtnWorkflow,
   prevStep,
   submitStep,
+  campaignName,
 }: {
   setSaveBtnWorkflow: Dispatch<SetStateAction<boolean>>
   saveBtnWorkflow: any
   prevStep: any
   submitStep: any
+  campaignName: string | undefined
 }) => {
   const [systemTemplates, setSystemTemplates] = useState<workflowAction[]>([])
   const [userTemplates, setUserTemplates] = useState<workflowAction[]>([])
@@ -32,7 +34,6 @@ export const SelectWorkflowPage = ({
   const {campaignId} = useParams()
   const [key, setKey] = useState(1)
   const [selectedCardId, setSelectedCardId] = useState<string>('')
-  const [campaignName, setCampaignName] = useState<string>('')
   const [loader, setLoader] = useState<boolean>()
 
   const selectWorkFlow = (id: string) => {
@@ -120,7 +121,9 @@ export const SelectWorkflowPage = ({
           })}
           tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
           breadcrumbs={profileBreadCrumbs}
-          breadcrumbTitle={formatMessage({id: 'Campaign'}) + ' - Test campaign - Select a template'}
+          breadcrumbTitle={
+            formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a template`
+          }
         ></PageHeading>
         <div className='row g-6 g-xl-9'>
           <Tabs
@@ -151,15 +154,17 @@ export const SelectWorkflowPage = ({
                           <NoDataPage />
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
-                            <div className='col-md-5 col-xl-3 ' key={item.workflowId}>
+                            <div className='col-md-5 col-xl-3' key={item.workflowId}>
                               <button
-                                className='btn p-0 m-0'
+                                className='btn p-0 m-0 w-100'
                                 onClick={() => selectWorkFlow(item.workflowId)}
                               >
                                 <WorkflowCards
                                   name={item.name}
                                   user={item.user}
-                                  img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
+                                  thumbnailImg={toAbsoluteUrl(
+                                    '/media/illustrations/misc/workflow.svg'
+                                  )}
                                   selectedCardId={selectedCardId}
                                   cardId={item.workflowId}
                                   saveOn={item.updatedAt ? item.updatedAt : ''}
@@ -198,7 +203,7 @@ export const SelectWorkflowPage = ({
                             <WorkflowCards
                               name={item.name}
                               user={item.user}
-                              img='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTSkYU3RPFcs82FOb5BpbhBnkKyEiq_biNVQ&usqp=CAU'
+                              thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
                               selectedCardId={selectedCardId}
                               cardId={item.workflowId}
                               saveOn={item.updatedAt ? item.updatedAt : ''}

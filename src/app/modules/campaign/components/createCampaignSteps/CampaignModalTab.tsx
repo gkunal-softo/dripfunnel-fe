@@ -5,18 +5,9 @@ import Tabs, {Tab} from 'react-best-tabs'
 import {FileUpload} from '../../../widgets/components/FileUpload'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import TextInput from '../../../widgets/components/Input/TextInput'
 
-export const CampaignModalTab = ({
-  linkedInURL,
-  setLinkedInURL,
-  linkedinUrlFormat,
-  setLinkedinUrlFormat,
-}: {
-  linkedInURL: string
-  setLinkedInURL: (value: string) => void
-  linkedinUrlFormat: boolean
-  setLinkedinUrlFormat: (value: boolean) => void
-}) => {
+export const CampaignModalTab = ({formik}: {formik?: any}) => {
   const {formatMessage} = useIntl()
   // useStates
   const [key, setKey] = useState(1)
@@ -53,23 +44,15 @@ export const CampaignModalTab = ({
                       tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
                     />
                   </div>
-                  <input
-                    type='text'
-                    className={`${
-                      linkedinUrlFormat ? 'border-danger' : ''
-                    } ps-5 mt-3 py-6 custom-url-box`}
-                    placeholder={formatMessage({id: 'https:'})}
-                    value={linkedInURL}
-                    onChange={(e) => {
-                      setLinkedInURL(e.target.value)
-                      setLinkedinUrlFormat(false)
-                    }}
+                  <TextInput
+                    fieldType={'text'}
+                    label={formatMessage({id: 'Filter profiles in the '})}
+                    fieldName={'linkedInURL'}
+                    formik={formik}
+                    placeholder={formatMessage({id: 'Linkedin search'})}
+                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                    isStarRequired={true}
                   />
-                  {linkedinUrlFormat && (
-                    <p className='text-danger mt-1'>
-                      {formatMessage({id: 'Please enter valid url format'})}
-                    </p>
-                  )}
                 </div>
               </div>
             </Tab>
@@ -81,7 +64,7 @@ export const CampaignModalTab = ({
                   {formatMessage({id: 'Insert the LinkedIn profile URLs'})}
                   <span className='text-danger'>{formatMessage({id: '*'})}</span>
                   <ToolTipUI
-                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PASTE_PROFILE_URL'})}
                   />
                 </div>
                 <textarea
@@ -102,7 +85,7 @@ export const CampaignModalTab = ({
                   {formatMessage({id: 'Enter name of the file'})}
                   <span className='text-danger'>{formatMessage({id: '*'})}</span>
                   <ToolTipUI
-                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.UPLOAD_CSV_FILE'})}
                   />
                 </div>
                 <input

@@ -62,7 +62,6 @@ export const NewCampaignModal = ({
       console.log(err)
     }
   }
-
   const initialValues = {
     campaignName: '',
   }
@@ -81,7 +80,6 @@ export const NewCampaignModal = ({
           validationSchema={campaignSchema}
         >
           {(formik) => {
-            console.log(formik)
             return (
               <Form>
                 <Modal.Header closeButton className='border-bottom-0 pb-0'>

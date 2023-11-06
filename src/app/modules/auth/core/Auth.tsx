@@ -54,6 +54,8 @@ type AuthContextProps = {
   setClickedId: Dispatch<SetStateAction<string>>
   priceId: string
   setPriceId: Dispatch<SetStateAction<string>>
+  showBillingSummary: boolean
+  setShowBillingSummary: Dispatch<SetStateAction<boolean>>
 }
 
 const initAuthContextPropsState = {
@@ -97,6 +99,8 @@ const initAuthContextPropsState = {
   setClickedId: () => {},
   priceId: '',
   setPriceId: () => {},
+  showBillingSummary: false,
+  setShowBillingSummary: () => false,
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -125,6 +129,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [paymentModal, setPaymentModal] = useState<boolean>(false)
   const [clicked, setClickedId] = useState<string>('')
   const [priceId, setPriceId] = useState<string>('')
+  const [showBillingSummary, setShowBillingSummary] = useState(false)
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -190,6 +195,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setClickedId,
         priceId,
         setPriceId,
+        showBillingSummary,
+        setShowBillingSummary,
       }}
     >
       {children}

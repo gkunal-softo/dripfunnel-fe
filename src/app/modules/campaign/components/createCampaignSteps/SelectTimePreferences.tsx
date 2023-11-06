@@ -18,10 +18,12 @@ export const SelectTimePreferences = ({
   prevStep,
   submitStep,
   setIsApiCalled,
+  campaignName,
 }: {
   prevStep: any
   submitStep: any
   setIsApiCalled: React.Dispatch<React.SetStateAction<boolean>>
+  campaignName: string | undefined
 }) => {
   const {formatMessage} = useIntl()
   // useStates
@@ -35,9 +37,6 @@ export const SelectTimePreferences = ({
   return (
     <>
       <div className='locale-container mt-0 p-8'>
-        <div className='fs-6 fw-semibold pb-4'>
-          {formatMessage({id: 'Time Preferences Settings'})}
-        </div>
         <TimePreferences
           timezoneId={timezoneId}
           setTimezonId={setTimezonId}
@@ -51,6 +50,7 @@ export const SelectTimePreferences = ({
           prevStep={prevStep}
           submitStep={submitStep}
           setIsApiCalled={setIsApiCalled}
+          campaignName={campaignName}
         />
       </div>
     </>

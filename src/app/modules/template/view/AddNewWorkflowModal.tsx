@@ -97,7 +97,7 @@ export const AddNewWorkflowModal = ({
                   loading={creatingWorkflow}
                   isdisable={creatingWorkflow}
                   height={40}
-                  marginButtom={'mb-0'}
+                  marginButtom={'mb-1'}
                 />
               </Modal.Footer>
             </Form>
