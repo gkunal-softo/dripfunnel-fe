@@ -184,14 +184,14 @@ export function User({
       <div className='g-5 g-xxl-8 p-8 settings-container'>
         <div className='col-xl-12 d-md-flex mt-0'>
           {/* file upload  */}
-          <div>
+          {/* <div>
             <div
               className={`card position-relative d-flex justify-content-center`}
               onClick={handleOpen}
             >
               <DisplayImage imgName={imgName} width='100%' fit='contain' alt='profile' />
             </div>
-          </div>
+          </div> */}
 
           <div className='ms-md-16 w-100'>
             <Formik
