@@ -41,7 +41,7 @@ export const CustomButton = ({
   widthLoading?: number
   height?: number
   marginButtom?: string
-  onSubmit?: (formik: any) => Promise<void>
+  onSubmit?: (formik: any) => void
   onSkip?: () => void
   isdisable?: boolean
 }) => {
