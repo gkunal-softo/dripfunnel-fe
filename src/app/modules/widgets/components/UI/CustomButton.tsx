@@ -92,7 +92,11 @@ export const CustomButton = ({
             isSubmitting || !isValid || (!isAcceptTerms && isAcceptTermsPresent) || isdisable
           }
         >
-          {!loading && <span className='indicator-label font-size-14 p-0'>{buttonText}</span>}
+          {!loading && (
+            <span className='indicator-label font-size-14'>
+              <div className='top-adjust'>{buttonText}</div>
+            </span>
+          )}
           {loading && (
             <span className='indicator-label font-size-14 p-0'>
               {formatMessage({id: 'Please wait...'})}

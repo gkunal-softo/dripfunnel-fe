@@ -290,10 +290,6 @@ const ToolbarWrapper = () => {
           }
         )}
       >
-        <div className='d-md-flex justify-content-md-between w-100'>
-          {isPageTitleVisible && <PageTitleWrapper />}
-          <Toolbar />
-        </div>
         {location.pathname.includes('settings') && (
           <>
             <div className='card p-8 w-100'>
@@ -309,7 +305,7 @@ const ToolbarWrapper = () => {
             </div>
             <Tabs
               activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
-              className='font-size-13'
+              className='font-size-13 py-4'
               ulClassName='text-muted  dark-border setting-tabs'
               activityClassName='bg-primary'
               onClick={(event, tab) => {
@@ -326,7 +322,7 @@ const ToolbarWrapper = () => {
                 >
                   {formatMessage({id: 'Settings'})}
                 </PageTitle>
-                <div className='mt-4 '>
+                <div className='mt-8'>
                   <User
                     key={key}
                     getApiLoading={getApiLoading}
