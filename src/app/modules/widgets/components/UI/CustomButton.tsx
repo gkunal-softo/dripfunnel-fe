@@ -93,9 +93,7 @@ export const CustomButton = ({
           }
         >
           {!loading && (
-            <span className='indicator-label font-size-14'>
-              <div className='top-adjust'>{buttonText}</div>
-            </span>
+            <span className='indicator-label font-size-14 top-adjust'>{buttonText}</span>
           )}
           {loading && (
             <span className='indicator-label font-size-14 p-0'>
