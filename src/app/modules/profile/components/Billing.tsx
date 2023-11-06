@@ -174,11 +174,6 @@ export function Billing({
               ) : null}
             </div>
 
-            <h6 className='my-4 font-size-13'>
-              {formatMessage({
-                id: 'You can manage your subscription, payment menthod, and download invoices from your billing portal.',
-              })}
-            </h6>
             <div className='d-flex mt-5 gap-3 flex-wrap'>
               <BasicButton
                 buttonText={
