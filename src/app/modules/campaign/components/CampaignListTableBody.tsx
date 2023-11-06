@@ -49,6 +49,7 @@ export const CampaignListTableBody = ({
 
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
+  const [showTooltip, setShowTooltip] = useState(false)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -242,27 +243,42 @@ export const CampaignListTableBody = ({
                 {getDateValue(createdAtDate?.toString())
                   ? getDateValue(createdAtDate?.toString())
                   : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
-                <span className=''>
-                  {' '}
-                  <ToolTipUI
-                    tooltipText={formatMessage({
-                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
-                    })}
-                  />
-                </span>
               </p>
             </div>
-            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
+            <p className='mt-n2 table-body-fix-text'>
+              {formatMessage({id: 'Created At'})}
+              <span>
+                {' '}
+                <ToolTipUI
+                  tooltipText={formatMessage({
+                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
+                  })}
+                />
+              </span>
+            </p>
           </td>
           <td className='pt-md-13'>
             <div className='d-flex flex-column'>
               <div
                 className={`toggle-button ${
                   status === campaignStatus.ACTIVE ? 'active' : 'not-active'
-                } mt-n2`}
+                } 
+                ${status === campaignStatus.DRAFT ? 'show-tooltip' : 'cursor-pointer'}
+                mt-n2 position-relative`}
                 onClick={() => toggle()}
+                onMouseEnter={() => {
+                  if (status === campaignStatus.DRAFT) setShowTooltip(true)
+                }}
+                onMouseLeave={() => {
+                  if (status === campaignStatus.DRAFT) setShowTooltip(false)
+                }}
               >
                 <div className='slider'></div>
+                {showTooltip && (
+                  <div className='tooltip-toggle'>
+                    {formatMessage({id: 'Complete Campaign to turn it to active'})}
+                  </div>
+                )}
               </div>
               <div className='mt-4'>
                 <p className='me-5 mt-n2 table-body-fix-text active-text font-size-12 font-weight-400'>

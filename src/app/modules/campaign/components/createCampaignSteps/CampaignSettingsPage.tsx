@@ -18,11 +18,13 @@ export const CampaignSettingsPage = ({
   submitStep,
   isApiCalled,
   setIsApiCalled,
+  campaignName,
 }: {
   prevStep: any
   submitStep: any
   isApiCalled: boolean
   setIsApiCalled: any
+  campaignName: string | undefined
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -76,7 +78,7 @@ export const CampaignSettingsPage = ({
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SETTING'})}
             breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Campaign'}) + ' - Test campaign - Setting'}
+            breadcrumbTitle={formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Setting`}
           ></PageHeading>
           <div className='pt-8'>
             <CampaignSettings
@@ -89,6 +91,8 @@ export const CampaignSettingsPage = ({
               isCampaignDetails={false}
               name={campaignDataList?.name}
               getCampaignData={getCampaignData}
+              prevStep={prevStep}
+              submitStep={submitStep}
             />
           </div>
         </div>

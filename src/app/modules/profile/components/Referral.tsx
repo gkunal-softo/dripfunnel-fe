@@ -73,7 +73,9 @@ export function Referral({
                 <div className='input-group border-right-0 '>
                   <label className='col-12 mb-2'>
                     {formatMessage({id: 'Referral Link'})}{' '}
-                    <ToolTipUI tooltipText={'GLOBAL.TOOLTIP.REFFERAL.REFFERALLINK'} />
+                    <ToolTipUI
+                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.REFFERAL.REFFERALLINK'})}
+                    />
                   </label>
                   <input
                     type='text'
@@ -100,7 +102,9 @@ export function Referral({
                 <div className='input-group border-right-0'>
                   <label className='col-12 mb-2'>
                     {formatMessage({id: 'Referral Code'})}{' '}
-                    <ToolTipUI tooltipText={'GLOBAL.TOOLTIP.REFFERAL.REFFERALCODE'} />
+                    <ToolTipUI
+                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.REFFERAL.REFFERALCODE'})}
+                    />
                   </label>
                   <input
                     type='text'
@@ -127,7 +131,9 @@ export function Referral({
                 <div>
                   <label className=''>
                     {formatMessage({id: 'Share'})}{' '}
-                    <ToolTipUI tooltipText={'GLOBAL.TOOLTIP.REFFERAL.SHARELINK'} />
+                    <ToolTipUI
+                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.REFFERAL.SHARELINK'})}
+                    />
                   </label>
                 </div>
                 <div className='d-flex py-4'>
@@ -244,7 +250,7 @@ export function Referral({
                   alt=''
                   className='button-icon'
                 />
-                <h4>{`$${totalTrialUsers}`}</h4>
+                <h4>{totalTrialUsers}</h4>
                 <p>{formatMessage({id: 'Total Users on Trial'})}</p>
               </div>
               <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
@@ -253,7 +259,7 @@ export function Referral({
                   alt=''
                   className='button-icon'
                 />
-                <h4>{`$${totalPaidUsers}`}</h4>
+                <h4>{totalPaidUsers}</h4>
                 <p>{formatMessage({id: 'Total Paid Users'})}</p>
               </div>{' '}
             </div>
@@ -264,7 +270,9 @@ export function Referral({
                   <div className='col-md-12'>
                     <label className=''>
                       {formatMessage({id: 'Your PayPal ID for referral earning payout'})}{' '}
-                      <ToolTipUI tooltipText={'GLOBAL.TOOLTIP.REFFERAL.PAYPAL_REFERRAL'} />
+                      <ToolTipUI
+                        tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.REFFERAL.PAYPAL_REFERRAL'})}
+                      />
                     </label>
                   </div>
                   <div className='col-md-12 mt-3'>

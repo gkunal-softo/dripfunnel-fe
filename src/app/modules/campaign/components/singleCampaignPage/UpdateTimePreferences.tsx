@@ -22,29 +22,6 @@ export const UpdateTimePreferences = ({
   const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
   const [timezoneId, setTimezonId] = useState<number | undefined>(undefined)
 
-  const updateWorkingHour = async () => {
-    try {
-      const {
-        data: {success, errors, data},
-      } = await updateWorkingHours(
-        +workingHour?.workingHourId!,
-        +defaultSelectedStartTime!,
-        +defaultSelectedEndTime!,
-        isWeekendsInclude,
-        +timezoneId!
-      )
-      if (success) {
-        toast.success(formatMessage({id: 'Time preferences updated successfully'}))
-      } else {
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (error: any) {
-      console.log(error)
-    }
-  }
-
   useEffect(() => {
     if (workingHour) {
       setTimezonId(workingHour?.timezone?.timezoneId)
@@ -76,21 +53,8 @@ export const UpdateTimePreferences = ({
           isWeekendsInclude={isWeekendsInclude}
           setIsWeekendsInclude={setIsWeekendsInclude}
           isCampaignDetails={true}
+          workingHourId={workingHour?.workingHourId}
         />
-        <div className='d-md-flex button-margin justify-content-end'>
-          <div className='d-flex gap-6 justify-content-end w-75'>
-            <BasicButton
-              buttonText={formatMessage({id: 'Save'})}
-              height='40px'
-              border='1px solid var(--orange-color)'
-              color='var(--orange-color)'
-              textColor='white'
-              onClick={updateWorkingHour}
-              hoverColor='var(--orange-hover-color)'
-              minWidth={75}
-            />
-          </div>
-        </div>
       </div>
     </>
   )

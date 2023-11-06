@@ -19,6 +19,7 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
 import {checkLinkedIn} from '../../campaign/core/_requests'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 
 export function User({
   key,
@@ -27,6 +28,8 @@ export function User({
   getApiLoading,
   countryOptions,
   linkedinEmail,
+  runUserDetailsApi,
+  setRunUserDetailsApi,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -34,6 +37,8 @@ export function User({
   getApiLoading: boolean
   countryOptions: any
   linkedinEmail: string
+  runUserDetailsApi: boolean
+  setRunUserDetailsApi: Dispatch<SetStateAction<boolean>>
 }) {
   const {formatMessage} = useIntl()
 
@@ -46,6 +51,7 @@ export function User({
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
   const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
   const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
+  const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -157,8 +163,10 @@ export function User({
         console.log(err)
       }
     }
-    checkButton()
-  }, [])
+    if (runUserDetailsApi) {
+      checkButton()
+    }
+  }, [runUserDetailsApi])
   useEffect(() => {
     const getProfileInfo = async () => {
       try {
@@ -167,6 +175,8 @@ export function User({
         } = await profileData()
         if (success) {
           setLinkedinEmail1(data.linkedInEmail)
+          setServerProvisioned(data.isServerProvisioned)
+          setRunUserDetailsApi(false)
         } else if (errors) {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -176,22 +186,24 @@ export function User({
         console.log(err)
       }
     }
-    getProfileInfo()
-  }, [openLinkedIn])
+    if (runUserDetailsApi) {
+      getProfileInfo()
+    }
+  }, [openLinkedIn || runUserDetailsApi])
   return (
     <>
       {getApiLoading ? <Spinner /> : null}
       <div className='g-5 g-xxl-8 p-8 settings-container'>
         <div className='col-xl-12 d-md-flex mt-0'>
           {/* file upload  */}
-          <div>
+          {/* <div>
             <div
               className={`card position-relative d-flex justify-content-center`}
               onClick={handleOpen}
             >
               <DisplayImage imgName={imgName} width='100%' fit='contain' alt='profile' />
             </div>
-          </div>
+          </div> */}
 
           <div className='ms-md-16 w-100'>
             <Formik
@@ -291,9 +303,15 @@ export function User({
                               onClick={() => {
                                 setOpenLinkedInModal(true)
                               }}
+                              disabled={!serverProvisioned}
                               buttonText='Connect LinkedIn Account'
                               minWidth={56}
                             />
+                            {!serverProvisioned ? (
+                              <ToolTipUI tooltipText='Your DripFunnel account is still being provisioned. Please try after 2 minutes.' />
+                            ) : (
+                              ''
+                            )}
                           </div>
                         </div>
                       ) : (

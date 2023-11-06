@@ -18,4 +18,5 @@ export enum RequestLimits {
   ENDORSEMENT = 'ENDORSEMENT',
   MESSAGE = 'MESSAGE',
   REQUEST = 'REQUEST',
+  SEARCH = 'SEARCH',
 }

@@ -26,6 +26,8 @@ export type leadListObject = {
   leadListId: number
   name: string
   linkedInURL: string
+  createdAt: string
+  leadsCount: number
 }
 
 export type CampaignObject = {
@@ -55,4 +57,15 @@ export type timezone = {
   title: string
   timezoneId: number
   gmtDiff: number
+}
+
+export type WorkingHourValue = {
+  timezone: string
+  startTime: string
+  endTime: string
+  weekend: boolean
+}
+
+export type CampaignFormValue = {
+  campaignName: string
 }
