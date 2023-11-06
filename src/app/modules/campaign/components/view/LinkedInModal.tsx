@@ -33,6 +33,7 @@ export const LinkedInModal = ({
   const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
+  let intervalId: any
   const initialValues = {
     linkedinEmail: '' || email,
     linkedinPassword: '' || password,
@@ -109,10 +110,16 @@ export const LinkedInModal = ({
       console.log(err)
     }
   }
+
   useEffect(() => {
-    setInterval(async () => {
-      await getCheckChallenge()
-    }, 10000)
+    if (openLinkedInModal) {
+      intervalId = setInterval(async () => {
+        await getCheckChallenge()
+      }, 10000)
+      return () => {
+        clearInterval(intervalId)
+      }
+    }
   }, [])
   return (
     <>

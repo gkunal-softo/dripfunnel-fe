@@ -40,9 +40,12 @@ const PrivateRoutes = () => {
   }
 
   useEffect(() => {
-    setInterval(async () => {
+    const intervalId = setInterval(async () => {
       await getMessage()
     }, 5000)
+    return () => {
+      clearInterval(intervalId)
+    }
   }, [])
 
   return (
