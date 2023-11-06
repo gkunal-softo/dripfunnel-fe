@@ -110,32 +110,33 @@ const LeadTable = ({
       {!getLeadsLoader ? (
         windowSize.width > 450 ? (
           <div className={`card `}>
-            <div className='card-header border-0 pt-4'>
-              <h3 className='card-title align-items-start flex-column'>
-                <span className='card-label fw-bold fs-3 mb-1'>Leads</span>
-                <span className='text-muted mt-1 fw-semibold fs-7'>
+            <div className='card-header border-0 p-8'>
+              <h3 className='card-title align-items-start flex-column mt-n4'>
+                <span className='text-muted fw-semibold fs-14'>
                   {formatMessage({id: 'Total Leads:'})} {leadsCount}
                 </span>
               </h3>
-              <div
-                className='card-toolbar'
-                data-bs-toggle='tooltip'
-                data-bs-placement='top'
-                data-bs-trigger='hover'
-                title='Click to export the leads'
-              >
-                <a
-                  href='#'
-                  className='btn btn-sm create-campaign-btn '
-                  onClick={() => setGeneralShowModal(true)}
+              {leadData.length > 0 && (
+                <div
+                  className='card-toolbar my-0'
+                  data-bs-toggle='tooltip'
+                  data-bs-placement='top'
+                  data-bs-trigger='hover'
+                  title='Click to export the leads'
                 >
-                  <KTSVG path='/media/icons/duotune/arrows/upload.svg' className='svg-icon-2' />
-                  {formatMessage({id: 'Export Leads'})}
-                </a>
-              </div>
+                  <a
+                    href='#'
+                    className='btn btn-sm create-campaign-btn '
+                    onClick={() => setGeneralShowModal(true)}
+                  >
+                    <KTSVG path='/media/icons/duotune/arrows/upload.svg' className='svg-icon-2' />
+                    {formatMessage({id: 'Export Leads'})}
+                  </a>
+                </div>
+              )}
             </div>
 
-            <div className='card-body py-3'>
+            <div className='card-body py-8'>
               {leadData.length > 0 ? (
                 <div className='table-responsive'>
                   <table className='table table-row-dashed table-row-gray-300 align-middle gs-0 gy-4'>

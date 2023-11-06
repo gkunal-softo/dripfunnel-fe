@@ -13,7 +13,7 @@ import {
 } from '../../core/_requests'
 import {useNavigate} from 'react-router-dom'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/core/_constants'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {DateTime} from 'luxon'
@@ -134,16 +134,16 @@ export const AnalyticsRow = ({
 
   return (
     <>
-      <div className='bg-white mt-5'>
-        <div className='px-8'>
+      <div className='bg-white'>
+        <div className='px-8 pt-8'>
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
               id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
             })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Campaign'})}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
+            breadcrumbs={campaignDetailsBreadCrumbs}
+            breadcrumbTitle={data?.name}
           ></PageHeading>
         </div>
 
@@ -296,7 +296,7 @@ export const AnalyticsRow = ({
                     </div>
                     <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
                   </td>
-                  <td className=''>
+                  <td className='pt-3'>
                     <div className='d-flex flex-column'>
                       <div
                         className={`toggle-button ${
@@ -307,7 +307,7 @@ export const AnalyticsRow = ({
                         <div className='slider'></div>
                       </div>
                       <div className='mt-4'>
-                        <p className='me-5 mt-n2 table-body-fix-text active-text font-size-12 font-weight-400'>
+                        <p className='me-5 mt-n2 table-body-fix-text active-text'>
                           {data?.status === campaignStatus.ACTIVE
                             ? 'Active'
                             : data?.status === campaignStatus.INACTIVE
@@ -317,7 +317,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className='pe-10'>
+                  <td className='pe-8 pt-2'>
                     <div
                       className='d-flex justify-content-md-start'
                       onClick={() => {
@@ -325,7 +325,7 @@ export const AnalyticsRow = ({
                       }}
                     >
                       <img
-                        className=''
+                        className='cursor-pointer'
                         src={toAbsoluteUrl('/media/campaign/trash.svg')}
                         height='32px '
                         width='32px'

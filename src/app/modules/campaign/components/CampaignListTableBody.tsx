@@ -49,6 +49,7 @@ export const CampaignListTableBody = ({
 
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
+  const [showTooltip, setShowTooltip] = useState(false)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -131,7 +132,7 @@ export const CampaignListTableBody = ({
               </div>
               <div>
                 {' '}
-                <p className='table-body-dynamic-text text-black font-size-14 font-weight-600'>
+                <p className='table-body-dynamic-text text-black font-size-16 font-weight-600'>
                   {name}
                 </p>
                 <div className='col-md-10 h-6px progress w-150px'>
@@ -172,7 +173,7 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
                 {totalLeadsCount}
                 <span className='ps-2'>
                   {' '}
@@ -194,7 +195,7 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
                 {acceptanceRate}%{' '}
                 <span className='ps-2'>
                   {' '}
@@ -216,7 +217,7 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
                 {replyRate}%
                 <span className='ps-2'>
                   {' '}
@@ -238,31 +239,46 @@ export const CampaignListTableBody = ({
                 height='20px '
                 width='20px'
               />
-              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+              <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
                 {getDateValue(createdAtDate?.toString())
                   ? getDateValue(createdAtDate?.toString())
                   : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
-                <span className=''>
-                  {' '}
-                  <ToolTipUI
-                    tooltipText={formatMessage({
-                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
-                    })}
-                  />
-                </span>
               </p>
             </div>
-            <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
+            <p className='mt-n2 table-body-fix-text'>
+              {formatMessage({id: 'Created At'})}
+              <span>
+                {' '}
+                <ToolTipUI
+                  tooltipText={formatMessage({
+                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
+                  })}
+                />
+              </span>
+            </p>
           </td>
           <td className='pt-md-13'>
             <div className='d-flex flex-column'>
               <div
                 className={`toggle-button ${
                   status === campaignStatus.ACTIVE ? 'active' : 'not-active'
-                } mt-n2`}
+                } 
+                ${status === campaignStatus.DRAFT ? 'show-tooltip' : 'cursor-pointer'}
+                mt-n2 position-relative`}
                 onClick={() => toggle()}
+                onMouseEnter={() => {
+                  if (status === campaignStatus.DRAFT) setShowTooltip(true)
+                }}
+                onMouseLeave={() => {
+                  if (status === campaignStatus.DRAFT) setShowTooltip(false)
+                }}
               >
                 <div className='slider'></div>
+                {showTooltip && (
+                  <div className='tooltip-toggle'>
+                    {formatMessage({id: 'Complete Campaign to turn it to active'})}
+                  </div>
+                )}
               </div>
               <div className='mt-4'>
                 <p className='me-5 mt-n2 table-body-fix-text active-text font-size-12 font-weight-400'>

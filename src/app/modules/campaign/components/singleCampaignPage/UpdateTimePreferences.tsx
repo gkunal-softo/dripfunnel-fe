@@ -22,29 +22,6 @@ export const UpdateTimePreferences = ({
   const [isWeekendsInclude, setIsWeekendsInclude] = useState<boolean>(false)
   const [timezoneId, setTimezonId] = useState<number | undefined>(undefined)
 
-  const updateWorkingHour = async () => {
-    try {
-      const {
-        data: {success, errors, data},
-      } = await updateWorkingHours(
-        +workingHour?.workingHourId!,
-        +defaultSelectedStartTime!,
-        +defaultSelectedEndTime!,
-        isWeekendsInclude,
-        +timezoneId!
-      )
-      if (success) {
-        toast.success(formatMessage({id: 'Time preferences updated successfully'}))
-      } else {
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (error: any) {
-      console.log(error)
-    }
-  }
-
   useEffect(() => {
     if (workingHour) {
       setTimezonId(workingHour?.timezone?.timezoneId)
@@ -64,7 +41,7 @@ export const UpdateTimePreferences = ({
 
   return (
     <>
-      <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
+      <div className='ps-md-8 p-8 locale-container mt-0'>
         <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Working hours'})}</div>
         <TimePreferences
           timezoneId={timezoneId}
@@ -76,20 +53,8 @@ export const UpdateTimePreferences = ({
           isWeekendsInclude={isWeekendsInclude}
           setIsWeekendsInclude={setIsWeekendsInclude}
           isCampaignDetails={true}
+          workingHourId={workingHour?.workingHourId}
         />
-        <div className='d-md-flex button-margin me-10'>
-          <div className='d-flex gap-6 justify-content-end w-75'>
-            <BasicButton
-              buttonText={formatMessage({id: 'Save Changes'})}
-              height='40px'
-              border='1px solid #ff8f55'
-              color='#ff8f55'
-              textColor='white'
-              padding='12px 24px'
-              onClick={updateWorkingHour}
-            />
-          </div>
-        </div>
       </div>
     </>
   )

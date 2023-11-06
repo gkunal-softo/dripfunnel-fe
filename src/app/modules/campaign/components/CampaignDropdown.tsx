@@ -32,6 +32,7 @@ export const CampaignDropdown = ({
   const {formatMessage} = useIntl()
   const [openDeleteCampaignModal, setOpenDeleteCampaignModal] = useState<boolean>(false)
   const [deletingCampaign, setDeletingCampaign] = useState<boolean>(false)
+  const [deletingLeadList, setDeletingLeadList] = useState<boolean>(false)
 
   const handleDeleteCampaign = async () => {
     if (status === campaignStatus.ACTIVE) {
@@ -66,11 +67,12 @@ export const CampaignDropdown = ({
   const handleDeleteLeadList = async () => {
     if (leadListId) {
       if (leadListCount === 1) {
-        toast.error(formatMessage({id: 'Cannot deleted only 1 leadlist'}))
+        toast.error(formatMessage({id: 'Campaign cannot have zero lead lists'}))
         setOpenDeleteCampaignModal(false)
         return
       }
       try {
+        setDeletingLeadList(true)
         if (campaignId) {
           const {
             data: {success, errors},
@@ -80,14 +82,17 @@ export const CampaignDropdown = ({
             getCampaignsList()
             toast.success(formatMessage({id: 'Lead list Deleted successfully'}))
             setOpenLeadsDeleteModal(null)
+            setDeletingLeadList(false)
           } else {
             errors.forEach((error: string) => {
               toast.error(formatMessage({id: error}))
             })
+            setDeletingLeadList(false)
           }
         }
       } catch (error: any) {
         console.log(error)
+        setDeletingLeadList(false)
       }
     }
   }
@@ -96,7 +101,7 @@ export const CampaignDropdown = ({
     <>
       {isOpenCampaignOptions ? (
         <div
-          className={`menu menu-sub menu-sub-dropdown data-room-option-dropdown show  ${
+          className={`menu menu-sub menu-sub-dropdown data-room-option-dropdown show top-1 ${
             leadListId ? 'leadList-dropdown' : 'campaign-dropdown'
           }`}
           key={key}
@@ -114,7 +119,7 @@ export const CampaignDropdown = ({
         headingMessage={headingMessage}
         description={textMessage}
         handleDelete={leadListId ? handleDeleteLeadList : handleDeleteCampaign}
-        deleteLoading={deletingCampaign}
+        deleteLoading={leadListId ? deletingLeadList : deletingCampaign}
         id={leadListId}
       />
     </>

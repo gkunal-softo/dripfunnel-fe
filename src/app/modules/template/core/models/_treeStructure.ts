@@ -10,12 +10,15 @@ export interface workflowAction {
   image: string
   hasMessage: boolean
   updatedAt: string | null
+  imageOnSteps: string
 }
 export interface workflowSteps {
   workflowStepId: number | null
   workflowAction: workflowAction | null
   positiveStep: workflowSteps
   negativeStep: workflowSteps
+  primaryValue: string
+  secondaryValue: string
 }
 export interface singleWorkflow {
   workflowId: number

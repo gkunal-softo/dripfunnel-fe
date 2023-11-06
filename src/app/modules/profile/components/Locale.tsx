@@ -1,5 +1,5 @@
 import {Form, Formik} from 'formik'
-import React, {useEffect, useState} from 'react'
+import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import * as Yup from 'yup'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
@@ -25,7 +25,17 @@ const localSchema = Yup.object().shape({
   timestampFormat: Yup.string(),
 })
 
-export const Locale = ({key, getLocaleApiLoading}: any) => {
+export const Locale = ({
+  key,
+  getLocaleApiLoading,
+  setRunTimezoneApi,
+  runTimezoneApi,
+}: {
+  key: any
+  getLocaleApiLoading: any
+  setRunTimezoneApi: Dispatch<SetStateAction<boolean>>
+  runTimezoneApi: boolean
+}) => {
   const I18N_CONFIG_KEY = process.env.REACT_APP_I18N_CONFIG_KEY || 'i18nConfig'
   const {currentUser} = useAuth()
   const {formatMessage} = useIntl()
@@ -152,34 +162,38 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
     }
   }
 
-  useEffect(() => {
-    const handleTimeZone = async () => {
-      try {
-        const {
-          data: {data, success},
-        } = await getTimeZone()
-        if (success) {
-          const timeZoneData = data.map((timeZone: TimeZoneType) => {
-            return {
-              id: timeZone.timezoneId,
-              name: timeZone.title,
-              value: timeZone.timezoneId,
-            }
-          })
-          setTimeZoneOptions(timeZoneData)
-        }
-      } catch (err) {
-        console.log(err)
+  const handleTimeZone = async () => {
+    try {
+      const {
+        data: {data, success},
+      } = await getTimeZone()
+      if (success) {
+        const timeZoneData = data.map((timeZone: TimeZoneType) => {
+          return {
+            id: timeZone.timezoneId,
+            name: timeZone.title,
+            value: timeZone.timezoneId,
+          }
+        })
+        setTimeZoneOptions(timeZoneData)
+        setRunTimezoneApi(false)
       }
+    } catch (err) {
+      console.log(err)
     }
-    handleTimeZone()
-  }, [])
+  }
+  useEffect(() => {
+    if (runTimezoneApi) {
+      handleTimeZone()
+    }
+  }, [runTimezoneApi])
+
   return (
     <>
-      {getLocaleApiLoading ? <Spinner /> : null}
-      <div className='mx-1 ps-md-8 ps-4 pt-8 locale-container mt-0'>
-        <div className='fs-6 fw-semibold pb-4'>{formatMessage({id: 'Locale Settings'})}</div>
-        <div className='mt-md-8  w-100'>
+      {getLocaleApiLoading && <Spinner />}
+      <div className='p-8 locale-container'>
+        <div className='fs-6 fw-semibold pb-8'>{formatMessage({id: 'Locale Settings'})}</div>
+        <div className='w-100'>
           <Formik
             initialValues={localeInitialValues}
             validationSchema={localSchema}
@@ -234,7 +248,7 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
                       width={5}
                     />
                   </div>
-                  <div className='d-flex justify-content-end button-margin me-10'>
+                  <div className='d-flex justify-content-end button-margin'>
                     <CustomButton
                       isSubmitting={formik.isSubmitting}
                       isValid={formik.isValid}
@@ -242,8 +256,9 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
                       loading={loading}
                       width={2}
                       widthLoading={2}
-                      margin={'me-3'}
-                      height={44}
+                      margin={'me-0'}
+                      height={40}
+                      marginButtom='mb-0'
                     />
                   </div>
                 </Form>

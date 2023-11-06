@@ -28,6 +28,8 @@ export function User({
   getApiLoading,
   countryOptions,
   linkedinEmail,
+  runUserDetailsApi,
+  setRunUserDetailsApi,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -35,6 +37,8 @@ export function User({
   getApiLoading: boolean
   countryOptions: any
   linkedinEmail: string
+  runUserDetailsApi: boolean
+  setRunUserDetailsApi: Dispatch<SetStateAction<boolean>>
 }) {
   const {formatMessage} = useIntl()
 
@@ -159,8 +163,10 @@ export function User({
         console.log(err)
       }
     }
-    checkButton()
-  }, [])
+    if (runUserDetailsApi) {
+      checkButton()
+    }
+  }, [runUserDetailsApi])
   useEffect(() => {
     const getProfileInfo = async () => {
       try {
@@ -170,6 +176,7 @@ export function User({
         if (success) {
           setLinkedinEmail1(data.linkedInEmail)
           setServerProvisioned(data.isServerProvisioned)
+          setRunUserDetailsApi(false)
         } else if (errors) {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -179,24 +186,26 @@ export function User({
         console.log(err)
       }
     }
-    getProfileInfo()
-  }, [openLinkedIn])
+    if (runUserDetailsApi) {
+      getProfileInfo()
+    }
+  }, [openLinkedIn || runUserDetailsApi])
   return (
     <>
       {getApiLoading ? <Spinner /> : null}
-      <div className='g-5 g-xxl-8 settings-container'>
-        <div className='col-xl-12 d-md-flex mt-0 px-2'>
+      <div className='g-5 g-xxl-8 p-8 settings-container'>
+        <div className='col-xl-12 d-md-flex mt-0'>
           {/* file upload  */}
-          <div className='pt-1'>
+          {/* <div>
             <div
               className={`card position-relative d-flex justify-content-center`}
               onClick={handleOpen}
             >
               <DisplayImage imgName={imgName} width='100%' fit='contain' alt='profile' />
             </div>
-          </div>
+          </div> */}
 
-          <div className='mt-md-8 ms-md-16 w-100'>
+          <div className='ms-md-16 w-100'>
             <Formik
               initialValues={userInitialValues}
               validationSchema={userSchema}
@@ -335,8 +344,8 @@ export function User({
                         </div>
                       )}
                     </div>
-                    <div className='d-md-flex justify-content-end button-margin me-10'>
-                      <div className='d-grid mb-10 me-3 '>
+                    <div className='d-md-flex justify-content-end align-items-end button-margin'>
+                      <div className='d-grid me-3'>
                         <BasicButton
                           buttonText={formatMessage({id: 'Change password'})}
                           onClick={getForgotedPassword}
@@ -356,8 +365,8 @@ export function User({
                         loading={loading}
                         width={2}
                         widthLoading={2}
-                        margin={'me-3'}
                         height={40}
+                        marginButtom='mb-0'
                       />
                     </div>
                   </Form>

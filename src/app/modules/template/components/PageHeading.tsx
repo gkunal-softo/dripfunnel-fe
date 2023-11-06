@@ -30,7 +30,7 @@ const PageHeading = ({
   const {formatMessage} = useIntl()
 
   return (
-    <div>
+    <div className='p-0'>
       {title && (
         <div className='font-size-20 fw-bold'>
           {title}

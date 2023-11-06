@@ -1,0 +1,87 @@
+import {Modal} from 'react-bootstrap'
+import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {useIntl} from 'react-intl'
+import {useAuth} from '../../auth'
+
+export const BillingSummaryModal = ({
+  currentPeriodStart,
+  currentPeriodEnd,
+  amount,
+  currency,
+  taxRate,
+}: {
+  currentPeriodStart: number
+  currentPeriodEnd: number
+  amount: number
+  currency: string
+  taxRate: number
+}) => {
+  const {formatMessage} = useIntl()
+  const {selected} = useAuth()
+  const {setPaymentModal, setShowBillingSummary, showBillingSummary} = useAuth()
+  return (
+    <Modal
+      show={showBillingSummary}
+      onHide={() => setShowBillingSummary(false)}
+      aria-labelledby='contained-modal-title-vcenter'
+      centered
+      className='px-3'
+    >
+      <Modal.Header closeButton>
+        <div className=' d-flex fw-bold'>
+          <h2 className='font-size-16'>Billing Summary</h2>
+        </div>
+      </Modal.Header>
+      <Modal.Body className='py-3'>
+        <div className='mb-5'>
+          <span className='font-weight-600 font-size-16'>Your Plan: </span>{' '}
+          <span className='text-clre88 font-size-16'>{selected}</span>
+        </div>
+        <div className='d-flex justify-content-between mb-5'>
+          <span className=' font-size-16 '>Billing cycle: </span>{' '}
+          <span className='font-size-16'>{`${new Date(
+            currentPeriodStart * 1000
+          ).toDateString()} - ${new Date(currentPeriodEnd * 1000).toDateString()}`}</span>
+        </div>
+        <div className='d-flex justify-content-between mb-5'>
+          <span className=' font-size-16 '>SubTotal: </span>{' '}
+          <span className='font-size-16'>
+            {currency === 'inr' ? '₹' : '$'}
+            {amount / 100}
+          </span>
+        </div>
+        <div className='d-flex justify-content-between'>
+          <span className=' font-size-16 '>Tax: </span>{' '}
+          <span className='font-size-16'>
+            {currency === 'inr' ? '₹' : '$'}
+            {(taxRate / 100) * (amount / 100)}
+          </span>
+        </div>
+        <hr />
+        <div className='d-flex justify-content-between'>
+          <span className=' font-size-16 '>Total: </span>{' '}
+          <span className='font-size-16'>
+            {currency === 'inr' ? '₹' : '$'}
+            {(amount / 100 + (taxRate / 100) * (amount / 100)).toFixed(2)}
+          </span>
+        </div>
+      </Modal.Body>
+      <Modal.Footer>
+        <div>
+          <BasicButton
+            buttonText={formatMessage({id: 'Procced to Payment'})}
+            height='44px'
+            color='#4776E6'
+            textColor='white'
+            onClick={() => {
+              setShowBillingSummary(false)
+              setPaymentModal(true)
+            }}
+            padding='12px 24px'
+            btnColor='btn_bg_color'
+          />
+        </div>
+      </Modal.Footer>
+    </Modal>
+  )
+}

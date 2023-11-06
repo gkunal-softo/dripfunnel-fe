@@ -43,19 +43,19 @@ export const AnalyticsDataCards = () => {
       dataNumber: '100',
       img: 'failed',
     },
-    // {
-    //   id: '6',
-    //   smallHeading: 'Blacklisted',
-    //   dataNumber: '0',
-    //   img: 'blacklisted',
-    // },
+    {
+      id: '6',
+      smallHeading: 'Blacklisted',
+      dataNumber: '0',
+      img: 'blacklisted',
+    },
   ]
 
   const {formatMessage} = useIntl()
 
   return (
     <>
-      <div className='row bg-white px-10 pb-10 m-0'>
+      <div className='row bg-white px-8 pb-8 m-0 bottom-bar'>
         {cardDetails.map((data) => (
           <div className='col-md-4 col-xl-2 ps-0 pt-3' key={data.id}>
             <div className='border border-solid border-gray-200 custom-small-cards d-flex flex-column justify-content-center align-items-center'>

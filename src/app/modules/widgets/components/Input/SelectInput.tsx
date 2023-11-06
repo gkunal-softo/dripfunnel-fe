@@ -17,6 +17,7 @@ export const SelectInput = ({
   isSearchIcon,
   disabled,
   height,
+  heightCustom,
 }: {
   fieldName: string
   label?: string
@@ -32,6 +33,7 @@ export const SelectInput = ({
   isSearchIcon?: boolean
   disabled?: boolean
   height?: string
+  heightCustom?: boolean
 }) => {
   const FieldArrayErrorMessage = ({name}: any) => (
     <Field
@@ -53,8 +55,13 @@ export const SelectInput = ({
               {label}
               {!isStarRequired && '*'} <ToolTipUI tooltipText={toolTipText} />
             </>
+          ) : isStarRequired ? (
+            <>
+              {label}
+              {'*'}
+            </>
           ) : (
-            <>{label}</>
+            label
           )}
         </label>
       )}
@@ -65,7 +72,7 @@ export const SelectInput = ({
         disabled={disabled}
         className={clsx(
           `${isSearchIcon && 'form-search-select'} form-select ${
-            height ? 'h-50px' : 'h-40px'
+            height ? 'h-50px' : heightCustom ? 'h-49px' : 'h-40px'
           } font-size-13`,
           {'is-invalid-local': formik.touched[fieldName] && formik.errors[fieldName]},
           {
