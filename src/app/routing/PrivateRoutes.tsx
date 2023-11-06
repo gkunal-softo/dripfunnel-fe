@@ -23,7 +23,7 @@ import {
 import {toast} from 'react-toastify'
 const PrivateRoutes = () => {
   const {currentUser} = useAuth()
-  const getLinkedInMessage = async () => {
+  const getMessage = async () => {
     try {
       const {
         data: {data, success, errors},
@@ -41,7 +41,7 @@ const PrivateRoutes = () => {
 
   useEffect(() => {
     setInterval(async () => {
-      await getLinkedInMessage()
+      await getMessage()
     }, 5000)
   }, [])
 
