@@ -15,44 +15,75 @@ import LeadsRoutes from '../modules/leads/LeadsRoutes'
 import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 import TemplateRoutes from '../modules/template/TemplateRoutes'
 import {LoadingPage} from '../modules/onboarding/components/LoadingPage'
+import {
+  checkChallenge,
+  getLinkedinMessage,
+  postLinkedinMessage,
+} from '../modules/onboarding/core/_requests'
+import {toast} from 'react-toastify'
 const PrivateRoutes = () => {
   const {currentUser} = useAuth()
+  const getMessage = async () => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getLinkedinMessage()
+      if (success) {
+        if (data.linkedInError != null) {
+          toast.error(data.linkedInError)
+          await postLinkedinMessage()
+        }
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
 
-  return currentUser ? (
-    <Routes>
-      {/* Redirect to Dashboard after success login/registartion */}
-      {currentUser?.plan ? (
-        <Route element={<MasterLayout />}>
-          <Route index element={<Navigate to='/campaigns' />} />
-          <Route path='campaigns/*' element={<CampaignRoutes />} />
-          <Route path='workflow/*' element={<TemplateRoutes />} />
-          <Route
-            path='settings'
-            element={
-              <SuspensedView>
-                <ToolbarWrapper />
-              </SuspensedView>
-            }
-          />
-          <Route path='activity-control' element={<Activity />} />
-          <Route path='activity-log' element={<ActivityLog />} />
-          <Route path='activity' element={<Activity />} />
-          <Route path='leads/*' element={<LeadsRoutes />} />
-          <Route path='*' element={<ErrorsPage />} />
-        </Route>
-      ) : (
-        <>
-          <Route index element={<Navigate to='/onboarding/' />} />
-          <Route path='/onboarding' element={<OnboardingPage />} />
-          <Route element={<MasterLayout />}>
-            <Route path='/campaigns' element={<LoadingPage />} />
-          </Route>
+  useEffect(() => {
+    setInterval(async () => {
+      await getMessage()
+    }, 5000)
+  }, [])
 
-          <Route path='*' element={<ErrorsPage />} />
-        </>
-      )}
-    </Routes>
-  ) : null
+  return (
+    <>
+      {currentUser ? (
+        <Routes>
+          {/* Redirect to Dashboard after success login/registartion */}
+          {currentUser?.plan ? (
+            <Route element={<MasterLayout />}>
+              <Route index element={<Navigate to='/campaigns' />} />
+              <Route path='campaigns/*' element={<CampaignRoutes />} />
+              <Route path='workflow/*' element={<TemplateRoutes />} />
+              <Route
+                path='settings'
+                element={
+                  <SuspensedView>
+                    <ToolbarWrapper />
+                  </SuspensedView>
+                }
+              />
+              <Route path='activity-control' element={<Activity />} />
+              <Route path='activity-log' element={<ActivityLog />} />
+              <Route path='activity' element={<Activity />} />
+              <Route path='leads/*' element={<LeadsRoutes />} />
+              <Route path='*' element={<ErrorsPage />} />
+            </Route>
+          ) : (
+            <>
+              <Route index element={<Navigate to='/onboarding/' />} />
+              <Route path='/onboarding' element={<OnboardingPage />} />
+              <Route element={<MasterLayout />}>
+                <Route path='/campaigns' element={<LoadingPage />} />
+              </Route>
+
+              <Route path='*' element={<ErrorsPage />} />
+            </>
+          )}
+        </Routes>
+      ) : null}
+    </>
+  )
 }
 
 const SuspensedView: FC<WithChildren> = ({children}) => {

@@ -4,6 +4,10 @@ const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
 
 export const GET_FILE_URL = `${API_URL}/file`
 const GET_PLAN_URL = `${API_URL}/stripe/plans`
+const GET_CHECK_CHALLENGE = `${API_URL}/user/check-challenge`
+const PUT_LINKEDIN_OTP = `${API_URL}/user/setOtp`
+const GET_LINKEDIN_MESSAGE = `${API_URL}/user/get/linkedin-message`
+const POST_LINKEDIN_MESSAGE = `${API_URL}/user/post/linkedin-message`
 const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
 //getLocation
@@ -30,6 +34,24 @@ export const connectLinkedin = (linkedInEmail: string, linkedInPassword: string)
   })
 }
 
+export const checkChallenge = () => {
+  return axios.get(GET_CHECK_CHALLENGE, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const putLinkedInOTP = (linkedinOtp: string) => {
+  const payload = {
+    otp: linkedinOtp,
+  }
+  return axios.post(PUT_LINKEDIN_OTP, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
 //proceed to payment
 export const postProceedToPayment = (paymentToken: string, priceId: string, currencyId: string) => {
   const payload = {
@@ -44,6 +66,21 @@ export const postProceedToPayment = (paymentToken: string, priceId: string, curr
   })
 }
 
+export const getLinkedinMessage = () => {
+  return axios.get(GET_LINKEDIN_MESSAGE, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const postLinkedinMessage = () => {
+  return axios.post(POST_LINKEDIN_MESSAGE, '', {
+    validateStatus() {
+      return true
+    },
+  })
+}
 //card details
 export const cardDetails = () => {
   return axios.get(`${GET_CARD_DETAILS}`, {

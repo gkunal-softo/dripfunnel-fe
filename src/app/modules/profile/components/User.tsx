@@ -19,6 +19,7 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
 import {checkLinkedIn} from '../../campaign/core/_requests'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 
 export function User({
   key,
@@ -50,6 +51,7 @@ export function User({
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
   const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
   const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
+  const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -173,6 +175,7 @@ export function User({
         } = await profileData()
         if (success) {
           setLinkedinEmail1(data.linkedInEmail)
+          setServerProvisioned(data.isServerProvisioned)
           setRunUserDetailsApi(false)
         } else if (errors) {
           errors.forEach((error: string) => {
@@ -300,9 +303,15 @@ export function User({
                               onClick={() => {
                                 setOpenLinkedInModal(true)
                               }}
+                              disabled={!serverProvisioned}
                               buttonText='Connect LinkedIn Account'
                               minWidth={56}
                             />
+                            {!serverProvisioned ? (
+                              <ToolTipUI tooltipText='Your DripFunnel account is still being provisioned. Please try after 2 minutes.' />
+                            ) : (
+                              ''
+                            )}
                           </div>
                         </div>
                       ) : (
