@@ -22,7 +22,7 @@ import {
 } from '../modules/onboarding/core/_requests'
 import {toast} from 'react-toastify'
 const PrivateRoutes = () => {
-  const {currentUser, userToken} = useAuth()
+  const {currentUser} = useAuth()
   const getLinkedInMessage = async () => {
     try {
       const {
@@ -42,7 +42,7 @@ const PrivateRoutes = () => {
   useEffect(() => {
     setInterval(async () => {
       await getLinkedInMessage()
-    }, 15000)
+    }, 5000)
   }, [])
 
   return (
