@@ -3,7 +3,7 @@ import addImg from '../../../../../_metronic/assets/images/images/campaigns-step
 import {useIntl} from 'react-intl'
 import '../../styles/_campaign.scss'
 import {AddLeadsModal} from '../view/AddLeadsModal'
-import {CreateLeadList} from '../../core/_requests'
+import {CreateLeadList, getCampaign} from '../../core/_requests'
 import {leadListObject} from '../../core/_models'
 import {toast} from 'react-toastify'
 import {useNavigate, useParams} from 'react-router-dom'
@@ -12,8 +12,18 @@ import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {LeadList} from '../singleCampaignPage/LeadList'
+import {PageHeading} from '../../../template/components/PageHeading'
+import {profileBreadCrumbs} from '../../../profile/core/_constants'
 
-export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
+export const AddLeadsPage = ({
+  submitStep,
+  setCampaignName,
+  campaignName,
+}: {
+  submitStep: any
+  setCampaignName: React.Dispatch<React.SetStateAction<string | undefined>>
+  campaignName: string | undefined
+}) => {
   const {formatMessage} = useIntl()
   const [leadlist, setLeadList] = useState<leadListObject[]>([])
   const [leadListLoader, setleadListLoader] = useState<boolean>(false)
@@ -103,8 +113,31 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
     }
   }
 
+  const getCampaignName = async () => {
+    try {
+      setLoader(true)
+      if (campaignId) {
+        const {
+          data: {success, errors, data},
+        } = await getCampaign(+campaignId)
+        if (success) {
+          setCampaignName(data.name)
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      }
+      setLoader(false)
+    } catch (error: any) {
+      setLoader(false)
+      console.log(error)
+    }
+  }
+
   useEffect(() => {
     getAllLeadList()
+    getCampaignName()
   }, [])
 
   return (
@@ -118,33 +151,17 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
             <div className='d-flex flex-row w-100'>
               <div className='col-12'>
                 <div className='d-flex justify-content-between'>
-                  <div>
-                    <div>
-                      <span className='font-size-20 font-weight-600 mt-2'>
-                        {formatMessage({id: 'Test campaign'})}
-                      </span>
-                      <span className='ms-1'>
-                        <ToolTipUI
-                          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
-                        />
-                      </span>
-                    </div>
-                    <span className='font-size-14 font-weight-400'>
-                      {' '}
-                      {formatMessage({
-                        id: ' A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
-                      })}
-                    </span>
-                    <div className='mt-5'>
-                      <span className='font-size-14 font-weight-400 text-black-50'>
-                        {formatMessage({id: 'Home - Campaign'})}
-                      </span>
-                      <span className='font-size-14 font-weight-500 fw-bold '>
-                        {' '}
-                        {formatMessage({id: '- Test campaign'})}
-                      </span>
-                    </div>
-                  </div>
+                  <PageHeading
+                    title={formatMessage({id: 'Add Leads'})}
+                    description={formatMessage({
+                      id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+                    })}
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
+                    breadcrumbs={profileBreadCrumbs}
+                    breadcrumbTitle={
+                      formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Add leads`
+                    }
+                  ></PageHeading>
                   <div>
                     <BasicButton
                       buttonText={formatMessage({id: 'Add leads'})}
@@ -182,7 +199,7 @@ export const AddLeadsPage = ({submitStep}: {submitStep: any}) => {
                 )}
               </div>
             </div>
-            <div className='d-flex flex-stack pt-10'>
+            <div className='d-flex flex-stack pt-5'>
               <div className='d-flex gap-6 justify-content-end w-100'>
                 <BasicButton
                   buttonText={formatMessage({id: 'Discard'})}
