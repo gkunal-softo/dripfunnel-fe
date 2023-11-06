@@ -799,7 +799,7 @@
   "GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE": "The chosen workflow will determine the sequence of actions that each individual lead will follow until they reach the ultimate step.",
   "GLOBAL.TOOLTIP.CAMPAIGNS.TIME": "The campaign will exclusively operate for leads within the designated time frame of the specified time zone.",
   "GLOBAL.TOOLTIP.CAMPAIGNS.SETTING": "The settings page provides a summary of all the options you've chosen in the preceding steps, and it offers the capability to exclude leads in order to prevent multiple campaigns from running for the same individuals.",
-  "GLOBAL.TOOLTIP.ADD_LEADS.NAME": "GLOBAL.TOOLTIP.ADD_LEADS.NAME",
+  "GLOBAL.TOOLTIP.ADD_LEADS.NAME": "Please enter a suitable name for the workflow you intend to create.",
   "GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL": "Please enter your profile url",
   "GLOBAL.TOOLTIP.ADD_LEADS.PASTE_PROFILE_URL": "Please paste profile url",
   "GLOBAL.TOOLTIP.ADD_LEADS.UPLOAD_CSV_FILE": "Please upload csv file",

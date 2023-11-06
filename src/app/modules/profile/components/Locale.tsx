@@ -25,7 +25,7 @@ const localSchema = Yup.object().shape({
   timestampFormat: Yup.string(),
 })
 
-export const Locale = ({key, getLocaleApiLoading}: any) => {
+export const Locale = ({key, getLocaleApiLoading, setRunTimezoneApi, runTimezoneApi}: any) => {
   const I18N_CONFIG_KEY = process.env.REACT_APP_I18N_CONFIG_KEY || 'i18nConfig'
   const {currentUser} = useAuth()
   const {formatMessage} = useIntl()
@@ -152,28 +152,31 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
     }
   }
 
-  useEffect(() => {
-    const handleTimeZone = async () => {
-      try {
-        const {
-          data: {data, success},
-        } = await getTimeZone()
-        if (success) {
-          const timeZoneData = data.map((timeZone: TimeZoneType) => {
-            return {
-              id: timeZone.timezoneId,
-              name: timeZone.title,
-              value: timeZone.timezoneId,
-            }
-          })
-          setTimeZoneOptions(timeZoneData)
-        }
-      } catch (err) {
-        console.log(err)
+  const handleTimeZone = async () => {
+    try {
+      const {
+        data: {data, success},
+      } = await getTimeZone()
+      if (success) {
+        const timeZoneData = data.map((timeZone: TimeZoneType) => {
+          return {
+            id: timeZone.timezoneId,
+            name: timeZone.title,
+            value: timeZone.timezoneId,
+          }
+        })
+        setTimeZoneOptions(timeZoneData)
+        setRunTimezoneApi(false)
       }
+    } catch (err) {
+      console.log(err)
     }
-    handleTimeZone()
-  }, [])
+  }
+  useEffect(() => {
+    if (runTimezoneApi) {
+      handleTimeZone()
+    }
+  }, [runTimezoneApi])
 
   return (
     <>

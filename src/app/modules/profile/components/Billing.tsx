@@ -19,11 +19,15 @@ export function Billing({
   billingData,
   selected,
   onAccessBillingPortal,
+  runCardDetailsApi,
+  setRunCardDetailsApi,
 }: {
   key: number
   billingData: any
   selected: string
   onAccessBillingPortal: any
+  runCardDetailsApi: boolean
+  setRunCardDetailsApi: any
 }) {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
@@ -68,9 +72,11 @@ export function Billing({
         data: {data, success},
       } = await cardDetails()
       if (success) {
+        console.log('hgf')
         setCardDigits(data?.card?.last4)
         setExpiryDateMonth(data?.card?.exp_month)
         setExpiryDateYear(data?.card?.exp_year)
+        setRunCardDetailsApi(false)
       }
     } catch (err: any) {
       toast.error(err.message)
@@ -80,8 +86,10 @@ export function Billing({
   }
 
   useEffect(() => {
-    getCardDetails()
-  }, [])
+    if (runCardDetailsApi) {
+      getCardDetails()
+    }
+  }, [runCardDetailsApi])
 
   return (
     <>

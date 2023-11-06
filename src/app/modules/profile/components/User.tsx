@@ -27,6 +27,8 @@ export function User({
   getApiLoading,
   countryOptions,
   linkedinEmail,
+  runUserDetailsApi,
+  setRunUserDetailsApi,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -34,6 +36,8 @@ export function User({
   getApiLoading: boolean
   countryOptions: any
   linkedinEmail: string
+  runUserDetailsApi: boolean
+  setRunUserDetailsApi: Dispatch<SetStateAction<boolean>>
 }) {
   const {formatMessage} = useIntl()
 
@@ -157,8 +161,10 @@ export function User({
         console.log(err)
       }
     }
-    checkButton()
-  }, [])
+    if (runUserDetailsApi) {
+      checkButton()
+    }
+  }, [runUserDetailsApi])
   useEffect(() => {
     const getProfileInfo = async () => {
       try {
@@ -167,6 +173,7 @@ export function User({
         } = await profileData()
         if (success) {
           setLinkedinEmail1(data.linkedInEmail)
+          setRunUserDetailsApi(false)
         } else if (errors) {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -176,8 +183,10 @@ export function User({
         console.log(err)
       }
     }
-    getProfileInfo()
-  }, [openLinkedIn])
+    if (runUserDetailsApi) {
+      getProfileInfo()
+    }
+  }, [openLinkedIn || runUserDetailsApi])
   return (
     <>
       {getApiLoading ? <Spinner /> : null}
