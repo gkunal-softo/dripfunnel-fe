@@ -84,27 +84,29 @@ export function Template() {
   }, [])
 
   return (
-    <div className='card p-8'>
-      <div className='title d-flex justify-content-between'>
-        <PageHeading
-          title={formatMessage({id: 'Workflow'})}
-          description={formatMessage({
-            id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
-          })}
-          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
-          breadcrumbs={profileBreadCrumbs}
-          breadcrumbTitle={formatMessage({id: 'Workflow'})}
-        ></PageHeading>
-        <div>
-          <BasicButton
-            buttonText={formatMessage({id: 'Create Workflow'})}
-            onClick={() => setOpenCreateWorkflowModal(true)}
-            height='40px'
-            color='var(--orange-color)'
-            hoverColor='var(--orange-hover-color)'
-            textColor='#fff'
-            padding='12px 16px'
-          />
+    <>
+      <div className='card p-8'>
+        <div className='title d-flex justify-content-between'>
+          <PageHeading
+            title={formatMessage({id: 'Workflow'})}
+            description={formatMessage({
+              id: 'A workflow is like a carefully planned set of steps that decide how and when you connect with potential customers in a campaign.',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={formatMessage({id: 'Workflow'})}
+          ></PageHeading>
+          <div>
+            <BasicButton
+              buttonText={formatMessage({id: 'Create Workflow'})}
+              onClick={() => setOpenCreateWorkflowModal(true)}
+              height='40px'
+              color='var(--orange-color)'
+              hoverColor='var(--orange-hover-color)'
+              textColor='#fff'
+              padding='12px 16px'
+            />
+          </div>
         </div>
       </div>
       <Tabs
@@ -189,6 +191,6 @@ export function Template() {
           />
         </Tab>
       </Tabs>
-    </div>
+    </>
   )
 }
