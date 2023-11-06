@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useEffect, useRef, useState} from 'react'
+import {Dispatch, SetStateAction, useEffect, useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useAuth} from '../../auth'
@@ -27,7 +27,7 @@ export function Billing({
   selected: string
   onAccessBillingPortal: any
   runCardDetailsApi: boolean
-  setRunCardDetailsApi: any
+  setRunCardDetailsApi: Dispatch<SetStateAction<boolean>>
 }) {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
@@ -72,7 +72,6 @@ export function Billing({
         data: {data, success},
       } = await cardDetails()
       if (success) {
-        console.log('hgf')
         setCardDigits(data?.card?.last4)
         setExpiryDateMonth(data?.card?.exp_month)
         setExpiryDateYear(data?.card?.exp_year)

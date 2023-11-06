@@ -250,7 +250,7 @@ export function Referral({
                   alt=''
                   className='button-icon'
                 />
-                <h4>{`${totalTrialUsers}`}</h4>
+                <h4>{totalTrialUsers}</h4>
                 <p>{formatMessage({id: 'Total Users on Trial'})}</p>
               </div>
               <div className='col-lg-2 col-xl-2 col-md-2 col-12 card border p-4 m-2'>
@@ -259,7 +259,7 @@ export function Referral({
                   alt=''
                   className='button-icon'
                 />
-                <h4>{`${totalPaidUsers}`}</h4>
+                <h4>{totalPaidUsers}</h4>
                 <p>{formatMessage({id: 'Total Paid Users'})}</p>
               </div>{' '}
             </div>

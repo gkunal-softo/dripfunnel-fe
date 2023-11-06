@@ -1,5 +1,5 @@
 import {Form, Formik} from 'formik'
-import React, {useEffect, useState} from 'react'
+import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import * as Yup from 'yup'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
@@ -25,7 +25,17 @@ const localSchema = Yup.object().shape({
   timestampFormat: Yup.string(),
 })
 
-export const Locale = ({key, getLocaleApiLoading, setRunTimezoneApi, runTimezoneApi}: any) => {
+export const Locale = ({
+  key,
+  getLocaleApiLoading,
+  setRunTimezoneApi,
+  runTimezoneApi,
+}: {
+  key: any
+  getLocaleApiLoading: any
+  setRunTimezoneApi: Dispatch<SetStateAction<boolean>>
+  runTimezoneApi: boolean
+}) => {
   const I18N_CONFIG_KEY = process.env.REACT_APP_I18N_CONFIG_KEY || 'i18nConfig'
   const {currentUser} = useAuth()
   const {formatMessage} = useIntl()
