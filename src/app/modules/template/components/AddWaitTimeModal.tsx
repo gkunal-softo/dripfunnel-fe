@@ -148,7 +148,7 @@ export const AddWaitTimeModal = ({
                     loading={delayTimeLoader}
                     isdisable={delayTimeLoader}
                     height={40}
-                    marginButtom={'m-0'}
+                    marginButtom={'mb-1'}
                   />
                 </Modal.Footer>
               </Form>

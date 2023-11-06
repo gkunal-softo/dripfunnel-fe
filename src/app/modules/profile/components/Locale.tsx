@@ -244,7 +244,7 @@ export const Locale = ({key, getLocaleApiLoading}: any) => {
                       width={2}
                       widthLoading={2}
                       margin={'me-0'}
-                      height={44}
+                      height={40}
                       marginButtom='mb-0'
                     />
                   </div>
