@@ -32,6 +32,7 @@ export const TimePreferences = ({
   prevStep,
   submitStep,
   setIsApiCalled,
+  campaignName,
 }: {
   timezoneId: number | undefined
   setTimezonId: React.Dispatch<React.SetStateAction<number | undefined>>
@@ -46,6 +47,7 @@ export const TimePreferences = ({
   prevStep?: () => void
   submitStep?: () => void | undefined
   setIsApiCalled?: React.Dispatch<React.SetStateAction<boolean>> | undefined
+  campaignName?: string | undefined
 }) => {
   const {formatMessage} = useIntl()
   const [timeZoneOptions, setTimezoneOptions] = useState<[]>([])
@@ -200,7 +202,7 @@ export const TimePreferences = ({
               tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TIME'})}
               breadcrumbs={profileBreadCrumbs}
               breadcrumbTitle={
-                formatMessage({id: 'Campaign'}) + ' - Test campaign - Time preference setting'
+                formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Time preference setting`
               }
             ></PageHeading>
           )}

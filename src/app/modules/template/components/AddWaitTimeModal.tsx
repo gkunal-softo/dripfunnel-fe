@@ -111,7 +111,7 @@ export const AddWaitTimeModal = ({
                       label={''}
                       isStarRequired={false}
                       isTooltipNotRequired={true}
-                      width={4}
+                      width={2}
                     />
                     <div className='select-time-unit'>
                       <SelectInput
@@ -122,7 +122,7 @@ export const AddWaitTimeModal = ({
                         formik={formik}
                         options={unitOptions}
                         width={12}
-                        height={'50px'}
+                        heightCustom={true}
                       />
                     </div>
                   </div>
@@ -148,7 +148,7 @@ export const AddWaitTimeModal = ({
                     loading={delayTimeLoader}
                     isdisable={delayTimeLoader}
                     height={40}
-                    marginButtom={'mb-0'}
+                    marginButtom={'mb-1'}
                   />
                 </Modal.Footer>
               </Form>

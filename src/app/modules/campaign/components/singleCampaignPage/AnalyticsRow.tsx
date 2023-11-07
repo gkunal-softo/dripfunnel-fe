@@ -141,7 +141,7 @@ export const AnalyticsRow = ({
             description={formatMessage({
               id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
             })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGN.TITLE'})}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
             breadcrumbs={campaignDetailsBreadCrumbs}
             breadcrumbTitle={data?.name}
           ></PageHeading>

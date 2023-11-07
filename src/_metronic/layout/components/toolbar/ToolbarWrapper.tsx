@@ -71,6 +71,9 @@ const ToolbarWrapper = () => {
   const [transactionData, setTransactionData] = useState<any[] | string | undefined>([])
   const [searchParams] = useSearchParams()
   const tabKey = useMemo(() => searchParams.get('tabKey'), [])
+  const [runTimezoneApi, setRunTimezoneApi] = useState<boolean>(false)
+  const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(false)
+  const [runCardDetailsApi, setRunCardDetailsApi] = useState<boolean>(false)
 
   // api calling starts
   //Billing API Call
@@ -290,10 +293,6 @@ const ToolbarWrapper = () => {
           }
         )}
       >
-        <div className='d-md-flex justify-content-md-between w-100'>
-          {isPageTitleVisible && <PageTitleWrapper />}
-          <Toolbar />
-        </div>
         {location.pathname.includes('settings') && (
           <>
             <div className='card p-8 w-100'>
@@ -309,24 +308,24 @@ const ToolbarWrapper = () => {
             </div>
             <Tabs
               activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
-              className='font-size-13'
+              className='font-size-13 py-4'
               ulClassName='text-muted  dark-border setting-tabs'
               activityClassName='bg-primary'
               onClick={(event, tab) => {
                 setKey(tab)
-                if (tab === 4 && selected === 'Starter') {
+                if (tab === 1) {
+                  setRunUserDetailsApi(true)
+                } else if (tab === 2) {
+                  setRunCardDetailsApi(true)
+                } else if (tab === 4 && selected === 'Starter') {
                   setShowBillingModal(true)
+                } else if (tab === 5) {
+                  setRunTimezoneApi(true)
                 }
               }}
             >
               <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-                <PageTitle
-                  breadcrumbs={profileBreadCrumbs}
-                  description={formatMessage({id: 'Settings'})}
-                >
-                  {formatMessage({id: 'Settings'})}
-                </PageTitle>
-                <div className='mt-4 '>
+                <div className='mt-8'>
                   <User
                     key={key}
                     getApiLoading={getApiLoading}
@@ -334,6 +333,8 @@ const ToolbarWrapper = () => {
                     imgName={imgName}
                     countryOptions={countryOptions}
                     linkedinEmail={linkedinEmail}
+                    runUserDetailsApi={runUserDetailsApi}
+                    setRunUserDetailsApi={setRunUserDetailsApi}
                   />
                 </div>
               </Tab>
@@ -352,6 +353,8 @@ const ToolbarWrapper = () => {
                     billingData={billingData}
                     selected={selected}
                     onAccessBillingPortal={onAccessBillingPortal}
+                    runCardDetailsApi={runCardDetailsApi}
+                    setRunCardDetailsApi={setRunCardDetailsApi}
                   />
                 </div>
               </Tab>
@@ -405,7 +408,12 @@ const ToolbarWrapper = () => {
 
               <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
                 <div className='mt-4'>
-                  <Locale key={key} getLocaleApiLoading={getLocaleApiLoading} />
+                  <Locale
+                    key={key}
+                    getLocaleApiLoading={getLocaleApiLoading}
+                    setRunTimezoneApi={setRunTimezoneApi}
+                    runTimezoneApi={runTimezoneApi}
+                  />
                 </div>
               </Tab>
 
