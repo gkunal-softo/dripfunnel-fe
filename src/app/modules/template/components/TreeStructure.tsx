@@ -131,7 +131,11 @@ const TreeStructure = ({
               onClick={handleDrawerOpen}
             >
               <img
-                src={toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')}
+                src={
+                  buttonClick
+                    ? toAbsoluteUrl('/media/icons/duotune/general/plusOrange.svg')
+                    : toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')
+                }
                 alt='plus'
                 height='16px'
                 width='16px'
