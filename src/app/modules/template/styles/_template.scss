@@ -429,6 +429,9 @@
 .node-end-add-temp {
   margin: 0 2.5rem 0 2.5rem;
 }
+.orange-button {
+  color: var(--orange-hover-color);
+}
 .upload-options-drawer-wrapper {
-  width: 280px;
+  width: 280px !important;
 }

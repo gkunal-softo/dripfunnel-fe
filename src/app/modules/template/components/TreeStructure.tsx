@@ -78,6 +78,7 @@ const TreeStructure = ({
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
+  const [buttonClick, setButtonClick] = useState<boolean>(false)
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -112,29 +113,32 @@ const TreeStructure = ({
     setIsDrawerOpen(!isDrawerOpen)
     setIsPositiveDrawer(isPositive)
     setParentStepIdDrawer(parentStepId)
+    setButtonClick(true)
   }
+  useEffect(() => {
+    if (!isDrawerOpen) setButtonClick(false)
+  }, [isDrawerOpen])
+
   if (!node) {
     return (
       <div className='node-temp'>
         <div className={`node-end-add-temp d-flex justify-content-center`}>
           <div className='card-option-wrapper'>
-            <OutsideClickHandler onOutsideClick={() => handleOustideClickForAdd()}>
-              <button
-                className='add-end-span-new cursor-pointer'
-                type='button'
-                ref={setReferenceElement}
-                onClick={handleDrawerOpen}
-              >
-                <img
-                  src={toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')}
-                  alt='plus'
-                  height='16px'
-                  width='16px'
-                  className='mx-2'
-                />
-                {formatMessage({id: 'Add action'})}
-              </button>
-            </OutsideClickHandler>
+            <button
+              className={`add-end-span-new cursor-pointer ${buttonClick ? 'orange-button' : ''}`}
+              type='button'
+              ref={setReferenceElement}
+              onClick={handleDrawerOpen}
+            >
+              <img
+                src={toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')}
+                alt='plus'
+                height='16px'
+                width='16px'
+                className='mx-2'
+              />
+              {formatMessage({id: 'Add action'})}
+            </button>
           </div>
           <button
             className='remove-add-span-temp cursor-pointer'
