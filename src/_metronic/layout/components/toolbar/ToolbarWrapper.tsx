@@ -214,8 +214,10 @@ const ToolbarWrapper = () => {
       setBillingData(result?.billingDetails)
       setPriceId(result?.billingDetails?.plan?.id)
     }
-    getBillingDetails()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (runCardDetailsApi) {
+      getBillingDetails()
+    }
+  }, [runCardDetailsApi]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const getPendingUserList = async () => {
     try {
