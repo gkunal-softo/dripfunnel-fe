@@ -46,12 +46,13 @@ export const CampaignModalTab = ({formik}: {formik?: any}) => {
                   </div>
                   <TextInput
                     fieldType={'text'}
-                    label={formatMessage({id: 'Filter profiles in the '})}
                     fieldName={'linkedInURL'}
                     formik={formik}
                     placeholder={formatMessage({id: 'Linkedin search'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
-                    isStarRequired={true}
+                    isStarRequired={false}
+                    isTooltipNotRequired={true}
+                    isMargin={'mb-0'}
                   />
                 </div>
               </div>
