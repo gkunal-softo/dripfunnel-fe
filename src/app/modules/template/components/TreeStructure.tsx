@@ -230,9 +230,9 @@ const TreeStructure = ({
                 : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
-                  (node?.secondaryValue === 'Days'
-                    ? formatMessage({id: 'Day'})
-                    : formatMessage({id: 'Hour'}))
+                  (node?.secondaryValue === 'days'
+                    ? formatMessage({id: 'day'})
+                    : formatMessage({id: 'hour'}))
                 : node?.primaryValue + ' ' + node?.secondaryValue
               : node?.workflowAction?.name}
             {(node?.workflowAction?.type === actionType.END ||
