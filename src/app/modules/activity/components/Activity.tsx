@@ -122,7 +122,7 @@ export function Activity() {
                   <div className='d-md-flex justify-content-between'>
                     <div>
                       <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
-                        {formatMessage({id: "Today's Usage"})}
+                        {formatMessage({id: 'Daily Activity Limits'})}
                       </h1>
                     </div>
                     <div>
