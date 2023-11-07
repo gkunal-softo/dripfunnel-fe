@@ -220,8 +220,6 @@ export const BillingModal = ({
     return new Date(futureYear, futureMonth, futureDay).getTime() / 1000
   }
 
-  console.log(showBillingModal, ' dnbdn')
-
   return (
     <>
       <Toaster />
@@ -457,7 +455,6 @@ export const BillingModal = ({
                   location.pathname.includes('/campaigns')
                 ) {
                   setPropeties()
-                  console.log('mjbjbj')
                   setShowBillingModal(false)
                   setShowBillingSummary(true)
                 } else {

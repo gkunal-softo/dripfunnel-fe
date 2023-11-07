@@ -54,7 +54,6 @@ export const CampaignListTableBody = ({
   const {setShowBillingModal} = useAuth()
 
   const updateActiveToInactive = async (campaignId: number) => {
-    console.log('hii')
     try {
       setUpdateToggle(true)
       const {
@@ -63,7 +62,6 @@ export const CampaignListTableBody = ({
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         setUpdateToggle(false)
-        console.log('11')
         if (checkedValue) {
           getCampaignsList('ACTIVE')
         } else {
@@ -84,15 +82,12 @@ export const CampaignListTableBody = ({
   }
 
   const updateInactiveToActive = async (campaignId: number) => {
-    console.log('hello')
-
     try {
       setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusInactiveToActive(campaignId)
       if (success) {
-        console.log('1')
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         setUpdateToggle(false)
 
