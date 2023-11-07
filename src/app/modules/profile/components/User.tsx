@@ -51,7 +51,7 @@ export function User({
   const [changePasswordLoading, setChangePasswordLoading] = useState(false)
   const [, setHasErrors] = useState<boolean | undefined>()
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
-  const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
+  const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(false)
   const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
 
   const userSchema = Yup.object().shape({
