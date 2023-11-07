@@ -30,6 +30,7 @@ export function User({
   linkedinEmail,
   runUserDetailsApi,
   setRunUserDetailsApi,
+  serverProvisioned,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -39,6 +40,7 @@ export function User({
   linkedinEmail: string
   runUserDetailsApi: boolean
   setRunUserDetailsApi: Dispatch<SetStateAction<boolean>>
+  serverProvisioned: boolean
 }) {
   const {formatMessage} = useIntl()
 
@@ -49,9 +51,9 @@ export function User({
   const [changePasswordLoading, setChangePasswordLoading] = useState(false)
   const [, setHasErrors] = useState<boolean | undefined>()
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
-  const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
+  const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(false)
   const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
-  const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
+
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -175,7 +177,6 @@ export function User({
         } = await profileData()
         if (success) {
           setLinkedinEmail1(data.linkedInEmail)
-          setServerProvisioned(data.isServerProvisioned)
           setRunUserDetailsApi(false)
         } else if (errors) {
           errors.forEach((error: string) => {

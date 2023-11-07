@@ -74,7 +74,7 @@ const ToolbarWrapper = () => {
   const [runTimezoneApi, setRunTimezoneApi] = useState<boolean>(false)
   const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(false)
   const [runCardDetailsApi, setRunCardDetailsApi] = useState<boolean>(false)
-
+  const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
   // api calling starts
   //Billing API Call
 
@@ -107,6 +107,7 @@ const ToolbarWrapper = () => {
           userInitialValues.contact = data.contact!
           userInitialValues.country = data.countryId!
           userInitialValues.profileImageId = data.profileImageId!
+          setServerProvisioned(data.serverProvisioned)
           setLinkedinEmail(data.linkedInEmail)
         } else if (errors) {
           setApiLoading(false)
@@ -335,6 +336,7 @@ const ToolbarWrapper = () => {
                     linkedinEmail={linkedinEmail}
                     runUserDetailsApi={runUserDetailsApi}
                     setRunUserDetailsApi={setRunUserDetailsApi}
+                    serverProvisioned={serverProvisioned}
                   />
                 </div>
               </Tab>
