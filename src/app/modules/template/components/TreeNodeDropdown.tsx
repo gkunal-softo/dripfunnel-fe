@@ -16,6 +16,7 @@ const TreeNodeDropdown = ({
   primaryValue,
   secondaryValue,
   showDescription,
+  isFullscreen,
 }: {
   isOpenTreeNode: boolean
   workflowStepId: number | null
@@ -25,6 +26,7 @@ const TreeNodeDropdown = ({
   primaryValue: string
   secondaryValue: string
   showDescription?: boolean
+  isFullscreen: boolean
 }) => {
   const {formatMessage} = useIntl()
 
@@ -124,6 +126,7 @@ const TreeNodeDropdown = ({
         handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
         msgErr={msgErr}
         setMsgErr={setMsgErr}
+        isFullscreen={isFullscreen}
       />
       <DeleteConfirmationModal
         showDeleteModal={showDeleteStepModal}
@@ -134,6 +137,7 @@ const TreeNodeDropdown = ({
         })}
         handleDelete={handleDeleteWorkflowStep}
         deleteLoading={deletingStep}
+        isFullscreen={isFullscreen}
       />
     </>
   )

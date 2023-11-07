@@ -42,6 +42,7 @@ const TreeStructure = ({
   setIsDrawerOpen,
   setIsPositiveDrawer,
   setParentStepIdDrawer,
+  isFullscreen,
 }: {
   node: workflowSteps
   workflowId: number
@@ -68,6 +69,7 @@ const TreeStructure = ({
   setIsDrawerOpen: (value: boolean) => void
   setIsPositiveDrawer: (value: boolean | null) => void
   setParentStepIdDrawer: (value: number | null) => void
+  isFullscreen: boolean
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -262,6 +264,7 @@ const TreeStructure = ({
                     primaryValue={node?.primaryValue}
                     secondaryValue={node?.secondaryValue}
                     showDescription={showDescription}
+                    isFullscreen={isFullscreen}
                   />
                 </OutsideClickHandler>
               </div>
@@ -309,6 +312,7 @@ const TreeStructure = ({
                     setIsDrawerOpen={setIsDrawerOpen}
                     setIsPositiveDrawer={setIsPositiveDrawer}
                     setParentStepIdDrawer={setParentStepIdDrawer}
+                    isFullscreen={isFullscreen}
                   />
                 </div>
                 <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
@@ -333,6 +337,7 @@ const TreeStructure = ({
                     setIsDrawerOpen={setIsDrawerOpen}
                     setIsPositiveDrawer={setIsPositiveDrawer}
                     setParentStepIdDrawer={setParentStepIdDrawer}
+                    isFullscreen={isFullscreen}
                   />
                 </div>
               </div>
@@ -361,6 +366,7 @@ const TreeStructure = ({
                   setIsDrawerOpen={setIsDrawerOpen}
                   setIsPositiveDrawer={setIsPositiveDrawer}
                   setParentStepIdDrawer={setParentStepIdDrawer}
+                  isFullscreen={isFullscreen}
                 />
               </div>
             </>
@@ -376,6 +382,7 @@ const TreeStructure = ({
         secondaryValue={node?.secondaryValue}
         getSingleWorkflowData={getSingleWorkflowData}
         workflowId={workflowId}
+        isFullscreen={isFullscreen}
       />
     </>
   )
@@ -415,19 +422,25 @@ const BinaryTree = ({
   showDescription?: boolean
 }) => {
   const {formatMessage} = useIntl()
-  const [zoomLevel, setZoomLevel] = useState(0.9)
+  const [zoomLevel, setZoomLevel] = useState(1)
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
   const [isPositiveDrawer, setIsPositiveDrawer] = useState<boolean | null>(false)
   const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
 
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
       handle.exit()
+      setIsFullscreen(false)
     } else {
       handle.enter()
+      setIsFullscreen(true)
     }
   }
+  useEffect(() => {
+    setIsFullscreen(handle.active)
+  }, [handle.active])
   const useGesture = createUseGesture([dragAction, pinchAction, wheelAction])
   useEffect(() => {
     const handler = (e: Event) => e.preventDefault()
@@ -443,7 +456,7 @@ const BinaryTree = ({
   const [style, api] = useSpring(() => ({
     x: 0,
     y: 0,
-    scale: 0.9,
+    scale: 1,
     rotateZ: 0,
   }))
   const ref = React.useRef<HTMLDivElement>(null)
@@ -511,8 +524,8 @@ const BinaryTree = ({
             <div
               className='blue-color py-2 cursor-pointer'
               onClick={() => {
-                setZoomLevel(0.9)
-                api.start({scale: 0.9, x: 0, y: 0})
+                setZoomLevel(1)
+                api.start({scale: 1, x: 0, y: 0})
               }}
             >
               {formatMessage({id: 'Reset position'})}
@@ -560,6 +573,7 @@ const BinaryTree = ({
                   setIsDrawerOpen={setIsDrawerOpen}
                   setIsPositiveDrawer={setIsPositiveDrawer}
                   setParentStepIdDrawer={setParentStepIdDrawer}
+                  isFullscreen={isFullscreen}
                 />
               </div>
             </div>
