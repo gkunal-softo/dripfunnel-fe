@@ -168,8 +168,10 @@ const ToolbarWrapper = () => {
         console.log(err)
       }
     }
-    getCompanyMeta()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (runTimezoneApi) {
+      getCompanyMeta()
+    }
+  }, [runTimezoneApi]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const getReferral = async () => {
     try {
