@@ -60,18 +60,14 @@ export const LinkedInModal = ({
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
-        toast.success(formatMessage({id: 'LinkedIn account added successfully!'}))
-        setOpenLinkedIn(false)
       } else {
+        setOpenLinkedInModal(false)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
       console.log(err)
-    } finally {
-      setOpenLinkedInModal(false)
-      setLoading(false)
     }
   }
   const OtpSchema = Yup.object().shape({
@@ -118,10 +114,25 @@ export const LinkedInModal = ({
         data: {data, success, errors},
       } = await getLinkedinMessage()
       if (success) {
-        if (data.linkedInError != null) {
+        if (
+          data.linkedInError != null &&
+          data.linkedInError != 'Success' &&
+          data.linkedInError != 'Invalid, Username or password'
+        ) {
           toast.error(data.linkedInError)
-          await postLinkedinMessage()
         }
+        if (data.linkedInError == 'Success') {
+          setOpenLinkedIn(false)
+          setOpenLinkedInModal(false)
+        }
+        if (data.linkedInError == 'Invalid, Username or password') {
+          setOpenLinkedInModal(false)
+          setLoading(false)
+          setEmail('')
+          setPassword('')
+          toast.error(data.linkedInError)
+        }
+        await postLinkedinMessage(data.linkedInError)
       }
     } catch (err) {
       console.log(err)
