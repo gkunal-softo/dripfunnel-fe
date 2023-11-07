@@ -11,6 +11,9 @@ import {CampaignDropdown} from './CampaignDropdown'
 import {DateTime} from 'luxon'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {OnboardingPage} from '../../onboarding/views/OnboardingPage'
+import {connectedAccounts} from '../../accounts/components/settings/SettingsModel'
+import {useAuth} from '../../auth'
 
 export const CampaignListTableBody = ({
   key,
@@ -27,6 +30,7 @@ export const CampaignListTableBody = ({
   leadlistCount,
   totalLeadsCount,
   checkedValue,
+  setIsPlanCancelled,
 }: {
   key: number
   name: string
@@ -42,6 +46,7 @@ export const CampaignListTableBody = ({
   leadlistCount: number | undefined
   totalLeadsCount: number | undefined
   checkedValue: boolean
+  setIsPlanCancelled: any
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -50,8 +55,10 @@ export const CampaignListTableBody = ({
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
   const [showTooltip, setShowTooltip] = useState(false)
+  const {setShowBillingModal} = useAuth()
 
   const updateActiveToInactive = async (campaignId: number) => {
+    console.log('hii')
     try {
       setUpdateToggle(true)
       const {
@@ -60,47 +67,69 @@ export const CampaignListTableBody = ({
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         setUpdateToggle(false)
+        console.log('11')
         if (checkedValue) {
           getCampaignsList('ACTIVE')
         } else {
           getCampaignsList()
         }
       } else {
-        errors.forEach((error: string) => {
+        // setIsPlanCancelled(true)
+        setShowBillingModal(true)
+
+        console.log('22')
+        errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
         setUpdateToggle(false)
       }
     } catch (err) {
-      console.log(err)
+      console.log('33')
+      // setIsPlanCancelled(true)
+      setShowBillingModal(true)
       setUpdateToggle(false)
+      console.log(err)
     }
   }
 
   const updateInactiveToActive = async (campaignId: number) => {
+    console.log('hello')
+
     try {
       setUpdateToggle(true)
       const {
         data: {success, errors, data},
       } = await updateStatusInactiveToActive(campaignId)
       if (success) {
+        console.log('1')
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         setUpdateToggle(false)
+
         if (checkedValue) {
           getCampaignsList('ACTIVE')
         } else {
           getCampaignsList()
         }
       } else {
-        errors.forEach((error: string) => {
+        console.log('2')
+        setShowBillingModal(true)
+
+        // setIsPlanCancelled(true)
+        errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
         setUpdateToggle(false)
       }
     } catch (err) {
+      console.log('3')
+      // setIsPlanCancelled(true)
+      setShowBillingModal(true)
+      setUpdateToggle(false)
+
       console.log(err)
     }
   }
+
   const toggle = () => {
     if (updateToggle) {
       return null
@@ -112,6 +141,7 @@ export const CampaignListTableBody = ({
       }
     }
   }
+  console.log(updateToggle, ' update toggle')
 
   return (
     <>
