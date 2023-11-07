@@ -9,16 +9,18 @@ export const BillingSummaryModal = ({
   amount,
   currency,
   taxRate,
+  active,
 }: {
   currentPeriodStart: number
   currentPeriodEnd: number
   amount: number
   currency: string
   taxRate: number
+  active?: any
 }) => {
   const {formatMessage} = useIntl()
   const {selected} = useAuth()
-  const {setPaymentModal, setShowBillingSummary, showBillingSummary} = useAuth()
+  const {setPaymentModal, setShowBillingSummary, showBillingSummary, billingData} = useAuth()
   return (
     <Modal
       show={showBillingSummary}
@@ -38,10 +40,14 @@ export const BillingSummaryModal = ({
           <span className='text-clre88 font-size-16'>{selected}</span>
         </div>
         <div className='d-flex justify-content-between mb-5'>
-          <span className=' font-size-16 '>Billing cycle: </span>{' '}
+          <span className=' font-size-16 '>Next Billing Amount: </span>{' '}
           <span className='font-size-16'>{`${new Date(
-            currentPeriodStart * 1000
-          ).toDateString()} - ${new Date(currentPeriodEnd * 1000).toDateString()}`}</span>
+            currentPeriodEnd * 1000
+          ).toDateString()}`}</span>
+        </div>
+        <div className='d-flex justify-content-between mb-5'>
+          <span className='font-size-16'> Billing Cycle </span>{' '}
+          <span className='font-size-16'>{active + 'ly'}</span>
         </div>
         <div className='d-flex justify-content-between mb-5'>
           <span className=' font-size-16 '>SubTotal: </span>{' '}
@@ -54,7 +60,7 @@ export const BillingSummaryModal = ({
           <span className=' font-size-16 '>Tax: </span>{' '}
           <span className='font-size-16'>
             {currency === 'inr' ? '₹' : '$'}
-            {(taxRate / 100) * (amount / 100)}
+            {parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2))}
           </span>
         </div>
         <hr />
@@ -69,7 +75,7 @@ export const BillingSummaryModal = ({
       <Modal.Footer>
         <div>
           <BasicButton
-            buttonText={formatMessage({id: 'Procced to Payment'})}
+            buttonText={formatMessage({id: 'Proceed to Payment'})}
             height='44px'
             color='#4776E6'
             textColor='white'

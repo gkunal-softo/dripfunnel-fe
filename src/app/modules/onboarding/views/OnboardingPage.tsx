@@ -33,8 +33,6 @@ export const OnboardingPage = () => {
     linkedinPassword: '',
   }
   const onUpgradePlan = async (selected: string, price_id: string) => {
-    console.log(price_id)
-
     try {
       setLoading(true)
       const {
@@ -77,9 +75,9 @@ export const OnboardingPage = () => {
         setApiLoading(false)
         const defaultPlan = data.filter((plan: any) => {
           if (currencyCode === 'INR') {
-            return plan.id === 'prod_OprCWdusDnJ2Af'
+            return plan?.price_id === 'price_1O2BUaSHrVcy9GyqXsSb3roO'
           } else if (currencyCode === 'USD') {
-            return plan.id === 'prod_OprCWdusDnJ2Af'
+            return plan?.price_id === 'price_1O2BUaSHrVcy9GyqXsSb3roO'
           }
         })
         setSelectedPlan(defaultPlan)
@@ -90,6 +88,11 @@ export const OnboardingPage = () => {
     }
   }
 
+  console.log(
+    selectedPlan[0]?.title,
+    selectedPlan[0]?.price_id,
+    'selectedplan[0],selected_price_id'
+  )
   const continueConnect = async () => {
     try {
       setLoading(true)

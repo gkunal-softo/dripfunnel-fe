@@ -6,13 +6,14 @@ import {useAuth} from '../../auth'
 import {CardElement, useStripe, useElements} from '@stripe/react-stripe-js'
 import {AddCardModal} from '../../onboarding/views/AddCardModal'
 import {useNavigate} from 'react-router'
-import {useSearchParams} from 'react-router-dom'
+import {Link, useSearchParams} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {cancelSubscription} from '../core/_requests'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {cardDetails} from '../../onboarding/core/_requests'
 import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
+import {PlanCycle} from '../../onboarding/core/_constants'
 
 export function Billing({
   key,
@@ -27,12 +28,11 @@ export function Billing({
 }) {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
-  const [cardDigits, setCardDigits] = useState<string>('')
   const [expiryDateMonth, setExpiryDateMonth] = useState<string>('')
   const [expiryDateYear, setExpiryDateYear] = useState<string>('')
-  const {setShowBillingModal, paymentModal, setPaymentModal} = useAuth()
+  const {setShowBillingModal, paymentModal, setPaymentModal, priceId} = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
-  const {setBillingData, setShowBillingSummary} = useAuth()
+  const {setBillingData, setShowBillingSummary, cardDigits, setCardDigits} = useAuth()
   const [modal, setModal] = useState(false)
 
   async function onCancelSubscription() {
@@ -62,6 +62,26 @@ export function Billing({
     }
   }
 
+  function getFutureDate(): number {
+    const currentDate = new Date()
+
+    if (billingData?.planCycle === PlanCycle.MONTHLY) {
+      currentDate.setDate(currentDate.getDate() + 30)
+    } else if (billingData?.planCycle === PlanCycle.QUARTERLY) {
+      currentDate.setDate(currentDate.getDate() + 90)
+    } else {
+      currentDate.setDate(currentDate.getDate() + 365)
+    }
+
+    // Extract year, month, and day
+    const futureYear = currentDate.getFullYear()
+    const futureMonth = currentDate.getMonth()
+    const futureDay = currentDate.getDate()
+
+    // Return a new Date object with the future date only
+    return new Date(futureYear, futureMonth, futureDay).getTime() / 1000
+  }
+
   const getCardDetails = async () => {
     try {
       const {
@@ -82,6 +102,7 @@ export function Billing({
   useEffect(() => {
     getCardDetails()
   }, [])
+  console.log(billingData?.status, 'status')
 
   return (
     <>
@@ -95,17 +116,30 @@ export function Billing({
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                     {formatMessage({id: 'Current Plan'})}
                   </p>
-                  <p className='col-6 mb-0 font-size-13'>
-                    {billingData?.productName}
-                    <div className='mx-2 badge badge-pill badge-success'>
-                      {`${
-                        billingData?.status === 'trialing'
-                          ? 'In Trail'
-                          : billingData?.status?.replace('_', ' ').charAt(0).toUpperCase() +
-                            billingData?.status?.replace('_', ' ').slice(1)
-                      }`}
-                    </div>
-                  </p>
+                  <div className='col-6'>
+                    <p className='mb-0 font-size-13'>
+                      {billingData?.productName}
+                      <div className='mx-2 badge badge-pill badge-success'>
+                        {`${
+                          billingData?.status === 'trialing'
+                            ? 'In Trail'
+                            : billingData?.status?.replace('_', ' ').charAt(0).toUpperCase() +
+                              billingData?.status?.replace('_', ' ').slice(1)
+                        }`}
+                      </div>
+                      {billingData?.status === 'trialing' && (
+                        <div className='fw-bold font-size-14 text-black'>
+                          <Link
+                            to=''
+                            onClick={() => setShowBillingSummary(true)}
+                            className='link-primary'
+                          >
+                            {formatMessage({id: 'Pay Now'})}
+                          </Link>
+                        </div>
+                      )}
+                    </p>
+                  </div>
                 </div>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
@@ -128,6 +162,19 @@ export function Billing({
                     {billingData?.plan?.amount_decimal > 0
                       ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
                       : billingData?.plan?.amount_decimal?.toFixed(2)}
+                  </p>
+                </div>
+                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                    {' '}
+                    {formatMessage({id: ' Billing Cycle'})}
+                  </p>
+
+                  <p className='col-6 mb-0 font-size-13'>
+                    {billingData?.planCycle &&
+                      billingData.planCycle.charAt(0).toUpperCase() +
+                        billingData.planCycle.slice(1) +
+                        'ly'}
                   </p>
                 </div>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
@@ -204,17 +251,6 @@ export function Billing({
               />
               {!(billingData?.status === Status.CANCELED) && (
                 <>
-                  {!(billingData?.status === Status.ACTIVE) && (
-                    <BasicButton
-                      buttonText={formatMessage({id: 'Billing Summary'})}
-                      height='44px'
-                      color='#4776E6'
-                      textColor='white'
-                      padding='12px 24px'
-                      onClick={() => setShowBillingSummary(true)}
-                      btnColor='btn_bg_color'
-                    />
-                  )}
                   <BasicButton
                     buttonText={formatMessage({id: 'Cancel Subscription'})}
                     height='44px'
@@ -233,7 +269,9 @@ export function Billing({
       )}
       <BillingSummaryModal
         currentPeriodStart={billingData?.current_period_start}
-        currentPeriodEnd={billingData?.current_period_end}
+        currentPeriodEnd={
+          billingData?.status === 'trialing' ? getFutureDate() : billingData?.current_period_end
+        }
         amount={billingData?.plan?.amount}
         currency={billingData?.currency}
         taxRate={
