@@ -75,6 +75,9 @@ const ToolbarWrapper = () => {
   const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(true)
   const [runCardDetailsApi, setRunCardDetailsApi] = useState<boolean>(false)
   const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
+  const [transactionDetails, setTransactionDetails] = useState<boolean>(false)
+  const [referralTabData, setReferralTabData] = useState<boolean>(false)
+  const [teamTabData, setTeamTabData] = useState<boolean>(false)
   // api calling starts
   //Billing API Call
 
@@ -135,8 +138,10 @@ const ToolbarWrapper = () => {
       })
       setcountryOptions([...countriesData])
     }
-    fetchCountry()
-  }, [])
+    if (runUserDetailsApi) {
+      fetchCountry()
+    }
+  }, [runUserDetailsApi])
   // api calling ends
 
   useEffect(() => {
@@ -163,8 +168,10 @@ const ToolbarWrapper = () => {
         console.log(err)
       }
     }
-    getCompanyMeta()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (runTimezoneApi) {
+      getCompanyMeta()
+    }
+  }, [runTimezoneApi]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const getReferral = async () => {
     try {
@@ -194,6 +201,7 @@ const ToolbarWrapper = () => {
         setTotalReferred(data.totalReferred)
         setTotalPaidUsers(data.user_trail_referred)
         setTotalTrialUsers(data.user_subscribed_referred)
+        setReferralTabData(false)
       } else {
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -204,9 +212,11 @@ const ToolbarWrapper = () => {
     }
   }
   useEffect(() => {
-    getReferral()
-    totalReferralEarning()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (referralTabData) {
+      getReferral()
+      totalReferralEarning()
+    }
+  }, [referralTabData]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const getBillingDetails = async () => {
@@ -214,8 +224,10 @@ const ToolbarWrapper = () => {
       setBillingData(result?.billingDetails)
       setPriceId(result?.billingDetails?.plan?.id)
     }
-    getBillingDetails()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (runCardDetailsApi) {
+      getBillingDetails()
+    }
+  }, [runCardDetailsApi]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const getPendingUserList = async () => {
     try {
@@ -240,6 +252,7 @@ const ToolbarWrapper = () => {
       } = await getUserList()
       if (success) {
         setUserList(data)
+        setTeamTabData(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -250,9 +263,11 @@ const ToolbarWrapper = () => {
     }
   }
   useEffect(() => {
-    getUsersList()
-    getPendingUserList()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (teamTabData) {
+      getUsersList()
+      getPendingUserList()
+    }
+  }, [teamTabData]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!config.app?.toolbar?.display) {
     return null
   }
@@ -262,16 +277,20 @@ const ToolbarWrapper = () => {
       const {
         data: {data},
       } = await getTransactionData()
-
-      setTransactionData(data)
+      {
+        setTransactionData(data)
+        setTransactionDetails(false)
+      }
     } catch (error) {
       console.log(error)
     }
   }
 
   useEffect(() => {
-    getTransactions()
-  }, [])
+    if (transactionDetails) {
+      getTransactions()
+    }
+  }, [transactionDetails])
 
   const isPageTitleVisible = showPageTitle(
     config.app?.toolbar?.layout,
@@ -316,10 +335,16 @@ const ToolbarWrapper = () => {
                   setRunUserDetailsApi(true)
                 } else if (tab === 2) {
                   setRunCardDetailsApi(true)
+                } else if (tab === 3) {
+                  setTransactionDetails(true)
                 } else if (tab === 4 && selected === 'Starter') {
                   setShowBillingModal(true)
+                } else if (tab === 4) {
+                  setTeamTabData(true)
                 } else if (tab === 5) {
                   setRunTimezoneApi(true)
+                } else if (tab === 6) {
+                  setReferralTabData(true)
                 }
               }}
             >

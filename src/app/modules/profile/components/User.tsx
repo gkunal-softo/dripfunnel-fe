@@ -171,6 +171,9 @@ export function User({
     }
   }, [runUserDetailsApi])
 
+  useEffect(() => {
+    getProfileInfo()
+  }, [openLinkedIn])
   return (
     <>
       {getApiLoading && <Spinner />}
