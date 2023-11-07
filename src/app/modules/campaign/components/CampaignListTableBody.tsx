@@ -11,6 +11,7 @@ import {CampaignDropdown} from './CampaignDropdown'
 import {DateTime} from 'luxon'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {useTimeFormat} from '../../../hooks/useTimeFormat'
 
 export const CampaignListTableBody = ({
   key,
@@ -46,6 +47,7 @@ export const CampaignListTableBody = ({
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
   const {getDateValue} = useDateFormat()
+  const {getTimeValue} = useTimeFormat()
 
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
@@ -250,9 +252,15 @@ export const CampaignListTableBody = ({
               <span>
                 {' '}
                 <ToolTipUI
-                  tooltipText={formatMessage({
-                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
-                  })}
+                  tooltipText={
+                    (getDateValue(createdAtDate?.toString())
+                      ? getDateValue(createdAtDate?.toString())
+                      : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')) +
+                    ' ' +
+                    (getTimeValue(createdAtDate?.toString())
+                      ? getTimeValue(createdAtDate?.toString())
+                      : DateTime.fromISO(createdAtDate).toFormat('H:m:s'))
+                  }
                 />
               </span>
             </p>
