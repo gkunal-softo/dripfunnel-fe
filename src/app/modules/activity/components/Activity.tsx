@@ -189,11 +189,7 @@ export function Activity() {
                   <div>
                     <div>
                       {' '}
-                      <img
-                        alt='Logo'
-                        src={toAbsoluteUrl('/media/logos/default-dark.svg')}
-                        className='h-50px h-lg-100px w-md-100'
-                      />
+                      <img alt='Logo' src={toAbsoluteUrl('/media/logos/linkedin-shield.svg')} />
                     </div>
                     <div className='mt-5'>
                       <div className='d-flex justify-content-between'>

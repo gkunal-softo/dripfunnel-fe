@@ -29,8 +29,8 @@ export function User({
   countryOptions,
   linkedinEmail,
   runUserDetailsApi,
-  setRunUserDetailsApi,
   serverProvisioned,
+  getProfileInfo,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -39,8 +39,8 @@ export function User({
   countryOptions: any
   linkedinEmail: string
   runUserDetailsApi: boolean
-  setRunUserDetailsApi: Dispatch<SetStateAction<boolean>>
   serverProvisioned: boolean
+  getProfileInfo: () => void
 }) {
   const {formatMessage} = useIntl()
 
@@ -51,8 +51,7 @@ export function User({
   const [changePasswordLoading, setChangePasswordLoading] = useState(false)
   const [, setHasErrors] = useState<boolean | undefined>()
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
-  const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(false)
-  const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
+  const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
 
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
@@ -157,8 +156,10 @@ export function User({
         if (success) {
           if (!data.isLinkedInCredsAvailable) {
             setOpenLinkedIn(true)
+            getProfileInfo()
           } else {
             setOpenLinkedIn(false)
+            getProfileInfo()
           }
         }
       } catch (err) {
@@ -169,31 +170,10 @@ export function User({
       checkButton()
     }
   }, [runUserDetailsApi])
-  useEffect(() => {
-    const getProfileInfo = async () => {
-      try {
-        const {
-          data: {success, data, errors},
-        } = await profileData()
-        if (success) {
-          setLinkedinEmail1(data.linkedInEmail)
-          setRunUserDetailsApi(false)
-        } else if (errors) {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      } catch (err) {
-        console.log(err)
-      }
-    }
-    if (runUserDetailsApi) {
-      getProfileInfo()
-    }
-  }, [openLinkedIn || runUserDetailsApi])
+
   return (
     <>
-      {getApiLoading ? <Spinner /> : null}
+      {getApiLoading && <Spinner />}
       <div className='g-5 g-xxl-8 p-8 settings-container'>
         <div className='col-xl-12 d-md-flex mt-0'>
           {/* file upload  */}
@@ -292,9 +272,7 @@ export function User({
                       {openLinkedIn ? (
                         <div className='d-flex mt-3 text-black'>
                           <div className='d-flex flex-row justify-content-end w-100 me-5'>
-                            <div className='me-2'>
-                              {linkedinEmail ? linkedinEmail : linkedinEmail1}
-                            </div>
+                            <div className='me-2'>{linkedinEmail}</div>
                             <BasicButton
                               height='40px'
                               border='none'
@@ -321,9 +299,7 @@ export function User({
                             {formatMessage({id: 'Your current Linkedin account'})}
                           </div>
                           <div className='d-flex align-items-center col-4'>
-                            <div className='me-2'>
-                              {linkedinEmail ? linkedinEmail : linkedinEmail1}
-                            </div>
+                            <div className='me-2'>{linkedinEmail}</div>
                             <img
                               src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
                               height='18px'

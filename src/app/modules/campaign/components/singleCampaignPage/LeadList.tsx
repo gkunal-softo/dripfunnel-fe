@@ -95,7 +95,7 @@ export const LeadList = ({
                 {formatMessage({id: 'Created At'})}
               </span>
             </div>
-            <div className='my-3'>
+            <div className='my-3 cursor-pointer'>
               <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead.leadListId)}>
                 <span onClick={() => handleClick(lead.leadListId)}>
                   <img
