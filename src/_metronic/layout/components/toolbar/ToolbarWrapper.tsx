@@ -86,42 +86,40 @@ const ToolbarWrapper = () => {
     }
   }, [billingData]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    const getProfileInfo = async () => {
-      try {
-        setApiLoading(true)
-        const {
-          data: {success, data, errors},
-        } = await profileData()
-        if (success) {
-          setApiLoading(false)
-          setImgName(data.profileImage)
-          setCurrentUser({
-            ...currentUser,
-            firstName: data.firstName,
-            profileImg: data.profileImage,
-          })
-          userInitialValues.firstName = data.firstName
-          userInitialValues.lastName = data.lastName
-          userInitialValues.email = data.email
-          userInitialValues.contact = data.contact!
-          userInitialValues.country = data.countryId!
-          userInitialValues.profileImageId = data.profileImageId!
-          setServerProvisioned(data.serverProvisioned)
-          setLinkedinEmail(data.linkedInEmail)
-        } else if (errors) {
-          setApiLoading(false)
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      } catch (err) {
+  const getProfileInfo = async () => {
+    try {
+      setApiLoading(true)
+      const {
+        data: {success, data, errors},
+      } = await profileData()
+      if (success) {
         setApiLoading(false)
-        console.log(err)
+        setImgName(data.profileImage)
+        setCurrentUser({
+          ...currentUser,
+          firstName: data.firstName,
+          profileImg: data.profileImage,
+        })
+        userInitialValues.firstName = data.firstName
+        userInitialValues.lastName = data.lastName
+        userInitialValues.email = data.email
+        userInitialValues.contact = data.contact!
+        userInitialValues.country = data.countryId!
+        userInitialValues.profileImageId = data.profileImageId!
+        setServerProvisioned(data.serverProvisioned)
+        setLinkedinEmail(data.linkedInEmail)
+        setRunUserDetailsApi(false)
+      } else if (errors) {
+        setApiLoading(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
+    } catch (err) {
+      setApiLoading(false)
+      console.log(err)
     }
-    getProfileInfo()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }
 
   useEffect(() => {
     const fetchCountry = async () => {
@@ -335,8 +333,8 @@ const ToolbarWrapper = () => {
                     countryOptions={countryOptions}
                     linkedinEmail={linkedinEmail}
                     runUserDetailsApi={runUserDetailsApi}
-                    setRunUserDetailsApi={setRunUserDetailsApi}
                     serverProvisioned={serverProvisioned}
+                    getProfileInfo={getProfileInfo}
                   />
                 </div>
               </Tab>
