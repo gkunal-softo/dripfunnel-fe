@@ -137,7 +137,7 @@ export const LinkedInModal = ({
         clearInterval(intervalId)
       }
     }
-  }, [])
+  }, [openLinkedInModal])
   useEffect(() => {
     if (openLinkedInModal) {
       intervalId = setInterval(async () => {
@@ -147,7 +147,7 @@ export const LinkedInModal = ({
         clearInterval(intervalId)
       }
     }
-  }, [])
+  }, [openLinkedInModal])
   return (
     <>
       <Modal
