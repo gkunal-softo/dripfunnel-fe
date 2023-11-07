@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {useEffect, useRef, useState} from 'react'
+import {Dispatch, SetStateAction, useEffect, useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useAuth} from '../../auth'
@@ -21,11 +21,15 @@ export function Billing({
   billingData,
   selected,
   onAccessBillingPortal,
+  runCardDetailsApi,
+  setRunCardDetailsApi,
 }: {
   key: number
   billingData: any
   selected: string
   onAccessBillingPortal: any
+  runCardDetailsApi: boolean
+  setRunCardDetailsApi: Dispatch<SetStateAction<boolean>>
 }) {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
@@ -105,6 +109,7 @@ export function Billing({
         setExpiryDateMonth(data?.card?.exp_month)
         setExpiryDateYear(data?.card?.exp_year)
         setCardBrand(data?.card?.brand)
+        setRunCardDetailsApi(false)
       }
     } catch (err: any) {
       toast.error(err.message)
@@ -114,8 +119,10 @@ export function Billing({
   }
 
   useEffect(() => {
-    getCardDetails()
-  }, [])
+    if (runCardDetailsApi) {
+      getCardDetails()
+    }
+  }, [runCardDetailsApi])
 
   return (
     <>
@@ -265,11 +272,6 @@ export function Billing({
               ) : null}
             </div>
 
-            <h6 className='font-size-13'>
-              {formatMessage({
-                id: 'You can manage your subscription, payment method, and download invoices from your billing portal.',
-              })}
-            </h6>
             <div className='d-flex mt-5 gap-3 flex-wrap'>
               <BasicButton
                 buttonText={

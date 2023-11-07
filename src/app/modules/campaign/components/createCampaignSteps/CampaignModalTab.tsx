@@ -5,18 +5,9 @@ import Tabs, {Tab} from 'react-best-tabs'
 import {FileUpload} from '../../../widgets/components/FileUpload'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import TextInput from '../../../widgets/components/Input/TextInput'
 
-export const CampaignModalTab = ({
-  linkedInURL,
-  setLinkedInURL,
-  linkedinUrlFormat,
-  setLinkedinUrlFormat,
-}: {
-  linkedInURL: string
-  setLinkedInURL: (value: string) => void
-  linkedinUrlFormat: boolean
-  setLinkedinUrlFormat: (value: boolean) => void
-}) => {
+export const CampaignModalTab = ({formik}: {formik?: any}) => {
   const {formatMessage} = useIntl()
   // useStates
   const [key, setKey] = useState(1)
@@ -45,7 +36,9 @@ export const CampaignModalTab = ({
                   <div className='mt-5'>
                     {formatMessage({id: 'Filter profiles in the '})}
                     <span className='text-add-search text-decoration-underline'>
-                      {formatMessage({id: 'Linkedin search'})}
+                      <a href='https://www.linkedin.com/search' target='_blank'>
+                        {formatMessage({id: 'Linkedin search'})}
+                      </a>
                     </span>
                     &nbsp;{formatMessage({id: 'and paste the URL below '})}
                     <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
@@ -53,23 +46,16 @@ export const CampaignModalTab = ({
                       tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
                     />
                   </div>
-                  <input
-                    type='text'
-                    className={`${
-                      linkedinUrlFormat ? 'border-danger' : ''
-                    } ps-5 mt-3 py-6 custom-url-box`}
-                    placeholder={formatMessage({id: 'https:'})}
-                    value={linkedInURL}
-                    onChange={(e) => {
-                      setLinkedInURL(e.target.value)
-                      setLinkedinUrlFormat(false)
-                    }}
+                  <TextInput
+                    fieldType={'text'}
+                    fieldName={'linkedInURL'}
+                    formik={formik}
+                    placeholder={formatMessage({id: 'Linkedin search'})}
+                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                    isStarRequired={false}
+                    isTooltipNotRequired={true}
+                    isMargin={'mb-0'}
                   />
-                  {linkedinUrlFormat && (
-                    <p className='text-danger mt-1'>
-                      {formatMessage({id: 'Please enter valid url format'})}
-                    </p>
-                  )}
                 </div>
               </div>
             </Tab>

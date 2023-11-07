@@ -55,7 +55,7 @@ export const BillingSummaryModal = ({
           <span className=' font-size-16 '>SubTotal: </span>{' '}
           <span className='font-size-16'>
             {currency === 'inr' ? '₹' : '$'}
-            {amount / 100}
+            {(amount / 100).toFixed(2)}
           </span>
         </div>
         <div className='d-flex justify-content-between'>

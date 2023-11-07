@@ -19,6 +19,7 @@ import {actionType} from '../core/_contants'
 import {AddWaitTimeModal} from './AddWaitTimeModal'
 import {useEffect, useState} from 'react'
 import React from 'react'
+import AddEndNodeDrawer from './AddEndNodeDrawer'
 
 const TreeStructure = ({
   node,
@@ -37,6 +38,11 @@ const TreeStructure = ({
   setOpenAddBtnBool,
   bothChildNull,
   showDescription,
+  isDrawerOpen,
+  setIsDrawerOpen,
+  setIsPositiveDrawer,
+  setParentStepIdDrawer,
+  isFullscreen,
 }: {
   node: workflowSteps
   workflowId: number
@@ -59,6 +65,11 @@ const TreeStructure = ({
   setOpenAddBtnBool: (value: boolean | null) => void
   bothChildNull: boolean
   showDescription?: boolean
+  isDrawerOpen: boolean
+  setIsDrawerOpen: (value: boolean) => void
+  setIsPositiveDrawer: (value: boolean | null) => void
+  setParentStepIdDrawer: (value: number | null) => void
+  isFullscreen: boolean
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -99,6 +110,11 @@ const TreeStructure = ({
       setOpenAddBtnBool(null)
     }
   }
+  const handleDrawerOpen = () => {
+    setIsDrawerOpen(!isDrawerOpen)
+    setIsPositiveDrawer(isPositive)
+    setParentStepIdDrawer(parentStepId)
+  }
   if (!node) {
     return (
       <div className='node-temp'>
@@ -109,7 +125,7 @@ const TreeStructure = ({
                 className='add-end-span-new cursor-pointer'
                 type='button'
                 ref={setReferenceElement}
-                onClick={handleButtonClick}
+                onClick={handleDrawerOpen}
               >
                 <img
                   src={toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')}
@@ -120,19 +136,6 @@ const TreeStructure = ({
                 />
                 {formatMessage({id: 'Add action'})}
               </button>
-              <div ref={setPopperElement} style={popperStyles} {...attributes.popper}>
-                <AddEndNodeDropdown
-                  workflowId={workflowId}
-                  isPositiveProp={isPositive}
-                  workflowStepId={parentStepId}
-                  createWorkflowSteps={createWorkflowSteps}
-                  dropdownOptionsList={dropdownOptionsList}
-                  openAddActionBtn={openAddActionBtn}
-                  openAddBtnBool={openAddBtnBool}
-                  setOpenAddBtnBool={setOpenAddBtnBool}
-                />
-                <div ref={setArrowElement} style={styles.arrow} />
-              </div>
             </OutsideClickHandler>
           </div>
           <button
@@ -229,9 +232,9 @@ const TreeStructure = ({
                 : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
-                  (node?.secondaryValue === 'Days'
-                    ? formatMessage({id: 'Day'})
-                    : formatMessage({id: 'Hour'}))
+                  (node?.secondaryValue === 'days'
+                    ? formatMessage({id: 'day'})
+                    : formatMessage({id: 'hour'}))
                 : node?.primaryValue + ' ' + node?.secondaryValue
               : node?.workflowAction?.name}
             {(node?.workflowAction?.type === actionType.END ||
@@ -261,6 +264,7 @@ const TreeStructure = ({
                     primaryValue={node?.primaryValue}
                     secondaryValue={node?.secondaryValue}
                     showDescription={showDescription}
+                    isFullscreen={isFullscreen}
                   />
                 </OutsideClickHandler>
               </div>
@@ -304,6 +308,11 @@ const TreeStructure = ({
                     setOpenAddBtnBool={setOpenAddBtnBool}
                     bothChildNull={!node.positiveStep && !node.negativeStep}
                     showDescription={showDescription}
+                    isDrawerOpen={isDrawerOpen}
+                    setIsDrawerOpen={setIsDrawerOpen}
+                    setIsPositiveDrawer={setIsPositiveDrawer}
+                    setParentStepIdDrawer={setParentStepIdDrawer}
+                    isFullscreen={isFullscreen}
                   />
                 </div>
                 <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
@@ -324,6 +333,11 @@ const TreeStructure = ({
                     setOpenAddBtnBool={setOpenAddBtnBool}
                     bothChildNull={!node.positiveStep && !node.negativeStep}
                     showDescription={showDescription}
+                    isDrawerOpen={isDrawerOpen}
+                    setIsDrawerOpen={setIsDrawerOpen}
+                    setIsPositiveDrawer={setIsPositiveDrawer}
+                    setParentStepIdDrawer={setParentStepIdDrawer}
+                    isFullscreen={isFullscreen}
                   />
                 </div>
               </div>
@@ -348,6 +362,11 @@ const TreeStructure = ({
                   setOpenAddBtnBool={setOpenAddBtnBool}
                   bothChildNull={!node.positiveStep && !node.negativeStep}
                   showDescription={showDescription}
+                  isDrawerOpen={isDrawerOpen}
+                  setIsDrawerOpen={setIsDrawerOpen}
+                  setIsPositiveDrawer={setIsPositiveDrawer}
+                  setParentStepIdDrawer={setParentStepIdDrawer}
+                  isFullscreen={isFullscreen}
                 />
               </div>
             </>
@@ -363,6 +382,7 @@ const TreeStructure = ({
         secondaryValue={node?.secondaryValue}
         getSingleWorkflowData={getSingleWorkflowData}
         workflowId={workflowId}
+        isFullscreen={isFullscreen}
       />
     </>
   )
@@ -402,15 +422,25 @@ const BinaryTree = ({
   showDescription?: boolean
 }) => {
   const {formatMessage} = useIntl()
-  const [zoomLevel, setZoomLevel] = useState(0.9)
+  const [zoomLevel, setZoomLevel] = useState(1)
+  const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
+  const [isPositiveDrawer, setIsPositiveDrawer] = useState<boolean | null>(false)
+  const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false)
+
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
       handle.exit()
+      setIsFullscreen(false)
     } else {
       handle.enter()
+      setIsFullscreen(true)
     }
   }
+  useEffect(() => {
+    setIsFullscreen(handle.active)
+  }, [handle.active])
   const useGesture = createUseGesture([dragAction, pinchAction, wheelAction])
   useEffect(() => {
     const handler = (e: Event) => e.preventDefault()
@@ -426,7 +456,7 @@ const BinaryTree = ({
   const [style, api] = useSpring(() => ({
     x: 0,
     y: 0,
-    scale: 0.9,
+    scale: 1,
     rotateZ: 0,
   }))
   const ref = React.useRef<HTMLDivElement>(null)
@@ -470,7 +500,7 @@ const BinaryTree = ({
         <PageHeading
           title={formatMessage({id: 'Workflow'})}
           description={formatMessage({
-            id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+            id: 'A workflow is like a carefully planned set of steps that decide how and when you connect with potential customers in a campaign.',
           })}
           breadcrumbs={workflowBreadCrumbs}
           breadcrumbTitle={workflowName}
@@ -494,8 +524,8 @@ const BinaryTree = ({
             <div
               className='blue-color py-2 cursor-pointer'
               onClick={() => {
-                setZoomLevel(0.9)
-                api.start({scale: 0.9, x: 0, y: 0})
+                setZoomLevel(1)
+                api.start({scale: 1, x: 0, y: 0})
               }}
             >
               {formatMessage({id: 'Reset position'})}
@@ -539,11 +569,25 @@ const BinaryTree = ({
                   setOpenAddBtnBool={setOpenAddBtnBool}
                   bothChildNull={!tree.positiveStep && !tree.positiveStep}
                   showDescription={showDescription}
+                  isDrawerOpen={isDrawerOpen}
+                  setIsDrawerOpen={setIsDrawerOpen}
+                  setIsPositiveDrawer={setIsPositiveDrawer}
+                  setParentStepIdDrawer={setParentStepIdDrawer}
+                  isFullscreen={isFullscreen}
                 />
               </div>
             </div>
           </animated.div>
         </div>
+        <AddEndNodeDrawer
+          isDrawerOpen={isDrawerOpen}
+          setIsDrawerOpen={setIsDrawerOpen}
+          workflowId={workflowId}
+          isPositiveProp={isPositiveDrawer}
+          workflowStepId={parentStepIdDrawer}
+          createWorkflowSteps={createWorkflowSteps}
+          dropdownOptionsList={dropdownOptionsList}
+        />
       </FullScreen>
     </div>
   )
@@ -572,7 +616,7 @@ const TreeDiagram = ({
   const [referenceElementFirst, setReferenceElementFirst] = useState<any>(null)
   const [popperElementFirst, setPopperElementFirst] = useState<any>(null)
   const [arrowElementFirst, setArrowElementFirst] = useState<any>(null)
-
+  const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
   const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
     placement: 'right',
     modifiers: [
@@ -672,6 +716,9 @@ const TreeDiagram = ({
       handle.enter()
     }
   }
+  const handleDrawerOpen = () => {
+    setIsDrawerOpen(!isDrawerOpen)
+  }
 
   return (
     <>
@@ -712,7 +759,7 @@ const TreeDiagram = ({
             <PageHeading
               title={formatMessage({id: 'Workflow'})}
               description={formatMessage({
-                id: 'A workflow is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+                id: 'A workflow is like a carefully planned set of steps that decide how and when you connect with potential customers in a campaign.',
               })}
               breadcrumbs={workflowBreadCrumbs}
               breadcrumbTitle={singleWorkflowData?.name}
@@ -751,9 +798,7 @@ const TreeDiagram = ({
                 <button
                   ref={setReferenceElementFirst}
                   className='btn add-step-button fw-bold'
-                  onClick={() => {
-                    setOpenFirstAddBtnBool(!openFirstAddBtnBool)
-                  }}
+                  onClick={handleDrawerOpen}
                 >
                   <img
                     src={toAbsoluteUrl('/media/icons/duotune/general/plusCircle.svg')}
@@ -766,25 +811,15 @@ const TreeDiagram = ({
                 </button>
               </div>
             </div>
-            <div ref={setPopperElementFirst} style={styles.popper} {...attributes.popper}>
-              <AddEndNodeDropdown
-                openFirstAddBtnBool={openFirstAddBtnBool}
-                workflowId={parseInt(workflowId)}
-                isPositiveProp={true}
-                workflowStepId={
-                  singleWorkflowData?.workflowSteps
-                    ? singleWorkflowData?.workflowSteps?.workflowStepId
-                    : null
-                }
-                createWorkflowSteps={createWorkflowSteps}
-                dropdownOptionsList={dropdownOptionsList}
-                openAddActionBtn={openAddActionBtn}
-                openAddBtnBool={openAddBtnBool}
-                setOpenAddBtnBool={setOpenAddBtnBool}
-                setOpenFirstAddBtnBool={setOpenFirstAddBtnBool}
-              />
-              <div ref={setArrowElementFirst} style={styles.arrow} />
-            </div>
+            <AddEndNodeDrawer
+              isDrawerOpen={isDrawerOpen}
+              setIsDrawerOpen={setIsDrawerOpen}
+              workflowId={parseInt(workflowId)}
+              isPositiveProp={true}
+              workflowStepId={null}
+              createWorkflowSteps={createWorkflowSteps}
+              dropdownOptionsList={dropdownOptionsList}
+            />
           </FullScreen>
         </div>
       )}

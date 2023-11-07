@@ -14,6 +14,8 @@ import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
 import NoDataPage from '../../widgets/components/NoDataPage'
+import {profileData} from '../../profile/core/_requests'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -25,7 +27,7 @@ export const AllCampaignList = () => {
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
   const {selected} = useAuth()
   const [checkedValue, setcheckedValue] = useState(false)
-
+  const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
   const getCampaignsList = async (status?: string) => {
     try {
       setGetCampaignsLoader(true)
@@ -67,8 +69,26 @@ export const AllCampaignList = () => {
       console.log(err)
     }
   }
+
+  const getProfileInfo = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await profileData()
+      if (success) {
+        setServerProvisioned(data.serverProvisioned)
+      } else if (errors) {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
   useEffect(() => {
     getCampaignsList()
+    getProfileInfo()
   }, [])
 
   const handleToggleResponseClick = (e: any) => {
@@ -91,22 +111,25 @@ export const AllCampaignList = () => {
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
-              id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+              id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Campaign'})}
           ></PageHeading>
           <div className='d-flex align-items-md-end flex-md-column'>
-            <BasicButton
-              buttonText={formatMessage({id: 'Create campaign'})}
-              onClick={() => checkButton()}
-              height='40px'
-              color='var(--orange-color)'
-              hoverColor='var(--orange-hover-color)'
-              textColor='#fff'
-              padding='12px 16px'
-            />
+            <div className='d-flex'>
+              <BasicButton
+                buttonText={formatMessage({id: 'Create campaign'})}
+                onClick={() => checkButton()}
+                height='40px'
+                color='var(--orange-color)'
+                hoverColor='var(--orange-hover-color)'
+                textColor='#fff'
+                padding='12px 16px'
+                disabled={!serverProvisioned}
+              />
+            </div>
             <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0'>
               <input
                 id='activeOnlyCheckbox'

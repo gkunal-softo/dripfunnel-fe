@@ -70,14 +70,10 @@ const UserModal = ({
       setLoading(true)
       if (!flag) {
         const payload = {
-          Users: [
-            {
-              firstName: values.firstname,
-              lastName: values.lastname,
-              email: values.email,
-              role: values.roles,
-            },
-          ],
+          firstName: values.firstname,
+          lastName: values.lastname,
+          email: values.email,
+          role: values.roles,
         }
         const {
           data: {success, errors},

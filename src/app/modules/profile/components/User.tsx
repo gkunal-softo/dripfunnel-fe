@@ -19,6 +19,7 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
 import {checkLinkedIn} from '../../campaign/core/_requests'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 
 export function User({
   key,
@@ -27,6 +28,9 @@ export function User({
   getApiLoading,
   countryOptions,
   linkedinEmail,
+  runUserDetailsApi,
+  serverProvisioned,
+  getProfileInfo,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -34,6 +38,9 @@ export function User({
   getApiLoading: boolean
   countryOptions: any
   linkedinEmail: string
+  runUserDetailsApi: boolean
+  serverProvisioned: boolean
+  getProfileInfo: () => void
 }) {
   const {formatMessage} = useIntl()
 
@@ -45,7 +52,7 @@ export function User({
   const [, setHasErrors] = useState<boolean | undefined>()
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
   const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
-  const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
+
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -149,49 +156,38 @@ export function User({
         if (success) {
           if (!data.isLinkedInCredsAvailable) {
             setOpenLinkedIn(true)
+            getProfileInfo()
           } else {
             setOpenLinkedIn(false)
+            getProfileInfo()
           }
         }
       } catch (err) {
         console.log(err)
       }
     }
-    checkButton()
-  }, [])
-  useEffect(() => {
-    const getProfileInfo = async () => {
-      try {
-        const {
-          data: {success, data, errors},
-        } = await profileData()
-        if (success) {
-          setLinkedinEmail1(data.linkedInEmail)
-        } else if (errors) {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      } catch (err) {
-        console.log(err)
-      }
+    if (runUserDetailsApi) {
+      checkButton()
     }
+  }, [runUserDetailsApi])
+
+  useEffect(() => {
     getProfileInfo()
   }, [openLinkedIn])
   return (
     <>
-      {getApiLoading ? <Spinner /> : null}
+      {getApiLoading && <Spinner />}
       <div className='g-5 g-xxl-8 p-8 settings-container'>
         <div className='col-xl-12 d-md-flex mt-0'>
           {/* file upload  */}
-          <div>
+          {/* <div>
             <div
               className={`card position-relative d-flex justify-content-center`}
               onClick={handleOpen}
             >
               <DisplayImage imgName={imgName} width='100%' fit='contain' alt='profile' />
             </div>
-          </div>
+          </div> */}
 
           <div className='ms-md-16 w-100'>
             <Formik
@@ -279,9 +275,7 @@ export function User({
                       {openLinkedIn ? (
                         <div className='d-flex mt-3 text-black'>
                           <div className='d-flex flex-row justify-content-end w-100 me-5'>
-                            <div className='me-2'>
-                              {linkedinEmail ? linkedinEmail : linkedinEmail1}
-                            </div>
+                            <div className='me-2'>{linkedinEmail}</div>
                             <BasicButton
                               height='40px'
                               border='none'
@@ -291,9 +285,15 @@ export function User({
                               onClick={() => {
                                 setOpenLinkedInModal(true)
                               }}
+                              disabled={!serverProvisioned}
                               buttonText='Connect LinkedIn Account'
                               minWidth={56}
                             />
+                            {!serverProvisioned ? (
+                              <ToolTipUI tooltipText='Your DripFunnel account is still being provisioned. Please try after 2 minutes.' />
+                            ) : (
+                              ''
+                            )}
                           </div>
                         </div>
                       ) : (
@@ -302,9 +302,7 @@ export function User({
                             {formatMessage({id: 'Your current Linkedin account'})}
                           </div>
                           <div className='d-flex align-items-center col-4'>
-                            <div className='me-2'>
-                              {linkedinEmail ? linkedinEmail : linkedinEmail1}
-                            </div>
+                            <div className='me-2'>{linkedinEmail}</div>
                             <img
                               src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
                               height='18px'

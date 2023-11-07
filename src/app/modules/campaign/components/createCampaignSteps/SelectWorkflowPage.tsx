@@ -19,11 +19,13 @@ export const SelectWorkflowPage = ({
   saveBtnWorkflow,
   prevStep,
   submitStep,
+  campaignName,
 }: {
   setSaveBtnWorkflow: Dispatch<SetStateAction<boolean>>
   saveBtnWorkflow: any
   prevStep: any
   submitStep: any
+  campaignName: string | undefined
 }) => {
   const [systemTemplates, setSystemTemplates] = useState<workflowAction[]>([])
   const [userTemplates, setUserTemplates] = useState<workflowAction[]>([])
@@ -32,7 +34,6 @@ export const SelectWorkflowPage = ({
   const {campaignId} = useParams()
   const [key, setKey] = useState(1)
   const [selectedCardId, setSelectedCardId] = useState<string>('')
-  const [campaignName, setCampaignName] = useState<string>('')
   const [loader, setLoader] = useState<boolean>()
 
   const selectWorkFlow = (id: string) => {
@@ -120,7 +121,9 @@ export const SelectWorkflowPage = ({
           })}
           tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
           breadcrumbs={profileBreadCrumbs}
-          breadcrumbTitle={formatMessage({id: 'Campaign'}) + ' - Test campaign - Select a template'}
+          breadcrumbTitle={
+            formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a template`
+          }
         ></PageHeading>
         <div className='row g-6 g-xl-9'>
           <Tabs

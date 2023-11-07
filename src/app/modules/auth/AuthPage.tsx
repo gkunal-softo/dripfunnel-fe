@@ -5,6 +5,7 @@ import {Login} from './views/Login'
 import {AuthLayout} from './AuthLayout'
 import {ResetPassword} from './views/ResetPassword'
 import {ErrorsPage} from '../errors/ErrorsPage'
+import {EmailVerification} from './views/EmailVerification'
 
 const AuthPage = () => (
   <Routes>
@@ -13,6 +14,7 @@ const AuthPage = () => (
       <Route path='registration' element={<Registration />} />
       <Route path='forgot-password' element={<ForgotPassword />} />
       <Route path='reset-password/:token' element={<ResetPassword />} />
+      <Route path='email-verification' element={<EmailVerification />} />
     </Route>
     <Route path='*' element={<ErrorsPage />} />
   </Routes>
