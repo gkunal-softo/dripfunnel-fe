@@ -74,12 +74,16 @@ export const getLinkedinMessage = () => {
   })
 }
 
-export const postLinkedinMessage = () => {
-  return axios.post(POST_LINKEDIN_MESSAGE, '', {
-    validateStatus() {
-      return true
-    },
-  })
+export const postLinkedinMessage = (message: string) => {
+  return axios.post(
+    POST_LINKEDIN_MESSAGE,
+    {message: message},
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
 //card details
 export const cardDetails = () => {
