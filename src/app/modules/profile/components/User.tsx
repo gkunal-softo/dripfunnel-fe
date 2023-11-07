@@ -170,28 +170,31 @@ export function User({
     }
   }, [runUserDetailsApi])
 
-  useEffect(() => {
-    const getProfileInfo = async () => {
-      try {
-        const {
-          data: {success, data, errors},
-        } = await profileData()
-        if (success) {
-          setLinkedinEmail1(data.linkedInEmail)
-          setRunUserDetailsApi(false)
-        } else if (errors) {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      } catch (err) {
-        console.log(err)
+  const getProfileInfo = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await profileData()
+      if (success) {
+        setLinkedinEmail1(data.linkedInEmail)
+        setRunUserDetailsApi(false)
+      } else if (errors) {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
       }
+    } catch (err) {
+      console.log(err)
     }
+  }
+  useEffect(() => {
     if (runUserDetailsApi) {
       getProfileInfo()
     }
-  }, [openLinkedIn || runUserDetailsApi])
+  }, [runUserDetailsApi])
+  useEffect(() => {
+    getProfileInfo()
+  }, [openLinkedIn])
   return (
     <>
       {getApiLoading ? <Spinner /> : null}

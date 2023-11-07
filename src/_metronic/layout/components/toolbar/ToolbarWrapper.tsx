@@ -72,7 +72,7 @@ const ToolbarWrapper = () => {
   const [searchParams] = useSearchParams()
   const tabKey = useMemo(() => searchParams.get('tabKey'), [])
   const [runTimezoneApi, setRunTimezoneApi] = useState<boolean>(false)
-  const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(false)
+  const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(true)
   const [runCardDetailsApi, setRunCardDetailsApi] = useState<boolean>(false)
   const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
   // api calling starts
