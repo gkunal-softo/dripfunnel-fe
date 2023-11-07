@@ -10,6 +10,8 @@ const GET_LINKEDIN_MESSAGE = `${API_URL}/user/get/linkedin-message`
 const POST_LINKEDIN_MESSAGE = `${API_URL}/user/post/linkedin-message`
 const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
+const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
+
 //getLocation
 
 //get all plans
@@ -88,6 +90,14 @@ export const postLinkedinMessage = (message: string) => {
 //card details
 export const cardDetails = () => {
   return axios.get(`${GET_CARD_DETAILS}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const provisionResources = () => {
+  return axios.post(`${PROVISION_RESOURCES}`, {
     validateStatus() {
       return true
     },
