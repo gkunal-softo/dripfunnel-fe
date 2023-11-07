@@ -1,8 +1,13 @@
-import React from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {CampaignListTableBody} from './CampaignListTableBody'
 import '../styles/_campaign.scss'
 import {campaignObject} from '../core/_models'
+import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
+import {useAuth} from '../../auth'
+import {AddCardModal} from '../../onboarding/views/AddCardModal'
+import {cardDetails} from '../../onboarding/core/_requests'
+import {toast} from 'react-toastify'
 
 export const CampaignListTableHead = ({
   campaignsData,
@@ -13,6 +18,18 @@ export const CampaignListTableHead = ({
   getCampaignsList: (value?: string) => void
   checkedValue: boolean
 }) => {
+  const {billingData} = useAuth()
+
+  const getCardDetails = async () => {
+    try {
+      const {
+        data: {data, success},
+      } = await cardDetails()
+    } catch (err: any) {
+      toast.error(err.message)
+    }
+  }
+
   return (
     <>
       <div className='table-responsive'>
@@ -40,6 +57,22 @@ export const CampaignListTableHead = ({
           ))}
         </table>
       </div>
+      <BillingSummaryModal
+        currentPeriodStart={billingData?.current_period_start}
+        currentPeriodEnd={billingData?.current_period_end}
+        amount={billingData?.plan?.amount}
+        currency={billingData?.currency}
+        taxRate={
+          billingData?.default_tax_rates.length > 0
+            ? billingData?.default_tax_rates[0].effective_percentage
+            : 18
+        }
+      />
+      <AddCardModal
+        getCardDetails={getCardDetails}
+        billingStatus={billingData?.status}
+        currencyId={billingData?.currency}
+      />
     </>
   )
 }
