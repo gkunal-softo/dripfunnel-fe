@@ -11,6 +11,7 @@ import {CampaignDropdown} from './CampaignDropdown'
 import {DateTime} from 'luxon'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {useAuth} from '../../auth'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
 
 export const CampaignListTableBody = ({
@@ -52,6 +53,7 @@ export const CampaignListTableBody = ({
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
   const [showTooltip, setShowTooltip] = useState(false)
+  const {setShowBillingModal} = useAuth()
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -68,14 +70,16 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        errors.forEach((error: string) => {
+        setShowBillingModal(true)
+        setUpdateToggle(false)
+        errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
-        setUpdateToggle(false)
       }
     } catch (err) {
-      console.log(err)
+      setShowBillingModal(true)
       setUpdateToggle(false)
+      console.log(err)
     }
   }
 
@@ -88,21 +92,26 @@ export const CampaignListTableBody = ({
       if (success) {
         toast.success(formatMessage({id: 'Campaign updated successfully'}))
         setUpdateToggle(false)
+
         if (checkedValue) {
           getCampaignsList('ACTIVE')
         } else {
           getCampaignsList()
         }
       } else {
-        errors.forEach((error: string) => {
+        setShowBillingModal(true)
+        setUpdateToggle(false)
+        errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
-        setUpdateToggle(false)
       }
     } catch (err) {
+      setShowBillingModal(true)
+      setUpdateToggle(false)
       console.log(err)
     }
   }
+
   const toggle = () => {
     if (updateToggle) {
       return null
