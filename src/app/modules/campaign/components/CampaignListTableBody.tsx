@@ -11,8 +11,6 @@ import {CampaignDropdown} from './CampaignDropdown'
 import {DateTime} from 'luxon'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
-import {OnboardingPage} from '../../onboarding/views/OnboardingPage'
-import {connectedAccounts} from '../../accounts/components/settings/SettingsModel'
 import {useAuth} from '../../auth'
 
 export const CampaignListTableBody = ({
