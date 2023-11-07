@@ -450,7 +450,10 @@ export const BillingModal = ({
               padding='12px 24px'
               minWidth={137}
               onClick={() => {
-                if (location.pathname.includes('/settings')) {
+                if (
+                  location.pathname.includes('/settings') ||
+                  location.pathname.includes('/campaigns')
+                ) {
                   setPropeties()
                   setShowBillingModal(false)
                   setShowBillingSummary(true)

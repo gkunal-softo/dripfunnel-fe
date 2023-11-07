@@ -15,44 +15,49 @@ import LeadsRoutes from '../modules/leads/LeadsRoutes'
 import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 import TemplateRoutes from '../modules/template/TemplateRoutes'
 import {LoadingPage} from '../modules/onboarding/components/LoadingPage'
+
 const PrivateRoutes = () => {
   const {currentUser} = useAuth()
 
-  return currentUser ? (
-    <Routes>
-      {/* Redirect to Dashboard after success login/registartion */}
-      {currentUser?.plan ? (
-        <Route element={<MasterLayout />}>
-          <Route index element={<Navigate to='/campaigns' />} />
-          <Route path='campaigns/*' element={<CampaignRoutes />} />
-          <Route path='workflow/*' element={<TemplateRoutes />} />
-          <Route
-            path='settings'
-            element={
-              <SuspensedView>
-                <ToolbarWrapper />
-              </SuspensedView>
-            }
-          />
-          <Route path='activity-control' element={<Activity />} />
-          <Route path='activity-log' element={<ActivityLog />} />
-          <Route path='activity' element={<Activity />} />
-          <Route path='leads/*' element={<LeadsRoutes />} />
-          <Route path='*' element={<ErrorsPage />} />
-        </Route>
-      ) : (
-        <>
-          <Route index element={<Navigate to='/onboarding/' />} />
-          <Route path='/onboarding' element={<OnboardingPage />} />
-          <Route element={<MasterLayout />}>
-            <Route path='/campaigns' element={<LoadingPage />} />
-          </Route>
+  return (
+    <>
+      {currentUser ? (
+        <Routes>
+          {/* Redirect to Dashboard after success login/registartion */}
+          {currentUser?.plan ? (
+            <Route element={<MasterLayout />}>
+              <Route index element={<Navigate to='/campaigns' />} />
+              <Route path='campaigns/*' element={<CampaignRoutes />} />
+              <Route path='workflow/*' element={<TemplateRoutes />} />
+              <Route
+                path='settings'
+                element={
+                  <SuspensedView>
+                    <ToolbarWrapper />
+                  </SuspensedView>
+                }
+              />
+              <Route path='activity-control' element={<Activity />} />
+              <Route path='activity-log' element={<ActivityLog />} />
+              <Route path='activity' element={<Activity />} />
+              <Route path='leads/*' element={<LeadsRoutes />} />
+              <Route path='*' element={<ErrorsPage />} />
+            </Route>
+          ) : (
+            <>
+              <Route index element={<Navigate to='/onboarding/' />} />
+              <Route path='/onboarding' element={<OnboardingPage />} />
+              <Route element={<MasterLayout />}>
+                <Route path='/campaigns' element={<LoadingPage />} />
+              </Route>
 
-          <Route path='*' element={<ErrorsPage />} />
-        </>
-      )}
-    </Routes>
-  ) : null
+              <Route path='*' element={<ErrorsPage />} />
+            </>
+          )}
+        </Routes>
+      ) : null}
+    </>
+  )
 }
 
 const SuspensedView: FC<WithChildren> = ({children}) => {
