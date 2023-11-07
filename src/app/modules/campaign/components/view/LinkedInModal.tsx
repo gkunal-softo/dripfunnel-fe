@@ -120,10 +120,12 @@ export const LinkedInModal = ({
           data.linkedInError != 'Invalid, Username or password'
         ) {
           toast.error(data.linkedInError)
+          await postLinkedinMessage(data.linkedInError)
         }
         if (data.linkedInError == 'Success') {
           setOpenLinkedIn(false)
           setOpenLinkedInModal(false)
+          await postLinkedinMessage(data.linkedInError)
         }
         if (data.linkedInError == 'Invalid, Username or password') {
           setOpenLinkedInModal(false)
@@ -131,8 +133,8 @@ export const LinkedInModal = ({
           setEmail('')
           setPassword('')
           toast.error(data.linkedInError)
+          await postLinkedinMessage(data.linkedInError)
         }
-        await postLinkedinMessage(data.linkedInError)
       }
     } catch (err) {
       console.log(err)
