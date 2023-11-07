@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
-import {connectLinkedin, getPlans} from '../../onboarding/core/_requests'
+import {getPlans, provisionResources} from '../../onboarding/core/_requests'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {updateBillingAccess} from '../../profile/core/_requests'
@@ -41,7 +41,6 @@ export const OnboardingPage = () => {
         data: {success, errors},
       } = await updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD')
       if (success) {
-        setLoading(false)
         const result: any = await getBillingDetailsAPI!()
         if (result) {
           const tokenObj = {
@@ -93,7 +92,10 @@ export const OnboardingPage = () => {
   const continueConnect = async () => {
     try {
       setLoading(true)
-      await onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id)
+      await Promise.all([
+        onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id),
+        provisionResources(),
+      ])
     } catch (err) {
       console.log(err)
     }
