@@ -136,8 +136,10 @@ const ToolbarWrapper = () => {
       })
       setcountryOptions([...countriesData])
     }
-    fetchCountry()
-  }, [])
+    if (runUserDetailsApi) {
+      fetchCountry()
+    }
+  }, [runUserDetailsApi])
   // api calling ends
 
   useEffect(() => {
