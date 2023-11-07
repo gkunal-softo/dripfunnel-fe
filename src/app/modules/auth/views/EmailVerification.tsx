@@ -60,7 +60,7 @@ export function EmailVerification() {
                 </div>{' '}
                 <div className='mb-7 fw-bold font-size-14 text-b lack'>
                   {formatMessage({
-                    id: 'To complete your account setup,please click the verification link sent to your email. Check your inbox(including spam folder) for the email.',
+                    id: 'To complete your account setup, please click the verification link sent to your email. Check your inbox(including spam folder) for the email.',
                   })}
                 </div>
                 <TextInput
