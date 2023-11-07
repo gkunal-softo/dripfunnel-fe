@@ -3,7 +3,7 @@ const API_URL = process.env.REACT_APP_BASE_API_URL
 const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
 
 export const GET_FILE_URL = `${API_URL}/file`
-const GET_PLAN_URL = `${API_URL}/stripe/plans`
+const GET_PLAN_URL = `${API_URL}/plans`
 const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
 //getLocation

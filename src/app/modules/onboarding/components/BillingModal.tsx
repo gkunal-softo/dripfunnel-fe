@@ -63,7 +63,6 @@ export const BillingModal = ({
     showBillingModal,
     setShowBillingSummary,
   } = useAuth()
-  console.log(billingData, priceId, 'billingdata')
 
   useEffect(() => {
     if (billingData?.plan?.id && showBillingModal) {

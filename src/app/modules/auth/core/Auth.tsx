@@ -58,6 +58,14 @@ type AuthContextProps = {
   setShowBillingSummary: Dispatch<SetStateAction<boolean>>
   cardDigits: string
   setCardDigits: Dispatch<SetStateAction<string>>
+  cardBillingDetails: any
+  setCardBillingDetails: Dispatch<SetStateAction<Object>>
+  expiryDateMonth: string
+  setExpiryDateMonth: Dispatch<SetStateAction<string>>
+  expiryDateYear: string
+  setExpiryDateYear: Dispatch<SetStateAction<string>>
+  cardBrand: string
+  setCardBrand: Dispatch<SetStateAction<string>>
 }
 
 const initAuthContextPropsState = {
@@ -105,6 +113,14 @@ const initAuthContextPropsState = {
   setShowBillingSummary: () => false,
   cardDigits: '',
   setCardDigits: () => {},
+  cardBillingDetails: undefined,
+  setCardBillingDetails: () => {},
+  expiryDateMonth: '',
+  setExpiryDateMonth: () => {},
+  expiryDateYear: '',
+  setExpiryDateYear: () => {},
+  cardBrand: '',
+  setCardBrand: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -135,6 +151,10 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [priceId, setPriceId] = useState<string>('')
   const [showBillingSummary, setShowBillingSummary] = useState(false)
   const [cardDigits, setCardDigits] = useState<string>('')
+  const [expiryDateMonth, setExpiryDateMonth] = useState<string>('')
+  const [expiryDateYear, setExpiryDateYear] = useState<string>('')
+  const [cardBillingDetails, setCardBillingDetails] = useState<any>()
+  const [cardBrand, setCardBrand] = useState<string>('')
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -204,6 +224,14 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setShowBillingSummary,
         cardDigits,
         setCardDigits,
+        cardBillingDetails,
+        setCardBillingDetails,
+        expiryDateMonth,
+        setExpiryDateMonth,
+        expiryDateYear,
+        setExpiryDateYear,
+        cardBrand,
+        setCardBrand,
       }}
     >
       {children}

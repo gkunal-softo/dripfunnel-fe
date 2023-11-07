@@ -47,7 +47,9 @@ export const BillingSummaryModal = ({
         </div>
         <div className='d-flex justify-content-between mb-5'>
           <span className='font-size-16'> Billing Cycle </span>{' '}
-          <span className='font-size-16'>{active + 'ly'}</span>
+          <span className='font-size-16'>
+            {(active + 'ly').charAt(0).toUpperCase() + (active + 'ly').slice(1)}
+          </span>
         </div>
         <div className='d-flex justify-content-between mb-5'>
           <span className=' font-size-16 '>SubTotal: </span>{' '}

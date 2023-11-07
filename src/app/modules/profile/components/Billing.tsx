@@ -14,6 +14,7 @@ import {cardDetails} from '../../onboarding/core/_requests'
 import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 import {PlanCycle} from '../../onboarding/core/_constants'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 
 export function Billing({
   key,
@@ -28,11 +29,22 @@ export function Billing({
 }) {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
-  const [expiryDateMonth, setExpiryDateMonth] = useState<string>('')
-  const [expiryDateYear, setExpiryDateYear] = useState<string>('')
   const {setShowBillingModal, paymentModal, setPaymentModal, priceId} = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
-  const {setBillingData, setShowBillingSummary, cardDigits, setCardDigits} = useAuth()
+  const {
+    setBillingData,
+    setShowBillingSummary,
+    cardDigits,
+    setCardDigits,
+    cardBillingDetails,
+    setCardBillingDetails,
+    expiryDateYear,
+    setExpiryDateYear,
+    expiryDateMonth,
+    setExpiryDateMonth,
+    cardBrand,
+    setCardBrand,
+  } = useAuth()
   const [modal, setModal] = useState(false)
 
   async function onCancelSubscription() {
@@ -89,8 +101,10 @@ export function Billing({
       } = await cardDetails()
       if (success) {
         setCardDigits(data?.card?.last4)
+        setCardBillingDetails(data?.billing_details)
         setExpiryDateMonth(data?.card?.exp_month)
         setExpiryDateYear(data?.card?.exp_year)
+        setCardBrand(data?.card?.brand)
       }
     } catch (err: any) {
       toast.error(err.message)
@@ -102,7 +116,6 @@ export function Billing({
   useEffect(() => {
     getCardDetails()
   }, [])
-  console.log(billingData?.status, 'status')
 
   return (
     <>
@@ -111,7 +124,7 @@ export function Billing({
           <div className='card-body'>
             <h4 className='card-label fs-5'>{formatMessage({id: 'Billing'})}</h4>
             <div className='d-flex flex-row justify-content-between'>
-              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px'>
+              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5'>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                     {formatMessage({id: 'Current Plan'})}
@@ -191,44 +204,68 @@ export function Billing({
                 </div>
               </div>
               {billingData?.status !== 'canceled' && cardDigits ? (
-                <div className='col-md-5 d-flex flex-column align-items-center justify-content-center'>
-                  <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-100 mb-5'>
-                    <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
-                      <p className='col-6 mb-0 text-gray-700 font-size-13'>
-                        {formatMessage({id: 'Card Number'})}
-                      </p>
-                      <p className='col-6 mb-0 font-size-13'>
-                        <span className='me-3'>****</span>
-                        <span className='me-3'>****</span>
-                        <span className='me-3'>****</span>
-                        <span className='me-3'>{cardDigits}</span>
-                      </p>
+                <>
+                  <div className='col-md-5 d-flex flex-column'>
+                    <h4 className='card-label fs-5'>{formatMessage({id: 'Payment Method'})}</h4>
+                    <div>
+                      <span className='payment-method me-5'>Card details</span>All transactions are
+                      secure and encrypted by <span className='link-primary'>Stripe</span>
+                      <img src='' />
                     </div>
-                    <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border h-25px'>
-                      <p className='col-6 mb-0 text-gray-700 font-size-13'>
-                        {formatMessage({id: 'Expiry Date'})}
-                      </p>
-                      <p className='col-6 mb-0 font-size-13'>
-                        {`${expiryDateMonth} / ${expiryDateYear}`}
-                      </p>
+                    <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-25 mt-4'>
+                      <div className='d-flex flex-row justify-content-between'>
+                        <div className='d-flex flex-row'>
+                          <div className='fw-bold card-brand link-primary me-3 text-capitalize'>
+                            {cardBrand}
+                          </div>
+                          **** **** **** {cardDigits}
+                        </div>
+                        <div className='card-digits'>
+                          <span className='me-2'>Expiry</span>
+                          {expiryDateMonth + '/' + expiryDateYear}
+                        </div>
+                        <div className='fw-bold font-size-14 text-black'>
+                          <Link
+                            to=''
+                            onClick={() => setShowBillingSummary(true)}
+                            className='link-primary'
+                          >
+                            {formatMessage({id: 'Change Card'})}
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                    <h4 className='card-label fs-5 mt-5'>
+                      {formatMessage({id: 'Billing Details'})}
+                    </h4>
+                    <div className='row bg-gray-100 mx-0  padding-16px h-100 mt-2'>
+                      <div className='d-flex flex-row justify-content-between'>
+                        <div className='fw-bold mb-2 font-size-14'>{cardBillingDetails?.name}</div>
+                        <div className='fw-bold font-size-14 text-black'>
+                          <Link
+                            to=''
+                            onClick={() => setShowBillingSummary(true)}
+                            className='link-primary'
+                          >
+                            {formatMessage({id: 'Change Address'})}
+                          </Link>
+                        </div>
+                      </div>
+
+                      <div>{cardBillingDetails?.address?.line1}</div>
+                      <div>{cardBillingDetails?.address?.city}</div>
+                      <div>
+                        {cardBillingDetails?.address?.state}{' '}
+                        {cardBillingDetails?.address?.postal_code}
+                      </div>
+                      <div>{cardBillingDetails?.address?.country}</div>
                     </div>
                   </div>
-                  <div className='mt-5'>
-                    <BasicButton
-                      buttonText={formatMessage({id: 'Change Payment Method'})}
-                      height='44px'
-                      color='#4776E6'
-                      textColor='white'
-                      padding='12px 24px'
-                      onClick={() => setPaymentModal(true)}
-                      btnColor='btn_bg_color'
-                    />
-                  </div>
-                </div>
+                </>
               ) : null}
             </div>
 
-            <h6 className='my-4 font-size-13'>
+            <h6 className='font-size-13'>
               {formatMessage({
                 id: 'You can manage your subscription, payment method, and download invoices from your billing portal.',
               })}
