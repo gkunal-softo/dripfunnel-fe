@@ -75,6 +75,7 @@ const ToolbarWrapper = () => {
   const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(true)
   const [runCardDetailsApi, setRunCardDetailsApi] = useState<boolean>(false)
   const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
+  const [transactionDetails, setTransactionDetails] = useState<boolean>(false)
   // api calling starts
   //Billing API Call
 
@@ -272,8 +273,10 @@ const ToolbarWrapper = () => {
   }
 
   useEffect(() => {
-    getTransactions()
-  }, [])
+    if (transactionDetails) {
+      getTransactions()
+    }
+  }, [transactionDetails])
 
   const isPageTitleVisible = showPageTitle(
     config.app?.toolbar?.layout,
@@ -318,6 +321,8 @@ const ToolbarWrapper = () => {
                   setRunUserDetailsApi(true)
                 } else if (tab === 2) {
                   setRunCardDetailsApi(true)
+                } else if (tab === 3) {
+                  setTransactionDetails(true)
                 } else if (tab === 4 && selected === 'Starter') {
                   setShowBillingModal(true)
                 } else if (tab === 5) {
