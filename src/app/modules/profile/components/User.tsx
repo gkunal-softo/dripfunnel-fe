@@ -52,7 +52,6 @@ export function User({
   const [, setHasErrors] = useState<boolean | undefined>()
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
   const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
-  // const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
 
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
@@ -174,7 +173,7 @@ export function User({
 
   return (
     <>
-      {getApiLoading ? <Spinner /> : null}
+      {getApiLoading && <Spinner />}
       <div className='g-5 g-xxl-8 p-8 settings-container'>
         <div className='col-xl-12 d-md-flex mt-0'>
           {/* file upload  */}
