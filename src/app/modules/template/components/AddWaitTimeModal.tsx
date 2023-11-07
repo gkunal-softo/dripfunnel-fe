@@ -67,8 +67,8 @@ export const AddWaitTimeModal = ({
   }
 
   const unitOptions = [
-    {id: '1', name: 'Days'},
-    {id: '2', name: 'Hours'},
+    {id: '1', name: 'days'},
+    {id: '2', name: 'hours'},
   ]
 
   return (
