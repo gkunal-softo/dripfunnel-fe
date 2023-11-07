@@ -30,7 +30,6 @@ export const CampaignListTableBody = ({
   leadlistCount,
   totalLeadsCount,
   checkedValue,
-  setIsPlanCancelled,
 }: {
   key: number
   name: string
@@ -46,7 +45,6 @@ export const CampaignListTableBody = ({
   leadlistCount: number | undefined
   totalLeadsCount: number | undefined
   checkedValue: boolean
-  setIsPlanCancelled: any
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -74,18 +72,13 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        // setIsPlanCancelled(true)
         setShowBillingModal(true)
-
-        console.log('22')
+        setUpdateToggle(false)
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
-        setUpdateToggle(false)
       }
     } catch (err) {
-      console.log('33')
-      // setIsPlanCancelled(true)
       setShowBillingModal(true)
       setUpdateToggle(false)
       console.log(err)
@@ -111,21 +104,15 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        console.log('2')
         setShowBillingModal(true)
-
-        // setIsPlanCancelled(true)
+        setUpdateToggle(false)
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
-        setUpdateToggle(false)
       }
     } catch (err) {
-      console.log('3')
-      // setIsPlanCancelled(true)
       setShowBillingModal(true)
       setUpdateToggle(false)
-
       console.log(err)
     }
   }
@@ -141,7 +128,6 @@ export const CampaignListTableBody = ({
       }
     }
   }
-  console.log(updateToggle, ' update toggle')
 
   return (
     <>
