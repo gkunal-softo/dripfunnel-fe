@@ -36,7 +36,9 @@ export const CampaignModalTab = ({formik}: {formik?: any}) => {
                   <div className='mt-5'>
                     {formatMessage({id: 'Filter profiles in the '})}
                     <span className='text-add-search text-decoration-underline'>
-                      {formatMessage({id: 'Linkedin search'})}
+                      <a href='https://www.linkedin.com/search' target='_blank'>
+                        {formatMessage({id: 'Linkedin search'})}
+                      </a>
                     </span>
                     &nbsp;{formatMessage({id: 'and paste the URL below '})}
                     <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
