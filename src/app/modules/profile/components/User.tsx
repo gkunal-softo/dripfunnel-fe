@@ -322,7 +322,6 @@ export function User({
                           </div>
                           <div className='d-flex align-items-center col-4'>
                             <div className='me-2'>
-                              {serverProvisioned}
                               {linkedinEmail ? linkedinEmail : linkedinEmail1}
                             </div>
                             <img
