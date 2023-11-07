@@ -181,7 +181,7 @@ export const CampaignListTableBody = ({
                   {' '}
                   <ToolTipUI
                     tooltipText={formatMessage({
-                      id: 'n',
+                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.ALL_LEADS',
                     })}
                   />
                 </span>
