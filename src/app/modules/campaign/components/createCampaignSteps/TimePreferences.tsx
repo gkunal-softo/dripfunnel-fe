@@ -220,7 +220,7 @@ export const TimePreferences = ({
               return (
                 <>
                   <Form>
-                    <div className={`${!isCampaignDetails ? 'mt-md-8' : ''} w-100`}>
+                    <div className={`${!isCampaignDetails ? 'mt-md-10' : ''} w-100`}>
                       <div className=' w-100'>
                         <div>
                           <div className='col-md-8'>
@@ -238,7 +238,7 @@ export const TimePreferences = ({
                             </div>
                           </div>
                         </div>
-                        <div className='mb-6 '>
+                        <div>
                           <div className='col-md-8'>
                             <div className='row'>
                               <SelectInput
