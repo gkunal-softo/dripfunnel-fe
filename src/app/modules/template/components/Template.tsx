@@ -131,7 +131,7 @@ export function Template() {
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
-                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
+                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflowImg.svg')}
                       lastEditedDate={cardData?.updatedAt}
                       creationDate={cardData?.createdAt}
                       workflowId={cardData?.workflowId}
@@ -157,7 +157,7 @@ export function Template() {
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}
-                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
+                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflowImg.svg')}
                         lastEditedDate={cardData?.updatedAt}
                         creationDate={cardData?.createdAt}
                         workflowId={cardData?.workflowId}
