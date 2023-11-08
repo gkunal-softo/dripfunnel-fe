@@ -322,6 +322,7 @@ export function User({
                             buttonText='Disconnect'
                             minWidth={56}
                             customClass='me-4'
+                            onClick={() => setOpenDisconnectModal(true)}
                           />
                         </div>
                       )}
@@ -371,6 +372,7 @@ export function User({
         <DisconnectModal
           openDisconnectModal={openDisconnectModal}
           setOpenDisconnectModal={setOpenDisconnectModal}
+          setOpenLinkedIn={setOpenLinkedIn}
         ></DisconnectModal>
       </div>
     </>
