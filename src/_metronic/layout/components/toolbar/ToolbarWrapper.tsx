@@ -372,7 +372,7 @@ const ToolbarWrapper = () => {
                     : 'd-none'
                 }`}
               >
-                <div className='mt-4'>
+                <div className='mt-8'>
                   <Billing
                     key={key}
                     billingData={billingData}
@@ -392,7 +392,7 @@ const ToolbarWrapper = () => {
                     : 'd-none'
                 }`}
               >
-                <div className='mt-4'>
+                <div className='mt-8'>
                   <Transaction key={key} transactionData={transactionData} />
                 </div>
               </Tab>
@@ -419,7 +419,7 @@ const ToolbarWrapper = () => {
                 className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
               >
                 {billingData?.productName !== 'Starter' && (
-                  <div className='mt-4'>
+                  <div className='mt-8'>
                     <Team
                       key={key}
                       userList={userList}
@@ -432,7 +432,7 @@ const ToolbarWrapper = () => {
               </Tab>
 
               <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
-                <div className='mt-4'>
+                <div className='mt-8'>
                   <Locale
                     key={key}
                     getLocaleApiLoading={getLocaleApiLoading}
@@ -443,7 +443,7 @@ const ToolbarWrapper = () => {
               </Tab>
 
               <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
-                <div className='mt-4'>
+                <div className='mt-8'>
                   <Referral
                     key={key}
                     paypalId={paypalId}

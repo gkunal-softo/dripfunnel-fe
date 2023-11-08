@@ -44,6 +44,7 @@ export const BillingModal = ({
     setSelectedCurrency(event.target.value)
     setCurrencyCode(event.target.value)
   }
+
   const {formatMessage} = useIntl()
   const location = useLocation()
   const {
@@ -189,9 +190,8 @@ export const BillingModal = ({
 
   function handlePlanChange(selectedFeaturelist: any) {
     const selectedCard1 = selectedFeaturelist?.filter(
-      (features: any) => features?.id === selectedCard
+      (features: any) => features?.title === selected
     )
-
     if (selectedCard1) {
       setClickedId(selectedCard1[0]?.price_id)
       setPriceId(selectedCard1[0]?.price_id)
@@ -491,6 +491,7 @@ export const BillingModal = ({
             ? billingData?.default_tax_rates[0]?.effective_percentage
             : 18
         }
+        active={active}
       />
     </>
   )
