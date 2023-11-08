@@ -174,8 +174,10 @@ export function Template() {
                 </div>
               </>
             ) : (
-              <div className='py-14 bg-white'>
-                <NoDataPage />
+              <div className='py-14 bg-white mt-4 no-data-radius'>
+                <NoDataPage
+                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                />
               </div>
             )}
           </div>

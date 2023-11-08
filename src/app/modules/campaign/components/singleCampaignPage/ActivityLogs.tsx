@@ -83,7 +83,9 @@ export const ActivityLogs = () => {
           <div className='card row'>
             <div className='card-body p-0 m-0'>
               {!allActivities.length ? (
-                <NoDataPage />
+                <NoDataPage
+                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                />
               ) : (
                 <div className='activity-log-container' ref={containerRef}>
                   {allActivities.map((activity: Activity, index: number) => (
