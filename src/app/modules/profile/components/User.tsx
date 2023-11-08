@@ -20,6 +20,7 @@ import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
 import {checkLinkedIn} from '../../campaign/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {DisconnectModal} from '../../campaign/components/view/DisconnectModal'
 
 export function User({
   key,
@@ -52,6 +53,7 @@ export function User({
   const [, setHasErrors] = useState<boolean | undefined>()
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
   const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
+  const [openDisconnectModal, setOpenDisconnectModal] = useState<boolean>(false)
 
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
@@ -365,6 +367,11 @@ export function User({
           setOpenLinkedIn={setOpenLinkedIn}
           setOpenLinkedInModal={setOpenLinkedInModal}
         ></LinkedInModal>
+
+        <DisconnectModal
+          openDisconnectModal={openDisconnectModal}
+          setOpenDisconnectModal={setOpenDisconnectModal}
+        ></DisconnectModal>
       </div>
     </>
   )
