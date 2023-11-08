@@ -5,7 +5,7 @@
 
 .form-select {
   color: var(--kt-form-select-color);
-  background-color: var(--kt-form-select-bg);
+  background-color: #f4f6f9;
   background-image: var(--kt-form-select-indicator);
   border: $form-select-border-width solid var(--kt-form-select-border-color);
   @include box-shadow(var(--kt-form-select-box-shadow));

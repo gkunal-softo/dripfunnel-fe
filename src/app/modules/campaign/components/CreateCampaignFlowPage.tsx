@@ -43,9 +43,6 @@ export const CreateCampaignFlowPage = () => {
 
     stepper.current.goNext()
     setsteps(stepper.current?.currentStepIndex)
-    if (saveBtnWorkflow) {
-      setSaveBtnWorkflow(false)
-    }
   }
 
   useEffect(() => {
