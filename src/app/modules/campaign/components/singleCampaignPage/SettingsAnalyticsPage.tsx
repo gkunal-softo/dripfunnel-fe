@@ -47,7 +47,7 @@ export const SettingsAnalyticsPage = ({
   return (
     <>
       <div className='p-8'>
-        <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Settings'})}</div>
+        <div className='font-size-20 fw-bold pb-7'>{formatMessage({id: 'Settings'})}</div>
         <CampaignSettings
           campaignName={campaignName}
           totalLeadsCount={totalLeadsCount}
