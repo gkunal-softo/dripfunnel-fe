@@ -827,5 +827,8 @@
   "Billing Cycle": "Billing Cycle",
   "SubTotal:": "SubTotal:",
   "Tax:": "Tax:",
-  "Total:": "Total:"
+  "Total:": "Total:",
+  "CAUTION! Disconnecting your LinkedIn account is a destructive action. It will halt all your running campaigns, and you will need to re-connect your LinkedIn account to resume. Are you sure you wish to proceed?": "CAUTION! Disconnecting your LinkedIn account is a destructive action. It will halt all your running campaigns, and you will need to re-connect your LinkedIn account to resume. Are you sure you wish to proceed?",
+  "Your LinkedIn account is disconnected.": "Your LinkedIn account is disconnected.",
+  "Disconnect": "Disconnect"
 }
