@@ -28,6 +28,10 @@
     object-fit: contain;
     border-radius: 0.35rem 0.35rem 0 0;
   }
+
+  .image-border {
+    border-bottom: 1px solid #f2f2f2;
+  }
 }
 
 .card .delete-icon {

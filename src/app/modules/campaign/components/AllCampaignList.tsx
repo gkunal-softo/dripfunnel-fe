@@ -129,11 +129,6 @@ export const AllCampaignList = () => {
                 padding='12px 16px'
                 disabled={!serverProvisioned}
               />
-              {!serverProvisioned ? (
-                <ToolTipUI tooltipText='Your DripFunnel account is still being provisioned. Please try after 2 minutes.' />
-              ) : (
-                ''
-              )}
             </div>
             <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0'>
               <input

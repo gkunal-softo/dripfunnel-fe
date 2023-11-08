@@ -133,11 +133,11 @@
     &.completed {
       .stepper-icon {
         transition: $transition-link;
-        background-color: var(--kt-stepper-icon-bg-color-completed);
+        background-color: var(--kt-stepper-icon-check-color-completed);
         border: var(--kt-stepper-icon-border-completed);
 
         .stepper-check {
-          color: var(--kt-stepper-icon-check-color-completed);
+          color: var(--kt-stepper-icon-number-color-current);
           display: inline-block;
         }
 

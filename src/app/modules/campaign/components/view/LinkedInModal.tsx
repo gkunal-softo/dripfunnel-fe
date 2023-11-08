@@ -82,9 +82,7 @@ export const LinkedInModal = ({
       const {
         data: {data, success, errors},
       } = await putLinkedInOTP(values.otp)
-      if (success) {
-        setOpenOtpModal(false)
-      } else {
+      if (!success) {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
@@ -119,21 +117,21 @@ export const LinkedInModal = ({
           data.linkedInError != 'Success' &&
           data.linkedInError != 'Invalid, Username or password'
         ) {
-          toast.error(data.linkedInError)
           await postLinkedinMessage(data.linkedInError)
+          toast.error(data.linkedInError)
         }
         if (data.linkedInError == 'Success') {
+          await postLinkedinMessage(data.linkedInError)
           setOpenLinkedIn(false)
           setOpenLinkedInModal(false)
-          await postLinkedinMessage(data.linkedInError)
         }
         if (data.linkedInError == 'Invalid, Username or password') {
+          await postLinkedinMessage(data.linkedInError)
           setOpenLinkedInModal(false)
           setLoading(false)
           setEmail('')
           setPassword('')
           toast.error(data.linkedInError)
-          await postLinkedinMessage(data.linkedInError)
         }
       }
     } catch (err) {
@@ -253,6 +251,7 @@ export const LinkedInModal = ({
                             loading={loading}
                             height={40}
                             marginButtom={'m-0'}
+                            isdisable={loading}
                           />
                         </div>
                       </Form>

@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
-import {connectLinkedin, getPlans} from '../../onboarding/core/_requests'
+import {getPlans, provisionResources} from '../../onboarding/core/_requests'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {updateBillingAccess} from '../../profile/core/_requests'
@@ -33,15 +33,17 @@ export const OnboardingPage = () => {
     linkedinPassword: '',
   }
   const onUpgradePlan = async (selected: string, price_id: string) => {
-    console.log(price_id)
-
     try {
       setLoading(true)
+      const [updateBillingResponse] = await Promise.all([
+        updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD'),
+        provisionResources(),
+      ])
       const {
         data: {success, errors},
-      } = await updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD')
+      } = updateBillingResponse
+
       if (success) {
-        setLoading(false)
         const result: any = await getBillingDetailsAPI!()
         if (result) {
           const tokenObj = {
@@ -77,9 +79,9 @@ export const OnboardingPage = () => {
         setApiLoading(false)
         const defaultPlan = data.filter((plan: any) => {
           if (currencyCode === 'INR') {
-            return plan.id === 'prod_OprCWdusDnJ2Af'
+            return plan?.price_id === process.env.REACT_APP_DEFAULT_PLAN_INR
           } else if (currencyCode === 'USD') {
-            return plan.id === 'prod_OprCWdusDnJ2Af'
+            return plan?.price_id === process.env.REACT_APP_DEFAULT_PLAN_USD
           }
         })
         setSelectedPlan(defaultPlan)
@@ -90,9 +92,13 @@ export const OnboardingPage = () => {
     }
   }
 
+  console.log(
+    selectedPlan[0]?.title,
+    selectedPlan[0]?.price_id,
+    'selectedplan[0],selected_price_id'
+  )
   const continueConnect = async () => {
     try {
-      setLoading(true)
       await onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id)
     } catch (err) {
       console.log(err)
