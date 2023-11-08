@@ -143,7 +143,7 @@ export const AllCampaignList = () => {
                 checked={checkedValue}
                 onChange={(e) => handleToggleResponseClick(e)}
               />
-              <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
+              <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
             </div>
           </div>
         </div>
