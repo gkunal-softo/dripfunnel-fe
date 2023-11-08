@@ -37,9 +37,14 @@ export const OnboardingPage = () => {
 
     try {
       setLoading(true)
+      const [updateBillingResponse] = await Promise.all([
+        updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD'),
+        provisionResources(),
+      ])
       const {
         data: {success, errors},
-      } = await updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD')
+      } = updateBillingResponse
+
       if (success) {
         const result: any = await getBillingDetailsAPI!()
         if (result) {
@@ -91,11 +96,7 @@ export const OnboardingPage = () => {
 
   const continueConnect = async () => {
     try {
-      setLoading(true)
-      await Promise.all([
-        onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id),
-        provisionResources(),
-      ])
+      await onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id)
     } catch (err) {
       console.log(err)
     }
