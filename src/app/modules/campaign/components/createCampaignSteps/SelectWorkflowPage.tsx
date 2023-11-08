@@ -151,7 +151,11 @@ export const SelectWorkflowPage = ({
                     <div className='row g-6 g-xl-9 p-5'>
                       {!loader ? (
                         !systemTemplates.length ? (
-                          <NoDataPage />
+                          <NoDataPage
+                            noDataText={formatMessage({
+                              id: 'Oops!! The screen is currently empty.',
+                            })}
+                          />
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
                             <div className='col-md-5 col-xl-3' key={item.workflowId}>
@@ -192,7 +196,9 @@ export const SelectWorkflowPage = ({
                         <Spinner />
                       </div>
                     ) : !userTemplates.length ? (
-                      <NoDataPage />
+                      <NoDataPage
+                        noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                      />
                     ) : (
                       userTemplates?.map((item: workflowAction) => (
                         <div className='col-md-5 col-xl-3' key={item.workflowId}>

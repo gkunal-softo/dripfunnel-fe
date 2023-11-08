@@ -192,7 +192,9 @@ export function ActivityLog() {
                 </div>
                 {!recentActivities.length ? (
                   <div className='pb-2'>
-                    <NoDataPage />
+                    <NoDataPage
+                      noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                    />
                   </div>
                 ) : (
                   <div className='activity-log-container' ref={containerRef}>

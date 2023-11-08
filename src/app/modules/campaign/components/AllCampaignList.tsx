@@ -138,7 +138,7 @@ export const AllCampaignList = () => {
                 checked={checkedValue}
                 onChange={(e) => handleToggleResponseClick(e)}
               />
-              <label className='fw-semibold'>{formatMessage({id: 'Active only'})}</label>
+              <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
             </div>
           </div>
         </div>
@@ -152,7 +152,7 @@ export const AllCampaignList = () => {
         />
       ) : (
         <div className='p-8 bg-white no-data-radius'>
-          <NoDataPage />
+          <NoDataPage noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})} />
         </div>
       )}
       <LinkedInModal

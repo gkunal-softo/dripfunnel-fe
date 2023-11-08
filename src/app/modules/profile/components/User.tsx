@@ -189,7 +189,7 @@ export function User({
             </div>
           </div> */}
 
-          <div className='ms-md-16 w-100'>
+          <div className='w-100'>
             <Formik
               initialValues={userInitialValues}
               validationSchema={userSchema}
