@@ -18,12 +18,14 @@ export const AddLeadsModal = ({
   setleadListLoader,
   campaignId,
   getAllLeadList,
+  leadListLoader,
 }: {
   openLeadsModal: boolean
   setOpenLeadsModal: (value: boolean) => void
   setleadListLoader: React.Dispatch<React.SetStateAction<boolean>>
   campaignId: string | undefined
   getAllLeadList: () => Promise<void>
+  leadListLoader: boolean
 }) => {
   const {formatMessage} = useIntl()
 
@@ -59,6 +61,7 @@ export const AddLeadsModal = ({
       console.log(err)
     }
   }
+
   const addLeadsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
     linkedInURL: Yup.string()
@@ -132,6 +135,8 @@ export const AddLeadsModal = ({
                       height={40}
                       marginButtom={'m-0'}
                       onSubmit={() => handleCreateLeadList(formik)}
+                      loading={leadListLoader}
+                      isdisable={leadListLoader}
                     />
                   </Modal.Footer>
                 </Form>
