@@ -475,8 +475,6 @@
   "Greeting name": "Greeting name",
   "Greeting": "Greeting",
   "Make Copy": "Make Copy",
-  "Nothing to show": "Nothing to show",
-  "Currently we don’t have anything to show here.": "Currently we don’t have anything to show here.",
   "Add Seperator Line": "Add Seperator Line",
   "Add KPIs": "Add KPIs",
   "Add measurable value that demonstrates how effectively a company is achieving key business objectives": "Add measurable value that demonstrates how effectively a company is achieving key business objectives",
@@ -827,5 +825,6 @@
   "Billing Cycle": "Billing Cycle",
   "SubTotal:": "SubTotal:",
   "Tax:": "Tax:",
-  "Total:": "Total:"
+  "Total:": "Total:",
+  "Oops!! The screen is currently empty.": "Oops!! The screen is currently empty."
 }
