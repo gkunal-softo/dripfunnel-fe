@@ -820,5 +820,12 @@
   "Complete Campaign to turn it to active": "Complete Campaign to turn it to active",
   "Campaign cannot have zero lead lists": "Campaign cannot have zero lead lists",
   "Please enter message.": "Please enter message.",
-  "Please enter alternate message as well.": "Please enter alternate message as well."
+  "Please enter alternate message as well.": "Please enter alternate message as well.",
+  "Card Details": "Card Details",
+  "Your Plan:": "Your Plan:",
+  "Next Billing Amount:": "Next Billing Amount:",
+  "Billing Cycle": "Billing Cycle",
+  "SubTotal:": "SubTotal:",
+  "Tax:": "Tax:",
+  "Total:": "Total:"
 }

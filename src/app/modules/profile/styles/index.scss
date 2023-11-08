@@ -162,3 +162,24 @@
   font-size: 14px;
   font-weight: 600;
 }
+
+.payment-method {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stripe-color {
+  color: var(--orange-color);
+}
+
+.card-digits::before {
+  content: '• ';
+  color: #808080;
+  display: inline;
+  padding-right: 10px;
+}
+.card-brand {
+  background-color: #d9d9d9;
+  width: 32px;
+  height: 21px;
+}

@@ -9,16 +9,18 @@ export const BillingSummaryModal = ({
   amount,
   currency,
   taxRate,
+  active,
 }: {
   currentPeriodStart: number
   currentPeriodEnd: number
   amount: number
   currency: string
   taxRate: number
+  active?: any
 }) => {
-  const {formatMessage} = useIntl()
   const {selected} = useAuth()
-  const {setPaymentModal, setShowBillingSummary, showBillingSummary} = useAuth()
+  const {setPaymentModal, setShowBillingSummary, showBillingSummary, billingData} = useAuth()
+  const {formatMessage} = useIntl()
   return (
     <Modal
       show={showBillingSummary}
@@ -29,37 +31,43 @@ export const BillingSummaryModal = ({
     >
       <Modal.Header closeButton>
         <div className=' d-flex fw-bold'>
-          <h2 className='font-size-16'>Billing Summary</h2>
+          <h2 className='font-size-16'>{formatMessage({id: 'Billing Summary'})}</h2>
         </div>
       </Modal.Header>
       <Modal.Body className='py-3'>
         <div className='mb-5'>
-          <span className='font-weight-600 font-size-16'>Your Plan: </span>{' '}
+          <span className='font-weight-600 font-size-16'>{formatMessage({id: 'Your Plan:'})} </span>{' '}
           <span className='text-clre88 font-size-16'>{selected}</span>
         </div>
         <div className='d-flex justify-content-between mb-5'>
-          <span className=' font-size-16 '>Billing cycle: </span>{' '}
+          <span className=' font-size-16 '>{formatMessage({id: 'Next Billing Amount'})} </span>{' '}
           <span className='font-size-16'>{`${new Date(
-            currentPeriodStart * 1000
-          ).toDateString()} - ${new Date(currentPeriodEnd * 1000).toDateString()}`}</span>
+            currentPeriodEnd * 1000
+          ).toDateString()}`}</span>
         </div>
         <div className='d-flex justify-content-between mb-5'>
-          <span className=' font-size-16 '>SubTotal: </span>{' '}
+          <span className='font-size-16'> {formatMessage({id: 'Billing Cycle'})} </span>{' '}
+          <span className='font-size-16'>
+            {(active + 'ly').charAt(0).toUpperCase() + (active + 'ly').slice(1)}
+          </span>
+        </div>
+        <div className='d-flex justify-content-between mb-5'>
+          <span className=' font-size-16 '>{formatMessage({id: 'SubTotal:'})} </span>{' '}
           <span className='font-size-16'>
             {currency === 'inr' ? '₹' : '$'}
             {(amount / 100).toFixed(2)}
           </span>
         </div>
         <div className='d-flex justify-content-between'>
-          <span className=' font-size-16 '>Tax: </span>{' '}
+          <span className=' font-size-16 '>{formatMessage({id: 'Tax:'})} </span>{' '}
           <span className='font-size-16'>
             {currency === 'inr' ? '₹' : '$'}
-            {((taxRate / 100) * (amount / 100)).toFixed(2)}
+            {parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2))}
           </span>
         </div>
         <hr />
         <div className='d-flex justify-content-between'>
-          <span className=' font-size-16 '>Total: </span>{' '}
+          <span className=' font-size-16 '>{formatMessage({id: 'Total:'})} </span>{' '}
           <span className='font-size-16'>
             {currency === 'inr' ? '₹' : '$'}
             {(amount / 100 + (taxRate / 100) * (amount / 100)).toFixed(2)}
@@ -69,7 +77,7 @@ export const BillingSummaryModal = ({
       <Modal.Footer>
         <div>
           <BasicButton
-            buttonText={formatMessage({id: 'Procced to Payment'})}
+            buttonText={formatMessage({id: 'Proceed to Payment'})}
             height='44px'
             color='#4776E6'
             textColor='white'
