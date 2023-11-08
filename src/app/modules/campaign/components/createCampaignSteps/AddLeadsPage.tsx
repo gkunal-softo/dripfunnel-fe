@@ -178,6 +178,7 @@ export const AddLeadsPage = ({
             setleadListLoader={setleadListLoader}
             campaignId={campaignId}
             getAllLeadList={getAllLeadList}
+            leadListLoader={leadListLoader}
           />
         </>
       )}

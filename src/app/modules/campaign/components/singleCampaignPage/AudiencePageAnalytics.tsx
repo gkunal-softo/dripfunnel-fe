@@ -100,6 +100,7 @@ export const AudiencePageAnalytics = ({
             setleadListLoader={setleadListLoader}
             campaignId={campaignId}
             getAllLeadList={getListOfList}
+            leadListLoader={leadListLoader}
           />
         </>
       )}
