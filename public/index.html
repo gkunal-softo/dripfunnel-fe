@@ -35,6 +35,21 @@
         document.documentElement.setAttribute('data-theme', themeMode)
       }
     </script>
+
+    <script
+      type="text/javascript"
+      src="https://www.bugherd.com/sidebarv2.js?apikey=zetdrt6tyvcw5cfezlpqoq"
+      async="true"
+    ></script>
+    <script>
+      document.addEventListener(
+        'focus',
+        (e) => {
+          e.srcElement?.tagName === 'BUGHERD-SIDEBAR' && e.stopImmediatePropagation()
+        },
+        !0
+      )
+    </script>
     <!--end::Theme mode setup on page load-->
 
     <div id="root"></div>
