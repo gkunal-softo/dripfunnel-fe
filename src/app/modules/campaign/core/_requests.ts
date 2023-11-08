@@ -13,6 +13,8 @@ export const ACTIVE_TO_INACTIVE_CAMPAIGN = `${API_URL}/campaign/status/active-to
 export const INACTIVE_TO_ACTIVE_CAMPAIGN = `${API_URL}/campaign/status/inactive-to-active`
 export const DELETE_CAMPAIGN = `${API_URL}/campaign`
 export const CHECK_LINKEDIN = `${API_URL}/campaign/check-linkedIn-creds`
+export const DISCONNECT_LINKEDIN = `${API_URL}/linkedin/disconnect`
+
 export const getAllCampaigns = (status?: string) => {
   const object = {
     status,
@@ -206,6 +208,14 @@ export const updateWorkingHours = (
 
 export const checkLinkedIn = () => {
   return axios.get(`${CHECK_LINKEDIN}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const disconnectLinkedInAccount = () => {
+  return axios.put(`${DISCONNECT_LINKEDIN}`, {
     validateStatus() {
       return true
     },
