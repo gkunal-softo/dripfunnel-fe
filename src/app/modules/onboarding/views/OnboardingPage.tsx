@@ -75,9 +75,9 @@ export const OnboardingPage = () => {
         setApiLoading(false)
         const defaultPlan = data.filter((plan: any) => {
           if (currencyCode === 'INR') {
-            return plan?.price_id === 'price_1O2BUaSHrVcy9GyqXsSb3roO'
+            return plan?.price_id === process.env.REACT_APP_DEFAULT_PLAN_INR
           } else if (currencyCode === 'USD') {
-            return plan?.price_id === 'price_1O2BUaSHrVcy9GyqXsSb3roO'
+            return plan?.price_id === process.env.REACT_APP_DEFAULT_PLAN_USD
           }
         })
         setSelectedPlan(defaultPlan)
