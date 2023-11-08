@@ -235,17 +235,7 @@ export const SelectWorkflowPage = ({
                 textColor='var(--orange-color)'
                 padding='12px 16px'
                 onClick={prevStep}
-                buttonText='Go Back'
-                minWidth={56}
-              />
-              <BasicButton
-                height='40px'
-                border='1px solid var(--orange-color)'
-                color='#fff'
-                textColor='var(--orange-color)'
-                padding='12px 16px'
-                onClick={() => navigate('/updates/templates')}
-                buttonText='Cancel'
+                buttonText='Back'
                 minWidth={56}
               />
 
@@ -255,7 +245,7 @@ export const SelectWorkflowPage = ({
                 color='#e88b5b'
                 textColor='white'
                 padding='12px 24px'
-                buttonText='Select template'
+                buttonText='Select Workflow'
                 minWidth={56}
                 onClick={selectWorkflow}
                 disabled={saveBtnWorkflow}

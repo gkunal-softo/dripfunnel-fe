@@ -179,17 +179,8 @@ export const CampaignSettings = ({
                   {!isCampaignDetails && (
                     <>
                       <BasicButton
-                        buttonText={formatMessage({id: 'Go Back'})}
+                        buttonText={formatMessage({id: 'Back'})}
                         onClick={prevStep}
-                        height='40px'
-                        border='1px solid #ff8f55'
-                        color='white'
-                        textColor='#ff8f55'
-                        padding='12px 24px'
-                        minWidth={52}
-                      />
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Cancel'})}
                         height='40px'
                         border='1px solid #ff8f55'
                         color='white'
@@ -201,7 +192,11 @@ export const CampaignSettings = ({
                   )}
                   <CustomButton
                     isSubmitting={formik.isSubmitting}
-                    buttonText={formatMessage({id: 'Save'})}
+                    buttonText={
+                      !isCampaignDetails
+                        ? formatMessage({id: 'Save & Launch'})
+                        : formatMessage({id: 'Save'})
+                    }
                     height={40}
                     isValid={formik.isValid}
                     isdisable={isCampaignDetails ? !formik.dirty : false}
