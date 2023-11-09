@@ -87,11 +87,6 @@ export const OnboardingPage = () => {
     }
   }
 
-  console.log(
-    selectedPlan[0]?.title,
-    selectedPlan[0]?.price_id,
-    'selectedplan[0],selected_price_id'
-  )
   const continueConnect = async () => {
     try {
       setLoading(true)

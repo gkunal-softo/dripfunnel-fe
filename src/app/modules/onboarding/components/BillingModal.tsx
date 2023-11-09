@@ -1,4 +1,4 @@
-import {Dispatch, SetStateAction, useEffect, useState} from 'react'
+import {Dispatch, SetStateAction, useEffect, useRef, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {updateBillingAccess} from '../../profile/core/_requests'
@@ -9,7 +9,7 @@ import {useAuth} from '../../auth'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {useLocation} from 'react-router-dom'
 import '../styles/onboarding.scss'
-import {getPlans} from '../core/_requests'
+import {getPlans, proceedToProRated} from '../core/_requests'
 import {getLocation} from '../../auth/core/_requests'
 import {FaCheck} from 'react-icons/fa'
 import {PlanCycle} from '../core/_constants'
@@ -39,14 +39,13 @@ export const BillingModal = ({
   const [amount, setAmount] = useState(0)
   const [selectedCurrencyCode, setSelectedCurrencyCode] = useState('inr')
   const [productName, setProductName] = useState('Professional')
+  const [isUpgradedPlan, setIsUpgradedPlan] = useState<boolean>(false)
+  const [isUpgradedCycle, setIsUpgradedCycle] = useState<boolean>(false)
+  const [planUpgradRun, setPlanUpgradRun] = useState<boolean>(false)
+  const [cycleUpgradRun, setCycleUpgradRun] = useState<boolean>(false)
+  const [isUpgraded, setIsUpgraded] = useState<boolean>(false)
+  const [proRatedData, setProRatedData] = useState<any>()
 
-  const handleCurrencyChange = (event: any) => {
-    setSelectedCurrency(event.target.value)
-    setCurrencyCode(event.target.value)
-  }
-
-  const {formatMessage} = useIntl()
-  const location = useLocation()
   const {
     setBillingData,
     setShowBillingModal,
@@ -63,6 +62,51 @@ export const BillingModal = ({
     showBillingModal,
     setShowBillingSummary,
   } = useAuth()
+
+  const previousSelectedRef = useRef(selected)
+  useEffect(() => {
+    previousSelectedRef.current = selected
+  }, [selected])
+
+  const previousactiveRef = useRef<any>(active)
+  useEffect(() => {
+    previousactiveRef.current = active
+  }, [active])
+
+  const handleCurrencyChange = (event: any) => {
+    setSelectedCurrency(event.target.value)
+    setCurrencyCode(event.target.value)
+  }
+
+  const {formatMessage} = useIntl()
+  const location = useLocation()
+
+  function checkUpgradeStatus(currentSelected: string) {
+    setPlanUpgradRun(true)
+    const previousSelected = previousSelectedRef.current
+    const planOrder = ['Starter', 'Professional', 'Business']
+    const previousIndex = planOrder.indexOf(previousSelected)
+    const currentIndex = planOrder.indexOf(currentSelected)
+
+    if (currentIndex > previousIndex) {
+      setIsUpgradedPlan(true)
+    } else {
+      setIsUpgradedPlan(false)
+    }
+  }
+
+  function checkUpgradeCycleStatus(plancycle: string) {
+    setCycleUpgradRun(true)
+    const previousSelected = previousactiveRef.current
+    const planOrder = ['month', 'quarter', 'year']
+    const previousIndex = planOrder.indexOf(previousSelected)
+    const currentIndex = planOrder.indexOf(plancycle)
+    if (currentIndex > previousIndex) {
+      setIsUpgradedCycle(true)
+    } else {
+      setIsUpgradedCycle(false)
+    }
+  }
 
   useEffect(() => {
     if (billingData?.plan?.id && showBillingModal) {
@@ -178,13 +222,44 @@ export const BillingModal = ({
   }, [currencyCode])
 
   //This function is checking which plan has period and plantype in it
-
   const setPropeties = () => {
     const selectedBenfits = featureList?.filter((features: any) => features?.price_id === clicked)
     if (selectedBenfits.length > 0) {
       setSelectedPlan(selectedBenfits)
       setSelected(selectedBenfits[0]?.title)
       setProductName(selectedBenfits.productName)
+    }
+    if (planUpgradRun && cycleUpgradRun) {
+      if (isUpgradedPlan && isUpgradedCycle) {
+        setIsUpgraded(true)
+        proRatedPrice(priceId)
+      }
+    } else {
+      if (planUpgradRun || cycleUpgradRun) {
+        if (isUpgradedPlan || isUpgradedCycle) {
+          setIsUpgraded(true)
+          proRatedPrice(priceId)
+        }
+      }
+    }
+  }
+
+  async function proRatedPrice(priceId: string) {
+    setLoading(true)
+    try {
+      const {
+        data: {data, success, errors},
+      } = await proceedToProRated(priceId)
+      if (success) {
+        setProRatedData(data)
+        toast.success('you have prorated the amount')
+      } else {
+        setLoading(false)
+      }
+    } catch (err: any) {
+      console.log(err)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -226,7 +301,13 @@ export const BillingModal = ({
       <Modal
         size='xl'
         show={modalShow}
-        onHide={() => setModalShow(false)}
+        onHide={() => {
+          setIsUpgradedPlan(false)
+          setIsUpgradedCycle(false)
+          setPlanUpgradRun(false)
+          setCycleUpgradRun(false)
+          setModalShow(false)
+        }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
       >
@@ -250,6 +331,9 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive(PlanCycle.MONTHLY)
+                    if (billingData?.status == Status.ACTIVE) {
+                      checkUpgradeCycleStatus(PlanCycle.MONTHLY)
+                    }
                   }}
                 >
                   Monthly
@@ -260,6 +344,9 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive(PlanCycle.QUARTERLY)
+                    if (billingData?.status == Status.ACTIVE) {
+                      checkUpgradeCycleStatus(PlanCycle.QUARTERLY)
+                    }
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -273,6 +360,9 @@ export const BillingModal = ({
                   } d-flex justify-content-center time-period`}
                   onClick={() => {
                     setActive(PlanCycle.YEARLY)
+                    if (billingData?.status == Status.ACTIVE) {
+                      checkUpgradeCycleStatus(PlanCycle.YEARLY)
+                    }
                   }}
                 >
                   <div className='d-flex flex-column'>
@@ -281,22 +371,19 @@ export const BillingModal = ({
                   </div>
                 </div>
               </div>
+
               <div className='text-right'>
-                {location.pathname.includes('/settings') ? (
-                  ''
-                ) : (
-                  <div className='ms-4 mt-2'>
-                    <select
-                      id='currency'
-                      className='currency-width'
-                      value={selectedCurrency}
-                      onChange={handleCurrencyChange}
-                    >
-                      <option value='USD'>{formatMessage({id: 'USD'})}</option>
-                      <option value='INR'>{formatMessage({id: 'INR'})}</option>
-                    </select>
-                  </div>
-                )}
+                <div className='ms-4 mt-2'>
+                  <select
+                    id='currency'
+                    className='currency-width'
+                    value={selectedCurrency}
+                    onChange={handleCurrencyChange}
+                  >
+                    <option value='USD'>{formatMessage({id: 'USD'})}</option>
+                    <option value='INR'>{formatMessage({id: 'INR'})}</option>
+                  </select>
+                </div>
               </div>
             </div>
             <div className='row mt-5 d-flex justify-content-center' id='onboarding'>
@@ -392,6 +479,9 @@ export const BillingModal = ({
                             setPriceId(featureItem?.price_id)
                             setSelectedCurrencyCode(featureItem?.currency_code.toLowerCase())
                             setAmount(featureItem?.price)
+                            if (billingData?.status === Status.ACTIVE) {
+                              checkUpgradeStatus(featureItem?.title)
+                            }
                           }}
                           className={`col-10 btn trial-btn text-center  ${
                             featureItem?.title === selected ? 'selected-plan' : ''
@@ -427,7 +517,13 @@ export const BillingModal = ({
           <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
             <BasicButton
               buttonText={formatMessage({id: 'Cancel'})}
-              onClick={() => setModalShow(false)}
+              onClick={() => {
+                setIsUpgradedPlan(false)
+                setIsUpgradedCycle(false)
+                setPlanUpgradRun(false)
+                setCycleUpgradRun(false)
+                setModalShow(false)
+              }}
               border='none'
               color='#F5F8FA'
               textColor='#5E6278'
@@ -455,6 +551,10 @@ export const BillingModal = ({
                   location.pathname.includes('/campaigns')
                 ) {
                   setPropeties()
+                  setIsUpgradedPlan(false)
+                  setIsUpgradedCycle(false)
+                  setPlanUpgradRun(false)
+                  setCycleUpgradRun(false)
                   setShowBillingModal(false)
                   setShowBillingSummary(true)
                 } else {
@@ -467,32 +567,53 @@ export const BillingModal = ({
           </div>
         </Modal.Footer>
       </Modal>
-      <BillingSummaryModal
-        currentPeriodStart={
-          billingData && priceId === billingData?.plan?.id
-            ? billingData.current_period_start
-            : new Date().getTime() / 1000
-        }
-        currentPeriodEnd={
-          billingData && priceId === billingData?.plan?.id
-            ? billingData.current_period_end
-            : getFutureDate()
-        }
-        amount={billingData && priceId === billingData?.plan?.id ? billingData.plan.amount : amount}
-        currency={
-          billingData && priceId === billingData?.plan?.id
-            ? billingData.plan.currency
-            : selectedCurrencyCode
-        }
-        taxRate={
-          billingData &&
-          billingData?.default_tax_rates.length > 0 &&
-          billingData?.default_tax_rates[0]?.effective_percentage
-            ? billingData?.default_tax_rates[0]?.effective_percentage
-            : 18
-        }
-        active={active}
-      />
+      {isUpgraded ? (
+        <BillingSummaryModal
+          currentPeriodStart={new Date().getTime() / 1000}
+          currentPeriodEnd={getFutureDate()}
+          amount={proRatedData?.prorationSubTotal}
+          currency={
+            billingData && priceId === billingData?.plan?.id
+              ? billingData.plan.currency
+              : selectedCurrencyCode
+          }
+          taxRate={proRatedData?.prorationTax}
+          TotalProrationAmount={proRatedData?.prorationTotal}
+          active={active}
+          isPlanUpgraded={true}
+          setIsUpgraded={setIsUpgraded}
+        />
+      ) : (
+        <BillingSummaryModal
+          currentPeriodStart={
+            billingData && priceId === billingData?.plan?.id
+              ? billingData.current_period_start
+              : new Date().getTime() / 1000
+          }
+          currentPeriodEnd={
+            billingData && priceId === billingData?.plan?.id
+              ? billingData.current_period_end
+              : getFutureDate()
+          }
+          amount={
+            billingData && priceId === billingData?.plan?.id ? billingData.plan.amount : amount
+          }
+          currency={
+            billingData && priceId === billingData?.plan?.id
+              ? billingData.plan.currency
+              : selectedCurrencyCode
+          }
+          taxRate={
+            billingData &&
+            billingData?.default_tax_rates.length > 0 &&
+            billingData?.default_tax_rates[0]?.effective_percentage
+              ? billingData?.default_tax_rates[0]?.effective_percentage
+              : 18
+          }
+          active={active}
+          isPlanUpgraded={false}
+        />
+      )}
     </>
   )
 }
