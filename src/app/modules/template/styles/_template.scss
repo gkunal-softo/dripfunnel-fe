@@ -445,10 +445,9 @@
 .new-option-padding {
   cursor: pointer;
   font-size: 14px;
-  font-weight: 500;
-  line-height: 18px;
+  font-weight: 600;
+  height: 40px;
   padding: 8px 16px;
-  transition: all 0.3s ease;
   background-color: var(--blue-color);
   color: var(--plain-white) !important;
   &:hover {
@@ -456,8 +455,12 @@
   }
   border-radius: 4px;
   width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .new-tooltip {
   width: 20px;
   height: 20px;
+  margin-top: -5px;
 }

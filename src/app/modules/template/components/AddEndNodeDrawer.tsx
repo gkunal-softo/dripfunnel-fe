@@ -91,7 +91,7 @@ const AddEndNodeDrawer = ({
                         src={
                           isHovered === option?.workflowActionId
                             ? option.imageOnHover
-                            : option.image
+                            : option.imageOnSteps
                         }
                         width='16px'
                         height='16px'
@@ -106,9 +106,11 @@ const AddEndNodeDrawer = ({
                           overlay={
                             <Tooltip id='tooltip'>
                               <p>
-                                {formatMessage({
-                                  id: 'The profile will be viewed every 72 hours',
-                                })}
+                                {option.description
+                                  ? option.description
+                                  : formatMessage({
+                                      id: 'The profile will be viewed every 72 hours',
+                                    })}
                               </p>
                             </Tooltip>
                           }
@@ -153,7 +155,7 @@ const AddEndNodeDrawer = ({
                         src={
                           isHovered === option?.workflowActionId
                             ? option.imageOnHover
-                            : option.image
+                            : option.imageOnSteps
                         }
                         width='16px'
                         height='16px'
@@ -168,9 +170,11 @@ const AddEndNodeDrawer = ({
                           overlay={
                             <Tooltip id='tooltip'>
                               <p>
-                                {formatMessage({
-                                  id: 'The profile will be viewed every 72 hours',
-                                })}
+                                {option.description
+                                  ? option.description
+                                  : formatMessage({
+                                      id: 'The profile will be viewed every 72 hours',
+                                    })}
                               </p>
                             </Tooltip>
                           }
