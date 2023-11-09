@@ -125,30 +125,6 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
           )}
         </button>
       </div>
-      <div className='col-12 '>
-        <button
-          type='button'
-          onClick={linkedInLogin}
-          className='btn btn-flex flex-center btn-linkedin py-3 px-5 w-100 mt-24px h-48px'
-        >
-          <img
-            alt='Logo'
-            src={toAbsoluteUrl('/media/svg/brand-logos/linkedinLogo.svg')}
-            className='theme-light-show h-24px me-4'
-          />
-          {!loading && (
-            <span className='indicator-label font-size-14'>
-              {formatMessage({id: 'Continue with LinkedIn'})}
-            </span>
-          )}
-          {loading && (
-            <span className='indicator-progress' style={{display: 'block'}}>
-              {formatMessage({id: 'Please wait...'})}
-              <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
-            </span>
-          )}
-        </button>
-      </div>
       {/* end::Col */}
     </>
   )
