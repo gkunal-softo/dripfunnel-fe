@@ -18,11 +18,11 @@ export function EmailVerification() {
     email: '',
   }
 
-  const handleResetVerification = async () => {
+  const handleResetVerification = async (values: any) => {
     try {
       const {
         data: {data, success, errors},
-      } = await resendVerification(initialValues)
+      } = await resendVerification(values)
       if (success) {
         setLinkDisabled(true)
         toast.success(formatMessage({id: data}))
@@ -53,7 +53,7 @@ export function EmailVerification() {
 
   return (
     <>
-      <Formik initialValues={initialValues} onSubmit={() => {}}>
+      <Formik initialValues={initialValues} onSubmit={handleResetVerification}>
         {(formik) => {
           if (email) {
             formik.initialValues.email = email
@@ -119,7 +119,7 @@ export function EmailVerification() {
                   <Link
                     to=''
                     className={`link-primary ${isLinkDisabled ? 'disabled-link' : ''}`}
-                    onClick={handleResetVerification}
+                    onClick={() => formik.handleSubmit()}
                   >
                     {formatMessage({id: 'Resend verification link'})}
                   </Link>
