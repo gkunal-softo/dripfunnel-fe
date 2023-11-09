@@ -11,6 +11,7 @@ const POST_LINKEDIN_MESSAGE = `${API_URL}/user/post/linkedin-message`
 const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
 const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
+const PRO_RATED_PRICE = `${API_URL}/billing/proration`
 
 //getLocation
 
@@ -98,6 +99,14 @@ export const cardDetails = () => {
 
 export const provisionResources = () => {
   return axios.post(`${PROVISION_RESOURCES}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const proceedToProRated = (priceId: string) => {
+  return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}`, {
     validateStatus() {
       return true
     },

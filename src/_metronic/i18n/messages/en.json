@@ -774,7 +774,7 @@
   "Your Linkedin credentials are fully encrypted": "Your Linkedin credentials are fully encrypted",
   " and required to perform automated actions in background.": " and required to perform automated actions in background.",
   " We do not have direct access and control over your Linkedin": " We do not have direct access and control over your Linkedin",
-  " account and you can deactivate this connection in your settings anytime": " account and you can deactivate this connection in your settings anytime",
+  " account and you can deactivate this connection in your settings anytime.": " account and you can deactivate this connection in your settings anytime.",
   " Login and Password": " Login and Password",
   "Linkedin User is required": "Linkedin User is required",
   "Linkedin Password is required": "Linkedin Password is required",
@@ -831,5 +831,6 @@
   "Your LinkedIn account is disconnected.": "Your LinkedIn account is disconnected.",
   "Disconnect": "Disconnect",
   "Lead list count": "Lead list count",
-  "Do not add a lead to the campaign if:": "Do not add a lead to the campaign if:"
+  "Do not add a lead to the campaign if:": "Do not add a lead to the campaign if:",
+  "you have successfully upgraded the plan": "you have successfully upgraded the plan"
 }

@@ -32,6 +32,8 @@ export function User({
   runUserDetailsApi,
   serverProvisioned,
   getProfileInfo,
+  linkedinName,
+  linkedinUrl,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -42,6 +44,8 @@ export function User({
   runUserDetailsApi: boolean
   serverProvisioned: boolean
   getProfileInfo: () => void
+  linkedinName: string
+  linkedinUrl: string
 }) {
   const {formatMessage} = useIntl()
 
@@ -277,7 +281,6 @@ export function User({
                       {openLinkedIn ? (
                         <div className='d-flex mt-3 text-black'>
                           <div className='d-flex flex-row justify-content-end w-100 me-5'>
-                            <div className='me-2'>{linkedinEmail}</div>
                             <BasicButton
                               height='40px'
                               border='none'
@@ -303,27 +306,43 @@ export function User({
                           <div className='col-6 mt-3'>
                             {formatMessage({id: 'Your current Linkedin account'})}
                           </div>
-                          <div className='d-flex align-items-center col-4'>
-                            <div className='me-2'>{linkedinEmail}</div>
-                            <img
-                              src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
-                              height='18px'
-                              width='18px'
-                              alt='img_icon'
-                              className='rounded-1'
+                          <div className='d-flex align-items-center col-6'>
+                            <div>
+                              <div className='d-flex justify-content-between'>
+                                <a href={linkedinUrl} target='_blank'>
+                                  {linkedinName}
+                                </a>
+                                <img
+                                  src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
+                                  height='18px'
+                                  width='18px'
+                                  alt='img_icon'
+                                  className='rounded-1 me-2'
+                                />
+                              </div>
+                              <div
+                                className='me-4'
+                                style={{
+                                  width: '200px',
+                                  overflow: 'hidden',
+                                  textOverflow: 'ellipsis',
+                                }}
+                              >
+                                {linkedinEmail}
+                              </div>
+                            </div>
+                            <BasicButton
+                              height='40px'
+                              border='1px solid var(--orange-color)'
+                              color='#fff'
+                              textColor='var(--orange-color)'
+                              padding='12px 16px'
+                              buttonText='Disconnect'
+                              minWidth={56}
+                              customClass='me-4'
+                              onClick={() => setOpenDisconnectModal(true)}
                             />
                           </div>
-                          <BasicButton
-                            height='40px'
-                            border='1px solid var(--orange-color)'
-                            color='#fff'
-                            textColor='var(--orange-color)'
-                            padding='12px 16px'
-                            buttonText='Disconnect'
-                            minWidth={56}
-                            customClass='me-4'
-                            onClick={() => setOpenDisconnectModal(true)}
-                          />
                         </div>
                       )}
                     </div>
