@@ -127,13 +127,12 @@ export const LinkedInModal = ({
         }
         if (data.linkedInError === 'Invalid Username or Password') {
           await postLinkedinMessage(data.linkedInError)
-          setOpenLinkedInModal(false)
           setLoading(false)
           setEmail('')
           setPassword('')
           toast.error(data.linkedInError)
         }
-        if (data.linkedInError.includes("We could not connect you")) {
+        if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedInModal(false)
           setLoading(false)
@@ -169,12 +168,7 @@ export const LinkedInModal = ({
   }, [openLinkedInModal])
   return (
     <>
-      <Modal
-        show={openLinkedInModal}
-        onHide={() => setOpenLinkedInModal(false)}
-        aria-labelledby='contained-modal-title-vcenter'
-        centered
-      >
+      <Modal show={openLinkedInModal} aria-labelledby='contained-modal-title-vcenter' centered>
         <Modal.Body>
           {!openOtpModal ? (
             <>
@@ -248,6 +242,7 @@ export const LinkedInModal = ({
                                 setOpenLinkedInModal(false)
                                 setLoading(false)
                               }}
+                              disabled={loading}
                               buttonText='Cancel'
                               minWidth={56}
                             />
@@ -309,6 +304,7 @@ export const LinkedInModal = ({
                               }}
                               buttonText='Cancel'
                               minWidth={56}
+                              disabled={loading1}
                             />
                           </div>
                           <CustomButton

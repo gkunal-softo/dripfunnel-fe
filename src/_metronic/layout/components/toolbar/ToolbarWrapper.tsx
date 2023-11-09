@@ -78,6 +78,8 @@ const ToolbarWrapper = () => {
   const [transactionDetails, setTransactionDetails] = useState<boolean>(false)
   const [referralTabData, setReferralTabData] = useState<boolean>(false)
   const [teamTabData, setTeamTabData] = useState<boolean>(false)
+  const [linkedinName, setLinkedinName] = useState<string>('')
+  const [linkedinUrl, setLinkedinUrl] = useState<string>('')
   // api calling starts
   //Billing API Call
 
@@ -111,6 +113,8 @@ const ToolbarWrapper = () => {
         userInitialValues.profileImageId = data.profileImageId!
         setServerProvisioned(data.serverProvisioned)
         setLinkedinEmail(data.linkedInEmail)
+        setLinkedinName(data.linkedInName)
+        setLinkedinUrl(data.linkedInUrl)
         setRunUserDetailsApi(false)
       } else if (errors) {
         setApiLoading(false)
@@ -360,6 +364,8 @@ const ToolbarWrapper = () => {
                     runUserDetailsApi={runUserDetailsApi}
                     serverProvisioned={serverProvisioned}
                     getProfileInfo={getProfileInfo}
+                    linkedinName={linkedinName}
+                    linkedinUrl={linkedinUrl}
                   />
                 </div>
               </Tab>
