@@ -110,7 +110,7 @@ export const CampaignSettings = ({
                         </td>
                       </tr>
                       <tr>
-                        <td>{formatMessage({id: 'Total Leads'})}</td>
+                        <td>{formatMessage({id: 'Lead list count'})}</td>
                         <td>-</td>
                         <td>{totalLeadsCount}</td>
                       </tr>
@@ -144,7 +144,7 @@ export const CampaignSettings = ({
                   <div className='mt-0 fs-6 flex-row mb-md-4 mb-8 '>
                     <div className='ms-8'>
                       <div className=' fw-bold mb-1'>
-                        {formatMessage({id: 'Do not add a lead to the Campaign if:'})}
+                        {formatMessage({id: 'Do not add a lead to the campaign if:'})}
                       </div>
                       <div className='d-flex justify-content-start gap-5 mt-8'>
                         <div>
