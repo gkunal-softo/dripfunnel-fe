@@ -8,7 +8,6 @@ export const ReverseCounterModal = ({
   showCounterModal,
   setShowCounterModal,
   loadingBool,
-  description,
   timeGap,
   getProfileInfo,
   functionCallBool,
@@ -16,7 +15,6 @@ export const ReverseCounterModal = ({
   showCounterModal: boolean
   setShowCounterModal: Dispatch<SetStateAction<boolean>>
   loadingBool: boolean
-  description: string
   timeGap: any
   getProfileInfo: () => void
   functionCallBool: boolean
@@ -64,10 +62,9 @@ export const ReverseCounterModal = ({
     return () => clearInterval(intervalId)
   }, [functionCallBool])
 
-  //   useEffect(()=>{
-  //     if(showCounterModal&&functionCallBool)
-  //     setShowCounterModal(false)
-  //   },[functionCallBool])
+  useEffect(() => {
+    if (showCounterModal && functionCallBool) setShowCounterModal(false)
+  }, [functionCallBool])
 
   const resetTimer = () => {
     setShowCounterModal(false)
@@ -86,30 +83,6 @@ export const ReverseCounterModal = ({
       </span>
     )
   }
-  //   useEffect(()=>{
-  //     let intervalId:any;
-  //     if(!serverProvisioned || (time>0&&time<300)){
-  //      intervalId = setInterval(()=> {
-  //         if (serverProvisioned && time > 0 && time < 300) {
-  //             toast.success(formatMessage({ id: "Your account has been provisioned successfully" }));
-  //             setShowCounterModal(false);
-  //             clearInterval(intervalId);
-  //             setIsActive(false);
-  //             setTime(0);
-  //             return;
-  //           } else if (time < 300 && time > 0 && !serverProvisioned) {
-  //             getProfileInfo();
-  //             console.log(serverProvisioned);
-  //             console.log(time);
-  //           }
-  //       }, 60000)
-  //     }
-  //     return () => {
-  //         if (serverProvisioned && time > 0 && time < 300) {
-  //         clearInterval(intervalId)
-  //         }
-  //       }
-  //   },[serverProvisioned,time])
 
   return (
     <Modal
@@ -133,10 +106,6 @@ export const ReverseCounterModal = ({
                   {formatTime(time)}
                 </div>
               </div>
-              {/* <div className="timer-buttons">
-        <button onClick={toggleTimer}>{isActive ? 'Pause' : 'Start'}</button>
-        <button onClick={resetTimer}>Reset</button>
-      </div> */}
             </div>
           </>
         )}

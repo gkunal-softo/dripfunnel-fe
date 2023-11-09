@@ -130,10 +130,7 @@ export const AllCampaignList = () => {
   return (
     <>
       <div className='bg-white bar mb-5'>
-        <div
-          className='title d-md-flex justify-content-md-between p-8'
-          // onClick={() => setShowCounterModal(true)}
-        >
+        <div className='title d-md-flex justify-content-md-between p-8'>
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
@@ -153,7 +150,6 @@ export const AllCampaignList = () => {
                 hoverColor='var(--orange-hover-color)'
                 textColor='#fff'
                 padding='12px 16px'
-                // disabled={!serverProvisioned}
               />
             </div>
             <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0'>
@@ -200,7 +196,6 @@ export const AllCampaignList = () => {
         showCounterModal={showCounterModal}
         setShowCounterModal={setShowCounterModal}
         loadingBool={buttonLoadingCounter}
-        description={'hello'}
         timeGap={timeDifferenceInSeconds}
         getProfileInfo={getProfileInfo}
         functionCallBool={functionCallBool}
