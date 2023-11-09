@@ -14,7 +14,6 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
   const navigate = useNavigate()
   const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const {formatMessage} = useIntl()
-  const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [, setErrorsArray] = useState<string[]>()
   const {fetchCountryAndTimeZone} = useFetchCountryAndTimeZone()
@@ -43,7 +42,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
       })
 
       if (success) {
-        setLoading(false)
+        setLoading1(false)
         await saveAuth(googleData)
         setUserToken(googleData.token)
         if (!googleData.chargebeePlanPresent) {
@@ -51,53 +50,13 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         }
         navigate('/')
       } else {
-        setLoading(false)
+        setLoading1(false)
         setErrorsArray(errors)
         await saveAuth(undefined)
       }
     },
   })
 
-  const {linkedInLogin} = useLinkedIn({
-    clientId: process.env.REACT_APP_LINKEDIN_CLIENT_ID as string,
-    redirectUri: `${window.location.origin}/auth/linkedin`,
-    scope: 'openid email profile',
-    onSuccess: async (code) => {
-      const locationData = await fetchCountryAndTimeZone()
-      setLoading(true)
-
-      const {
-        data: {data: linkedinData, errors, success},
-      } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
-        type: 'LINKEDIN',
-        token: code,
-        referral: localStorageReferral,
-        ...utmValues,
-        locale: 'en_US',
-        dateFormat: 'MMM DD, YYYY',
-        timeFormat: 'hh:mm:ss a',
-        timeZone: locationData?.timeZone || 5.5,
-        countryId: locationData?.countryId || 103,
-      })
-      if (success) {
-        setLoading(false)
-        await saveAuth(linkedinData)
-        setUserToken(linkedinData.token)
-        if (!linkedinData.chargebeePlanPresent) {
-          setNewTeam(false)
-        }
-        navigate('/')
-      } else {
-        setLoading(false)
-        setErrorsArray(errors)
-        await saveAuth(undefined)
-      }
-    },
-
-    onError: (error) => {
-      console.log(error.errorMessage)
-    },
-  })
   return (
     <>
       {/* begin::Col */}
