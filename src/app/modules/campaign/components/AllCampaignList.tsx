@@ -159,6 +159,7 @@ export const AllCampaignList = () => {
         openLinkedInModal={openLinkedInModal}
         setOpenLinkedInModal={setOpenLinkedInModal}
         setOpenLinkedIn={setOpenLinkedInModal}
+        getProfileInfo={getProfileInfo}
       ></LinkedInModal>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}

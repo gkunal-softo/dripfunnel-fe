@@ -23,10 +23,12 @@ export const LinkedInModal = ({
   openLinkedInModal,
   setOpenLinkedInModal,
   setOpenLinkedIn,
+  getProfileInfo,
 }: {
   openLinkedInModal: boolean
   setOpenLinkedInModal: (value: boolean) => void
   setOpenLinkedIn: (value: boolean) => void
+  getProfileInfo: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [openOtpModal, setOpenOtpModal] = useState<boolean>(false)
@@ -124,6 +126,7 @@ export const LinkedInModal = ({
         if (data.linkedInError === 'Success') {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedIn(false)
+          getProfileInfo()
           setOpenLinkedInModal(false)
         }
         if (data.linkedInError === 'Invalid Username or Password') {
