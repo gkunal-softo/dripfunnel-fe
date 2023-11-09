@@ -126,8 +126,8 @@ export function Template() {
         {
           <Tab title={formatMessage({id: 'System Templates'})} className={`mr-3`} key={key}>
             <div>
-              <div className='gap-3'>
-                <div className='row g-5 pt-4 d-flex align-content-stretch flex-wrap'>
+              <div className='gap-3 mt-4'>
+                <div className='row g-5 d-flex align-content-stretch flex-wrap'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
@@ -152,8 +152,8 @@ export function Template() {
           <div>
             {workflowUserData.length !== 0 ? (
               <>
-                <div className='gap-3'>
-                  <div className='row g-5 pt-4 d-flex align-content-stretch flex-wrap'>
+                <div className='gap-3 mt-4'>
+                  <div className='row g-5 d-flex align-content-stretch flex-wrap'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}

@@ -113,8 +113,10 @@ export function Billing({
       }
     } catch (err: any) {
       toast.error(err.message)
+      setRunCardDetailsApi(false)
     } finally {
       setLoading(false)
+      setRunCardDetailsApi(false)
     }
   }
 

@@ -246,7 +246,8 @@ const TreeStructure = ({
                 : node?.primaryValue + ' ' + node?.secondaryValue
               : node?.workflowAction?.name}
             {(node?.workflowAction?.type === actionType.END ||
-              node?.workflowAction?.type === actionType.ACTION) && (
+              node?.workflowAction?.type === actionType.ACTION ||
+              node?.workflowAction?.type === actionType.CONDITION) && (
               <div className='card-option-wrapper mb-1 ms-1'>
                 <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
                   <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
@@ -699,7 +700,12 @@ const TreeDiagram = ({
       } = await getWorkflowActions()
 
       if (success) {
-        setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type === actionType.ACTION))
+        setDropdownOptionsList(
+          data.filter(
+            (obj: {type: string}) =>
+              obj.type === actionType.ACTION || obj.type === actionType.CONDITION
+          )
+        )
         const endAction = data.filter((item: {type: string}) => item.type === actionType.END)!
         setEndSequenceAction(endAction)
       } else {

@@ -121,10 +121,12 @@ const ToolbarWrapper = () => {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setRunUserDetailsApi(false)
       }
     } catch (err) {
       setApiLoading(false)
       console.log(err)
+      setRunUserDetailsApi(false)
     }
   }
 
@@ -210,9 +212,11 @@ const ToolbarWrapper = () => {
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setReferralTabData(false)
       }
     } catch (err) {
       console.log(err)
+      setReferralTabData(false)
     }
   }
   useEffect(() => {
@@ -261,9 +265,11 @@ const ToolbarWrapper = () => {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setTeamTabData(false)
       }
     } catch (err) {
       console.log(err)
+      setTeamTabData(false)
     }
   }
   useEffect(() => {
@@ -287,6 +293,7 @@ const ToolbarWrapper = () => {
       }
     } catch (error) {
       console.log(error)
+      setTransactionDetails(false)
     }
   }
 
@@ -353,7 +360,7 @@ const ToolbarWrapper = () => {
               }}
             >
               <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-                <div className='mt-8'>
+                <div className='mt-4'>
                   <User
                     key={key}
                     getApiLoading={getApiLoading}
@@ -378,7 +385,7 @@ const ToolbarWrapper = () => {
                     : 'd-none'
                 }`}
               >
-                <div className='mt-8'>
+                <div className='mt-4'>
                   <Billing
                     key={key}
                     billingData={billingData}
@@ -398,7 +405,7 @@ const ToolbarWrapper = () => {
                     : 'd-none'
                 }`}
               >
-                <div className='mt-8'>
+                <div className='mt-4'>
                   <Transaction key={key} transactionData={transactionData} />
                 </div>
               </Tab>
@@ -425,7 +432,7 @@ const ToolbarWrapper = () => {
                 className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
               >
                 {billingData?.productName !== 'Starter' && (
-                  <div className='mt-8'>
+                  <div className='mt-4'>
                     <Team
                       key={key}
                       userList={userList}
@@ -438,7 +445,7 @@ const ToolbarWrapper = () => {
               </Tab>
 
               <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
-                <div className='mt-8'>
+                <div className='mt-4'>
                   <Locale
                     key={key}
                     getLocaleApiLoading={getLocaleApiLoading}
@@ -449,7 +456,7 @@ const ToolbarWrapper = () => {
               </Tab>
 
               <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
-                <div className='mt-8'>
+                <div className='mt-4'>
                   <Referral
                     key={key}
                     paypalId={paypalId}
