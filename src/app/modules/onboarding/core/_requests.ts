@@ -12,6 +12,7 @@ const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
 const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
 const PRO_RATED_PRICE = `${API_URL}/billing/proration`
+const CARD_PROCEED_TO_PAYMENT = `${API_URL}/billing`
 
 //getLocation
 
@@ -63,6 +64,19 @@ export const postProceedToPayment = (paymentToken: string, priceId: string, curr
     currencyId,
   }
   return axios.post(PROCEED_TO_PAYMENT, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+//proceed to payment if card is already there
+export const postProceedToPaymentCard = (planName: string, priceId: string) => {
+  const payload = {
+    planName,
+    priceId,
+  }
+  return axios.put(CARD_PROCEED_TO_PAYMENT, payload, {
     validateStatus() {
       return true
     },
