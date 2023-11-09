@@ -14,7 +14,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
   const navigate = useNavigate()
   const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const {formatMessage} = useIntl()
-  const [loading1, setLoading1] = useState(false)
+  const [loading, setLoading] = useState(false)
   const [, setErrorsArray] = useState<string[]>()
   const {fetchCountryAndTimeZone} = useFetchCountryAndTimeZone()
 
@@ -25,7 +25,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
   const googleLogin = useGoogleLogin({
     onSuccess: async (response) => {
       const locationData = await fetchCountryAndTimeZone()
-      setLoading1(true)
+      setLoading(true)
 
       const {
         data: {data: googleData, errors, success},
@@ -42,7 +42,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
       })
 
       if (success) {
-        setLoading1(false)
+        setLoading(false)
         await saveAuth(googleData)
         setUserToken(googleData.token)
         if (!googleData.chargebeePlanPresent) {
@@ -50,7 +50,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         }
         navigate('/')
       } else {
-        setLoading1(false)
+        setLoading(false)
         setErrorsArray(errors)
         await saveAuth(undefined)
       }
@@ -71,12 +71,12 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
             src={toAbsoluteUrl('/media/svg/brand-logos/google-icon.svg')}
             className='h-24px google-signin-button me-4'
           />
-          {!loading1 && (
+          {!loading && (
             <span className='indicator-label font-size-14'>
               {formatMessage({id: 'Continue with Google'})}
             </span>
           )}
-          {loading1 && (
+          {loading && (
             <span className='indicator-progress' style={{display: 'block'}}>
               {formatMessage({id: 'Please wait...'})}
               <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
