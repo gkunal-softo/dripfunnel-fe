@@ -93,12 +93,14 @@ export function ResetPassword() {
         >
           {(formik) => (
             <Form className='form w-100 px-3' id='kt_login_signin_form'>
-              <div className='text-center mb-11'>
-                <h1 className='text-dark fw-bolder mb-3'>
+              <div className='mb-11'>
+                <h1 className='text-center text-dark fw-bolder mb-3'>
                   {formatMessage({id: 'Reset Password'})}
                 </h1>
-                <div className='text-gray-500 text-center fw-bold fs-4'>
-                  {formatMessage({id: 'Enter new password'})}
+                <div className='fw-bold font-size-14 text-black'>
+                  {formatMessage({
+                    id: 'Enter your new password to regain access to your account. Choose a secure password to protect your information.',
+                  })}
                 </div>
               </div>
 
@@ -126,14 +128,15 @@ export function ResetPassword() {
                 toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.RESET_PASSWORD.RETYPE_PASSWORD'})}
                 isStarRequired={true}
               />
-
-              <CustomButton
-                isSubmitting={formik.isSubmitting}
-                isValid={formik.isValid}
-                buttonText={formatMessage({id: 'Update Password Now'})}
-                loading={loading}
-                height={40}
-              />
+              <div className='d-flex justify-content-end'>
+                <CustomButton
+                  isSubmitting={formik.isSubmitting}
+                  isValid={formik.isValid}
+                  buttonText={formatMessage({id: 'Update Password Now'})}
+                  loading={loading}
+                  height={40}
+                />
+              </div>
             </Form>
           )}
         </Formik>
