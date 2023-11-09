@@ -112,13 +112,7 @@ export function EmailVerification() {
                       img={
                         domain === 'gmail.com'
                           ? '/media/logos/gmail.svg'
-                          : domain === 'outlook.com'
-                          ? '/media/logos/outlook.svg'
-                          : domain === 'live.com'
-                          ? '/media/logos/outlook.svg'
-                          : domain === 'hotmail.com'
-                          ? '/media/logos/outlook.svg'
-                          : ''
+                          : '/media/logos/outlook.svg'
                       }
                     />
                   </a>
