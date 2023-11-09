@@ -252,7 +252,7 @@ export const BillingModal = ({
       } = await proceedToProRated(priceId)
       if (success) {
         setProRatedData(data)
-        toast.success('you have prorated the amount')
+        toast.success(formatMessage({id: 'you have successfully upgraded the plan'}))
       } else {
         setLoading(false)
       }
