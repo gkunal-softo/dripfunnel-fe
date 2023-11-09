@@ -147,6 +147,7 @@ export const AddLeadsModal = ({
           onSubmit={() => {}}
           validationSchema={formKey === 1 ? addLeadsValidationSchema : profileUrlsValidationSchema}
           validateOnMount
+          validateOnMount={true}
         >
           {(formik) => {
             return (
