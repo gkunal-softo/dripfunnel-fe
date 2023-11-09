@@ -4,7 +4,7 @@ import {serialize} from '../../../core/_util'
 const API_URL = process.env.REACT_APP_BASE_API_URL
 export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
 export const CREATE_LEAD_LIST_URL = `${API_URL}/campaign/add-leadlist`
-
+export const ADD_LEADS = `${API_URL}/campaign/add-leads`
 export const GET_ALL_TIMEZONES = `${API_URL}/timezones`
 export const GET_ALL_WORKFLOW = `${API_URL}/workflow`
 export const CREATE_WORKINGHOUR = `${API_URL}/campaign/workinghour`
@@ -52,6 +52,18 @@ export const CreateLeadList = (name: string, linkedInURL: string, campaignId: nu
     campaignId: campaignId,
   }
   return axios.post(`${CREATE_LEAD_LIST_URL}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+export const AddLeads = (name: string, profileURLs: string[], campaignId: number) => {
+  const payload = {
+    name: name,
+    profileLinkedInURLs: profileURLs,
+    campaignId: campaignId,
+  }
+  return axios.post(`${ADD_LEADS}`, payload, {
     validateStatus() {
       return true
     },
