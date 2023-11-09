@@ -82,40 +82,66 @@ export function EmailVerification() {
                   isStarRequired={true}
                 />
                 <div className='d-flex justify-content-center my-8'>
-                  <a
-                    href={
-                      domain === 'gmail.com'
-                        ? `https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com
-                  `
-                        : `https://outlook.live.com/mail/`
-                    }
-                  >
-                    {' '}
-                    <BasicButton
-                      buttonText={
-                        domain === 'gmail.com'
-                          ? formatMessage({id: 'Open Gmail'})
-                          : domain === 'outlook.com'
-                          ? formatMessage({id: 'Open Outlook'})
-                          : domain === 'live.com'
-                          ? formatMessage({id: 'Open Live'})
-                          : domain === 'hotmail.com'
-                          ? formatMessage({id: 'Open Hotmail'})
-                          : ''
-                      }
-                      height='40px'
-                      border='1px solid var(--orange-color)'
-                      color='var(--orange-color)'
-                      textColor='white'
-                      minWidth={75}
-                      hoverColor='var(--orange-hover-color)'
-                      img={
-                        domain === 'gmail.com'
-                          ? '/media/logos/gmail.svg'
-                          : '/media/logos/outlook.svg'
-                      }
-                    />
-                  </a>
+                  {domain === 'gmail.com' && (
+                    <a href={`https://outlook.live.com/mail/`}>
+                      {' '}
+                      <BasicButton
+                        buttonText={formatMessage({id: 'Open Gmail'})}
+                        height='40px'
+                        border='1px solid var(--orange-color)'
+                        color='var(--orange-color)'
+                        textColor='white'
+                        minWidth={75}
+                        hoverColor='var(--orange-hover-color)'
+                        img={'/media/logos/gmail.svg'}
+                      />
+                    </a>
+                  )}
+                  {domain === 'outlook.com' && (
+                    <a href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}>
+                      {' '}
+                      <BasicButton
+                        buttonText={formatMessage({id: 'Open Outlook'})}
+                        height='40px'
+                        border='1px solid var(--orange-color)'
+                        color='var(--orange-color)'
+                        textColor='white'
+                        minWidth={75}
+                        hoverColor='var(--orange-hover-color)'
+                        img={'/media/logos/outlook.svg'}
+                      />
+                    </a>
+                  )}
+                  {domain === 'live.com' && (
+                    <a href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}>
+                      {' '}
+                      <BasicButton
+                        buttonText={formatMessage({id: 'Open Live'})}
+                        height='40px'
+                        border='1px solid var(--orange-color)'
+                        color='var(--orange-color)'
+                        textColor='white'
+                        minWidth={75}
+                        hoverColor='var(--orange-hover-color)'
+                        img={'/media/logos/outlook.svg'}
+                      />
+                    </a>
+                  )}
+                  {domain === 'hotmail.com' && (
+                    <a href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}>
+                      {' '}
+                      <BasicButton
+                        buttonText={formatMessage({id: 'Open Hotmail'})}
+                        height='40px'
+                        border='1px solid var(--orange-color)'
+                        color='var(--orange-color)'
+                        textColor='white'
+                        minWidth={75}
+                        hoverColor='var(--orange-hover-color)'
+                        img={'/media/logos/outlook.svg'}
+                      />
+                    </a>
+                  )}
                 </div>
                 <div className='text-center fw-bold font-size-14 text-black mb-24px'>
                   <Link
