@@ -133,7 +133,7 @@ export const LinkedInModal = ({
           setPassword('')
           toast.error(data.linkedInError)
         }
-        if (data.linkedInError.includes("We could not connect you")) {
+        if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedInModal(false)
           setLoading(false)
@@ -199,7 +199,7 @@ export const LinkedInModal = ({
                     })}
                   </span>
                   {formatMessage({
-                    id: ' account and you can deactivate this connection in your settings anytime',
+                    id: ' account and you can deactivate this connection in your settings anytime.',
                   })}
                 </div>
                 <Formik
