@@ -75,9 +75,9 @@ const AddEndNodeDrawer = ({
               />
             </div>
           </Offcanvas.Header>
-          <Offcanvas.Body className='text-center p-2'>
+          <Offcanvas.Body className='text-center p-2 pb-6'>
             {dropdownOptionsList?.map((option: workflowAction) =>
-              option.isBinary ? null : (
+              option.type === 'CONDITION' ? null : (
                 <div className='d-flex justify-content-center align-items-center'>
                   <div
                     className='new-option-padding p-4 my-2'
@@ -141,7 +141,7 @@ const AddEndNodeDrawer = ({
             </div>
 
             {dropdownOptionsList?.map((option: workflowAction) =>
-              option.isBinary ? (
+              option.type === 'CONDITION' ? (
                 <div className='d-flex justify-content-center align-items-center'>
                   <div
                     className='new-option-padding p-4 my-2'
