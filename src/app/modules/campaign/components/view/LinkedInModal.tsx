@@ -193,7 +193,7 @@ export const LinkedInModal = ({
                     })}
                   </span>
                   {formatMessage({
-                    id: ' account and you can deactivate this connection in your settings anytime',
+                    id: ' account and you can deactivate this connection in your settings anytime.',
                   })}
                 </div>
                 <Formik
