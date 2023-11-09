@@ -83,7 +83,7 @@ export function EmailVerification() {
                 />
                 <div className='d-flex justify-content-center my-8'>
                   {domain === 'gmail.com' && (
-                    <a href={`https://outlook.live.com/mail/`}>
+                    <a href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}>
                       {' '}
                       <BasicButton
                         buttonText={formatMessage({id: 'Open Gmail'})}
@@ -97,41 +97,13 @@ export function EmailVerification() {
                       />
                     </a>
                   )}
-                  {domain === 'outlook.com' && (
-                    <a href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}>
+                  {(domain === 'outlook.com' ||
+                    domain === 'live.com' ||
+                    domain === 'hotmail.com') && (
+                    <a href={`https://outlook.live.com/mail/`}>
                       {' '}
                       <BasicButton
                         buttonText={formatMessage({id: 'Open Outlook'})}
-                        height='40px'
-                        border='1px solid var(--orange-color)'
-                        color='var(--orange-color)'
-                        textColor='white'
-                        minWidth={75}
-                        hoverColor='var(--orange-hover-color)'
-                        img={'/media/logos/outlook.svg'}
-                      />
-                    </a>
-                  )}
-                  {domain === 'live.com' && (
-                    <a href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}>
-                      {' '}
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Open Live'})}
-                        height='40px'
-                        border='1px solid var(--orange-color)'
-                        color='var(--orange-color)'
-                        textColor='white'
-                        minWidth={75}
-                        hoverColor='var(--orange-hover-color)'
-                        img={'/media/logos/outlook.svg'}
-                      />
-                    </a>
-                  )}
-                  {domain === 'hotmail.com' && (
-                    <a href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}>
-                      {' '}
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Open Hotmail'})}
                         height='40px'
                         border='1px solid var(--orange-color)'
                         color='var(--orange-color)'
