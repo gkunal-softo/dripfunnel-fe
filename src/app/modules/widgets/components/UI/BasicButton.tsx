@@ -1,5 +1,6 @@
 import {useIntl} from 'react-intl'
 import {useState} from 'react'
+import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 export const BasicButton = ({
   buttonText,
   height,
@@ -20,6 +21,7 @@ export const BasicButton = ({
   hidden,
   darkTheme,
   btnColor,
+  img,
 }: {
   buttonText?: string
   height?: string
@@ -40,6 +42,7 @@ export const BasicButton = ({
   hidden?: boolean
   darkTheme?: boolean
   btnColor?: string
+  img?: string
 }) => {
   const {formatMessage} = useIntl()
   const [isHovered, setIsHovered] = useState(false)
@@ -70,6 +73,9 @@ export const BasicButton = ({
             color: textColor,
           }}
         >
+          {img && (
+            <img src={toAbsoluteUrl(img)} alt='logo' width='24' height='19' className='me-3' />
+          )}
           {buttonText}
         </span>
       )}

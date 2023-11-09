@@ -94,7 +94,6 @@ export function Registration() {
         setSubmitting(false)
         setLoading(false)
         resetForm()
-        toast.success(formatMessage({id: data}))
         navigate('/auth/email-verification', {state: {email: values.email}})
       } else {
         errors.forEach((error: string) => {
