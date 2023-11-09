@@ -177,9 +177,6 @@ export function User({
     }
   }, [runUserDetailsApi])
 
-  useEffect(() => {
-    getProfileInfo()
-  }, [openLinkedIn])
   return (
     <>
       {getApiLoading && <Spinner />}
@@ -386,12 +383,14 @@ export function User({
           openLinkedInModal={openLinkedInModal}
           setOpenLinkedIn={setOpenLinkedIn}
           setOpenLinkedInModal={setOpenLinkedInModal}
+          getProfileInfo={getProfileInfo}
         ></LinkedInModal>
 
         <DisconnectModal
           openDisconnectModal={openDisconnectModal}
           setOpenDisconnectModal={setOpenDisconnectModal}
           setOpenLinkedIn={setOpenLinkedIn}
+          getProfileInfo={getProfileInfo}
         ></DisconnectModal>
       </div>
     </>

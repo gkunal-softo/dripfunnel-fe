@@ -9,10 +9,12 @@ export const DisconnectModal = ({
   openDisconnectModal,
   setOpenDisconnectModal,
   setOpenLinkedIn,
+  getProfileInfo,
 }: {
   openDisconnectModal: boolean
   setOpenDisconnectModal: React.Dispatch<React.SetStateAction<boolean>>
   setOpenLinkedIn: React.Dispatch<React.SetStateAction<boolean>>
+  getProfileInfo: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
@@ -25,6 +27,7 @@ export const DisconnectModal = ({
       } = await disconnectLinkedInAccount()
       if (success) {
         setOpenLinkedIn(true)
+        getProfileInfo()
         toast.success(formatMessage({id: 'Your LinkedIn account is disconnected.'}))
       } else {
         errors.forEach((error: string) => {
