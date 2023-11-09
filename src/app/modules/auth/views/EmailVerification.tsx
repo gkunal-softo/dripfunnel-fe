@@ -18,11 +18,11 @@ export function EmailVerification() {
     email: '',
   }
 
-  const handleResetVerification = async () => {
+  const handleResetVerification = async (values: any) => {
     try {
       const {
         data: {data, success, errors},
-      } = await resendVerification(initialValues)
+      } = await resendVerification(values)
       if (success) {
         setLinkDisabled(true)
         toast.success(formatMessage({id: data}))
@@ -53,7 +53,7 @@ export function EmailVerification() {
 
   return (
     <>
-      <Formik initialValues={initialValues} onSubmit={() => {}}>
+      <Formik initialValues={initialValues} onSubmit={handleResetVerification}>
         {(formik) => {
           if (email) {
             formik.initialValues.email = email
@@ -83,7 +83,10 @@ export function EmailVerification() {
                 />
                 <div className='d-flex justify-content-center my-8'>
                   {domain === 'gmail.com' && (
-                    <a href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}>
+                    <a
+                      href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}
+                      target='_blank'
+                    >
                       {' '}
                       <BasicButton
                         buttonText={formatMessage({id: 'Open Gmail'})}
@@ -100,7 +103,7 @@ export function EmailVerification() {
                   {(domain === 'outlook.com' ||
                     domain === 'live.com' ||
                     domain === 'hotmail.com') && (
-                    <a href={`https://outlook.live.com/mail/`}>
+                    <a href={`https://outlook.live.com/mail/`} target='_blank'>
                       {' '}
                       <BasicButton
                         buttonText={formatMessage({id: 'Open Outlook'})}
@@ -119,7 +122,7 @@ export function EmailVerification() {
                   <Link
                     to=''
                     className={`link-primary ${isLinkDisabled ? 'disabled-link' : ''}`}
-                    onClick={handleResetVerification}
+                    onClick={() => formik.handleSubmit()}
                   >
                     {formatMessage({id: 'Resend verification link'})}
                   </Link>

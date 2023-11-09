@@ -27,11 +27,11 @@ const TextArea = ({
   isMargin?: string
 }) => {
   return (
-    <div className={`fv-row mb-8 ${margin} ${width ? `col-md-${width}` : ''}`}>
+    <div className={`fv-row ${margin} ${width ? `col-md-${width}` : ''}`}>
       {label && (
         <div className='d-flex justify-content-between'>
           <label
-            className={` form-label font-size-13 text-dark text-capitalize`}
+            className={` form-label font-size-14 text-dark text-capitalize`}
             htmlFor='kt_login_toc_agree'
           >
             {isStarRequired ? (
@@ -56,7 +56,7 @@ const TextArea = ({
         <Field
           // id='t_login_toc_agree'
           className={clsx(
-            'form-control font-size-12 ',
+            'form-control font-size-14 header_bg_color',
             {'is-invalid-local': formik.touched[fieldName] && formik.errors[fieldName]},
             {
               'is-valid-local': formik.touched[fieldName] && !formik.errors[fieldName],
