@@ -148,27 +148,19 @@ export const AddLeadsPage = ({
             </div>
             <div className='d-flex flex-stack pt-5'>
               <div className='d-flex gap-6 justify-content-end w-100'>
-                <BasicButton
-                  buttonText={formatMessage({id: 'Discard'})}
-                  onClick={() => navigate('/campaigns')}
-                  height='40px'
-                  border='1px solid #4776E6'
-                  color='white'
-                  textColor='#4776E6'
-                  padding='12px 24px'
-                  minWidth={100}
-                />
-                <BasicButton
-                  buttonText={formatMessage({id: 'Save'})}
-                  onClick={submitStep}
-                  height='40px'
-                  border='1px solid var(--orange-color)'
-                  color='var(--orange-color)'
-                  textColor='white'
-                  disabled={leadlist.length <= 0}
-                  minWidth={75}
-                  hoverColor='var(--orange-hover-color)'
-                />
+                {leadlist.length > 0 && (
+                  <BasicButton
+                    buttonText={formatMessage({id: 'Next'})}
+                    onClick={submitStep}
+                    height='40px'
+                    border='1px solid var(--orange-color)'
+                    color='var(--orange-color)'
+                    textColor='white'
+                    disabled={leadlist.length <= 0}
+                    minWidth={75}
+                    hoverColor='var(--orange-hover-color)'
+                  />
+                )}
               </div>
             </div>
           </div>
@@ -178,6 +170,7 @@ export const AddLeadsPage = ({
             setleadListLoader={setleadListLoader}
             campaignId={campaignId}
             getAllLeadList={getAllLeadList}
+            leadListLoader={leadListLoader}
           />
         </>
       )}

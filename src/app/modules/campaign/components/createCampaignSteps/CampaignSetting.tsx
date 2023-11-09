@@ -110,7 +110,7 @@ export const CampaignSettings = ({
                         </td>
                       </tr>
                       <tr>
-                        <td>{formatMessage({id: 'Total Leads'})}</td>
+                        <td>{formatMessage({id: 'Lead list count'})}</td>
                         <td>-</td>
                         <td>{totalLeadsCount}</td>
                       </tr>
@@ -144,7 +144,7 @@ export const CampaignSettings = ({
                   <div className='mt-0 fs-6 flex-row mb-md-4 mb-8 '>
                     <div className='ms-8'>
                       <div className=' fw-bold mb-1'>
-                        {formatMessage({id: 'Do not add a lead to the Campaign if:'})}
+                        {formatMessage({id: 'Do not add a lead to the campaign if:'})}
                       </div>
                       <div className='d-flex justify-content-start gap-5 mt-8'>
                         <div>
@@ -179,17 +179,8 @@ export const CampaignSettings = ({
                   {!isCampaignDetails && (
                     <>
                       <BasicButton
-                        buttonText={formatMessage({id: 'Go Back'})}
+                        buttonText={formatMessage({id: 'Back'})}
                         onClick={prevStep}
-                        height='40px'
-                        border='1px solid #ff8f55'
-                        color='white'
-                        textColor='#ff8f55'
-                        padding='12px 24px'
-                        minWidth={52}
-                      />
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Cancel'})}
                         height='40px'
                         border='1px solid #ff8f55'
                         color='white'
@@ -201,7 +192,11 @@ export const CampaignSettings = ({
                   )}
                   <CustomButton
                     isSubmitting={formik.isSubmitting}
-                    buttonText={formatMessage({id: 'Save'})}
+                    buttonText={
+                      !isCampaignDetails
+                        ? formatMessage({id: 'Save & Launch'})
+                        : formatMessage({id: 'Save'})
+                    }
                     height={40}
                     isValid={formik.isValid}
                     isdisable={isCampaignDetails ? !formik.dirty : false}

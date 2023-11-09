@@ -151,7 +151,11 @@ export const SelectWorkflowPage = ({
                     <div className='row g-6 g-xl-9 p-5'>
                       {!loader ? (
                         !systemTemplates.length ? (
-                          <NoDataPage />
+                          <NoDataPage
+                            noDataText={formatMessage({
+                              id: 'Oops!! The screen is currently empty.',
+                            })}
+                          />
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
                             <div className='col-md-5 col-xl-3' key={item.workflowId}>
@@ -163,7 +167,7 @@ export const SelectWorkflowPage = ({
                                   name={item.name}
                                   user={item.user}
                                   thumbnailImg={toAbsoluteUrl(
-                                    '/media/illustrations/misc/workflow.svg'
+                                    '/media/illustrations/misc/workflowImg.svg'
                                   )}
                                   selectedCardId={selectedCardId}
                                   cardId={item.workflowId}
@@ -192,18 +196,22 @@ export const SelectWorkflowPage = ({
                         <Spinner />
                       </div>
                     ) : !userTemplates.length ? (
-                      <NoDataPage />
+                      <NoDataPage
+                        noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                      />
                     ) : (
                       userTemplates?.map((item: workflowAction) => (
                         <div className='col-md-5 col-xl-3' key={item.workflowId}>
                           <button
-                            className='btn p-0 m-0'
+                            className='btn p-0 m-0 w-100'
                             onClick={() => selectWorkFlow(item.workflowId)}
                           >
                             <WorkflowCards
                               name={item.name}
                               user={item.user}
-                              thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
+                              thumbnailImg={toAbsoluteUrl(
+                                '/media/illustrations/misc/workflowImg.svg'
+                              )}
                               selectedCardId={selectedCardId}
                               cardId={item.workflowId}
                               saveOn={item.updatedAt ? item.updatedAt : ''}
@@ -227,17 +235,7 @@ export const SelectWorkflowPage = ({
                 textColor='var(--orange-color)'
                 padding='12px 16px'
                 onClick={prevStep}
-                buttonText='Go Back'
-                minWidth={56}
-              />
-              <BasicButton
-                height='40px'
-                border='1px solid var(--orange-color)'
-                color='#fff'
-                textColor='var(--orange-color)'
-                padding='12px 16px'
-                onClick={() => navigate('/updates/templates')}
-                buttonText='Cancel'
+                buttonText='Back'
                 minWidth={56}
               />
 
@@ -247,7 +245,7 @@ export const SelectWorkflowPage = ({
                 color='#e88b5b'
                 textColor='white'
                 padding='12px 24px'
-                buttonText='Select template'
+                buttonText='Select Workflow'
                 minWidth={56}
                 onClick={selectWorkflow}
                 disabled={saveBtnWorkflow}

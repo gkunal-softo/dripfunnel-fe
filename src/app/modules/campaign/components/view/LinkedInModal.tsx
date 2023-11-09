@@ -115,17 +115,25 @@ export const LinkedInModal = ({
         if (
           data.linkedInError != null &&
           data.linkedInError != 'Success' &&
-          data.linkedInError != 'Invalid, Username or password'
+          data.linkedInError != 'Invalid Username or Password'
         ) {
           await postLinkedinMessage(data.linkedInError)
           toast.error(data.linkedInError)
         }
-        if (data.linkedInError == 'Success') {
+        if (data.linkedInError === 'Success') {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedIn(false)
           setOpenLinkedInModal(false)
         }
-        if (data.linkedInError == 'Invalid, Username or password') {
+        if (data.linkedInError === 'Invalid Username or Password') {
+          await postLinkedinMessage(data.linkedInError)
+          setOpenLinkedInModal(false)
+          setLoading(false)
+          setEmail('')
+          setPassword('')
+          toast.error(data.linkedInError)
+        }
+        if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedInModal(false)
           setLoading(false)
@@ -191,7 +199,7 @@ export const LinkedInModal = ({
                     })}
                   </span>
                   {formatMessage({
-                    id: ' account and you can deactivate this connection in your settings anytime',
+                    id: ' account and you can deactivate this connection in your settings anytime.',
                   })}
                 </div>
                 <Formik

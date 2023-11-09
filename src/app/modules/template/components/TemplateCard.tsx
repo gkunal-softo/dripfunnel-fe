@@ -94,14 +94,14 @@ export function TemplateCard({
               {userId && teamId && (
                 <img
                   className='delete-icon cursor-pointer'
-                  src={toAbsoluteUrl('/media/icons/investor-updates/deleteRed.svg')}
+                  src={toAbsoluteUrl('/media/icons/investor-updates/deleteIcon.svg')}
                   alt='delete'
-                  height='18px'
-                  width='18px'
+                  height='24px'
+                  width='24px'
                 />
               )}
             </div>
-            <div className='d-flex justify-content-center align-items-center p-6'>
+            <div className='d-flex justify-content-center align-items-center p-6 image-border'>
               <img
                 src={thumbnailImg}
                 className={`img-fluid ${userId && teamId ? 'pt-6' : ''}`}

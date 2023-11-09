@@ -131,7 +131,7 @@ export function Template() {
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
-                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
+                      thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflowImg.svg')}
                       lastEditedDate={cardData?.updatedAt}
                       creationDate={cardData?.createdAt}
                       workflowId={cardData?.workflowId}
@@ -157,7 +157,7 @@ export function Template() {
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}
-                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
+                        thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflowImg.svg')}
                         lastEditedDate={cardData?.updatedAt}
                         creationDate={cardData?.createdAt}
                         workflowId={cardData?.workflowId}
@@ -174,8 +174,10 @@ export function Template() {
                 </div>
               </>
             ) : (
-              <div className='py-14 bg-white'>
-                <NoDataPage />
+              <div className='py-14 bg-white mt-4 no-data-radius'>
+                <NoDataPage
+                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                />
               </div>
             )}
           </div>
