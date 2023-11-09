@@ -433,9 +433,34 @@
 .node-end-add-temp {
   margin: 0 2.5rem 0 2.5rem;
 }
+.orange-button {
+  color: var(--orange-hover-color);
+}
 .upload-options-drawer-wrapper {
-  width: 280px;
+  width: 280px !important;
 }
 .no-data-radius {
   border-radius: 0.625rem;
+}
+.new-option-padding {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  height: 40px;
+  padding: 8px 16px;
+  background-color: var(--blue-color);
+  color: var(--plain-white) !important;
+  &:hover {
+    color: var(--orange-hover-color) !important;
+  }
+  border-radius: 4px;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.new-tooltip {
+  width: 20px;
+  height: 20px;
+  margin-top: -5px;
 }

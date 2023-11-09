@@ -220,7 +220,7 @@ export const TimePreferences = ({
               return (
                 <>
                   <Form>
-                    <div className={`${!isCampaignDetails ? 'mt-md-8' : ''} w-100`}>
+                    <div className={`${!isCampaignDetails ? 'mt-md-10' : ''} w-100`}>
                       <div className=' w-100'>
                         <div>
                           <div className='col-md-8'>
@@ -238,7 +238,7 @@ export const TimePreferences = ({
                             </div>
                           </div>
                         </div>
-                        <div className='mb-6 '>
+                        <div>
                           <div className='col-md-8'>
                             <div className='row'>
                               <SelectInput
@@ -290,18 +290,8 @@ export const TimePreferences = ({
                         {!isCampaignDetails && (
                           <>
                             <BasicButton
-                              buttonText={formatMessage({id: 'Go Back'})}
+                              buttonText={formatMessage({id: 'Back'})}
                               onClick={prevStep}
-                              height='40px'
-                              border='1px solid #ff8f55'
-                              color='white'
-                              textColor='#ff8f55'
-                              padding='12px 24px'
-                              minWidth={52}
-                            />
-
-                            <BasicButton
-                              buttonText={formatMessage({id: 'Cancel'})}
                               height='40px'
                               border='1px solid #ff8f55'
                               color='white'
@@ -311,11 +301,14 @@ export const TimePreferences = ({
                             />
                           </>
                         )}
-
                         <CustomButton
                           isSubmitting={formik.isSubmitting}
                           isValid={formik.isValid}
-                          buttonText={formatMessage({id: 'Save'})}
+                          buttonText={
+                            !isCampaignDetails
+                              ? formatMessage({id: 'Save & Proceed'})
+                              : formatMessage({id: 'Save'})
+                          }
                           height={40}
                           marginButtom={'m-0'}
                         />

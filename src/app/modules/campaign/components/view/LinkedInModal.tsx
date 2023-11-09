@@ -23,10 +23,12 @@ export const LinkedInModal = ({
   openLinkedInModal,
   setOpenLinkedInModal,
   setOpenLinkedIn,
+  getProfileInfo,
 }: {
   openLinkedInModal: boolean
   setOpenLinkedInModal: (value: boolean) => void
   setOpenLinkedIn: (value: boolean) => void
+  getProfileInfo: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [openOtpModal, setOpenOtpModal] = useState<boolean>(false)
@@ -115,17 +117,26 @@ export const LinkedInModal = ({
         if (
           data.linkedInError != null &&
           data.linkedInError != 'Success' &&
-          data.linkedInError != 'Invalid, Username or password'
+          data.linkedInError != 'Invalid Username or Password' &&
+          !data.linkedInError.includes('We could not connect you')
         ) {
           await postLinkedinMessage(data.linkedInError)
           toast.error(data.linkedInError)
         }
-        if (data.linkedInError == 'Success') {
+        if (data.linkedInError === 'Success') {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedIn(false)
+          getProfileInfo()
           setOpenLinkedInModal(false)
         }
-        if (data.linkedInError == 'Invalid, Username or password') {
+        if (data.linkedInError === 'Invalid Username or Password') {
+          await postLinkedinMessage(data.linkedInError)
+          setLoading(false)
+          setEmail('')
+          setPassword('')
+          toast.error(data.linkedInError)
+        }
+        if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedInModal(false)
           setLoading(false)
@@ -161,12 +172,7 @@ export const LinkedInModal = ({
   }, [openLinkedInModal])
   return (
     <>
-      <Modal
-        show={openLinkedInModal}
-        onHide={() => setOpenLinkedInModal(false)}
-        aria-labelledby='contained-modal-title-vcenter'
-        centered
-      >
+      <Modal show={openLinkedInModal} aria-labelledby='contained-modal-title-vcenter' centered>
         <Modal.Body>
           {!openOtpModal ? (
             <>
@@ -191,7 +197,7 @@ export const LinkedInModal = ({
                     })}
                   </span>
                   {formatMessage({
-                    id: ' account and you can deactivate this connection in your settings anytime',
+                    id: ' account and you can deactivate this connection in your settings anytime.',
                   })}
                 </div>
                 <Formik
@@ -240,6 +246,7 @@ export const LinkedInModal = ({
                                 setOpenLinkedInModal(false)
                                 setLoading(false)
                               }}
+                              disabled={loading}
                               buttonText='Cancel'
                               minWidth={56}
                             />
@@ -301,6 +308,7 @@ export const LinkedInModal = ({
                               }}
                               buttonText='Cancel'
                               minWidth={56}
+                              disabled={loading1}
                             />
                           </div>
                           <CustomButton

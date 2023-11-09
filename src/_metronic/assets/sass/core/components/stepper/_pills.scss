@@ -99,10 +99,9 @@
     // Current
     &.current {
       transition: $transition-link;
-
       .stepper-icon {
         transition: $transition-link;
-        background-color: var(--kt-stepper-icon-bg-color-current);
+        background-color: var(--kt-stepper-icon-check-color-completed);
         border: var(--kt-stepper-icon-border-current);
 
         .stepper-check {
@@ -133,7 +132,7 @@
     &.completed {
       .stepper-icon {
         transition: $transition-link;
-        background-color: var(--kt-stepper-icon-check-color-completed);
+        background-color: var(--kt-stepper-icon-bg-color-current);
         border: var(--kt-stepper-icon-border-completed);
 
         .stepper-check {
