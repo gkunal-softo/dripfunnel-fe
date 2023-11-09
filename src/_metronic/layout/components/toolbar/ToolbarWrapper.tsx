@@ -121,10 +121,12 @@ const ToolbarWrapper = () => {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setRunUserDetailsApi(false)
       }
     } catch (err) {
       setApiLoading(false)
       console.log(err)
+      setRunUserDetailsApi(false)
     }
   }
 
@@ -210,9 +212,11 @@ const ToolbarWrapper = () => {
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setReferralTabData(false)
       }
     } catch (err) {
       console.log(err)
+      setReferralTabData(false)
     }
   }
   useEffect(() => {
@@ -261,9 +265,11 @@ const ToolbarWrapper = () => {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setTeamTabData(false)
       }
     } catch (err) {
       console.log(err)
+      setTeamTabData(false)
     }
   }
   useEffect(() => {
@@ -287,6 +293,7 @@ const ToolbarWrapper = () => {
       }
     } catch (error) {
       console.log(error)
+      setTransactionDetails(false)
     }
   }
 
