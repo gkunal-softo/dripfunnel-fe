@@ -47,11 +47,7 @@ export const AddLeadsModal = ({
       if (parts[i].startsWith('https://www.linkedin.com/in/')) {
         if (i + 1 < parts.length) {
           const checkProfile = parts[i + 1].split(/[^a-zA-Z0-9-]+/)
-          if (
-            checkProfile.length > 0 &&
-            !/^\d/.test(checkProfile[0]) &&
-            checkProfile[0].charAt(0) !== '-'
-          ) {
+          if (checkProfile.length > 0 && /^[a-zA-Z]/.test(checkProfile[0])) {
             const firstString = checkProfile[0]
             if (firstString[firstString.length - 1] === '-') {
               checkProfile[0] = firstString.slice(0, -1)
@@ -126,7 +122,10 @@ export const AddLeadsModal = ({
   const profileUrlsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
     profileURLs: Yup.string()
-      .matches(/^https:\/\/www\.linkedin\.com\/.*/, 'Please enter valid url format')
+      .matches(
+        /^https:\/\/www\.linkedin\.com\/in\/[a-zA-Z][\s\S]*$/,
+        'Please enter valid url format'
+      )
       .required('LinkedIn Profile URL is required'),
   })
 
