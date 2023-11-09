@@ -1,4 +1,5 @@
 import axios from 'axios'
+import {BILLING_DATA} from '../../profile/core/_requests'
 const API_URL = process.env.REACT_APP_BASE_API_URL
 const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
 
@@ -12,7 +13,6 @@ const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
 const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
 const PRO_RATED_PRICE = `${API_URL}/billing/proration`
-const CARD_PROCEED_TO_PAYMENT = `${API_URL}/billing`
 
 //getLocation
 
@@ -76,7 +76,7 @@ export const postProceedToPaymentCard = (planName: string, priceId: string) => {
     planName,
     priceId,
   }
-  return axios.put(CARD_PROCEED_TO_PAYMENT, payload, {
+  return axios.put(BILLING_DATA, payload, {
     validateStatus() {
       return true
     },
