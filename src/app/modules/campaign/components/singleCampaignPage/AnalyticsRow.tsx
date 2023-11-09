@@ -294,7 +294,7 @@ export const AnalyticsRow = ({
                         </span>
                       </p>
                     </div>
-                    <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
+                    <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created At'})}</p>
                   </td>
                   <td className='pt-3'>
                     <div className='d-flex flex-column'>
