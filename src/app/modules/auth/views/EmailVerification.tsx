@@ -5,6 +5,7 @@ import {Link, useLocation} from 'react-router-dom'
 import {resendVerification} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useEffect, useState} from 'react'
+import {BasicButton} from '../../widgets/components/UI/BasicButton'
 
 export function EmailVerification() {
   const {formatMessage} = useIntl()
@@ -80,6 +81,48 @@ export function EmailVerification() {
                   toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LOGIN.EMAIL'})}
                   isStarRequired={true}
                 />
+                <div className='d-flex justify-content-center my-8'>
+                  <a
+                    href={
+                      domain === 'gmail.com'
+                        ? `https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com
+                  `
+                        : `https://outlook.live.com/mail/`
+                    }
+                  >
+                    {' '}
+                    <BasicButton
+                      buttonText={
+                        domain === 'gmail.com'
+                          ? formatMessage({id: 'Open Gmail'})
+                          : domain === 'outlook.com'
+                          ? formatMessage({id: 'Open Outlook'})
+                          : domain === 'live.com'
+                          ? formatMessage({id: 'Open Live'})
+                          : domain === 'hotmail.com'
+                          ? formatMessage({id: 'Open Hotmail'})
+                          : ''
+                      }
+                      height='40px'
+                      border='1px solid var(--orange-color)'
+                      color='var(--orange-color)'
+                      textColor='white'
+                      minWidth={75}
+                      hoverColor='var(--orange-hover-color)'
+                      img={
+                        domain === 'gmail.com'
+                          ? '/media/logos/gmail.svg'
+                          : domain === 'outlook.com'
+                          ? '/media/logos/outlook.svg'
+                          : domain === 'live.com'
+                          ? '/media/logos/outlook.svg'
+                          : domain === 'hotmail.com'
+                          ? '/media/logos/outlook.svg'
+                          : ''
+                      }
+                    />
+                  </a>
+                </div>
                 <div className='text-center fw-bold font-size-14 text-black mb-24px'>
                   <Link
                     to=''
@@ -93,10 +136,6 @@ export function EmailVerification() {
                   <Link to='/auth/registration/' className='link-primary'>
                     {formatMessage({id: 'Back to signup'})}
                   </Link>
-                </div>
-                <div>
-                  {domain === 'gmail.com' && 'gmail button'}
-                  {domain === 'outlook.com' && 'outlook button'}
                 </div>
               </Form>
             </>

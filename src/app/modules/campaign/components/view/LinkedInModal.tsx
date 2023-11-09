@@ -133,7 +133,7 @@ export const LinkedInModal = ({
           setPassword('')
           toast.error(data.linkedInError)
         }
-        if (data.linkedInError.includes("We could not connect you")) {
+        if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedInModal(false)
           setLoading(false)
