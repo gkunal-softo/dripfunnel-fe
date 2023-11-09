@@ -83,6 +83,7 @@ export const AddLeadsModal = ({
           initialValues={initialValues}
           onSubmit={() => {}}
           validationSchema={addLeadsValidationSchema}
+          validateOnMount={true}
         >
           {(formik) => {
             return (
