@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useState, useEffect} from 'react'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
@@ -6,8 +6,15 @@ import {FileUpload} from '../../../widgets/components/FileUpload'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import TextInput from '../../../widgets/components/Input/TextInput'
+import TextArea from '../../../widgets/components/Input/TextArea'
 
-export const CampaignModalTab = ({formik}: {formik?: any}) => {
+export const CampaignModalTab = ({
+  formik,
+  setFormKey,
+}: {
+  formik?: any
+  setFormKey: (value: number) => void
+}) => {
   const {formatMessage} = useIntl()
   // useStates
   const [key, setKey] = useState(1)
@@ -19,6 +26,9 @@ export const CampaignModalTab = ({formik}: {formik?: any}) => {
   const handleClose = () => {
     setModelStatus(false)
   }
+  useEffect(() => {
+    setFormKey(key)
+  }, [key])
   return (
     <>
       <>
@@ -70,13 +80,12 @@ export const CampaignModalTab = ({formik}: {formik?: any}) => {
                     tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PASTE_PROFILE_URL'})}
                   />
                 </div>
-                <textarea
-                  required
-                  className='custom-profileUrl-box mt-3 ps-6'
-                  id='w3review'
-                  name='w3review'
-                  placeholder={formatMessage({id: 'https:'})}
-                ></textarea>
+                <TextArea
+                  fieldName={'profileURLs'}
+                  formik={formik}
+                  placeholder={'Leads Profile URLs'}
+                  margin={'m-0 mt-2'}
+                />
               </div>
             </div>
           </Tab>
