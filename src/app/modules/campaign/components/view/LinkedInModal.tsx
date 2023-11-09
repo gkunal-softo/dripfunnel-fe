@@ -115,7 +115,8 @@ export const LinkedInModal = ({
         if (
           data.linkedInError != null &&
           data.linkedInError != 'Success' &&
-          data.linkedInError != 'Invalid Username or Password'
+          data.linkedInError != 'Invalid Username or Password' &&
+          !data.linkedInError.includes('We could not connect you')
         ) {
           await postLinkedinMessage(data.linkedInError)
           toast.error(data.linkedInError)
