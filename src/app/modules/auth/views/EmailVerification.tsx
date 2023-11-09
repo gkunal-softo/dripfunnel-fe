@@ -11,6 +11,7 @@ export function EmailVerification() {
   const [isLinkDisabled, setLinkDisabled] = useState(true)
   const location = useLocation()
   const {email} = location.state || ''
+  const [domain, setDomain] = useState<string>()
 
   const initialValues = {
     email: '',
@@ -42,6 +43,12 @@ export function EmailVerification() {
       setLinkDisabled(false)
     }, 30000)
   }, [])
+
+  useEffect(() => {
+    if (email) {
+      setDomain(email.split('@')[1])
+    }
+  }, [email])
 
   return (
     <>
@@ -86,6 +93,10 @@ export function EmailVerification() {
                   <Link to='/auth/registration/' className='link-primary'>
                     {formatMessage({id: 'Back to signup'})}
                   </Link>
+                </div>
+                <div>
+                  {domain === 'gmail.com' && 'gmail button'}
+                  {domain === 'outlook.com' && 'outlook button'}
                 </div>
               </Form>
             </>
