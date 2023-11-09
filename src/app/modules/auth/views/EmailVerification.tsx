@@ -88,12 +88,12 @@ export function EmailVerification() {
                       <BasicButton
                         buttonText={formatMessage({id: 'Open Gmail'})}
                         height='40px'
-                        border='1px solid var(--orange-color)'
-                        color='var(--orange-color)'
-                        textColor='white'
+                        border='1px solid #145DA3'
                         minWidth={75}
-                        hoverColor='var(--orange-hover-color)'
                         img={'/media/logos/gmail.svg'}
+                        color='#FFFFFF'
+                        textColor='#145DA3'
+                        padding='16px'
                       />
                     </a>
                   )}
