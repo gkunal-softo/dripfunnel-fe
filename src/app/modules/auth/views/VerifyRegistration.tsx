@@ -38,6 +38,7 @@ export const VerifyRegistration = () => {
     } else {
       console.log('token is not rendering')
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return null
