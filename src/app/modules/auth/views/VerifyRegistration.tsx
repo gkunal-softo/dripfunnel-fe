@@ -7,7 +7,7 @@ import {useIntl} from 'react-intl'
 
 export const VerifyRegistration = () => {
   const {registerToken} = useParams()
-  const {saveAuth, setUserToken, setNewTeam} = useAuth()
+  const {saveAuth, setUserToken, setNewTeam, userToken, logout} = useAuth()
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
 
@@ -38,7 +38,6 @@ export const VerifyRegistration = () => {
     } else {
       console.log('token is not rendering')
     }
-
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

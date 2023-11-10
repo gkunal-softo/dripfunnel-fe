@@ -25,6 +25,7 @@ export function Activity() {
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
+  const [isShieldOn, setIsShieldOn] = useState(false)
 
   const rangeArr = [
     {rangeId: 5, range: 5},
@@ -46,7 +47,7 @@ export function Activity() {
     }
   }, [isDragged])
 
-  const updateUserLimit = async (body: Record<string, string | number>) => {
+  const updateUserLimit = async (body: Record<string, string | number | boolean>) => {
     try {
       const {
         data: {success, errors},
@@ -76,6 +77,7 @@ export function Activity() {
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
+        setIsShieldOn(data?.activityShieldEnabled?.userLimit)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -97,6 +99,22 @@ export function Activity() {
       setInitialRange(activityControl.range)
     }
   }, [activityControl, userActivityControl])
+
+  const handleToggle = async () => {
+    if (isShieldOn) {
+      setIsShieldOn(false)
+      const body: Record<string, number | boolean> = {}
+      body['userActivityLimitId'] = userActivityLimitId
+      body['activityShieldEnabled'] = false
+      updateUserLimit(body)
+    } else {
+      setIsShieldOn(true)
+      const body: Record<string, number | boolean> = {}
+      body['userActivityLimitId'] = userActivityLimitId
+      body['activityShieldEnabled'] = true
+      updateUserLimit(body)
+    }
+  }
 
   return (
     <>
@@ -196,7 +214,12 @@ export function Activity() {
                         <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
                           {formatMessage({id: 'LinkedIn Profile Shield'})}
                         </h1>{' '}
-                        <Form.Check type='switch' id='custom-switch' />
+                        <Form.Check
+                          type='switch'
+                          id='custom-switch'
+                          checked={isShieldOn}
+                          onChange={handleToggle}
+                        />
                       </div>
                       <div>
                         <p>

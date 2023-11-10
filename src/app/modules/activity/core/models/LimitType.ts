@@ -9,6 +9,7 @@ export interface LimitType {
   views: Limit
   range: number
   userActivityLimitId: number
+  activityShieldEnabled: Limit
 }
 
 export interface Limit {
