@@ -834,5 +834,12 @@
   "Do not add a lead to the campaign if:": "Do not add a lead to the campaign if:",
   "you have successfully upgraded the plan": "you have successfully upgraded the plan",
   "Plan Upgraded Successfully": "Plan Upgraded Successfully",
-  "Payment Added Successfully": "Payment Added Successfully"
+  "Payment Added Successfully": "Payment Added Successfully",
+  "Campaign name is required": "Campaign name is required",
+  "(Billed Yearly)": "(Billed Yearly)",
+  "Otp is required": "Otp is required",
+  "Maximum 6 characters": "Maximum 6 characters",
+  "Pay Now": "Pay Now",
+  "Created At": "Created At",
+  "Save on :": "Save on :"
 }
