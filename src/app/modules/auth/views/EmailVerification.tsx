@@ -20,22 +20,23 @@ export function EmailVerification() {
 
   const handleResetVerification = async (values: any) => {
     try {
+      setLinkDisabled(true)
       const {
         data: {data, success, errors},
       } = await resendVerification(values)
       if (success) {
-        setLinkDisabled(true)
         toast.success(formatMessage({id: data}))
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
       }
+    } catch (err) {
+      console.log(err)
+    } finally {
       setTimeout(() => {
         setLinkDisabled(false)
       }, 30000)
-    } catch (err) {
-      console.log(err)
     }
   }
 
@@ -121,8 +122,8 @@ export function EmailVerification() {
                 <div className='text-center fw-bold font-size-14 text-black mb-24px'>
                   <Link
                     to=''
-                    className={`link-primary ${isLinkDisabled ? 'disabled-link' : ''}`}
-                    onClick={() => formik.handleSubmit()}
+                    className={`${isLinkDisabled ? 'disabled link-grey' : 'link-primary'}`}
+                    onClick={() => !isLinkDisabled && formik.handleSubmit()}
                   >
                     {formatMessage({id: 'Resend verification link'})}
                   </Link>

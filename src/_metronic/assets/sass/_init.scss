@@ -245,6 +245,14 @@ input[type='date']::-webkit-calendar-picker-indicator {
     color: var(--blue-hover-color) !important;
   }
 }
+
+.link-grey {
+  color: grey !important;
+  &:hover {
+    color: black !important;
+  }
+}
+
 .h-52px {
   height: 52px;
 }
