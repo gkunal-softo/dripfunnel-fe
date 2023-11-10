@@ -77,10 +77,11 @@ export function TemplateCard({
   }, [status])
   return (
     <>
-      <div className='col px-3 template-col'>
+      {/* <div className='col px-3 template-col'>
         <div className='Template-Card-Wrapper'>
           <div className='card'>
-            {userId && teamId && (
+          <div>
+          {userId && teamId && (
               <p className='edit-icon font-size-12'>
                 {formatMessage({id: 'Last edited :'})}&nbsp;
                 <span>
@@ -158,6 +159,99 @@ export function TemplateCard({
                     </span>
                   </div>
                 </button>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div> */}
+      <div className='col px-3 template-col'>
+        <div className='Template-Card-Wrapper'>
+          <div className='card'>
+            <div className='image-border p-5'>
+              {userId && teamId && (
+                <p className='font-size-12 view-text'>
+                  {formatMessage({id: 'Last edited :'})}&nbsp;
+                  <span>
+                    {getDateValue(lastEditedDate?.toString())
+                      ? getDateValue(lastEditedDate?.toString())
+                      : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
+                  </span>
+                </p>
+              )}
+              <div onClick={() => setOpenDeleteModal(true)}>
+                {userId && teamId && (
+                  <img
+                    className='delete-icon cursor-pointer'
+                    src={toAbsoluteUrl('/media/icons/investor-updates/deleteIcon.svg')}
+                    alt='delete'
+                    height='24px'
+                    width='24px'
+                  />
+                )}
+              </div>
+              <div className='d-flex justify-content-center align-items-center'>
+                <img
+                  src={thumbnailImg}
+                  className={`img-fluid ${userId && teamId ? '' : ''}`}
+                  alt='Card'
+                />
+              </div>
+            </div>
+            <div className='p-5'>
+              <div className='pb-5 d-flex flex-column'>
+                <h5 className='card-title m-0 font-size-16 pb-3 font-weight-600'>{btnText}</h5>
+                <div className='font-size-12 text-black font-weight-400'>
+                  {formatMessage({id: 'Save on :'})}
+                  <span className='ms-1'>
+                    {getDateValue(creationDate?.toString())
+                      ? getDateValue(creationDate?.toString())
+                      : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}
+                  </span>
+                </div>
+              </div>
+              <div
+                className={`d-flex ${status ? 'justify-content-between' : 'justify-content-end'}`}
+              >
+                {status && (
+                  <div
+                    className={`${
+                      status === 'COMPLETE' ? 'complete' : 'incomplete'
+                    } d-flex align-self-center rounded-pill px-4 py-2 mb-3`}
+                  >
+                    <p className='font-size-10 font-weight-500 m-0'>{formattedStatus}</p>
+                  </div>
+                )}
+                <div>
+                  <button className='btn p-3 px-4 text-center ms-2 view-btn'>
+                    <div
+                      className='d-flex justify-space-between cursor-pointer'
+                      onClick={() => navigate(`${workflowId}`)}
+                    >
+                      {userId && teamId ? (
+                        <img
+                          src={toAbsoluteUrl('/media/icons/duotune/general/edit.svg')}
+                          alt='delete'
+                          height='16px'
+                          width='16px'
+                          className='me-2'
+                        />
+                      ) : (
+                        <img
+                          className='me-3'
+                          width='18px'
+                          height='18px'
+                          src={toAbsoluteUrl('/media/icons/duotune/general/view.svg')}
+                        />
+                      )}
+                      <span className='view-text'>
+                        {userId && teamId
+                          ? formatMessage({id: 'Edit'})
+                          : formatMessage({id: 'View'})}
+                      </span>
+                    </div>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
