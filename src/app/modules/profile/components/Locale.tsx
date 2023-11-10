@@ -180,6 +180,7 @@ export const Locale = ({
       }
     } catch (err) {
       console.log(err)
+      setRunTimezoneApi(false)
     }
   }
   useEffect(() => {

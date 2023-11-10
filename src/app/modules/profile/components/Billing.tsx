@@ -113,8 +113,10 @@ export function Billing({
       }
     } catch (err: any) {
       toast.error(err.message)
+      setRunCardDetailsApi(false)
     } finally {
       setLoading(false)
+      setRunCardDetailsApi(false)
     }
   }
 
@@ -210,7 +212,7 @@ export function Billing({
                   </p>
                 </div>
               </div>
-              {billingData?.status !== 'canceled' && cardDigits ? (
+              {!(billingData?.status === Status.TRIAL) && cardDigits ? (
                 <>
                   <div className='col-md-5 d-flex flex-column'>
                     <h4 className='card-label fs-5'>{formatMessage({id: 'Payment Method'})}</h4>

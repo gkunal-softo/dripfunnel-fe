@@ -1,4 +1,5 @@
 import axios from 'axios'
+import {BILLING_DATA} from '../../profile/core/_requests'
 const API_URL = process.env.REACT_APP_BASE_API_URL
 const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
 
@@ -11,6 +12,7 @@ const POST_LINKEDIN_MESSAGE = `${API_URL}/user/post/linkedin-message`
 const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
 const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
+const PRO_RATED_PRICE = `${API_URL}/billing/proration`
 
 //getLocation
 
@@ -68,6 +70,19 @@ export const postProceedToPayment = (paymentToken: string, priceId: string, curr
   })
 }
 
+//proceed to payment if card is already there
+export const postProceedToPaymentCard = (planName: string, priceId: string) => {
+  const payload = {
+    planName,
+    priceId,
+  }
+  return axios.put(BILLING_DATA, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
 export const getLinkedinMessage = () => {
   return axios.get(GET_LINKEDIN_MESSAGE, {
     validateStatus() {
@@ -98,6 +113,14 @@ export const cardDetails = () => {
 
 export const provisionResources = () => {
   return axios.post(`${PROVISION_RESOURCES}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const proceedToProRated = (priceId: string) => {
+  return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}`, {
     validateStatus() {
       return true
     },
