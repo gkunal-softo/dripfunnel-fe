@@ -278,7 +278,7 @@ export const CampaignListTableBody = ({
             <div className='d-flex flex-column'>
               <div
                 className={`toggle-button ${
-                  status === campaignStatus.ACTIVE ? 'active' : 'not-active'
+                  status === campaignStatus.ACTIVE ? 'active cursor-pointer' : 'not-active cursor-pointer'
                 } 
                 ${status === campaignStatus.DRAFT ? 'show-tooltip' : 'cursor-pointer'}
                 mt-n2 position-relative`}
