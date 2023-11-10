@@ -46,6 +46,7 @@ export const AnalyticsRow = ({
   const [deletingCampaignInside, setDeletingCampaignInside] = useState<boolean>(false)
   const {getDateValue} = useDateFormat()
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
+  const [campaignStatusStr, setCampaignStatusStr] = useState<string | undefined>(data?.status)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -95,8 +96,10 @@ export const AnalyticsRow = ({
       return null
     } else {
       if (data?.status === campaignStatus.INACTIVE) {
+        setCampaignStatusStr(campaignStatus.ACTIVE)
         updateInactiveToActive(data?.campaignId)
       } else if (data?.status === campaignStatus.ACTIVE) {
+        setCampaignStatusStr(campaignStatus.INACTIVE)
         updateActiveToInactive(data!.campaignId)
       }
     }
@@ -300,7 +303,7 @@ export const AnalyticsRow = ({
                     <div className='d-flex flex-column'>
                       <div
                         className={`toggle-button ${
-                          data?.status === campaignStatus.ACTIVE
+                          campaignStatusStr === campaignStatus.ACTIVE
                             ? 'active cursor-pointer'
                             : 'not-active cursor-pointer'
                         } mt-n2`}
@@ -310,9 +313,9 @@ export const AnalyticsRow = ({
                       </div>
                       <div className='mt-4'>
                         <p className='me-5 mt-n2 table-body-fix-text active-text'>
-                          {data?.status === campaignStatus.ACTIVE
+                          {campaignStatusStr === campaignStatus.ACTIVE
                             ? 'Active'
-                            : data?.status === campaignStatus.INACTIVE
+                            : campaignStatusStr === campaignStatus.INACTIVE
                             ? 'Inactive'
                             : 'Draft'}
                         </p>
