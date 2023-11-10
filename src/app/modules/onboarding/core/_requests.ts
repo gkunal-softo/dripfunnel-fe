@@ -1,4 +1,5 @@
 import axios from 'axios'
+import {BILLING_DATA} from '../../profile/core/_requests'
 const API_URL = process.env.REACT_APP_BASE_API_URL
 const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
 
@@ -63,6 +64,19 @@ export const postProceedToPayment = (paymentToken: string, priceId: string, curr
     currencyId,
   }
   return axios.post(PROCEED_TO_PAYMENT, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+//proceed to payment if card is already there
+export const postProceedToPaymentCard = (planName: string, priceId: string) => {
+  const payload = {
+    planName,
+    priceId,
+  }
+  return axios.put(BILLING_DATA, payload, {
     validateStatus() {
       return true
     },

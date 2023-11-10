@@ -140,7 +140,7 @@ export const AllCampaignList = () => {
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Campaign'})}
           ></PageHeading>
-          <div className='d-flex align-items-md-end flex-md-column'>
+          <div className='d-flex align-items-md-end flex-md-column ms-4'>
             <div className='d-flex'>
               <BasicButton
                 buttonText={formatMessage({id: 'Create campaign'})}

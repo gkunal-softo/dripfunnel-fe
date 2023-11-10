@@ -78,6 +78,7 @@ export const AddWaitTimeModal = ({
       {isFullscreen ? (
         <div ref={ref}>
           <Modal
+            size={'sm'}
             show={openTimeModal}
             onHide={() => {
               setOpenTimeModal(false)
@@ -106,7 +107,7 @@ export const AddWaitTimeModal = ({
                 }
                 return (
                   <Form>
-                    <Modal.Body className='pt-0 pb-0'>
+                    <Modal.Body className='pt-0 pb-2 px-12'>
                       <div className='d-flex justify-content-center'>
                         <TextInput
                           fieldType={'number'}
@@ -116,7 +117,9 @@ export const AddWaitTimeModal = ({
                           label={''}
                           isStarRequired={false}
                           isTooltipNotRequired={true}
-                          width={2}
+                          width={4}
+                          margin={'me-8'}
+                          isMargin='mb-0'
                         />
                         <div className='select-time-unit'>
                           <SelectInput
@@ -132,7 +135,7 @@ export const AddWaitTimeModal = ({
                         </div>
                       </div>
                     </Modal.Body>
-                    <Modal.Footer className='pt-0 border-top-0'>
+                    <Modal.Footer className='border-top-0'>
                       <BasicButton
                         height='40px'
                         border='1px solid var(--orange-color)'
@@ -164,6 +167,7 @@ export const AddWaitTimeModal = ({
         </div>
       ) : (
         <Modal
+          size={'sm'}
           show={openTimeModal}
           onHide={() => {
             setOpenTimeModal(false)
@@ -191,7 +195,7 @@ export const AddWaitTimeModal = ({
               }
               return (
                 <Form>
-                  <Modal.Body className='pt-0 pb-0'>
+                  <Modal.Body className='pt-0 pb-2 px-12'>
                     <div className='d-flex justify-content-center'>
                       <TextInput
                         fieldType={'number'}
@@ -201,7 +205,9 @@ export const AddWaitTimeModal = ({
                         label={''}
                         isStarRequired={false}
                         isTooltipNotRequired={true}
-                        width={2}
+                        width={4}
+                        margin={'me-8'}
+                        isMargin='mb-0'
                       />
                       <div className='select-time-unit'>
                         <SelectInput
@@ -217,7 +223,7 @@ export const AddWaitTimeModal = ({
                       </div>
                     </div>
                   </Modal.Body>
-                  <Modal.Footer className='pt-0 border-top-0'>
+                  <Modal.Footer className='border-top-0'>
                     <BasicButton
                       height='40px'
                       border='1px solid var(--orange-color)'

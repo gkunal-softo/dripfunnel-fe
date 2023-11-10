@@ -15,7 +15,6 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
   const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
-  const [loading1, setLoading1] = useState(false)
   const [, setErrorsArray] = useState<string[]>()
   const {fetchCountryAndTimeZone} = useFetchCountryAndTimeZone()
 
@@ -26,7 +25,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
   const googleLogin = useGoogleLogin({
     onSuccess: async (response) => {
       const locationData = await fetchCountryAndTimeZone()
-      setLoading1(true)
+      setLoading(true)
 
       const {
         data: {data: googleData, errors, success},
@@ -58,46 +57,6 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
     },
   })
 
-  const {linkedInLogin} = useLinkedIn({
-    clientId: process.env.REACT_APP_LINKEDIN_CLIENT_ID as string,
-    redirectUri: `${window.location.origin}/auth/linkedin`,
-    scope: 'openid email profile',
-    onSuccess: async (code) => {
-      const locationData = await fetchCountryAndTimeZone()
-      setLoading(true)
-
-      const {
-        data: {data: linkedinData, errors, success},
-      } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
-        type: 'LINKEDIN',
-        token: code,
-        referral: localStorageReferral,
-        ...utmValues,
-        locale: 'en_US',
-        dateFormat: 'MMM DD, YYYY',
-        timeFormat: 'hh:mm:ss a',
-        timeZone: locationData?.timeZone || 5.5,
-        countryId: locationData?.countryId || 103,
-      })
-      if (success) {
-        setLoading(false)
-        await saveAuth(linkedinData)
-        setUserToken(linkedinData.token)
-        if (!linkedinData.chargebeePlanPresent) {
-          setNewTeam(false)
-        }
-        navigate('/')
-      } else {
-        setLoading(false)
-        setErrorsArray(errors)
-        await saveAuth(undefined)
-      }
-    },
-
-    onError: (error) => {
-      console.log(error.errorMessage)
-    },
-  })
   return (
     <>
       {/* begin::Col */}
@@ -112,33 +71,9 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
             src={toAbsoluteUrl('/media/svg/brand-logos/google-icon.svg')}
             className='h-24px google-signin-button me-4'
           />
-          {!loading1 && (
-            <span className='indicator-label font-size-14'>
-              {formatMessage({id: 'Continue with Google'})}
-            </span>
-          )}
-          {loading1 && (
-            <span className='indicator-progress' style={{display: 'block'}}>
-              {formatMessage({id: 'Please wait...'})}
-              <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
-            </span>
-          )}
-        </button>
-      </div>
-      <div className='col-12 '>
-        <button
-          type='button'
-          onClick={linkedInLogin}
-          className='btn btn-flex flex-center btn-linkedin py-3 px-5 w-100 mt-24px h-48px'
-        >
-          <img
-            alt='Logo'
-            src={toAbsoluteUrl('/media/svg/brand-logos/linkedinLogo.svg')}
-            className='theme-light-show h-24px me-4'
-          />
           {!loading && (
             <span className='indicator-label font-size-14'>
-              {formatMessage({id: 'Continue with LinkedIn'})}
+              {formatMessage({id: 'Continue with Google'})}
             </span>
           )}
           {loading && (
