@@ -7,9 +7,16 @@ import {useIntl} from 'react-intl'
 
 export const VerifyRegistration = () => {
   const {registerToken} = useParams()
-  const {saveAuth, setUserToken, setNewTeam} = useAuth()
+  const {saveAuth, setUserToken, setNewTeam, userToken, logout} = useAuth()
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
+
+  // useEffect(() => {
+  //   if (userToken) {
+  //     logout()
+  //     document.location.reload()
+  //   }
+  // }, [userToken])
 
   useEffect(() => {
     const verifyRegistration = async (registerToken: any) => {
@@ -39,6 +46,12 @@ export const VerifyRegistration = () => {
       console.log('token is not rendering')
     }
 
+    //   if (registerToken&&!userToken) {
+    //     verifyRegistration(registerToken)
+    //   } else {
+    //     console.log('token is not rendering')
+    //   }
+    // }, [registerToken,userToken])
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
