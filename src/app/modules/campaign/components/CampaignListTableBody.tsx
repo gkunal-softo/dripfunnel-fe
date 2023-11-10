@@ -144,12 +144,10 @@ export const CampaignListTableBody = ({
                   width='64px'
                 />
               </div>
-              <div>
+              <div className='text-black font-size-16 font-weight-600 d-flex align-items-center'>
                 {' '}
-                <p className='table-body-dynamic-text text-black font-size-16 font-weight-600'>
-                  {name}
-                </p>
-                <div className='col-md-10 h-6px progress w-150px'>
+                {name}
+                {/* <div className='col-md-10 h-6px progress w-150px'>
                   <div
                     className='progress-bar'
                     role='progressbar'
@@ -158,7 +156,7 @@ export const CampaignListTableBody = ({
                     }}
                   ></div>
                 </div>
-                <p className='progress-bar-text'>68</p>
+                <p className='progress-bar-text'>68</p> */}
               </div>
             </div>
           </td>
