@@ -300,7 +300,9 @@ export const AnalyticsRow = ({
                     <div className='d-flex flex-column'>
                       <div
                         className={`toggle-button ${
-                          data?.status === campaignStatus.ACTIVE ? 'active' : 'not-active'
+                          data?.status === campaignStatus.ACTIVE
+                            ? 'active cursor-pointer'
+                            : 'not-active cursor-pointer'
                         } mt-n2`}
                         onClick={toggle}
                       >
