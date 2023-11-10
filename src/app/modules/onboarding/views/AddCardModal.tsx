@@ -31,6 +31,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     cardBrand,
     cardBillingDetails,
     selected,
+    billingData,
   } = useAuth()
   const [loading, setLoading] = useState<boolean>(false)
 
@@ -132,7 +133,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
       </Modal.Header>
       <Modal.Body className='py-3'>
         <>
-          {cardDigits ? (
+          {cardDigits && !(billingData?.status === Status.TRIAL) ? (
             <div className=' d-flex flex-column'>
               <div>
                 <span className='payment-method me-5'>Payment Method</span>All transactions are
@@ -225,7 +226,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
             padding='12px 12px'
             disabled={cardDigits ? false : !isCardAddressFilled || !isCardFilled}
             onClick={() => {
-              if (cardDigits) {
+              if (cardDigits && billingData?.status === Status.ACTIVE) {
                 proceedToCardPayment(selected, priceId)
               } else {
                 getStripeToken()

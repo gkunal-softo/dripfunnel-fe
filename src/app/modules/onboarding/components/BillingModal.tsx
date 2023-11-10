@@ -113,15 +113,18 @@ export const BillingModal = ({
       setClickedId(billingData?.plan?.id)
       if (billingData?.plan?.interval_count === 1 && billingData?.plan?.interval === 'month') {
         setActive(PlanCycle.MONTHLY)
+        setSelected(billingData?.productName)
         setSelectedCard(billingData.plan.product)
       } else if (billingData?.plan?.interval_count === 3) {
         setActive(PlanCycle.QUARTERLY)
+        setSelected(billingData?.productName)
         setSelectedCard(billingData.plan.product)
       } else if (
         billingData?.plan?.interval_count === 1 &&
         billingData?.plan?.interval === 'year'
       ) {
         setActive(PlanCycle.YEARLY)
+        setSelected(billingData?.productName)
         setSelectedCard(billingData.plan.product)
       }
     }
@@ -306,6 +309,7 @@ export const BillingModal = ({
           setIsUpgradedCycle(false)
           setPlanUpgradRun(false)
           setCycleUpgradRun(false)
+          // setSelected('')
           setModalShow(false)
         }}
         aria-labelledby='contained-modal-title-vcenter'
@@ -536,7 +540,7 @@ export const BillingModal = ({
               disabled={clicked === null}
               buttonText={
                 location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
-                  ? formatMessage({id: 'Billing Summary'})
+                  ? formatMessage({id: 'Proceed'})
                   : formatMessage({id: 'Continue'})
               }
               border='none'

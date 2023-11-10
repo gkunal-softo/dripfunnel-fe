@@ -56,7 +56,7 @@ export const BillingSummaryModal = ({
           <span className='text-clre88 font-size-16'>{selected}</span>
         </div>
         <div className='d-flex justify-content-between mb-5'>
-          <span className=' font-size-16 '>{formatMessage({id: 'Next Billing Amount'})} </span>{' '}
+          <span className=' font-size-16 '>{formatMessage({id: 'Next Billing Date'})} </span>{' '}
           <span className='font-size-16'>{`${new Date(
             currentPeriodEnd * 1000
           ).toDateString()}`}</span>
