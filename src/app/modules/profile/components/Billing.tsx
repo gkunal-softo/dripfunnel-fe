@@ -15,6 +15,7 @@ import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 import {PlanCycle} from '../../onboarding/core/_constants'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {CancelConfirmationModal} from './CancelConfirmationModal'
 
 export function Billing({
   key,
@@ -35,6 +36,7 @@ export function Billing({
   const [loading, setLoading] = useState<boolean>(false)
   const {setShowBillingModal, paymentModal, setPaymentModal, priceId} = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
+  const [showCancelModal, setShowCancelModal] = useState<boolean>(false)
   const {
     setBillingData,
     setShowBillingSummary,
@@ -52,13 +54,23 @@ export function Billing({
   const [modal, setModal] = useState(false)
 
   async function onCancelSubscription() {
+    let action
+    if (billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end) {
+      action = 'revoke'
+    } else if (billingData?.status === Status.TRIAL && billingData?.cancel_at_period_end) {
+      action = 'revoke'
+    } else if (billingData?.status === Status.ACTIVE || billingData?.status === Status.TRIAL) {
+      action = 'cancel'
+    } else if (billingData?.status === Status.CANCELED) {
+      action = 'revoke'
+    }
     setLoading(true)
     try {
       const {
         data: {success, data},
-      } = await cancelSubscription()
+      } = await cancelSubscription(action)
       if (success) {
-        toast.success(data)
+        toast.success(data?.message)
         getBillingDetails()
       }
     } catch (error) {
@@ -66,6 +78,7 @@ export function Billing({
       console.log(error)
     } finally {
       setLoading(false)
+      setShowCancelModal(false)
     }
   }
 
@@ -142,13 +155,19 @@ export function Billing({
                     <p className='mb-0 font-size-13'>
                       {billingData?.productName}
                       <div className='mx-2 badge badge-pill badge-success'>
-                        {`${
-                          billingData?.status === 'trialing'
-                            ? 'In Trail'
-                            : billingData?.status?.replace('_', ' ').charAt(0).toUpperCase() +
-                              billingData?.status?.replace('_', ' ').slice(1)
-                        }`}
+                        {billingData?.status === 'trialing' && billingData?.cancel_at_period_end
+                          ? 'Cancelled'
+                          : billingData?.status === 'trialing'
+                          ? 'In Trial'
+                          : billingData?.status === 'active' && billingData?.cancel_at_period_end
+                          ? 'Cancelled'
+                          : billingData?.status === 'active'
+                          ? 'Active'
+                          : billingData?.status === 'cancelled'
+                          ? 'Cancelled'
+                          : null}
                       </div>
+
                       {billingData?.status === 'trialing' && (
                         <div className='fw-bold font-size-14 text-black'>
                           <Link
@@ -293,12 +312,23 @@ export function Billing({
               {!(billingData?.status === Status.CANCELED) && (
                 <>
                   <BasicButton
-                    buttonText={formatMessage({id: 'Cancel Subscription'})}
+                    buttonText={
+                      billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
+                        ? formatMessage({id: 'Revoke Subscription'})
+                        : billingData?.status === Status.TRIAL && billingData?.cancel_at_period_end
+                        ? formatMessage({id: 'Revoke Subscription'})
+                        : billingData?.status === Status.ACTIVE ||
+                          billingData?.status === Status.TRIAL
+                        ? formatMessage({id: 'Cancel Subscription'})
+                        : billingData?.status === Status.CANCELED
+                        ? formatMessage({id: 'Revoke Subscription'})
+                        : formatMessage({id: 'Default Subscription Text'})
+                    }
                     height='44px'
                     color='#4776E6'
                     textColor='white'
                     padding='12px 24px'
-                    onClick={onCancelSubscription}
+                    onClick={() => setShowCancelModal(true)}
                     btnColor='btn_bg_color'
                     loading={loading}
                   />
@@ -325,6 +355,15 @@ export function Billing({
         getCardDetails={getCardDetails}
         billingStatus={billingData?.status}
         currencyId={billingData?.currency}
+      />
+      <CancelConfirmationModal
+        showGeneralModal={showCancelModal}
+        setGeneralShowModal={setShowCancelModal}
+        headingMessage='Are You Sure You want to cancel your plan?'
+        description='i am in the description'
+        buttonText='Confirm'
+        handleConfirm={onCancelSubscription}
+        generalLoading={loading}
       />
     </>
   )

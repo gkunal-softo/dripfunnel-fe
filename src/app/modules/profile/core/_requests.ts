@@ -331,8 +331,8 @@ export const getTimeZone = () => {
   return axios.get(TIME_ZONE_URL)
 }
 
-export const cancelSubscription = () => {
-  return axios.delete(CANCEL_SUBSCRIPTION, {
+export const cancelSubscription = (action: string | undefined) => {
+  return axios.delete(`${CANCEL_SUBSCRIPTION}?cancel_type=${action}`, {
     validateStatus() {
       return true
     },
