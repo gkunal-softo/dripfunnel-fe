@@ -6,7 +6,6 @@ import {resendVerification} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useEffect, useState} from 'react'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import '../styles/_email_verification.scss'
 
 export function EmailVerification() {
   const {formatMessage} = useIntl()
