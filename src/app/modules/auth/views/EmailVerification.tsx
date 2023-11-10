@@ -122,7 +122,7 @@ export function EmailVerification() {
                 <div className='text-center fw-bold font-size-14 text-black mb-24px'>
                   <Link
                     to=''
-                    className={`${isLinkDisabled ? 'disabled' : 'link-primary'}`}
+                    className={`${isLinkDisabled ? 'disabled link-grey' : 'link-primary'}`}
                     onClick={() => !isLinkDisabled && formik.handleSubmit()}
                   >
                     {formatMessage({id: 'Resend verification link'})}
