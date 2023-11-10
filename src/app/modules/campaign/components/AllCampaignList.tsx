@@ -96,7 +96,7 @@ export const AllCampaignList = () => {
       } = await profileData()
       if (success) {
         setServerProvisioned(data.serverProvisioned)
-        if (data.serverProvisioned) {
+        if (data.serverProvisioned && showCounterModal) {
           setFunctionCallBool(true)
         }
         setuserUpdatedAt(data?.updatedAt)

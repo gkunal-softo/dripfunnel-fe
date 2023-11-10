@@ -1,4 +1,4 @@
-import React, {Dispatch, SetStateAction, useEffect, useRef, useState} from 'react'
+import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
@@ -30,13 +30,13 @@ export const ReverseCounterModal = ({
   }, [showCounterModal])
   useEffect(() => {
     let interval: any
-
-    if (isActive && time > 0 && time < 300) {
-      interval = setInterval(() => {
-        setTime((prevTime) => prevTime - 1)
-      }, 1000)
+    if (showCounterModal) {
+      if (isActive && time > 0 && time < 300) {
+        interval = setInterval(() => {
+          setTime((prevTime) => prevTime - 1)
+        }, 1000)
+      }
     }
-
     return () => {
       clearInterval(interval)
     }
@@ -44,26 +44,23 @@ export const ReverseCounterModal = ({
 
   useEffect(() => {
     let intervalId: any
-
-    intervalId = setInterval(() => {
-      if (!functionCallBool) {
-        getProfileInfo()
-      } else {
-        toast.success(formatMessage({id: 'Your account has been provisioned successfully'}))
-        setShowCounterModal(false)
-        clearInterval(intervalId)
-        setIsActive(false)
-        setTime(0)
-        if (intervalId !== undefined) {
-          console.log('Interval is still active.')
+    if (showCounterModal) {
+      intervalId = setInterval(() => {
+        if (!functionCallBool) {
+          getProfileInfo()
         }
-      }
-    }, 5000)
+      }, 5000)
+    }
     return () => clearInterval(intervalId)
-  }, [functionCallBool])
+  }, [functionCallBool, showCounterModal])
 
   useEffect(() => {
-    if (showCounterModal && functionCallBool) setShowCounterModal(false)
+    if (showCounterModal && functionCallBool) {
+      setShowCounterModal(false)
+      toast.success(formatMessage({id: 'Your account has been provisioned successfully'}))
+      setIsActive(false)
+      setTime(0)
+    }
   }, [functionCallBool])
 
   const resetTimer = () => {
