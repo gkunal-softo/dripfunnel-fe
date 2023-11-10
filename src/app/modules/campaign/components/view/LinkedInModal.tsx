@@ -90,8 +90,8 @@ export const LinkedInModal = ({
     } catch (err) {
       console.log(err)
     } finally {
-      setOpenOtpModal(false)
-      setLoading1(false)
+      setOpenOtpModal(true)
+      setLoading(false)
     }
   }
   const getCheckChallenge = async () => {
@@ -118,18 +118,19 @@ export const LinkedInModal = ({
           data.linkedInError != 'Invalid Username or Password'
         ) {
           await postLinkedinMessage(data.linkedInError)
+          setLoading1(false)
           toast.error(data.linkedInError)
         }
         if (data.linkedInError === 'Success') {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedIn(false)
+          setOpenOtpModal(false)
+          setLoading1(false)
           setOpenLinkedInModal(false)
         }
         if (data.linkedInError === 'Invalid Username or Password') {
           await postLinkedinMessage(data.linkedInError)
           setLoading(false)
-          setEmail('')
-          setPassword('')
           toast.error(data.linkedInError)
         }
         if (data.linkedInError.includes('We could not connect you')) {
@@ -197,13 +198,10 @@ export const LinkedInModal = ({
                   })}
                 </div>
                 <Formik
-                  initialValues={
-                    initialValues || {linkedinEmail: email, linkedinPassword: password}
-                  }
+                  initialValues={initialValues}
                   validationSchema={linkedinSchema}
                   onSubmit={linkedinConnect}
                   validateOnMount
-                  enableReinitialize
                 >
                   {(formik) => {
                     return (
