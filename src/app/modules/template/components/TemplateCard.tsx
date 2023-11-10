@@ -103,11 +103,7 @@ export function TemplateCard({
                 )}
               </div>
               <div className='d-flex justify-content-center align-items-center'>
-                <img
-                  src={thumbnailImg}
-                  className={`img-fluid ${userId && teamId ? '' : ''}`}
-                  alt='Card'
-                />
+                <img src={thumbnailImg} className={`img-fluid`} alt='Card' />
               </div>
             </div>
             <div className='p-5'>
