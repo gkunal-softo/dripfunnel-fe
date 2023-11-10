@@ -11,13 +11,6 @@ export const VerifyRegistration = () => {
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
 
-  // useEffect(() => {
-  //   if (userToken) {
-  //     logout()
-  //     document.location.reload()
-  //   }
-  // }, [userToken])
-
   useEffect(() => {
     const verifyRegistration = async (registerToken: any) => {
       try {
@@ -45,14 +38,6 @@ export const VerifyRegistration = () => {
     } else {
       console.log('token is not rendering')
     }
-
-    //   if (registerToken&&!userToken) {
-    //     verifyRegistration(registerToken)
-    //   } else {
-    //     console.log('token is not rendering')
-    //   }
-    // }, [registerToken,userToken])
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return null
