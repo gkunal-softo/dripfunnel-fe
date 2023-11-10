@@ -64,11 +64,14 @@ export const LinkedInModal = ({
       if (success) {
       } else {
         setOpenLinkedInModal(false)
+        setLoading(false)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
+      setOpenLinkedInModal(false)
+      setLoading(false)
       console.log(err)
     }
   }
@@ -92,8 +95,6 @@ export const LinkedInModal = ({
     } catch (err) {
       console.log(err)
     } finally {
-      setOpenOtpModal(false)
-      setLoading1(false)
     }
   }
   const getCheckChallenge = async () => {
@@ -121,19 +122,22 @@ export const LinkedInModal = ({
           !data.linkedInError.includes('We could not connect you')
         ) {
           await postLinkedinMessage(data.linkedInError)
+          setLoading1(false)
           toast.error(data.linkedInError)
         }
         if (data.linkedInError === 'Success') {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedIn(false)
+          setLoading1(false)
+          setLoading(false)
           getProfileInfo()
+          setEmail('')
+          setPassword('')
           setOpenLinkedInModal(false)
         }
         if (data.linkedInError === 'Invalid Username or Password') {
           await postLinkedinMessage(data.linkedInError)
           setLoading(false)
-          setEmail('')
-          setPassword('')
           toast.error(data.linkedInError)
         }
         if (data.linkedInError.includes('We could not connect you')) {
@@ -304,7 +308,7 @@ export const LinkedInModal = ({
                               padding='12px 16px'
                               onClick={() => {
                                 setOpenOtpModal(false)
-                                setLoading(false)
+                                setLoading1(false)
                               }}
                               buttonText='Cancel'
                               minWidth={56}
@@ -318,6 +322,7 @@ export const LinkedInModal = ({
                             loading={loading1}
                             height={40}
                             marginButtom={'m-0'}
+                            isdisable={loading1}
                           />
                         </div>
                       </Form>

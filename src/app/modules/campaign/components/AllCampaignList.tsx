@@ -16,6 +16,7 @@ import {profileBreadCrumbs} from '../../profile/core/_constants'
 import NoDataPage from '../../widgets/components/NoDataPage'
 import {profileData} from '../../profile/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {ReverseCounterModal} from './ReverseCounterModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -28,6 +29,24 @@ export const AllCampaignList = () => {
   const {selected} = useAuth()
   const [checkedValue, setcheckedValue] = useState(false)
   const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
+  const [showCounterModal, setShowCounterModal] = useState<boolean>(false)
+  const [buttonLoadingCounter, setButtonLoadingCounter] = useState<boolean>(false)
+  const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
+  const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
+
+  const specificGMTTime = new Date(userUpdatedAt)
+  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
+  const currentGMTTime = new Date()
+  const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
+  const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
+  const openSuitableModal = () => {
+    if (campaignsData.length == 0 && !serverProvisioned) {
+      setShowCounterModal(true)
+    } else {
+      checkButton()
+    }
+  }
+
   const getCampaignsList = async (status?: string) => {
     try {
       setGetCampaignsLoader(true)
@@ -77,6 +96,10 @@ export const AllCampaignList = () => {
       } = await profileData()
       if (success) {
         setServerProvisioned(data.serverProvisioned)
+        if (data.serverProvisioned && showCounterModal) {
+          setFunctionCallBool(true)
+        }
+        setuserUpdatedAt(data?.updatedAt)
       } else if (errors) {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -121,13 +144,12 @@ export const AllCampaignList = () => {
             <div className='d-flex'>
               <BasicButton
                 buttonText={formatMessage({id: 'Create campaign'})}
-                onClick={() => checkButton()}
+                onClick={() => openSuitableModal()}
                 height='40px'
                 color='var(--orange-color)'
                 hoverColor='var(--orange-hover-color)'
                 textColor='#fff'
                 padding='12px 16px'
-                disabled={!serverProvisioned}
               />
             </div>
             <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0'>
@@ -169,6 +191,14 @@ export const AllCampaignList = () => {
         setCampaignName={setCampaignName}
         setCampaignModalLoader={setCampaignModalLoader}
         setNewCampaign={setNewCampaign}
+      />
+      <ReverseCounterModal
+        showCounterModal={showCounterModal}
+        setShowCounterModal={setShowCounterModal}
+        loadingBool={buttonLoadingCounter}
+        timeGap={timeDifferenceInSeconds}
+        getProfileInfo={getProfileInfo}
+        functionCallBool={functionCallBool}
       />
     </>
   )
