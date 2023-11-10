@@ -28,7 +28,7 @@ export const getUserActivity = () => {
   })
 }
 
-export const updateUserActivity = (body: Record<string, number | Limit | string>) => {
+export const updateUserActivity = (body: Record<string, number | Limit | string | boolean>) => {
   return axios.put(
     `${`${API_URL}/edit-activity-limit`}`,
     {...body},
