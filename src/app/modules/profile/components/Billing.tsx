@@ -16,6 +16,12 @@ import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryMod
 import {PlanCycle} from '../../onboarding/core/_constants'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CancelConfirmationModal} from './CancelConfirmationModal'
+import lock from '../../../../_metronic/assets/images/svg/profile/lock.svg'
+import visa from '../../../../_metronic/assets/images/svg/profile/visa.svg'
+import mastercard from '../../../../_metronic/assets/images/svg/profile/mastercard.svg'
+import americanExpress from '../../../../_metronic/assets/images/svg/profile/americanExpress.svg'
+import maestro from '../../../../_metronic/assets/images/svg/profile/maestro.svg'
+import {CardDetails} from './CardDetails'
 
 export function Billing({
   key,
@@ -44,11 +50,8 @@ export function Billing({
     setCardDigits,
     cardBillingDetails,
     setCardBillingDetails,
-    expiryDateYear,
     setExpiryDateYear,
-    expiryDateMonth,
     setExpiryDateMonth,
-    cardBrand,
     setCardBrand,
   } = useAuth()
   const [modal, setModal] = useState(false)
@@ -145,8 +148,8 @@ export function Billing({
         <div className='card card-custom mx-1 rounded-1 mt-0 row'>
           <div className='card-body'>
             <h4 className='card-label fs-5'>{formatMessage({id: 'Billing'})}</h4>
-            <div className='d-flex flex-row justify-content-between'>
-              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5'>
+            <div className='d-flex flex-column flex-md-row justify-content-between'>
+              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5 mb-5 mb-md-0'>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                     {formatMessage({id: 'Current Plan'})}
@@ -233,62 +236,7 @@ export function Billing({
               </div>
               {!(billingData?.status === Status.TRIAL) && cardDigits ? (
                 <>
-                  <div className='col-md-5 d-flex flex-column'>
-                    <h4 className='card-label fs-5'>{formatMessage({id: 'Payment Method'})}</h4>
-                    <div>
-                      <span className='payment-method me-5'>Card details</span>All transactions are
-                      secure and encrypted by <span className='link-primary'>Stripe</span>
-                      <img src='' />
-                    </div>
-                    <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-25 mt-4'>
-                      <div className='d-flex flex-row justify-content-between'>
-                        <div className='d-flex flex-row'>
-                          <div className='fw-bold card-brand link-primary me-3 text-capitalize'>
-                            {cardBrand}
-                          </div>
-                          **** **** **** {cardDigits}
-                        </div>
-                        <div className='card-digits'>
-                          <span className='me-2'>Expiry</span>
-                          {expiryDateMonth + '/' + expiryDateYear}
-                        </div>
-                        <div className='fw-bold font-size-14 text-black'>
-                          <Link
-                            to=''
-                            onClick={() => setShowBillingSummary(true)}
-                            className='link-primary'
-                          >
-                            {formatMessage({id: 'Change Card'})}
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                    <h4 className='card-label fs-5 mt-5'>
-                      {formatMessage({id: 'Billing Details'})}
-                    </h4>
-                    <div className='row bg-gray-100 mx-0  padding-16px h-100 mt-2'>
-                      <div className='d-flex flex-row justify-content-between'>
-                        <div className='fw-bold mb-2 font-size-14'>{cardBillingDetails?.name}</div>
-                        <div className='fw-bold font-size-14 text-black'>
-                          <Link
-                            to=''
-                            onClick={() => setShowBillingSummary(true)}
-                            className='link-primary'
-                          >
-                            {formatMessage({id: 'Change Address'})}
-                          </Link>
-                        </div>
-                      </div>
-
-                      <div>{cardBillingDetails?.address?.line1}</div>
-                      <div>{cardBillingDetails?.address?.city}</div>
-                      <div>
-                        {cardBillingDetails?.address?.state}{' '}
-                        {cardBillingDetails?.address?.postal_code}
-                      </div>
-                      <div>{cardBillingDetails?.address?.country}</div>
-                    </div>
-                  </div>
+                  <CardDetails />
                 </>
               ) : null}
             </div>

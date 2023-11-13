@@ -13,6 +13,7 @@ import {AuthModel, UserModel} from './_models'
 import * as authHelper from './AuthHelpers'
 import {getUserByToken} from './_requests'
 import {WithChildren} from '../../../../_metronic/helpers'
+import {PlanCycle} from '../../onboarding/core/_constants'
 
 type AuthContextProps = {
   auth: AuthModel | undefined
@@ -66,6 +67,8 @@ type AuthContextProps = {
   setExpiryDateYear: Dispatch<SetStateAction<string>>
   cardBrand: string
   setCardBrand: Dispatch<SetStateAction<string>>
+  active: PlanCycle
+  setActive: Dispatch<SetStateAction<PlanCycle>>
 }
 
 const initAuthContextPropsState = {
@@ -121,6 +124,8 @@ const initAuthContextPropsState = {
   setExpiryDateYear: () => {},
   cardBrand: '',
   setCardBrand: () => {},
+  active: PlanCycle.YEARLY,
+  setActive: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -155,6 +160,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [expiryDateYear, setExpiryDateYear] = useState<string>('')
   const [cardBillingDetails, setCardBillingDetails] = useState<any>()
   const [cardBrand, setCardBrand] = useState<string>('')
+  const [active, setActive] = useState(PlanCycle.YEARLY)
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -232,6 +238,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setExpiryDateYear,
         cardBrand,
         setCardBrand,
+        active,
+        setActive,
       }}
     >
       {children}
