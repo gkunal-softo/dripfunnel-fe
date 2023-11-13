@@ -17,6 +17,7 @@ import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/c
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {DateTime} from 'luxon'
+import {useTimeFormat} from '../../../../hooks/useTimeFormat'
 
 export const AnalyticsRow = ({
   key,
@@ -41,6 +42,7 @@ export const AnalyticsRow = ({
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
+  const {getTimeValue} = useTimeFormat()
   // useStates
   const [openDeleteModal, setOpenDeleteModal] = useState<boolean>(false)
   const [deletingCampaignInside, setDeletingCampaignInside] = useState<boolean>(false)
@@ -288,9 +290,17 @@ export const AnalyticsRow = ({
                         <span className=''>
                           {' '}
                           <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
-                            })}
+                            tooltipText={
+                              (getDateValue(data?.createdAt?.toString())
+                                ? getDateValue(data?.createdAt?.toString())
+                                : data?.createdAt &&
+                                  DateTime.fromISO(data?.createdAt).toFormat('dd MMM, yyyy')) +
+                              ' ' +
+                              (getTimeValue(data?.createdAt?.toString())
+                                ? getTimeValue(data?.createdAt?.toString())
+                                : data?.createdAt &&
+                                  DateTime.fromISO(data?.createdAt).toFormat('H:m:s'))
+                            }
                           />
                         </span>
                       </p>
