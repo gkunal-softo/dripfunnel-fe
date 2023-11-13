@@ -80,6 +80,7 @@ const ToolbarWrapper = () => {
   const [teamTabData, setTeamTabData] = useState<boolean>(false)
   const [linkedinName, setLinkedinName] = useState<string>('')
   const [linkedinUrl, setLinkedinUrl] = useState<string>('')
+  const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
   // api calling starts
   //Billing API Call
 
@@ -116,6 +117,7 @@ const ToolbarWrapper = () => {
         setLinkedinName(data.linkedInName)
         setLinkedinUrl(data.linkedInUrl)
         setRunUserDetailsApi(false)
+        setuserUpdatedAt(data.updatedAt)
       } else if (errors) {
         setApiLoading(false)
         errors.forEach((error: string) => {
@@ -373,6 +375,7 @@ const ToolbarWrapper = () => {
                     getProfileInfo={getProfileInfo}
                     linkedinName={linkedinName}
                     linkedinUrl={linkedinUrl}
+                    userUpdatedAt={userUpdatedAt}
                   />
                 </div>
               </Tab>
