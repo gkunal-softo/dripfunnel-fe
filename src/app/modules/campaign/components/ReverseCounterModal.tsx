@@ -66,18 +66,35 @@ export const ReverseCounterModal = ({
   const resetTimer = () => {
     setShowCounterModal(false)
     setIsActive(false)
-    setTime(0)
   }
 
   const formatTime = (seconds: any) => {
     const minutes = Math.floor((seconds % 3600) / 60)
     const remainingSeconds = seconds % 60
     return (
-      <span>
-        {String(minutes).padStart(2, '0')}
-        <span className='fs-2x'>m</span> {String(remainingSeconds).padStart(2, '0')}
-        <span className='fs-2x'>s</span>
-      </span>
+      <div
+        style={{
+          borderRadius: '4px',
+          border: '1px solid #145DA3',
+          background: '#145DA3',
+        }}
+      >
+        <div className=' px-2 py-1 d-flex'>
+          <span className='my-3 mx-2 py-1 px-2 box box-style'>
+            {String(minutes).padStart(2, '0').charAt(0)}
+          </span>
+          <span className='my-3 py-1 px-2 box box-style'>
+            {String(minutes).padStart(2, '0').charAt(1)}
+          </span>
+          <div className='my-3 py-1 ms-2 box-style'>:</div>
+          <div className='my-3 mx-2 py-1 px-2 box box-style'>
+            {String(remainingSeconds).padStart(2, '0').charAt(0)}
+          </div>
+          <div className='my-3 py-1 me-2 px-2 box box-style'>
+            {String(remainingSeconds).padStart(2, '0').charAt(1)}
+          </div>
+        </div>
+      </div>
     )
   }
 
@@ -88,14 +105,16 @@ export const ReverseCounterModal = ({
       aria-labelledby='contained-modal-title-vcenter'
       centered
     >
-      <Modal.Header closeButton>
-        <h3>{formatMessage({id: 'Your account is being provisioned'})}</h3>
+      <Modal.Header closeButton className='border-bottom-0 pb-0'>
+        <h3>{formatMessage({id: 'Account setup underway'})}</h3>
       </Modal.Header>
       <Modal.Body>
         {timeGap < 300 && timeGap > 0 && !functionCallBool && (
           <>
-            <h5 className='fw-normal'>
-              {formatMessage({id: 'Your account provisioning will finish in :'})}
+            <h5 className='fw-normal fw-400 font-size-14'>
+              {formatMessage({
+                id: `Sit back and relax! We're currently setting up your system user account, and it's expected to be ready in less than 5 minutes. Thanks a bunch for your understanding and patience!`,
+              })}
             </h5>
             <div className='timer-container'>
               <div className='timer-display'>
@@ -117,31 +136,18 @@ export const ReverseCounterModal = ({
           </div>
         )}
       </Modal.Body>
-      <Modal.Footer>
+      <Modal.Footer className='pt-0 border-top-0'>
         <BasicButton
           height='40px'
-          border='none'
-          color='#F5F8FA'
-          textColor='#7E8299'
+          border='1px solid var(--orange-color)'
+          color='#fff'
+          textColor='var(--orange-color)'
           padding='12px 16px'
           onClick={() => {
             resetTimer()
           }}
-          buttonText='Cancel'
+          buttonText='Dismiss'
           minWidth={56}
-        />
-
-        <BasicButton
-          height='40px'
-          border='1px solid #4776E6'
-          color='#4776E6'
-          textColor='white'
-          padding='12px 24px'
-          onClick={() => {}}
-          buttonText={formatMessage({id: 'OK'})}
-          minWidth={56}
-          loading={loadingBool}
-          disabled={loadingBool}
         />
       </Modal.Footer>
     </Modal>

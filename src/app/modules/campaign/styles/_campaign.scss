@@ -517,6 +517,22 @@
   color: var(--);
 }
 
+.box {
+  height: 32px;
+  width: 24px;
+  background-color: #156cbf;
+}
+
+.box-style {
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.timer-container {
+  margin-top: 24px;
+}
+
 .zone {
   align-items: center;
   border: 2px dashed var(--gray-color);
