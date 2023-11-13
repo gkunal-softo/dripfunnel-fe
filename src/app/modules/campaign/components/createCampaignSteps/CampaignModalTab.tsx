@@ -41,7 +41,7 @@ export const CampaignModalTab = ({
                     &nbsp;{formatMessage({id: 'and paste the URL below '})}
                     <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
                     <ToolTipUI
-                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.SEARCH_URL'})}
                     />
                   </div>
                   <TextInput
@@ -49,7 +49,6 @@ export const CampaignModalTab = ({
                     fieldName={'linkedInURL'}
                     formik={formik}
                     placeholder={formatMessage({id: 'Linkedin search'})}
-                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
                     isStarRequired={false}
                     isTooltipNotRequired={true}
                     isMargin={'mb-0'}
