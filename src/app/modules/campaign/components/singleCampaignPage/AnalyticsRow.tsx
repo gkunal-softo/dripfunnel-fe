@@ -158,7 +158,7 @@ export const AnalyticsRow = ({
               <tbody key={key}>
                 <tr className='campaign-row bg-white position-relative'>
                   <td className=''>
-                    <div className='d-flex justify-content-md-start cursor-pointer'>
+                    <div className='d-flex justify-content-md-start'>
                       <div className='mt-md-1'>
                         <img
                           className='me-3'
