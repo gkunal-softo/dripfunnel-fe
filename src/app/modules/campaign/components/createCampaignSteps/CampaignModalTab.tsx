@@ -61,7 +61,6 @@ export const CampaignModalTab = ({
                     fieldName={'linkedInURL'}
                     formik={formik}
                     placeholder={formatMessage({id: 'Linkedin search'})}
-                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
                     isStarRequired={false}
                     isTooltipNotRequired={true}
                     isMargin={'mb-0'}
