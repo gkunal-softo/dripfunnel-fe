@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
@@ -49,6 +49,10 @@ export const AnalyticsRow = ({
   const {getDateValue} = useDateFormat()
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
   const [campaignStatusStr, setCampaignStatusStr] = useState<string | undefined>(data?.status)
+
+  useEffect(() => {
+    setCampaignStatusStr(data?.status)
+  }, [data?.status])
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
