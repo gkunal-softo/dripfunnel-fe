@@ -52,6 +52,7 @@ export const CampaignListTableBody = ({
 
   const [isOpenCampaignOptions, setIsOpenCampaignOptions] = useState<boolean>(false)
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
+  const [campaignStatusString, setCampaignStatusString] = useState<string>(status)
   const [showTooltip, setShowTooltip] = useState(false)
   const {setShowBillingModal} = useAuth()
 
@@ -117,8 +118,10 @@ export const CampaignListTableBody = ({
       return null
     } else {
       if (status === campaignStatus.INACTIVE) {
+        setCampaignStatusString(campaignStatus.ACTIVE)
         updateInactiveToActive(campaignId)
       } else if (status === campaignStatus.ACTIVE) {
+        setCampaignStatusString(campaignStatus.INACTIVE)
         updateActiveToInactive(campaignId)
       }
     }
@@ -141,12 +144,10 @@ export const CampaignListTableBody = ({
                   width='64px'
                 />
               </div>
-              <div>
+              <div className='text-black font-size-16 font-weight-600 d-flex align-items-center'>
                 {' '}
-                <p className='table-body-dynamic-text text-black font-size-16 font-weight-600'>
-                  {name}
-                </p>
-                <div className='col-md-10 h-6px progress w-150px'>
+                {name}
+                {/* <div className='col-md-10 h-6px progress w-150px'>
                   <div
                     className='progress-bar'
                     role='progressbar'
@@ -155,7 +156,7 @@ export const CampaignListTableBody = ({
                     }}
                   ></div>
                 </div>
-                <p className='progress-bar-text'>68</p>
+                <p className='progress-bar-text'>68</p> */}
               </div>
             </div>
           </td>
@@ -278,16 +279,18 @@ export const CampaignListTableBody = ({
             <div className='d-flex flex-column'>
               <div
                 className={`toggle-button ${
-                  status === campaignStatus.ACTIVE ? 'active' : 'not-active'
+                  campaignStatusString === campaignStatus.ACTIVE
+                    ? 'active cursor-pointer'
+                    : 'not-active cursor-pointer'
                 } 
-                ${status === campaignStatus.DRAFT ? 'show-tooltip' : 'cursor-pointer'}
+                ${campaignStatusString === campaignStatus.DRAFT ? 'show-tooltip' : 'cursor-pointer'}
                 mt-n2 position-relative`}
                 onClick={() => toggle()}
                 onMouseEnter={() => {
-                  if (status === campaignStatus.DRAFT) setShowTooltip(true)
+                  if (campaignStatusString === campaignStatus.DRAFT) setShowTooltip(true)
                 }}
                 onMouseLeave={() => {
-                  if (status === campaignStatus.DRAFT) setShowTooltip(false)
+                  if (campaignStatusString === campaignStatus.DRAFT) setShowTooltip(false)
                 }}
               >
                 <div className='slider'></div>
@@ -299,9 +302,9 @@ export const CampaignListTableBody = ({
               </div>
               <div className='mt-4'>
                 <p className='me-5 mt-n2 table-body-fix-text active-text font-size-12 font-weight-400'>
-                  {status === campaignStatus.ACTIVE
+                  {campaignStatusString === campaignStatus.ACTIVE
                     ? 'Active'
-                    : status === campaignStatus.INACTIVE
+                    : campaignStatusString === campaignStatus.INACTIVE
                     ? 'Inactive'
                     : 'Draft'}
                 </p>

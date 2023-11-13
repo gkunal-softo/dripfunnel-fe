@@ -46,6 +46,7 @@ export const AnalyticsRow = ({
   const [deletingCampaignInside, setDeletingCampaignInside] = useState<boolean>(false)
   const {getDateValue} = useDateFormat()
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
+  const [campaignStatusStr, setCampaignStatusStr] = useState<string | undefined>(data?.status)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -95,8 +96,10 @@ export const AnalyticsRow = ({
       return null
     } else {
       if (data?.status === campaignStatus.INACTIVE) {
+        setCampaignStatusStr(campaignStatus.ACTIVE)
         updateInactiveToActive(data?.campaignId)
       } else if (data?.status === campaignStatus.ACTIVE) {
+        setCampaignStatusStr(campaignStatus.INACTIVE)
         updateActiveToInactive(data!.campaignId)
       }
     }
@@ -162,12 +165,10 @@ export const AnalyticsRow = ({
                           width='64px'
                         />
                       </div>
-                      <div>
+                      <div className='text-black font-size-14 font-weight-600 d-flex align-items-center'>
                         {' '}
-                        <p className='table-body-dynamic-text text-black font-size-14 font-weight-600'>
-                          {data?.name}
-                        </p>
-                        <div className='col-md-10 h-6px progress w-150px'>
+                        {data?.name}
+                        {/* <div className='col-md-10 h-6px progress w-150px'>
                           <div
                             className='progress-bar'
                             role='progressbar'
@@ -176,7 +177,7 @@ export const AnalyticsRow = ({
                             }}
                           ></div>
                         </div>
-                        <p className='progress-bar-text'>68</p>
+                        <p className='progress-bar-text'>68</p> */}
                       </div>
                     </div>
                   </td>
@@ -300,7 +301,9 @@ export const AnalyticsRow = ({
                     <div className='d-flex flex-column'>
                       <div
                         className={`toggle-button ${
-                          data?.status === campaignStatus.ACTIVE ? 'active' : 'not-active'
+                          campaignStatusStr === campaignStatus.ACTIVE
+                            ? 'active cursor-pointer'
+                            : 'not-active cursor-pointer'
                         } mt-n2`}
                         onClick={toggle}
                       >
@@ -308,9 +311,9 @@ export const AnalyticsRow = ({
                       </div>
                       <div className='mt-4'>
                         <p className='me-5 mt-n2 table-body-fix-text active-text'>
-                          {data?.status === campaignStatus.ACTIVE
+                          {campaignStatusStr === campaignStatus.ACTIVE
                             ? 'Active'
-                            : data?.status === campaignStatus.INACTIVE
+                            : campaignStatusStr === campaignStatus.INACTIVE
                             ? 'Inactive'
                             : 'Draft'}
                         </p>

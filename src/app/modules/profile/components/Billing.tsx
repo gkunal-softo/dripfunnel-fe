@@ -15,6 +15,13 @@ import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 import {PlanCycle} from '../../onboarding/core/_constants'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {CancelConfirmationModal} from './CancelConfirmationModal'
+import lock from '../../../../_metronic/assets/images/svg/profile/lock.svg'
+import visa from '../../../../_metronic/assets/images/svg/profile/visa.svg'
+import mastercard from '../../../../_metronic/assets/images/svg/profile/mastercard.svg'
+import americanExpress from '../../../../_metronic/assets/images/svg/profile/americanExpress.svg'
+import maestro from '../../../../_metronic/assets/images/svg/profile/maestro.svg'
+import {CardDetails} from './CardDetails'
 
 export function Billing({
   key,
@@ -35,6 +42,7 @@ export function Billing({
   const [loading, setLoading] = useState<boolean>(false)
   const {setShowBillingModal, paymentModal, setPaymentModal, priceId} = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
+  const [showCancelModal, setShowCancelModal] = useState<boolean>(false)
   const {
     setBillingData,
     setShowBillingSummary,
@@ -42,23 +50,30 @@ export function Billing({
     setCardDigits,
     cardBillingDetails,
     setCardBillingDetails,
-    expiryDateYear,
     setExpiryDateYear,
-    expiryDateMonth,
     setExpiryDateMonth,
-    cardBrand,
     setCardBrand,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
   async function onCancelSubscription() {
+    let action
+    if (billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end) {
+      action = 'revoke'
+    } else if (billingData?.status === Status.TRIAL && billingData?.cancel_at_period_end) {
+      action = 'revoke'
+    } else if (billingData?.status === Status.ACTIVE || billingData?.status === Status.TRIAL) {
+      action = 'cancel'
+    } else if (billingData?.status === Status.CANCELED) {
+      action = 'revoke'
+    }
     setLoading(true)
     try {
       const {
         data: {success, data},
-      } = await cancelSubscription()
+      } = await cancelSubscription(action)
       if (success) {
-        toast.success(data)
+        toast.success(data?.message)
         getBillingDetails()
       }
     } catch (error) {
@@ -66,6 +81,7 @@ export function Billing({
       console.log(error)
     } finally {
       setLoading(false)
+      setShowCancelModal(false)
     }
   }
 
@@ -132,8 +148,8 @@ export function Billing({
         <div className='card card-custom mx-1 rounded-1 mt-0 row'>
           <div className='card-body'>
             <h4 className='card-label fs-5'>{formatMessage({id: 'Billing'})}</h4>
-            <div className='d-flex flex-row justify-content-between'>
-              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5'>
+            <div className='d-flex flex-column flex-md-row justify-content-between'>
+              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5 mb-5 mb-md-0'>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                     {formatMessage({id: 'Current Plan'})}
@@ -142,13 +158,19 @@ export function Billing({
                     <p className='mb-0 font-size-13'>
                       {billingData?.productName}
                       <div className='mx-2 badge badge-pill badge-success'>
-                        {`${
-                          billingData?.status === 'trialing'
-                            ? 'In Trail'
-                            : billingData?.status?.replace('_', ' ').charAt(0).toUpperCase() +
-                              billingData?.status?.replace('_', ' ').slice(1)
-                        }`}
+                        {billingData?.status === 'trialing' && billingData?.cancel_at_period_end
+                          ? 'Cancelled'
+                          : billingData?.status === 'trialing'
+                          ? 'In Trial'
+                          : billingData?.status === 'active' && billingData?.cancel_at_period_end
+                          ? 'Cancelled'
+                          : billingData?.status === 'active'
+                          ? 'Active'
+                          : billingData?.status === 'cancelled'
+                          ? 'Cancelled'
+                          : null}
                       </div>
+
                       {billingData?.status === 'trialing' && (
                         <div className='fw-bold font-size-14 text-black'>
                           <Link
@@ -214,62 +236,7 @@ export function Billing({
               </div>
               {!(billingData?.status === Status.TRIAL) && cardDigits ? (
                 <>
-                  <div className='col-md-5 d-flex flex-column'>
-                    <h4 className='card-label fs-5'>{formatMessage({id: 'Payment Method'})}</h4>
-                    <div>
-                      <span className='payment-method me-5'>Card details</span>All transactions are
-                      secure and encrypted by <span className='link-primary'>Stripe</span>
-                      <img src='' />
-                    </div>
-                    <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-25 mt-4'>
-                      <div className='d-flex flex-row justify-content-between'>
-                        <div className='d-flex flex-row'>
-                          <div className='fw-bold card-brand link-primary me-3 text-capitalize'>
-                            {cardBrand}
-                          </div>
-                          **** **** **** {cardDigits}
-                        </div>
-                        <div className='card-digits'>
-                          <span className='me-2'>Expiry</span>
-                          {expiryDateMonth + '/' + expiryDateYear}
-                        </div>
-                        <div className='fw-bold font-size-14 text-black'>
-                          <Link
-                            to=''
-                            onClick={() => setShowBillingSummary(true)}
-                            className='link-primary'
-                          >
-                            {formatMessage({id: 'Change Card'})}
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                    <h4 className='card-label fs-5 mt-5'>
-                      {formatMessage({id: 'Billing Details'})}
-                    </h4>
-                    <div className='row bg-gray-100 mx-0  padding-16px h-100 mt-2'>
-                      <div className='d-flex flex-row justify-content-between'>
-                        <div className='fw-bold mb-2 font-size-14'>{cardBillingDetails?.name}</div>
-                        <div className='fw-bold font-size-14 text-black'>
-                          <Link
-                            to=''
-                            onClick={() => setShowBillingSummary(true)}
-                            className='link-primary'
-                          >
-                            {formatMessage({id: 'Change Address'})}
-                          </Link>
-                        </div>
-                      </div>
-
-                      <div>{cardBillingDetails?.address?.line1}</div>
-                      <div>{cardBillingDetails?.address?.city}</div>
-                      <div>
-                        {cardBillingDetails?.address?.state}{' '}
-                        {cardBillingDetails?.address?.postal_code}
-                      </div>
-                      <div>{cardBillingDetails?.address?.country}</div>
-                    </div>
-                  </div>
+                  <CardDetails />
                 </>
               ) : null}
             </div>
@@ -293,12 +260,23 @@ export function Billing({
               {!(billingData?.status === Status.CANCELED) && (
                 <>
                   <BasicButton
-                    buttonText={formatMessage({id: 'Cancel Subscription'})}
+                    buttonText={
+                      billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
+                        ? formatMessage({id: 'Revoke Subscription'})
+                        : billingData?.status === Status.TRIAL && billingData?.cancel_at_period_end
+                        ? formatMessage({id: 'Revoke Subscription'})
+                        : billingData?.status === Status.ACTIVE ||
+                          billingData?.status === Status.TRIAL
+                        ? formatMessage({id: 'Cancel Subscription'})
+                        : billingData?.status === Status.CANCELED
+                        ? formatMessage({id: 'Revoke Subscription'})
+                        : formatMessage({id: 'Default Subscription Text'})
+                    }
                     height='44px'
                     color='#4776E6'
                     textColor='white'
                     padding='12px 24px'
-                    onClick={onCancelSubscription}
+                    onClick={() => setShowCancelModal(true)}
                     btnColor='btn_bg_color'
                     loading={loading}
                   />
@@ -325,6 +303,15 @@ export function Billing({
         getCardDetails={getCardDetails}
         billingStatus={billingData?.status}
         currencyId={billingData?.currency}
+      />
+      <CancelConfirmationModal
+        showGeneralModal={showCancelModal}
+        setGeneralShowModal={setShowCancelModal}
+        headingMessage='Are You Sure You want to cancel your plan?'
+        description='i am in the description'
+        buttonText='Confirm'
+        handleConfirm={onCancelSubscription}
+        generalLoading={loading}
       />
     </>
   )
