@@ -203,7 +203,7 @@ export const AddLeadsModal = ({
                 <Form>
                   <Modal.Header closeButton className='border-bottom-0 pb-0'>
                     <div className='font-size-16 fw-bold'>
-                      {formatMessage({id: 'Add new campaign'})}
+                      {formatMessage({id: 'Add Lead list'})}
                     </div>
                   </Modal.Header>
                   <Modal.Body>
