@@ -23,7 +23,6 @@ export const CancelConfirmationModal = ({
 }) => {
   const {formatMessage} = useIntl()
   const {billingData} = useAuth()
-  console.log(billingData, 'billingdata')
   return (
     <Modal
       show={showGeneralModal}

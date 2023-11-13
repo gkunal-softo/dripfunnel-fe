@@ -10,6 +10,7 @@ import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {Status} from '../../../core/_constants'
 import {Link} from 'react-router-dom'
+import {CardDetails} from '../../profile/components/CardDetails'
 
 export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) => {
   const stripe: any = useStripe()
@@ -125,7 +126,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
       <Modal.Header closeButton>
         <div className=' d-flex fw-bold'>
           {cardDigits ? (
-            <h2 className='card-label fs-5'>{formatMessage({id: 'Card Details'})}</h2>
+            <h2 className='card-label fs-5'>{}</h2>
           ) : (
             <h2 className='font-size-16'>{formatMessage({id: 'Add Card Details'})}</h2>
           )}
@@ -134,57 +135,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
       <Modal.Body className='py-3'>
         <>
           {cardDigits && !(billingData?.status === Status.TRIAL) ? (
-            <div className=' d-flex flex-column'>
-              <div>
-                <span className='payment-method me-5'>Payment Method</span>All transactions are
-                secure and encrypted by <span className='stripe-color'>Stripe</span>
-                <img src='' />
-              </div>
-              <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-25 mt-4'>
-                <div className='d-flex flex-row justify-content-between'>
-                  <div className='d-flex flex-row'>
-                    <div className='fw-bold card-brand link-primary me-3 text-capitalize'>
-                      {cardBrand}
-                    </div>
-                    **** **** **** {cardDigits}
-                  </div>
-                  <div className='card-digits'>
-                    <span className='me-2'>Expiry</span>
-                    {expiryDateMonth + '/' + expiryDateYear}
-                  </div>
-                  <div className='fw-bold font-size-14 text-black'>
-                    <Link
-                      to=''
-                      //  onClick={}
-                      className='link-primary'
-                    >
-                      {formatMessage({id: 'Change Card'})}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-              <h4 className='card-label fs-5 mt-5'>{formatMessage({id: 'Billing Details'})}</h4>
-              <div className='row bg-gray-100 mx-0 padding-16px h-100 mt-2'>
-                <div className='d-flex flex-row justify-content-between'>
-                  <div className='fw-bold mb-2 font-size-14'>{cardBillingDetails?.name}</div>
-                  <div className='fw-bold font-size-14 text-black'>
-                    <Link
-                      to=''
-                      // onClick={() =>}
-                      className='link-primary'
-                    >
-                      {formatMessage({id: 'Change Address'})}
-                    </Link>
-                  </div>
-                </div>
-                <div>{cardBillingDetails?.address?.line1}</div>
-                <div>{cardBillingDetails?.address?.city}</div>
-                <div>
-                  {cardBillingDetails?.address?.state} {cardBillingDetails?.address?.postal_code}
-                </div>
-                <div>{cardBillingDetails?.address?.country}</div>
-              </div>
-            </div>
+            <CardDetails />
           ) : (
             <>
               <div className='my-3 border border-1 p-4 rounded'>
