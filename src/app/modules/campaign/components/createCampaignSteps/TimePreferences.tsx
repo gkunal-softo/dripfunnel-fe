@@ -197,7 +197,7 @@ export const TimePreferences = ({
             <PageHeading
               title={formatMessage({id: 'Time preference setting'})}
               description={formatMessage({
-                id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+                id: 'Please select your desired timezone and time duration for your campaign to run',
               })}
               tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TIME'})}
               breadcrumbs={profileBreadCrumbs}

@@ -117,7 +117,7 @@ export const SelectWorkflowPage = ({
         <PageHeading
           title={formatMessage({id: 'Select a template'})}
           description={formatMessage({
-            id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+            id: 'Please choose the workflow to define the sequence of actions during the campaign execution',
           })}
           tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
           breadcrumbs={profileBreadCrumbs}
