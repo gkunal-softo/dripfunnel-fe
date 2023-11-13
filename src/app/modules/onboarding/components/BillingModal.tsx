@@ -32,7 +32,6 @@ export const BillingModal = ({
   const [loading, setLoading] = useState(false)
   const [selectedCurrency, setSelectedCurrency] = useState('INR')
   const [currencyCode, setCurrencyCode] = useState('INR')
-  const [active, setActive] = useState(PlanCycle.YEARLY)
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
   const [plans, setPlans] = useState<any>([])
@@ -61,6 +60,8 @@ export const BillingModal = ({
     setPriceId,
     showBillingModal,
     setShowBillingSummary,
+    active,
+    setActive,
   } = useAuth()
 
   const previousSelectedRef = useRef(selected)
