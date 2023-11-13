@@ -303,6 +303,7 @@
   "GLOBAL.TOOLTIP.CREATE.WORKFLOW": "Please enter a suitable name for the workflow you intend to create.",
   "Share Link Status Updated Successfully": "Share Link Status Updated Successfully",
   "Share Link deleted successfully": "Share Link deleted successfully",
+  "GLOBAL.TOOLTIP.MESSAGE_NODE": "Please enter the message you want to send to the leads of this campaign",
   "Last Modified": "Last Modified",
   "Recent visits": "Recent visits",
   "Create": "Create",
@@ -842,5 +843,8 @@
   "Pay Now": "Pay Now",
   "Created At": "Created At",
   "Save on :": "Save on :",
-  "Same leads found in other campaigns": "Same leads found in other campaigns"
+  "Same leads found in other campaigns": "Same leads found in other campaigns",
+  "Alternative Message": "Alternative Message",
+  "Message *": "Message *",
+  "Message": "Message"
 }

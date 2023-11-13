@@ -175,7 +175,7 @@ export const CustomiseInputBoxesModal = ({
                   }`}
                   id='message'
                   name='message'
-                  placeholder={formatMessage({id: 'Message*'})}
+                  placeholder={formatMessage({id: 'Message *'})}
                   onChange={(e) => {
                     setPrimaryMsg(e.target.value)
                     setMsgErr(false)
@@ -197,7 +197,7 @@ export const CustomiseInputBoxesModal = ({
                   className='form-control font-size-13 font-weight-400'
                   id='alternateMsg'
                   name='alternateMsg'
-                  placeholder={formatMessage({id: 'Message*'})}
+                  placeholder={formatMessage({id: 'Alternative Message'})}
                   onChange={(e) => {
                     setSecondaryMsg(e.target.value)
                   }}
@@ -318,7 +318,7 @@ export const CustomiseInputBoxesModal = ({
                 }`}
                 id='message'
                 name='message'
-                placeholder={formatMessage({id: 'Message*'})}
+                placeholder={formatMessage({id: 'Message *'})}
                 onChange={(e) => {
                   setPrimaryMsg(e.target.value)
                   setMsgErr(false)
@@ -340,7 +340,7 @@ export const CustomiseInputBoxesModal = ({
                 className='form-control font-size-13 font-weight-400'
                 id='alternateMsg'
                 name='alternateMsg'
-                placeholder={formatMessage({id: 'Message*'})}
+                placeholder={formatMessage({id: 'Alternative Message'})}
                 onChange={(e) => {
                   setSecondaryMsg(e.target.value)
                 }}
