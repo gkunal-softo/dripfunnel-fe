@@ -12,6 +12,7 @@ export const CancelConfirmationModal = ({
   handleConfirm,
   generalLoading,
   buttonText,
+  revokeSubscription,
 }: {
   showGeneralModal: boolean
   setGeneralShowModal: Dispatch<SetStateAction<boolean>>
@@ -20,6 +21,7 @@ export const CancelConfirmationModal = ({
   handleConfirm?: any
   generalLoading?: boolean
   buttonText: string
+  revokeSubscription?: boolean
 }) => {
   const {formatMessage} = useIntl()
   const {billingData} = useAuth()
@@ -36,25 +38,34 @@ export const CancelConfirmationModal = ({
       <Modal.Body>
         <p>
           <div className='font-size-16 mb-2'>
-            Your Current Plan :<span className='fw-bold'>{billingData?.productName}</span>
+            Your Current Plan:<span className='fw-bold ms-2'>{billingData?.productName}</span>
           </div>
           <div className='font-size-16 mb-2'>
-            Your Current Billing Cycle :
-            <span className='fw-bold'>
-              {billingData?.planCycle && billingData?.planCycle + 'ly'}
+            Your Current Billing Cycle:
+            <span className='fw-bold ms-2'>
+              {billingData?.planCycle &&
+                billingData?.planCycle.charAt(0).toUpperCase() +
+                  billingData?.planCycle.slice(1) +
+                  'ly'}
             </span>
           </div>
           <div className='font-size-16 mb-2 '>
-            Your Plan Expiry Date :
-            <span className='fw-bold'>
+            {revokeSubscription ? 'Your Next Billing Date:' : 'Your Plan Expiry Date:'}
+            <span className='fw-bold ms-2'>
               {isNaN(billingData?.current_period_start)
                 ? '-'
                 : new Date(billingData?.current_period_end * 1000).toDateString()}
             </span>
           </div>
           <p className='font-size-16'>
-            You can still <span className='fw-bold'>revoke</span> your subscription till the{' '}
-            <span className='fw-bold'>expiry date</span>.
+            {revokeSubscription ? (
+              ''
+            ) : (
+              <>
+                You can still <span className='fw-bold'>revoke</span> your subscription till the{' '}
+                <span className='fw-bold'>expiry date</span>.
+              </>
+            )}
           </p>
         </p>
       </Modal.Body>
