@@ -93,7 +93,7 @@ export const SelectWorkflowPage = ({
         } = await createWorkFlow(campaignIdAsNumber, selectCard)
         if (success) {
           submitStep()
-          toast.success(formatMessage({id: 'Template Selected successfully'}))
+          toast.success(formatMessage({id: 'Workflow Selected successfully'}))
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -115,14 +115,14 @@ export const SelectWorkflowPage = ({
     <>
       <div className='gap-2 w-100 p-8'>
         <PageHeading
-          title={formatMessage({id: 'Select a template'})}
+          title={formatMessage({id: 'Select a Workflow'})}
           description={formatMessage({
             id: 'Please choose the workflow to define the sequence of actions during the campaign execution',
           })}
           tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
           breadcrumbs={profileBreadCrumbs}
           breadcrumbTitle={
-            formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a template`
+            formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a workflow`
           }
         ></PageHeading>
         <div className='row g-6 g-xl-9'>
@@ -142,7 +142,7 @@ export const SelectWorkflowPage = ({
           >
             {
               <Tab
-                title={formatMessage({id: 'System Templates'})}
+                title={formatMessage({id: 'System Workflows'})}
                 className={`mr-3 mt-2`}
                 key={key}
               >
@@ -187,7 +187,7 @@ export const SelectWorkflowPage = ({
                 </div>
               </Tab>
             }
-            <Tab title={formatMessage({id: 'User Templates'})} className={`mr-3 mt-2`}>
+            <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 mt-2`}>
               <div>
                 <div className='gap-3'>
                   <div className='row g-6 g-xl-9 p-5'>
