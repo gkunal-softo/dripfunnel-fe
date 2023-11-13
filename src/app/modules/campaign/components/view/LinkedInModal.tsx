@@ -166,7 +166,7 @@ export const LinkedInModal = ({
     if (openLinkedInModal) {
       intervalId = setInterval(async () => {
         await getCheckChallenge()
-      }, 10000)
+      }, 5000)
       return () => {
         clearInterval(intervalId)
       }

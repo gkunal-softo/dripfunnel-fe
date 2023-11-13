@@ -32,7 +32,6 @@ export const BillingModal = ({
   const [loading, setLoading] = useState(false)
   const [selectedCurrency, setSelectedCurrency] = useState('INR')
   const [currencyCode, setCurrencyCode] = useState('INR')
-  const [active, setActive] = useState(PlanCycle.YEARLY)
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
   const [plans, setPlans] = useState<any>([])
@@ -45,12 +44,14 @@ export const BillingModal = ({
   const [cycleUpgradRun, setCycleUpgradRun] = useState<boolean>(false)
   const [isUpgraded, setIsUpgraded] = useState<boolean>(false)
   const [proRatedData, setProRatedData] = useState<any>()
+  const [currentPriceId, setCurrentPriceId] = useState<string>('')
 
   const {
     setBillingData,
     setShowBillingModal,
     setShowBillingAccessModal,
     setBillingPortalUrl,
+    selectedPlan,
     setSelectedPlan,
     setSelected,
     selected,
@@ -61,6 +62,8 @@ export const BillingModal = ({
     setPriceId,
     showBillingModal,
     setShowBillingSummary,
+    active,
+    setActive,
   } = useAuth()
 
   const previousSelectedRef = useRef(selected)
@@ -107,6 +110,12 @@ export const BillingModal = ({
       setIsUpgradedCycle(false)
     }
   }
+
+  useEffect(() => {
+    if (billingData) {
+      setCurrentPriceId(billingData?.plan?.id)
+    }
+  }, [showBillingModal])
 
   useEffect(() => {
     if (billingData?.plan?.id && showBillingModal) {
@@ -309,7 +318,6 @@ export const BillingModal = ({
           setIsUpgradedCycle(false)
           setPlanUpgradRun(false)
           setCycleUpgradRun(false)
-          // setSelected('')
           setModalShow(false)
         }}
         aria-labelledby='contained-modal-title-vcenter'
@@ -491,7 +499,13 @@ export const BillingModal = ({
                             featureItem?.title === selected ? 'selected-plan' : ''
                           }`}
                         >
-                          {featureItem?.title === selected ? (
+                          {featureItem?.price_id === currentPriceId &&
+                          location.pathname.includes('/settings') ? (
+                            <span className='mt-3'>
+                              <FaCheck color='green' width={20} height={20} />{' '}
+                              {formatMessage({id: 'Current Plan'})}
+                            </span>
+                          ) : featureItem?.title === selected ? (
                             <span className='mt-3'>
                               <FaCheck color='green' width={20} height={20} />{' '}
                               {formatMessage({id: 'Selected'})}
@@ -537,7 +551,10 @@ export const BillingModal = ({
             />
 
             <BasicButton
-              disabled={clicked === null}
+              disabled={
+                clicked === null ||
+                (priceId === currentPriceId && location.pathname.includes('/settings'))
+              }
               buttonText={
                 location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
                   ? formatMessage({id: 'Proceed'})
