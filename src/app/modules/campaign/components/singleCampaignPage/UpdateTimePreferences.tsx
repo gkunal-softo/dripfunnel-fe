@@ -10,9 +10,11 @@ import {toast} from 'react-toastify'
 export const UpdateTimePreferences = ({
   campaignId,
   workingHour,
+  getCampaignData,
 }: {
   campaignId: number | undefined
   workingHour: workingHour | undefined
+  getCampaignData: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [defaultSelectedStartTime, setDefaultSelectedStartTime] = useState<string>(
@@ -54,6 +56,7 @@ export const UpdateTimePreferences = ({
           setIsWeekendsInclude={setIsWeekendsInclude}
           isCampaignDetails={true}
           workingHourId={workingHour?.workingHourId}
+          getCampaignData={getCampaignData}
         />
       </div>
     </>

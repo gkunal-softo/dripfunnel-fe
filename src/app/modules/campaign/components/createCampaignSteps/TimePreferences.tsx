@@ -33,6 +33,7 @@ export const TimePreferences = ({
   submitStep,
   setIsApiCalled,
   campaignName,
+  getCampaignData,
 }: {
   timezoneId: number | undefined
   setTimezonId: React.Dispatch<React.SetStateAction<number | undefined>>
@@ -48,6 +49,7 @@ export const TimePreferences = ({
   submitStep?: () => void | undefined
   setIsApiCalled?: React.Dispatch<React.SetStateAction<boolean>> | undefined
   campaignName?: string | undefined
+  getCampaignData?: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [timeZoneOptions, setTimezoneOptions] = useState<[]>([])
@@ -130,6 +132,7 @@ export const TimePreferences = ({
       )
       if (success) {
         toast.success(formatMessage({id: 'Time preferences updated successfully'}))
+        if (getCampaignData) getCampaignData()
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
