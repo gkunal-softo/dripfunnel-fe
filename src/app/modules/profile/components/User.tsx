@@ -21,6 +21,7 @@ import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
 import {checkLinkedIn} from '../../campaign/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {DisconnectModal} from '../../campaign/components/view/DisconnectModal'
+import {ReverseCounterModal} from '../../campaign/components/ReverseCounterModal'
 
 export function User({
   key,
@@ -34,6 +35,7 @@ export function User({
   getProfileInfo,
   linkedinName,
   linkedinUrl,
+  userUpdatedAt,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -46,9 +48,9 @@ export function User({
   getProfileInfo: () => void
   linkedinName: string
   linkedinUrl: string
+  userUpdatedAt: string
 }) {
   const {formatMessage} = useIntl()
-
   const [modelStatus, setModelStatus] = useState<boolean>(false)
   const {currentUser, setCurrentUser} = useAuth()
   const [showModal, setShowModal] = useState(false)
@@ -58,7 +60,21 @@ export function User({
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
   const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
   const [openDisconnectModal, setOpenDisconnectModal] = useState<boolean>(false)
-
+  const [showCounterModal, setShowCounterModal] = useState<boolean>(false)
+  const [buttonLoadingCounter, setButtonLoadingCounter] = useState<boolean>(false)
+  const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
+  const specificGMTTime = new Date(userUpdatedAt)
+  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
+  const currentGMTTime = new Date()
+  const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
+  const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
+  const openSuitableModal = () => {
+    if (!serverProvisioned) {
+      setShowCounterModal(true)
+    } else {
+      checkButton()
+    }
+  }
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -152,31 +168,35 @@ export function User({
   const handleClose = () => {
     setModelStatus(false)
   }
-
-  useEffect(() => {
-    const checkButton = async () => {
-      try {
-        const {
-          data: {success, errors, data},
-        } = await checkLinkedIn()
-        if (success) {
-          if (!data.isLinkedInCredsAvailable) {
-            setOpenLinkedIn(true)
-            getProfileInfo()
-          } else {
-            setOpenLinkedIn(false)
-            getProfileInfo()
-          }
+  const checkButton = async () => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await checkLinkedIn()
+      if (success) {
+        if (!data.isLinkedInCredsAvailable) {
+          setOpenLinkedIn(true)
+          setOpenLinkedInModal(true)
+          getProfileInfo()
+        } else {
+          setOpenLinkedIn(false)
+          getProfileInfo()
         }
-      } catch (err) {
-        console.log(err)
       }
+    } catch (err) {
+      console.log(err)
     }
+  }
+  useEffect(() => {
     if (runUserDetailsApi) {
-      checkButton()
+      getProfileInfo()
     }
   }, [runUserDetailsApi])
-
+  useEffect(() => {
+    if (serverProvisioned && showCounterModal) {
+      setFunctionCallBool(true)
+    }
+  })
   return (
     <>
       {getApiLoading && <Spinner />}
@@ -285,17 +305,11 @@ export function User({
                               textColor='white'
                               padding='12px 18px'
                               onClick={() => {
-                                setOpenLinkedInModal(true)
+                                openSuitableModal()
                               }}
-                              disabled={!serverProvisioned}
                               buttonText='Connect LinkedIn Account'
                               minWidth={56}
                             />
-                            {!serverProvisioned ? (
-                              <ToolTipUI tooltipText='Your DripFunnel account is still being provisioned. Please try after 2 minutes.' />
-                            ) : (
-                              ''
-                            )}
                           </div>
                         </div>
                       ) : (
@@ -392,6 +406,15 @@ export function User({
           setOpenLinkedIn={setOpenLinkedIn}
           getProfileInfo={getProfileInfo}
         ></DisconnectModal>
+
+        <ReverseCounterModal
+          showCounterModal={showCounterModal}
+          setShowCounterModal={setShowCounterModal}
+          loadingBool={buttonLoadingCounter}
+          timeGap={timeDifferenceInSeconds}
+          getProfileInfo={getProfileInfo}
+          functionCallBool={functionCallBool}
+        />
       </div>
     </>
   )

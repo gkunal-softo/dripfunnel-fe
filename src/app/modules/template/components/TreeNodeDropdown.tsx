@@ -9,86 +9,18 @@ import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmati
 
 const TreeNodeDropdown = ({
   isOpenTreeNode,
-  workflowStepId,
-  getSingleWorkflowData,
-  workflowId,
   hasMessage,
-  primaryValue,
-  secondaryValue,
   showDescription,
-  isFullscreen,
+  setOpenInputBoxModal,
+  setShowDeleteStepModal,
 }: {
   isOpenTreeNode: boolean
-  workflowStepId: number | null
-  getSingleWorkflowData: (value: number) => void
-  workflowId: number
   hasMessage: boolean
-  primaryValue: string
-  secondaryValue: string
   showDescription?: boolean
-  isFullscreen: boolean
+  setOpenInputBoxModal: (value: boolean) => void
+  setShowDeleteStepModal: (value: boolean) => void
 }) => {
   const {formatMessage} = useIntl()
-
-  // useStates
-  const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
-  const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
-  const [primaryMsg, setPrimaryMsg] = useState<string>(primaryValue)
-  const [secondaryMsg, setSecondaryMsg] = useState<string>(secondaryValue)
-  const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
-  const [deletingStep, setDeletingStep] = useState<boolean>(false)
-  const [msgErr, setMsgErr] = useState<boolean>(false)
-
-  const handleUpdateWorkflowStepValue = async () => {
-    if (!primaryMsg) {
-      setMsgErr(true)
-      return
-    }
-    try {
-      setSaveMessageLoading(true)
-      const {
-        data: {success, errors},
-      } = await updateWorkflowStep(primaryMsg, secondaryMsg, workflowStepId)
-      if (success) {
-        setOpenInputBoxModal(false)
-        toast.success(formatMessage({id: 'Message saved successfully'}))
-        setSaveMessageLoading(false)
-        getSingleWorkflowData(workflowId)
-      } else {
-        setOpenInputBoxModal(false)
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-        setSaveMessageLoading(false)
-      }
-    } catch (err) {
-      setSaveMessageLoading(false)
-      console.log(err)
-    }
-  }
-
-  const handleDeleteWorkflowStep = async () => {
-    try {
-      setDeletingStep(true)
-      const {
-        data: {success, errors},
-      } = await deleteWorkflowStep(workflowStepId)
-      if (success) {
-        setDeletingStep(false)
-        setShowDeleteStepModal(false)
-        getSingleWorkflowData(workflowId)
-        toast.success(formatMessage({id: 'Workflow Step Deleted successfully'}))
-      } else {
-        setDeletingStep(false)
-        errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
-        })
-      }
-    } catch (err) {
-      setDeletingStep(false)
-      console.log(err)
-    }
-  }
 
   return (
     <>
@@ -115,30 +47,6 @@ const TreeNodeDropdown = ({
           )}
         </div>
       ) : null}
-      <CustomiseInputBoxesModal
-        openInputBoxModal={openInputBoxModal}
-        setOpenInputBoxModal={setOpenInputBoxModal}
-        saveMessageLoading={saveMessageLoading}
-        primaryMsg={primaryMsg}
-        setPrimaryMsg={setPrimaryMsg}
-        secondaryMsg={secondaryMsg}
-        setSecondaryMsg={setSecondaryMsg}
-        handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
-        msgErr={msgErr}
-        setMsgErr={setMsgErr}
-        isFullscreen={isFullscreen}
-      />
-      <DeleteConfirmationModal
-        showDeleteModal={showDeleteStepModal}
-        setDeleteShowModal={setShowDeleteStepModal}
-        headingMessage={formatMessage({id: 'Delete Workflow Step'})}
-        description={formatMessage({
-          id: 'Are you sure you want to delete this step?',
-        })}
-        handleDelete={handleDeleteWorkflowStep}
-        deleteLoading={deletingStep}
-        isFullscreen={isFullscreen}
-      />
     </>
   )
 }

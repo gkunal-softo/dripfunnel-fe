@@ -152,7 +152,7 @@ export const CampaignSettings = ({
                             fieldName={'excludeOtherCampaign'}
                             formik={formik}
                             customText={formatMessage({
-                              id: 'Same leads found in an other campaigns',
+                              id: 'Same leads found in other campaigns',
                             })}
                             placeholder=''
                             fieldType={'checkbox'}

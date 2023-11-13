@@ -63,14 +63,12 @@ export const LinkedInModal = ({
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
       } else {
-        setOpenLinkedInModal(false)
         setLoading(false)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
-      setOpenLinkedInModal(false)
       setLoading(false)
       console.log(err)
     }
@@ -168,7 +166,7 @@ export const LinkedInModal = ({
     if (openLinkedInModal) {
       intervalId = setInterval(async () => {
         await getCheckChallenge()
-      }, 10000)
+      }, 5000)
       return () => {
         clearInterval(intervalId)
       }

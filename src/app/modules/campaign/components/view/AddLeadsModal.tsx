@@ -28,7 +28,6 @@ export const AddLeadsModal = ({
   leadListLoader: boolean
 }) => {
   const {formatMessage} = useIntl()
-
   const initialValues = {
     name: '',
     linkedInURL: '',
@@ -36,6 +35,10 @@ export const AddLeadsModal = ({
   const profileUrlsInitialValues = {
     name: '',
     profileURLs: '',
+  }
+  const csvFileInitialValues = {
+    name: '',
+    csvFile: '',
   }
   const handleProfileUrls = async (formik: any) => {
     const inputText = formik.values.profileURLs
@@ -47,7 +50,11 @@ export const AddLeadsModal = ({
       if (parts[i].startsWith('https://www.linkedin.com/in/')) {
         if (i + 1 < parts.length) {
           const checkProfile = parts[i + 1].split(/[^a-zA-Z0-9-]+/)
-          if (checkProfile.length > 0 && /^[a-zA-Z0-9]/.test(checkProfile[0])) {
+          if (
+            checkProfile.length > 0 &&
+            /[a-zA-Z]/.test(checkProfile[0]) &&
+            checkProfile[0].charAt(0) !== '-'
+          ) {
             const firstString = checkProfile[0]
             if (firstString[firstString.length - 1] === '-') {
               checkProfile[0] = firstString.slice(0, -1)
@@ -112,6 +119,35 @@ export const AddLeadsModal = ({
     }
   }
 
+  const handleUploadCsv = async (formik: any) => {
+    const newFilteredUrls = JSON.parse(formik.values.csvFile)
+    try {
+      setLoading(true)
+      if (campaignId) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await AddLeads(formik.values.name, newFilteredUrls, campaignValue)
+        if (success) {
+          setLoading(false)
+          getAllLeadList()
+          toast.success(formatMessage({id: 'Lead List Created successfully'}))
+          setOpenLeadsModal(false)
+        } else {
+          setLoading(false)
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } else {
+        setLoading(false)
+      }
+    } catch (err) {
+      setLoading(false)
+      console.log(err)
+    }
+  }
+
   const addLeadsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
     linkedInURL: Yup.string()
@@ -129,9 +165,21 @@ export const AddLeadsModal = ({
       .required('LinkedIn Profile URL is required'),
   })
 
-  const [formKey, setFormKey] = useState<number>(1)
-  const [loading, setLoading] = useState<boolean>(false)
+  const uploadCsvValidationSchema = Yup.object().shape({
+    name: Yup.string().trim().required('Name is required'),
+    csvFile: Yup.string().required('CSV File is required'),
+  })
 
+  const [key, setKey] = useState<number>(1)
+  const [loading, setLoading] = useState<boolean>(false)
+  const formikInitialValues =
+    key === 1 ? initialValues : key === 2 ? profileUrlsInitialValues : csvFileInitialValues
+  const formikValidationSchema =
+    key === 1
+      ? addLeadsValidationSchema
+      : key === 2
+      ? profileUrlsValidationSchema
+      : uploadCsvValidationSchema
   return (
     <>
       <Modal
@@ -143,9 +191,10 @@ export const AddLeadsModal = ({
         centered
       >
         <Formik
-          initialValues={formKey === 1 ? initialValues : profileUrlsInitialValues}
+          initialValues={formikInitialValues}
           onSubmit={() => {}}
-          validationSchema={formKey === 1 ? addLeadsValidationSchema : profileUrlsValidationSchema}
+          validationSchema={formikValidationSchema}
+          enableReinitialize={true}
           validateOnMount
         >
           {(formik) => {
@@ -154,7 +203,7 @@ export const AddLeadsModal = ({
                 <Form>
                   <Modal.Header closeButton className='border-bottom-0 pb-0'>
                     <div className='font-size-16 fw-bold'>
-                      {formatMessage({id: 'Add new campaign'})}
+                      {formatMessage({id: 'Add Lead list'})}
                     </div>
                   </Modal.Header>
                   <Modal.Body>
@@ -173,7 +222,7 @@ export const AddLeadsModal = ({
                       <div className='fw-bold mt-7 text-center'>
                         {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
-                      <CampaignModalTab formik={formik} setFormKey={setFormKey} />
+                      <CampaignModalTab formik={formik} setKey={setKey} />
                     </div>
                   </Modal.Body>
                   <Modal.Footer className='pt-0 border-top-0'>
@@ -189,7 +238,7 @@ export const AddLeadsModal = ({
                       buttonText='Cancel'
                       minWidth={56}
                     />
-                    {formKey === 1 ? (
+                    {key === 1 ? (
                       <CustomButton
                         isSubmitting={formik.isSubmitting}
                         isValid={formik.isValid}
@@ -197,10 +246,24 @@ export const AddLeadsModal = ({
                         width={2}
                         widthLoading={2}
                         height={40}
-                        marginButtom={'m-0'}
+                        marginButtom={'m-0 ms-4'}
                         onSubmit={() => handleCreateLeadList(formik)}
                         loading={leadListLoader}
                         isdisable={leadListLoader}
+                      />
+                    ) : key === 2 ? (
+                      <CustomButton
+                        isSubmitting={formik.isSubmitting}
+                        isValid={formik.isValid}
+                        buttonText={formatMessage({id: 'Create lead list'})}
+                        width={2}
+                        widthLoading={2}
+                        height={40}
+                        marginButtom={'m-0 ms-4'}
+                        loading={loading}
+                        onSubmit={() => {
+                          handleProfileUrls(formik)
+                        }}
                       />
                     ) : (
                       <CustomButton
@@ -210,10 +273,10 @@ export const AddLeadsModal = ({
                         width={2}
                         widthLoading={2}
                         height={40}
-                        marginButtom={'m-0'}
+                        marginButtom={'m-0 ms-4'}
                         loading={loading}
                         onSubmit={() => {
-                          handleProfileUrls(formik)
+                          handleUploadCsv(formik)
                         }}
                       />
                     )}

@@ -101,7 +101,7 @@ export const AddLeadsPage = ({
                   <PageHeading
                     title={formatMessage({id: 'Add Leads'})}
                     description={formatMessage({
-                      id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+                      id: 'Please add the individuals from LinkedIn for whom the campaign is intended to be targeted',
                     })}
                     tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
                     breadcrumbs={profileBreadCrumbs}

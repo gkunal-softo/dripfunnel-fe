@@ -39,7 +39,7 @@ export const FilterForLeads = ({
               />{' '}
               <div>
                 <span className='fw-bold'>
-                  {formatMessage({id: 'Same leads found in an other campaigns'})}
+                  {formatMessage({id: 'Same leads found in other campaigns'})}
                 </span>
                 <span className='fw-normal'>{formatMessage({id: '(recommended)'})}</span>
               </div>
