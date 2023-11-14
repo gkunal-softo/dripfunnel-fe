@@ -99,7 +99,9 @@ input[type='date']::-webkit-calendar-picker-indicator {
 .form-check-input:checked[type='checkbox'] {
   background-size: 14px;
 }
-
+.textInputCheckboxLabel {
+  color: var(--gray-color);
+}
 .border-color {
   border-color: #e1e7ed !important;
 }

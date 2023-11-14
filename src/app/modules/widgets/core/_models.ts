@@ -30,6 +30,7 @@ export type TextFieldProps = {
   isImage?: boolean
   isImageValue?: string
   labelWidth?: string
+  diffColorText?: string
 }
 
 export type DateFieldProps = {
