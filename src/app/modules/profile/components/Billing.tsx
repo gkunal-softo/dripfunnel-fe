@@ -61,7 +61,7 @@ export function Billing({
     if (billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end) {
       action = 'revoke'
     } else if (billingData?.status === Status.TRIAL && billingData?.cancel_at_period_end) {
-      action = 'revoke'
+      action = 'cancel'
     } else if (billingData?.status === Status.ACTIVE || billingData?.status === Status.TRIAL) {
       action = 'cancel'
     } else if (billingData?.status === Status.CANCELED) {
@@ -84,6 +84,8 @@ export function Billing({
       setShowCancelModal(false)
     }
   }
+
+  console.log(billingData, 'billingdata')
 
   const getBillingDetails = async () => {
     try {
@@ -154,7 +156,7 @@ export function Billing({
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                     {formatMessage({id: 'Current Plan'})}
                   </p>
-                  <div className='col-6'>
+                  <div>
                     <p className='mb-0 font-size-13'>
                       {billingData?.productName}
                       <div className='mx-2 badge badge-pill badge-success'>
@@ -184,6 +186,18 @@ export function Billing({
                       )}
                     </p>
                   </div>
+                  {billingData?.status === Status.TRIAL && !billingData?.cancel_at_period_end && (
+                    <div className='ms-1 fw-bold'>
+                      {billingData?.current_period_end
+                        ? Math.ceil(
+                            (((new Date(billingData?.current_period_end * 1000) as any) -
+                              new Date().getTime()) as any) /
+                              (1000 * 60 * 60 * 24)
+                          )
+                        : 0}{' '}
+                      Days Remaining
+                    </div>
+                  )}
                 </div>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
@@ -245,7 +259,7 @@ export function Billing({
                 buttonText={
                   billingData?.status === Status.CANCELED
                     ? formatMessage({id: 'Activate Subscription'})
-                    : formatMessage({id: 'Update Subscription'})
+                    : formatMessage({id: 'Activate Subscription'})
                 }
                 height='44px'
                 color='#4776E6'
@@ -261,8 +275,6 @@ export function Billing({
                   <BasicButton
                     buttonText={
                       billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
-                        ? formatMessage({id: 'Revoke Subscription'})
-                        : billingData?.status === Status.TRIAL && billingData?.cancel_at_period_end
                         ? formatMessage({id: 'Revoke Subscription'})
                         : billingData?.status === Status.ACTIVE ||
                           billingData?.status === Status.TRIAL
