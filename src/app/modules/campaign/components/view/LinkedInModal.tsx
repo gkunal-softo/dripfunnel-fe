@@ -235,7 +235,11 @@ export const LinkedInModal = ({
                           })}
                           isStarRequired={true}
                         />
-
+                        <div className='mb-5'>
+                          <span className='text-danger'>
+                            * Please Don't close the browser or refreshing a page
+                          </span>
+                        </div>
                         <div className='d-flex justify-content-end'>
                           <div className='me-3'>
                             <BasicButton
