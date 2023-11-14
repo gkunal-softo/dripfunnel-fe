@@ -301,6 +301,7 @@
   "GLOBAL.TOOLTIP.CAMPAIGN.NAME": "Please enter a suitable name for the campaign you intend to create.",
   "GLOBAL.TOOLTIP.WORKFLOW.TITLE": "A workflow serves as a carefully structured series of steps that determine both the order and the nature of interactions with leads within a campaign.",
   "GLOBAL.TOOLTIP.CREATE.WORKFLOW": "Please enter a suitable name for the workflow you intend to create.",
+  "GLOBAL.TOOLTIP.CAMPAIGN.ACTIVITY_CONTROL_RANGE": "Specify a daily limit range within which a random value will be generated based on your predefined limits",
   "Share Link Status Updated Successfully": "Share Link Status Updated Successfully",
   "Share Link deleted successfully": "Share Link deleted successfully",
   "GLOBAL.TOOLTIP.MESSAGE_NODE": "Please enter the message you want to send to the leads of this campaign",

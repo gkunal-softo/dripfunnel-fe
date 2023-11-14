@@ -14,6 +14,7 @@ import {toast} from 'react-toastify'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
 import {useAuth} from '../../../../app/modules/auth'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 
 export function Activity() {
   const {formatMessage} = useIntl()
@@ -145,7 +146,18 @@ export function Activity() {
                         {formatMessage({id: 'Daily Activity Limits'})}
                       </h1>
                     </div>
-                    <div>
+                    <div className='d-flex justify-content-end align-items-center'>
+                      <div className='mb-2'>
+                        {' '}
+                        <ToolTipUI
+                          tooltipText={formatMessage({
+                            id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACTIVITY_CONTROL_RANGE',
+                          })}
+                        />
+                      </div>
+                      <label className='form-label fs-6 fw-bold mx-3'>
+                        {formatMessage({id: 'Range:'})}
+                      </label>
                       <select
                         name=''
                         id=''
