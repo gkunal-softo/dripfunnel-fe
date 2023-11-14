@@ -237,7 +237,9 @@ export const LinkedInModal = ({
                         />
                         <div className='mb-5'>
                           <span className='text-danger'>
-                            * Please Don't close the browser or refreshing a page
+                            {formatMessage({
+                              id: `* Please Don't close the browser or refresh the page`,
+                            })}
                           </span>
                         </div>
                         <div className='d-flex justify-content-end'>
