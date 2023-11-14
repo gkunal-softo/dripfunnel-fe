@@ -500,7 +500,8 @@ export const BillingModal = ({
                           }`}
                         >
                           {featureItem?.price_id === currentPriceId &&
-                          location.pathname.includes('/settings') ? (
+                          location.pathname.includes('/settings') &&
+                          !(billingData?.status === Status.TRIAL) ? (
                             <span className='mt-3'>
                               <FaCheck color='green' width={20} height={20} />{' '}
                               {formatMessage({id: 'Current Plan'})}
@@ -553,7 +554,9 @@ export const BillingModal = ({
             <BasicButton
               disabled={
                 clicked === null ||
-                (priceId === currentPriceId && location.pathname.includes('/settings'))
+                (priceId === currentPriceId &&
+                  !(billingData?.status === Status.TRIAL) &&
+                  location.pathname.includes('/settings'))
               }
               buttonText={
                 location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
