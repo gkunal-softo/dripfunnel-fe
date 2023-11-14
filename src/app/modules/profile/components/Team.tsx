@@ -282,7 +282,7 @@ export const Team = ({
                                     ></Dropdown.Toggle>
                                   </div>
                                   {showKebabMenu && user.userId === showUserId && (
-                                    <div className='card w-100px h-120px shadow rounded kebab-menu-dropdown cursor-pointer'>
+                                    <div className='card w-100px h-120px shadow rounded kebab-menu-dropdown cursor-pointer ms-auto'>
                                       <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                         <div
                                           className='m-0'
@@ -296,7 +296,7 @@ export const Team = ({
                                           {formatMessage({id: 'Edit'})}
                                         </div>
                                       </div>
-                                      <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                      <div className='border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                         <div
                                           className='m-0'
                                           onClick={() => {
