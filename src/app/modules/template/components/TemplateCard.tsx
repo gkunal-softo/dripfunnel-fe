@@ -164,18 +164,18 @@ export function TemplateCard({
             </div>
           </div>
         </div>
+        <DeleteConfirmationModal
+          showDeleteModal={openDeleteModal}
+          setDeleteShowModal={setOpenDeleteModal}
+          headingMessage={formatMessage({id: 'Delete Workflow'})}
+          description={formatMessage({
+            id: 'Are you sure you want to delete this workflow permanently?',
+          })}
+          handleDelete={handleDeleteWorkflow}
+          deleteLoading={deleteLoading}
+          id={workflowId}
+        />
       </div>
-      <DeleteConfirmationModal
-        showDeleteModal={openDeleteModal}
-        setDeleteShowModal={setOpenDeleteModal}
-        headingMessage={formatMessage({id: 'Delete Workflow'})}
-        description={formatMessage({
-          id: 'Are you sure you want to delete this workflow permanently?',
-        })}
-        handleDelete={handleDeleteWorkflow}
-        deleteLoading={deleteLoading}
-        id={workflowId}
-      />
     </>
   )
 }
