@@ -13,9 +13,11 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
+import {useAuth} from '../../../../app/modules/auth'
 
 export function Activity() {
   const {formatMessage} = useIntl()
+  const {currentUser} = useAuth()
   const [range, setRange] = useState<number>(0)
   const [activityControl, setActivityControl] = useState<LimitType>()
   const [userActivityLimitId, setUserActivityLimitId] = useState<number>(0)
@@ -183,7 +185,11 @@ export function Activity() {
                                         : defaultValue
                                     }
                                     difference={range}
-                                    perDayLimit={activityValue.limited}
+                                    perDayLimit={
+                                      currentUser?.metadata?.activityLimit
+                                        ? activityValue.limited
+                                        : activityValue.full
+                                    }
                                     currentSlider={sliderValues[index]}
                                     userActivityLimitId={userActivityLimitId}
                                     initialRange={initialRange}
