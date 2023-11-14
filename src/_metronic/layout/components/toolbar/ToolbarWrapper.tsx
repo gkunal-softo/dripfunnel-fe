@@ -35,6 +35,7 @@ import {Team} from '../../../../app/modules/profile/components/Team'
 import {toAbsoluteUrl} from '../../../helpers'
 import {Transaction} from '../../../../app/modules/profile/components/Transaction'
 import {PageHeading} from '../../../../app/modules/template/components/PageHeading'
+import {SelectPlanModal} from '../../../../app/modules/profile/components/SelectPlanModal'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -58,7 +59,7 @@ const ToolbarWrapper = () => {
   const [imgName, setImgName] = useState<string>()
   const [countryOptions, setcountryOptions] = useState<any[]>([])
   const [getLocaleApiLoading, setGetLocaleApiLoading] = useState(false)
-  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData()
+  const {onAccessBillingPortal} = useGetBillingData()
   const [referral, setReferral] = useState<string>()
   const [paypalId, setPaypalId] = useState<string>()
   const [totalEarning, setTotalEarning] = useState<string>()
@@ -81,6 +82,7 @@ const ToolbarWrapper = () => {
   const [linkedinName, setLinkedinName] = useState<string>('')
   const [linkedinUrl, setLinkedinUrl] = useState<string>('')
   const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
+  const [selectPlanModal, setSelectPlanModal] = useState<boolean>(false)
   // api calling starts
   //Billing API Call
 
@@ -228,17 +230,6 @@ const ToolbarWrapper = () => {
     }
   }, [referralTabData]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    const getBillingDetails = async () => {
-      const result = await getBillingDetailsAPI()
-      setBillingData(result?.billingDetails)
-      setPriceId(result?.billingDetails?.plan?.id)
-    }
-    if (runCardDetailsApi) {
-      getBillingDetails()
-    }
-  }, [runCardDetailsApi]) // eslint-disable-line react-hooks/exhaustive-deps
-
   const getPendingUserList = async () => {
     try {
       const {
@@ -351,7 +342,8 @@ const ToolbarWrapper = () => {
                 } else if (tab === 3) {
                   setTransactionDetails(true)
                 } else if (tab === 4 && selected === 'Starter') {
-                  setShowBillingModal(true)
+                  // setShowBillingModal(true)
+                  setSelectPlanModal(true)
                 } else if (tab === 4) {
                   setTeamTabData(true)
                 } else if (tab === 5) {
@@ -476,6 +468,14 @@ const ToolbarWrapper = () => {
           </>
         )}
       </div>
+      <SelectPlanModal
+        selectPlanModal={selectPlanModal}
+        setSelectPlanModal={setSelectPlanModal}
+        setShowBillingModal={setShowBillingModal}
+        setBillingData={setBillingData}
+        setPriceId={setPriceId}
+        runCardDetailsApi={runCardDetailsApi}
+      ></SelectPlanModal>
     </div>
   )
 }
