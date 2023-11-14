@@ -16,6 +16,12 @@ import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryMod
 import {PlanCycle} from '../../onboarding/core/_constants'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CancelConfirmationModal} from './CancelConfirmationModal'
+import lock from '../../../../_metronic/assets/images/svg/profile/lock.svg'
+import visa from '../../../../_metronic/assets/images/svg/profile/visa.svg'
+import mastercard from '../../../../_metronic/assets/images/svg/profile/mastercard.svg'
+import americanExpress from '../../../../_metronic/assets/images/svg/profile/americanExpress.svg'
+import maestro from '../../../../_metronic/assets/images/svg/profile/maestro.svg'
+import {CardDetails} from './CardDetails'
 
 export function Billing({
   key,
@@ -44,11 +50,8 @@ export function Billing({
     setCardDigits,
     cardBillingDetails,
     setCardBillingDetails,
-    expiryDateYear,
     setExpiryDateYear,
-    expiryDateMonth,
     setExpiryDateMonth,
-    cardBrand,
     setCardBrand,
   } = useAuth()
   const [modal, setModal] = useState(false)
@@ -144,9 +147,9 @@ export function Billing({
       {billingData && Object.keys(billingData).length !== 0 && (
         <div className='card card-custom mx-1 rounded-1 mt-0 row'>
           <div className='card-body'>
-            <h4 className='card-label fs-5'>{formatMessage({id: 'Billing'})}</h4>
-            <div className='d-flex flex-row justify-content-between'>
-              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5'>
+            <span className='card-label fs-5 fw-bold '>{formatMessage({id: 'Billing'})}</span>
+            <div className='d-flex flex-column flex-md-row justify-content-between'>
+              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5 mb-5 mb-md-0'>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                     {formatMessage({id: 'Current Plan'})}
@@ -160,7 +163,7 @@ export function Billing({
                           : billingData?.status === 'trialing'
                           ? 'In Trial'
                           : billingData?.status === 'active' && billingData?.cancel_at_period_end
-                          ? 'Cancelled'
+                          ? 'Active'
                           : billingData?.status === 'active'
                           ? 'Active'
                           : billingData?.status === 'cancelled'
@@ -184,31 +187,23 @@ export function Billing({
                 </div>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                    {formatMessage({id: 'Amount'})}
-                  </p>
-                  <p className='col-6 mb-0 font-size-13'>
-                    {billingData?.currency === 'inr' ? ' ₹' : ' $'}
-                    {billingData?.plan?.amount_decimal > 0
-                      ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
-                      : billingData?.plan?.amount_decimal?.toFixed(2)}
-                  </p>
-                </div>
-                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                     {' '}
                     {formatMessage({id: 'Next Billing Amount'})}
                   </p>
                   <p className='col-6 mb-0 font-size-13'>
-                    {billingData?.currency === 'inr' ? ' ₹' : ' $'}
-                    {billingData?.plan?.amount_decimal > 0
-                      ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
-                      : billingData?.plan?.amount_decimal?.toFixed(2)}
+                    {billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
+                      ? `${billingData?.currency === 'inr' ? '₹' : '$'} 0`
+                      : `${billingData?.currency === 'inr' ? '₹' : '$'}${
+                          billingData?.plan?.amount_decimal > 0
+                            ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
+                            : billingData?.plan?.amount_decimal?.toFixed(2)
+                        }`}
                   </p>
                 </div>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                     {' '}
-                    {formatMessage({id: ' Billing Cycle'})}
+                    {formatMessage({id: 'Billing Cycle'})}
                   </p>
 
                   <p className='col-6 mb-0 font-size-13'>
@@ -220,8 +215,13 @@ export function Billing({
                 </div>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                   <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                    {' '}
-                    {formatMessage({id: 'Next Billing Date'})}
+                    {billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end ? (
+                      <div className='mx-2 badge badge-pill badge-success'>
+                        {formatMessage({id: 'Cancellation Date'})}
+                      </div>
+                    ) : (
+                      formatMessage({id: 'Next Billing Date'})
+                    )}
                   </p>
 
                   <p className='col-6 mb-0 font-size-13'>
@@ -233,61 +233,8 @@ export function Billing({
               </div>
               {!(billingData?.status === Status.TRIAL) && cardDigits ? (
                 <>
-                  <div className='col-md-5 d-flex flex-column'>
-                    <h4 className='card-label fs-5'>{formatMessage({id: 'Payment Method'})}</h4>
-                    <div>
-                      <span className='payment-method me-5'>Card details</span>All transactions are
-                      secure and encrypted by <span className='link-primary'>Stripe</span>
-                      <img src='' />
-                    </div>
-                    <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-25 mt-4'>
-                      <div className='d-flex flex-row justify-content-between'>
-                        <div className='d-flex flex-row'>
-                          <div className='fw-bold card-brand link-primary me-3 text-capitalize'>
-                            {cardBrand}
-                          </div>
-                          **** **** **** {cardDigits}
-                        </div>
-                        <div className='card-digits'>
-                          <span className='me-2'>Expiry</span>
-                          {expiryDateMonth + '/' + expiryDateYear}
-                        </div>
-                        <div className='fw-bold font-size-14 text-black'>
-                          <Link
-                            to=''
-                            onClick={() => setShowBillingSummary(true)}
-                            className='link-primary'
-                          >
-                            {formatMessage({id: 'Change Card'})}
-                          </Link>
-                        </div>
-                      </div>
-                    </div>
-                    <h4 className='card-label fs-5 mt-5'>
-                      {formatMessage({id: 'Billing Details'})}
-                    </h4>
-                    <div className='row bg-gray-100 mx-0  padding-16px h-100 mt-2'>
-                      <div className='d-flex flex-row justify-content-between'>
-                        <div className='fw-bold mb-2 font-size-14'>{cardBillingDetails?.name}</div>
-                        <div className='fw-bold font-size-14 text-black'>
-                          <Link
-                            to=''
-                            onClick={() => setShowBillingSummary(true)}
-                            className='link-primary'
-                          >
-                            {formatMessage({id: 'Change Address'})}
-                          </Link>
-                        </div>
-                      </div>
-
-                      <div>{cardBillingDetails?.address?.line1}</div>
-                      <div>{cardBillingDetails?.address?.city}</div>
-                      <div>
-                        {cardBillingDetails?.address?.state}{' '}
-                        {cardBillingDetails?.address?.postal_code}
-                      </div>
-                      <div>{cardBillingDetails?.address?.country}</div>
-                    </div>
+                  <div className=''>
+                    <CardDetails />
                   </div>
                 </>
               ) : null}
@@ -359,11 +306,18 @@ export function Billing({
       <CancelConfirmationModal
         showGeneralModal={showCancelModal}
         setGeneralShowModal={setShowCancelModal}
-        headingMessage='Are You Sure You want to cancel your plan?'
+        headingMessage={`Are you sure, you want to ${
+          billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
+            ? 'revoke'
+            : 'cancel'
+        } your plan?`}
         description='i am in the description'
         buttonText='Confirm'
         handleConfirm={onCancelSubscription}
         generalLoading={loading}
+        revokeSubscription={
+          billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
+        }
       />
     </>
   )
