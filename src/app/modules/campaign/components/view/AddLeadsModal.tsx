@@ -151,7 +151,10 @@ export const AddLeadsModal = ({
   const addLeadsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
     linkedInURL: Yup.string()
-      .matches(/^https:\/\/www\.linkedin\.com\/.*/, 'Please enter valid url format')
+      .matches(
+        /^https:\/\/www\.linkedin\.com\/search\/results\/people\/\?.*$/,
+        'Please enter valid url format'
+      )
       .required('LinkedIn URL is required'),
   })
 
