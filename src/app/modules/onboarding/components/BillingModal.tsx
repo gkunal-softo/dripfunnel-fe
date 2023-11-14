@@ -15,6 +15,7 @@ import {FaCheck} from 'react-icons/fa'
 import {PlanCycle} from '../core/_constants'
 import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from './BillingSummaryModal'
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 
 export const BillingModal = ({
   modalShow,
@@ -323,20 +324,16 @@ export const BillingModal = ({
         aria-labelledby='contained-modal-title-vcenter'
         centered
       >
-        <Modal.Header closeButton>
-          <div className=' d-flex fw-bold'>
-            <h2 className='font-size-16'>{formatMessage({id: 'Upgrade your plan'})}</h2>{' '}
+        <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
+          <div className='fw-bold d-flex flex-row justify-content-between align-items-center w-100'>
+            <h2 className='font-size-16 text-black'>{formatMessage({id: 'Upgrade your plan'})}</h2>{' '}
             <ToolTipUI
               tooltipText={formatMessage({
-                id: 'GLOBAL.TOOLTIP.BILLING.UPGRADE_PLAN',
+                id: 'Upgrade your plan to unlock a host of premium features and elevate your experience with enhanced benefits.',
               })}
             />
-          </div>
-        </Modal.Header>
-        <Modal.Body className='py-2'>
-          <div className='pb-4'>
-            <div className='d-flex flex-row justify-content-between align-items-center'>
-              <div className='d-flex border border-dark main-block rounded-4 mx-auto'>
+            <div className='d-flex mx-auto align-items-center'>
+              <div className='d-flex main-block '>
                 <div
                   className={`${
                     active === PlanCycle.MONTHLY ? 'active-button' : 'inactive-button'
@@ -383,28 +380,29 @@ export const BillingModal = ({
                   </div>
                 </div>
               </div>
-
-              <div className='text-right'>
-                <div className='ms-4 mt-2'>
-                  <select
-                    id='currency'
-                    className='currency-width'
-                    value={selectedCurrency}
-                    onChange={handleCurrencyChange}
-                  >
-                    <option value='USD'>{formatMessage({id: 'USD'})}</option>
-                    <option value='INR'>{formatMessage({id: 'INR'})}</option>
-                  </select>
-                </div>
+              <div className='text-right font-size-14 ms-8'>
+                <select
+                  id=''
+                  className='form-select currency-width border border-secondary text-black'
+                  value={selectedCurrency}
+                  onChange={handleCurrencyChange}
+                >
+                  <option value='USD'>{formatMessage({id: 'USD'})}</option>
+                  <option value='INR'>{formatMessage({id: 'INR'})}</option>
+                </select>
               </div>
             </div>
-            <div className='row mt-5 d-flex justify-content-center' id='onboarding'>
+          </div>
+        </Modal.Header>
+        <Modal.Body className='py-2'>
+          <div className='pb-4'>
+            <div className='row mx-4 d-flex justify-content-center' id='onboarding'>
               {featureList.length > 0 &&
                 featureList.map((featureItem: any, index: number) => (
                   <div key={index} className={'col-4'}>
                     <div
-                      className={`card border  ${
-                        featureItem?.title === selected ? 'selected-card' : ''
+                      className={`card ${
+                        featureItem?.title === selected ? 'selected-card' : 'border border-2'
                       }`}
                     >
                       <div className='card-body'>
@@ -412,13 +410,7 @@ export const BillingModal = ({
                           <div className='d-flex flex-row justify-content-between'>
                             <div className={'price-header'}>{featureItem.title}</div>
                             {featureItem.title === 'Professional' ? (
-                              <div
-                                className={`ps-2 pt-1 ${
-                                  featureItem?.title === selected
-                                    ? 'most-popular-selected'
-                                    : 'most-popular'
-                                }`}
-                              >
+                              <div className={`ps-2 pt-1 most-popular badge rounded-pill`}>
                                 {formatMessage({id: 'Most Popular'})}
                               </div>
                             ) : (
@@ -426,7 +418,7 @@ export const BillingModal = ({
                             )}
                           </div>
                           <div className='price'>
-                            <span className={`align-top`}>
+                            <span className={`align-top price-text me-2`}>
                               {currencyCode === 'INR' ? '₹' : '$'}
                             </span>
                             <span className='price-text'>
@@ -464,20 +456,23 @@ export const BillingModal = ({
                                 </span>
                               )}
                             </span>
-                            <span className={`after-text`}> {formatMessage({id: '/month'})}</span>
-                            <span className='ms-3'>
+                            <span className={`after-text font-size-14 fw-bold`}>
+                              {' '}
+                              {formatMessage({id: '/month'})}
+                            </span>
+                            <span className='ms-1 font-size-14 fw-bold'>
                               {featureItem.period_unit === 'quarter'
-                                ? formatMessage({id: '(Billed Quarterly)'})
+                                ? formatMessage({id: '(billed quarterly)'})
                                 : featureItem.period_unit === 'year'
-                                ? formatMessage({id: '(Billed Yearly)'})
+                                ? formatMessage({id: '(billed yearly)'})
                                 : null}
                             </span>
                           </div>
                         </div>
-                        <div className='card-text card-list'>
+                        <div className='card-list'>
                           <ul className='feature mt-1'>
                             {featureItem?.features?.map((feature: any, featureIndex: number) => (
-                              <li key={featureIndex} className={`my-1`}>
+                              <li key={featureIndex} className={`my-2`}>
                                 {feature.title}
                               </li>
                             ))}
@@ -502,22 +497,48 @@ export const BillingModal = ({
                           {featureItem?.price_id === currentPriceId &&
                           location.pathname.includes('/settings') ? (
                             <span className='mt-3'>
-                              <FaCheck color='green' width={20} height={20} />{' '}
+                              {featureItem?.title === selected ? (
+                                <img
+                                  alt='selected plan'
+                                  src={toAbsoluteUrl(
+                                    '/media/icons/duotune/general/selectedPlan.svg'
+                                  )}
+                                  height={16}
+                                  width={16}
+                                  className='me-1 mb-1'
+                                />
+                              ) : (
+                                <img
+                                  alt='selected plan'
+                                  src={toAbsoluteUrl(
+                                    '/media/icons/duotune/general/selectedPlanOrange.svg'
+                                  )}
+                                  height={16}
+                                  width={16}
+                                  className='me-1 mb-1'
+                                />
+                              )}
                               {formatMessage({id: 'Current Plan'})}
                             </span>
                           ) : featureItem?.title === selected ? (
                             <span className='mt-3'>
-                              <FaCheck color='green' width={20} height={20} />{' '}
-                              {formatMessage({id: 'Selected'})}
+                              <img
+                                alt='selected plan'
+                                src={toAbsoluteUrl('/media/icons/duotune/general/selectedPlan.svg')}
+                                height={16}
+                                width={16}
+                                className='me-1 mb-1'
+                              />
+                              {formatMessage({id: 'Selected Plan'})}
                             </span>
                           ) : (
                             <span>{formatMessage({id: 'Select Plan'})}</span>
                           )}
                         </div>
-                        <div className={`fst-italic text-center my-1  font-size-13`}>
+                        <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}>
                           {formatMessage({id: '*No Credit Card Required'})}
                         </div>
-                        <div className={`text-center free-trial mt-4`}>
+                        <div className={`text-center free-trial mt-4 fw-bold`}>
                           {featureItem?.trial_period}{' '}
                           {featureItem?.trial_period > 1
                             ? `${featureItem?.trial_period_unit}`
@@ -532,7 +553,7 @@ export const BillingModal = ({
           </div>
         </Modal.Body>
         <Modal.Footer>
-          <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
+          <div className='w-100 d-flex justify-content-md-end justify-content-around gap-6'>
             <BasicButton
               buttonText={formatMessage({id: 'Cancel'})}
               onClick={() => {
@@ -557,11 +578,12 @@ export const BillingModal = ({
               }
               buttonText={
                 location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
-                  ? formatMessage({id: 'Proceed'})
+                  ? formatMessage({id: 'Upgrade Plan'})
                   : formatMessage({id: 'Continue'})
               }
               border='none'
               color='var(--orange-color)'
+              hoverColor='var(--orange-hover-color)'
               textColor='#FFFFFF'
               height='40'
               padding='12px 24px'
