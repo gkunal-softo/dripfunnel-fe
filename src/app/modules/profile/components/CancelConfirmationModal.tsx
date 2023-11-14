@@ -3,6 +3,7 @@ import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useAuth} from '../../auth'
+import {Status} from '../../../core/_constants'
 
 export const CancelConfirmationModal = ({
   showGeneralModal,
@@ -58,7 +59,7 @@ export const CancelConfirmationModal = ({
             </span>
           </div>
           <p className='font-size-16'>
-            {revokeSubscription ? (
+            {revokeSubscription || billingData?.status === Status.TRIAL ? (
               ''
             ) : (
               <>

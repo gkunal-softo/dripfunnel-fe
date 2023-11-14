@@ -142,7 +142,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [newTeam, setNewTeam] = useState<boolean | undefined>()
   const [showBillingModal, setShowBillingModal] = useState<boolean>(false)
   const [currentState, setCurrentState] = useState<string>('Monthly')
-  const [selected, setSelected] = useState('Professional')
+  const [selected, setSelected] = useState('Business')
   const [currencyBill, setCurrencyBill] = useState('USD')
   const [billingData, setBillingData] = useState<any>()
   const [role, setRole] = useState<any>()
@@ -160,7 +160,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [expiryDateYear, setExpiryDateYear] = useState<string>('')
   const [cardBillingDetails, setCardBillingDetails] = useState<any>()
   const [cardBrand, setCardBrand] = useState<string>('')
-  const [active, setActive] = useState(PlanCycle.YEARLY)
+  const [active, setActive] = useState(PlanCycle.MONTHLY)
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
