@@ -151,7 +151,7 @@ export function Activity() {
                         {' '}
                         <ToolTipUI
                           tooltipText={formatMessage({
-                            id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACTIVITY_CONTROL_RANGE',
+                            id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
                           })}
                         />
                       </div>
