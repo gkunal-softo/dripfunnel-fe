@@ -197,6 +197,9 @@ export function User({
       setFunctionCallBool(true)
     }
   })
+  useEffect(() => {
+    if (serverProvisioned && linkedinName) checkButton()
+  }, [serverProvisioned])
   return (
     <>
       {getApiLoading && <Spinner />}
@@ -305,7 +308,7 @@ export function User({
                               textColor='white'
                               padding='12px 18px'
                               onClick={() => {
-                                openSuitableModal()
+                                serverProvisioned ? checkButton() : openSuitableModal()
                               }}
                               buttonText='Connect LinkedIn Account'
                               minWidth={56}
