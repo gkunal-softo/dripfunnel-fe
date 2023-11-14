@@ -39,6 +39,8 @@ export const AllCampaignList = () => {
   const currentGMTTime = new Date()
   const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
   const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
+
+  console.log(serverProvisioned)
   const openSuitableModal = () => {
     if (campaignsData.length == 0 && !serverProvisioned) {
       setShowCounterModal(true)
@@ -53,6 +55,7 @@ export const AllCampaignList = () => {
       const {
         data: {success, errors, data},
       } = await getAllCampaigns(status)
+      console.log(data, ' data')
       if (success) {
         setCampaignsData(data)
         setGetCampaignsLoader(false)

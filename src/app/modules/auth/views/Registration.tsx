@@ -14,6 +14,7 @@ import {Toaster} from '../../widgets/components/General/Toaster'
 import {toast} from 'react-toastify'
 import {useUtmValidator} from '../../../hooks/useUtmValidator'
 import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZone'
+import {provisionResources} from '../../onboarding/core/_requests'
 
 export function Registration() {
   const {utmValues, handleUtmEvents} = useUtmValidator()
@@ -126,7 +127,7 @@ export function Registration() {
       if (success) {
         await saveAuth(token)
         setUserToken(data.token)
-        navigate('/')
+        provisionResources(), navigate('/')
       } else {
         setErrorsArray(errors)
         await saveAuth(undefined)
