@@ -20,7 +20,6 @@ export const AddWaitTimeModal = ({
   secondaryValue,
   getSingleWorkflowData,
   workflowId,
-  isFullscreen,
 }: {
   openTimeModal: boolean
   setOpenTimeModal: Dispatch<SetStateAction<boolean>>
@@ -31,7 +30,6 @@ export const AddWaitTimeModal = ({
   secondaryValue: string
   getSingleWorkflowData: (value: number) => void
   workflowId: number
-  isFullscreen: boolean
 }) => {
   const {formatMessage} = useIntl()
   const initialValues = {
@@ -75,97 +73,7 @@ export const AddWaitTimeModal = ({
 
   return (
     <>
-      {isFullscreen ? (
-        <div ref={ref}>
-          <Modal
-            size={'sm'}
-            show={openTimeModal}
-            onHide={() => {
-              setOpenTimeModal(false)
-            }}
-            aria-labelledby='contained-modal-title-vcenter'
-            centered
-            container={ref.current}
-          >
-            <Modal.Header closeButton className='border-bottom-0'>
-              <div className='font-size-16 fw-bold'>
-                {formatMessage({id: 'Delay before the next action:'})}
-              </div>
-            </Modal.Header>
-            <Formik
-              initialValues={initialValues}
-              validationSchema={workflowSchema}
-              onSubmit={(values, formikHelpers) => {
-                handleUpdateDelayTimeValue(values.delayTime, values.timeUnit)
-              }}
-              validateOnMount
-            >
-              {(formik) => {
-                if (primaryValue && secondaryValue) {
-                  formik.initialValues.delayTime = primaryValue
-                  formik.initialValues.timeUnit = secondaryValue
-                }
-                return (
-                  <Form>
-                    <Modal.Body className='pt-0 pb-2 px-12'>
-                      <div className='d-flex justify-content-center'>
-                        <TextInput
-                          fieldType={'number'}
-                          fieldName={'delayTime'}
-                          formik={formik}
-                          placeholder={formatMessage({id: 'Enter time'})}
-                          label={''}
-                          isStarRequired={false}
-                          isTooltipNotRequired={true}
-                          width={4}
-                          margin={'me-8'}
-                          isMargin='mb-0'
-                        />
-                        <div className='select-time-unit'>
-                          <SelectInput
-                            label={''}
-                            isStarRequired={true}
-                            fieldName={'timeUnit'}
-                            placeholder={formatMessage({id: 'Select time Unit'})}
-                            formik={formik}
-                            options={unitOptions}
-                            width={12}
-                            heightCustom={true}
-                          />
-                        </div>
-                      </div>
-                    </Modal.Body>
-                    <Modal.Footer className='border-top-0'>
-                      <BasicButton
-                        height='40px'
-                        border='1px solid var(--orange-color)'
-                        color='#fff'
-                        textColor='var(--orange-color)'
-                        padding='12px 16px'
-                        onClick={() => {
-                          setOpenTimeModal(false)
-                        }}
-                        buttonText='Cancel'
-                        minWidth={56}
-                        customClass='me-4'
-                      />
-                      <CustomButton
-                        isSubmitting={formik.isSubmitting}
-                        isValid={formik.isValid}
-                        buttonText={formatMessage({id: 'Apply'})}
-                        loading={delayTimeLoader}
-                        isdisable={delayTimeLoader}
-                        height={40}
-                        marginButtom={'mb-1'}
-                      />
-                    </Modal.Footer>
-                  </Form>
-                )
-              }}
-            </Formik>
-          </Modal>
-        </div>
-      ) : (
+      <div ref={ref}>
         <Modal
           size={'sm'}
           show={openTimeModal}
@@ -174,6 +82,7 @@ export const AddWaitTimeModal = ({
           }}
           aria-labelledby='contained-modal-title-vcenter'
           centered
+          container={ref.current}
         >
           <Modal.Header closeButton className='border-bottom-0'>
             <div className='font-size-16 fw-bold'>
@@ -252,7 +161,7 @@ export const AddWaitTimeModal = ({
             }}
           </Formik>
         </Modal>
-      )}
+      </div>
     </>
   )
 }
