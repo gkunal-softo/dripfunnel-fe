@@ -854,5 +854,6 @@
   "Please select your desired timezone and the duration for your campaign to run": "Please select your desired timezone and the duration for your campaign to run",
   "Enhance your campaign by utilizing the available options on the settings page. Additionally, review the details of your previous selections in the preceding steps": "Enhance your campaign by utilizing the available options on the settings page. Additionally, review the details of your previous selections in the preceding steps",
   "Add Lead list": "Add Lead list",
-  "* Please Don't close the browser or refresh the page": "* Please Don't close the browser or refresh the page"
+  "* Please Don't close the browser or refresh the page": "* Please Don't close the browser or refresh the page",
+  "oops,you cannot upgrade below the current billing cycle!": "oops,you cannot upgrade below the current billing cycle!"
 }

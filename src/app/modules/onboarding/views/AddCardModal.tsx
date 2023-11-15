@@ -177,7 +177,10 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
             padding='12px 12px'
             disabled={cardDigits ? false : !isCardAddressFilled || !isCardFilled}
             onClick={() => {
-              if (cardDigits && billingData?.status === Status.ACTIVE) {
+              if (
+                cardDigits &&
+                (billingData?.status === Status.ACTIVE || billingData?.status === Status.CANCELED)
+              ) {
                 proceedToCardPayment(selected, priceId)
               } else {
                 getStripeToken()
