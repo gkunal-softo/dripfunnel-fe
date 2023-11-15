@@ -720,12 +720,14 @@ const TreeDiagram = ({
   isCampaign,
   showDescription,
   workflowName,
+  workflowIdCamp,
 }: {
   workflowSteps?: workflowSteps | undefined
   userIdValue?: number
   isCampaign?: boolean
   showDescription?: boolean
   workflowName?: string
+  workflowIdCamp?: number
 }) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
@@ -865,7 +867,7 @@ const TreeDiagram = ({
       ) : workflowSteps ? (
         <BinaryTree
           tree={workflowSteps}
-          workflowId={parseInt(workflowId)}
+          workflowId={workflowIdCamp ? workflowIdCamp : 0}
           getSingleWorkflowData={getSingleWorkflowData}
           userId={userIdValue ?? 0}
           createWorkflowSteps={createWorkflowSteps}
