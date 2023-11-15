@@ -72,7 +72,7 @@ export function Login() {
         if (!data.chargebeePlanPresent) {
           setNewTeam(false)
         }
-        navigate('/')
+        navigate('/', {state: {email: values.email}})
       } else {
         if (errors[0].toString() === 'User is not verified yet') {
           setShowModal(true)

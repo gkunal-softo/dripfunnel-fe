@@ -127,7 +127,7 @@ export function Registration() {
       if (success) {
         await saveAuth(token)
         setUserToken(data.token)
-        provisionResources(), navigate('/')
+        provisionResources(), navigate('/', {state: {email: values.email}})
       } else {
         setErrorsArray(errors)
         await saveAuth(undefined)
@@ -188,7 +188,6 @@ export function Registration() {
                     formik={formik}
                     placeholder={formatMessage({id: 'Enter first name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
-                    isDisabled={isInvited}
                     isStarRequired={true}
                   />
                 </div>
@@ -200,7 +199,6 @@ export function Registration() {
                     formik={formik}
                     placeholder={formatMessage({id: 'Enter last name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
-                    isDisabled={isInvited}
                     isStarRequired={true}
                   />
                 </div>

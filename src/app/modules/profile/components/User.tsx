@@ -75,6 +75,8 @@ export function User({
       checkButton()
     }
   }
+
+  console.log(runUserDetailsApi, ' ussesese')
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))

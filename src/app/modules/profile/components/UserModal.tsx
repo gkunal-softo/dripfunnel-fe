@@ -31,6 +31,7 @@ const UserModal = ({
   getUserList,
   getPendingUsers,
   getUserApiSpinner,
+  billingData,
 }: {
   title: string
   buttonText: string
@@ -41,6 +42,7 @@ const UserModal = ({
   getUserList: any
   getPendingUsers?: any
   getUserApiSpinner?: boolean
+  billingData: any
 }) => {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)

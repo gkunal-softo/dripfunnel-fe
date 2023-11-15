@@ -21,12 +21,14 @@ export const Team = ({
   pendingUserList,
   getUserList,
   getPendingUsers,
+  billingData,
 }: {
   key: number
   userList: any
   pendingUserList: any
   getUserList: any
   getPendingUsers: any
+  billingData: any
 }) => {
   const {formatMessage} = useIntl()
   const [showKebabMenu, setShowKebabMenu] = useState(false)
@@ -179,6 +181,7 @@ export const Team = ({
                   flag={flag}
                   getUserList={getUserList}
                   getPendingUsers={getPendingUsers}
+                  billingData={billingData}
                 />
               </div>
             </div>
@@ -322,6 +325,7 @@ export const Team = ({
                             userDetails={userDetails}
                             getUserList={getUserList}
                             getUserApiSpinner={getUserApiSpinner}
+                            billingData={billingData}
                           />
                         </>
                       )

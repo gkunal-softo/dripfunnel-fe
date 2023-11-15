@@ -11,6 +11,7 @@ export const SelectPlanModal = ({
   setBillingData,
   setPriceId,
   runCardDetailsApi,
+  runUserDetailsApi,
 }: {
   selectPlanModal: boolean
   setSelectPlanModal: React.Dispatch<React.SetStateAction<boolean>>
@@ -18,6 +19,7 @@ export const SelectPlanModal = ({
   setBillingData: React.Dispatch<any>
   setPriceId: React.Dispatch<React.SetStateAction<string>>
   runCardDetailsApi: boolean
+  runUserDetailsApi: boolean
 }) => {
   const {formatMessage} = useIntl()
   const {getBillingDetailsAPI} = useGetBillingData()
@@ -28,10 +30,10 @@ export const SelectPlanModal = ({
       setBillingData(result?.billingDetails)
       setPriceId(result?.billingDetails?.plan?.id)
     }
-    if (runCardDetailsApi) {
+    if (runCardDetailsApi || runUserDetailsApi) {
       getBillingDetails()
     }
-  }, [runCardDetailsApi]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [runCardDetailsApi, runUserDetailsApi]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
       <div>

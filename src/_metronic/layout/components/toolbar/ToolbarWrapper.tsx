@@ -434,6 +434,7 @@ const ToolbarWrapper = () => {
                       pendingUserList={pendingUsersList}
                       getUserList={getUsersList}
                       getPendingUsers={getPendingUserList}
+                      billingData={billingData}
                     />
                   </div>
                 )}
@@ -475,6 +476,7 @@ const ToolbarWrapper = () => {
         setBillingData={setBillingData}
         setPriceId={setPriceId}
         runCardDetailsApi={runCardDetailsApi}
+        runUserDetailsApi={runUserDetailsApi}
       ></SelectPlanModal>
     </div>
   )
