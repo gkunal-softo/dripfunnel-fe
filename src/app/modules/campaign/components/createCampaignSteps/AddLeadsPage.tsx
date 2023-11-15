@@ -19,10 +19,16 @@ export const AddLeadsPage = ({
   submitStep,
   setCampaignName,
   campaignName,
+  teamDataList,
+  currentUser,
+  prevStep,
 }: {
   submitStep: any
   setCampaignName: React.Dispatch<React.SetStateAction<string | undefined>>
   campaignName: string | undefined
+  teamDataList?: any
+  currentUser?: any
+  prevStep?: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [leadlist, setLeadList] = useState<leadListObject[]>([])
@@ -161,6 +167,19 @@ export const AddLeadsPage = ({
                     hoverColor='var(--orange-hover-color)'
                   />
                 )}
+                {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
+                  teamDataList.length > 1 && (
+                    <BasicButton
+                      buttonText={formatMessage({id: 'Back'})}
+                      onClick={prevStep}
+                      height='40px'
+                      border='1px solid var(--orange-color)'
+                      color='var(--orange-color)'
+                      textColor='white'
+                      minWidth={75}
+                      hoverColor='var(--orange-hover-color)'
+                    />
+                  )}
               </div>
             </div>
           </div>

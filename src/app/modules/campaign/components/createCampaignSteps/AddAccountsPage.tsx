@@ -9,8 +9,17 @@ import {DateTime} from 'luxon'
 import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../../hooks/useTimeZone'
 import {userType} from '../../core/models/_userListType'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 
-export const AddAccountsPage = () => {
+export const AddAccountsPage = ({
+  submitStep,
+  teamMemberEmail,
+  setTeamMemberEmail,
+}: {
+  submitStep: () => void
+  teamMemberEmail: string | undefined
+  setTeamMemberEmail: React.Dispatch<React.SetStateAction<string | undefined>>
+}) => {
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const {getTimeZoneValue} = useTimeZone()
@@ -36,6 +45,8 @@ export const AddAccountsPage = () => {
   useEffect(() => {
     getUsersList()
   }, [])
+
+  console.log(teamMemberEmail, ' team mail')
 
   return (
     <>
@@ -88,8 +99,9 @@ export const AddAccountsPage = () => {
                                       className='form-check-input radio-button me-3'
                                       type='radio'
                                       name='inlineRadioOptions'
-                                      id='inlineRadio1'
-                                      value='option1'
+                                      id={`inlineRadio_${user?.id}`}
+                                      value={user?.email}
+                                      onChange={(e) => setTeamMemberEmail(e.target.value)}
                                     />
                                   </div>
                                 </td>
@@ -171,6 +183,20 @@ export const AddAccountsPage = () => {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+          <div className='d-flex flex-stack pt-5'>
+            <div className='d-flex gap-6 justify-content-end w-100'>
+              <BasicButton
+                buttonText={formatMessage({id: 'Next'})}
+                onClick={submitStep}
+                height='40px'
+                border='1px solid var(--orange-color)'
+                color='var(--orange-color)'
+                textColor='white'
+                minWidth={75}
+                hoverColor='var(--orange-hover-color)'
+              />
             </div>
           </div>
         </div>

@@ -35,9 +35,6 @@ export const AllCampaignList = () => {
   const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
   const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
   const [isLinkedInEmailPresent, setIsLinkedInEmailPresent] = useState<boolean>(false)
-  const location = useLocation()
-
-  console.log(currentUser, ' cuuuuuu')
 
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
@@ -45,7 +42,6 @@ export const AllCampaignList = () => {
   const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
   const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
 
-  console.log(serverProvisioned, 'fnff')
   const openSuitableModal = () => {
     if (!serverProvisioned) {
       setShowCounterModal(true)
@@ -77,7 +73,6 @@ export const AllCampaignList = () => {
       const {
         data: {success, errors, data},
       } = await getAllCampaigns(status)
-      console.log(data, ' data')
       if (success) {
         setCampaignsData(data)
         setGetCampaignsLoader(false)
