@@ -39,6 +39,7 @@ const TextInput = ({
   isImage,
   isImageValue,
   labelWidth,
+  diffColorText,
 }: TextFieldProps) => {
   const [hidePassword, setHidePassword] = useState(true)
   const {formatMessage} = useIntl()
@@ -172,7 +173,10 @@ const TextInput = ({
           {isCheckbox && (
             <span className='ms-3 font-size-14 text-black'>
               {isImage && <img src={isImageValue} className='pe-3' alt='' />}
-              {customText}
+              {customText}&nbsp;&nbsp;
+              {diffColorText && customText && (
+                <span className='textInputCheckboxLabel'>{diffColorText}</span>
+              )}
               {linkText1 && linkText2 && (
                 <>
                   <a href={`${slug1}`} target='_blank' className='ms-1 fw-bold link-primary'>
