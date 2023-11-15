@@ -710,6 +710,11 @@ const BinaryTree = ({
           deleteLoading={deletingStep}
         />
       </FullScreen>
+      <div className='font-size-12 position-absolute instructionLine'>
+        <span>{formatMessage({id: 'Use'})}</span>&nbsp;
+        <span className='text-danger'>{formatMessage({id: 'cntrl+mousewheel'})}</span>&nbsp;
+        <span>{formatMessage({id: 'to zoom in / out of sequence tree'})}</span>
+      </div>
     </div>
   )
 }
@@ -948,6 +953,11 @@ const TreeDiagram = ({
               dropdownOptionsList={dropdownOptionsList}
             />
           </FullScreen>
+          <div className='font-size-12 position-absolute instructionLine'>
+            <span>{formatMessage({id: 'Use'})}</span>&nbsp;
+            <span className='text-danger'>{formatMessage({id: 'cntrl+mousewheel'})}</span>&nbsp;
+            <span>{formatMessage({id: 'to zoom in / out of sequence tree'})}</span>
+          </div>
         </div>
       )}
     </>
