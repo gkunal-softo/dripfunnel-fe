@@ -205,34 +205,36 @@ export const CustomiseInputBoxesModal = ({
             </div>
           </Modal.Body>
           <Modal.Footer>
-            <BasicButton
-              height='40px'
-              border='none'
-              color='#F5F8FA'
-              textColor='#7E8299'
-              padding='12px 16px'
-              onClick={() => {
-                setOpenInputBoxModal(false)
-                setMsgErr(false)
-              }}
-              buttonText='Cancel'
-              minWidth={56}
-            />
+            <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
+              <BasicButton
+                height='40px'
+                border='none'
+                color='#F5F8FA'
+                textColor='#7E8299'
+                padding='12px 16px'
+                onClick={() => {
+                  setOpenInputBoxModal(false)
+                  setMsgErr(false)
+                }}
+                buttonText='Cancel'
+                minWidth={56}
+              />
 
-            <BasicButton
-              height='40px'
-              border='1px solid #4776E6'
-              color='#4776E6'
-              textColor='white'
-              padding='12px 24px'
-              onClick={() => {
-                handleUpdateWorkflowStepValue()
-              }}
-              buttonText={formatMessage({id: 'Save Message'})}
-              minWidth={56}
-              loading={saveMessageLoading}
-              disabled={saveMessageLoading || msgErr}
-            />
+              <BasicButton
+                height='40px'
+                border='1px solid #4776E6'
+                color='#4776E6'
+                textColor='white'
+                padding='12px 24px'
+                onClick={() => {
+                  handleUpdateWorkflowStepValue()
+                }}
+                buttonText={formatMessage({id: 'Save Message'})}
+                minWidth={56}
+                loading={saveMessageLoading}
+                disabled={saveMessageLoading || msgErr}
+              />
+            </div>
           </Modal.Footer>
         </Modal>
       </div>
