@@ -43,6 +43,7 @@ export const BillingModal = ({
   const [planUpgradRun, setPlanUpgradRun] = useState<boolean>(false)
   const [cycleUpgradRun, setCycleUpgradRun] = useState<boolean>(false)
   const [isUpgraded, setIsUpgraded] = useState<boolean>(false)
+  const [isNotAllowedDownGraded, setIsNotAllowedDowngraded] = useState<boolean>(false)
   const [proRatedData, setProRatedData] = useState<any>()
   const [currentPriceId, setCurrentPriceId] = useState<string>('')
 
@@ -264,7 +265,6 @@ export const BillingModal = ({
       } = await proceedToProRated(priceId)
       if (success) {
         setProRatedData(data)
-        toast.success(formatMessage({id: 'you have successfully upgraded the plan'}))
       } else {
         setLoading(false)
       }
@@ -307,6 +307,22 @@ export const BillingModal = ({
     return new Date(futureYear, futureMonth, futureDay).getTime() / 1000
   }
 
+  useEffect(() => {
+    if (cycleUpgradRun) {
+      if (
+        isUpgradedPlan &&
+        ((billingData.planCycle === 'year' && (active === 'month' || active === 'quarter')) ||
+          (billingData.planCycle === 'quarter' && active === 'month'))
+      ) {
+        setIsNotAllowedDowngraded(true)
+      } else {
+        setIsNotAllowedDowngraded(false)
+      }
+    } else {
+      setIsNotAllowedDowngraded(false)
+    }
+  }, [priceId])
+
   return (
     <>
       <Toaster />
@@ -319,6 +335,7 @@ export const BillingModal = ({
           setPlanUpgradRun(false)
           setCycleUpgradRun(false)
           setModalShow(false)
+          setIsNotAllowedDowngraded(false)
         }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
@@ -530,6 +547,13 @@ export const BillingModal = ({
                   </div>
                 ))}
             </div>
+            <div>
+              {isNotAllowedDownGraded && (
+                <div className='fw-bold font-size-16 mt-4'>
+                  {formatMessage({id: 'oops,you cannot upgrade below the current billing cycle!'})}
+                </div>
+              )}
+            </div>
           </div>
         </Modal.Body>
         <Modal.Footer>
@@ -541,6 +565,7 @@ export const BillingModal = ({
                 setIsUpgradedCycle(false)
                 setPlanUpgradRun(false)
                 setCycleUpgradRun(false)
+                setIsNotAllowedDowngraded(false)
                 setModalShow(false)
               }}
               border='none'
@@ -554,8 +579,11 @@ export const BillingModal = ({
             <BasicButton
               disabled={
                 clicked === null ||
+                isNotAllowedDownGraded ||
                 (priceId === currentPriceId &&
-                  !(billingData?.status === Status.TRIAL) &&
+                  !(
+                    billingData?.status === Status.TRIAL || billingData?.status === Status.CANCELED
+                  ) &&
                   location.pathname.includes('/settings'))
               }
               buttonText={
@@ -580,6 +608,7 @@ export const BillingModal = ({
                   setPlanUpgradRun(false)
                   setCycleUpgradRun(false)
                   setShowBillingModal(false)
+                  setIsNotAllowedDowngraded(false)
                   setShowBillingSummary(true)
                 } else {
                   setPropeties()

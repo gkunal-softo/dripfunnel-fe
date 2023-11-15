@@ -85,8 +85,6 @@ export function Billing({
     }
   }
 
-  console.log(billingData, 'billingdata')
-
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
@@ -168,7 +166,7 @@ export function Billing({
                           ? 'Active'
                           : billingData?.status === 'active'
                           ? 'Active'
-                          : billingData?.status === 'cancelled'
+                          : billingData?.status === 'canceled'
                           ? 'Cancelled'
                           : null}
                       </div>
@@ -259,7 +257,11 @@ export function Billing({
                 buttonText={
                   billingData?.status === Status.CANCELED
                     ? formatMessage({id: 'Activate Subscription'})
-                    : formatMessage({id: 'Activate Subscription'})
+                    : billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
+                    ? formatMessage({id: 'Activate Subscription'})
+                    : billingData?.status === Status.TRIAL
+                    ? formatMessage({id: 'Activate Subscription'})
+                    : formatMessage({id: 'Update Subscription'})
                 }
                 height='44px'
                 color='#4776E6'
