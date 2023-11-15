@@ -860,5 +860,7 @@
   "Add Lead list": "Add Lead list",
   "* Please Don't close the browser or refresh the page": "* Please Don't close the browser or refresh the page",
   "oops,you cannot upgrade below the current billing cycle!": "oops,you cannot upgrade below the current billing cycle!",
-  "Coming Soon": "Coming Soon"
+  "Coming Soon": "Coming Soon",
+  "You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.": "You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.",
+  "You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends.": "You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends."
 }

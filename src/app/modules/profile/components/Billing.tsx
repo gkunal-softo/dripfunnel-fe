@@ -114,8 +114,6 @@ export function Billing({
     return new Date(futureYear, futureMonth, futureDay).getTime() / 1000
   }
 
-  console.log(billingData, 'billingdata')
-
   const getCardDetails = async () => {
     try {
       const {

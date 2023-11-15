@@ -54,16 +54,18 @@ export const BillingSummaryModal = ({
               <>
                 <div className='fw-bold font-size-20 p-2 text-clre88'>Upgrading</div>
                 <div className='p-2'>
-                  You are upgrading the plan. You will be charged immediately the amount based on
-                  the pro-rated charges. The plan will start immediately.
+                  {formatMessage({
+                    id: ' You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
+                  })}
                 </div>
               </>
             ) : (
               <>
                 <div className='fw-bold font-size-20 p-2 text-clre88'>Downgrading</div>
                 <div className='px-2'>
-                  You are downgrading the plan. You will be charged the amount after your current
-                  plan expires. The plan will start after the current plan ends.
+                  {formatMessage({
+                    id: 'You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends.',
+                  })}
                 </div>
               </>
             )}
