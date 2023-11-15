@@ -228,7 +228,7 @@ export const CustomiseInputBoxesModal = ({
               onClick={() => {
                 handleUpdateWorkflowStepValue()
               }}
-              buttonText={formatMessage({id: 'Add Message'})}
+              buttonText={formatMessage({id: 'Save Message'})}
               minWidth={56}
               loading={saveMessageLoading}
               disabled={saveMessageLoading || msgErr}
