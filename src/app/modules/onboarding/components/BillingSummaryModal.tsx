@@ -52,7 +52,9 @@ export const BillingSummaryModal = ({
           <div className='info-card mb-3'>
             {isPlanUpgraded ? (
               <>
-                <div className='fw-bold font-size-20 p-2 text-clre88'>Upgrading</div>
+                <div className='fw-bold font-size-20 p-2 text-clre88'>
+                  {formatMessage({id: 'Upgrading'})}
+                </div>
                 <div className='p-2'>
                   {formatMessage({
                     id: ' You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
@@ -61,7 +63,9 @@ export const BillingSummaryModal = ({
               </>
             ) : (
               <>
-                <div className='fw-bold font-size-20 p-2 text-clre88'>Downgrading</div>
+                <div className='fw-bold font-size-20 p-2 text-clre88'>
+                  {formatMessage({id: 'Downgrading'})}
+                </div>
                 <div className='px-2'>
                   {formatMessage({
                     id: 'You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends.',
