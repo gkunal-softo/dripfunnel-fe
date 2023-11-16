@@ -4,7 +4,12 @@ import {Modal} from 'react-bootstrap'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
-import {cardDetails, postProceedToPayment, postProceedToPaymentCard} from '../core/_requests'
+import {
+  cardDetails,
+  postProceedToPayment,
+  postProceedToPaymentCard,
+  updateCard,
+} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
@@ -33,6 +38,9 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     cardBillingDetails,
     selected,
     billingData,
+    billingClick,
+    setBillingClick,
+    setUpdateCardDetails,
   } = useAuth()
   const [loading, setLoading] = useState<boolean>(false)
 
@@ -90,11 +98,33 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     try {
       const {
         data: {data, success, errors},
-      } = await postProceedToPaymentCard(selected, priceId)
+      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
       if (success) {
         const result = await stripe.confirmCardPayment(data?.client_secret)
         if (result.paymentIntent.status === 'succeeded') {
           toast.success(formatMessage({id: 'Plan Upgraded Successfully'}))
+          setPaymentModal(false)
+          getBillingDetails()
+        }
+      }
+      getCardDetails()
+    } catch (err: any) {
+      console.log(err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const proceedToCardRePayment = async (selected: string, priceId: string, currencyId: string) => {
+    setLoading(true)
+    try {
+      const {
+        data: {data, success, errors},
+      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
+      if (success) {
+        const result = await stripe.confirmCardPayment(data?.payment_client_secret)
+        if (result.paymentIntent.status === 'succeeded') {
+          toast.success(formatMessage({id: 'Plan Activated Successfully'}))
           setPaymentModal(false)
           getBillingDetails()
         }
@@ -115,6 +145,80 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
       console.log(error)
     }
   }
+  const handleUpdate = async (
+    updateType: string,
+    cardToken?: string,
+    fullname?: string,
+    address?: {
+      line1: string
+      line2?: string
+      city: string
+      country: string
+      state: string
+      postal_code: string
+    }
+  ) => {
+    try {
+      const apiParams: [string, ...(string | undefined)[]] =
+        updateType === 'card'
+          ? [updateType, cardToken]
+          : [
+              updateType,
+              undefined,
+              // fullname,
+              address?.line1,
+              address?.line2,
+              address?.city,
+              address?.country,
+              address?.state,
+              address?.postal_code,
+            ]
+      const {
+        data: {success, errors},
+      } = await updateCard(...apiParams)
+      if (success) {
+        setLoading(false)
+        setPaymentModal(false)
+        setUpdateCardDetails(true)
+      } else {
+        setLoading(false)
+        setPaymentModal(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setLoading(false)
+      setPaymentModal(false)
+      console.log(err)
+    }
+  }
+  const handleUpdateAddress = () => {
+    setLoading(true)
+    handleUpdate(billingClick, undefined, cardAddress.name, cardAddress.address)
+  }
+  const handleUpdateCard = async () => {
+    setLoading(true)
+    if (!stripe && !elements) {
+      return
+    }
+    const {token, error} = await stripe.createToken(elements.getElement(CardElement), {
+      name: cardBillingDetails.name,
+      address_line1: cardBillingDetails.address.line1,
+      address_line2: cardBillingDetails.address.line2 || '',
+      address_city: cardBillingDetails.address.city,
+      address_state: cardBillingDetails.address.state,
+      address_country: cardBillingDetails.address.country,
+      address_zip: cardBillingDetails.address.postal_code,
+    })
+    if (error) {
+      setLoading(false)
+      setPaymentModal(false)
+      toast.error(error.message)
+    } else {
+      handleUpdate(billingClick, token.id)
+    }
+  }
   return (
     <Modal
       show={paymentModal}
@@ -126,7 +230,13 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
       <Modal.Header closeButton>
         <div className=' d-flex fw-bold'>
           {cardDigits ? (
-            <h2 className='card-label fs-5'>{}</h2>
+            billingClick === 'card' ? (
+              <h2 className='font-size-16'>{formatMessage({id: 'Edit Card Details'})}</h2>
+            ) : billingClick === 'address' ? (
+              <h2 className='font-size-16'>{formatMessage({id: 'Edit Address Details'})}</h2>
+            ) : (
+              <h2 className='font-size-16'>{formatMessage({id: 'Your Card Details'})}</h2>
+            )
           ) : (
             <h2 className='font-size-16'>{formatMessage({id: 'Add Card Details'})}</h2>
           )}
@@ -135,7 +245,36 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
       <Modal.Body className='py-3'>
         <>
           {cardDigits && !(billingData?.status === Status.TRIAL) ? (
-            <CardDetails />
+            billingClick === 'card' ? (
+              <div className='my-3'>
+                <CardElement
+                  onChange={(event) => {
+                    setIsCardFilled(event.complete)
+                  }}
+                  options={{
+                    style: {
+                      base: {
+                        fontSize: '16px',
+                      },
+                      invalid: {
+                        color: '#9e2146',
+                      },
+                    },
+                    hidePostalCode: true,
+                  }}
+                />
+              </div>
+            ) : billingClick === 'address' ? (
+              <AddressElement
+                options={{mode: 'billing'}}
+                onChange={(event) => {
+                  setIsCardAddressFilled(event.complete)
+                  setCardAddress(event.value)
+                }}
+              />
+            ) : (
+              <CardDetails />
+            )
           ) : (
             <>
               <div className='my-3 border border-1 p-4 rounded'>
@@ -157,7 +296,6 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
               <AddressElement
                 options={{mode: 'billing'}}
                 onChange={(event) => {
-                  console.log(event.complete)
                   setIsCardAddressFilled(event.complete)
                   setCardAddress(event.value)
                 }}
@@ -169,24 +307,58 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
 
       <Modal.Footer>
         <div>
-          <BasicButton
-            buttonText={formatMessage({id: 'Pay Now'})}
-            height='44px'
-            color='#4776E6'
-            textColor='white'
-            padding='12px 12px'
-            disabled={cardDigits ? false : !isCardAddressFilled || !isCardFilled}
-            onClick={() => {
-              if (cardDigits && billingData?.status === Status.ACTIVE) {
-                proceedToCardPayment(selected, priceId)
-              } else {
-                getStripeToken()
-              }
-            }}
-            btnColor='btn_bg_color'
-            loading={loading}
-            minWidth={90}
-          />
+          {billingClick === 'card' ? (
+            <BasicButton
+              buttonText={formatMessage({id: 'Update Card Details'})}
+              height='44px'
+              color='#4776E6'
+              textColor='white'
+              padding='12px 12px'
+              disabled={!isCardFilled}
+              onClick={() => {
+                handleUpdateCard()
+              }}
+              btnColor='btn_bg_color'
+              loading={loading}
+              minWidth={90}
+            />
+          ) : billingClick === 'address' ? (
+            <BasicButton
+              buttonText={formatMessage({id: 'Update Address Details'})}
+              height='44px'
+              color='#4776E6'
+              textColor='white'
+              padding='12px 12px'
+              disabled={!isCardAddressFilled}
+              onClick={() => {
+                handleUpdateAddress()
+              }}
+              btnColor='btn_bg_color'
+              loading={loading}
+              minWidth={90}
+            />
+          ) : (
+            <BasicButton
+              buttonText={formatMessage({id: 'Pay Now'})}
+              height='44px'
+              color='#4776E6'
+              textColor='white'
+              padding='12px 12px'
+              disabled={cardDigits ? false : !isCardAddressFilled || !isCardFilled}
+              onClick={() => {
+                if (cardDigits && billingData?.status === Status.ACTIVE) {
+                  proceedToCardPayment(selected, priceId)
+                } else if (cardDigits && billingData?.status === Status.CANCELED) {
+                  proceedToCardRePayment(selected, priceId, billingData?.currency)
+                } else {
+                  getStripeToken()
+                }
+              }}
+              btnColor='btn_bg_color'
+              loading={loading}
+              minWidth={90}
+            />
+          )}
         </div>
       </Modal.Footer>
     </Modal>

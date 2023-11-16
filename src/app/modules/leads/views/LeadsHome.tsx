@@ -30,55 +30,39 @@ const LeadsHome = () => {
     {leadListId: 0, name: 'All Lead List'},
   ])
   const [leadListId, setLeadListId] = useState<number>(0)
+  const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
-      const {
-        data: {success, errors, data},
-      } = await getLeads({currentPage, size, searchLead, campaignId, leadListId})
-      if (success) {
-        setLeadsCount(data.totalLeadsCount)
-        setLeadData(data.leads)
-        setGetLeadsLoader(false)
-      } else {
-        setGetLeadsLoader(false)
+      const [leadsResponse, campaignsResponse, leadListResponse] = await Promise.all([
+        getLeads({currentPage, size, searchLead, campaignId, leadListId}),
+        getAllCampaigns(),
+        getLeadList(),
+      ])
+
+      const leadsData = leadsResponse.data
+      const campaignsData = campaignsResponse.data
+      const leadListData = leadListResponse.data
+
+      if (leadsData.success) {
+        setLeadsCount(leadsData.data.totalLeadsCount)
+        setLeadData(leadsData.data.leads)
       }
+      if (campaignsData.success) {
+        if (flag) setCampaignsData((prev) => [...prev, ...campaignsData.data])
+      }
+      if (leadListData.success) {
+        if (flag) setLeadList((prev) => [...prev, ...leadListData.data])
+      }
+      setGetLeadsLoader(false)
+      setFlag(false)
     } catch (err) {
       setGetLeadsLoader(false)
       console.log(err)
     }
   }
-  const getCampaignsList = async () => {
-    try {
-      const {
-        data: {success, errors, data},
-      } = await getAllCampaigns()
-      if (success) {
-        setCampaignsData((prev) => [...prev, ...data])
-      }
-    } catch (err) {
-      console.log(err)
-    }
-  }
-  const handleGetLeadList = async () => {
-    try {
-      const {
-        data: {success, errors, data},
-      } = await getLeadList()
-      if (success) {
-        setLeadList((prev) => [...prev, ...data])
-      }
-    } catch (err) {
-      console.log(err)
-    }
-  }
-
-  useEffect(() => {
-    getCampaignsList()
-    handleGetLeadList()
-  }, [])
 
   useEffect(() => {
     didMount.current = false

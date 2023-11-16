@@ -13,7 +13,7 @@ const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
 const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
 const PRO_RATED_PRICE = `${API_URL}/billing/proration`
-
+const UPDATE_CARD_DETAILS = `${API_URL}/billing/update-card`
 //getLocation
 
 //get all plans
@@ -70,11 +70,31 @@ export const postProceedToPayment = (paymentToken: string, priceId: string, curr
   })
 }
 
-//proceed to payment if card is already there
-export const postProceedToPaymentCard = (planName: string, priceId: string) => {
+export const handleDownGradeApi = (
+  planName: string,
+  priceId: string,
+  currencyId: string,
+  downgrade: boolean
+) => {
   const payload = {
     planName,
     priceId,
+    currencyId,
+    downgrade,
+  }
+  return axios.put(BILLING_DATA, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+//proceed to payment if card is already there
+export const postProceedToPaymentCard = (planName: string, priceId: string, currencyId: string) => {
+  const payload = {
+    planName,
+    priceId,
+    currencyId,
   }
   return axios.put(BILLING_DATA, payload, {
     validateStatus() {
@@ -122,6 +142,41 @@ export const provisionResources = () => {
 export const proceedToProRated = (priceId: string) => {
   return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}`, {
     validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateCard = (
+  updateType: string,
+  cardToken?: string | undefined,
+  // fullname?: string | undefined,
+  line1?: string | undefined,
+  line2?: string | undefined,
+  city?: string | undefined,
+  country?: string | undefined,
+  state?: string | undefined,
+  postal_code?: string | undefined
+) => {
+  const payload =
+    updateType === 'address'
+      ? {
+          updateType,
+          // fullname,
+          line1,
+          line2,
+          city,
+          country,
+          state,
+          postal_code,
+        }
+      : {
+          updateType,
+          cardToken,
+        }
+
+  return axios.post(UPDATE_CARD_DETAILS, payload, {
+    validateStatus(status) {
       return true
     },
   })

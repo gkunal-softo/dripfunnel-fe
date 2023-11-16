@@ -858,5 +858,22 @@
   "Please select your desired timezone and the duration for your campaign to run": "Please select your desired timezone and the duration for your campaign to run",
   "Enhance your campaign by utilizing the available options on the settings page. Additionally, review the details of your previous selections in the preceding steps": "Enhance your campaign by utilizing the available options on the settings page. Additionally, review the details of your previous selections in the preceding steps",
   "Add Lead list": "Add Lead list",
-  "* Please Don't close the browser or refresh the page": "* Please Don't close the browser or refresh the page"
+  "* Please Don't close the browser or refresh the page": "* Please Don't close the browser or refresh the page",
+  "Use": "Use",
+  "cntrl+mousewheel": "cntrl+mousewheel",
+  "to zoom in / out of sequence tree": "to zoom in / out of sequence tree",
+  " Please Don't close the browser or refresh the page": " Please Don't close the browser or refresh the page",
+  "Please, Hold and Wait for sometime": "Please, Hold and Wait for sometime",
+  "Upgrade your plan to unlock a host of premium features and elevate your experience with enhanced benefits.": "Upgrade your plan to unlock a host of premium features and elevate your experience with enhanced benefits.",
+  "Upgrade Plan": "Upgrade Plan",
+  "Receipt": "Receipt",
+  "Payment method": "Payment method",
+  "Date": "Date",
+  "Coming Soon": "Coming Soon",
+  "oops,you cannot upgrade below the current billing cycle!": "oops,you cannot upgrade below the current billing cycle!",
+  "You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.": "You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.",
+  "You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends.": "You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends.",
+  "Upgrading": "Upgrading",
+  "Downgrading": "Downgrading",
+  "Plan Activated Successfully": "Plan Activated Successfully"
 }

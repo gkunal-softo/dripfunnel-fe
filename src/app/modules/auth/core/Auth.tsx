@@ -69,6 +69,10 @@ type AuthContextProps = {
   setCardBrand: Dispatch<SetStateAction<string>>
   active: PlanCycle
   setActive: Dispatch<SetStateAction<PlanCycle>>
+  billingClick: string
+  setBillingClick: Dispatch<SetStateAction<string>>
+  updateCardDetails: boolean
+  setUpdateCardDetails: Dispatch<SetStateAction<boolean>>
 }
 
 const initAuthContextPropsState = {
@@ -126,6 +130,10 @@ const initAuthContextPropsState = {
   setCardBrand: () => {},
   active: PlanCycle.YEARLY,
   setActive: () => {},
+  billingClick: '',
+  setBillingClick: () => {},
+  updateCardDetails: false,
+  setUpdateCardDetails: () => false,
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -161,7 +169,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [cardBillingDetails, setCardBillingDetails] = useState<any>()
   const [cardBrand, setCardBrand] = useState<string>('')
   const [active, setActive] = useState(PlanCycle.MONTHLY)
-
+  const [billingClick, setBillingClick] = useState<string>('')
+  const [updateCardDetails, setUpdateCardDetails] = useState<boolean>(false)
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
@@ -240,6 +249,10 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setCardBrand,
         active,
         setActive,
+        billingClick,
+        setBillingClick,
+        updateCardDetails,
+        setUpdateCardDetails,
       }}
     >
       {children}

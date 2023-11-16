@@ -4,7 +4,6 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 
 export const Transaction = ({transactionData}: any) => {
   const {formatMessage} = useIntl()
-  console.log(transactionData)
   return (
     <div className='card p-8'>
       <div className='border border-secondary rounded-3'>

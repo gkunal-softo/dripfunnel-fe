@@ -53,6 +53,8 @@ export function Billing({
     setExpiryDateYear,
     setExpiryDateMonth,
     setCardBrand,
+    updateCardDetails,
+    setUpdateCardDetails,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
@@ -84,8 +86,6 @@ export function Billing({
       setShowCancelModal(false)
     }
   }
-
-  console.log(billingData, 'billingdata')
 
   const getBillingDetails = async () => {
     try {
@@ -128,21 +128,24 @@ export function Billing({
         setExpiryDateYear(data?.card?.exp_year)
         setCardBrand(data?.card?.brand)
         setRunCardDetailsApi(false)
+        setUpdateCardDetails(false)
       }
     } catch (err: any) {
       toast.error(err.message)
       setRunCardDetailsApi(false)
+      setUpdateCardDetails(false)
     } finally {
       setLoading(false)
       setRunCardDetailsApi(false)
+      setUpdateCardDetails(false)
     }
   }
 
   useEffect(() => {
-    if (runCardDetailsApi) {
+    if (runCardDetailsApi || updateCardDetails) {
       getCardDetails()
     }
-  }, [runCardDetailsApi])
+  }, [runCardDetailsApi, updateCardDetails])
 
   return (
     <>
@@ -168,7 +171,7 @@ export function Billing({
                           ? 'Active'
                           : billingData?.status === 'active'
                           ? 'Active'
-                          : billingData?.status === 'cancelled'
+                          : billingData?.status === 'canceled'
                           ? 'Cancelled'
                           : null}
                       </div>
@@ -259,7 +262,11 @@ export function Billing({
                 buttonText={
                   billingData?.status === Status.CANCELED
                     ? formatMessage({id: 'Activate Subscription'})
-                    : formatMessage({id: 'Activate Subscription'})
+                    : billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
+                    ? formatMessage({id: 'Activate Subscription'})
+                    : billingData?.status === Status.TRIAL
+                    ? formatMessage({id: 'Activate Subscription'})
+                    : formatMessage({id: 'Update Subscription'})
                 }
                 height='44px'
                 color='#4776E6'
