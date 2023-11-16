@@ -280,7 +280,7 @@ export function User({
                         margin={'me-6'}
                       />
                     </div>
-                    <div className='info-card linkedin d-flex flex-column col-12 mb-10'>
+                    <div className='linkedin d-flex flex-column col-12 mb-10'>
                       <div className='d-flex'>
                         <img
                           src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
