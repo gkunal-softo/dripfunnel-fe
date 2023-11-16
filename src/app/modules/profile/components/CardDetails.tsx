@@ -17,6 +17,8 @@ export const CardDetails = () => {
     expiryDateYear,
     expiryDateMonth,
     cardBrand,
+    setPaymentModal,
+    setBillingClick,
   } = useAuth()
 
   return (
@@ -54,7 +56,14 @@ export const CardDetails = () => {
               {expiryDateMonth + '/' + expiryDateYear}
             </div>
             <div className='fw-bold font-size-14 text-black'>
-              <Link to='' onClick={() => setShowBillingSummary(true)} className='link-primary'>
+              <Link
+                to=''
+                onClick={() => {
+                  setPaymentModal(true)
+                  setBillingClick('card')
+                }}
+                className='link-primary'
+              >
                 {formatMessage({id: 'Change Card'})}
               </Link>
             </div>
@@ -65,7 +74,14 @@ export const CardDetails = () => {
           <div className='d-flex flex-row justify-content-between'>
             <div className='fw-bold mb-2 font-size-14'>{cardBillingDetails?.name}</div>
             <div className='fw-bold font-size-14 text-black'>
-              <Link to='' onClick={() => setShowBillingSummary(true)} className='link-primary'>
+              <Link
+                to=''
+                onClick={() => {
+                  setPaymentModal(true)
+                  setBillingClick('address')
+                }}
+                className='link-primary'
+              >
                 {formatMessage({id: 'Change Address'})}
               </Link>
             </div>

@@ -36,6 +36,7 @@ export const BillingSummaryModal = ({
     billingData,
     selected,
     priceId,
+    setBillingClick,
   } = useAuth()
   const {formatMessage} = useIntl()
 
@@ -188,6 +189,7 @@ export const BillingSummaryModal = ({
                   setIsUpgraded(false)
                 }
                 setShowBillingSummary(false)
+                setBillingClick('')
                 setPaymentModal(true)
               }
             }}
