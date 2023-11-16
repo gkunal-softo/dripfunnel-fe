@@ -4,12 +4,7 @@ import {Modal} from 'react-bootstrap'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
-import {
-  cardDetails,
-  postProceedToPayment,
-  postProceedToPaymentCard,
-  postProceedToRePaymentCard,
-} from '../core/_requests'
+import {cardDetails, postProceedToPayment, postProceedToPaymentCard} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
@@ -95,7 +90,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     try {
       const {
         data: {data, success, errors},
-      } = await postProceedToPaymentCard(selected, priceId)
+      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
       if (success) {
         const result = await stripe.confirmCardPayment(data?.client_secret)
         if (result.paymentIntent.status === 'succeeded') {
@@ -112,12 +107,12 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     }
   }
 
-  const proceedToCardRePayment = async (selected: string, priceId: string) => {
+  const proceedToCardRePayment = async (selected: string, priceId: string, currencyId: string) => {
     setLoading(true)
     try {
       const {
         data: {data, success, errors},
-      } = await postProceedToRePaymentCard(selected, priceId)
+      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
       if (success) {
         const result = await stripe.confirmCardPayment(data?.payment_client_secret)
         if (result.paymentIntent.status === 'succeeded') {
@@ -207,7 +202,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
               if (cardDigits && billingData?.status === Status.ACTIVE) {
                 proceedToCardPayment(selected, priceId)
               } else if (cardDigits && billingData?.status === Status.CANCELED) {
-                proceedToCardRePayment(selected, priceId)
+                proceedToCardRePayment(selected, priceId, billingData?.currency)
               } else {
                 getStripeToken()
               }
