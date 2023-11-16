@@ -870,5 +870,6 @@
   "You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.": "You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.",
   "You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends.": "You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends.",
   "Upgrading": "Upgrading",
-  "Downgrading": "Downgrading"
+  "Downgrading": "Downgrading",
+  "Plan Activated Successfully": "Plan Activated Successfully"
 }
