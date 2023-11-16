@@ -152,7 +152,7 @@ export const AddLeadsModal = ({
     name: Yup.string().trim().required('Name is required'),
     linkedInURL: Yup.string()
       .matches(
-        /^https:\/\/www\.linkedin\.com\/search\/results\/people\/\?.*$/,
+        /^(https:\/\/www\.linkedin\.com\/search\/results\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/lists\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/search\/people\?(.*)?)$/,
         'Please enter valid url format'
       )
       .required('LinkedIn URL is required'),
