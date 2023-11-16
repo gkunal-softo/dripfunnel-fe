@@ -70,6 +70,25 @@ export const postProceedToPayment = (paymentToken: string, priceId: string, curr
   })
 }
 
+export const handleDownGradeApi = (
+  planName: string,
+  priceId: string,
+  currencyId: string,
+  downgrade: boolean
+) => {
+  const payload = {
+    planName,
+    priceId,
+    currencyId,
+    downgrade,
+  }
+  return axios.put(BILLING_DATA, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
 //proceed to payment if card is already there
 export const postProceedToPaymentCard = (planName: string, priceId: string, currencyId: string) => {
   const payload = {
