@@ -161,6 +161,15 @@ export const AllCampaignList = () => {
                 onChange={(e) => handleToggleResponseClick(e)}
               />
               <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
+              {campaignsData.length !== 0 && (
+                <div className='mb-1'>
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACTIVE_FILTER',
+                    })}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -186,3 +186,16 @@
 .color-grey {
   color: #808080;
 }
+
+.table-border-top-left {
+  border-top-left-radius: 0.625rem;
+}
+.table-border-top-right {
+  border-top-right-radius: 0.625rem;
+}
+.table-border-bottom-left {
+  border-bottom-left-radius: 0.625rem;
+}
+.table-border-bottom-right {
+  border-bottom-right-radius: 0.625rem;
+}
