@@ -15,6 +15,7 @@ import {
   profileBreadCrumbs,
   userInitialValues,
   localeInitialValues,
+  Roles,
 } from '../../../../app/modules/profile/core/_constants'
 import {useEffect, useMemo, useState} from 'react'
 import {useAuth} from '../../../../app/modules/auth'
@@ -36,6 +37,7 @@ import {toAbsoluteUrl} from '../../../helpers'
 import {Transaction} from '../../../../app/modules/profile/components/Transaction'
 import {PageHeading} from '../../../../app/modules/template/components/PageHeading'
 import {SelectPlanModal} from '../../../../app/modules/profile/components/SelectPlanModal'
+import NoDataPage from '../../../../app/modules/widgets/components/NoDataPage'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -330,7 +332,7 @@ const ToolbarWrapper = () => {
             </div>
             <Tabs
               activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
-              className='font-size-13 py-4'
+              className='font-size-13 pt-4'
               ulClassName='text-muted  dark-border setting-tabs'
               activityClassName='bg-primary'
               onClick={(event, tab) => {
@@ -342,7 +344,6 @@ const ToolbarWrapper = () => {
                 } else if (tab === 3) {
                   setTransactionDetails(true)
                 } else if (tab === 4 && selected === 'Starter') {
-                  // setShowBillingModal(true)
                   setSelectPlanModal(true)
                 } else if (tab === 4) {
                   setTeamTabData(true)
@@ -374,11 +375,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Billing'})}
-                className={`mr-3 mt-2 ${
-                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
-                    ? 'd-block'
-                    : 'd-none'
-                }`}
+                className={`mr-3 mt-2 ${currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'}`}
               >
                 <div className='mt-4'>
                   <Billing
@@ -394,11 +391,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Transactions'})}
-                className={`mr-3 mt-2 ${
-                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
-                    ? 'd-block'
-                    : 'd-none'
-                }`}
+                className={`mr-3 mt-2 ${currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'}`}
               >
                 <div className='mt-4'>
                   <Transaction key={key} transactionData={transactionData} />
@@ -453,7 +446,10 @@ const ToolbarWrapper = () => {
 
               <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
                 <div className='mt-4'>
-                  <Referral
+                  <div className='card py-4'>
+                    <NoDataPage noDataText={formatMessage({id: 'Coming Soon'})} />
+                  </div>
+                  {/* <Referral
                     key={key}
                     paypalId={paypalId}
                     referral={referral}
@@ -462,7 +458,7 @@ const ToolbarWrapper = () => {
                     setPaypalId={setPaypalId}
                     totalPaidUsers={totalPaidUsers}
                     totalTrialUsers={totalTrialUsers}
-                  />
+                  /> */}
                 </div>
               </Tab>
             </Tabs>

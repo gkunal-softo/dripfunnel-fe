@@ -301,6 +301,8 @@
   "GLOBAL.TOOLTIP.CAMPAIGN.NAME": "Please enter a suitable name for the campaign you intend to create.",
   "GLOBAL.TOOLTIP.WORKFLOW.TITLE": "A workflow serves as a carefully structured series of steps that determine both the order and the nature of interactions with leads within a campaign.",
   "GLOBAL.TOOLTIP.CREATE.WORKFLOW": "Please enter a suitable name for the workflow you intend to create.",
+  "GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE": "Specify a daily limit range within which a random value will be generated based on your predefined limits",
+  "GLOBAL.TOOLTIP.CAMPAIGN.ACTIVE_FILTER": "Filter out the campaigns which are currently active using this checkbox",
   "Share Link Status Updated Successfully": "Share Link Status Updated Successfully",
   "Share Link deleted successfully": "Share Link deleted successfully",
   "GLOBAL.TOOLTIP.MESSAGE_NODE": "Please enter the message you want to send to the leads of this campaign",
@@ -846,6 +848,8 @@
   "Account setup underway": "Account setup underway",
   "Sit back and relax! We're currently setting up your system user account, and it's expected to be ready in less than 5 minutes. Thanks a bunch for your understanding and patience!": "Sit back and relax! We're currently setting up your system user account, and it's expected to be ready in less than 5 minutes. Thanks a bunch for your understanding and patience!",
   "Same leads found in other campaigns": "Same leads found in other campaigns",
+  "Same leads found in campaigns of your team members": "Same leads found in campaigns of your team members",
+  "(recommended)": "(recommended)",
   "Alternative Message": "Alternative Message",
   "Message *": "Message *",
   "Message": "Message",
@@ -854,5 +858,6 @@
   "Please select your desired timezone and the duration for your campaign to run": "Please select your desired timezone and the duration for your campaign to run",
   "Enhance your campaign by utilizing the available options on the settings page. Additionally, review the details of your previous selections in the preceding steps": "Enhance your campaign by utilizing the available options on the settings page. Additionally, review the details of your previous selections in the preceding steps",
   "Add Lead list": "Add Lead list",
-  "* Please Don't close the browser or refresh the page": "* Please Don't close the browser or refresh the page"
+  "* Please Don't close the browser or refresh the page": "* Please Don't close the browser or refresh the page",
+  "Coming Soon": "Coming Soon"
 }

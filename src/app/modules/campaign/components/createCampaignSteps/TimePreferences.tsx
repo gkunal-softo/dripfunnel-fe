@@ -17,6 +17,7 @@ import TextInput from '../../../widgets/components/Input/TextInput'
 import {toast} from 'react-toastify'
 import {useParams} from 'react-router-dom'
 import {WorkingHourValue} from '../../core/_models'
+import * as Yup from 'yup'
 
 export const TimePreferences = ({
   timezoneId,
@@ -46,7 +47,7 @@ export const TimePreferences = ({
   isCampaignDetails: boolean
   workingHourId?: number | undefined
   prevStep?: () => void
-  submitStep?: () => void | undefined
+  submitStep?: () => void
   setIsApiCalled?: React.Dispatch<React.SetStateAction<boolean>> | undefined
   campaignName?: string | undefined
   getCampaignData?: () => void
@@ -161,6 +162,7 @@ export const TimePreferences = ({
             setIsApiCalled(true)
           }
           if (submitStep) {
+            console.log(' submit step')
             submitStep()
           }
           toast.success(formatMessage({id: 'Time Selected successfully'}))
@@ -190,6 +192,26 @@ export const TimePreferences = ({
     timezoneDefaultValue()
   }, [userTimeZone])
 
+  const timePreferenceValidationSchema = Yup.object().shape({
+    timezone: Yup.string().required('Time Zone is required'),
+    startTime: Yup.string().required('Start Time is required'),
+    endTime: Yup.string()
+      .required('End Time is required')
+      .when('startTime', (startTime, schema) => {
+        return schema.test({
+          test: function (endTime: string) {
+            const startHour = parseInt(startTime, 10)
+            const endHour = parseInt(endTime, 10)
+            return (
+              startHour < endHour ||
+              this.createError({message: 'End Time cannot be before Start Time'})
+            )
+          },
+        })
+      }),
+    weekend: Yup.boolean(),
+  })
+
   return (
     <>
       {loader ? (
@@ -212,6 +234,8 @@ export const TimePreferences = ({
           <Formik
             initialValues={initialValues}
             onSubmit={isCampaignDetails ? updateWorkingHour : createWorkingHour}
+            validationSchema={timePreferenceValidationSchema}
+            validateOnMount
           >
             {(formik) => {
               if (timezoneId) {

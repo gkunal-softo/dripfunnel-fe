@@ -44,7 +44,8 @@ export const CreateCampaignFlowPage = () => {
     if (!stepper.current) {
       return
     }
-
+    console.log(stepper.current, ' current')
+    console.log(stepper.current.currentStepIndex, ' currentIndex')
     stepper.current.goNext()
     setsteps(stepper.current?.currentStepIndex)
   }
@@ -162,27 +163,30 @@ export const CreateCampaignFlowPage = () => {
               </div>
               <div className='stepper-line'></div>
             </div>
-            {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
-              teamDataList.length > 1 && (
-                <div className='stepper-item' data-kt-stepper-element='nav'>
-                  <div className='stepper-wrapper d-flex flex-md-row flex-column'>
-                    <div className='stepper-icon w-40px h-40px ms-md-0 ms-n5'>
-                      <i className='stepper-check fas fa-check'></i>
-                      <span className='stepper-number'>{formatMessage({id: '5'})}</span>
-                    </div>
-                    <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
-                      <h3 className='font-size-13 stepper-title'>
-                        {formatMessage({id: 'Step 5'})}
-                      </h3>
 
-                      <div className='stepper-desc fw-semibold font-size-12'>
-                        {formatMessage({id: 'Settings'})}
+            <div className='stepper-item' data-kt-stepper-element='nav'>
+              {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
+                teamDataList.length > 1 && (
+                  <div>
+                    <div className='stepper-wrapper d-flex flex-md-row flex-column'>
+                      <div className='stepper-icon w-40px h-40px ms-md-0 ms-n5'>
+                        <i className='stepper-check fas fa-check'></i>
+                        <span className='stepper-number'>{formatMessage({id: '5'})}</span>
+                      </div>
+                      <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
+                        <h3 className='font-size-13 stepper-title'>
+                          {formatMessage({id: 'Step 5'})}
+                        </h3>
+
+                        <div className='stepper-desc fw-semibold font-size-12'>
+                          {formatMessage({id: 'Settings'})}
+                        </div>
                       </div>
                     </div>
+                    <div className='stepper-line'></div>
                   </div>
-                  <div className='stepper-line'></div>
-                </div>
-              )}
+                )}
+            </div>
           </div>
         </div>
         <div className='card gap-5 w-100 rounded-3 spinner mt-5'>

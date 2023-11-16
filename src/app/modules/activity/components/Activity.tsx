@@ -13,9 +13,12 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
+import {useAuth} from '../../../../app/modules/auth'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 
 export function Activity() {
   const {formatMessage} = useIntl()
+  const {currentUser} = useAuth()
   const [range, setRange] = useState<number>(0)
   const [activityControl, setActivityControl] = useState<LimitType>()
   const [userActivityLimitId, setUserActivityLimitId] = useState<number>(0)
@@ -143,7 +146,18 @@ export function Activity() {
                         {formatMessage({id: 'Daily Activity Limits'})}
                       </h1>
                     </div>
-                    <div>
+                    <div className='d-flex justify-content-end align-items-center'>
+                      <div className='mb-2'>
+                        {' '}
+                        <ToolTipUI
+                          tooltipText={formatMessage({
+                            id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
+                          })}
+                        />
+                      </div>
+                      <label className='form-label fs-6 fw-bold mx-3'>
+                        {formatMessage({id: 'Range:'})}
+                      </label>
                       <select
                         name=''
                         id=''
@@ -183,7 +197,11 @@ export function Activity() {
                                         : defaultValue
                                     }
                                     difference={range}
-                                    perDayLimit={activityValue.limited}
+                                    perDayLimit={
+                                      currentUser?.metadata?.activityLimit
+                                        ? activityValue.limited
+                                        : activityValue.full
+                                    }
                                     currentSlider={sliderValues[index]}
                                     userActivityLimitId={userActivityLimitId}
                                     initialRange={initialRange}

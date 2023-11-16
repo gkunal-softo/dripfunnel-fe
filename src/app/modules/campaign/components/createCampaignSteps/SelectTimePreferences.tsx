@@ -21,7 +21,7 @@ export const SelectTimePreferences = ({
   campaignName,
 }: {
   prevStep: any
-  submitStep: any
+  submitStep: () => void
   setIsApiCalled: React.Dispatch<React.SetStateAction<boolean>>
   campaignName: string | undefined
 }) => {
