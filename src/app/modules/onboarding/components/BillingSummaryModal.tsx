@@ -25,7 +25,7 @@ export const BillingSummaryModal = ({
   TotalProrationAmount?: any
   setIsUpgraded?: Dispatch<SetStateAction<boolean>>
 }) => {
-  const {selected} = useAuth()
+  const {selected, setBillingClick} = useAuth()
   const {setPaymentModal, setShowBillingSummary, showBillingSummary, billingData} = useAuth()
   const {formatMessage} = useIntl()
   return (
@@ -120,6 +120,7 @@ export const BillingSummaryModal = ({
                 setIsUpgraded(false)
               }
               setShowBillingSummary(false)
+              setBillingClick('')
               setPaymentModal(true)
             }}
             padding='12px 24px'
