@@ -4,7 +4,12 @@ import {Modal} from 'react-bootstrap'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useRef, useState} from 'react'
 import {useIntl} from 'react-intl'
-import {cardDetails, postProceedToPayment, postProceedToPaymentCard} from '../core/_requests'
+import {
+  cardDetails,
+  postProceedToPayment,
+  postProceedToPaymentCard,
+  postProceedToRePaymentCard,
+} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import useGetBillingData from '../../../hooks/useGetBillingData'
@@ -107,6 +112,28 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     }
   }
 
+  const proceedToCardRePayment = async (selected: string, priceId: string) => {
+    setLoading(true)
+    try {
+      const {
+        data: {data, success, errors},
+      } = await postProceedToRePaymentCard(selected, priceId)
+      if (success) {
+        const result = await stripe.confirmCardPayment(data?.payment_client_secret)
+        if (result.paymentIntent.status === 'succeeded') {
+          toast.success(formatMessage({id: 'Plan Activated Successfully'}))
+          setPaymentModal(false)
+          getBillingDetails()
+        }
+      }
+      getCardDetails()
+    } catch (err: any) {
+      console.log(err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
@@ -177,11 +204,10 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
             padding='12px 12px'
             disabled={cardDigits ? false : !isCardAddressFilled || !isCardFilled}
             onClick={() => {
-              if (
-                cardDigits &&
-                (billingData?.status === Status.ACTIVE || billingData?.status === Status.CANCELED)
-              ) {
+              if (cardDigits && billingData?.status === Status.ACTIVE) {
                 proceedToCardPayment(selected, priceId)
+              } else if (cardDigits && billingData?.status === Status.CANCELED) {
+                proceedToCardRePayment(selected, priceId)
               } else {
                 getStripeToken()
               }

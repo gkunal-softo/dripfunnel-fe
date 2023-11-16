@@ -83,6 +83,18 @@ export const postProceedToPaymentCard = (planName: string, priceId: string) => {
   })
 }
 
+export const postProceedToRePaymentCard = (planName: string, priceId: string) => {
+  const payload = {
+    planName,
+    priceId,
+  }
+  return axios.put(BILLING_DATA, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
 export const getLinkedinMessage = () => {
   return axios.get(GET_LINKEDIN_MESSAGE, {
     validateStatus() {
