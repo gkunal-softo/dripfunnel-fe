@@ -101,7 +101,7 @@ export const NewCampaignModal = ({
                   </div>
                 </Modal.Body>
                 <Modal.Footer className='pt-0 border-top-0'>
-                  <div className='me-3 mt-2'>
+                  <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
                     <BasicButton
                       height='40px'
                       border='1px solid var(--orange-color)'
@@ -115,15 +115,15 @@ export const NewCampaignModal = ({
                       buttonText='Cancel'
                       minWidth={56}
                     />
+                    <CustomButton
+                      isSubmitting={formik.isSubmitting}
+                      isValid={formik.isValid}
+                      buttonText={formatMessage({id: 'Create'})}
+                      loading={campaignModalLoader}
+                      height={40}
+                      marginButtom={'mb-0'}
+                    />
                   </div>
-                  <CustomButton
-                    isSubmitting={formik.isSubmitting}
-                    isValid={formik.isValid}
-                    buttonText={formatMessage({id: 'Create'})}
-                    loading={campaignModalLoader}
-                    height={40}
-                    marginButtom={'mb-0'}
-                  />
                 </Modal.Footer>
               </Form>
             )
