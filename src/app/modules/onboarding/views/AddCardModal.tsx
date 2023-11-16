@@ -90,7 +90,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     try {
       const {
         data: {data, success, errors},
-      } = await postProceedToPaymentCard(selected, priceId)
+      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
       if (success) {
         const result = await stripe.confirmCardPayment(data?.client_secret)
         if (result.paymentIntent.status === 'succeeded') {

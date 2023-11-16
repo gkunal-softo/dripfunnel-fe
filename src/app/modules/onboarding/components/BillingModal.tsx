@@ -609,7 +609,7 @@ export const BillingModal = ({
               }
               buttonText={
                 location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
-                  ? formatMessage({id: 'Upgrade Plan'})
+                  ? formatMessage({id: 'Proceed'})
                   : formatMessage({id: 'Continue'})
               }
               border='none'
