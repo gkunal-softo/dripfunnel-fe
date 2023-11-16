@@ -349,8 +349,8 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
                 if (cardDigits && billingData?.status === Status.ACTIVE) {
                   proceedToCardPayment(selected, priceId)
                 } else if (cardDigits && billingData?.status === Status.CANCELED) {
-                proceedToCardRePayment(selected, priceId, billingData?.currency)
-              } else {
+                  proceedToCardRePayment(selected, priceId, billingData?.currency)
+                } else {
                   getStripeToken()
                 }
               }}
