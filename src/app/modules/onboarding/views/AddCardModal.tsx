@@ -98,11 +98,33 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     try {
       const {
         data: {data, success, errors},
-      } = await postProceedToPaymentCard(selected, priceId)
+      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
       if (success) {
         const result = await stripe.confirmCardPayment(data?.client_secret)
         if (result.paymentIntent.status === 'succeeded') {
           toast.success(formatMessage({id: 'Plan Upgraded Successfully'}))
+          setPaymentModal(false)
+          getBillingDetails()
+        }
+      }
+      getCardDetails()
+    } catch (err: any) {
+      console.log(err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const proceedToCardRePayment = async (selected: string, priceId: string, currencyId: string) => {
+    setLoading(true)
+    try {
+      const {
+        data: {data, success, errors},
+      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
+      if (success) {
+        const result = await stripe.confirmCardPayment(data?.payment_client_secret)
+        if (result.paymentIntent.status === 'succeeded') {
+          toast.success(formatMessage({id: 'Plan Activated Successfully'}))
           setPaymentModal(false)
           getBillingDetails()
         }
@@ -326,7 +348,9 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
               onClick={() => {
                 if (cardDigits && billingData?.status === Status.ACTIVE) {
                   proceedToCardPayment(selected, priceId)
-                } else {
+                } else if (cardDigits && billingData?.status === Status.CANCELED) {
+                proceedToCardRePayment(selected, priceId, billingData?.currency)
+              } else {
                   getStripeToken()
                 }
               }}

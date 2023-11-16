@@ -30,6 +30,7 @@ const LeadsHome = () => {
     {leadListId: 0, name: 'All Lead List'},
   ])
   const [leadListId, setLeadListId] = useState<number>(0)
+  const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
   const handleGetLeads = async () => {
@@ -50,12 +51,13 @@ const LeadsHome = () => {
         setLeadData(leadsData.data.leads)
       }
       if (campaignsData.success) {
-        setCampaignsData(campaignsData.data)
+        if (flag) setCampaignsData((prev) => [...prev, ...campaignsData.data])
       }
       if (leadListData.success) {
-        setLeadList(leadListData.data)
+        if (flag) setLeadList((prev) => [...prev, ...leadListData.data])
       }
       setGetLeadsLoader(false)
+      setFlag(false)
     } catch (err) {
       setGetLeadsLoader(false)
       console.log(err)

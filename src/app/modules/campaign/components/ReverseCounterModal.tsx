@@ -3,7 +3,7 @@ import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {toast} from 'react-toastify'
-
+import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 export const ReverseCounterModal = ({
   showCounterModal,
   setShowCounterModal,
@@ -108,7 +108,7 @@ export const ReverseCounterModal = ({
       <Modal.Header closeButton className='border-bottom-0 pb-0'>
         <h3>{formatMessage({id: 'Account setup underway'})}</h3>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body className='pb-0'>
         {timeGap < 300 && timeGap > 0 && !functionCallBool && (
           <>
             <h5 className='fw-normal fw-400 font-size-14'>
@@ -123,10 +123,24 @@ export const ReverseCounterModal = ({
                 </div>
               </div>
             </div>
+            <div className='d-flex justify-content-center'>
+              <img
+                src={toAbsoluteUrl('/media/avatars/internal.gif')}
+                height='250px'
+                width='225px'
+              />
+            </div>
           </>
         )}
         {(timeGap >= 300 || timeGap <= 0) && !functionCallBool && (
           <div>
+            <div className='d-flex justify-content-center mb-2'>
+              <img
+                src={toAbsoluteUrl('/media/avatars/internal.gif')}
+                height='250px'
+                width='225px'
+              />
+            </div>
             <p>
               {formatMessage({
                 id: 'Please reach out to our customer support using the link given below',
@@ -136,7 +150,11 @@ export const ReverseCounterModal = ({
           </div>
         )}
       </Modal.Body>
-      <Modal.Footer className='pt-0 border-top-0'>
+      <Modal.Footer
+        className={`border-top-0 ${
+          timeGap < 300 && timeGap > 0 && !functionCallBool ? 'mt-n20' : ''
+        }`}
+      >
         <BasicButton
           height='40px'
           border='1px solid var(--orange-color)'
