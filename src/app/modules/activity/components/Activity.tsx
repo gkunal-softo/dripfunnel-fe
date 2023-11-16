@@ -94,7 +94,7 @@ export function Activity() {
   useEffect(() => {
     getActivity()
   }, [])
-  console.log(userActivityControl)
+
   useEffect(() => {
     if (activityControl && userActivityControl) {
       setSliderValues(userActivityControl)
