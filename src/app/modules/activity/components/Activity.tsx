@@ -75,12 +75,12 @@ export function Activity() {
       } = await getUserActivity()
       if (success) {
         setLoader(false)
-        const {range, userActivityLimitId, ...restData} = data
+        const {range, userActivityLimitId, activityShieldEnabled, ...restData} = data
         setRange(+range)
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
-        setIsShieldOn(data?.activityShieldEnabled?.userLimit)
+        setIsShieldOn(activityShieldEnabled)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -91,7 +91,6 @@ export function Activity() {
       console.log(err)
     }
   }
-
   useEffect(() => {
     getActivity()
   }, [])
