@@ -461,7 +461,7 @@ export const CampaignListTableBody = ({
                   {leadlistCount}
                 </span>
               </div>
-              <div className='text-black'>
+              <div className='text-black d-flex text-nowrap'>
                 {formatMessage({id: 'Lists of leads'})}
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -481,7 +481,7 @@ export const CampaignListTableBody = ({
                   {totalLeadsCount}
                 </span>
               </div>
-              <div className='text-black'>
+              <div className='text-black d-flex text-nowrap'>
                 {formatMessage({id: 'All leads'})}
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -501,7 +501,7 @@ export const CampaignListTableBody = ({
                   {acceptanceRate}%{' '}
                 </span>
               </div>
-              <div className='text-black d-inline'>
+              <div className='text-black d-flex text-nowrap'>
                 {formatMessage({id: 'Acceptance rate'})}
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -521,7 +521,7 @@ export const CampaignListTableBody = ({
                   {replyRate}%
                 </span>
               </div>
-              <div className='text-black'>
+              <div className='text-black d-flex text-nowrap'>
                 {formatMessage({id: 'Reply rate'})}
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -543,7 +543,7 @@ export const CampaignListTableBody = ({
                     : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}
                 </span>
               </div>
-              <div className='text-black'>
+              <div className='text-black d-flex text-nowrap'>
                 {formatMessage({id: 'Created At'})}
                 <ToolTipUI
                   tooltipText={
