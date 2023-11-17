@@ -21,9 +21,9 @@ import {PageHeading} from './PageHeading'
 import {FullScreen, useFullScreenHandle} from 'react-full-screen'
 import {createUseGesture, dragAction, pinchAction, wheelAction, useDrag} from '@use-gesture/react'
 import {useSpring, animated} from '@react-spring/web'
-import {actionType} from '../core/_contants'
+import {actionType, workflowActionIdEnum} from '../core/_contants'
 import {AddWaitTimeModal} from './AddWaitTimeModal'
-import {useEffect, useState} from 'react'
+import {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import React from 'react'
 import AddEndNodeDrawer from './AddEndNodeDrawer'
 import {updateWorkflowStep, deleteWorkflowStep} from '../core/_requests'
@@ -491,6 +491,8 @@ const BinaryTree = ({
   workflowActionFlow,
   entireTreeData,
   actionIDs,
+  openInputBoxModal,
+  setOpenInputBoxModal,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -513,6 +515,8 @@ const BinaryTree = ({
   workflowActionFlow: workflowActionFlowType | null
   entireTreeData: singleWorkflow | null
   actionIDs: string[]
+  openInputBoxModal: boolean
+  setOpenInputBoxModal: Dispatch<SetStateAction<boolean>>
 }) => {
   const {formatMessage} = useIntl()
   const [zoomLevel, setZoomLevel] = useState(1)
@@ -521,7 +525,7 @@ const BinaryTree = ({
   const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
-  const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
+  // const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
@@ -818,6 +822,7 @@ const TreeDiagram = ({
   const [workflowActionFlow, setWorkflowActionFlow] = useState<workflowActionFlowType>()
   const [notAllowedFirstActionIds, setNotAllowedFirstActionIds] = useState<string[]>([])
   const [actionIDs, setActionIDs] = useState<string[]>([])
+  const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
   const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
     placement: 'right',
     modifiers: [
@@ -893,6 +898,13 @@ const TreeDiagram = ({
         if (success) {
           toast.success(formatMessage({id: 'Action added successfully'}))
           getSingleWorkflowData!(workflowId)
+          if (
+            workflowActionId === workflowActionIdEnum.MESSAGE ||
+            workflowActionId === workflowActionIdEnum.INMAIL ||
+            workflowActionId === workflowActionIdEnum.SEND_AN_INVITE
+          ) {
+            setOpenInputBoxModal(true)
+          }
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -987,6 +999,8 @@ const TreeDiagram = ({
           workflowActionFlow={workflowActionFlow}
           entireTreeData={singleWorkflowData}
           actionIDs={actionIDs}
+          openInputBoxModal={openInputBoxModal}
+          setOpenInputBoxModal={setOpenInputBoxModal}
         />
       ) : workflowSteps ? (
         <BinaryTree
@@ -1006,6 +1020,8 @@ const TreeDiagram = ({
           workflowActionFlow={null}
           entireTreeData={null}
           actionIDs={actionIDs}
+          openInputBoxModal={openInputBoxModal}
+          setOpenInputBoxModal={setOpenInputBoxModal}
         />
       ) : (
         <div className='card p-8 add-step-container card-option-wrapper'>
