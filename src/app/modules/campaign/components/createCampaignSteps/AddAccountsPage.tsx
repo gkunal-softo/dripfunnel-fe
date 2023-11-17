@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {ChangeEvent, useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
@@ -10,22 +10,25 @@ import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../../hooks/useTimeZone'
 import {userType} from '../../core/models/_userListType'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {useParams} from 'react-router-dom'
+import {updateCampaignDetail, updateCampaignDetails} from '../../core/_requests'
+import {useAuth} from '../../../auth'
+import {values} from 'lodash'
 
 export const AddAccountsPage = ({
   submitStep,
-  teamMemberEmail,
-  setTeamMemberEmail,
+  memberId,
+  setMemberId,
 }: {
   submitStep: () => void
-  teamMemberEmail: string | undefined
-  setTeamMemberEmail: React.Dispatch<React.SetStateAction<string | undefined>>
+  memberId: number | undefined
+  setMemberId: React.Dispatch<React.SetStateAction<number | undefined>>
 }) => {
   const {formatMessage} = useIntl()
-  const {getDateValue} = useDateFormat()
-  const {getTimeZoneValue} = useTimeZone()
+
   // useStates
   const [userList, setUserList] = useState<userType[]>([])
-
+  const {campaignId} = useParams()
   const getUsersList = async () => {
     try {
       const {
@@ -46,6 +49,32 @@ export const AddAccountsPage = ({
     getUsersList()
   }, [])
 
+  const updateCampaignData = async () => {
+    try {
+      if (campaignId) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await updateCampaignDetail(campaignValue, +memberId!)
+        if (success) {
+          submitStep()
+          toast.success(formatMessage({id: 'Account selected successfully'}))
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } else {
+        toast.error(formatMessage({id: 'Campaign id not found'}))
+      }
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
+  const handleSelectChangeMemberId = (value: any) => {
+    setMemberId(value.toString())
+  }
   return (
     <>
       <div className='card row w-100'>
@@ -82,9 +111,10 @@ export const AddAccountsPage = ({
                                       className='form-check-input radio-button me-3'
                                       type='radio'
                                       name='inlineRadioOptions'
-                                      id={`inlineRadio_${user?.id}`}
-                                      value={user?.email}
-                                      onChange={(e) => setTeamMemberEmail(e.target.value)}
+                                      id={`inlineRadio_${user?.userId}`}
+                                      value={user.userId}
+                                      onChange={(e) => handleSelectChangeMemberId(e.target.value)}
+                                      defaultChecked={memberId === user?.userId}
                                     />
                                   </div>
                                   <div className='pt-4'>
@@ -109,13 +139,15 @@ export const AddAccountsPage = ({
                                       className='form-check-input radio-button me-3'
                                       type='radio'
                                       name='inlineRadioOptions'
-                                      id={`inlineRadio_${user?.id}`}
-                                      value={user?.email}
-                                      onChange={(e) => setTeamMemberEmail(e.target.value)}
+                                      id={`inlineRadio_${user?.userId}`}
+                                      value={user.userId}
+                                      onChange={(e) => handleSelectChangeMemberId(e.target.value)}
+                                      defaultChecked={memberId === user?.userId}
                                     />
                                   </div>
                                   <div className='pt-4'>
                                     {user?.firstName} {user?.lastName}
+                                    {}
                                   </div>
                                 </td>
                                 <td className=' min-w-175px pt-6'> {user?.role}</td>
@@ -133,7 +165,7 @@ export const AddAccountsPage = ({
             <div className='d-flex gap-6 justify-content-end w-100'>
               <BasicButton
                 buttonText={formatMessage({id: 'Next'})}
-                onClick={submitStep}
+                onClick={() => updateCampaignData()}
                 height='40px'
                 border='1px solid var(--orange-color)'
                 color='var(--orange-color)'

@@ -22,7 +22,8 @@ export const CreateCampaignFlowPage = () => {
   const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(true)
   const [isApiCalled, setIsApiCalled] = useState<boolean>(false)
   const [teamDataList, setTeamDataList] = useState([])
-  const [teamMemberEmail, setTeamMemberEmail] = useState<string>()
+  const [memberId, setMemberId] = useState<number>()
+
   const loadStepper = () => {
     stepper.current = StepperComponent.createInsance(stepperRef.current as HTMLDivElement)
     if (stepperIndex) {
@@ -44,8 +45,6 @@ export const CreateCampaignFlowPage = () => {
     if (!stepper.current) {
       return
     }
-    console.log(stepper.current, ' current')
-    console.log(stepper.current.currentStepIndex, ' currentIndex')
     stepper.current.goNext()
     setsteps(stepper.current?.currentStepIndex)
   }
@@ -70,6 +69,12 @@ export const CreateCampaignFlowPage = () => {
 
   useEffect(() => {
     getTeamUsers()
+  }, [])
+
+  useEffect(() => {
+    if (currentUser) {
+      setMemberId(currentUser.userId)
+    }
   }, [])
 
   return (
@@ -197,8 +202,8 @@ export const CreateCampaignFlowPage = () => {
                   <div data-kt-stepper-element='content' className='current'>
                     <AddAccountsPage
                       submitStep={submitStep}
-                      teamMemberEmail={teamMemberEmail}
-                      setTeamMemberEmail={setTeamMemberEmail}
+                      memberId={memberId}
+                      setMemberId={setMemberId}
                     />{' '}
                   </div>
                 )}

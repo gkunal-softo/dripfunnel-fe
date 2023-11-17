@@ -161,8 +161,24 @@ export function verifyInvite(inviteToken: string) {
   )
 }
 
-export function acceptInvite(inviteToken: string, password: string) {
-  return axios.post(ACCEPT_INVITE, {inviteToken, password})
+export function acceptInvite(
+  inviteToken: string,
+  password: string,
+  locale: string,
+  dateFormat: string,
+  timeFormat: string,
+  timeZone: number,
+  countryId: number
+) {
+  return axios.post(ACCEPT_INVITE, {
+    inviteToken,
+    password,
+    locale,
+    dateFormat,
+    timeFormat,
+    timeZone,
+    countryId,
+  })
 }
 
 export const getTokenStatus = (token: string) => {

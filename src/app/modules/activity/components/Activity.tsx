@@ -173,6 +173,7 @@ export function Activity() {
                           ))}
                       </select>
                     </div>
+                    <div className='w-md-25'></div>
                   </div>
 
                   <div className='table table-responsive h-100 pt-8'>

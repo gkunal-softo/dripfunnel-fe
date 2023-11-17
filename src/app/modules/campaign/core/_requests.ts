@@ -183,14 +183,29 @@ export const updateCampaignDetails = (
   campaignId: number,
   excludeOtherCampaignLead?: boolean | undefined,
   excludeTeamCampaignLead?: boolean | undefined,
-  name?: string | undefined
+  name?: string | undefined,
+  userId?: number
 ) => {
   const payload = {
     excludeTeamCampaignLead: excludeTeamCampaignLead,
     excludeOtherCampaignLead: excludeOtherCampaignLead,
     name: name,
   }
-  return axios.put(`${GET_CAMPAIGNS_URL}/update/${campaignId}`, payload, {
+  const object = {
+    userId,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/update/${campaignId}?${serialize(object)}`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateCampaignDetail = (campaignId: number, userId?: number) => {
+  const object = {
+    userId,
+  }
+  return axios.put(`${GET_CAMPAIGNS_URL}/update/${campaignId}?${serialize(object)}`, {
     validateStatus() {
       return true
     },

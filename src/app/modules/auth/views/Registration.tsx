@@ -120,10 +120,18 @@ export function Registration() {
     setLoading(true)
 
     try {
+      const locationData = await fetchCountryAndTimeZone()
       const {
         data: {data: token, success, errors, data},
-      } = await acceptInvite(state.inviteToken, values.password)
-
+      } = await acceptInvite(
+        state.inviteToken,
+        values.password,
+        'en_US',
+        'MMM DD, YYYY',
+        'hh:mm:ss a',
+        locationData?.timeZone || 5.5,
+        locationData?.countryId! || 103
+      )
       if (success) {
         await saveAuth(token)
         setUserToken(data.token)
