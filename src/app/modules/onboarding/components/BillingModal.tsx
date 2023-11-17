@@ -67,6 +67,8 @@ export const BillingModal = ({
     setActive,
     proRatedData,
     setProRatedData,
+    setInvalidCoupon,
+    setCouponCode,
   } = useAuth()
 
   const previousSelectedRef = useRef(selected)
@@ -589,6 +591,8 @@ export const BillingModal = ({
                 setCycleUpgradRun(false)
                 setIsNotAllowedDowngraded(false)
                 setModalShow(false)
+                setInvalidCoupon('')
+                setCouponCode('')
               }}
               border='none'
               color='#F5F8FA'
@@ -633,6 +637,8 @@ export const BillingModal = ({
                   setShowBillingModal(false)
                   setIsNotAllowedDowngraded(false)
                   setShowBillingSummary(true)
+                  setInvalidCoupon('')
+                  setCouponCode('')
                 } else {
                   setPropeties()
                   setShowBillingModal(false)

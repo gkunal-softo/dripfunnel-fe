@@ -58,11 +58,17 @@ export const putLinkedInOTP = (linkedinOtp: string) => {
   })
 }
 //proceed to payment
-export const postProceedToPayment = (paymentToken: string, priceId: string, currencyId: string) => {
+export const postProceedToPayment = (
+  paymentToken: string,
+  priceId: string,
+  currencyId: string,
+  promoCode?: string
+) => {
   const payload = {
     paymentToken,
     priceId,
     currencyId,
+    promoCode,
   }
   return axios.post(PROCEED_TO_PAYMENT, payload, {
     validateStatus() {
@@ -75,12 +81,14 @@ export const handleDownGradeApi = (
   planName: string,
   priceId: string,
   currencyId: string,
-  downgrade: boolean
+  downgrade?: boolean,
+  promoCode?: string
 ) => {
   const payload = {
     planName,
     priceId,
     currencyId,
+    promoCode,
     downgrade,
   }
   return axios.put(BILLING_DATA, payload, {
@@ -91,11 +99,17 @@ export const handleDownGradeApi = (
 }
 
 //proceed to payment if card is already there
-export const postProceedToPaymentCard = (planName: string, priceId: string, currencyId: string) => {
+export const postProceedToPaymentCard = (
+  planName: string,
+  priceId: string,
+  currencyId: string,
+  promoCode?: string
+) => {
   const payload = {
     planName,
     priceId,
     currencyId,
+    promoCode,
   }
   return axios.put(BILLING_DATA, payload, {
     validateStatus() {

@@ -32,16 +32,14 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     paymentModal,
     setPaymentModal,
     cardDigits,
-    expiryDateYear,
-    expiryDateMonth,
-    cardBrand,
     cardBillingDetails,
     selected,
     billingData,
     billingClick,
-    setBillingClick,
+    couponCode,
     setUpdateCardDetails,
   } = useAuth()
+
   const [loading, setLoading] = useState<boolean>(false)
 
   const getStripeToken = async () => {
@@ -71,7 +69,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     try {
       const {
         data: {data: client_secret, success, errors},
-      } = await postProceedToPayment(id, priceId, currencyId === 'inr' ? 'IN' : 'US')
+      } = await postProceedToPayment(id, priceId, currencyId === 'inr' ? 'IN' : 'US', couponCode)
       if (success) {
         if (billingStatus === Status.ACTIVE) {
           toast.success(client_secret)
@@ -98,7 +96,12 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     try {
       const {
         data: {data, success, errors},
-      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
+      } = await postProceedToPaymentCard(
+        selected,
+        priceId,
+        currencyId === 'inr' ? 'IN' : 'US',
+        couponCode
+      )
       if (success) {
         const result = await stripe.confirmCardPayment(data?.client_secret)
         if (result.paymentIntent.status === 'succeeded') {
@@ -120,7 +123,12 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     try {
       const {
         data: {data, success, errors},
-      } = await postProceedToPaymentCard(selected, priceId, currencyId === 'inr' ? 'IN' : 'US')
+      } = await postProceedToPaymentCard(
+        selected,
+        priceId,
+        currencyId === 'inr' ? 'IN' : 'US',
+        couponCode
+      )
       if (success) {
         const result = await stripe.confirmCardPayment(data?.payment_client_secret)
         if (result.paymentIntent.status === 'succeeded') {

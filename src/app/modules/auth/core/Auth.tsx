@@ -77,6 +77,10 @@ type AuthContextProps = {
   setProRatedData: Dispatch<SetStateAction<any>>
   percentoff: number | null
   setPercentOff: Dispatch<SetStateAction<any>>
+  invalidCoupon: string
+  setInvalidCoupon: Dispatch<SetStateAction<any>>
+  couponCode: string
+  setCouponCode: Dispatch<SetStateAction<any>>
 }
 
 const initAuthContextPropsState = {
@@ -142,6 +146,10 @@ const initAuthContextPropsState = {
   setProRatedData: () => {},
   percentoff: null,
   setPercentOff: () => {},
+  invalidCoupon: '',
+  setInvalidCoupon: () => {},
+  couponCode: '',
+  setCouponCode: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -181,6 +189,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [updateCardDetails, setUpdateCardDetails] = useState<boolean>(false)
   const [proRatedData, setProRatedData] = useState<any>()
   const [percentoff, setPercentOff] = useState<number | null>(null)
+  const [invalidCoupon, setInvalidCoupon] = useState<string>('')
+  const [couponCode, setCouponCode] = useState<string>('')
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
@@ -267,6 +277,10 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setProRatedData,
         percentoff,
         setPercentOff,
+        invalidCoupon,
+        setInvalidCoupon,
+        couponCode,
+        setCouponCode,
       }}
     >
       {children}

@@ -30,7 +30,6 @@ export const BillingSummaryModal = ({
 }) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [couponloading, setCouponLoading] = useState<boolean>(false)
-  const [couponCode, setCouponCode] = useState<string>('')
   const [SubTotal, setSubTotal] = useState<any>()
   const [couponDiscount, setCouponDiscount] = useState<any>()
   const {
@@ -44,11 +43,12 @@ export const BillingSummaryModal = ({
     proRatedData,
     percentoff,
     setPercentOff,
+    invalidCoupon,
+    setInvalidCoupon,
+    couponCode,
+    setCouponCode,
   } = useAuth()
   const {formatMessage} = useIntl()
-
-  console.log(SubTotal, 'subtotal')
-  console.log(percentoff, 'percentoff')
 
   const handleDowngrade = async (
     selected: string,
@@ -60,7 +60,13 @@ export const BillingSummaryModal = ({
     try {
       const {
         data: {data, success, errors},
-      } = await handleDownGradeApi(selected, priceId, currencyId === 'inr' ? 'IN' : 'US', downgrade)
+      } = await handleDownGradeApi(
+        selected,
+        priceId,
+        currencyId === 'inr' ? 'IN' : 'US',
+        downgrade,
+        couponCode
+      )
       if (success) {
         toast.success(data)
       } else {
@@ -82,12 +88,13 @@ export const BillingSummaryModal = ({
       } = await applyCouponDiscount(couponCode)
       if (success) {
         setPercentOff(data?.percent_off)
+      } else {
+        setInvalidCoupon(errors[0])
       }
     } catch (err) {
       console.log(err)
     } finally {
       setCouponLoading(false)
-      setCouponCode('')
     }
   }
 
@@ -106,14 +113,12 @@ export const BillingSummaryModal = ({
   }, [percentoff])
 
   useEffect(() => {
-    if (proRatedData) {
+    if (proRatedData && isPlanUpgraded) {
       setSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
     } else {
-      setSubTotal(amount)
+      setSubTotal(amount / 100)
     }
-  }, [proRatedData, billingData])
-
-  console.log(billingData, 'billingdata')
+  }, [proRatedData, amount])
 
   return (
     <>
@@ -213,12 +218,13 @@ export const BillingSummaryModal = ({
               <span>
                 {percentoff ? (
                   <div className='font-size-16 fw-bold'>
-                    Hurray!! you saved {currency === 'inr' ? '₹' : '$'}
+                    {formatMessage({id: 'Hurray!! you saved'})} {currency === 'inr' ? '₹' : '$'}
                     {couponDiscount}
                   </div>
                 ) : (
                   <>
                     <input value={couponCode} onChange={(e) => setCouponCode(e.target.value)} />
+                    <div className='fw-bold'>{invalidCoupon ? invalidCoupon : ''}</div>
                     <div className='mt-2 apply-coupon-button'>
                       <BasicButton
                         buttonText={formatMessage({id: 'Apply'})}
@@ -243,7 +249,7 @@ export const BillingSummaryModal = ({
                 {currency === 'inr' ? '₹' : '$'}
                 {isPlanUpgraded
                   ? (parseFloat(SubTotal) + taxRate / 100).toFixed(2)
-                  : parseFloat(SubTotal) + (taxRate / 100) * SubTotal}
+                  : (parseFloat(SubTotal) + (taxRate / 100) * SubTotal).toFixed(2)}
               </span>
             </div>
           </Modal.Body>
