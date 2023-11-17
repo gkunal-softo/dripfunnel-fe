@@ -105,6 +105,18 @@
     color: var(--orange-hover-color) !important;
   }
 }
+.disable-option-padding {
+  cursor: not-allowed;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
+  color: var(--plain-black) !important;
+  &:hover {
+    color: var(--orange-hover-color) !important;
+  }
+}
 .tree-node-dropdown {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
   overflow: hidden;
@@ -193,10 +205,14 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
   overflow: hidden;
   position: absolute !important;
-  width: 130px;
+  width: 220px;
   z-index: 1;
   right: -70px;
   top: 100px;
+}
+
+.coming-soon {
+  color: var(--gray-color);
 }
 
 .title {
