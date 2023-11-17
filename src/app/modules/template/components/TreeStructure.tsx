@@ -525,7 +525,6 @@ const BinaryTree = ({
   const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
-  // const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
