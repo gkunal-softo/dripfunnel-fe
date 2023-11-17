@@ -280,7 +280,7 @@ export function User({
                         margin={'me-6'}
                       />
                     </div>
-                    <div className='info-card linkedin d-flex flex-column col-12 mb-10'>
+                    <div className='linkedin d-flex flex-column col-12 mb-10'>
                       <div className='d-flex'>
                         <img
                           src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
@@ -361,7 +361,7 @@ export function User({
                       )}
                     </div>
                     <div className='d-md-flex justify-content-end align-items-end button-margin'>
-                      <div className='d-grid me-3'>
+                      <div className='d-grid me-3 mt-5 pt-2'>
                         <BasicButton
                           buttonText={formatMessage({id: 'Change password'})}
                           onClick={getForgotedPassword}

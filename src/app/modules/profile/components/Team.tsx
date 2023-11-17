@@ -12,6 +12,7 @@ import {RolesName} from '../core/_constants'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {Roles} from '../core/_constants'
+import {useTimeFormat} from '../../../hooks/useTimeFormat'
 
 export const Team = ({
   key,
@@ -44,6 +45,7 @@ export const Team = ({
   const [showDeletePendingInvites, setShowPendingInvites] = useState(false)
   const [selectedInviteId, setSelectedInviteId] = useState<any>()
   const {getDateValue} = useDateFormat()
+  const {getTimeValue} = useTimeFormat()
   const {getTimeZoneValue} = useTimeZone()
   const UpdateTransferOwnership = async () => {
     try {
@@ -199,11 +201,15 @@ export const Team = ({
                               {user.updatedAt
                                 ? getDateValue(user.updatedAt?.toString())
                                   ? getDateValue(user.updatedAt?.toString())
-                                  : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                      DateTime.DATE_MED
+                                  : DateTime.fromISO(user.updatedAt?.toString()).toFormat(
+                                      'dd MMM, yyyy'
                                     )
                                 : '-'}{' '}
-                              {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
+                              {user.updatedAt
+                                ? getTimeValue(user.updatedAt?.toString())
+                                  ? getTimeValue(user.updatedAt?.toString())
+                                  : DateTime.fromISO(user.updatedAt?.toString()).toFormat('H:m:s')
+                                : '-'}
                             </td>
                             <td
                               className='text-center text-primary cursor-pointer  min-w-175px'
@@ -239,11 +245,15 @@ export const Team = ({
                               {user.updatedAt
                                 ? getDateValue(user.updatedAt?.toString())
                                   ? getDateValue(user.updatedAt?.toString())
-                                  : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                      DateTime.DATE_MED
+                                  : DateTime.fromISO(user.updatedAt?.toString()).toFormat(
+                                      'dd MMM, yyyy'
                                     )
                                 : '-'}{' '}
-                              {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
+                              {user.updatedAt
+                                ? getTimeValue(user.updatedAt?.toString())
+                                  ? getTimeValue(user.updatedAt?.toString())
+                                  : DateTime.fromISO(user.updatedAt?.toString()).toFormat('H:m:s')
+                                : '-'}
                             </td>
                             <td className='text-center p-0 min-w-175px'>
                               <div className='w-100 d-flex justify-content-center position-relative'>
@@ -346,11 +356,15 @@ export const Team = ({
                           {user.createdAt
                             ? getDateValue(user.createdAt?.toString())
                               ? getDateValue(user.createdAt?.toString())
-                              : DateTime.fromISO(user.createdAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
+                              : DateTime.fromISO(user.createdAt?.toString()).toFormat(
+                                  'dd MMM, yyyy'
                                 )
                             : '-'}{' '}
-                          {user.createdAt && getTimeZoneValue(user.createdAt?.toString())}
+                          {user.createdAt
+                            ? getTimeValue(user.createdAt?.toString())
+                              ? getTimeValue(user.createdAt?.toString())
+                              : DateTime.fromISO(user.createdAt?.toString()).toFormat('H:m:s')
+                            : '-'}
                         </td>
                         <td
                           className='text-center text-primary cursor-pointer'

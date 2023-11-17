@@ -102,7 +102,7 @@ export function ActivityLog() {
         data: {data: data, success, errors},
       } = await getAllCampaign()
       if (success) {
-        setCampaignList([{campaignId: 0, campaignName: 'All campaign'}])
+        setCampaignList([{campaignId: 0, campaignName: 'campaign'}])
         const newData = data.map((campaign: any) => ({
           campaignId: campaign?.campaignId,
           campaignName: campaign?.name,
