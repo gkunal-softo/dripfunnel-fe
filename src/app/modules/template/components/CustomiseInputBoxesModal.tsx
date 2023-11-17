@@ -45,46 +45,46 @@ export const CustomiseInputBoxesModal = ({
 
   const appendVariableToPrimaryMsg = (variable: string) => {
     const textarea = textAreaRef.current
+    const startPos = textarea!.selectionStart
+    const endPos = textarea!.selectionEnd
+    const currentText = textarea!.value
+
+    const messageStart = currentText.substring(0, startPos)
+    const messageEnd = currentText.substring(endPos, currentText.length)
+
+    const updatedMsg = `${messageStart}${variable}${messageEnd}`
+
+    setPrimaryMsg(updatedMsg)
+
+    setTimeout(() => {
+      const newSelectionStart = startPos + variable.length
+      const newSelectionEnd = startPos + variable.length
+      textarea!.selectionStart = newSelectionStart
+      textarea!.selectionEnd = newSelectionEnd
+      textarea!.focus()
+    }, 0)
+  }
+
+  const appendVariableToSecondaryMsg = (variable: string) => {
     const textareaSecondary = textAreaRefSecondaryMsg.current
-    if (lastfocussedId === 'message' && textarea) {
-      const startPos = textarea!.selectionStart
-      const endPos = textarea!.selectionEnd
-      const currentText = textarea!.value
+    const startPos = textareaSecondary!.selectionStart
+    const endPos = textareaSecondary!.selectionEnd
+    const currentText = textareaSecondary!.value
 
-      const messageStart = currentText.substring(0, startPos)
-      const messageEnd = currentText.substring(endPos, currentText.length)
+    const messageStart = currentText.substring(0, startPos)
+    const messageEnd = currentText.substring(endPos, currentText.length)
 
-      const updatedMsg = `${messageStart}${variable}${messageEnd}`
+    const updatedMsg = `${messageStart}${variable}${messageEnd}`
 
-      setPrimaryMsg(updatedMsg)
+    setSecondaryMsg(updatedMsg)
 
-      setTimeout(() => {
-        const newSelectionStart = startPos + variable.length
-        const newSelectionEnd = startPos + variable.length
-        textarea!.selectionStart = newSelectionStart
-        textarea!.selectionEnd = newSelectionEnd
-        textarea!.focus()
-      }, 0)
-    } else if (lastfocussedId === 'alternateMsg' && textareaSecondary) {
-      const startPos = textareaSecondary!.selectionStart
-      const endPos = textareaSecondary!.selectionEnd
-      const currentText = textareaSecondary!.value
-
-      const messageStart = currentText.substring(0, startPos)
-      const messageEnd = currentText.substring(endPos, currentText.length)
-
-      const updatedMsg = `${messageStart}${variable}${messageEnd}`
-
-      setSecondaryMsg(updatedMsg)
-
-      setTimeout(() => {
-        const newSelectionStart = startPos + variable.length
-        const newSelectionEnd = startPos + variable.length
-        textareaSecondary!.selectionStart = newSelectionStart
-        textareaSecondary!.selectionEnd = newSelectionEnd
-        textareaSecondary!.focus()
-      }, 0)
-    }
+    setTimeout(() => {
+      const newSelectionStart = startPos + variable.length
+      const newSelectionEnd = startPos + variable.length
+      textareaSecondary!.selectionStart = newSelectionStart
+      textareaSecondary!.selectionEnd = newSelectionEnd
+      textareaSecondary!.focus()
+    }, 0)
   }
 
   // useStates
@@ -186,6 +186,26 @@ export const CustomiseInputBoxesModal = ({
               )}
             </div>
             <div className='mt-5'>
+              <div className='d-flex justify-content-between my-5'>
+                <button
+                  className='variable-buttons'
+                  onClick={() => appendVariableToSecondaryMsg(' %%first_name%% ')}
+                >
+                  {formatMessage({id: 'First name'})}
+                </button>
+                <button
+                  className='variable-buttons'
+                  onClick={() => appendVariableToSecondaryMsg(' %%last_name%% ')}
+                >
+                  {formatMessage({id: 'Last name'})}
+                </button>
+                <button
+                  className='variable-buttons'
+                  onClick={() => appendVariableToSecondaryMsg(' %%country%% ')}
+                >
+                  {formatMessage({id: 'Country'})}
+                </button>
+              </div>
               <label htmlFor='uploadLink' className='form-label'>
                 {formatMessage({id: 'Alternative Message'})}
               </label>
