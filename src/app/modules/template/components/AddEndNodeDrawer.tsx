@@ -202,18 +202,10 @@ const AddEndNodeDrawer = ({
                       <div
                         className='new-option-padding-two p-4 my-2'
                         key={option?.workflowActionId}
-                        // onClick={() => handleOptionClick(option?.workflowActionId)}
-                        // onMouseEnter={() => setIsHovered(option?.workflowActionId)}
-                        // onMouseLeave={() => setIsHovered('')}
                       >
                         <div className='option-action mb-0 d-flex align-items-center'>
                           <img
-                            src={
-                              // isHovered === option?.workflowActionId
-                              //   ? option.imageOnHover
-                              //   :
-                              option.imageOnSteps
-                            }
+                            src={option.imageOnSteps}
                             width='16px'
                             height='16px'
                             alt='action-icon'
