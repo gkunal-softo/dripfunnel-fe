@@ -15,6 +15,7 @@ const AddEndNodeDrawer = ({
   workflowStepId,
   createWorkflowSteps,
   dropdownOptionsList,
+  notAllowedActionIds,
 }: {
   isDrawerOpen: boolean
   setIsDrawerOpen: (value: boolean) => void
@@ -23,6 +24,7 @@ const AddEndNodeDrawer = ({
   workflowStepId: number | null
   createWorkflowSteps: (a: number, b: number | null, c: string, d: boolean | null) => void
   dropdownOptionsList: workflowAction[]
+  notAllowedActionIds: string[]
 }) => {
   const {formatMessage} = useIntl()
   const handleOptionClick = (actionId: string) => {
@@ -33,6 +35,11 @@ const AddEndNodeDrawer = ({
   const [isHovered, setIsHovered] = useState('')
   const ref = React.useRef<HTMLDivElement>(null)
   const tooltipRef = React.useRef<HTMLDivElement>(null)
+
+  const newOptionsDataArray = dropdownOptionsList.map((item) => ({
+    ...item,
+    isDisable: notAllowedActionIds?.includes(item.workflowActionId),
+  }))
   return (
     <>
       <div ref={ref}>
@@ -76,8 +83,55 @@ const AddEndNodeDrawer = ({
             </div>
           </Offcanvas.Header>
           <Offcanvas.Body className='text-center p-2 pb-6'>
-            {dropdownOptionsList?.map((option: workflowAction) =>
-              option.type === 'CONDITION' ? null : (
+            {newOptionsDataArray?.map((option: workflowAction) =>
+              option.type === 'CONDITION' ? null : option.isDisable ? (
+                <>
+                  <div className='d-flex justify-content-center align-items-center'>
+                    <div className='new-option-padding-two p-4 my-2' key={option?.workflowActionId}>
+                      <div className='option-action mb-0 d-flex align-items-center'>
+                        <img
+                          src={option.imageOnSteps}
+                          width='16px'
+                          height='16px'
+                          alt='action-icon'
+                          className='me-3'
+                        />
+
+                        {option.name}
+                        <div ref={tooltipRef} className='new-tooltip'>
+                          <OverlayTrigger
+                            placement='bottom'
+                            overlay={
+                              <Tooltip id='tooltip'>
+                                <p>
+                                  {option.description
+                                    ? option.description
+                                    : formatMessage({
+                                        id: 'The profile will be viewed every 72 hours',
+                                      })}
+                                </p>
+                              </Tooltip>
+                            }
+                            container={tooltipRef.current}
+                          >
+                            <img
+                              src={
+                                isHovered === option?.workflowActionId
+                                  ? toAbsoluteUrl('/media/icons/duotune/general/tooltipOrange.svg')
+                                  : toAbsoluteUrl('/media/icons/duotune/general/tooltipWhite.svg')
+                              }
+                              alt='Tooltip'
+                              className='text-secondary ms-1'
+                              width='18px'
+                              height='18px'
+                            />
+                          </OverlayTrigger>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              ) : (
                 <div className='d-flex justify-content-center align-items-center'>
                   <div
                     className='new-option-padding p-4 my-2'
@@ -140,62 +194,116 @@ const AddEndNodeDrawer = ({
               </div>
             </div>
 
-            {dropdownOptionsList?.map((option: workflowAction) =>
+            {newOptionsDataArray?.map((option: workflowAction) =>
               option.type === 'CONDITION' ? (
-                <div className='d-flex justify-content-center align-items-center'>
-                  <div
-                    className='new-option-padding p-4 my-2'
-                    key={option?.workflowActionId}
-                    onClick={() => handleOptionClick(option?.workflowActionId)}
-                    onMouseEnter={() => setIsHovered(option?.workflowActionId)}
-                    onMouseLeave={() => setIsHovered('')}
-                  >
-                    <div className='option-action mb-0 d-flex align-items-center'>
-                      <img
-                        src={
-                          isHovered === option?.workflowActionId
-                            ? option.imageOnHover
-                            : option.imageOnSteps
-                        }
-                        width='16px'
-                        height='16px'
-                        alt='action-icon'
-                        className='me-3'
-                      />
-
-                      {option.name}
-                      <div ref={tooltipRef} className='new-tooltip'>
-                        <OverlayTrigger
-                          placement='bottom'
-                          overlay={
-                            <Tooltip id='tooltip'>
-                              <p>
-                                {option.description
-                                  ? option.description
-                                  : formatMessage({
-                                      id: 'The profile will be viewed every 72 hours',
-                                    })}
-                              </p>
-                            </Tooltip>
-                          }
-                          container={tooltipRef.current}
-                        >
+                option.isDisable ? (
+                  <>
+                    <div className='d-flex justify-content-center align-items-center'>
+                      <div
+                        className='new-option-padding-two p-4 my-2'
+                        key={option?.workflowActionId}
+                      >
+                        <div className='option-action mb-0 d-flex align-items-center'>
                           <img
-                            src={
-                              isHovered === option?.workflowActionId
-                                ? toAbsoluteUrl('/media/icons/duotune/general/tooltipOrange.svg')
-                                : toAbsoluteUrl('/media/icons/duotune/general/tooltipWhite.svg')
-                            }
-                            alt='Tooltip'
-                            className='text-secondary ms-1'
-                            width='18px'
-                            height='18px'
+                            src={option.imageOnSteps}
+                            width='16px'
+                            height='16px'
+                            alt='action-icon'
+                            className='me-3'
                           />
-                        </OverlayTrigger>
+
+                          {option.name}
+                          <div ref={tooltipRef} className='new-tooltip'>
+                            <OverlayTrigger
+                              placement='bottom'
+                              overlay={
+                                <Tooltip id='tooltip'>
+                                  <p>
+                                    {option.description
+                                      ? option.description
+                                      : formatMessage({
+                                          id: 'The profile will be viewed every 72 hours',
+                                        })}
+                                  </p>
+                                </Tooltip>
+                              }
+                              container={tooltipRef.current}
+                            >
+                              <img
+                                src={
+                                  isHovered === option?.workflowActionId
+                                    ? toAbsoluteUrl(
+                                        '/media/icons/duotune/general/tooltipOrange.svg'
+                                      )
+                                    : toAbsoluteUrl('/media/icons/duotune/general/tooltipWhite.svg')
+                                }
+                                alt='Tooltip'
+                                className='text-secondary ms-1'
+                                width='18px'
+                                height='18px'
+                              />
+                            </OverlayTrigger>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className='d-flex justify-content-center align-items-center'>
+                    <div
+                      className='new-option-padding p-4 my-2'
+                      key={option?.workflowActionId}
+                      onClick={() => handleOptionClick(option?.workflowActionId)}
+                      onMouseEnter={() => setIsHovered(option?.workflowActionId)}
+                      onMouseLeave={() => setIsHovered('')}
+                    >
+                      <div className='option-action mb-0 d-flex align-items-center'>
+                        <img
+                          src={
+                            isHovered === option?.workflowActionId
+                              ? option.imageOnHover
+                              : option.imageOnSteps
+                          }
+                          width='16px'
+                          height='16px'
+                          alt='action-icon'
+                          className='me-3'
+                        />
+
+                        {option.name}
+                        <div ref={tooltipRef} className='new-tooltip'>
+                          <OverlayTrigger
+                            placement='bottom'
+                            overlay={
+                              <Tooltip id='tooltip'>
+                                <p>
+                                  {option.description
+                                    ? option.description
+                                    : formatMessage({
+                                        id: 'The profile will be viewed every 72 hours',
+                                      })}
+                                </p>
+                              </Tooltip>
+                            }
+                            container={tooltipRef.current}
+                          >
+                            <img
+                              src={
+                                isHovered === option?.workflowActionId
+                                  ? toAbsoluteUrl('/media/icons/duotune/general/tooltipOrange.svg')
+                                  : toAbsoluteUrl('/media/icons/duotune/general/tooltipWhite.svg')
+                              }
+                              alt='Tooltip'
+                              className='text-secondary ms-1'
+                              width='18px'
+                              height='18px'
+                            />
+                          </OverlayTrigger>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                )
               ) : null
             )}
           </Offcanvas.Body>
