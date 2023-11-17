@@ -311,7 +311,7 @@ export const CampaignListTableBody = ({
               </div>
             </div>
           </td>
-          <td className='pt-md-13 pe-8'>
+          <td className='pt-md-13 pe-8 cursor-pointer'>
             <OutsideClickHandler onOutsideClick={() => setIsOpenCampaignOptions(false)}>
               <div
                 className=''
