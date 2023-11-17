@@ -45,7 +45,6 @@ export const BillingModal = ({
   const [cycleUpgradRun, setCycleUpgradRun] = useState<boolean>(false)
   const [isUpgraded, setIsUpgraded] = useState<boolean>(false)
   const [isNotAllowedDownGraded, setIsNotAllowedDowngraded] = useState<boolean>(false)
-  const [proRatedData, setProRatedData] = useState<any>()
   const [currentPriceId, setCurrentPriceId] = useState<string>('')
 
   const {
@@ -66,6 +65,8 @@ export const BillingModal = ({
     setShowBillingSummary,
     active,
     setActive,
+    proRatedData,
+    setProRatedData,
   } = useAuth()
 
   const previousSelectedRef = useRef(selected)
@@ -246,24 +247,24 @@ export const BillingModal = ({
     if (planUpgradRun && cycleUpgradRun) {
       if (isUpgradedPlan && isUpgradedCycle) {
         setIsUpgraded(true)
-        proRatedPrice(priceId)
+        proRatedPrice(priceId, billingData?.currency)
       }
     } else {
       if (planUpgradRun || cycleUpgradRun) {
         if (isUpgradedPlan || isUpgradedCycle) {
           setIsUpgraded(true)
-          proRatedPrice(priceId)
+          proRatedPrice(priceId, billingData?.currency)
         }
       }
     }
   }
 
-  async function proRatedPrice(priceId: string) {
+  async function proRatedPrice(priceId: string, currencyId: string) {
     setLoading(true)
     try {
       const {
         data: {data, success, errors},
-      } = await proceedToProRated(priceId)
+      } = await proceedToProRated(priceId, currencyId === 'inr' ? 'IN' : 'US')
       if (success) {
         setProRatedData(data)
       } else {

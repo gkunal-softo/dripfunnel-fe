@@ -93,7 +93,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     }
   }
 
-  const proceedToCardPayment = async (selected: string, priceId: string) => {
+  const proceedToCardPayment = async (selected: string, priceId: string, currencyId: string) => {
     setLoading(true)
     try {
       const {
@@ -347,7 +347,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
               disabled={cardDigits ? false : !isCardAddressFilled || !isCardFilled}
               onClick={() => {
                 if (cardDigits && billingData?.status === Status.ACTIVE) {
-                  proceedToCardPayment(selected, priceId)
+                  proceedToCardPayment(selected, priceId, billingData?.currency)
                 } else if (cardDigits && billingData?.status === Status.CANCELED) {
                   proceedToCardRePayment(selected, priceId, billingData?.currency)
                 } else {
