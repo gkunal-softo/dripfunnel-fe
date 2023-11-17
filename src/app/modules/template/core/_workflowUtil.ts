@@ -2,7 +2,6 @@ import {particularActionFlow, workflowActionFlowType} from './models/_workflowAc
 import {singleWorkflow, workflowSteps} from './models/_treeStructure'
 
 function findParentStepId(data: singleWorkflow, targetStepId: number | null) {
-  //   const parent_action_list = new Set()
   const parent_action_list: any[] = []
   function findStepRecursive(
     currentStep: workflowSteps | null,
@@ -41,13 +40,8 @@ function findParentStepId(data: singleWorkflow, targetStepId: number | null) {
           parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId)
         }
       }
-      // else{
-      //   parent_action_list.add("HH")
-      // }
       findStepRecursive(data?.workflowSteps, parentFoundStep?.workflowStepId, null)
     }
-
-    // return positiveResult || negativeResult;
     return parentFoundStep
   }
   findStepRecursive(data?.workflowSteps, targetStepId, null)
