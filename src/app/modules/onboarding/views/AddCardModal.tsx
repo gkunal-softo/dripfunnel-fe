@@ -148,7 +148,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
   const handleUpdate = async (
     updateType: string,
     cardToken?: string,
-    fullname?: string,
+    name?: string,
     address?: {
       line1: string
       line2?: string
@@ -165,7 +165,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
           : [
               updateType,
               undefined,
-              // fullname,
+              name,
               address?.line1,
               address?.line2,
               address?.city,

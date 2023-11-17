@@ -42,7 +42,7 @@ export const LeadList = ({
           <div className='d-flex flex-row justify-content-between m-8'>
             <div className='d-flex flex-row'>
               <img
-                src={toAbsoluteUrl('/media/icons/duotune/general/user1.svg')}
+                src={toAbsoluteUrl('/media/icons/duotune/general/Leads.svg')}
                 alt='No Image'
                 height='55px'
                 width='55px'

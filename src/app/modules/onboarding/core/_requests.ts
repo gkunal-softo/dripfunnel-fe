@@ -150,7 +150,7 @@ export const proceedToProRated = (priceId: string) => {
 export const updateCard = (
   updateType: string,
   cardToken?: string | undefined,
-  // fullname?: string | undefined,
+  name?: string | undefined,
   line1?: string | undefined,
   line2?: string | undefined,
   city?: string | undefined,
@@ -162,7 +162,7 @@ export const updateCard = (
     updateType === 'address'
       ? {
           updateType,
-          // fullname,
+          name,
           line1,
           line2,
           city,
