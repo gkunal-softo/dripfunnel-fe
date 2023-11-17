@@ -362,7 +362,7 @@ const ToolbarWrapper = () => {
                 }
               }}
             >
-              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
+              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2 fw-bolder text-black'>
                 <div className='mt-4'>
                   <User
                     key={key}
@@ -383,7 +383,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Billing'})}
-                className={`mr-3 mt-2 ${
+                className={`mr-3 mt-2  fw-bolder text-black ${
                   currentUser?.role === 'owner' || currentUser?.role === 'admin'
                     ? 'd-block'
                     : 'd-none'
@@ -403,7 +403,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Transactions'})}
-                className={`mr-3 mt-2 ${
+                className={`mr-3 mt-2 fw-bolder text-black ${
                   currentUser?.role === 'owner' || currentUser?.role === 'admin'
                     ? 'd-block'
                     : 'd-none'
@@ -423,7 +423,7 @@ const ToolbarWrapper = () => {
                           src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
                           alt='lock icon'
                           width={15}
-                          className={`me-2 ${
+                          className={`me-2  ${
                             billingData?.productName === 'Starter' ? 'd-block' : 'd-none'
                           }`}
                           height={15}
@@ -433,7 +433,9 @@ const ToolbarWrapper = () => {
                     </div>
                   ) as any
                 }
-                className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
+                className={`mr-3 mt-2 fw-bolder text-black ${
+                  currentUser?.role === 'member' ? 'd-none' : 'd-block'
+                }`}
               >
                 {billingData?.productName !== 'Starter' && (
                   <div className='mt-4'>
@@ -448,7 +450,7 @@ const ToolbarWrapper = () => {
                 )}
               </Tab>
 
-              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
+              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2 fw-bolder text-black'>
                 <div className='mt-4'>
                   <Locale
                     key={key}
@@ -459,7 +461,10 @@ const ToolbarWrapper = () => {
                 </div>
               </Tab>
 
-              <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
+              <Tab
+                title={formatMessage({id: 'Referral'})}
+                className='mr-3 mt-2 fw-bolder text-black'
+              >
                 <div className='mt-4'>
                   <div className='card py-4'>
                     <NoDataPage noDataText={formatMessage({id: 'Coming Soon'})} />

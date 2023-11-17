@@ -21,6 +21,13 @@ const Navbar = () => {
       </div>
 
       <div className={clsx('app-navbar-item', itemClass)}>
+        <p className='m-1 fw-bold'>
+          <span className='font-size-14'>Hi, </span>
+
+          <span className='font-size-14'>{currentUser?.firstName}</span>
+        </p>
+      </div>
+      <div className={clsx('app-navbar-item', itemClass)}>
         <div
           className={clsx('navbar-image cursor-pointer', userAvatarClass)}
           data-kt-menu-trigger="{default: 'click'}"
@@ -49,14 +56,6 @@ const Navbar = () => {
           </div>
         </div>
         <HeaderUserMenu />
-      </div>
-
-      <div className={clsx('app-navbar-item', itemClass)}>
-        <p className='m-1 fw-bold'>
-          <span className='font-size-14'>Hi, </span>
-
-          <span className='font-size-14'>{currentUser?.firstName}</span>
-        </p>
       </div>
       {config.app?.header?.default?.menu?.display && (
         <div className='app-navbar-item d-none ms-2 me-n3' title='Show header menu'>
