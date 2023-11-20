@@ -146,7 +146,9 @@ export const AddLeadsPage = ({
                   <div className='add-leads-container ms-15'>
                     <img src={addImg} height='280px' width='290px' />
                     <p className='fw-bold mt-11 font-weight-600 font-size-14'>
-                      {formatMessage({id: 'Add new campaign'})}
+                      {formatMessage({
+                        id: 'Looks like there are no leads added yet, start adding leads from LinkedIn.',
+                      })}
                     </p>
                   </div>
                 )}

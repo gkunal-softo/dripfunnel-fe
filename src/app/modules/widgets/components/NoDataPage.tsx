@@ -19,7 +19,7 @@ const NoDataPage = ({
         mainfileActivity ? '' : 'no-data-page-share-drawer'
       } w-100 bg-white d-flex align-items-center justify-content-center h-100`}
     >
-      <div className={`d-flex flex-column gap-15 align-items-center ${width ? width : 'width'}`}>
+      <div className={`d-flex flex-column gap-5 align-items-center ${width ? width : 'width'}`}>
         <div>
           <img
             src={toAbsoluteUrl('/media/icons/investor-updates/NoDataNewImg.svg')}
