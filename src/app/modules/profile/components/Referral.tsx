@@ -80,7 +80,7 @@ export function Referral({
                   <input
                     type='text'
                     className='form-control '
-                    value={`${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`}
+                    value={`${window.location.protocol}//${window.location.hostname}/registration?r=${referral}`}
                     placeholder='Some path'
                     readOnly
                   />
@@ -89,7 +89,7 @@ export function Referral({
                     style={{borderColor: '#e4e6ef !important'}}
                     onClick={() => {
                       navigator.clipboard.writeText(
-                        `${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`
+                        `${window.location.protocol}//${window.location.hostname}/registration?r=${referral}`
                       )
                       toast.success(formatMessage({id: 'Copied Successfully'}))
                     }}
@@ -141,7 +141,7 @@ export function Referral({
                     className={`svg-icon svg-icon-1 cursor-pointer`}
                     onClick={() =>
                       window.open(
-                        `https://wa.me/?text=You are invited to join DripFunnel. Please follow my referral link to signup: ${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`,
+                        `https://wa.me/?text=You are invited to join DripFunnel. Please follow my referral link to signup: ${window.location.protocol}//${window.location.hostname}/registration?r=${referral}`,
                         '_blank',
                         'noreferrer'
                       )
@@ -158,7 +158,7 @@ export function Referral({
                     className={`svg-icon svg-icon-1 social-media-icon cursor-pointer`}
                     onClick={() =>
                       window.open(
-                        `https://telegram.me/share/url?url=${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`,
+                        `https://telegram.me/share/url?url=${window.location.protocol}//${window.location.hostname}/registration?r=${referral}`,
                         '_blank',
                         'noreferrer'
                       )
@@ -175,7 +175,7 @@ export function Referral({
                     className={`svg-icon svg-icon-1 social-media-icon cursor-pointer`}
                     onClick={() =>
                       window.open(
-                        `https://www.facebook.com/sharer/sharer.php?u=${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`,
+                        `https://www.facebook.com/sharer/sharer.php?u=${window.location.protocol}//${window.location.hostname}/registration?r=${referral}`,
                         '_blank',
                         'noreferrer'
                       )
@@ -192,7 +192,7 @@ export function Referral({
                     className={`svg-icon svg-icon-1 social-media-icon cursor-pointer`}
                     onClick={() =>
                       window.open(
-                        `https://twitter.com/intent/tweet?url=${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`,
+                        `https://twitter.com/intent/tweet?url=${window.location.protocol}//${window.location.hostname}/registration?r=${referral}`,
                         '_blank',
                         'noreferrer'
                       )
@@ -209,7 +209,7 @@ export function Referral({
                     className={`svg-icon svg-icon-1 social-media-icon cursor-pointer`}
                     onClick={() =>
                       window.open(
-                        `https://www.linkedin.com/sharing/share-offsite/?url=${window.location.protocol}//${window.location.hostname}/auth/registration?r=${referral}`,
+                        `https://www.linkedin.com/sharing/share-offsite/?url=${window.location.protocol}//${window.location.hostname}/registration?r=${referral}`,
                         '_blank',
                         'noreferrer'
                       )
