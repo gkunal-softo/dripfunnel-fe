@@ -31,7 +31,10 @@ export const BillingSummaryModal = ({
   const [loading, setLoading] = useState<boolean>(false)
   const [couponloading, setCouponLoading] = useState<boolean>(false)
   const [SubTotal, setSubTotal] = useState<any>()
+  const [tax, setTax] = useState<any>()
   const [couponDiscount, setCouponDiscount] = useState<any>()
+  const [initialSubTotal, setInitialSubTotal] = useState<any>()
+  const [initialTax, setInitialTax] = useState<any>()
   const {
     setPaymentModal,
     setShowBillingSummary,
@@ -99,26 +102,57 @@ export const BillingSummaryModal = ({
   }
 
   useEffect(() => {
-    let coupon_discount
-    let subtotal_after_coupon_discount
+    let coupon_discount = 0
+    let subtotal_after_coupon_discount = 0
+    let tax_discount: number = 0
+    let tax_after_coupen_discount = 0
+
     if (percentoff) {
-      coupon_discount = parseFloat(((percentoff / 100) * SubTotal).toFixed(2)).toString()
+      coupon_discount = parseFloat(((percentoff / 100) * initialSubTotal).toFixed(2))
+
       subtotal_after_coupon_discount = parseFloat(
-        (((100 - percentoff) / 100) * SubTotal).toFixed(2)
-      ).toString()
+        (((100 - percentoff) / 100) * initialSubTotal).toFixed(2)
+      )
+
+      tax_discount = parseFloat(((percentoff / 100) * initialTax).toFixed(2))
+
+      tax_after_coupen_discount = parseFloat((((100 - percentoff) / 100) * initialTax).toFixed(2))
+
+      setTax(tax_after_coupen_discount)
+      setCouponDiscount(coupon_discount + tax_discount)
+      setSubTotal(subtotal_after_coupon_discount)
     }
-    setCouponDiscount(coupon_discount)
-    setSubTotal(subtotal_after_coupon_discount)
-    console.log(percentoff, subtotal_after_coupon_discount)
-  }, [percentoff])
+    setPercentOff(null)
+  }, [percentoff, tax])
 
   useEffect(() => {
     if (proRatedData && isPlanUpgraded) {
       setSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
+      setTax(taxRate / 100)
+      setInitialSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
+      setInitialTax(taxRate / 100)
     } else {
       setSubTotal(amount / 100)
+      setTax(parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2)))
+      setInitialSubTotal(amount / 100)
+      setInitialTax(parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2)))
     }
   }, [proRatedData, amount])
+
+  useEffect(() => {
+    setPercentOff(null)
+    setCouponDiscount(null)
+    setInvalidCoupon('')
+    if (showBillingSummary) {
+      if (proRatedData && isPlanUpgraded) {
+        setSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
+        setTax(taxRate / 100)
+      } else {
+        setSubTotal(amount / 100)
+        setTax(parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2)))
+      }
+    }
+  }, [showBillingSummary])
 
   return (
     <>
@@ -208,39 +242,44 @@ export const BillingSummaryModal = ({
               <span className=' font-size-16 '> {formatMessage({id: 'Tax'})}</span>{' '}
               <span className='font-size-16'>
                 {currency === 'inr' ? '₹' : '$'}
-                {isPlanUpgraded
-                  ? taxRate / 100
-                  : parseFloat(((taxRate / 100) * parseFloat(SubTotal)).toFixed(2))}
+                {isPlanUpgraded ? taxRate / 100 : tax}
               </span>
             </div>
+            {couponDiscount && (
+              <div className='d-flex justify-content-between mb-5'>
+                <span className='font-size-16 '> {formatMessage({id: 'Discount'})}</span>{' '}
+                <span className='font-size-16'>
+                  {' '}
+                  {currency === 'inr' ? '₹' : '$'}
+                  {couponDiscount.toFixed(2)}
+                </span>
+              </div>
+            )}
+
             <div className='d-flex justify-content-between'>
-              <span className='font-size-16'>{formatMessage({id: 'Coupon code'})}</span>
-              <span>
-                {percentoff ? (
-                  <div className='font-size-16 fw-bold'>
-                    {formatMessage({id: 'Hurray!! you saved'})} {currency === 'inr' ? '₹' : '$'}
-                    {couponDiscount}
-                  </div>
-                ) : (
-                  <>
-                    <input value={couponCode} onChange={(e) => setCouponCode(e.target.value)} />
-                    <div className='fw-bold'>{invalidCoupon ? invalidCoupon : ''}</div>
-                    <div className='mt-2 apply-coupon-button'>
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Apply'})}
-                        height='44px'
-                        padding='12px 24px'
-                        btnColor='btn_bg_color'
-                        textColor='white'
-                        minWidth={55}
-                        disabled={!couponCode}
-                        onClick={HandleCouponDiscount}
-                        loading={couponloading}
-                      />
-                    </div>
-                  </>
-                )}
-              </span>
+              <span className='font-size-16'>{formatMessage({id: 'Coupon Code'})}</span>
+              <div>
+                <input
+                  className='form-check-input-coupon'
+                  value={couponCode}
+                  onChange={(e) => setCouponCode(e.target.value)}
+                />
+
+                <div className='fw-bold'>{invalidCoupon ? invalidCoupon : ''}</div>
+              </div>
+            </div>
+            <div className='mt-2 apply-coupon-button d-flex flex-end'>
+              <BasicButton
+                buttonText={formatMessage({id: 'Apply'})}
+                height='44px'
+                padding='12px 24px'
+                btnColor='btn_bg_color'
+                textColor='white'
+                minWidth={55}
+                disabled={!couponCode}
+                onClick={HandleCouponDiscount}
+                loading={couponloading}
+              />
             </div>
             <hr />
             <div className='d-flex justify-content-between'>

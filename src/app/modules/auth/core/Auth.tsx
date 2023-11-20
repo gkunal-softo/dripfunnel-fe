@@ -191,6 +191,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [percentoff, setPercentOff] = useState<number | null>(null)
   const [invalidCoupon, setInvalidCoupon] = useState<string>('')
   const [couponCode, setCouponCode] = useState<string>('')
+
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
