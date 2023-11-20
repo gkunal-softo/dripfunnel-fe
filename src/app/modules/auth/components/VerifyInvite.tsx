@@ -13,7 +13,7 @@ const VerifyInvite = () => {
   const {userToken, logout} = useAuth()
   const {pathname} = useLocation()
   const {formatMessage} = useIntl()
-  const inviteToken = pathname.split('/')[3]
+  const inviteToken = pathname.split('/')[2]
 
   useEffect(() => {
     if (userToken) {
