@@ -52,7 +52,7 @@ export function ResetPassword() {
       if (success) {
         toast.success(formatMessage({id: 'Password changed successfully'}))
         setLoading(false)
-        navigate('/auth/login')
+        navigate('/login')
       } else if (errors) {
         setErrorsArray(errors)
         setLoading(false)

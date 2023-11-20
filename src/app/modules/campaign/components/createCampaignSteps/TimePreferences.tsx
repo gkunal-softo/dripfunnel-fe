@@ -47,7 +47,7 @@ export const TimePreferences = ({
   isCampaignDetails: boolean
   workingHourId?: number | undefined
   prevStep?: () => void
-  submitStep?: () => void | undefined
+  submitStep?: () => void
   setIsApiCalled?: React.Dispatch<React.SetStateAction<boolean>> | undefined
   campaignName?: string | undefined
   getCampaignData?: () => void

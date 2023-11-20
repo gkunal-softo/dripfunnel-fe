@@ -96,7 +96,7 @@ export function Template() {
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Workflow'})}
           ></PageHeading>
-          <div>
+          <div className='workflow-title-mobile'>
             <BasicButton
               buttonText={formatMessage({id: 'Create Workflow'})}
               onClick={() => setOpenCreateWorkflowModal(true)}
@@ -124,7 +124,11 @@ export function Template() {
         }}
       >
         {
-          <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
+          <Tab
+            title={formatMessage({id: 'System Workflows'})}
+            className={`mr-3 fw-bolder`}
+            key={key}
+          >
             <div>
               <div className='gap-3 mt-4'>
                 <div className='row g-5 d-flex align-content-stretch flex-wrap'>
@@ -148,7 +152,7 @@ export function Template() {
             </div>
           </Tab>
         }
-        <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
+        <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
           <div>
             {workflowUserData.length !== 0 ? (
               <>
@@ -176,7 +180,9 @@ export function Template() {
             ) : (
               <div className='py-14 bg-white mt-4 no-data-radius'>
                 <NoDataPage
-                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                  noDataText={formatMessage({
+                    id: 'You havent created any workflow yet, Please go to the workflow menu and create a new workflow.',
+                  })}
                 />
               </div>
             )}

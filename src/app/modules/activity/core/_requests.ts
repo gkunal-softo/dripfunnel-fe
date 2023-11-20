@@ -20,8 +20,11 @@ export const getUserActivityLogs = (page: number, campaignId?: number, userId?: 
   })
 }
 
-export const getUserActivity = () => {
-  return axios.get(`${API_URL}/activity-limit`, {
+export const getUserActivity = (userId?: number) => {
+  const object = {
+    userId,
+  }
+  return axios.get(`${API_URL}/activity-limit?${serialize(object)}`, {
     validateStatus(status) {
       return true
     },

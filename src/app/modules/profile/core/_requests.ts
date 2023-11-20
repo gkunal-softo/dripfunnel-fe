@@ -15,8 +15,8 @@ const TOTAL_REFERRAL_EARNING = `${API_URL}/referral/earnings`
 const SENDER_PROFILE_INFO = `${API_URL}/mailer`
 const PROFILE_COMPLETION = `${API_URL}/profile/status`
 const BCC_TRACKING_DATA = `${API_URL}/bcc`
-const USERS_DATA = `${API_URL}/company`
-const TRANSFER_OWNERSHIP = `${API_URL}/company/users/transfer-ownership`
+const USERS_DATA = `${API_URL}/team`
+const TRANSFER_OWNERSHIP = `${API_URL}/transfer-ownership/users`
 const AUTH_INVITE = `${API_URL}/auth/invite`
 export const BILLING_DATA = `${API_URL}/billing`
 const BILLING_PORTAL = `${API_URL}/billing/access`
@@ -211,15 +211,11 @@ export const getUserList = () => {
 }
 
 export const updateTransferOwnership = (userId: number | undefined) => {
-  return axios.post(
-    TRANSFER_OWNERSHIP,
-    {userId},
-    {
-      validateStatus() {
-        return true
-      },
-    }
-  )
+  return axios.post(`${TRANSFER_OWNERSHIP}/${userId}`, {
+    validateStatus() {
+      return true
+    },
+  })
 }
 
 export const addUser = (data: any) => {

@@ -31,6 +31,7 @@ const UserModal = ({
   getUserList,
   getPendingUsers,
   getUserApiSpinner,
+  billingData,
 }: {
   title: string
   buttonText: string
@@ -41,10 +42,10 @@ const UserModal = ({
   getUserList: any
   getPendingUsers?: any
   getUserApiSpinner?: boolean
+  billingData: any
 }) => {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
-
   const userSchema = Yup.object().shape({
     firstname: Yup.string()
       .min(1, formatMessage({id: 'Minimum 1 character is required'}))
@@ -155,6 +156,7 @@ const UserModal = ({
                           placeholder={formatMessage({id: 'Enter First Name'})}
                           label={formatMessage({id: 'First Name'})}
                           isTooltipNotRequired={true}
+                          isDisabled={flag}
                         />
                       </div>
                       <div className='col-6'>
@@ -165,6 +167,7 @@ const UserModal = ({
                           placeholder={formatMessage({id: 'Enter Last Name'})}
                           label={formatMessage({id: 'Last name'})}
                           isTooltipNotRequired={true}
+                          isDisabled={flag}
                         />
                       </div>
                     </div>
@@ -176,6 +179,7 @@ const UserModal = ({
                       placeholder={formatMessage({id: 'Enter email'})}
                       label={formatMessage({id: 'Email Address'})}
                       isTooltipNotRequired={true}
+                      isDisabled={flag}
                     />
                     <div className='col-12 mb-4'>
                       <label className='ps-0 font-size-13'>
@@ -198,23 +202,6 @@ const UserModal = ({
                           value={Roles.ADMIN}
                         />
                       </div>
-                      <div className='col-6'>
-                        <TextInput
-                          fieldName={'roles'}
-                          formik={formik}
-                          customText={formatMessage({id: 'Super Admin (Owner)'})}
-                          placeholder=''
-                          fieldType={'radio'}
-                          isCheckbox={true}
-                          isWidthNotRequired={false}
-                          margin='0'
-                          isRadio={true}
-                          value={Roles.OWNER}
-                        />
-                      </div>
-                    </div>
-
-                    <div className='row'>
                       <div className='col-6'>
                         <TextInput
                           fieldName={'roles'}

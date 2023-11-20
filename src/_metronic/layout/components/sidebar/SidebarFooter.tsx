@@ -10,7 +10,7 @@ const SidebarFooter = () => {
   const navigate = useNavigate()
 
   const handleLogout = async () => {
-    navigate('/auth/login')
+    navigate('/login')
     logout()
   }
   return (

@@ -72,7 +72,7 @@ export function Login() {
         if (!data.chargebeePlanPresent) {
           setNewTeam(false)
         }
-        navigate('/')
+        navigate('/', {state: {email: values.email}})
       } else {
         if (errors[0].toString() === 'User is not verified yet') {
           setShowModal(true)
@@ -171,7 +171,7 @@ export function Login() {
                 <div className='d-flex align-items-center justify-content-between'>
                   <div className='text-center fw-bold font-size-14 text-black'>
                     {formatMessage({id: "Don't have an account yet?"})}{' '}
-                    <Link to='/auth/registration/' className='link-primary'>
+                    <Link to='/registration/' className='link-primary'>
                       {formatMessage({id: 'Sign Up'})}
                     </Link>
                   </div>

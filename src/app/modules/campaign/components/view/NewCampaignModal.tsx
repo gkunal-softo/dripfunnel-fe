@@ -48,7 +48,9 @@ export const NewCampaignModal = ({
       if (success) {
         setCampaignModalLoader(false)
         setNewCampaign(data)
-        toast.success(formatMessage({id: 'Campaign created successfully'}))
+        toast.success(
+          formatMessage({id: "Campaign created successfully and it's ready to be launched!"})
+        )
         setCampaignName('')
         navigate(`create-flow/${data.campaignId}`)
       } else {
@@ -97,11 +99,12 @@ export const NewCampaignModal = ({
                       label={formatMessage({id: 'Enter name for campaign'})}
                       toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGN.NAME'})}
                       isStarRequired={true}
+                      margin={'mb-0'}
                     />
                   </div>
                 </Modal.Body>
                 <Modal.Footer className='pt-0 border-top-0'>
-                  <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
+                  <div className='w-100 d-flex justify-content-end gap-3'>
                     <BasicButton
                       height='40px'
                       border='1px solid var(--orange-color)'
