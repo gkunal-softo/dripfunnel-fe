@@ -31,14 +31,14 @@ const VerifyInvite = () => {
 
         if (success) {
           if (data.userExists) {
-            navigate('/auth/login', {state: data})
+            navigate('/login', {state: data})
             setTimeout(() => {
               toast.success(
                 formatMessage({id: 'Invite accepted. Please log into the correct account.'})
               )
             }, 500)
           } else {
-            navigate('/auth/registration', {state: {...data, inviteToken}})
+            navigate('/registration', {state: {...data, inviteToken}})
             setTimeout(() => {
               toast.success(formatMessage({id: 'Please sign up below to accept the invite.'}))
             }, 500)

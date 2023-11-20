@@ -55,6 +55,8 @@ export function Billing({
     setCardBrand,
     updateCardDetails,
     setUpdateCardDetails,
+    percentoff,
+    setPercentOff,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
@@ -274,6 +276,9 @@ export function Billing({
                 padding='12px 24px'
                 onClick={() => {
                   setShowBillingModal(true)
+                  if (percentoff) {
+                    setPercentOff(null)
+                  }
                 }}
                 btnColor='btn_bg_color'
               />

@@ -114,21 +114,23 @@ export const SelectWorkflowPage = ({
   return (
     <>
       <div className='gap-2 w-100 p-8'>
-        <PageHeading
-          title={formatMessage({id: 'Select a Workflow'})}
-          description={formatMessage({
-            id: 'Please choose the workflow to define the sequence of actions during the campaign execution',
-          })}
-          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
-          breadcrumbs={profileBreadCrumbs}
-          breadcrumbTitle={
-            formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a workflow`
-          }
-        ></PageHeading>
-        <div className='row g-6 g-xl-9'>
+        <div className='mb-4'>
+          <PageHeading
+            title={formatMessage({id: 'Select a Workflow'})}
+            description={formatMessage({
+              id: 'Please choose the workflow to define the sequence of actions during the campaign execution',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={
+              formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a workflow`
+            }
+          ></PageHeading>
+        </div>
+        <div className=''>
           <Tabs
             activeTab={1}
-            className='font-size-14 mt-7 px-2'
+            className='font-size-14'
             ulClassName='text-black dark-border setting-tabs'
             activityClassName='active-primary initial-width'
             onClick={(event, tab) => {
@@ -141,14 +143,10 @@ export const SelectWorkflowPage = ({
             }}
           >
             {
-              <Tab
-                title={formatMessage({id: 'System Workflows'})}
-                className={`mr-3 mt-2`}
-                key={key}
-              >
+              <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
                 <div>
-                  <div className='gap-3'>
-                    <div className='row g-6 g-xl-9 p-5'>
+                  <div className='gap-3 mt-4'>
+                    <div className='row g-5 d-flex align-content-stretch flex-wrap'>
                       {!loader ? (
                         !systemTemplates.length ? (
                           <NoDataPage
@@ -158,7 +156,7 @@ export const SelectWorkflowPage = ({
                           />
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
-                            <div className='col-md-5 col-xl-3' key={item.workflowId}>
+                            <div className='col px-3 template-col' key={item.workflowId}>
                               <button
                                 className='btn p-0 m-0 w-100'
                                 onClick={() => selectWorkFlow(item.workflowId)}
@@ -187,10 +185,10 @@ export const SelectWorkflowPage = ({
                 </div>
               </Tab>
             }
-            <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 mt-2`}>
+            <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
               <div>
-                <div className='gap-3'>
-                  <div className='row g-6 g-xl-9 p-5'>
+                <div className='gap-3 mt-4'>
+                  <div className='row g-5 d-flex align-content-stretch flex-wrap'>
                     {loader ? (
                       <div className='spinner'>
                         <Spinner />
@@ -201,7 +199,7 @@ export const SelectWorkflowPage = ({
                       />
                     ) : (
                       userTemplates?.map((item: workflowAction) => (
-                        <div className='col-md-5 col-xl-3' key={item.workflowId}>
+                        <div className='col px-3 template-col' key={item.workflowId}>
                           <button
                             className='btn p-0 m-0 w-100'
                             onClick={() => selectWorkFlow(item.workflowId)}

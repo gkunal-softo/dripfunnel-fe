@@ -11,6 +11,10 @@ import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {getLocation} from '../../auth/core/_requests'
 import {Link} from 'react-router-dom'
+import logo from '../../../../_metronic/assets/images/svg/drip-funnel.svg'
+import '../styles/onboarding.scss'
+import {AiOutlineInfoCircle} from 'react-icons/ai'
+import {OverlayTrigger, Tooltip} from 'react-bootstrap'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
@@ -80,9 +84,9 @@ export const OnboardingPage = () => {
         setApiLoading(false)
         const defaultPlan = data.filter((plan: any) => {
           if (currencyCode === 'INR') {
-            return plan?.price_id === process.env.REACT_APP_DEFAULT_PLAN_INR
+            return plan?.default === 'true'
           } else if (currencyCode === 'USD') {
-            return plan?.price_id === process.env.REACT_APP_DEFAULT_PLAN_USD
+            return plan?.default === 'true'
           }
         })
         setSelectedPlan(defaultPlan)
@@ -142,8 +146,11 @@ export const OnboardingPage = () => {
         <Spinner placement={true} />
       ) : (
         <>
+          <div className='text-center my-4'>
+            <img src={logo} alt='logo' width='180' height='50' />
+          </div>
           {windowSize.width > 450 ? (
-            <div className='d-flex justify-content-center align-items-center min-vh-100 text-black'>
+            <div className='d-flex justify-content-center align-items-center  text-black my-5'>
               <div className='company-container container-border d-flex flex-column justify-content-center w-lg-35 px-17'>
                 <div className='font-size-24 text-center'>
                   <span className='fw-bold'>{formatMessage({id: 'Subscription plan'})}</span>
@@ -185,7 +192,45 @@ export const OnboardingPage = () => {
                       <div className='mt-6 pe-8'>
                         {selectedPlan[0]?.features?.map((feature: any, index: number) => (
                           <li className='plan-list' key={index}>
-                            {feature.title}
+                            {feature.title === 'Daily Activity Limit (Full)' ||
+                            feature.title === 'Daily Activity Limit (Limited)' ? (
+                              <OverlayTrigger
+                                placement='top'
+                                overlay={
+                                  <Tooltip id={`tooltip-${index}`} className='primary-tooltip'>
+                                    Daily sending limits:
+                                    <br />
+                                    Connection requests: 75
+                                    <br />
+                                    Connection by emails: 100
+                                    <br />
+                                    Messages: 100 (or 150 for premium users)
+                                    <br />
+                                    InMails: 25
+                                    <br />
+                                    Profile Views: 200 (or 400 for premium users)
+                                    <br />
+                                    Skill endorsements: 50 (or 100 for premium users)
+                                    <br />
+                                    Likes: 50 (or 100 for premium users)
+                                    <br />
+                                    Profile follows: 50 (or 100 for premium users)
+                                  </Tooltip>
+                                }
+                              >
+                                {({ref, ...triggerHandler}) => (
+                                  <span ref={ref} {...triggerHandler}>
+                                    {feature.title}
+                                    <AiOutlineInfoCircle
+                                      className='ms-1'
+                                      style={{fontSize: '24px'}}
+                                    />
+                                  </span>
+                                )}
+                              </OverlayTrigger>
+                            ) : (
+                              feature.title
+                            )}
                           </li>
                         ))}
                       </div>
