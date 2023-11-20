@@ -15,6 +15,7 @@ export type campaignObject = {
   excludeTeamCampaignLead: boolean
   totalLeadsCount?: number
   leadlistCount?: number
+  user?: User
 }
 
 export type newCampaignObject = {
@@ -68,4 +69,11 @@ export type WorkingHourValue = {
 
 export type CampaignFormValue = {
   campaignName: string
+}
+
+export type User = {
+  userId: number
+  firstName: string
+  lastName: string
+  email: string
 }

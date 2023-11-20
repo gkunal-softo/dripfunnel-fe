@@ -14,6 +14,7 @@ import {Toaster} from '../../widgets/components/General/Toaster'
 import {toast} from 'react-toastify'
 import {useUtmValidator} from '../../../hooks/useUtmValidator'
 import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZone'
+import {provisionResources} from '../../onboarding/core/_requests'
 
 export function Registration() {
   const {utmValues, handleUtmEvents} = useUtmValidator()
@@ -119,14 +120,22 @@ export function Registration() {
     setLoading(true)
 
     try {
+      const locationData = await fetchCountryAndTimeZone()
       const {
         data: {data: token, success, errors, data},
-      } = await acceptInvite(state.inviteToken, values.password)
-
+      } = await acceptInvite(
+        state.inviteToken,
+        values.password,
+        'en_US',
+        'MMM DD, YYYY',
+        'hh:mm:ss a',
+        locationData?.timeZone || 5.5,
+        locationData?.countryId! || 103
+      )
       if (success) {
         await saveAuth(token)
         setUserToken(data.token)
-        navigate('/')
+        provisionResources(), navigate('/', {state: {email: values.email}})
       } else {
         setErrorsArray(errors)
         await saveAuth(undefined)
@@ -187,7 +196,6 @@ export function Registration() {
                     formik={formik}
                     placeholder={formatMessage({id: 'Enter first name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.FIRST_NAME'})}
-                    isDisabled={isInvited}
                     isStarRequired={true}
                   />
                 </div>
@@ -199,7 +207,6 @@ export function Registration() {
                     formik={formik}
                     placeholder={formatMessage({id: 'Enter last name'})}
                     toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.REGISTRATION.LAST_NAME'})}
-                    isDisabled={isInvited}
                     isStarRequired={true}
                   />
                 </div>
