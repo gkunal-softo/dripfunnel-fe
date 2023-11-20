@@ -73,6 +73,14 @@ type AuthContextProps = {
   setBillingClick: Dispatch<SetStateAction<string>>
   updateCardDetails: boolean
   setUpdateCardDetails: Dispatch<SetStateAction<boolean>>
+  proRatedData: any
+  setProRatedData: Dispatch<SetStateAction<any>>
+  percentoff: number | null
+  setPercentOff: Dispatch<SetStateAction<any>>
+  invalidCoupon: string
+  setInvalidCoupon: Dispatch<SetStateAction<any>>
+  couponCode: string
+  setCouponCode: Dispatch<SetStateAction<any>>
 }
 
 const initAuthContextPropsState = {
@@ -92,7 +100,7 @@ const initAuthContextPropsState = {
   setShowBillingModal: () => {},
   currentState: 'Monthly',
   setCurrentState: () => {},
-  selected: 'Professional',
+  selected: 'Business',
   setSelected: () => {},
   currencyBill: 'USD',
   setCurrencyBill: () => {},
@@ -134,6 +142,14 @@ const initAuthContextPropsState = {
   setBillingClick: () => {},
   updateCardDetails: false,
   setUpdateCardDetails: () => false,
+  proRatedData: undefined,
+  setProRatedData: () => {},
+  percentoff: null,
+  setPercentOff: () => {},
+  invalidCoupon: '',
+  setInvalidCoupon: () => {},
+  couponCode: '',
+  setCouponCode: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -171,6 +187,10 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [active, setActive] = useState(PlanCycle.MONTHLY)
   const [billingClick, setBillingClick] = useState<string>('')
   const [updateCardDetails, setUpdateCardDetails] = useState<boolean>(false)
+  const [proRatedData, setProRatedData] = useState<any>()
+  const [percentoff, setPercentOff] = useState<number | null>(null)
+  const [invalidCoupon, setInvalidCoupon] = useState<string>('')
+  const [couponCode, setCouponCode] = useState<string>('')
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
@@ -253,6 +273,14 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setBillingClick,
         updateCardDetails,
         setUpdateCardDetails,
+        proRatedData,
+        setProRatedData,
+        percentoff,
+        setPercentOff,
+        invalidCoupon,
+        setInvalidCoupon,
+        couponCode,
+        setCouponCode,
       }}
     >
       {children}

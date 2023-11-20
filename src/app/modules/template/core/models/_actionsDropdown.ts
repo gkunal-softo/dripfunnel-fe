@@ -7,4 +7,5 @@ export interface workflowAction {
   imageOnHover: string
   imageOnSteps: string
   description: string
+  isDisable: boolean
 }

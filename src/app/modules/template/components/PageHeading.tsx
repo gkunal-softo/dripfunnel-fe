@@ -43,7 +43,7 @@ const PageHeading = ({
           )}
           {workflowName ? (
             <>
-              {formatMessage({id: ':'})}&nbsp;<span className='blue-color'>{workflowName}</span>
+              :&nbsp;<span className='blue-color'>{workflowName}</span>
             </>
           ) : (
             ''
