@@ -91,10 +91,6 @@ export const CampaignAnalyticsSection = () => {
     }
   }
 
-  // useEffect(() => {
-  //   getCampaignData()
-  // }, [])
-
   return (
     <>
       {loader ? (
