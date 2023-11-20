@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {ChangeEvent, useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
@@ -9,14 +9,26 @@ import {DateTime} from 'luxon'
 import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../../hooks/useTimeZone'
 import {userType} from '../../core/models/_userListType'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {useParams} from 'react-router-dom'
+import {updateCampaignDetail, updateCampaignDetails} from '../../core/_requests'
+import {useAuth} from '../../../auth'
+import {values} from 'lodash'
 
-export const AddAccountsPage = () => {
+export const AddAccountsPage = ({
+  submitStep,
+  memberId,
+  setMemberId,
+}: {
+  submitStep: () => void
+  memberId: number | undefined
+  setMemberId: React.Dispatch<React.SetStateAction<number | undefined>>
+}) => {
   const {formatMessage} = useIntl()
-  const {getDateValue} = useDateFormat()
-  const {getTimeZoneValue} = useTimeZone()
+
   // useStates
   const [userList, setUserList] = useState<userType[]>([])
-
+  const {campaignId} = useParams()
   const getUsersList = async () => {
     try {
       const {
@@ -37,9 +49,35 @@ export const AddAccountsPage = () => {
     getUsersList()
   }, [])
 
+  const updateCampaignData = async () => {
+    try {
+      if (campaignId) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await updateCampaignDetail(campaignValue, +memberId!)
+        if (success) {
+          submitStep()
+          toast.success(formatMessage({id: 'Account selected successfully'}))
+        } else {
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } else {
+        toast.error(formatMessage({id: 'Campaign id not found'}))
+      }
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+
+  const handleSelectChangeMemberId = (value: any) => {
+    setMemberId(value.toString())
+  }
   return (
     <>
-      <div className='card row'>
+      <div className='card row w-100'>
         <div className='card-body'>
           <div className='row d-flex'>
             <div className='col-md-6 col-12'>
@@ -54,24 +92,9 @@ export const AddAccountsPage = () => {
                 <table className='w-100'>
                   <thead>
                     <tr className='custom-thead font-size-12 font-weight-400'>
-                      <td></td>
                       <td className='pb-4'>{formatMessage({id: 'Name'})}</td>
                       <td className='pb-4'>{formatMessage({id: 'Role'})}</td>
                       <td className='pb-4'>{formatMessage({id: 'Email Address'})}</td>
-                      <td className='pb-4'>{formatMessage({id: 'Account'})}</td>
-                      <td className='pb-4'>
-                        <div className='d-flex gap-2'>
-                          <p>{formatMessage({id: 'Last Modification Date'})}</p>
-                          <img
-                            src={toAbsoluteUrl('/media/icons/profile/down_arrow.svg')}
-                            alt=''
-                            width={10}
-                            className='mt-2'
-                            height={7}
-                          />
-                        </div>
-                      </td>
-                      <td className='text-center pb-4'>{formatMessage({id: 'Action'})}</td>
                     </tr>
                   </thead>
 
@@ -82,42 +105,24 @@ export const AddAccountsPage = () => {
                           user.role === Roles.OWNER && (
                             <>
                               <tr key={user?.id}>
-                                <td className='p-0 m-0'>
+                                <td className='pt-5 pb-3 min-w-175px d-flex'>
                                   <div className='form-check form-check-inline pt-4 m-0'>
                                     <input
                                       className='form-check-input radio-button me-3'
                                       type='radio'
                                       name='inlineRadioOptions'
-                                      id='inlineRadio1'
-                                      value='option1'
+                                      id={`inlineRadio_${user?.userId}`}
+                                      value={user.userId}
+                                      onChange={(e) => handleSelectChangeMemberId(e.target.value)}
+                                      defaultChecked={memberId === user?.userId}
                                     />
                                   </div>
+                                  <div className='pt-4'>
+                                    {user?.firstName} {user?.lastName}
+                                  </div>
                                 </td>
-                                <td className='pt-5 pb-3 min-w-175px'>
-                                  {user?.firstName} {user?.lastName}
-                                </td>
-                                <td className=' min-w-175px'> {user?.role}</td>
-                                <td className=' min-w-250px'> {user?.email}</td>
-                                <td className=' min-w-250px'>
-                                  <img
-                                    className='me-3'
-                                    src={toAbsoluteUrl('/media/svg/brand-logos/linkedin-2.svg')}
-                                  />
-                                  {user?.linkedinAccount}
-                                </td>
-                                <td className=' min-w-175px'>
-                                  {user.updatedAt
-                                    ? getDateValue(user.updatedAt?.toString())
-                                      ? getDateValue(user.updatedAt?.toString())
-                                      : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                          DateTime.DATE_MED
-                                        )
-                                    : '-'}{' '}
-                                  {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
-                                </td>
-                                <td className='text-center text-primary cursor-pointer  min-w-175px'>
-                                  {formatMessage({id: 'Transfer Ownership'})}
-                                </td>
+                                <td className='min-w-175px pt-6'> {user?.role}</td>
+                                <td className=' min-w-250px pt-6'> {user?.email}</td>
                               </tr>
                             </>
                           )
@@ -128,42 +133,25 @@ export const AddAccountsPage = () => {
                           user.role !== Roles.OWNER && (
                             <>
                               <tr>
-                                <td className='p-0 m-0'>
+                                <td className='pt-5 pb-3 min-w-175px d-flex'>
                                   <div className='form-check form-check-inline pt-4 m-0'>
                                     <input
                                       className='form-check-input radio-button me-3'
                                       type='radio'
                                       name='inlineRadioOptions'
-                                      id='inlineRadio1'
-                                      value='option1'
+                                      id={`inlineRadio_${user?.userId}`}
+                                      value={user.userId}
+                                      onChange={(e) => handleSelectChangeMemberId(e.target.value)}
+                                      defaultChecked={memberId === user?.userId}
                                     />
                                   </div>
+                                  <div className='pt-4'>
+                                    {user?.firstName} {user?.lastName}
+                                    {}
+                                  </div>
                                 </td>
-                                <td className='pt-5 pb-3 min-w-175px'>
-                                  {user?.firstName} {user?.lastName}
-                                </td>
-                                <td className=' min-w-175px'> {user?.role}</td>
-                                <td className=' min-w-250px'> {user?.email}</td>
-                                <td className=' min-w-250px'>
-                                  <img
-                                    className='me-3'
-                                    src={toAbsoluteUrl('/media/svg/brand-logos/linkedin-2.svg')}
-                                  />
-                                  {user?.linkedinAccount}
-                                </td>
-                                <td className=' min-w-175px'>
-                                  {user.updatedAt
-                                    ? getDateValue(user.updatedAt?.toString())
-                                      ? getDateValue(user.updatedAt?.toString())
-                                      : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                          DateTime.DATE_MED
-                                        )
-                                    : '-'}{' '}
-                                  {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
-                                </td>
-                                <td className='text-center text-primary cursor-pointer  min-w-175px'>
-                                  {formatMessage({id: 'Transfer Ownership'})}
-                                </td>
+                                <td className=' min-w-175px pt-6'> {user?.role}</td>
+                                <td className=' min-w-250px pt-6'> {user?.email}</td>
                               </tr>
                             </>
                           )
@@ -171,6 +159,20 @@ export const AddAccountsPage = () => {
                   </tbody>
                 </table>
               </div>
+            </div>
+          </div>
+          <div className='d-flex flex-stack pt-5'>
+            <div className='d-flex gap-6 justify-content-end w-100'>
+              <BasicButton
+                buttonText={formatMessage({id: 'Next'})}
+                onClick={() => updateCampaignData()}
+                height='40px'
+                border='1px solid var(--orange-color)'
+                color='var(--orange-color)'
+                textColor='white'
+                minWidth={75}
+                hoverColor='var(--orange-hover-color)'
+              />
             </div>
           </div>
         </div>

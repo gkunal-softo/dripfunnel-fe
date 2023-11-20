@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {CampaignListTableBody} from './CampaignListTableBody'
 import '../styles/_campaign.scss'
-import {campaignObject} from '../core/_models'
+import {User, campaignObject} from '../core/_models'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 import {useAuth} from '../../auth'
 import {AddCardModal} from '../../onboarding/views/AddCardModal'
@@ -13,10 +13,12 @@ export const CampaignListTableHead = ({
   campaignsData,
   getCampaignsList,
   checkedValue,
+  user,
 }: {
   campaignsData: campaignObject[]
   getCampaignsList: (value?: string) => void
   checkedValue: boolean
+  user?: User | undefined
 }) => {
   const {billingData} = useAuth()
 
@@ -61,6 +63,7 @@ export const CampaignListTableHead = ({
                   leadlistCount={item.leadlistCount}
                   totalLeadsCount={item.totalLeadsCount}
                   checkedValue={checkedValue}
+                  user={user}
                 />
                 <div className='mt-5'></div>
               </>
@@ -86,6 +89,7 @@ export const CampaignListTableHead = ({
                 leadlistCount={item.leadlistCount}
                 totalLeadsCount={item.totalLeadsCount}
                 checkedValue={checkedValue}
+                user={item.user}
               />
             </>
           ))}
