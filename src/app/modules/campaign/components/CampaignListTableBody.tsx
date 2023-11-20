@@ -157,7 +157,7 @@ export const CampaignListTableBody = ({
                     width='64px'
                   />
                 </div>
-                <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
+                <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center mt-4'>
                   {' '}
                   <div>{name}</div>
                   {user && (
