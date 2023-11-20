@@ -59,6 +59,7 @@ export const AddWaitTimeModal = ({
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setdelayTimeLoader(false)
       }
     } catch (err) {
       setdelayTimeLoader(false)

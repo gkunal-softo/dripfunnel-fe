@@ -28,7 +28,10 @@ export const CampaignModalTab = ({
           onClick={(event, tab) => setKey(tab)}
         >
           {
-            <Tab title={formatMessage({id: 'Linkedin Search URL'})} className={`mr-3 mt-2`}>
+            <Tab
+              title={formatMessage({id: 'Linkedin Search URL'})}
+              className={`mr-3 mt-2 fw-bolder text-black`}
+            >
               <div>
                 <div className='mt-4'>
                   <div className='mt-5'>
@@ -57,7 +60,10 @@ export const CampaignModalTab = ({
               </div>
             </Tab>
           }
-          <Tab title={formatMessage({id: 'Paste profile URLs'})} className={`mr-3 mt-2`}>
+          <Tab
+            title={formatMessage({id: 'Paste profile URLs'})}
+            className={`mr-3 mt-2 fw-bolder text-black`}
+          >
             <div className='mt-4'>
               <div>
                 <div className='mt-5'>
@@ -77,7 +83,10 @@ export const CampaignModalTab = ({
             </div>
           </Tab>
 
-          <Tab title={formatMessage({id: 'Upload CSV file'})} className='mr-3 mt-2'>
+          <Tab
+            title={formatMessage({id: 'Upload CSV file'})}
+            className='mr-3 mt-2 fw-bolder text-black'
+          >
             <div className='mt-4'>
               <div>
                 <CSVReader

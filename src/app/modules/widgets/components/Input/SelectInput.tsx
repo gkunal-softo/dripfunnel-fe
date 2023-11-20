@@ -49,7 +49,7 @@ export const SelectInput = ({
   return (
     <div className={`fv-row mb-7 ${margin && margin} ${width ? `col-md-${width}` : ''}`}>
       {label && (
-        <label className='form-label font-size-13 text-dark text-capitalize ms-3 ms-md-0'>
+        <label className='form-label font-size-13 fw-bolder text-dark text-capitalize ms-3 ms-md-0'>
           {!isTooltipNotRequired ? (
             <>
               {label}

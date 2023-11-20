@@ -12,8 +12,8 @@ import {RolesName} from '../core/_constants'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {Roles} from '../core/_constants'
-import {useTimeFormat} from '../../../hooks/useTimeFormat'
 import {resendVerification} from '../../auth/core/_requests'
+import {useTimeFormat} from '../../../hooks/useTimeFormat'
 
 export const Team = ({
   key,

@@ -710,6 +710,11 @@ const BinaryTree = ({
           deleteLoading={deletingStep}
         />
       </FullScreen>
+      <div className='font-size-12 position-absolute instructionLine'>
+        <span>{formatMessage({id: 'Use'})}</span>&nbsp;
+        <span className='text-danger'>{formatMessage({id: 'ctrl+mousewheel'})}</span>&nbsp;
+        <span>{formatMessage({id: 'to zoom in / out of sequence tree'})}</span>
+      </div>
     </div>
   )
 }
@@ -720,12 +725,14 @@ const TreeDiagram = ({
   isCampaign,
   showDescription,
   workflowName,
+  workflowIdCamp,
 }: {
   workflowSteps?: workflowSteps | undefined
   userIdValue?: number
   isCampaign?: boolean
   showDescription?: boolean
   workflowName?: string
+  workflowIdCamp?: number
 }) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
@@ -865,7 +872,7 @@ const TreeDiagram = ({
       ) : workflowSteps ? (
         <BinaryTree
           tree={workflowSteps}
-          workflowId={parseInt(workflowId)}
+          workflowId={workflowIdCamp ? workflowIdCamp : 0}
           getSingleWorkflowData={getSingleWorkflowData}
           userId={userIdValue ?? 0}
           createWorkflowSteps={createWorkflowSteps}
@@ -946,6 +953,11 @@ const TreeDiagram = ({
               dropdownOptionsList={dropdownOptionsList}
             />
           </FullScreen>
+          <div className='font-size-12 position-absolute instructionLine'>
+            <span>{formatMessage({id: 'Use'})}</span>&nbsp;
+            <span className='text-danger'>{formatMessage({id: 'cntrl+mousewheel'})}</span>&nbsp;
+            <span>{formatMessage({id: 'to zoom in / out of sequence tree'})}</span>
+          </div>
         </div>
       )}
     </>

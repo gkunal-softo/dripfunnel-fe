@@ -10,6 +10,7 @@ import '../styles/_campaign.scss'
 import {useAuth} from '../../../../../src/app/modules/auth/core/Auth'
 import {getUserList} from '../../profile/core/_requests'
 import {AddAccountsPage} from './createCampaignSteps/AddAccountsPage'
+import {Roles} from '../../profile/core/_constants'
 
 export const CreateCampaignFlowPage = () => {
   const stepperRef = useRef<HTMLDivElement | null>(null)
@@ -96,7 +97,7 @@ export const CreateCampaignFlowPage = () => {
                   <h3 className='stepper-title font-size-13'>{formatMessage({id: 'Step 1'})}</h3>
 
                   <div className='stepper-desc fw-semibold font-size-12'>
-                    {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
+                    {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                     teamDataList.length > 1
                       ? formatMessage({id: 'Select Account'})
                       : formatMessage({id: 'Add Leads'})}
@@ -117,7 +118,7 @@ export const CreateCampaignFlowPage = () => {
                     {formatMessage({id: 'Select a workflow'})}
                   </div> */}
                   <div className='stepper-desc fw-semibold font-size-12'>
-                    {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
+                    {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                     teamDataList.length > 1
                       ? formatMessage({id: 'Add Leads'})
                       : formatMessage({id: 'Select a workflow'})}
@@ -138,7 +139,7 @@ export const CreateCampaignFlowPage = () => {
                     {formatMessage({id: 'Select time preferences'})}
                   </div> */}
                   <div className='stepper-desc fw-semibold font-size-12'>
-                    {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
+                    {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                     teamDataList.length > 1
                       ? formatMessage({id: 'Select a workflow'})
                       : formatMessage({id: 'Select time preferences'})}
@@ -159,7 +160,7 @@ export const CreateCampaignFlowPage = () => {
                     {formatMessage({id: 'Settings'})}
                   </div> */}
                   <div className='stepper-desc fw-semibold font-size-12'>
-                    {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
+                    {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                     teamDataList.length > 1
                       ? formatMessage({id: 'Select time preferences'})
                       : formatMessage({id: 'Settings'})}
@@ -170,7 +171,7 @@ export const CreateCampaignFlowPage = () => {
             </div>
 
             <div className='stepper-item' data-kt-stepper-element='nav'>
-              {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
+              {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                 teamDataList.length > 1 && (
                   <div>
                     <div className='stepper-wrapper d-flex flex-md-row flex-column'>
@@ -197,21 +198,21 @@ export const CreateCampaignFlowPage = () => {
         <div className='card gap-5 w-100 rounded-3 spinner mt-5'>
           <div className='d-flex flex-row-fluid bg-body rounded'>
             <div className='w-100'>
-              {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
-                teamDataList.length > 1 && (
-                  <div data-kt-stepper-element='content' className='current'>
+              <div data-kt-stepper-element='content' className='current'>
+                {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+                  teamDataList.length > 1 && (
                     <AddAccountsPage
                       submitStep={submitStep}
                       memberId={memberId}
                       setMemberId={setMemberId}
-                    />{' '}
-                  </div>
-                )}
+                    />
+                  )}
+              </div>
 
               <div
                 className={
                   !(
-                    (currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
+                    (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                     teamDataList.length > 1
                   )
                     ? 'current'

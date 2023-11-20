@@ -2,8 +2,10 @@ import {Modal} from 'react-bootstrap'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
 import {useAuth} from '../../auth'
-import {Dispatch, SetStateAction} from 'react'
+import {Dispatch, SetStateAction, useState} from 'react'
 import {Status} from '../../../core/_constants'
+import {handleDownGradeApi} from '../core/_requests'
+import {toast} from 'react-toastify'
 
 export const BillingSummaryModal = ({
   currentPeriodStart,
@@ -26,9 +28,40 @@ export const BillingSummaryModal = ({
   TotalProrationAmount?: any
   setIsUpgraded?: Dispatch<SetStateAction<boolean>>
 }) => {
-  const {selected} = useAuth()
-  const {setPaymentModal, setShowBillingSummary, showBillingSummary, billingData} = useAuth()
+  const [loading, setLoading] = useState<boolean>(false)
+  const {
+    setPaymentModal,
+    setShowBillingSummary,
+    showBillingSummary,
+    billingData,
+    selected,
+    priceId,
+    setBillingClick,
+  } = useAuth()
   const {formatMessage} = useIntl()
+
+  const handleDowngrade = async (
+    selected: string,
+    priceId: string,
+    currencyId: string,
+    downgrade: boolean
+  ) => {
+    setLoading(true)
+    try {
+      const {
+        data: {data, success},
+      } = await handleDownGradeApi(selected, priceId, currencyId === 'inr' ? 'IN' : 'US', downgrade)
+      if (success) {
+        toast.success(data)
+      }
+    } catch (err) {
+      console.log(err)
+    } finally {
+      setLoading(false)
+      setShowBillingSummary(false)
+    }
+  }
+
   return (
     <Modal
       show={showBillingSummary}
@@ -141,12 +174,24 @@ export const BillingSummaryModal = ({
             height='44px'
             color='#4776E6'
             textColor='white'
+            loading={loading}
             onClick={() => {
-              if (setIsUpgraded) {
-                setIsUpgraded(false)
+              if (
+                !(
+                  isPlanUpgraded ||
+                  billingData?.status === Status.CANCELED ||
+                  billingData?.status === Status.TRIAL
+                )
+              ) {
+                handleDowngrade(selected, priceId, billingData?.currency, true)
+              } else {
+                if (setIsUpgraded) {
+                  setIsUpgraded(false)
+                }
+                setShowBillingSummary(false)
+                setBillingClick('')
+                setPaymentModal(true)
               }
-              setShowBillingSummary(false)
-              setPaymentModal(true)
             }}
             padding='12px 24px'
             btnColor='btn_bg_color'

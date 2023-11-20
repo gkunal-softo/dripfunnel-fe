@@ -53,6 +53,8 @@ export function Billing({
     setExpiryDateYear,
     setExpiryDateMonth,
     setCardBrand,
+    updateCardDetails,
+    setUpdateCardDetails,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
@@ -126,21 +128,24 @@ export function Billing({
         setExpiryDateYear(data?.card?.exp_year)
         setCardBrand(data?.card?.brand)
         setRunCardDetailsApi(false)
+        setUpdateCardDetails(false)
       }
     } catch (err: any) {
       toast.error(err.message)
       setRunCardDetailsApi(false)
+      setUpdateCardDetails(false)
     } finally {
       setLoading(false)
       setRunCardDetailsApi(false)
+      setUpdateCardDetails(false)
     }
   }
 
   useEffect(() => {
-    if (runCardDetailsApi) {
+    if (runCardDetailsApi || updateCardDetails) {
       getCardDetails()
     }
-  }, [runCardDetailsApi])
+  }, [runCardDetailsApi, updateCardDetails])
 
   return (
     <>

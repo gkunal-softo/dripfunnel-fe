@@ -13,7 +13,7 @@ import {Spinner} from '../../../widgets/components/General/Spinner'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {LeadList} from '../singleCampaignPage/LeadList'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import {Roles, profileBreadCrumbs} from '../../../profile/core/_constants'
 
 export const AddLeadsPage = ({
   submitStep,
@@ -154,6 +154,19 @@ export const AddLeadsPage = ({
             </div>
             <div className='d-flex flex-stack pt-5'>
               <div className='d-flex gap-6 justify-content-end w-100'>
+                {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+                  teamDataList.length > 1 && (
+                    <BasicButton
+                      buttonText={formatMessage({id: 'Back'})}
+                      onClick={prevStep}
+                      height='40px'
+                      border='1px solid var(--orange-color)'
+                      color='var(--orange-color)'
+                      textColor='white'
+                      minWidth={75}
+                      hoverColor='var(--orange-hover-color)'
+                    />
+                  )}
                 {leadlist.length > 0 && (
                   <BasicButton
                     buttonText={formatMessage({id: 'Next'})}
@@ -167,19 +180,6 @@ export const AddLeadsPage = ({
                     hoverColor='var(--orange-hover-color)'
                   />
                 )}
-                {(currentUser?.role === 'admin' || currentUser?.role === 'owner') &&
-                  teamDataList.length > 1 && (
-                    <BasicButton
-                      buttonText={formatMessage({id: 'Back'})}
-                      onClick={prevStep}
-                      height='40px'
-                      border='1px solid var(--orange-color)'
-                      color='var(--orange-color)'
-                      textColor='white'
-                      minWidth={75}
-                      hoverColor='var(--orange-hover-color)'
-                    />
-                  )}
               </div>
             </div>
           </div>

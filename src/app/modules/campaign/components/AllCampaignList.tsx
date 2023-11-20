@@ -164,7 +164,7 @@ export const AllCampaignList = () => {
           <div className='d-flex align-items-md-end flex-md-column ms-4'>
             <div className='d-flex'>
               <BasicButton
-                buttonText={formatMessage({id: 'Create campaign'})}
+                buttonText={formatMessage({id: 'Create Campaign'})}
                 onClick={() => openSuitableModal()}
                 height='40px'
                 color='var(--orange-color)'
@@ -173,7 +173,7 @@ export const AllCampaignList = () => {
                 padding='12px 16px'
               />
             </div>
-            <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0'>
+            <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
               <input
                 id='activeOnlyCheckbox'
                 className='form-check-input custom-checkbox'
