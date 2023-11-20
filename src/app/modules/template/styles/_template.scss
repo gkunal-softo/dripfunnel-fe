@@ -497,3 +497,29 @@
 .instructionLine {
   bottom: 4px;
 }
+.workflow-edit-mobile {
+  display: flex;
+  justify-content: flex-end;
+}
+.workflow-status {
+  justify-content: space-between;
+}
+@media (max-width: 450px) {
+  .workflow-title-mobile {
+    position: absolute;
+    right: 2rem;
+  }
+  .template-col {
+    min-width: 171px;
+    max-width: 208px;
+  }
+  .workflow-edit-mobile {
+    display: block;
+  }
+  .incomplete {
+    width: 75px;
+  }
+  .view-text {
+    margin-top: 5px;
+  }
+}

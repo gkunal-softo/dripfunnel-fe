@@ -82,14 +82,14 @@ export function TemplateCard({
           <div className='card'>
             <div className='image-border p-5'>
               {userId && teamId && (
-                <p className='font-size-12 view-text'>
+                <div className='font-size-12 view-text'>
                   {formatMessage({id: 'Last edited :'})}&nbsp;
-                  <span>
+                  <div>
                     {getDateValue(lastEditedDate?.toString())
                       ? getDateValue(lastEditedDate?.toString())
                       : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
-                  </span>
-                </p>
+                  </div>
+                </div>
               )}
               <div onClick={() => setOpenDeleteModal(true)}>
                 {userId && teamId && (
@@ -110,28 +110,26 @@ export function TemplateCard({
               <div className='pb-5 d-flex flex-column'>
                 <h5 className='card-title m-0 font-size-16 pb-3 font-weight-600'>{btnText}</h5>
                 <div className='font-size-12 text-black font-weight-400'>
-                  {formatMessage({id: 'Save on :'})}
-                  <span className='ms-1'>
+                  {formatMessage({id: 'Save on: '})}
+                  <span>
                     {getDateValue(creationDate?.toString())
                       ? getDateValue(creationDate?.toString())
                       : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}
                   </span>
                 </div>
               </div>
-              <div
-                className={`d-flex ${status ? 'justify-content-between' : 'justify-content-end'}`}
-              >
+              <div className={`workflow-edit-mobile ${status ? 'workflow-status' : ''}`}>
                 {status && (
                   <div
                     className={`${
                       status === 'COMPLETE' ? 'complete' : 'incomplete'
                     } d-flex align-self-center rounded-pill px-4 py-2 mb-3`}
                   >
-                    <p className='font-size-10 font-weight-500 m-0'>{formattedStatus}</p>
+                    <div className='font-size-10 font-weight-500 m-0'>{formattedStatus}</div>
                   </div>
                 )}
                 <div>
-                  <button className='btn p-3 px-4 text-center ms-2 view-btn'>
+                  <button className='btn p-3 px-4 text-center view-btn'>
                     <div
                       className='d-flex justify-space-between cursor-pointer'
                       onClick={() => navigate(`${workflowId}`)}
@@ -152,11 +150,11 @@ export function TemplateCard({
                           src={toAbsoluteUrl('/media/icons/duotune/general/view.svg')}
                         />
                       )}
-                      <span className='view-text'>
+                      <div className='orange-color'>
                         {userId && teamId
                           ? formatMessage({id: 'Edit'})
                           : formatMessage({id: 'View'})}
-                      </span>
+                      </div>
                     </div>
                   </button>
                 </div>
