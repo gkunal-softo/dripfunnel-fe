@@ -83,12 +83,12 @@ export function TemplateCard({
             <div className='image-border p-5'>
               {userId && teamId && (
                 <div className='font-size-12 view-text'>
-                  {formatMessage({id: 'Last edited :'})}&nbsp;
-                  <div>
+                  {formatMessage({id: 'Last edited: '})}&nbsp;
+                  <span>
                     {getDateValue(lastEditedDate?.toString())
                       ? getDateValue(lastEditedDate?.toString())
                       : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
-                  </div>
+                  </span>
                 </div>
               )}
               <div onClick={() => setOpenDeleteModal(true)}>
