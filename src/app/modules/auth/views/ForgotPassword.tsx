@@ -98,7 +98,7 @@ export function ForgotPassword() {
 
           <div className='d-flex justify-content-between align-items-center'>
             <div className='text-center fw-bold font-size-14'>
-              <Link to='/auth/login' className=' link-primary'>
+              <Link to='/login' className=' link-primary'>
                 {formatMessage({id: 'Back to Login'})}
               </Link>
             </div>

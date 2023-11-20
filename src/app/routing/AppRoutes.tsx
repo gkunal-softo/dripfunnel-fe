@@ -38,21 +38,21 @@ const AppRoutes: FC = () => {
       <Routes>
         <Route element={<App />}>
           <Route element={<AuthLayout />}>
-            <Route path='auth/reset-password/:token' element={<ResetPassword />} />
+            <Route path='/reset-password/:token' element={<ResetPassword />} />
           </Route>
           {userToken ? (
             <>
               <Route path='/*' element={<PrivateRoutes />} />
-              <Route path='/auth/invite/:inviteToken' element={<VerifyInvite />} />
-              <Route path='/auth/registration/:registerToken' element={<VerifyRegistration />} />
+              <Route path='/invite/:inviteToken' element={<VerifyInvite />} />
+              <Route path='/registration/:registerToken' element={<VerifyRegistration />} />
             </>
           ) : (
             <>
-              <Route index element={<Navigate to='/auth/login' />} />
-              <Route path='auth/linkedin' element={<LinkedInCallback />} />
-              <Route path='/auth/invite/:inviteToken' element={<VerifyInvite />} />
-              <Route path='/auth/registration/:registerToken' element={<VerifyRegistration />} />
-              <Route path='auth/*' element={<AuthPage />} />
+              <Route index element={<Navigate to='/login' />} />
+              <Route path='/linkedin' element={<LinkedInCallback />} />
+              <Route path='/invite/:inviteToken' element={<VerifyInvite />} />
+              <Route path='/registration/:registerToken' element={<VerifyRegistration />} />
+              <Route path='/*' element={<AuthPage />} />
               <Route path='*' element={<ErrorsPage />} />
             </>
           )}

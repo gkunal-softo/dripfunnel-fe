@@ -129,7 +129,7 @@ export function EmailVerification() {
                   </Link>
                 </div>
                 <div className='text-center fw-bold font-size-14 text-black'>
-                  <Link to='/auth/registration/' className='link-primary'>
+                  <Link to='/registration/' className='link-primary'>
                     {formatMessage({id: 'Back to signup'})}
                   </Link>
                 </div>
