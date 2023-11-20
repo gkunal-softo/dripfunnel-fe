@@ -104,7 +104,7 @@ const TextInput = ({
         {isForgetPassword && (
           <div className='d-flex flex-stack flex-wrap gap-3 fs-base fw-bold '>
             {/* begin::Link */}
-            <Link to='/auth/forgot-password' className='font-size-14 link-primary mb-8px'>
+            <Link to='/forgot-password' className='font-size-14 link-primary mb-8px'>
               {formatMessage({id: 'Forgot Password'})}?
             </Link>
             {/* end::Link */}

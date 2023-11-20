@@ -137,7 +137,7 @@
   padding: 15px;
 }
 .main-block {
-  height: 64px;
+  height: 60px;
   cursor: pointer;
   border: 4px solid #e5e2e2;
   border-radius: 8px;
@@ -246,4 +246,7 @@
 
 .custom-height {
   min-height: 50vh; /* Use vh (viewport height) instead of vh-100 */
+}
+.apply-coupon-button {
+  margin-left: 96px;
 }

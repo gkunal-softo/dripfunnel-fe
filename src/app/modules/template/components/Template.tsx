@@ -96,7 +96,7 @@ export function Template() {
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Workflow'})}
           ></PageHeading>
-          <div>
+          <div className='workflow-title-mobile'>
             <BasicButton
               buttonText={formatMessage({id: 'Create Workflow'})}
               onClick={() => setOpenCreateWorkflowModal(true)}

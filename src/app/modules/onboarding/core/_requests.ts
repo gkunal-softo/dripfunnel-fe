@@ -14,6 +14,7 @@ const GET_CARD_DETAILS = `${API_URL}/billing/card`
 const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
 const PRO_RATED_PRICE = `${API_URL}/billing/proration`
 const UPDATE_CARD_DETAILS = `${API_URL}/billing/update-card`
+const COUPON_DISCOUNT = `${API_URL}/billing/coupon`
 //getLocation
 
 //get all plans
@@ -57,11 +58,17 @@ export const putLinkedInOTP = (linkedinOtp: string) => {
   })
 }
 //proceed to payment
-export const postProceedToPayment = (paymentToken: string, priceId: string, currencyId: string) => {
+export const postProceedToPayment = (
+  paymentToken: string,
+  priceId: string,
+  currencyId: string,
+  promoCode?: string
+) => {
   const payload = {
     paymentToken,
     priceId,
     currencyId,
+    promoCode,
   }
   return axios.post(PROCEED_TO_PAYMENT, payload, {
     validateStatus() {
@@ -74,12 +81,14 @@ export const handleDownGradeApi = (
   planName: string,
   priceId: string,
   currencyId: string,
-  downgrade: boolean
+  downgrade?: boolean,
+  promoCode?: string
 ) => {
   const payload = {
     planName,
     priceId,
     currencyId,
+    promoCode,
     downgrade,
   }
   return axios.put(BILLING_DATA, payload, {
@@ -90,11 +99,17 @@ export const handleDownGradeApi = (
 }
 
 //proceed to payment if card is already there
-export const postProceedToPaymentCard = (planName: string, priceId: string, currencyId: string) => {
+export const postProceedToPaymentCard = (
+  planName: string,
+  priceId: string,
+  currencyId: string,
+  promoCode?: string
+) => {
   const payload = {
     planName,
     priceId,
     currencyId,
+    promoCode,
   }
   return axios.put(BILLING_DATA, payload, {
     validateStatus() {
@@ -139,8 +154,8 @@ export const provisionResources = () => {
   })
 }
 
-export const proceedToProRated = (priceId: string) => {
-  return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}`, {
+export const proceedToProRated = (priceId: string, currencyId: string) => {
+  return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}&&currencyId=${currencyId}`, {
     validateStatus() {
       return true
     },
@@ -150,7 +165,7 @@ export const proceedToProRated = (priceId: string) => {
 export const updateCard = (
   updateType: string,
   cardToken?: string | undefined,
-  // fullname?: string | undefined,
+  name?: string | undefined,
   line1?: string | undefined,
   line2?: string | undefined,
   city?: string | undefined,
@@ -162,7 +177,7 @@ export const updateCard = (
     updateType === 'address'
       ? {
           updateType,
-          // fullname,
+          name,
           line1,
           line2,
           city,
@@ -177,6 +192,14 @@ export const updateCard = (
 
   return axios.post(UPDATE_CARD_DETAILS, payload, {
     validateStatus(status) {
+      return true
+    },
+  })
+}
+
+export const applyCouponDiscount = (coupon: string) => {
+  return axios.get(`${COUPON_DISCOUNT}/${coupon}`, {
+    validateStatus() {
       return true
     },
   })
