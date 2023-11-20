@@ -198,7 +198,9 @@ export const BillingSummaryModal = ({
                     </div>
                     <div className='px-2'>
                       {formatMessage({
-                        id: 'You are downgrading the plan. You will be charged the amount after your current plan expires. The plan will start after the current plan ends.',
+                        id: `The existing subscription  ${billingData?.productName} - ${billingData?.planCycle} will remain active till ${new Date(
+                          currentPeriodEnd * 1000
+                        ).toDateString()} and the account will be switched to ${selected} - ${active} and charged afterwards`,
                       })}
                     </div>
                   </>
