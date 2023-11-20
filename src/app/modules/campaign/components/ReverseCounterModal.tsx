@@ -113,7 +113,7 @@ export const ReverseCounterModal = ({
           <>
             <h5 className='fw-normal fw-400 font-size-14'>
               {formatMessage({
-                id: `Sit back and relax! We're currently setting up your system user account, and it's expected to be ready in less than 5 minutes. Thanks a bunch for your understanding and patience!`,
+                id: `Meanwhile, you can explore other features of the platform.`,
               })}
             </h5>
             <div className='timer-container'>
