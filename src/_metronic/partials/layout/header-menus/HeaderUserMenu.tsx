@@ -13,7 +13,7 @@ const HeaderUserMenu: FC = () => {
   const {currentUser, logout, selected} = useAuth()
   const {formatMessage} = useIntl()
   const handleLogout = async () => {
-    navigate('/auth/login')
+    navigate('/login')
     logout()
   }
   const itemClass = 'ms-1 ms-lg-3'
