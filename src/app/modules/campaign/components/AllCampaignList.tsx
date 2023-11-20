@@ -126,65 +126,143 @@ export const AllCampaignList = () => {
 
   const [openCampaignModal, setOpenCampaignModal] = useState<boolean>(false)
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
-
+  const [windowSize, setWindowSize] = useState({width: window.innerWidth})
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowSize({width: window.innerWidth})
+    }
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
   return (
     <>
-      <div className='bg-white bar mb-5'>
-        <div className='title d-md-flex justify-content-md-between p-8'>
-          <PageHeading
-            title={formatMessage({id: 'Campaign'})}
-            description={formatMessage({
-              id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
-            })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Campaign'})}
-          ></PageHeading>
-          <div className='d-flex align-items-md-end flex-md-column ms-4'>
-            <div className='d-flex'>
-              <BasicButton
-                buttonText={formatMessage({id: 'Create Campaign'})}
-                onClick={() => openSuitableModal()}
-                height='40px'
-                color='var(--orange-color)'
-                hoverColor='var(--orange-hover-color)'
-                textColor='#fff'
-                padding='12px 16px'
+      {windowSize.width > 450 ? (
+        <>
+          <div className='bg-white bar mb-5'>
+            <div className='title d-md-flex justify-content-md-between p-8'>
+              <PageHeading
+                title={formatMessage({id: 'Campaign'})}
+                description={formatMessage({
+                  id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+                })}
+                tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
+                breadcrumbs={profileBreadCrumbs}
+                breadcrumbTitle={formatMessage({id: 'Campaign'})}
+              ></PageHeading>
+              <div className='d-flex align-items-md-end flex-md-column ms-4'>
+                <div className='d-flex'>
+                  <BasicButton
+                    buttonText={formatMessage({id: 'Create Campaign'})}
+                    onClick={() => openSuitableModal()}
+                    height='40px'
+                    color='var(--orange-color)'
+                    hoverColor='var(--orange-hover-color)'
+                    textColor='#fff'
+                    padding='12px 16px'
+                  />
+                </div>
+                <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
+                  <input
+                    id='activeOnlyCheckbox'
+                    className='form-check-input custom-checkbox'
+                    type='checkbox'
+                    checked={checkedValue}
+                    onChange={(e) => handleToggleResponseClick(e)}
+                  />
+                  <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
+                  {campaignsData.length !== 0 && (
+                    <div className='mb-1'>
+                      <ToolTipUI
+                        tooltipText={formatMessage({
+                          id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACTIVE_FILTER',
+                        })}
+                      />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className='border-gray-200'></div>
+          {campaignsData.length !== 0 ? (
+            <CampaignListTableHead
+              campaignsData={campaignsData}
+              getCampaignsList={getCampaignsList}
+              checkedValue={checkedValue}
+            />
+          ) : (
+            <div className='p-8 bg-white no-data-radius'>
+              <NoDataPage
+                noDataText={formatMessage({
+                  id: 'No campaigns found. Lets start by creating a new campaign',
+                })}
               />
             </div>
-            <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
-              <input
-                id='activeOnlyCheckbox'
-                className='form-check-input custom-checkbox'
-                type='checkbox'
-                checked={checkedValue}
-                onChange={(e) => handleToggleResponseClick(e)}
-              />
-              <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
-              {campaignsData.length !== 0 && (
-                <div className='mb-1'>
+          )}
+        </>
+      ) : (
+        <>
+          <div className='card p-8 mb-5'>
+            <div className='campaign-heading-mobile'>
+              <PageHeading
+                title={formatMessage({id: 'Campaign'})}
+                description={formatMessage({
+                  id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+                })}
+                tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
+                breadcrumbs={profileBreadCrumbs}
+                breadcrumbTitle={formatMessage({id: 'Campaign'})}
+              ></PageHeading>
+              <div className='campaign-button-mobile'>
+                <BasicButton
+                  buttonText={formatMessage({id: 'Create campaign'})}
+                  onClick={() => openSuitableModal()}
+                  height='40px'
+                  color='var(--orange-color)'
+                  hoverColor='var(--orange-hover-color)'
+                  textColor='#fff'
+                  padding='12px 16px'
+                />
+              </div>
+              <div className='active-only-mobile d-flex justify-content-end align-items-center text-black'>
+                <input
+                  id='activeOnlyCheckbox'
+                  className='form-check-input custom-checkbox'
+                  type='checkbox'
+                  checked={checkedValue}
+                  onChange={(e) => handleToggleResponseClick(e)}
+                />
+                <label className='font-size-12 ms-2 me-1'>
+                  {formatMessage({id: 'Active only'})}
+                </label>
+                {campaignsData.length !== 0 && (
                   <ToolTipUI
                     tooltipText={formatMessage({
                       id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACTIVE_FILTER',
                     })}
                   />
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div className='border-gray-200'></div>
-      {campaignsData.length !== 0 ? (
-        <CampaignListTableHead
-          campaignsData={campaignsData}
-          getCampaignsList={getCampaignsList}
-          checkedValue={checkedValue}
-        />
-      ) : (
-        <div className='p-8 bg-white no-data-radius'>
-          <NoDataPage noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})} />
-        </div>
+          {campaignsData.length !== 0 ? (
+            <CampaignListTableHead
+              campaignsData={campaignsData}
+              getCampaignsList={getCampaignsList}
+              checkedValue={checkedValue}
+            />
+          ) : (
+            <div className='p-8 bg-white no-data-radius'>
+              <NoDataPage
+                noDataText={formatMessage({
+                  id: 'No campaigns found. Lets start by creating a new campaign',
+                })}
+              />
+            </div>
+          )}
+        </>
       )}
       <LinkedInModal
         openLinkedInModal={openLinkedInModal}

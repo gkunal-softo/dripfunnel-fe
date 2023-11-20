@@ -457,7 +457,12 @@
   width: 100px;
   z-index: 1;
 }
-
+@media (max-width: 450px) {
+  .campaign-dropdown {
+    top: 4rem;
+    right: 2rem;
+  }
+}
 .leadList-dropdown {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
   overflow: hidden;
@@ -586,4 +591,17 @@
   right: 6px;
   top: 6px;
   width: 23px;
+}
+.campaign-heading-mobile {
+  position: relative;
+}
+.campaign-button-mobile {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.active-only-mobile {
+  position: absolute;
+  bottom: -1px;
+  right: 0;
 }
