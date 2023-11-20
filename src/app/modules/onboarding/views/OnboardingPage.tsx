@@ -150,7 +150,7 @@ export const OnboardingPage = () => {
             <img src={logo} alt='logo' width='180' height='50' />
           </div>
           {windowSize.width > 450 ? (
-            <div className='d-flex justify-content-center align-items-center custom-height text-black my-5'>
+            <div className='d-flex justify-content-center align-items-center  text-black my-5'>
               <div className='company-container container-border d-flex flex-column justify-content-center w-lg-35 px-17'>
                 <div className='font-size-24 text-center'>
                   <span className='fw-bold'>{formatMessage({id: 'Subscription plan'})}</span>
