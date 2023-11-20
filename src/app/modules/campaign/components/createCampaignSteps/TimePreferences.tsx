@@ -162,7 +162,6 @@ export const TimePreferences = ({
             setIsApiCalled(true)
           }
           if (submitStep) {
-            console.log(' submit step')
             submitStep()
           }
           toast.success(formatMessage({id: 'Time Selected successfully'}))

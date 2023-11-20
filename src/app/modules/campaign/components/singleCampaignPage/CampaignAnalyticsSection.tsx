@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {AnalyticsRow} from './AnalyticsRow'
 import {AnalyticsDataCards} from './AnalyticsDataCards'
@@ -17,19 +17,10 @@ import {Roles} from '../../../profile/core/_constants'
 export const CampaignAnalyticsSection = () => {
   const [campaignData, setCampaignData] = useState<CampaignObject>()
   const navigate = useNavigate()
-  const {setStepperIndex, currentUser} = useAuth()
+  const {setStepperIndex, currentUser, teamLength, setTeamLength} = useAuth()
   const {campaignId} = useParams()
   const [loader, setLoader] = useState<boolean>(false)
   const {formatMessage} = useIntl()
-  const [teamDataList, setTeamDataList] = useState<any[]>()
-
-  console.log(' Analyticssss')
-
-  console.log(
-    (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-      teamDataList &&
-      teamDataList?.length > 1
-  )
 
   const getCampaignData = async () => {
     try {
@@ -38,41 +29,34 @@ export const CampaignAnalyticsSection = () => {
         const {
           data: {success, errors, data},
         } = await getCampaignDetails(campaignValue)
+
         if (success) {
-          console.log(teamDataList, ' teamdata')
           if (
             (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-            teamDataList &&
-            teamDataList?.length > 1
+            teamLength > 1
           ) {
-            console.log(currentUser, 'if')
             if (data.userId === null) {
-              console.log('111')
               setStepperIndex(1)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             } else if (data.leadLists.length === 0) {
-              console.log('222')
               setStepperIndex(2)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             } else if (data.workflow === null) {
-              console.log('333')
               setStepperIndex(3)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             } else if (data.workingHour === null) {
-              console.log('444')
               setStepperIndex(4)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             }
           } else {
-            console.log(currentUser, 'else')
-            if (data.leadLists.length === 0) {
-              setStepperIndex(1)
-              navigate(`/campaigns/create-flow/${campaignValue}`)
-            } else if (data.workflow === null) {
+            if (data.leadLists?.length === 0) {
               setStepperIndex(2)
               navigate(`/campaigns/create-flow/${campaignValue}`)
-            } else if (data.workingHour === null) {
+            } else if (data.workflow === null) {
               setStepperIndex(3)
+              navigate(`/campaigns/create-flow/${campaignValue}`)
+            } else if (data.workingHour === null) {
+              setStepperIndex(4)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             }
           }
@@ -91,10 +75,6 @@ export const CampaignAnalyticsSection = () => {
     }
   }
 
-  // useEffect(() => {
-  //   getCampaignData()
-  // }, [])
-
   useEffect(() => {
     getTeamUsers()
   }, [])
@@ -104,12 +84,16 @@ export const CampaignAnalyticsSection = () => {
       const {
         data: {success, data, errors},
       } = await getUserList()
-      setTeamDataList(data)
+      setTeamLength(data.length)
       getCampaignData()
     } catch (err) {
       console.log(err)
     }
   }
+
+  // useEffect(() => {
+  //   getCampaignData()
+  // }, [])
 
   return (
     <>

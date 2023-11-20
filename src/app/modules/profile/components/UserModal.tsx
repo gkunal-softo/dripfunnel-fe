@@ -46,7 +46,6 @@ const UserModal = ({
 }) => {
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState(false)
-  console.log(flag, ' flag')
   const userSchema = Yup.object().shape({
     firstname: Yup.string()
       .min(1, formatMessage({id: 'Minimum 1 character is required'}))

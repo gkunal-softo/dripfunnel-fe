@@ -17,12 +17,11 @@ export const CreateCampaignFlowPage = () => {
   const [campaignName, setCampaignName] = useState<string>()
   const stepper = useRef<StepperComponent | null>()
   const {formatMessage} = useIntl()
-  const {stepperIndex, setStepperIndex, currentUser} = useAuth()
+  const {stepperIndex, setStepperIndex, currentUser, setTeamLength, teamLength} = useAuth()
   // useStates
   const [, setsteps] = useState<any>(stepper.current?.currentStepIndex)
   const [saveBtnWorkflow, setSaveBtnWorkflow] = useState<boolean>(true)
   const [isApiCalled, setIsApiCalled] = useState<boolean>(false)
-  const [teamDataList, setTeamDataList] = useState([])
   const [memberId, setMemberId] = useState<number>()
 
   const loadStepper = () => {
@@ -62,7 +61,7 @@ export const CreateCampaignFlowPage = () => {
       const {
         data: {success, data, errors},
       } = await getUserList()
-      setTeamDataList(data)
+      setTeamLength(data.length)
     } catch (err) {
       console.log(err)
     }
@@ -98,7 +97,7 @@ export const CreateCampaignFlowPage = () => {
 
                   <div className='stepper-desc fw-semibold font-size-12'>
                     {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                    teamDataList.length > 1
+                    teamLength > 1
                       ? formatMessage({id: 'Select Account'})
                       : formatMessage({id: 'Add Leads'})}
                   </div>
@@ -114,12 +113,9 @@ export const CreateCampaignFlowPage = () => {
                 </div>
                 <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
                   <h3 className='font-size-13 stepper-title'>{formatMessage({id: 'Step 2'})}</h3>
-                  {/* <div className='stepper-desc fw-semibold font-size-12'>
-                    {formatMessage({id: 'Select a workflow'})}
-                  </div> */}
                   <div className='stepper-desc fw-semibold font-size-12'>
                     {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                    teamDataList.length > 1
+                    teamLength > 1
                       ? formatMessage({id: 'Add Leads'})
                       : formatMessage({id: 'Select a workflow'})}
                   </div>
@@ -135,12 +131,9 @@ export const CreateCampaignFlowPage = () => {
                 </div>
                 <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
                   <h3 className='font-size-13 stepper-title'>{formatMessage({id: 'Step 3'})}</h3>
-                  {/* <div className='stepper-desc fw-semibold font-size-12'>
-                    {formatMessage({id: 'Select time preferences'})}
-                  </div> */}
                   <div className='stepper-desc fw-semibold font-size-12'>
                     {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                    teamDataList.length > 1
+                    teamLength > 1
                       ? formatMessage({id: 'Select a workflow'})
                       : formatMessage({id: 'Select time preferences'})}
                   </div>
@@ -156,12 +149,9 @@ export const CreateCampaignFlowPage = () => {
                 </div>
                 <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
                   <h3 className='font-size-13 stepper-title'>{formatMessage({id: 'Step 4'})}</h3>
-                  {/* <div className='stepper-desc fw-semibold font-size-12'>
-                    {formatMessage({id: 'Settings'})}
-                  </div> */}
                   <div className='stepper-desc fw-semibold font-size-12'>
                     {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                    teamDataList.length > 1
+                    teamLength > 1
                       ? formatMessage({id: 'Select time preferences'})
                       : formatMessage({id: 'Settings'})}
                   </div>
@@ -172,7 +162,7 @@ export const CreateCampaignFlowPage = () => {
 
             <div className='stepper-item' data-kt-stepper-element='nav'>
               {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                teamDataList.length > 1 && (
+                teamLength > 1 && (
                   <div>
                     <div className='stepper-wrapper d-flex flex-md-row flex-column'>
                       <div className='stepper-icon w-40px h-40px ms-md-0 ms-n5'>
@@ -200,7 +190,7 @@ export const CreateCampaignFlowPage = () => {
             <div className='w-100'>
               <div data-kt-stepper-element='content' className='current'>
                 {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                  teamDataList.length > 1 && (
+                  teamLength > 1 && (
                     <AddAccountsPage
                       submitStep={submitStep}
                       memberId={memberId}
@@ -213,7 +203,7 @@ export const CreateCampaignFlowPage = () => {
                 className={
                   !(
                     (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                    teamDataList.length > 1
+                    teamLength > 1
                   )
                     ? 'current'
                     : ''
@@ -224,7 +214,7 @@ export const CreateCampaignFlowPage = () => {
                   submitStep={submitStep}
                   setCampaignName={setCampaignName}
                   campaignName={campaignName}
-                  teamDataList={teamDataList}
+                  teamLength={teamLength}
                   currentUser={currentUser}
                   prevStep={prevStep}
                 />

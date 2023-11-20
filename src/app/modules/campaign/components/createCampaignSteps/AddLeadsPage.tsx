@@ -19,14 +19,14 @@ export const AddLeadsPage = ({
   submitStep,
   setCampaignName,
   campaignName,
-  teamDataList,
+  teamLength,
   currentUser,
   prevStep,
 }: {
   submitStep: any
   setCampaignName: React.Dispatch<React.SetStateAction<string | undefined>>
   campaignName: string | undefined
-  teamDataList?: any
+  teamLength?: number | undefined
   currentUser?: any
   prevStep?: () => void
 }) => {
@@ -155,7 +155,8 @@ export const AddLeadsPage = ({
             <div className='d-flex flex-stack pt-5'>
               <div className='d-flex gap-6 justify-content-end w-100'>
                 {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                  teamDataList.length > 1 && (
+                  teamLength &&
+                  teamLength > 1 && (
                     <BasicButton
                       buttonText={formatMessage({id: 'Back'})}
                       onClick={prevStep}
