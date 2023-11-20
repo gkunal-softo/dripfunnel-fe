@@ -4,11 +4,14 @@ import LeadTable from '../components/LeadTable'
 import LeadFilter from '../components/LeadFilter'
 import {getAllCampaigns, getLeadList, getLeads} from '../core/_requests'
 import {LeadDataObject, LeadListObject} from '../core/model/lead'
-import {campaignObject} from '../../campaign/core/_models'
-import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {campaignObject, userObject} from '../../campaign/core/_models'
+import {Roles, profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
+import {getUserList} from '../../profile/core/_requests'
+import {useAuth} from '../../../../app/modules/auth'
 const LeadsHome = () => {
   const {formatMessage} = useIntl()
+  const {currentUser} = useAuth()
   let debounceTimeout: NodeJS.Timeout
   const [getLeadsLoader, setGetLeadsLoader] = useState(true)
   const [searchLead, setSearchLead] = useState('')
@@ -29,22 +32,34 @@ const LeadsHome = () => {
   const [leadList, setLeadList] = useState<LeadListObject[]>([
     {leadListId: 0, name: 'All Lead List'},
   ])
+  const [usersData, setUsersData] = useState<userObject[]>([
+    {
+      userId: 0,
+      firstName: 'All',
+      lastName: 'Users',
+    },
+  ])
   const [leadListId, setLeadListId] = useState<number>(0)
+  const [userId, setUserId] = useState<number>(currentUser?.role!==Roles.MEMBER?0:currentUser?.userId??0)
   const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
-      const [leadsResponse, campaignsResponse, leadListResponse] = await Promise.all([
-        getLeads({currentPage, size, searchLead, campaignId, leadListId}),
-        getAllCampaigns(),
-        getLeadList(),
-      ])
+      const [leadsResponse, campaignsResponse, leadListResponse, usersResponse] = await Promise.all(
+        [
+          getLeads({currentPage, size, searchLead, campaignId, leadListId, userId}),
+          getAllCampaigns(),
+          getLeadList(),
+          getUserList(),
+        ]
+      )
 
       const leadsData = leadsResponse.data
       const campaignsData = campaignsResponse.data
       const leadListData = leadListResponse.data
+      const usersListData = usersResponse.data
 
       if (leadsData.success) {
         setLeadsCount(leadsData.data.totalLeadsCount)
@@ -55,6 +70,9 @@ const LeadsHome = () => {
       }
       if (leadListData.success) {
         if (flag) setLeadList((prev) => [...prev, ...leadListData.data])
+      }
+      if (usersListData.success) {
+        if (flag) setUsersData((prev) => [...prev, ...usersListData.data])
       }
       setGetLeadsLoader(false)
       setFlag(false)
@@ -79,7 +97,7 @@ const LeadsHome = () => {
   useEffect(() => {
     if (didMount.current) handleGetLeads()
     else didMount.current = true
-  }, [currentPage, campaignId, leadListId])
+  }, [currentPage, campaignId, leadListId, userId])
 
   return (
     <>
@@ -103,6 +121,9 @@ const LeadsHome = () => {
         leadList={leadList}
         leadListId={leadListId}
         setLeadListId={setLeadListId}
+        usersData={usersData}
+        userId={userId}
+        setUserId={setUserId}
       />
       <LeadTable
         currentPage={currentPage}

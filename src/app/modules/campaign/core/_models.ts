@@ -69,3 +69,9 @@ export type WorkingHourValue = {
 export type CampaignFormValue = {
   campaignName: string
 }
+
+export type userObject = {
+  userId: number
+  firstName: string
+  lastName: string
+}
