@@ -13,9 +13,13 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
+import {useAuth} from '../../../../app/modules/auth'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {getUserList} from '../../profile/core/_requests'
 
 export function Activity() {
   const {formatMessage} = useIntl()
+  const {currentUser} = useAuth()
   const [range, setRange] = useState<number>(0)
   const [activityControl, setActivityControl] = useState<LimitType>()
   const [userActivityLimitId, setUserActivityLimitId] = useState<number>(0)
@@ -25,7 +29,9 @@ export function Activity() {
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
-
+  const [isShieldOn, setIsShieldOn] = useState(false)
+  const [userList, setUserList] = useState<[]>()
+  const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
   const rangeArr = [
     {rangeId: 5, range: 5},
     {rangeId: 10, range: 10},
@@ -46,7 +52,7 @@ export function Activity() {
     }
   }, [isDragged])
 
-  const updateUserLimit = async (body: Record<string, string | number>) => {
+  const updateUserLimit = async (body: Record<string, string | number | boolean>) => {
     try {
       const {
         data: {success, errors},
@@ -68,14 +74,15 @@ export function Activity() {
     try {
       const {
         data: {data: data, success, errors},
-      } = await getUserActivity()
+      } = await getUserActivity(selectedTeamMember)
       if (success) {
         setLoader(false)
-        const {range, userActivityLimitId, ...restData} = data
+        const {range, userActivityLimitId, activityShieldEnabled, ...restData} = data
         setRange(+range)
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
+        setIsShieldOn(activityShieldEnabled)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -86,10 +93,9 @@ export function Activity() {
       console.log(err)
     }
   }
-
   useEffect(() => {
     getActivity()
-  }, [])
+  }, [selectedTeamMember])
 
   useEffect(() => {
     if (activityControl && userActivityControl) {
@@ -97,6 +103,43 @@ export function Activity() {
       setInitialRange(activityControl.range)
     }
   }, [activityControl, userActivityControl])
+
+  const handleToggle = async () => {
+    if (isShieldOn) {
+      setIsShieldOn(false)
+      const body: Record<string, number | boolean> = {}
+      body['userActivityLimitId'] = userActivityLimitId
+      body['activityShieldEnabled'] = false
+      updateUserLimit(body)
+    } else {
+      setIsShieldOn(true)
+      const body: Record<string, number | boolean> = {}
+      body['userActivityLimitId'] = userActivityLimitId
+      body['activityShieldEnabled'] = true
+      updateUserLimit(body)
+    }
+  }
+
+  const getUsersList = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getUserList()
+      if (success) {
+        setUserList(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    getUsersList()
+  }, [])
 
   return (
     <>
@@ -122,24 +165,52 @@ export function Activity() {
                   <div className='d-md-flex justify-content-between'>
                     <div>
                       <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
-                        {formatMessage({id: "Today's Activity Limits"})}
+                        {formatMessage({id: 'Daily Activity Limits'})}
                       </h1>
                     </div>
-                    <div>
-                      <select
-                        name=''
-                        id=''
-                        className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                        onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
-                        value={range}
-                      >
-                        {rangeArr &&
-                          rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
-                            <option value={rangeId} key={rangeId}>
-                              {range}
+                    <div className='d-flex justify-content-between'>
+                      <div className='d-flex justify-content-end align-items-center'>
+                        <div className='mb-2'>
+                          {' '}
+                          <ToolTipUI
+                            tooltipText={formatMessage({
+                              id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
+                            })}
+                          />
+                        </div>
+                        <label className='form-label fs-6 fw-bold mx-3'>
+                          {formatMessage({id: 'Range:'})}
+                        </label>
+                        <select
+                          name=''
+                          id=''
+                          className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                          onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
+                          value={range}
+                        >
+                          {rangeArr &&
+                            rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
+                              <option value={rangeId} key={rangeId}>
+                                {range}
+                              </option>
+                            ))}
+                        </select>
+                      </div>
+                      <div className='w-md-50'>
+                        <select
+                          name=''
+                          id=''
+                          className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                          value={selectedTeamMember}
+                          onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
+                        >
+                          {userList?.map(({userId, firstName, lastName}: any) => (
+                            <option value={userId} key={userId}>
+                              {firstName} {lastName}
                             </option>
                           ))}
-                      </select>
+                        </select>
+                      </div>
                     </div>
                   </div>
 
@@ -165,7 +236,11 @@ export function Activity() {
                                         : defaultValue
                                     }
                                     difference={range}
-                                    perDayLimit={activityValue.limited}
+                                    perDayLimit={
+                                      currentUser?.metadata?.activityLimit
+                                        ? activityValue.limited
+                                        : activityValue.full
+                                    }
                                     currentSlider={sliderValues[index]}
                                     userActivityLimitId={userActivityLimitId}
                                     initialRange={initialRange}
@@ -189,18 +264,19 @@ export function Activity() {
                   <div>
                     <div>
                       {' '}
-                      <img
-                        alt='Logo'
-                        src={toAbsoluteUrl('/media/logos/default-dark.svg')}
-                        className='h-50px h-lg-100px w-md-100'
-                      />
+                      <img alt='Logo' src={toAbsoluteUrl('/media/logos/linkedin-shield.svg')} />
                     </div>
                     <div className='mt-5'>
                       <div className='d-flex justify-content-between'>
                         <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
                           {formatMessage({id: 'LinkedIn Profile Shield'})}
                         </h1>{' '}
-                        <Form.Check type='switch' id='custom-switch' />
+                        <Form.Check
+                          type='switch'
+                          id='custom-switch'
+                          checked={isShieldOn}
+                          onChange={handleToggle}
+                        />
                       </div>
                       <div>
                         <p>

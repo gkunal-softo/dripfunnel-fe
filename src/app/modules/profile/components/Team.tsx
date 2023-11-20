@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {Modal, Dropdown} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
@@ -12,6 +12,8 @@ import {RolesName} from '../core/_constants'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {Roles} from '../core/_constants'
+import {resendVerification} from '../../auth/core/_requests'
+import {useTimeFormat} from '../../../hooks/useTimeFormat'
 
 export const Team = ({
   key,
@@ -19,12 +21,14 @@ export const Team = ({
   pendingUserList,
   getUserList,
   getPendingUsers,
+  billingData,
 }: {
   key: number
   userList: any
   pendingUserList: any
   getUserList: any
   getPendingUsers: any
+  billingData: any
 }) => {
   const {formatMessage} = useIntl()
   const [showKebabMenu, setShowKebabMenu] = useState(false)
@@ -44,14 +48,18 @@ export const Team = ({
   const [showDeletePendingInvites, setShowPendingInvites] = useState(false)
   const [selectedInviteId, setSelectedInviteId] = useState<any>()
   const {getDateValue} = useDateFormat()
-  const {getTimeZoneValue} = useTimeZone()
+  const {getTimeValue} = useTimeFormat()
+  const {setUserToken, saveAuth, currentUser} = useAuth()
+
   const UpdateTransferOwnership = async () => {
     try {
       const {
-        data: {success, errors},
+        data: {data, success, errors},
       } = await updateTransferOwnership(userId)
-
       if (success) {
+        await saveAuth(data)
+        setUserToken(data.token)
+        getUserList()
         toast.success(formatMessage({id: 'Transfer Ownership updated'}))
       } else {
         errors.forEach((error: string) => {
@@ -127,6 +135,24 @@ export const Team = ({
       console.log(err)
     }
   }
+
+  const handleResetVerification = async (values: any) => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await resendVerification(values)
+      if (success) {
+        toast.success(formatMessage({id: data}))
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
   return (
     <div className='card row'>
       <div className='card-body'>
@@ -155,6 +181,7 @@ export const Team = ({
                   flag={flag}
                   getUserList={getUserList}
                   getPendingUsers={getPendingUsers}
+                  billingData={billingData}
                 />
               </div>
             </div>
@@ -189,28 +216,29 @@ export const Team = ({
                     userList.map((user: any) =>
                       user.role === Roles.OWNER ? (
                         <>
-                          <tr>
+                          <tr key={user.userId}>
                             <td className='pt-4 min-w-175px'>
                               {user.firstName} {user.lastName}
                             </td>
                             <td className=' min-w-175px'>{RolesName[user.role]}</td>
                             <td className=' min-w-250px'>{user.email}</td>
                             <td className=' min-w-175px'>
-                              {user.updatedAt
+                              {(getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
-                                  ? getDateValue(user.updatedAt?.toString())
-                                  : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                      DateTime.DATE_MED
-                                    )
-                                : '-'}{' '}
-                              {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
+                                : DateTime.fromISO(user.updatedAt).toFormat('dd MMM, yyyy')) +
+                                ' ' +
+                                (getTimeValue(user.updatedAt?.toString())
+                                  ? getTimeValue(user.updatedAt?.toString())
+                                  : DateTime.fromISO(user.updatedAt).toFormat('H:m:s'))}
                             </td>
-                            <td
-                              className='text-center text-primary cursor-pointer  min-w-175px'
-                              onClick={() => setModalShow(!modalShow)}
-                            >
-                              {formatMessage({id: 'Transfer Ownership'})}
-                            </td>
+                            {user.userId === currentUser?.userId && (
+                              <td
+                                className='text-center text-primary cursor-pointer  min-w-175px'
+                                onClick={() => setModalShow(!modalShow)}
+                              >
+                                {formatMessage({id: 'Transfer Ownership'})}
+                              </td>
+                            )}
                           </tr>
                           <div></div>
                         </>
@@ -236,56 +264,57 @@ export const Team = ({
                             </td>
                             <td className='min-w-250px'>{user.email}</td>
                             <td className='min-w-175px'>
-                              {user.updatedAt
+                              {(getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
-                                  ? getDateValue(user.updatedAt?.toString())
-                                  : DateTime.fromISO(user.updatedAt?.toString()).toLocaleString(
-                                      DateTime.DATE_MED
-                                    )
-                                : '-'}{' '}
-                              {user.updatedAt && getTimeZoneValue(user.updatedAt?.toString())}
+                                : DateTime.fromISO(user.updatedAt).toFormat('dd MMM, yyyy')) +
+                                ' ' +
+                                (getTimeValue(user.updatedAt?.toString())
+                                  ? getTimeValue(user.updatedAt?.toString())
+                                  : DateTime.fromISO(user.updatedAt).toFormat('H:m:s'))}
                             </td>
-                            <td className='text-center p-0 min-w-175px'>
-                              <div className='w-100 d-flex justify-content-center position-relative'>
-                                <div id='remove-investor'>
-                                  <Dropdown.Toggle
-                                    className='bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark'
-                                    onClick={() => {
-                                      setShowKebabMenu(!showKebabMenu)
-                                      setShowUserId(user.userId)
-                                    }}
-                                  ></Dropdown.Toggle>
-                                </div>
-                                {showKebabMenu && user.userId === showUserId && (
-                                  <div className='card w-100px h-120px shadow rounded kebab-menu-dropdown cursor-pointer ms-auto'>
-                                    <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
-                                      <div
-                                        className='m-0'
-                                        onClick={() => {
-                                          setEditUserModal(!editUserModal)
-                                          setShowKebabMenu(true)
-                                          getUserData()
-                                          setFlag(true)
-                                        }}
-                                      >
-                                        {formatMessage({id: 'Edit'})}
-                                      </div>
-                                    </div>
-                                    <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
-                                      <div
-                                        className='m-0'
-                                        onClick={() => {
-                                          setShowKebabMenu(!showKebabMenu)
-                                          setDeleteShowModal(!showDeleteModal)
-                                        }}
-                                      >
-                                        {formatMessage({id: 'Delete'})}
-                                      </div>
-                                    </div>
+                            {user.userId !== currentUser?.userId && (
+                              <td className='text-center p-0 min-w-175px'>
+                                <div className='w-100 d-flex justify-content-center position-relative'>
+                                  <div id='remove-investor'>
+                                    <Dropdown.Toggle
+                                      className='bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark'
+                                      onClick={() => {
+                                        setShowKebabMenu(!showKebabMenu)
+                                        setShowUserId(user.userId)
+                                      }}
+                                    ></Dropdown.Toggle>
                                   </div>
-                                )}
-                              </div>
-                            </td>
+                                  {showKebabMenu && user.userId === showUserId && (
+                                    <div className='card w-100px h-120px shadow rounded kebab-menu-dropdown cursor-pointer ms-auto'>
+                                      <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                        <div
+                                          className='m-0'
+                                          onClick={() => {
+                                            setEditUserModal(!editUserModal)
+                                            setShowKebabMenu(true)
+                                            getUserData()
+                                            setFlag(true)
+                                          }}
+                                        >
+                                          {formatMessage({id: 'Edit'})}
+                                        </div>
+                                      </div>
+                                      <div className='border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                        <div
+                                          className='m-0'
+                                          onClick={() => {
+                                            setShowKebabMenu(!showKebabMenu)
+                                            setDeleteShowModal(!showDeleteModal)
+                                          }}
+                                        >
+                                          {formatMessage({id: 'Delete'})}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              </td>
+                            )}
                           </tr>
                           <UserModal
                             title={formatMessage({id: 'Edit User'})}
@@ -296,6 +325,7 @@ export const Team = ({
                             userDetails={userDetails}
                             getUserList={getUserList}
                             getUserApiSpinner={getUserApiSpinner}
+                            billingData={billingData}
                           />
                         </>
                       )
@@ -340,19 +370,22 @@ export const Team = ({
                   {pendingUserList.map((user: any) => (
                     <>
                       <tr key={user.userId}>
-                        <td className='pt-4'>{user.name}</td>
-                        <td>{user.email}</td>
-                        <td>
-                          {user.createdAt
-                            ? getDateValue(user.createdAt?.toString())
-                              ? getDateValue(user.createdAt?.toString())
-                              : DateTime.fromISO(user.createdAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )
-                            : '-'}{' '}
-                          {user.createdAt && getTimeZoneValue(user.createdAt?.toString())}
+                        <td className='pt-4'>
+                          {user.name} {showUserId}
                         </td>
-                        <td
+                        <td>
+                          {user.email} {user.userId}
+                        </td>
+                        <td>
+                          {(getDateValue(user.updatedAt?.toString())
+                            ? getDateValue(user.updatedAt?.toString())
+                            : DateTime.fromISO(user.updatedAt).toFormat('dd MMM, yyyy')) +
+                            ' ' +
+                            (getTimeValue(user.updatedAt?.toString())
+                              ? getTimeValue(user.updatedAt?.toString())
+                              : DateTime.fromISO(user.updatedAt).toFormat('H:m:s'))}
+                        </td>
+                        {/* <td
                           className='text-center text-primary cursor-pointer'
                           onClick={() => {
                             setShowPendingInvites(true)
@@ -360,6 +393,45 @@ export const Team = ({
                           }}
                         >
                           {formatMessage({id: 'Delete'})}
+                        </td> */}
+                        <td className='text-center p-0 min-w-175px'>
+                          <div className='w-100 d-flex justify-content-center position-relative'>
+                            <div id='remove-investor'>
+                              <Dropdown.Toggle
+                                className='bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark'
+                                onClick={() => {
+                                  setShowKebabMenu(!showKebabMenu)
+                                  setShowUserId(user.inviteId)
+                                }}
+                              ></Dropdown.Toggle>
+                            </div>
+                            {showKebabMenu && user.inviteId === showUserId && (
+                              <div className='card h-120px shadow rounded kebab-menu-dropdown cursor-pointer'>
+                                <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                  <div
+                                    className='m-0'
+                                    onClick={() => {
+                                      handleResetVerification({email: user.email})
+                                    }}
+                                  >
+                                    {formatMessage({id: 'Resend invitation'})}
+                                    {showKebabMenu} {user.userId}
+                                  </div>
+                                </div>
+                                <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                  <div
+                                    className='m-0'
+                                    onClick={() => {
+                                      setShowPendingInvites(true)
+                                      setSelectedInviteId(user.inviteId)
+                                    }}
+                                  >
+                                    {formatMessage({id: 'Revoke invitation'})}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         </td>
                       </tr>
                       <div></div>

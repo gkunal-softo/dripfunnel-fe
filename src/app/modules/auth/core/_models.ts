@@ -71,9 +71,18 @@ export interface UserModel {
   socialNetworks?: UserSocialNetworksModel
   company: any
   plan: string | null
+  metadata: metaDataStructure
 }
 
 export type FormikProps = {
   setStatus: (status: string) => void
   setSubmitting: (submitting: boolean) => void
+}
+
+export interface metaDataStructure {
+  activityLimit: boolean
+  campaignLimit: string
+  isCampaignLimit: boolean
+  members: string
+  team: boolean
 }

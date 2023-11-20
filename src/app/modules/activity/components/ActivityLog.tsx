@@ -144,26 +144,27 @@ export function ActivityLog() {
       {loader ? (
         <Spinner />
       ) : (
-        <div className='card p-8'>
-          <PageHeading
-            title={formatMessage({id: 'Activity Log'})}
-            description={formatMessage({
-              id: 'An activity log tracks user actions and system events in chronological order, offering a detailed history of changes.',
-            })}
-            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ACTIVITY.LOG.TITLE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Activity Log'})}
-          ></PageHeading>
-
-          <div className='settings-profile-container me-0 mt-6'>
+        <div>
+          <div className='card p-8'>
+            <PageHeading
+              title={formatMessage({id: 'Activity Log'})}
+              description={formatMessage({
+                id: 'An activity log tracks user actions and system events in chronological order, offering a detailed history of changes.',
+              })}
+              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ACTIVITY.LOG.TITLE'})}
+              breadcrumbs={profileBreadCrumbs}
+              breadcrumbTitle={formatMessage({id: 'Activity Log'})}
+            ></PageHeading>
+          </div>
+          <div className='settings-profile-container me-0 mt-4'>
             <div className='row'>
               <div className='px-0'>
-                <div className='d-md-flex justify-content-md-end gap-4'>
+                <div className='d-md-flex justify-content-md-end gap-4 mb-4'>
                   <div className='w-md-25'>
                     <select
                       name=''
                       id=''
-                      className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                      className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
                       value={selectedUserId}
                       onChange={(e) => handleUserList(e)}
                     >
@@ -178,7 +179,7 @@ export function ActivityLog() {
                     <select
                       name=''
                       id=''
-                      className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                      className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
                       value={selectedCampaignId}
                       onChange={(e) => handleCampaignList(e)}
                     >
@@ -191,8 +192,10 @@ export function ActivityLog() {
                   </div>
                 </div>
                 {!recentActivities.length ? (
-                  <div className='pb-2'>
-                    <NoDataPage />
+                  <div className='py-3 no-data-radius color-white'>
+                    <NoDataPage
+                      noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                    />
                   </div>
                 ) : (
                   <div className='activity-log-container' ref={containerRef}>

@@ -66,19 +66,19 @@
   margin-right: 12px;
 }
 .active-button {
-  font-size: 13px;
   padding: 8px 16px;
-  border-radius: 12px;
-  border: solid var(--orange-color) !important;
+  border-radius: 4px;
+  border: 4px solid var(--orange-color) !important;
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.25);
 }
 .inactive-button {
-  font-size: 14px;
   border: none;
   padding: 8px 16px;
-  height: 50px;
 }
 
 .font-color {
+  font-size: 12px;
+  font-weight: 400;
   color: var(--orange-color) !important;
 }
 .orange {
@@ -86,7 +86,9 @@
   color: white;
 }
 .price-header {
-  font-size: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--plain-black);
 }
 .price {
   color: black;
@@ -95,23 +97,27 @@
 
 .price-text {
   font-size: 24px;
+  font-weight: 700;
 }
 .feature {
-  font-size: 12px;
-  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--plain-black);
 }
 .trial-btn {
-  background-color: var(--orange-color);
-  color: white;
+  background-color: var(--plain-white) !important;
+  border: 1px solid var(--orange-color) !important;
+  color: var(--orange-color) !important;
   border-radius: 25px;
   margin: 0 auto;
   display: table;
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 600;
   padding: 15px;
   &:hover {
-    background-color: var(--orange-color) !important;
+    background-color: var(--plain-white) !important;
+    color: var(--orange-color) !important;
   }
-  opacity: 0.9;
 }
 .trial-btn-professional {
   background-color: white !important;
@@ -131,32 +137,31 @@
   padding: 15px;
 }
 .main-block {
-  height: 40px;
+  height: 60px;
   cursor: pointer;
+  border: 4px solid #e5e2e2;
+  border-radius: 8px;
 }
 .time-period {
-  width: 144px;
-  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--plain-black);
+  width: 132px;
   text-align: center;
   align-items: center;
 }
-// .center-trial-btn:hover {
-//   background-color: white !important;
-//   color: black;
-// }
 .free-trial {
-  font-size: 14px;
-  color: black;
+  font-size: 16px;
+  color: var(--plain-black);
 }
 .currency-width {
-  width: 100px;
-  height: 30px;
+  font-weight: 600;
+  background-color: var(--plain-white);
 }
 .w-70 {
   width: 70%;
 }
 #currency {
-  padding-left: 30px;
   background-repeat: no-repeat;
   background-position: 5px center;
 }
@@ -175,28 +180,21 @@
 .most-popular {
   color: white;
   background-color: var(--orange-color) !important;
-  border-radius: 25px !important;
-  width: 100px;
-  height: 26px;
+  font-size: 13px;
 }
-.most-popular-selected {
-  color: black;
-  background-color: white !important;
-  border-radius: 25px !important;
-  width: 100px;
-  height: 26px;
-}
+
 .selected-card {
-  background-color: var(--orange-color) !important;
+  border: 2px solid var(--orange-color) !important;
 }
 #onboarding .btn:hover {
   opacity: 1;
 }
 .selected-plan {
-  background-color: white !important;
-  color: black !important;
+  background-color: var(--orange-color) !important;
+  color: var(--plain-white) !important;
   &:hover {
-    background-color: white !important;
+    background-color: var(--orange-color) !important;
+    color: var(--plain-white) !important;
   }
 }
 .mb-24px {
@@ -233,16 +231,19 @@
   box-shadow: none !important;
 }
 
-.modal-footer {
-  padding-top: 10px !important;
-  padding-bottom: 10px !important;
-}
-.modal-header {
-  padding-top: 12px !important;
-  padding-bottom: 12px !important;
-}
 @media (min-width: 1100px) {
   .w-lg-35 {
     width: 35%;
   }
+}
+.card-list {
+  height: 270px;
+}
+.info-card {
+  height: 110px;
+  background-color: #f5f8fb;
+}
+
+.apply-coupon-button {
+  margin-left: 96px;
 }

@@ -67,7 +67,7 @@ export const AudiencePageAnalytics = ({
         <>
           <div className='px-8 pt-8'>
             <div className='w-100 bg-white d-flex justify-content-between'>
-              <h4>{formatMessage({id: 'Lists of Leads'})}</h4>
+              <div className='font-size-20 fw-bold'>{formatMessage({id: 'Lists of Leads'})}</div>
               <BasicButton
                 buttonText={formatMessage({id: 'Add Leads'})}
                 height='40px'
@@ -100,6 +100,7 @@ export const AudiencePageAnalytics = ({
             setleadListLoader={setleadListLoader}
             campaignId={campaignId}
             getAllLeadList={getListOfList}
+            leadListLoader={leadListLoader}
           />
         </>
       )}

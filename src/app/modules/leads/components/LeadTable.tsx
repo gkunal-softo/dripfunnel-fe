@@ -244,7 +244,9 @@ const LeadTable = ({
                   </div>
                 </div>
               ) : (
-                <NoDataPage />
+                <NoDataPage
+                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                />
               )}
             </div>
           </div>
@@ -351,7 +353,9 @@ const LeadTable = ({
                     })}
                 </>
               ) : (
-                <NoDataPage flex={true} />
+                <NoDataPage
+                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                />
               )}
             </div>
           </div>

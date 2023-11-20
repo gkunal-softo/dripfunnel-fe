@@ -13,6 +13,7 @@ import {AuthModel, UserModel} from './_models'
 import * as authHelper from './AuthHelpers'
 import {getUserByToken} from './_requests'
 import {WithChildren} from '../../../../_metronic/helpers'
+import {PlanCycle} from '../../onboarding/core/_constants'
 
 type AuthContextProps = {
   auth: AuthModel | undefined
@@ -56,6 +57,32 @@ type AuthContextProps = {
   setPriceId: Dispatch<SetStateAction<string>>
   showBillingSummary: boolean
   setShowBillingSummary: Dispatch<SetStateAction<boolean>>
+  cardDigits: string
+  setCardDigits: Dispatch<SetStateAction<string>>
+  cardBillingDetails: any
+  setCardBillingDetails: Dispatch<SetStateAction<Object>>
+  expiryDateMonth: string
+  setExpiryDateMonth: Dispatch<SetStateAction<string>>
+  expiryDateYear: string
+  setExpiryDateYear: Dispatch<SetStateAction<string>>
+  cardBrand: string
+  setCardBrand: Dispatch<SetStateAction<string>>
+  active: PlanCycle
+  setActive: Dispatch<SetStateAction<PlanCycle>>
+  billingClick: string
+  setBillingClick: Dispatch<SetStateAction<string>>
+  updateCardDetails: boolean
+  setUpdateCardDetails: Dispatch<SetStateAction<boolean>>
+  proRatedData: any
+  setProRatedData: Dispatch<SetStateAction<any>>
+  percentoff: number | null
+  setPercentOff: Dispatch<SetStateAction<any>>
+  invalidCoupon: string
+  setInvalidCoupon: Dispatch<SetStateAction<any>>
+  couponCode: string
+  setCouponCode: Dispatch<SetStateAction<any>>
+  teamLength: number
+  setTeamLength: Dispatch<SetStateAction<number>>
 }
 
 const initAuthContextPropsState = {
@@ -75,7 +102,7 @@ const initAuthContextPropsState = {
   setShowBillingModal: () => {},
   currentState: 'Monthly',
   setCurrentState: () => {},
-  selected: 'Professional',
+  selected: 'Business',
   setSelected: () => {},
   currencyBill: 'USD',
   setCurrencyBill: () => {},
@@ -101,6 +128,32 @@ const initAuthContextPropsState = {
   setPriceId: () => {},
   showBillingSummary: false,
   setShowBillingSummary: () => false,
+  cardDigits: '',
+  setCardDigits: () => {},
+  cardBillingDetails: undefined,
+  setCardBillingDetails: () => {},
+  expiryDateMonth: '',
+  setExpiryDateMonth: () => {},
+  expiryDateYear: '',
+  setExpiryDateYear: () => {},
+  cardBrand: '',
+  setCardBrand: () => {},
+  active: PlanCycle.YEARLY,
+  setActive: () => {},
+  billingClick: '',
+  setBillingClick: () => {},
+  updateCardDetails: false,
+  setUpdateCardDetails: () => false,
+  proRatedData: undefined,
+  setProRatedData: () => {},
+  percentoff: null,
+  setPercentOff: () => {},
+  invalidCoupon: '',
+  setInvalidCoupon: () => {},
+  couponCode: '',
+  setCouponCode: () => {},
+  teamLength: 0,
+  setTeamLength: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -117,7 +170,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [newTeam, setNewTeam] = useState<boolean | undefined>()
   const [showBillingModal, setShowBillingModal] = useState<boolean>(false)
   const [currentState, setCurrentState] = useState<string>('Monthly')
-  const [selected, setSelected] = useState('Professional')
+  const [selected, setSelected] = useState('Business')
   const [currencyBill, setCurrencyBill] = useState('USD')
   const [billingData, setBillingData] = useState<any>()
   const [role, setRole] = useState<any>()
@@ -130,6 +183,19 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [clicked, setClickedId] = useState<string>('')
   const [priceId, setPriceId] = useState<string>('')
   const [showBillingSummary, setShowBillingSummary] = useState(false)
+  const [cardDigits, setCardDigits] = useState<string>('')
+  const [expiryDateMonth, setExpiryDateMonth] = useState<string>('')
+  const [expiryDateYear, setExpiryDateYear] = useState<string>('')
+  const [cardBillingDetails, setCardBillingDetails] = useState<any>()
+  const [cardBrand, setCardBrand] = useState<string>('')
+  const [active, setActive] = useState(PlanCycle.MONTHLY)
+  const [billingClick, setBillingClick] = useState<string>('')
+  const [updateCardDetails, setUpdateCardDetails] = useState<boolean>(false)
+  const [proRatedData, setProRatedData] = useState<any>()
+  const [percentoff, setPercentOff] = useState<number | null>(null)
+  const [invalidCoupon, setInvalidCoupon] = useState<string>('')
+  const [couponCode, setCouponCode] = useState<string>('')
+  const [teamLength, setTeamLength] = useState<number>(0)
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -197,6 +263,32 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setPriceId,
         showBillingSummary,
         setShowBillingSummary,
+        cardDigits,
+        setCardDigits,
+        cardBillingDetails,
+        setCardBillingDetails,
+        expiryDateMonth,
+        setExpiryDateMonth,
+        expiryDateYear,
+        setExpiryDateYear,
+        cardBrand,
+        setCardBrand,
+        active,
+        setActive,
+        billingClick,
+        setBillingClick,
+        updateCardDetails,
+        setUpdateCardDetails,
+        proRatedData,
+        setProRatedData,
+        percentoff,
+        setPercentOff,
+        invalidCoupon,
+        setInvalidCoupon,
+        couponCode,
+        setCouponCode,
+        teamLength,
+        setTeamLength,
       }}
     >
       {children}

@@ -1,24 +1,22 @@
-import React, {useState} from 'react'
+import React, {useState, useEffect} from 'react'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
-import {FileUpload} from '../../../widgets/components/FileUpload'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import TextInput from '../../../widgets/components/Input/TextInput'
+import TextArea from '../../../widgets/components/Input/TextArea'
+import {useCSVReader, formatFileSize} from 'react-papaparse'
 
-export const CampaignModalTab = ({formik}: {formik?: any}) => {
+export const CampaignModalTab = ({
+  formik,
+  setKey,
+}: {
+  formik?: any
+  setKey: (value: number) => void
+}) => {
   const {formatMessage} = useIntl()
-  // useStates
-  const [key, setKey] = useState(1)
-  const [modelStatus, setModelStatus] = useState<boolean>(false)
+  const {CSVReader} = useCSVReader()
 
-  const handleOpen = () => {
-    setModelStatus(true)
-  }
-  const handleClose = () => {
-    setModelStatus(false)
-  }
   return (
     <>
       <>
@@ -30,34 +28,42 @@ export const CampaignModalTab = ({formik}: {formik?: any}) => {
           onClick={(event, tab) => setKey(tab)}
         >
           {
-            <Tab title={formatMessage({id: 'Linkedin Search URL'})} className={`mr-3 mt-2`}>
+            <Tab
+              title={formatMessage({id: 'Linkedin Search URL'})}
+              className={`mr-3 mt-2 fw-bolder text-black`}
+            >
               <div>
                 <div className='mt-4'>
                   <div className='mt-5'>
                     {formatMessage({id: 'Filter profiles in the '})}
                     <span className='text-add-search text-decoration-underline'>
-                      {formatMessage({id: 'Linkedin search'})}
+                      <a href='https://www.linkedin.com/search' target='_blank'>
+                        {formatMessage({id: 'Linkedin search'})}
+                      </a>
                     </span>
                     &nbsp;{formatMessage({id: 'and paste the URL below '})}
                     <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
                     <ToolTipUI
-                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
+                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.SEARCH_URL'})}
                     />
                   </div>
                   <TextInput
                     fieldType={'text'}
-                    label={formatMessage({id: 'Filter profiles in the '})}
                     fieldName={'linkedInURL'}
                     formik={formik}
                     placeholder={formatMessage({id: 'Linkedin search'})}
-                    toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PROFILE_URL'})}
-                    isStarRequired={true}
+                    isStarRequired={false}
+                    isTooltipNotRequired={true}
+                    isMargin={'mb-0'}
                   />
                 </div>
               </div>
             </Tab>
           }
-          <Tab title={formatMessage({id: 'Paste profile URLs'})} className={`mr-3 mt-2`}>
+          <Tab
+            title={formatMessage({id: 'Paste profile URLs'})}
+            className={`mr-3 mt-2 fw-bolder text-black`}
+          >
             <div className='mt-4'>
               <div>
                 <div className='mt-5'>
@@ -67,67 +73,72 @@ export const CampaignModalTab = ({formik}: {formik?: any}) => {
                     tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PASTE_PROFILE_URL'})}
                   />
                 </div>
-                <textarea
-                  required
-                  className='custom-profileUrl-box mt-3 ps-6'
-                  id='w3review'
-                  name='w3review'
-                  placeholder={formatMessage({id: 'https:'})}
-                ></textarea>
+                <TextArea
+                  fieldName={'profileURLs'}
+                  formik={formik}
+                  placeholder={'Leads Profile URLs'}
+                  margin={'m-0 mt-2'}
+                />
               </div>
             </div>
           </Tab>
 
-          <Tab title={formatMessage({id: 'Upload CSV file'})} className='mr-3 mt-2'>
+          <Tab
+            title={formatMessage({id: 'Upload CSV file'})}
+            className='mr-3 mt-2 fw-bolder text-black'
+          >
             <div className='mt-4'>
               <div>
-                <div className='mt-5'>
-                  {formatMessage({id: 'Enter name of the file'})}
-                  <span className='text-danger'>{formatMessage({id: '*'})}</span>
-                  <ToolTipUI
-                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.UPLOAD_CSV_FILE'})}
-                  />
-                </div>
-                <input
-                  type='text'
-                  className='custom-url-box mt-3 ps-6 py-6'
-                  placeholder='Enter file name'
-                  required
-                />
-                <div className='d-flex flex-column align-items-end mt-8' onClick={handleOpen}>
-                  {' '}
-                  <BasicButton
-                    height='40px'
-                    border='1px solid var(--orange-color)'
-                    color='#fff'
-                    textColor='var(--orange-color)'
-                    padding='12px 16px'
-                    buttonText='Upload CSV'
-                    minWidth={56}
-                  />
-                </div>
-                <FileUpload
-                  fileSize={2097152}
-                  maxFileNumber={1}
-                  allowType={[
-                    'image/*',
-                    '.jpg',
-                    '.jpeg',
-                    '.png',
-                    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-                    'application/pdf',
-                    'application/msword',
-                    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-                    'application/vnd.ms-powerpoint',
-                  ]}
-                  metaData={{module: 'doc+img', isProtected: false}}
-                  modalStatus={modelStatus}
-                  handleClose={handleClose}
-                  handleSuccess={(id: number, name: string) => {
-                    console.log('success')
+                <CSVReader
+                  onUploadAccepted={(results: any) => {
+                    const csvData = JSON.stringify(results.data.flat())
+                    formik.setFieldValue('csvFile', csvData)
                   }}
-                />
+                  onDragOver={(event: DragEvent) => {
+                    event.preventDefault()
+                  }}
+                  onDragLeave={(event: DragEvent) => {
+                    event.preventDefault()
+                  }}
+                >
+                  {({getRootProps, acceptedFile, ProgressBar, getRemoveFileProps, Remove}: any) => (
+                    <>
+                      <div {...getRootProps()} className='zone'>
+                        {acceptedFile ? (
+                          <>
+                            <div className='file'>
+                              <div className='info'>
+                                <div className='name'>{acceptedFile.name}</div>
+                                <div className='size'>{formatFileSize(acceptedFile.size)}</div>
+                              </div>
+                              <div className='progress-bar'>
+                                <ProgressBar />
+                              </div>
+                              <div
+                                {...getRemoveFileProps({
+                                  onClick: () => {
+                                    formik.setFieldValue('csvFile', '')
+                                  },
+                                })}
+                                className='remove'
+                                onMouseOver={(event: Event) => {
+                                  event.preventDefault()
+                                }}
+                                onMouseOut={(event: Event) => {
+                                  event.preventDefault()
+                                }}
+                              >
+                                <Remove />
+                              </div>
+                            </div>
+                          </>
+                        ) : (
+                          'Drop CSV file here or click to upload'
+                        )}
+                      </div>
+                    </>
+                  )}
+                </CSVReader>
               </div>
             </div>
           </Tab>

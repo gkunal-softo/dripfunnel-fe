@@ -17,6 +17,7 @@ import TextInput from '../../../widgets/components/Input/TextInput'
 import {toast} from 'react-toastify'
 import {useParams} from 'react-router-dom'
 import {WorkingHourValue} from '../../core/_models'
+import * as Yup from 'yup'
 
 export const TimePreferences = ({
   timezoneId,
@@ -33,6 +34,7 @@ export const TimePreferences = ({
   submitStep,
   setIsApiCalled,
   campaignName,
+  getCampaignData,
 }: {
   timezoneId: number | undefined
   setTimezonId: React.Dispatch<React.SetStateAction<number | undefined>>
@@ -45,9 +47,10 @@ export const TimePreferences = ({
   isCampaignDetails: boolean
   workingHourId?: number | undefined
   prevStep?: () => void
-  submitStep?: () => void | undefined
+  submitStep?: () => void
   setIsApiCalled?: React.Dispatch<React.SetStateAction<boolean>> | undefined
   campaignName?: string | undefined
+  getCampaignData?: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [timeZoneOptions, setTimezoneOptions] = useState<[]>([])
@@ -130,6 +133,7 @@ export const TimePreferences = ({
       )
       if (success) {
         toast.success(formatMessage({id: 'Time preferences updated successfully'}))
+        if (getCampaignData) getCampaignData()
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -187,6 +191,26 @@ export const TimePreferences = ({
     timezoneDefaultValue()
   }, [userTimeZone])
 
+  const timePreferenceValidationSchema = Yup.object().shape({
+    timezone: Yup.string().required('Time Zone is required'),
+    startTime: Yup.string().required('Start Time is required'),
+    endTime: Yup.string()
+      .required('End Time is required')
+      .when('startTime', (startTime, schema) => {
+        return schema.test({
+          test: function (endTime: string) {
+            const startHour = parseInt(startTime, 10)
+            const endHour = parseInt(endTime, 10)
+            return (
+              startHour < endHour ||
+              this.createError({message: 'End Time cannot be before Start Time'})
+            )
+          },
+        })
+      }),
+    weekend: Yup.boolean(),
+  })
+
   return (
     <>
       {loader ? (
@@ -197,7 +221,7 @@ export const TimePreferences = ({
             <PageHeading
               title={formatMessage({id: 'Time preference setting'})}
               description={formatMessage({
-                id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+                id: 'Please select your desired timezone and time duration for your campaign to run',
               })}
               tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TIME'})}
               breadcrumbs={profileBreadCrumbs}
@@ -209,6 +233,8 @@ export const TimePreferences = ({
           <Formik
             initialValues={initialValues}
             onSubmit={isCampaignDetails ? updateWorkingHour : createWorkingHour}
+            validationSchema={timePreferenceValidationSchema}
+            validateOnMount
           >
             {(formik) => {
               if (timezoneId) {
@@ -220,7 +246,7 @@ export const TimePreferences = ({
               return (
                 <>
                   <Form>
-                    <div className={`${!isCampaignDetails ? 'mt-md-8' : ''} w-100`}>
+                    <div className={`${!isCampaignDetails ? 'mt-md-10' : ''} w-100`}>
                       <div className=' w-100'>
                         <div>
                           <div className='col-md-8'>
@@ -238,7 +264,7 @@ export const TimePreferences = ({
                             </div>
                           </div>
                         </div>
-                        <div className='mb-6 '>
+                        <div>
                           <div className='col-md-8'>
                             <div className='row'>
                               <SelectInput
@@ -290,18 +316,8 @@ export const TimePreferences = ({
                         {!isCampaignDetails && (
                           <>
                             <BasicButton
-                              buttonText={formatMessage({id: 'Go Back'})}
+                              buttonText={formatMessage({id: 'Back'})}
                               onClick={prevStep}
-                              height='40px'
-                              border='1px solid #ff8f55'
-                              color='white'
-                              textColor='#ff8f55'
-                              padding='12px 24px'
-                              minWidth={52}
-                            />
-
-                            <BasicButton
-                              buttonText={formatMessage({id: 'Cancel'})}
                               height='40px'
                               border='1px solid #ff8f55'
                               color='white'
@@ -311,11 +327,14 @@ export const TimePreferences = ({
                             />
                           </>
                         )}
-
                         <CustomButton
                           isSubmitting={formik.isSubmitting}
                           isValid={formik.isValid}
-                          buttonText={formatMessage({id: 'Save'})}
+                          buttonText={
+                            !isCampaignDetails
+                              ? formatMessage({id: 'Save & Proceed'})
+                              : formatMessage({id: 'Save'})
+                          }
                           height={40}
                           marginButtom={'m-0'}
                         />

@@ -69,7 +69,7 @@
 }
 
 .kebab-menu-dropdown {
-  position: absolute;
+  position: absolute !important;
   bottom: calc(80%);
   left: 0;
   z-index: 999;
@@ -79,7 +79,9 @@
     }
   }
 }
-
+.bi-three-dots-vertical::after {
+  content: none;
+}
 @mixin transition {
   transition: all 200ms ease;
 }
@@ -161,4 +163,41 @@
   margin-left: 0px !important;
   font-size: 14px;
   font-weight: 600;
+}
+
+.payment-method {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stripe-color {
+  color: var(--orange-color);
+}
+
+.card-digits::before {
+  content: '• ';
+  color: #808080;
+  display: inline;
+  padding-right: 10px;
+}
+.card-brand {
+  background-color: #d9d9d9;
+  width: 32px;
+  height: 21px;
+}
+.color-grey {
+  color: #808080;
+}
+
+.table-border-top-left {
+  border-top-left-radius: 0.625rem;
+}
+.table-border-top-right {
+  border-top-right-radius: 0.625rem;
+}
+.table-border-bottom-left {
+  border-bottom-left-radius: 0.625rem;
+}
+.table-border-bottom-right {
+  border-bottom-right-radius: 0.625rem;
 }

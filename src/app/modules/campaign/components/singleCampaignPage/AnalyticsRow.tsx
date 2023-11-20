@@ -1,4 +1,4 @@
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
@@ -17,6 +17,7 @@ import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/c
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {DateTime} from 'luxon'
+import {useTimeFormat} from '../../../../hooks/useTimeFormat'
 
 export const AnalyticsRow = ({
   key,
@@ -41,11 +42,17 @@ export const AnalyticsRow = ({
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
+  const {getTimeValue} = useTimeFormat()
   // useStates
   const [openDeleteModal, setOpenDeleteModal] = useState<boolean>(false)
   const [deletingCampaignInside, setDeletingCampaignInside] = useState<boolean>(false)
   const {getDateValue} = useDateFormat()
   const [updateToggle, setUpdateToggle] = useState<boolean>(false)
+  const [campaignStatusStr, setCampaignStatusStr] = useState<string | undefined>(data?.status)
+
+  useEffect(() => {
+    setCampaignStatusStr(data?.status)
+  }, [data?.status])
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -95,8 +102,10 @@ export const AnalyticsRow = ({
       return null
     } else {
       if (data?.status === campaignStatus.INACTIVE) {
+        setCampaignStatusStr(campaignStatus.ACTIVE)
         updateInactiveToActive(data?.campaignId)
       } else if (data?.status === campaignStatus.ACTIVE) {
+        setCampaignStatusStr(campaignStatus.INACTIVE)
         updateActiveToInactive(data!.campaignId)
       }
     }
@@ -139,7 +148,7 @@ export const AnalyticsRow = ({
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
-              id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+              id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
             breadcrumbs={campaignDetailsBreadCrumbs}
@@ -153,7 +162,7 @@ export const AnalyticsRow = ({
               <tbody key={key}>
                 <tr className='campaign-row bg-white position-relative'>
                   <td className=''>
-                    <div className='d-flex justify-content-md-start cursor-pointer'>
+                    <div className='d-flex justify-content-md-start'>
                       <div className='mt-md-1'>
                         <img
                           className='me-3'
@@ -162,12 +171,10 @@ export const AnalyticsRow = ({
                           width='64px'
                         />
                       </div>
-                      <div>
+                      <div className='text-black font-size-14 font-weight-600 d-flex align-items-center'>
                         {' '}
-                        <p className='table-body-dynamic-text text-black font-size-14 font-weight-600'>
-                          {data?.name}
-                        </p>
-                        <div className='col-md-10 h-6px progress w-150px'>
+                        {data?.name}
+                        {/* <div className='col-md-10 h-6px progress w-150px'>
                           <div
                             className='progress-bar'
                             role='progressbar'
@@ -176,7 +183,7 @@ export const AnalyticsRow = ({
                             }}
                           ></div>
                         </div>
-                        <p className='progress-bar-text'>68</p>
+                        <p className='progress-bar-text'>68</p> */}
                       </div>
                     </div>
                   </td>
@@ -287,20 +294,30 @@ export const AnalyticsRow = ({
                         <span className=''>
                           {' '}
                           <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.CAMPAIGN.CREATED_DATE',
-                            })}
+                            tooltipText={
+                              (getDateValue(data?.createdAt?.toString())
+                                ? getDateValue(data?.createdAt?.toString())
+                                : data?.createdAt &&
+                                  DateTime.fromISO(data?.createdAt).toFormat('dd MMM, yyyy')) +
+                              ' ' +
+                              (getTimeValue(data?.createdAt?.toString())
+                                ? getTimeValue(data?.createdAt?.toString())
+                                : data?.createdAt &&
+                                  DateTime.fromISO(data?.createdAt).toFormat('H:m:s'))
+                            }
                           />
                         </span>
                       </p>
                     </div>
-                    <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created'})}</p>
+                    <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created At'})}</p>
                   </td>
                   <td className='pt-3'>
                     <div className='d-flex flex-column'>
                       <div
                         className={`toggle-button ${
-                          data?.status === campaignStatus.ACTIVE ? 'active' : 'not-active'
+                          campaignStatusStr === campaignStatus.ACTIVE
+                            ? 'active cursor-pointer'
+                            : 'not-active cursor-pointer'
                         } mt-n2`}
                         onClick={toggle}
                       >
@@ -308,9 +325,9 @@ export const AnalyticsRow = ({
                       </div>
                       <div className='mt-4'>
                         <p className='me-5 mt-n2 table-body-fix-text active-text'>
-                          {data?.status === campaignStatus.ACTIVE
+                          {campaignStatusStr === campaignStatus.ACTIVE
                             ? 'Active'
-                            : data?.status === campaignStatus.INACTIVE
+                            : campaignStatusStr === campaignStatus.INACTIVE
                             ? 'Inactive'
                             : 'Draft'}
                         </p>

@@ -15,6 +15,7 @@ import {
   profileBreadCrumbs,
   userInitialValues,
   localeInitialValues,
+  Roles,
 } from '../../../../app/modules/profile/core/_constants'
 import {useEffect, useMemo, useState} from 'react'
 import {useAuth} from '../../../../app/modules/auth'
@@ -35,6 +36,8 @@ import {Team} from '../../../../app/modules/profile/components/Team'
 import {toAbsoluteUrl} from '../../../helpers'
 import {Transaction} from '../../../../app/modules/profile/components/Transaction'
 import {PageHeading} from '../../../../app/modules/template/components/PageHeading'
+import {SelectPlanModal} from '../../../../app/modules/profile/components/SelectPlanModal'
+import NoDataPage from '../../../../app/modules/widgets/components/NoDataPage'
 
 const ToolbarWrapper = () => {
   const location = useLocation()
@@ -58,7 +61,7 @@ const ToolbarWrapper = () => {
   const [imgName, setImgName] = useState<string>()
   const [countryOptions, setcountryOptions] = useState<any[]>([])
   const [getLocaleApiLoading, setGetLocaleApiLoading] = useState(false)
-  const {getBillingDetailsAPI, onAccessBillingPortal} = useGetBillingData()
+  const {onAccessBillingPortal} = useGetBillingData()
   const [referral, setReferral] = useState<string>()
   const [paypalId, setPaypalId] = useState<string>()
   const [totalEarning, setTotalEarning] = useState<string>()
@@ -72,9 +75,16 @@ const ToolbarWrapper = () => {
   const [searchParams] = useSearchParams()
   const tabKey = useMemo(() => searchParams.get('tabKey'), [])
   const [runTimezoneApi, setRunTimezoneApi] = useState<boolean>(false)
-  const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(false)
+  const [runUserDetailsApi, setRunUserDetailsApi] = useState<boolean>(true)
   const [runCardDetailsApi, setRunCardDetailsApi] = useState<boolean>(false)
-
+  const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
+  const [transactionDetails, setTransactionDetails] = useState<boolean>(false)
+  const [referralTabData, setReferralTabData] = useState<boolean>(false)
+  const [teamTabData, setTeamTabData] = useState<boolean>(false)
+  const [linkedinName, setLinkedinName] = useState<string>('')
+  const [linkedinUrl, setLinkedinUrl] = useState<string>('')
+  const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
+  const [selectPlanModal, setSelectPlanModal] = useState<boolean>(false)
   // api calling starts
   //Billing API Call
 
@@ -86,41 +96,45 @@ const ToolbarWrapper = () => {
     }
   }, [billingData]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    const getProfileInfo = async () => {
-      try {
-        setApiLoading(true)
-        const {
-          data: {success, data, errors},
-        } = await profileData()
-        if (success) {
-          setApiLoading(false)
-          setImgName(data.profileImage)
-          setCurrentUser({
-            ...currentUser,
-            firstName: data.firstName,
-            profileImg: data.profileImage,
-          })
-          userInitialValues.firstName = data.firstName
-          userInitialValues.lastName = data.lastName
-          userInitialValues.email = data.email
-          userInitialValues.contact = data.contact!
-          userInitialValues.country = data.countryId!
-          userInitialValues.profileImageId = data.profileImageId!
-          setLinkedinEmail(data.linkedInEmail)
-        } else if (errors) {
-          setApiLoading(false)
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      } catch (err) {
+  const getProfileInfo = async () => {
+    try {
+      setApiLoading(true)
+      const {
+        data: {success, data, errors},
+      } = await profileData()
+      if (success) {
         setApiLoading(false)
-        console.log(err)
+        setImgName(data.profileImage)
+        setCurrentUser({
+          ...currentUser,
+          firstName: data.firstName,
+          profileImg: data.profileImage,
+        })
+        userInitialValues.firstName = data.firstName
+        userInitialValues.lastName = data.lastName
+        userInitialValues.email = data.email
+        userInitialValues.contact = data.contact!
+        userInitialValues.country = data.countryId!
+        userInitialValues.profileImageId = data.profileImageId!
+        setServerProvisioned(data.serverProvisioned)
+        setLinkedinEmail(data.linkedInEmail)
+        setLinkedinName(data.linkedInName)
+        setLinkedinUrl(data.linkedInUrl)
+        setRunUserDetailsApi(false)
+        setuserUpdatedAt(data.updatedAt)
+      } else if (errors) {
+        setApiLoading(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+        setRunUserDetailsApi(false)
       }
+    } catch (err) {
+      setApiLoading(false)
+      console.log(err)
+      setRunUserDetailsApi(false)
     }
-    getProfileInfo()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }
 
   useEffect(() => {
     const fetchCountry = async () => {
@@ -136,8 +150,10 @@ const ToolbarWrapper = () => {
       })
       setcountryOptions([...countriesData])
     }
-    fetchCountry()
-  }, [])
+    if (runUserDetailsApi) {
+      fetchCountry()
+    }
+  }, [runUserDetailsApi])
   // api calling ends
 
   useEffect(() => {
@@ -164,8 +180,10 @@ const ToolbarWrapper = () => {
         console.log(err)
       }
     }
-    getCompanyMeta()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (runTimezoneApi) {
+      getCompanyMeta()
+    }
+  }, [runTimezoneApi]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const getReferral = async () => {
     try {
@@ -195,28 +213,24 @@ const ToolbarWrapper = () => {
         setTotalReferred(data.totalReferred)
         setTotalPaidUsers(data.user_trail_referred)
         setTotalTrialUsers(data.user_subscribed_referred)
+        setReferralTabData(false)
       } else {
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setReferralTabData(false)
       }
     } catch (err) {
       console.log(err)
+      setReferralTabData(false)
     }
   }
   useEffect(() => {
-    getReferral()
-    totalReferralEarning()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    const getBillingDetails = async () => {
-      const result = await getBillingDetailsAPI()
-      setBillingData(result?.billingDetails)
-      setPriceId(result?.billingDetails?.plan?.id)
+    if (referralTabData) {
+      getReferral()
+      totalReferralEarning()
     }
-    getBillingDetails()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [referralTabData]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const getPendingUserList = async () => {
     try {
@@ -241,19 +255,24 @@ const ToolbarWrapper = () => {
       } = await getUserList()
       if (success) {
         setUserList(data)
+        setTeamTabData(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setTeamTabData(false)
       }
     } catch (err) {
       console.log(err)
+      setTeamTabData(false)
     }
   }
   useEffect(() => {
-    getUsersList()
-    getPendingUserList()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    if (teamTabData) {
+      getUsersList()
+      getPendingUserList()
+    }
+  }, [teamTabData]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!config.app?.toolbar?.display) {
     return null
   }
@@ -263,16 +282,21 @@ const ToolbarWrapper = () => {
       const {
         data: {data},
       } = await getTransactionData()
-
-      setTransactionData(data)
+      {
+        setTransactionData(data)
+        setTransactionDetails(false)
+      }
     } catch (error) {
       console.log(error)
+      setTransactionDetails(false)
     }
   }
 
   useEffect(() => {
-    getTransactions()
-  }, [])
+    if (transactionDetails) {
+      getTransactions()
+    }
+  }, [transactionDetails])
 
   const isPageTitleVisible = showPageTitle(
     config.app?.toolbar?.layout,
@@ -308,7 +332,7 @@ const ToolbarWrapper = () => {
             </div>
             <Tabs
               activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
-              className='font-size-13 py-4'
+              className='font-size-13 pt-4'
               ulClassName='text-muted  dark-border setting-tabs'
               activityClassName='bg-primary'
               onClick={(event, tab) => {
@@ -317,15 +341,21 @@ const ToolbarWrapper = () => {
                   setRunUserDetailsApi(true)
                 } else if (tab === 2) {
                   setRunCardDetailsApi(true)
+                } else if (tab === 3) {
+                  setTransactionDetails(true)
                 } else if (tab === 4 && selected === 'Starter') {
-                  setShowBillingModal(true)
+                  setSelectPlanModal(true)
+                } else if (tab === 4) {
+                  setTeamTabData(true)
                 } else if (tab === 5) {
                   setRunTimezoneApi(true)
+                } else if (tab === 6) {
+                  setReferralTabData(true)
                 }
               }}
             >
-              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2'>
-                <div className='mt-8'>
+              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2 fw-bolder text-black'>
+                <div className='mt-4'>
                   <User
                     key={key}
                     getApiLoading={getApiLoading}
@@ -334,17 +364,19 @@ const ToolbarWrapper = () => {
                     countryOptions={countryOptions}
                     linkedinEmail={linkedinEmail}
                     runUserDetailsApi={runUserDetailsApi}
-                    setRunUserDetailsApi={setRunUserDetailsApi}
+                    serverProvisioned={serverProvisioned}
+                    getProfileInfo={getProfileInfo}
+                    linkedinName={linkedinName}
+                    linkedinUrl={linkedinUrl}
+                    userUpdatedAt={userUpdatedAt}
                   />
                 </div>
               </Tab>
 
               <Tab
                 title={formatMessage({id: 'Billing'})}
-                className={`mr-3 mt-2 ${
-                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
-                    ? 'd-block'
-                    : 'd-none'
+                className={`mr-3 mt-2  fw-bolder text-black ${
+                  currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'
                 }`}
               >
                 <div className='mt-4'>
@@ -361,10 +393,8 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Transactions'})}
-                className={`mr-3 mt-2 ${
-                  currentUser?.role === 'owner' || currentUser?.role === 'admin'
-                    ? 'd-block'
-                    : 'd-none'
+                className={`mr-3 mt-2 fw-bolder text-black ${
+                  currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'
                 }`}
               >
                 <div className='mt-4'>
@@ -381,7 +411,7 @@ const ToolbarWrapper = () => {
                           src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
                           alt='lock icon'
                           width={15}
-                          className={`me-2 ${
+                          className={`me-2  ${
                             billingData?.productName === 'Starter' ? 'd-block' : 'd-none'
                           }`}
                           height={15}
@@ -391,7 +421,9 @@ const ToolbarWrapper = () => {
                     </div>
                   ) as any
                 }
-                className={`mr-3 mt-2 ${currentUser?.role === 'member' ? 'd-none' : 'd-block'}`}
+                className={`mr-3 mt-2 fw-bolder text-black ${
+                  currentUser?.role === 'member' ? 'd-none' : 'd-block'
+                }`}
               >
                 {billingData?.productName !== 'Starter' && (
                   <div className='mt-4'>
@@ -401,12 +433,13 @@ const ToolbarWrapper = () => {
                       pendingUserList={pendingUsersList}
                       getUserList={getUsersList}
                       getPendingUsers={getPendingUserList}
+                      billingData={billingData}
                     />
                   </div>
                 )}
               </Tab>
 
-              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2'>
+              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2 fw-bolder text-black'>
                 <div className='mt-4'>
                   <Locale
                     key={key}
@@ -417,9 +450,15 @@ const ToolbarWrapper = () => {
                 </div>
               </Tab>
 
-              <Tab title={formatMessage({id: 'Referral'})} className='mr-3 mt-2'>
+              <Tab
+                title={formatMessage({id: 'Referral'})}
+                className='mr-3 mt-2 fw-bolder text-black'
+              >
                 <div className='mt-4'>
-                  <Referral
+                  <div className='card py-4'>
+                    <NoDataPage noDataText={formatMessage({id: 'Coming Soon'})} />
+                  </div>
+                  {/* <Referral
                     key={key}
                     paypalId={paypalId}
                     referral={referral}
@@ -428,13 +467,22 @@ const ToolbarWrapper = () => {
                     setPaypalId={setPaypalId}
                     totalPaidUsers={totalPaidUsers}
                     totalTrialUsers={totalTrialUsers}
-                  />
+                  /> */}
                 </div>
               </Tab>
             </Tabs>
           </>
         )}
       </div>
+      <SelectPlanModal
+        selectPlanModal={selectPlanModal}
+        setSelectPlanModal={setSelectPlanModal}
+        setShowBillingModal={setShowBillingModal}
+        setBillingData={setBillingData}
+        setPriceId={setPriceId}
+        runCardDetailsApi={runCardDetailsApi}
+        runUserDetailsApi={runUserDetailsApi}
+      ></SelectPlanModal>
     </div>
   )
 }

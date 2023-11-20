@@ -78,12 +78,16 @@ export const ActivityLogs = () => {
         <Spinner />
       ) : (
         <div className='settings-profile-container p-8 me-0'>
-          <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Activity logs'})}</div>
+          <div className='font-size-20 fw-bold pb-7'>{formatMessage({id: 'Activity logs'})}</div>
 
           <div className='card row'>
             <div className='card-body p-0 m-0'>
               {!allActivities.length ? (
-                <NoDataPage />
+                <NoDataPage
+                  noDataText={formatMessage({
+                    id: 'You havent created any workflow yet, Please go to the workflow menu and create a new workflow',
+                  })}
+                />
               ) : (
                 <div className='activity-log-container' ref={containerRef}>
                   {allActivities.map((activity: Activity, index: number) => (

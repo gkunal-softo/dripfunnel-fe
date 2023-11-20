@@ -15,35 +15,9 @@ import LeadsRoutes from '../modules/leads/LeadsRoutes'
 import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 import TemplateRoutes from '../modules/template/TemplateRoutes'
 import {LoadingPage} from '../modules/onboarding/components/LoadingPage'
-import {
-  checkChallenge,
-  getLinkedinMessage,
-  postLinkedinMessage,
-} from '../modules/onboarding/core/_requests'
-import {toast} from 'react-toastify'
+
 const PrivateRoutes = () => {
   const {currentUser} = useAuth()
-  const getMessage = async () => {
-    try {
-      const {
-        data: {data, success, errors},
-      } = await getLinkedinMessage()
-      if (success) {
-        if (data.linkedInError != null) {
-          toast.error(data.linkedInError)
-          await postLinkedinMessage()
-        }
-      }
-    } catch (err) {
-      console.log(err)
-    }
-  }
-
-  useEffect(() => {
-    setInterval(async () => {
-      await getMessage()
-    }, 5000)
-  }, [])
 
   return (
     <>

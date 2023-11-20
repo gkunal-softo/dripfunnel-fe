@@ -1,15 +1,20 @@
 import axios from 'axios'
+import {BILLING_DATA} from '../../profile/core/_requests'
 const API_URL = process.env.REACT_APP_BASE_API_URL
 const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
 
 export const GET_FILE_URL = `${API_URL}/file`
-const GET_PLAN_URL = `${API_URL}/stripe/plans`
+const GET_PLAN_URL = `${API_URL}/plans`
 const GET_CHECK_CHALLENGE = `${API_URL}/user/check-challenge`
 const PUT_LINKEDIN_OTP = `${API_URL}/user/setOtp`
 const GET_LINKEDIN_MESSAGE = `${API_URL}/user/get/linkedin-message`
 const POST_LINKEDIN_MESSAGE = `${API_URL}/user/post/linkedin-message`
 const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
+const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
+const PRO_RATED_PRICE = `${API_URL}/billing/proration`
+const UPDATE_CARD_DETAILS = `${API_URL}/billing/update-card`
+const COUPON_DISCOUNT = `${API_URL}/billing/coupon`
 //getLocation
 
 //get all plans
@@ -53,13 +58,60 @@ export const putLinkedInOTP = (linkedinOtp: string) => {
   })
 }
 //proceed to payment
-export const postProceedToPayment = (paymentToken: string, priceId: string, currencyId: string) => {
+export const postProceedToPayment = (
+  paymentToken: string,
+  priceId: string,
+  currencyId: string,
+  promoCode?: string
+) => {
   const payload = {
     paymentToken,
     priceId,
     currencyId,
+    promoCode,
   }
   return axios.post(PROCEED_TO_PAYMENT, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const handleDownGradeApi = (
+  planName: string,
+  priceId: string,
+  currencyId: string,
+  downgrade?: boolean,
+  promoCode?: string
+) => {
+  const payload = {
+    planName,
+    priceId,
+    currencyId,
+    promoCode,
+    downgrade,
+  }
+  return axios.put(BILLING_DATA, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+//proceed to payment if card is already there
+export const postProceedToPaymentCard = (
+  planName: string,
+  priceId: string,
+  currencyId: string,
+  promoCode?: string
+) => {
+  const payload = {
+    planName,
+    priceId,
+    currencyId,
+    promoCode,
+  }
+  return axios.put(BILLING_DATA, payload, {
     validateStatus() {
       return true
     },
@@ -74,16 +126,79 @@ export const getLinkedinMessage = () => {
   })
 }
 
-export const postLinkedinMessage = () => {
-  return axios.post(POST_LINKEDIN_MESSAGE, '', {
+export const postLinkedinMessage = (message: string) => {
+  return axios.post(
+    POST_LINKEDIN_MESSAGE,
+    {message: message},
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
+}
+//card details
+export const cardDetails = () => {
+  return axios.get(`${GET_CARD_DETAILS}`, {
     validateStatus() {
       return true
     },
   })
 }
-//card details
-export const cardDetails = () => {
-  return axios.get(`${GET_CARD_DETAILS}`, {
+
+export const provisionResources = () => {
+  return axios.post(`${PROVISION_RESOURCES}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const proceedToProRated = (priceId: string, currencyId: string) => {
+  return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}&&currencyId=${currencyId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const updateCard = (
+  updateType: string,
+  cardToken?: string | undefined,
+  name?: string | undefined,
+  line1?: string | undefined,
+  line2?: string | undefined,
+  city?: string | undefined,
+  country?: string | undefined,
+  state?: string | undefined,
+  postal_code?: string | undefined
+) => {
+  const payload =
+    updateType === 'address'
+      ? {
+          updateType,
+          name,
+          line1,
+          line2,
+          city,
+          country,
+          state,
+          postal_code,
+        }
+      : {
+          updateType,
+          cardToken,
+        }
+
+  return axios.post(UPDATE_CARD_DETAILS, payload, {
+    validateStatus(status) {
+      return true
+    },
+  })
+}
+
+export const applyCouponDiscount = (coupon: string) => {
+  return axios.get(`${COUPON_DISCOUNT}/${coupon}`, {
     validateStatus() {
       return true
     },

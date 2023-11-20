@@ -93,7 +93,7 @@ export const SelectWorkflowPage = ({
         } = await createWorkFlow(campaignIdAsNumber, selectCard)
         if (success) {
           submitStep()
-          toast.success(formatMessage({id: 'Template Selected successfully'}))
+          toast.success(formatMessage({id: 'Workflow Selected successfully'}))
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -114,21 +114,23 @@ export const SelectWorkflowPage = ({
   return (
     <>
       <div className='gap-2 w-100 p-8'>
-        <PageHeading
-          title={formatMessage({id: 'Select a template'})}
-          description={formatMessage({
-            id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
-          })}
-          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
-          breadcrumbs={profileBreadCrumbs}
-          breadcrumbTitle={
-            formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a template`
-          }
-        ></PageHeading>
-        <div className='row g-6 g-xl-9'>
+        <div className='mb-4'>
+          <PageHeading
+            title={formatMessage({id: 'Select a Workflow'})}
+            description={formatMessage({
+              id: 'Please choose the workflow to define the sequence of actions during the campaign execution',
+            })}
+            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
+            breadcrumbs={profileBreadCrumbs}
+            breadcrumbTitle={
+              formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a workflow`
+            }
+          ></PageHeading>
+        </div>
+        <div className=''>
           <Tabs
             activeTab={1}
-            className='font-size-14 mt-7 px-2'
+            className='font-size-14'
             ulClassName='text-black dark-border setting-tabs'
             activityClassName='active-primary initial-width'
             onClick={(event, tab) => {
@@ -141,20 +143,20 @@ export const SelectWorkflowPage = ({
             }}
           >
             {
-              <Tab
-                title={formatMessage({id: 'System Templates'})}
-                className={`mr-3 mt-2`}
-                key={key}
-              >
+              <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
                 <div>
-                  <div className='gap-3'>
-                    <div className='row g-6 g-xl-9 p-5'>
+                  <div className='gap-3 mt-4'>
+                    <div className='row g-5 d-flex align-content-stretch flex-wrap'>
                       {!loader ? (
                         !systemTemplates.length ? (
-                          <NoDataPage />
+                          <NoDataPage
+                            noDataText={formatMessage({
+                              id: 'Oops!! The screen is currently empty.',
+                            })}
+                          />
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
-                            <div className='col-md-5 col-xl-3' key={item.workflowId}>
+                            <div className='col px-3 template-col' key={item.workflowId}>
                               <button
                                 className='btn p-0 m-0 w-100'
                                 onClick={() => selectWorkFlow(item.workflowId)}
@@ -163,7 +165,7 @@ export const SelectWorkflowPage = ({
                                   name={item.name}
                                   user={item.user}
                                   thumbnailImg={toAbsoluteUrl(
-                                    '/media/illustrations/misc/workflow.svg'
+                                    '/media/illustrations/misc/workflowImg.svg'
                                   )}
                                   selectedCardId={selectedCardId}
                                   cardId={item.workflowId}
@@ -183,27 +185,31 @@ export const SelectWorkflowPage = ({
                 </div>
               </Tab>
             }
-            <Tab title={formatMessage({id: 'User Templates'})} className={`mr-3 mt-2`}>
+            <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
               <div>
-                <div className='gap-3'>
-                  <div className='row g-6 g-xl-9 p-5'>
+                <div className='gap-3 mt-4'>
+                  <div className='row g-5 d-flex align-content-stretch flex-wrap'>
                     {loader ? (
                       <div className='spinner'>
                         <Spinner />
                       </div>
                     ) : !userTemplates.length ? (
-                      <NoDataPage />
+                      <NoDataPage
+                        noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                      />
                     ) : (
                       userTemplates?.map((item: workflowAction) => (
-                        <div className='col-md-5 col-xl-3' key={item.workflowId}>
+                        <div className='col px-3 template-col' key={item.workflowId}>
                           <button
-                            className='btn p-0 m-0'
+                            className='btn p-0 m-0 w-100'
                             onClick={() => selectWorkFlow(item.workflowId)}
                           >
                             <WorkflowCards
                               name={item.name}
                               user={item.user}
-                              thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflow.svg')}
+                              thumbnailImg={toAbsoluteUrl(
+                                '/media/illustrations/misc/workflowImg.svg'
+                              )}
                               selectedCardId={selectedCardId}
                               cardId={item.workflowId}
                               saveOn={item.updatedAt ? item.updatedAt : ''}
@@ -227,17 +233,7 @@ export const SelectWorkflowPage = ({
                 textColor='var(--orange-color)'
                 padding='12px 16px'
                 onClick={prevStep}
-                buttonText='Go Back'
-                minWidth={56}
-              />
-              <BasicButton
-                height='40px'
-                border='1px solid var(--orange-color)'
-                color='#fff'
-                textColor='var(--orange-color)'
-                padding='12px 16px'
-                onClick={() => navigate('/updates/templates')}
-                buttonText='Cancel'
+                buttonText='Back'
                 minWidth={56}
               />
 
@@ -247,7 +243,7 @@ export const SelectWorkflowPage = ({
                 color='#e88b5b'
                 textColor='white'
                 padding='12px 24px'
-                buttonText='Select template'
+                buttonText='Select Workflow'
                 minWidth={56}
                 onClick={selectWorkflow}
                 disabled={saveBtnWorkflow}

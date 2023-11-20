@@ -4,10 +4,16 @@ import OutsideClickHandler from 'react-outside-click-handler'
 import {TreeNodeDropdown} from './TreeNodeDropdown'
 import {AddEndNodeDropdown} from './AddEndNodeDropdown'
 import {useIntl} from 'react-intl'
-import {createWorkflowStep, getSingleWorkflow, getWorkflowActions} from '../core/_requests'
+import {
+  createWorkflowStep,
+  getSingleWorkflow,
+  getWorkflowActions,
+  getAllowedWorkflowActions,
+} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useLocation} from 'react-router-dom'
 import {singleWorkflow, workflowSteps} from '../core/models/_treeStructure'
+import {workflowActionFlowType} from '../core/models/_workflowActionFlow'
 import {workflowAction} from '../core/models/_actionsDropdown'
 import {usePopper} from 'react-popper'
 import {workflowBreadCrumbs} from '../../profile/core/_constants'
@@ -15,11 +21,15 @@ import {PageHeading} from './PageHeading'
 import {FullScreen, useFullScreenHandle} from 'react-full-screen'
 import {createUseGesture, dragAction, pinchAction, wheelAction, useDrag} from '@use-gesture/react'
 import {useSpring, animated} from '@react-spring/web'
-import {actionType} from '../core/_contants'
+import {actionType, workflowActionIdEnum} from '../core/_contants'
 import {AddWaitTimeModal} from './AddWaitTimeModal'
-import {useEffect, useState} from 'react'
+import {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import React from 'react'
 import AddEndNodeDrawer from './AddEndNodeDrawer'
+import {updateWorkflowStep, deleteWorkflowStep} from '../core/_requests'
+import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
+import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
+import {getEnableDisableList} from '../core/_workflowUtil'
 
 const TreeStructure = ({
   node,
@@ -42,6 +52,17 @@ const TreeStructure = ({
   setIsDrawerOpen,
   setIsPositiveDrawer,
   setParentStepIdDrawer,
+  setOpenTimeModal,
+  setPrimaryValue,
+  setSecondaryValue,
+  setWorkflowStep,
+  setOpenInputBoxModal,
+  setShowDeleteStepModal,
+  workflowActionFlow,
+  entireTreeData,
+  notAllowedActionIds,
+  setNotAllowedActionIds,
+  actionIDs,
 }: {
   node: workflowSteps
   workflowId: number
@@ -68,6 +89,17 @@ const TreeStructure = ({
   setIsDrawerOpen: (value: boolean) => void
   setIsPositiveDrawer: (value: boolean | null) => void
   setParentStepIdDrawer: (value: number | null) => void
+  setOpenTimeModal: (value: boolean) => void
+  setPrimaryValue: (value: string) => void
+  setSecondaryValue: (value: string) => void
+  setWorkflowStep: (value: number | null) => void
+  setOpenInputBoxModal: (value: boolean) => void
+  setShowDeleteStepModal: (value: boolean) => void
+  workflowActionFlow: workflowActionFlowType | null
+  entireTreeData: singleWorkflow | null
+  notAllowedActionIds: string[]
+  setNotAllowedActionIds: (value: string[]) => void
+  actionIDs: string[]
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -76,8 +108,7 @@ const TreeStructure = ({
   const [referenceElement, setReferenceElement] = useState<any>(null)
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
-  const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
-  const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
+  const [buttonClick, setButtonClick] = useState<boolean>(false)
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -93,6 +124,7 @@ const TreeStructure = ({
     ...styles.popper,
     zIndex: 999,
   }
+
   const handleButtonClick = () => {
     if (openAddActionBtn === parentStepId && openAddBtnBool === isPositive) {
       setOpenAddActionBtn(0)
@@ -108,33 +140,64 @@ const TreeStructure = ({
       setOpenAddBtnBool(null)
     }
   }
+
+  function filterFalseActions(boolList: boolean[], actionIDs: string[]) {
+    const falseActionIDs = []
+
+    for (let i = 0; i < boolList.length; i++) {
+      if (!boolList[i]) {
+        falseActionIDs.push(actionIDs[i])
+      }
+    }
+
+    return falseActionIDs
+  }
   const handleDrawerOpen = () => {
+    if (workflowActionFlow && entireTreeData) {
+      const boolList = getEnableDisableList(
+        parentStepId,
+        workflowActionFlow,
+        entireTreeData,
+        actionIDs
+      )
+      const allowedBoolList = boolList.filter((value) => value !== undefined)
+      const result = filterFalseActions(allowedBoolList, actionIDs)
+      setNotAllowedActionIds(result)
+    }
     setIsDrawerOpen(!isDrawerOpen)
     setIsPositiveDrawer(isPositive)
     setParentStepIdDrawer(parentStepId)
+    setButtonClick(true)
   }
+
+  useEffect(() => {
+    if (!isDrawerOpen) setButtonClick(false)
+  }, [isDrawerOpen])
+
   if (!node) {
     return (
       <div className='node-temp'>
         <div className={`node-end-add-temp d-flex justify-content-center`}>
           <div className='card-option-wrapper'>
-            <OutsideClickHandler onOutsideClick={() => handleOustideClickForAdd()}>
-              <button
-                className='add-end-span-new cursor-pointer'
-                type='button'
-                ref={setReferenceElement}
-                onClick={handleDrawerOpen}
-              >
-                <img
-                  src={toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')}
-                  alt='plus'
-                  height='16px'
-                  width='16px'
-                  className='mx-2'
-                />
-                {formatMessage({id: 'Add action'})}
-              </button>
-            </OutsideClickHandler>
+            <button
+              className={`add-end-span-new cursor-pointer ${buttonClick ? 'orange-button' : ''}`}
+              type='button'
+              ref={setReferenceElement}
+              onClick={handleDrawerOpen}
+            >
+              <img
+                src={
+                  buttonClick
+                    ? toAbsoluteUrl('/media/icons/duotune/general/plusOrange.svg')
+                    : toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')
+                }
+                alt='plus'
+                height='16px'
+                width='16px'
+                className='mx-2'
+              />
+              {formatMessage({id: 'Add action'})}
+            </button>
           </div>
           <button
             className='remove-add-span-temp cursor-pointer'
@@ -152,6 +215,9 @@ const TreeStructure = ({
   const handleAddWaitTime = (actionType: string | undefined) => {
     if (actionType === 'WAIT') {
       setOpenTimeModal(true)
+      setPrimaryValue(node?.primaryValue)
+      setSecondaryValue(node?.secondaryValue)
+      setWorkflowStep(node?.workflowStepId)
     }
   }
   const countBinaryChildrenForNode = (node: workflowSteps): {left: number; right: number} => {
@@ -230,16 +296,24 @@ const TreeStructure = ({
                 : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
-                  (node?.secondaryValue === 'Days'
-                    ? formatMessage({id: 'Day'})
-                    : formatMessage({id: 'Hour'}))
+                  (node?.secondaryValue === 'days'
+                    ? formatMessage({id: 'day'})
+                    : formatMessage({id: 'hour'}))
                 : node?.primaryValue + ' ' + node?.secondaryValue
               : node?.workflowAction?.name}
             {(node?.workflowAction?.type === actionType.END ||
-              node?.workflowAction?.type === actionType.ACTION) && (
+              node?.workflowAction?.type === actionType.ACTION ||
+              node?.workflowAction?.type === actionType.CONDITION) && (
               <div className='card-option-wrapper mb-1 ms-1'>
                 <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
-                  <div onClick={() => setIsOpenTreeNode(!isOpenTreeNode)}>
+                  <div
+                    onClick={() => {
+                      setIsOpenTreeNode(!isOpenTreeNode)
+                      setWorkflowStep(node?.workflowStepId)
+                      setPrimaryValue(node?.primaryValue)
+                      setSecondaryValue(node?.secondaryValue)
+                    }}
+                  >
                     {' '}
                     {userId &&
                       ((showDescription && node?.workflowAction?.hasMessage) ||
@@ -255,13 +329,10 @@ const TreeStructure = ({
                   </div>{' '}
                   <TreeNodeDropdown
                     isOpenTreeNode={isOpenTreeNode}
-                    workflowStepId={node?.workflowStepId}
-                    getSingleWorkflowData={getSingleWorkflowData}
-                    workflowId={workflowId}
                     hasMessage={node?.workflowAction?.hasMessage}
-                    primaryValue={node?.primaryValue}
-                    secondaryValue={node?.secondaryValue}
                     showDescription={showDescription}
+                    setOpenInputBoxModal={setOpenInputBoxModal}
+                    setShowDeleteStepModal={setShowDeleteStepModal}
                   />
                 </OutsideClickHandler>
               </div>
@@ -309,6 +380,17 @@ const TreeStructure = ({
                     setIsDrawerOpen={setIsDrawerOpen}
                     setIsPositiveDrawer={setIsPositiveDrawer}
                     setParentStepIdDrawer={setParentStepIdDrawer}
+                    setOpenTimeModal={setOpenTimeModal}
+                    setPrimaryValue={setPrimaryValue}
+                    setSecondaryValue={setSecondaryValue}
+                    setWorkflowStep={setWorkflowStep}
+                    setOpenInputBoxModal={setOpenInputBoxModal}
+                    setShowDeleteStepModal={setShowDeleteStepModal}
+                    workflowActionFlow={workflowActionFlow}
+                    entireTreeData={entireTreeData}
+                    notAllowedActionIds={notAllowedActionIds}
+                    setNotAllowedActionIds={setNotAllowedActionIds}
+                    actionIDs={actionIDs}
                   />
                 </div>
                 <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
@@ -333,6 +415,17 @@ const TreeStructure = ({
                     setIsDrawerOpen={setIsDrawerOpen}
                     setIsPositiveDrawer={setIsPositiveDrawer}
                     setParentStepIdDrawer={setParentStepIdDrawer}
+                    setOpenTimeModal={setOpenTimeModal}
+                    setPrimaryValue={setPrimaryValue}
+                    setSecondaryValue={setSecondaryValue}
+                    setWorkflowStep={setWorkflowStep}
+                    setOpenInputBoxModal={setOpenInputBoxModal}
+                    setShowDeleteStepModal={setShowDeleteStepModal}
+                    workflowActionFlow={workflowActionFlow}
+                    entireTreeData={entireTreeData}
+                    notAllowedActionIds={notAllowedActionIds}
+                    setNotAllowedActionIds={setNotAllowedActionIds}
+                    actionIDs={actionIDs}
                   />
                 </div>
               </div>
@@ -361,25 +454,26 @@ const TreeStructure = ({
                   setIsDrawerOpen={setIsDrawerOpen}
                   setIsPositiveDrawer={setIsPositiveDrawer}
                   setParentStepIdDrawer={setParentStepIdDrawer}
+                  setOpenTimeModal={setOpenTimeModal}
+                  setPrimaryValue={setPrimaryValue}
+                  setSecondaryValue={setSecondaryValue}
+                  setWorkflowStep={setWorkflowStep}
+                  setOpenInputBoxModal={setOpenInputBoxModal}
+                  setShowDeleteStepModal={setShowDeleteStepModal}
+                  workflowActionFlow={workflowActionFlow}
+                  entireTreeData={entireTreeData}
+                  notAllowedActionIds={notAllowedActionIds}
+                  setNotAllowedActionIds={setNotAllowedActionIds}
+                  actionIDs={actionIDs}
                 />
               </div>
             </>
           ))}
       </div>
-      <AddWaitTimeModal
-        openTimeModal={openTimeModal}
-        setOpenTimeModal={setOpenTimeModal}
-        delayTimeLoader={delayTimeLoader}
-        setdelayTimeLoader={setdelayTimeLoader}
-        workflowStepId={node?.workflowStepId}
-        primaryValue={node?.primaryValue}
-        secondaryValue={node?.secondaryValue}
-        getSingleWorkflowData={getSingleWorkflowData}
-        workflowId={workflowId}
-      />
     </>
   )
 }
+
 const BinaryTree = ({
   tree,
   workflowId,
@@ -394,6 +488,11 @@ const BinaryTree = ({
   setOpenAddBtnBool,
   workflowName,
   showDescription,
+  workflowActionFlow,
+  entireTreeData,
+  actionIDs,
+  openInputBoxModal,
+  setOpenInputBoxModal,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -413,13 +512,27 @@ const BinaryTree = ({
   setOpenAddBtnBool: (value: boolean | null) => void
   workflowName: string | undefined
   showDescription?: boolean
+  workflowActionFlow: workflowActionFlowType | null
+  entireTreeData: singleWorkflow | null
+  actionIDs: string[]
+  openInputBoxModal: boolean
+  setOpenInputBoxModal: Dispatch<SetStateAction<boolean>>
 }) => {
   const {formatMessage} = useIntl()
-  const [zoomLevel, setZoomLevel] = useState(0.9)
+  const [zoomLevel, setZoomLevel] = useState(1)
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
   const [isPositiveDrawer, setIsPositiveDrawer] = useState<boolean | null>(false)
   const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
-
+  const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
+  const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
+  const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
+  const [primaryValue, setPrimaryValue] = useState<string>('')
+  const [secondaryValue, setSecondaryValue] = useState<string>('')
+  const [workflowStep, setWorkflowStep] = useState<number | null>(0)
+  const [msgErr, setMsgErr] = useState<boolean>(false)
+  const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
+  const [deletingStep, setDeletingStep] = useState<boolean>(false)
+  const [notAllowedActionIds, setNotAllowedActionIds] = useState<string[]>([])
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
@@ -428,6 +541,7 @@ const BinaryTree = ({
       handle.enter()
     }
   }
+
   const useGesture = createUseGesture([dragAction, pinchAction, wheelAction])
   useEffect(() => {
     const handler = (e: Event) => e.preventDefault()
@@ -443,7 +557,7 @@ const BinaryTree = ({
   const [style, api] = useSpring(() => ({
     x: 0,
     y: 0,
-    scale: 0.9,
+    scale: 1,
     rotateZ: 0,
   }))
   const ref = React.useRef<HTMLDivElement>(null)
@@ -481,6 +595,55 @@ const BinaryTree = ({
       pinch: {scaleBounds: {min: 0.2, max: 2}, rubberband: true},
     }
   )
+  const handleUpdateWorkflowStepValue = async () => {
+    if (!primaryValue) {
+      setMsgErr(true)
+      return
+    }
+    try {
+      setSaveMessageLoading(true)
+      const {
+        data: {success, errors},
+      } = await updateWorkflowStep(primaryValue, secondaryValue, workflowStep)
+      if (success) {
+        setOpenInputBoxModal(false)
+        toast.success(formatMessage({id: 'Message saved successfully'}))
+        setSaveMessageLoading(false)
+        getSingleWorkflowData(workflowId)
+      } else {
+        setOpenInputBoxModal(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+        setSaveMessageLoading(false)
+      }
+    } catch (err) {
+      setSaveMessageLoading(false)
+      console.log(err)
+    }
+  }
+  const handleDeleteWorkflowStep = async () => {
+    try {
+      setDeletingStep(true)
+      const {
+        data: {success, errors},
+      } = await deleteWorkflowStep(workflowStep)
+      if (success) {
+        setDeletingStep(false)
+        setShowDeleteStepModal(false)
+        getSingleWorkflowData(workflowId)
+        toast.success(formatMessage({id: 'Workflow Step Deleted successfully'}))
+      } else {
+        setDeletingStep(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setDeletingStep(false)
+      console.log(err)
+    }
+  }
   return (
     <div className='card p-8 add-step-container card-option-wrapper'>
       <div>
@@ -511,8 +674,8 @@ const BinaryTree = ({
             <div
               className='blue-color py-2 cursor-pointer'
               onClick={() => {
-                setZoomLevel(0.9)
-                api.start({scale: 0.9, x: 0, y: 0})
+                setZoomLevel(1)
+                api.start({scale: 1, x: 0, y: 0})
               }}
             >
               {formatMessage({id: 'Reset position'})}
@@ -560,6 +723,17 @@ const BinaryTree = ({
                   setIsDrawerOpen={setIsDrawerOpen}
                   setIsPositiveDrawer={setIsPositiveDrawer}
                   setParentStepIdDrawer={setParentStepIdDrawer}
+                  setOpenTimeModal={setOpenTimeModal}
+                  setPrimaryValue={setPrimaryValue}
+                  setSecondaryValue={setSecondaryValue}
+                  setWorkflowStep={setWorkflowStep}
+                  setOpenInputBoxModal={setOpenInputBoxModal}
+                  setShowDeleteStepModal={setShowDeleteStepModal}
+                  workflowActionFlow={workflowActionFlow}
+                  entireTreeData={entireTreeData}
+                  notAllowedActionIds={notAllowedActionIds}
+                  setNotAllowedActionIds={setNotAllowedActionIds}
+                  actionIDs={actionIDs}
                 />
               </div>
             </div>
@@ -573,8 +747,47 @@ const BinaryTree = ({
           workflowStepId={parentStepIdDrawer}
           createWorkflowSteps={createWorkflowSteps}
           dropdownOptionsList={dropdownOptionsList}
+          notAllowedActionIds={notAllowedActionIds}
+        />
+        <AddWaitTimeModal
+          openTimeModal={openTimeModal}
+          setOpenTimeModal={setOpenTimeModal}
+          delayTimeLoader={delayTimeLoader}
+          setdelayTimeLoader={setdelayTimeLoader}
+          workflowStepId={workflowStep}
+          primaryValue={primaryValue}
+          secondaryValue={secondaryValue}
+          getSingleWorkflowData={getSingleWorkflowData}
+          workflowId={workflowId}
+        />
+        <CustomiseInputBoxesModal
+          openInputBoxModal={openInputBoxModal}
+          setOpenInputBoxModal={setOpenInputBoxModal}
+          saveMessageLoading={saveMessageLoading}
+          primaryMsg={primaryValue}
+          setPrimaryMsg={setPrimaryValue}
+          secondaryMsg={secondaryValue}
+          setSecondaryMsg={setSecondaryValue}
+          handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
+          msgErr={msgErr}
+          setMsgErr={setMsgErr}
+        />
+        <DeleteConfirmationModal
+          showDeleteModal={showDeleteStepModal}
+          setDeleteShowModal={setShowDeleteStepModal}
+          headingMessage={formatMessage({id: 'Delete Workflow Step'})}
+          description={formatMessage({
+            id: 'Are you sure you want to delete this step?',
+          })}
+          handleDelete={handleDeleteWorkflowStep}
+          deleteLoading={deletingStep}
         />
       </FullScreen>
+      <div className='font-size-12 position-absolute instructionLine'>
+        <span>{formatMessage({id: 'Use'})}</span>&nbsp;
+        <span className='text-danger'>{formatMessage({id: 'ctrl+mousewheel'})}</span>&nbsp;
+        <span>{formatMessage({id: 'to zoom in / out of sequence tree'})}</span>
+      </div>
     </div>
   )
 }
@@ -585,12 +798,14 @@ const TreeDiagram = ({
   isCampaign,
   showDescription,
   workflowName,
+  workflowIdCamp,
 }: {
   workflowSteps?: workflowSteps | undefined
   userIdValue?: number
   isCampaign?: boolean
   showDescription?: boolean
   workflowName?: string
+  workflowIdCamp?: number
 }) => {
   // useStates
   const [singleWorkflowData, setSingleWorkflowData] = useState<singleWorkflow>()
@@ -603,6 +818,10 @@ const TreeDiagram = ({
   const [popperElementFirst, setPopperElementFirst] = useState<any>(null)
   const [arrowElementFirst, setArrowElementFirst] = useState<any>(null)
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
+  const [workflowActionFlow, setWorkflowActionFlow] = useState<workflowActionFlowType>()
+  const [notAllowedFirstActionIds, setNotAllowedFirstActionIds] = useState<string[]>([])
+  const [actionIDs, setActionIDs] = useState<string[]>([])
+  const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
   const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
     placement: 'right',
     modifiers: [
@@ -620,7 +839,6 @@ const TreeDiagram = ({
   const pathname = location.pathname
   const parts = pathname.split('/')
   const workflowId = parts[parts.length - 1]
-
   const getSingleWorkflowData = async (workflowId: number) => {
     try {
       const {
@@ -637,11 +855,30 @@ const TreeDiagram = ({
       console.log(err)
     }
   }
+
+  const getWorkflowActionRestrictions = async () => {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await getAllowedWorkflowActions()
+      if (success) {
+        setWorkflowActionFlow(data)
+      } else {
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
   useEffect(() => {
     if (isCampaign) {
       null
     } else {
       getSingleWorkflowData(parseInt(workflowId))
+      getWorkflowActionRestrictions()
     }
   }, [])
 
@@ -660,6 +897,13 @@ const TreeDiagram = ({
         if (success) {
           toast.success(formatMessage({id: 'Action added successfully'}))
           getSingleWorkflowData!(workflowId)
+          if (
+            workflowActionId === workflowActionIdEnum.MESSAGE ||
+            workflowActionId === workflowActionIdEnum.INMAIL ||
+            workflowActionId === workflowActionIdEnum.SEND_AN_INVITE
+          ) {
+            setOpenInputBoxModal(true)
+          }
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
@@ -677,7 +921,20 @@ const TreeDiagram = ({
       } = await getWorkflowActions()
 
       if (success) {
-        setDropdownOptionsList(data.filter((obj: {type: string}) => obj.type === actionType.ACTION))
+        setDropdownOptionsList(
+          data.filter(
+            (obj: {type: string}) =>
+              obj.type === actionType.ACTION || obj.type === actionType.CONDITION
+          )
+        )
+        const actionConditionData = data.filter(
+          (obj: {type: string}) =>
+            obj.type === actionType.ACTION || obj.type === actionType.CONDITION
+        )
+        const workflowActionIds = actionConditionData.map(
+          (item: {workflowActionId: string}) => item.workflowActionId
+        )
+        setActionIDs(workflowActionIds)
         const endAction = data.filter((item: {type: string}) => item.type === actionType.END)!
         setEndSequenceAction(endAction)
       } else {
@@ -693,7 +950,17 @@ const TreeDiagram = ({
   useEffect(() => {
     getAllWorkflowActions()
   }, [])
+  function filterFalseActions(boolList: boolean[], actionIDs: string[]) {
+    const falseActionIDs = []
 
+    for (let i = 0; i < boolList.length; i++) {
+      if (!boolList[i]) {
+        falseActionIDs.push(actionIDs[i])
+      }
+    }
+
+    return falseActionIDs
+  }
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
@@ -703,12 +970,18 @@ const TreeDiagram = ({
     }
   }
   const handleDrawerOpen = () => {
+    if (workflowActionFlow && singleWorkflowData) {
+      const boolList = getEnableDisableList(0, workflowActionFlow, singleWorkflowData, actionIDs)
+      const allowedBoolList = boolList.filter((value) => value !== undefined)
+      const result = filterFalseActions(allowedBoolList, actionIDs)
+      setNotAllowedFirstActionIds(result)
+    }
     setIsDrawerOpen(!isDrawerOpen)
   }
 
   return (
     <>
-      {singleWorkflowData?.workflowSteps ? (
+      {singleWorkflowData?.workflowSteps && workflowActionFlow ? (
         <BinaryTree
           tree={singleWorkflowData?.workflowSteps}
           workflowId={parseInt(workflowId)}
@@ -722,11 +995,16 @@ const TreeDiagram = ({
           openAddBtnBool={openAddBtnBool}
           setOpenAddBtnBool={setOpenAddBtnBool}
           workflowName={singleWorkflowData?.name}
+          workflowActionFlow={workflowActionFlow}
+          entireTreeData={singleWorkflowData}
+          actionIDs={actionIDs}
+          openInputBoxModal={openInputBoxModal}
+          setOpenInputBoxModal={setOpenInputBoxModal}
         />
       ) : workflowSteps ? (
         <BinaryTree
           tree={workflowSteps}
-          workflowId={parseInt(workflowId)}
+          workflowId={workflowIdCamp ? workflowIdCamp : 0}
           getSingleWorkflowData={getSingleWorkflowData}
           userId={userIdValue ?? 0}
           createWorkflowSteps={createWorkflowSteps}
@@ -738,6 +1016,11 @@ const TreeDiagram = ({
           setOpenAddBtnBool={setOpenAddBtnBool}
           workflowName={workflowName}
           showDescription={showDescription}
+          workflowActionFlow={null}
+          entireTreeData={null}
+          actionIDs={actionIDs}
+          openInputBoxModal={openInputBoxModal}
+          setOpenInputBoxModal={setOpenInputBoxModal}
         />
       ) : (
         <div className='card p-8 add-step-container card-option-wrapper'>
@@ -805,8 +1088,14 @@ const TreeDiagram = ({
               workflowStepId={null}
               createWorkflowSteps={createWorkflowSteps}
               dropdownOptionsList={dropdownOptionsList}
+              notAllowedActionIds={notAllowedFirstActionIds}
             />
           </FullScreen>
+          <div className='font-size-12 position-absolute instructionLine'>
+            <span>{formatMessage({id: 'Use'})}</span>&nbsp;
+            <span className='text-danger'>{formatMessage({id: 'cntrl+mousewheel'})}</span>&nbsp;
+            <span>{formatMessage({id: 'to zoom in / out of sequence tree'})}</span>
+          </div>
         </div>
       )}
     </>

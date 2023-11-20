@@ -40,6 +40,7 @@ export const AnalyticsTabSection = ({
             isCampaign={true}
             showDescription={true}
             workflowName={campaignData?.workflow?.name}
+            workflowIdCamp={campaignData?.workflow?.workflowId}
           />
         </Tab>
 
@@ -50,6 +51,7 @@ export const AnalyticsTabSection = ({
           <UpdateTimePreferences
             campaignId={campaignData?.campaignId}
             workingHour={campaignData?.workingHour}
+            getCampaignData={getCampaignData}
           />
         </Tab>
         <Tab title={formatMessage({id: 'Settings'})} className='mr-3 mt-2'>

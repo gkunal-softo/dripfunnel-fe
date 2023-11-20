@@ -20,6 +20,8 @@ import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
 import {checkLinkedIn} from '../../campaign/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {DisconnectModal} from '../../campaign/components/view/DisconnectModal'
+import {ReverseCounterModal} from '../../campaign/components/ReverseCounterModal'
 
 export function User({
   key,
@@ -29,7 +31,11 @@ export function User({
   countryOptions,
   linkedinEmail,
   runUserDetailsApi,
-  setRunUserDetailsApi,
+  serverProvisioned,
+  getProfileInfo,
+  linkedinName,
+  linkedinUrl,
+  userUpdatedAt,
 }: {
   key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
@@ -38,10 +44,13 @@ export function User({
   countryOptions: any
   linkedinEmail: string
   runUserDetailsApi: boolean
-  setRunUserDetailsApi: Dispatch<SetStateAction<boolean>>
+  serverProvisioned: boolean
+  getProfileInfo: () => void
+  linkedinName: string
+  linkedinUrl: string
+  userUpdatedAt: string
 }) {
   const {formatMessage} = useIntl()
-
   const [modelStatus, setModelStatus] = useState<boolean>(false)
   const {currentUser, setCurrentUser} = useAuth()
   const [showModal, setShowModal] = useState(false)
@@ -50,8 +59,23 @@ export function User({
   const [, setHasErrors] = useState<boolean | undefined>()
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
   const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
-  const [linkedinEmail1, setLinkedinEmail1] = useState<string>('')
-  const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
+  const [openDisconnectModal, setOpenDisconnectModal] = useState<boolean>(false)
+  const [showCounterModal, setShowCounterModal] = useState<boolean>(false)
+  const [buttonLoadingCounter, setButtonLoadingCounter] = useState<boolean>(false)
+  const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
+  const specificGMTTime = new Date(userUpdatedAt)
+  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
+  const currentGMTTime = new Date()
+  const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
+  const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
+  const openSuitableModal = () => {
+    if (!serverProvisioned) {
+      setShowCounterModal(true)
+    } else {
+      checkButton()
+    }
+  }
+
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -145,54 +169,41 @@ export function User({
   const handleClose = () => {
     setModelStatus(false)
   }
-
-  useEffect(() => {
-    const checkButton = async () => {
-      try {
-        const {
-          data: {success, errors, data},
-        } = await checkLinkedIn()
-        if (success) {
-          if (!data.isLinkedInCredsAvailable) {
-            setOpenLinkedIn(true)
-          } else {
-            setOpenLinkedIn(false)
-          }
+  const checkButton = async () => {
+    try {
+      const {
+        data: {success, errors, data},
+      } = await checkLinkedIn()
+      if (success) {
+        if (!data.isLinkedInCredsAvailable) {
+          setOpenLinkedIn(true)
+          setOpenLinkedInModal(true)
+          getProfileInfo()
+        } else {
+          setOpenLinkedIn(false)
+          getProfileInfo()
         }
-      } catch (err) {
-        console.log(err)
       }
+    } catch (err) {
+      console.log(err)
     }
-    if (runUserDetailsApi) {
-      checkButton()
-    }
-  }, [runUserDetailsApi])
+  }
   useEffect(() => {
-    const getProfileInfo = async () => {
-      try {
-        const {
-          data: {success, data, errors},
-        } = await profileData()
-        if (success) {
-          setLinkedinEmail1(data.linkedInEmail)
-          setServerProvisioned(data.isServerProvisioned)
-          setRunUserDetailsApi(false)
-        } else if (errors) {
-          errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
-          })
-        }
-      } catch (err) {
-        console.log(err)
-      }
-    }
     if (runUserDetailsApi) {
       getProfileInfo()
     }
-  }, [openLinkedIn || runUserDetailsApi])
+  }, [runUserDetailsApi])
+  useEffect(() => {
+    if (serverProvisioned && showCounterModal) {
+      setFunctionCallBool(true)
+    }
+  })
+  useEffect(() => {
+    if (serverProvisioned && linkedinName) checkButton()
+  }, [serverProvisioned])
   return (
     <>
-      {getApiLoading ? <Spinner /> : null}
+      {getApiLoading && <Spinner />}
       <div className='g-5 g-xxl-8 p-8 settings-container'>
         <div className='col-xl-12 d-md-flex mt-0'>
           {/* file upload  */}
@@ -205,7 +216,7 @@ export function User({
             </div>
           </div> */}
 
-          <div className='ms-md-16 w-100'>
+          <div className='w-100'>
             <Formik
               initialValues={userInitialValues}
               validationSchema={userSchema}
@@ -270,7 +281,7 @@ export function User({
                         margin={'me-6'}
                       />
                     </div>
-                    <div className='info-card linkedin d-flex flex-column col-12 mb-10'>
+                    <div className='linkedin d-flex flex-column col-12 mb-10'>
                       <div className='d-flex'>
                         <img
                           src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
@@ -291,9 +302,6 @@ export function User({
                       {openLinkedIn ? (
                         <div className='d-flex mt-3 text-black'>
                           <div className='d-flex flex-row justify-content-end w-100 me-5'>
-                            <div className='me-2'>
-                              {linkedinEmail ? linkedinEmail : linkedinEmail1}
-                            </div>
                             <BasicButton
                               height='40px'
                               border='none'
@@ -301,17 +309,11 @@ export function User({
                               textColor='white'
                               padding='12px 18px'
                               onClick={() => {
-                                setOpenLinkedInModal(true)
+                                serverProvisioned ? checkButton() : openSuitableModal()
                               }}
-                              disabled={!serverProvisioned}
                               buttonText='Connect LinkedIn Account'
                               minWidth={56}
                             />
-                            {!serverProvisioned ? (
-                              <ToolTipUI tooltipText='Your DripFunnel account is still being provisioned. Please try after 2 minutes.' />
-                            ) : (
-                              ''
-                            )}
                           </div>
                         </div>
                       ) : (
@@ -319,33 +321,48 @@ export function User({
                           <div className='col-6 mt-3'>
                             {formatMessage({id: 'Your current Linkedin account'})}
                           </div>
-                          <div className='d-flex align-items-center col-4'>
-                            <div className='me-2'>
-                              {linkedinEmail ? linkedinEmail : linkedinEmail1}
+                          <div className='d-flex align-items-center col-6'>
+                            <div>
+                              <div className='d-flex justify-content-between'>
+                                <a href={linkedinUrl} target='_blank'>
+                                  {linkedinName}
+                                </a>
+                                <img
+                                  src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
+                                  height='18px'
+                                  width='18px'
+                                  alt='img_icon'
+                                  className='rounded-1 me-2'
+                                />
+                              </div>
+                              <div
+                                className='me-4'
+                                style={{
+                                  width: '200px',
+                                  overflow: 'hidden',
+                                  textOverflow: 'ellipsis',
+                                }}
+                              >
+                                {linkedinEmail}
+                              </div>
                             </div>
-                            <img
-                              src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
-                              height='18px'
-                              width='18px'
-                              alt='img_icon'
-                              className='rounded-1'
+                            <BasicButton
+                              height='40px'
+                              border='1px solid var(--orange-color)'
+                              color='#fff'
+                              textColor='var(--orange-color)'
+                              padding='12px 16px'
+                              buttonText='Disconnect'
+                              minWidth={56}
+                              customClass='me-4'
+                              onClick={() => setOpenDisconnectModal(true)}
                             />
                           </div>
-                          <BasicButton
-                            height='40px'
-                            border='1px solid var(--orange-color)'
-                            color='#fff'
-                            textColor='var(--orange-color)'
-                            padding='12px 16px'
-                            buttonText='Disconnect'
-                            minWidth={56}
-                            customClass='me-4'
-                          />
                         </div>
                       )}
                     </div>
                     <div className='d-md-flex justify-content-end align-items-end button-margin'>
-                      <div className='d-grid me-3'>
+                      <div className='d-grid me-3 mt-5 pt-2'>
                         <BasicButton
                           buttonText={formatMessage({id: 'Change password'})}
                           onClick={getForgotedPassword}
@@ -384,7 +401,24 @@ export function User({
           openLinkedInModal={openLinkedInModal}
           setOpenLinkedIn={setOpenLinkedIn}
           setOpenLinkedInModal={setOpenLinkedInModal}
+          getProfileInfo={getProfileInfo}
         ></LinkedInModal>
+
+        <DisconnectModal
+          openDisconnectModal={openDisconnectModal}
+          setOpenDisconnectModal={setOpenDisconnectModal}
+          setOpenLinkedIn={setOpenLinkedIn}
+          getProfileInfo={getProfileInfo}
+        ></DisconnectModal>
+
+        <ReverseCounterModal
+          showCounterModal={showCounterModal}
+          setShowCounterModal={setShowCounterModal}
+          loadingBool={buttonLoadingCounter}
+          timeGap={timeDifferenceInSeconds}
+          getProfileInfo={getProfileInfo}
+          functionCallBool={functionCallBool}
+        />
       </div>
     </>
   )

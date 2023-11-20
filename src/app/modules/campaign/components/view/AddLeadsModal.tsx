@@ -7,7 +7,7 @@ import {useIntl} from 'react-intl'
 import {CampaignModalTab} from '../createCampaignSteps/CampaignModalTab'
 import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
-import {CreateLeadList} from '../../core/_requests'
+import {AddLeads, CreateLeadList} from '../../core/_requests'
 import {toast} from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
@@ -18,20 +18,79 @@ export const AddLeadsModal = ({
   setleadListLoader,
   campaignId,
   getAllLeadList,
+  leadListLoader,
 }: {
   openLeadsModal: boolean
   setOpenLeadsModal: (value: boolean) => void
   setleadListLoader: React.Dispatch<React.SetStateAction<boolean>>
   campaignId: string | undefined
   getAllLeadList: () => Promise<void>
+  leadListLoader: boolean
 }) => {
   const {formatMessage} = useIntl()
-
   const initialValues = {
     name: '',
     linkedInURL: '',
   }
-
+  const profileUrlsInitialValues = {
+    name: '',
+    profileURLs: '',
+  }
+  const csvFileInitialValues = {
+    name: '',
+    csvFile: '',
+  }
+  const handleProfileUrls = async (formik: any) => {
+    const inputText = formik.values.profileURLs
+    const parts: string[] = inputText
+      .split(/(https:\/\/www\.linkedin\.com\/in\/)/)
+      .filter((item: string) => item.trim() !== '')
+    const newFilteredUrls = []
+    for (let i = 0; i < parts.length; i++) {
+      if (parts[i].startsWith('https://www.linkedin.com/in/')) {
+        if (i + 1 < parts.length) {
+          const checkProfile = parts[i + 1].split(/[^a-zA-Z0-9-]+/)
+          if (
+            checkProfile.length > 0 &&
+            /[a-zA-Z]/.test(checkProfile[0]) &&
+            checkProfile[0].charAt(0) !== '-'
+          ) {
+            const firstString = checkProfile[0]
+            if (firstString[firstString.length - 1] === '-') {
+              checkProfile[0] = firstString.slice(0, -1)
+            }
+            newFilteredUrls.push(parts[i] + checkProfile[0])
+            i++
+          }
+        }
+      }
+    }
+    try {
+      setLoading(true)
+      if (campaignId) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await AddLeads(formik.values.name, newFilteredUrls, campaignValue)
+        if (success) {
+          setLoading(false)
+          getAllLeadList()
+          toast.success(formatMessage({id: 'Lead List Created successfully'}))
+          setOpenLeadsModal(false)
+        } else {
+          setLoading(false)
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } else {
+        setLoading(false)
+      }
+    } catch (err) {
+      setLoading(false)
+      console.log(err)
+    }
+  }
   const handleCreateLeadList = async (formik: any) => {
     try {
       setleadListLoader(true)
@@ -59,13 +118,71 @@ export const AddLeadsModal = ({
       console.log(err)
     }
   }
+
+  const handleUploadCsv = async (formik: any) => {
+    const newFilteredUrls = JSON.parse(formik.values.csvFile)
+    try {
+      setLoading(true)
+      if (campaignId) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, errors, data},
+        } = await AddLeads(formik.values.name, newFilteredUrls, campaignValue)
+        if (success) {
+          setLoading(false)
+          getAllLeadList()
+          toast.success(formatMessage({id: 'Lead List Created successfully'}))
+          setOpenLeadsModal(false)
+        } else {
+          setLoading(false)
+          errors.forEach((error: string) => {
+            toast.error(formatMessage({id: error}))
+          })
+        }
+      } else {
+        setLoading(false)
+      }
+    } catch (err) {
+      setLoading(false)
+      console.log(err)
+    }
+  }
+
   const addLeadsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
     linkedInURL: Yup.string()
-      .matches(/^https:\/\/www\.linkedin\.com\/.*/, 'Please enter valid url format')
+      .matches(
+        /^(https:\/\/www\.linkedin\.com\/search\/results\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/lists\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/search\/people\?(.*)?)$/,
+        'Please enter valid url format'
+      )
       .required('LinkedIn URL is required'),
   })
 
+  const profileUrlsValidationSchema = Yup.object().shape({
+    name: Yup.string().trim().required('Name is required'),
+    profileURLs: Yup.string()
+      .matches(
+        /^https:\/\/www\.linkedin\.com\/in\/[a-zA-Z0-9][\s\S]*$/,
+        'Please enter valid url format'
+      )
+      .required('LinkedIn Profile URL is required'),
+  })
+
+  const uploadCsvValidationSchema = Yup.object().shape({
+    name: Yup.string().trim().required('Name is required'),
+    csvFile: Yup.string().required('CSV File is required'),
+  })
+
+  const [key, setKey] = useState<number>(1)
+  const [loading, setLoading] = useState<boolean>(false)
+  const formikInitialValues =
+    key === 1 ? initialValues : key === 2 ? profileUrlsInitialValues : csvFileInitialValues
+  const formikValidationSchema =
+    key === 1
+      ? addLeadsValidationSchema
+      : key === 2
+      ? profileUrlsValidationSchema
+      : uploadCsvValidationSchema
   return (
     <>
       <Modal
@@ -77,9 +194,11 @@ export const AddLeadsModal = ({
         centered
       >
         <Formik
-          initialValues={initialValues}
+          initialValues={formikInitialValues}
           onSubmit={() => {}}
-          validationSchema={addLeadsValidationSchema}
+          validationSchema={formikValidationSchema}
+          enableReinitialize={true}
+          validateOnMount
         >
           {(formik) => {
             return (
@@ -87,7 +206,7 @@ export const AddLeadsModal = ({
                 <Form>
                   <Modal.Header closeButton className='border-bottom-0 pb-0'>
                     <div className='font-size-16 fw-bold'>
-                      {formatMessage({id: 'Add new campaign'})}
+                      {formatMessage({id: 'Add Lead list'})}
                     </div>
                   </Modal.Header>
                   <Modal.Body>
@@ -106,33 +225,66 @@ export const AddLeadsModal = ({
                       <div className='fw-bold mt-7 text-center'>
                         {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
-                      <CampaignModalTab formik={formik} />
+                      <CampaignModalTab formik={formik} setKey={setKey} />
                     </div>
                   </Modal.Body>
                   <Modal.Footer className='pt-0 border-top-0'>
-                    <BasicButton
-                      height='40px'
-                      border='1px solid var(--orange-color)'
-                      color='#fff'
-                      textColor='var(--orange-color)'
-                      padding='12px 16px'
-                      onClick={() => {
-                        setOpenLeadsModal(false)
-                      }}
-                      buttonText='Cancel'
-                      minWidth={56}
-                    />
-
-                    <CustomButton
-                      isSubmitting={formik.isSubmitting}
-                      isValid={formik.isValid}
-                      buttonText={formatMessage({id: 'Create lead list'})}
-                      width={2}
-                      widthLoading={2}
-                      height={40}
-                      marginButtom={'m-0'}
-                      onSubmit={() => handleCreateLeadList(formik)}
-                    />
+                    <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
+                      <BasicButton
+                        height='40px'
+                        border='1px solid var(--orange-color)'
+                        color='#fff'
+                        textColor='var(--orange-color)'
+                        padding='12px 16px'
+                        onClick={() => {
+                          setOpenLeadsModal(false)
+                        }}
+                        buttonText='Cancel'
+                        minWidth={56}
+                      />
+                      {key === 1 ? (
+                        <CustomButton
+                          isSubmitting={formik.isSubmitting}
+                          isValid={formik.isValid}
+                          buttonText={formatMessage({id: 'Create lead list'})}
+                          width={2}
+                          widthLoading={2}
+                          height={40}
+                          marginButtom={'m-0'}
+                          onSubmit={() => handleCreateLeadList(formik)}
+                          loading={leadListLoader}
+                          isdisable={leadListLoader}
+                        />
+                      ) : key === 2 ? (
+                        <CustomButton
+                          isSubmitting={formik.isSubmitting}
+                          isValid={formik.isValid}
+                          buttonText={formatMessage({id: 'Create lead list'})}
+                          width={2}
+                          widthLoading={2}
+                          height={40}
+                          marginButtom={'m-0'}
+                          loading={loading}
+                          onSubmit={() => {
+                            handleProfileUrls(formik)
+                          }}
+                        />
+                      ) : (
+                        <CustomButton
+                          isSubmitting={formik.isSubmitting}
+                          isValid={formik.isValid}
+                          buttonText={formatMessage({id: 'Create lead list'})}
+                          width={2}
+                          widthLoading={2}
+                          height={40}
+                          marginButtom={'m-0'}
+                          loading={loading}
+                          onSubmit={() => {
+                            handleUploadCsv(formik)
+                          }}
+                        />
+                      )}
+                    </div>
                   </Modal.Footer>
                 </Form>
               </>

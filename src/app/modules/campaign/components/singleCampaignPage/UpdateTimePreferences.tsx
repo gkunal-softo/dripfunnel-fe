@@ -10,9 +10,11 @@ import {toast} from 'react-toastify'
 export const UpdateTimePreferences = ({
   campaignId,
   workingHour,
+  getCampaignData,
 }: {
   campaignId: number | undefined
   workingHour: workingHour | undefined
+  getCampaignData: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [defaultSelectedStartTime, setDefaultSelectedStartTime] = useState<string>(
@@ -42,7 +44,7 @@ export const UpdateTimePreferences = ({
   return (
     <>
       <div className='ps-md-8 p-8 locale-container mt-0'>
-        <div className='font-size-20 fw-bold pb-4'>{formatMessage({id: 'Working hours'})}</div>
+        <div className='font-size-20 fw-bold pb-7'>{formatMessage({id: 'Working hours'})}</div>
         <TimePreferences
           timezoneId={timezoneId}
           setTimezonId={setTimezonId}
@@ -54,6 +56,7 @@ export const UpdateTimePreferences = ({
           setIsWeekendsInclude={setIsWeekendsInclude}
           isCampaignDetails={true}
           workingHourId={workingHour?.workingHourId}
+          getCampaignData={getCampaignData}
         />
       </div>
     </>

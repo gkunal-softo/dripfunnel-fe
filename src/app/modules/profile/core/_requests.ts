@@ -15,10 +15,10 @@ const TOTAL_REFERRAL_EARNING = `${API_URL}/referral/earnings`
 const SENDER_PROFILE_INFO = `${API_URL}/mailer`
 const PROFILE_COMPLETION = `${API_URL}/profile/status`
 const BCC_TRACKING_DATA = `${API_URL}/bcc`
-const USERS_DATA = `${API_URL}/company`
-const TRANSFER_OWNERSHIP = `${API_URL}/company/users/transfer-ownership`
+const USERS_DATA = `${API_URL}/team`
+const TRANSFER_OWNERSHIP = `${API_URL}/transfer-ownership/users`
 const AUTH_INVITE = `${API_URL}/auth/invite`
-const BILLING_DATA = `${API_URL}/billing`
+export const BILLING_DATA = `${API_URL}/billing`
 const BILLING_PORTAL = `${API_URL}/billing/access`
 const PENDING_USERS = `${API_URL}/team/pending-invite`
 const COUNTRY_URL = `${API_URL}/country`
@@ -211,15 +211,11 @@ export const getUserList = () => {
 }
 
 export const updateTransferOwnership = (userId: number | undefined) => {
-  return axios.post(
-    TRANSFER_OWNERSHIP,
-    {userId},
-    {
-      validateStatus() {
-        return true
-      },
-    }
-  )
+  return axios.post(`${TRANSFER_OWNERSHIP}/${userId}`, {
+    validateStatus() {
+      return true
+    },
+  })
 }
 
 export const addUser = (data: any) => {
@@ -331,8 +327,8 @@ export const getTimeZone = () => {
   return axios.get(TIME_ZONE_URL)
 }
 
-export const cancelSubscription = () => {
-  return axios.delete(CANCEL_SUBSCRIPTION, {
+export const cancelSubscription = (action: string | undefined) => {
+  return axios.delete(`${CANCEL_SUBSCRIPTION}?cancel_type=${action}`, {
     validateStatus() {
       return true
     },

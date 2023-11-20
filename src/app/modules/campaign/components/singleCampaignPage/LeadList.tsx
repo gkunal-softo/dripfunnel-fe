@@ -42,7 +42,7 @@ export const LeadList = ({
           <div className='d-flex flex-row justify-content-between m-8'>
             <div className='d-flex flex-row'>
               <img
-                src={toAbsoluteUrl('/media/icons/duotune/general/user1.svg')}
+                src={toAbsoluteUrl('/media/icons/duotune/general/Leads.svg')}
                 alt='No Image'
                 height='55px'
                 width='55px'
@@ -68,22 +68,28 @@ export const LeadList = ({
               </span>
             </div>
             <div className='my-3'>
-              <Link to={lead?.linkedInURL} className='text-black' target='_blank'>
-                <div className='d-flex justify-content-md-start mb-0'>
-                  <img
-                    className='me-2'
-                    src={toAbsoluteUrl('/media/icons/investor/share_icon.svg')}
-                    height='20px'
-                    width='20px'
-                  />
-                  <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
-                    {formatMessage({id: 'LinkedIn'})}
+              {lead?.linkedInURL ? (
+                <>
+                  <Link to={lead?.linkedInURL} className='text-black' target='_blank'>
+                    <div className='d-flex justify-content-md-start mb-0'>
+                      <img
+                        className='me-2'
+                        src={toAbsoluteUrl('/media/icons/investor/share_icon.svg')}
+                        height='20px'
+                        width='20px'
+                      />
+                      <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline'>
+                        {formatMessage({id: 'LinkedIn'})}
+                      </span>
+                    </div>
+                  </Link>
+                  <span className='font-size-12 font-weight-400 text-muted'>
+                    {formatMessage({id: 'Added from'})}
                   </span>
-                </div>
-              </Link>
-              <span className='font-size-12 font-weight-400 text-muted'>
-                {formatMessage({id: 'Added from'})}
-              </span>
+                </>
+              ) : (
+                <div className='text-dark font-size-14 fw-bold'>NA</div>
+              )}
             </div>
             <div className='my-3'>
               <div className='d-flex justify-content-md-start mb-0'>
@@ -95,7 +101,7 @@ export const LeadList = ({
                 {formatMessage({id: 'Created At'})}
               </span>
             </div>
-            <div className='my-3'>
+            <div className='my-3 cursor-pointer'>
               <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead.leadListId)}>
                 <span onClick={() => handleClick(lead.leadListId)}>
                   <img

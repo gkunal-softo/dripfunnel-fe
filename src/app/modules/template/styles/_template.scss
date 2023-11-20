@@ -28,12 +28,16 @@
     object-fit: contain;
     border-radius: 0.35rem 0.35rem 0 0;
   }
+
+  .image-border {
+    border-bottom: 1px solid #f2f2f2;
+  }
 }
 
-.card .delete-icon {
+.delete-icon {
   position: absolute;
-  top: 15px;
-  right: 10px;
+  top: 16px;
+  right: 16px;
   color: #fff;
   cursor: pointer;
 }
@@ -91,6 +95,18 @@
 
 .option-padding {
   cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
+  color: var(--plain-black) !important;
+  &:hover {
+    color: var(--orange-hover-color) !important;
+  }
+}
+.disable-option-padding {
+  cursor: not-allowed;
   font-size: 12px;
   font-weight: 500;
   line-height: 18px;
@@ -189,10 +205,14 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
   overflow: hidden;
   position: absolute !important;
-  width: 130px;
+  width: 220px;
   z-index: 1;
   right: -70px;
   top: 100px;
+}
+
+.coming-soon {
+  color: var(--gray-color);
 }
 
 .title {
@@ -429,6 +449,79 @@
 .node-end-add-temp {
   margin: 0 2.5rem 0 2.5rem;
 }
+.orange-button {
+  color: var(--orange-hover-color);
+}
 .upload-options-drawer-wrapper {
-  width: 280px;
+  width: 280px !important;
+}
+.no-data-radius {
+  border-radius: 0.625rem;
+}
+.new-option-padding {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  height: 40px;
+  padding: 8px 16px;
+  background-color: var(--blue-color);
+  color: var(--plain-white) !important;
+  &:hover {
+    color: var(--orange-hover-color) !important;
+  }
+  border-radius: 4px;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.new-option-padding-two {
+  font-size: 14px;
+  font-weight: 600;
+  height: 40px;
+  padding: 8px 16px;
+  background-color: var(--blue-color);
+  color: var(--plain-white) !important;
+  border-radius: 4px;
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+}
+.new-tooltip {
+  width: 20px;
+  height: 20px;
+  margin-top: -5px;
+}
+.instructionLine {
+  bottom: 4px;
+}
+.workflow-edit-mobile {
+  display: flex;
+  justify-content: flex-end;
+}
+.workflow-status {
+  justify-content: space-between;
+}
+@media (max-width: 450px) {
+  .workflow-title-mobile {
+    position: absolute;
+    right: 2rem;
+  }
+  .template-col {
+    min-width: 171px;
+    max-width: 208px;
+  }
+  .workflow-edit-mobile {
+    display: block;
+  }
+  .incomplete {
+    width: 75px;
+  }
+  .view-text {
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+  }
 }

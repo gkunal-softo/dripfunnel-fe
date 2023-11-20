@@ -72,13 +72,13 @@ export const CampaignSettingsPage = ({
       ) : (
         <div className='w-100 p-8'>
           <PageHeading
-            title={formatMessage({id: 'Setting'})}
+            title={formatMessage({id: 'Settings'})}
             description={formatMessage({
-              id: 'A campaign is a series of steps related to processing data. It is similar to the closely related concept of a business process.',
+              id: 'Enhance your campaign by utilizing the available options on the settings page. Additionally, review the details of your previous selections in the preceding steps',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SETTING'})}
             breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Setting`}
+            breadcrumbTitle={formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Settings`}
           ></PageHeading>
           <div className='pt-8'>
             <CampaignSettings
