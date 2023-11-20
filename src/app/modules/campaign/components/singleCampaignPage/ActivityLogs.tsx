@@ -84,7 +84,9 @@ export const ActivityLogs = () => {
             <div className='card-body p-0 m-0'>
               {!allActivities.length ? (
                 <NoDataPage
-                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                  noDataText={formatMessage({
+                    id: 'You havent created any workflow yet, Please go to the workflow menu and create a new workflow',
+                  })}
                 />
               ) : (
                 <div className='activity-log-container' ref={containerRef}>

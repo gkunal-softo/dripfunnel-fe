@@ -69,7 +69,7 @@ export const AddNewWorkflowModal = ({
                   fieldName={'workflowName'}
                   formik={formik}
                   placeholder={formatMessage({id: 'Enter workflow name'})}
-                  label={formatMessage({id: 'Enter workflow name'})}
+                  label={formatMessage({id: 'Enter workflow name*'})}
                   isStarRequired={false}
                   toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.CREATE.WORKFLOW'})}
                 />
