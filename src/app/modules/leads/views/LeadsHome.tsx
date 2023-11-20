@@ -40,7 +40,9 @@ const LeadsHome = () => {
     },
   ])
   const [leadListId, setLeadListId] = useState<number>(0)
-  const [userId, setUserId] = useState<number>(currentUser?.role!==Roles.MEMBER?0:currentUser?.userId??0)
+  const [userId, setUserId] = useState<number>(
+    currentUser?.role !== Roles.MEMBER ? 0 : currentUser?.userId ?? 0
+  )
   const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
