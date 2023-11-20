@@ -182,7 +182,7 @@ export const LinkedInModal = ({
                 <div className='font-size-20 text-center'>
                   {!loading ? (
                     <>
-                      <span className='fw-bold'>{formatMessage({id: 'Enter your Linkedin'})}</span>
+                      <span className='fw-bold'>{formatMessage({id: 'Enter your Linkedln'})}</span>
                       <br />
                       <span>{formatMessage({id: ' Login and Password'})}</span>
                     </>

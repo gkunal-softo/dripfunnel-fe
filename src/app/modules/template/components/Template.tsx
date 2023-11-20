@@ -180,7 +180,9 @@ export function Template() {
             ) : (
               <div className='py-14 bg-white mt-4 no-data-radius'>
                 <NoDataPage
-                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                  noDataText={formatMessage({
+                    id: 'You havent created any workflow yet, Please go to the workflow menu and create a new workflow.',
+                  })}
                 />
               </div>
             )}

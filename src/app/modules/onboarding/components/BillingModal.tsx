@@ -346,7 +346,7 @@ export const BillingModal = ({
             <h2 className='font-size-16 text-black'>{formatMessage({id: 'Upgrade your plan'})}</h2>{' '}
             <ToolTipUI
               tooltipText={formatMessage({
-                id: 'Upgrade your plan to unlock a host of premium features and elevate your experience with enhanced benefits.',
+                id: 'Upgrade your plan to unlock premium features and elevate your experience with enhanced benefits.',
               })}
             />
             <div className='d-flex mx-auto align-items-center'>

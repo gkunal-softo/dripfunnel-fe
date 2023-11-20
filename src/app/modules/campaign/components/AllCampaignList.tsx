@@ -183,7 +183,11 @@ export const AllCampaignList = () => {
         />
       ) : (
         <div className='p-8 bg-white no-data-radius'>
-          <NoDataPage noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})} />
+          <NoDataPage
+            noDataText={formatMessage({
+              id: 'No campaigns found. Lets start by creating a new campaign',
+            })}
+          />
         </div>
       )}
       <LinkedInModal
