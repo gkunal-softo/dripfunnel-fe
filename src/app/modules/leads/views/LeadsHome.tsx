@@ -40,28 +40,28 @@ const LeadsHome = () => {
     },
   ])
   const [leadListId, setLeadListId] = useState<number>(0)
-  const [userId, setUserId] = useState<number>(
-    currentUser?.role !== Roles.MEMBER ? 0 : currentUser?.userId ?? 0
-  )
+  const [userId, setUserId] = useState<number>(0)
   const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
-      const [leadsResponse, campaignsResponse, leadListResponse, usersResponse] = await Promise.all(
-        [
-          getLeads({currentPage, size, searchLead, campaignId, leadListId, userId}),
-          getAllCampaigns(),
-          getLeadList(),
-          getUserList(),
-        ]
-      )
+      const promises = [
+        getLeads({currentPage, size, searchLead, campaignId, leadListId, userId}),
+        getAllCampaigns(),
+        getLeadList(),
+      ]
+      if (currentUser?.role !== Roles.MEMBER) {
+        promises.push(getUserList())
+      }
+      const [leadsResponse, campaignsResponse, leadListResponse, usersResponse] =
+        await Promise.all(promises)
 
       const leadsData = leadsResponse.data
       const campaignsData = campaignsResponse.data
       const leadListData = leadListResponse.data
-      const usersListData = usersResponse.data
+      const usersListData = usersResponse ? usersResponse.data : undefined
 
       if (leadsData.success) {
         setLeadsCount(leadsData.data.totalLeadsCount)
