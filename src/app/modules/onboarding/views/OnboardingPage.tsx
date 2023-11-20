@@ -11,6 +11,8 @@ import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {getLocation} from '../../auth/core/_requests'
 import {Link} from 'react-router-dom'
+import logo from '../../../../_metronic/assets/images/svg/drip-funnel.svg'
+import '../styles/onboarding.scss'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
@@ -142,8 +144,11 @@ export const OnboardingPage = () => {
         <Spinner placement={true} />
       ) : (
         <>
+          <div className='text-center my-4'>
+            <img src={logo} alt='logo' width='180' height='50' />
+          </div>
           {windowSize.width > 450 ? (
-            <div className='d-flex justify-content-center align-items-center min-vh-100 text-black'>
+            <div className='d-flex justify-content-center align-items-center custom-height text-black my-5'>
               <div className='company-container container-border d-flex flex-column justify-content-center w-lg-35 px-17'>
                 <div className='font-size-24 text-center'>
                   <span className='fw-bold'>{formatMessage({id: 'Subscription plan'})}</span>

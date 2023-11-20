@@ -124,7 +124,11 @@ export function Template() {
         }}
       >
         {
-          <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
+          <Tab
+            title={formatMessage({id: 'System Workflows'})}
+            className={`mr-3 fw-bolder`}
+            key={key}
+          >
             <div>
               <div className='gap-3 mt-4'>
                 <div className='row g-5 d-flex align-content-stretch flex-wrap'>
@@ -148,7 +152,7 @@ export function Template() {
             </div>
           </Tab>
         }
-        <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
+        <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
           <div>
             {workflowUserData.length !== 0 ? (
               <>

@@ -243,3 +243,7 @@
   height: 110px;
   background-color: #f5f8fb;
 }
+
+.custom-height {
+  min-height: 50vh; /* Use vh (viewport height) instead of vh-100 */
+}
