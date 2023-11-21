@@ -33,7 +33,6 @@ export const OnboardingPage = () => {
     setCurrencyCode,
   } = useAuth()
 
-  console.log(currencyCode, 'currencycode')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const initialValues = {
