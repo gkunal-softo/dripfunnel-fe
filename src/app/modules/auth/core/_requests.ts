@@ -22,6 +22,7 @@ export const ACCEPT_INVITE = `${API_URL}/auth/accept-invite`
 
 const VERIFY_RESET_LINK = `${API_URL}/auth/reset/verify`
 const RESEND_VERIFICATION = `${API_URL}/auth/resend-verification`
+const RESEND_INVITE = `${API_URL}/auth/resend-invite`
 // export const REQUEST_PASSWORD_URL = `${API_URL}/forgot_password`
 const IPSTACK_URL = `${API_URL}/location`
 
@@ -191,6 +192,18 @@ export const resendVerification = (payload: {email: string}) => {
       return true
     },
   })
+}
+
+export const resendInvite = (email: string) => {
+  return axios.post(
+    RESEND_INVITE,
+    {email},
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
 
 //getLocation
