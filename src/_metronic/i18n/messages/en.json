@@ -847,6 +847,7 @@
   "Save on: ": "Save on: ",
   "Cancellation Date": "Cancellation Date",
   "Account setup underway": "Account setup underway",
+  "Sit back and relax! We're currently setting up your system user account, and it's expected to be ready in less than 5 minutes. Thanks a bunch for your understanding and patience!": "Sit back and relax! We're currently setting up your system user account, and it's expected to be ready in less than 5 minutes. Thanks a bunch for your understanding and patience!",
   "Meanwhile, you can explore other features of the platform.": "Meanwhile, you can explore other features of the platform.",
   "Same leads found in other campaigns": "Same leads found in other campaigns",
   "Same leads found in campaigns of your team members": "Same leads found in campaigns of your team members",
@@ -949,5 +950,12 @@
   "Looks like there are no leads added yet, start adding leads from LinkedIn.": "Looks like there are no leads added yet, start adding leads from LinkedIn.",
   "Campaign working hours set successfully": "Campaign working hours set successfully",
   "Click here": "Click here",
-  "Take a look at the sample csv file for reference. ": "Take a look at the sample csv file for reference. "
+  "Take a look at the sample csv file for reference. ": "Take a look at the sample csv file for reference. ",
+  "You can still": "You can still",
+  "your subscription till the": "your subscription till the",
+  "expiry date": "expiry date",
+  "restore": "restore",
+  "cancel": "cancel",
+  "Are you sure, you want to": "Are you sure, you want to",
+  "your plan?": "your plan?"
 }
