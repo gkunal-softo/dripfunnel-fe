@@ -796,7 +796,7 @@
   "Total Paid Users": "Total Paid Users",
   "Total Users on Trial": "Total Users on Trial",
   "GLOBAL.TOOLTIP.CAMPAIGNS.TITLE": "A campaign is an automated outreach strategy on LinkedIn, encompassing various predefined interactions with a targeted group of users, all executed within a specified schedule.",
-  "GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS": "In a DripFunnel campaign, when individuals are added as leads, they progress through various stages before they ultimately reach the final action.",
+  "GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS": "Leads are the LinkedIn profiles to which you want to reach out.",
   "GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE": "The chosen workflow will determine the sequence of actions that each individual lead will follow until they reach the ultimate step.",
   "GLOBAL.TOOLTIP.CAMPAIGNS.TIME": "The campaign will exclusively operate for leads within the designated time frame of the specified time zone.",
   "GLOBAL.TOOLTIP.CAMPAIGNS.SETTING": "The settings page provides a summary of all the options you've chosen in the preceding steps, and it offers the capability to exclude leads in order to prevent multiple campaigns from running for the same individuals.",
@@ -954,5 +954,12 @@
   "restore": "restore",
   "cancel": "cancel",
   "Are you sure, you want to": "Are you sure, you want to",
-  "your plan?": "your plan?"
+  "your plan?": "your plan?",
+  "You can set your particular action to be performed how many times per day by the slider against each.": "You can set your particular action to be performed how many times per day by the slider against each.",
+  "There are no activities performed by the platform so far. Please start by creating campaigns to perform automated activity.": "There are no activities performed by the platform so far. Please start by creating campaigns to perform automated activity.",
+  "There are no leads added to the platform so far. Please start creating campaigns to populate the leads.": "There are no leads added to the platform so far. Please start creating campaigns to populate the leads.",
+  "Looks like there is no activity performed yet by this campaign. Please make sure the campaign is active and revisit after some time.": "Looks like there is no activity performed yet by this campaign. Please make sure the campaign is active and revisit after some time.",
+  "You can choose from the pre defined workflows provided by us or you can create your own custom workflow": "You can choose from the pre defined workflows provided by us or you can create your own custom workflow",
+  "You can start adding leads from your LinkedIn search or sales navigator just by copying and pasting search page URLs.": "You can start adding leads from your LinkedIn search or sales navigator just by copying and pasting search page URLs.",
+  "Start creating your own campaigns with pre-defined workflows or by creating your own workflows.": "Start creating your own campaigns with pre-defined workflows or by creating your own workflows."
 }

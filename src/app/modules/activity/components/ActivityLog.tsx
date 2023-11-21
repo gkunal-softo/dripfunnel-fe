@@ -194,7 +194,9 @@ export function ActivityLog() {
                 {!recentActivities.length ? (
                   <div className='py-3 no-data-radius color-white'>
                     <NoDataPage
-                      noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                      noDataText={formatMessage({
+                        id: 'There are no activities performed by the platform so far. Please start by creating campaigns to perform automated activity.',
+                      })}
                     />
                   </div>
                 ) : (
