@@ -77,3 +77,8 @@ export type User = {
   lastName: string
   email: string
 }
+export type userObject = {
+  userId: number
+  firstName: string
+  lastName: string
+}

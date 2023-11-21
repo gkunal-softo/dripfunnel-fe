@@ -67,6 +67,7 @@ export const BillingModal = ({
     setProRatedData,
     setInvalidCoupon,
     setCouponCode,
+    setUserToken,
     currencyCode,
     setCurrencyCode,
     selectedCurrency,
@@ -177,6 +178,7 @@ export const BillingModal = ({
           setModalShow(false)
           toast.success(formatMessage({id: 'Successful Update Plan'}))
           const result: any = await getBillingDetails!()
+          setUserToken(result.token)
           setBillingData(result.billingDetails)
         } else {
           setLoading(false)
