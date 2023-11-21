@@ -63,7 +63,7 @@ export const CancelConfirmationModal = ({
               ''
             ) : (
               <>
-                You can still <span className='fw-bold'>revoke</span> your subscription till the{' '}
+                You can still <span className='fw-bold'>restore</span> your subscription till the{' '}
                 <span className='fw-bold'>expiry date</span>.
               </>
             )}
