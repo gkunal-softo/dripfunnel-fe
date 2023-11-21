@@ -44,7 +44,7 @@ export const updateUserActivity = (body: Record<string, number | Limit | string 
 }
 
 export const getAllUsersOfTeam = () => {
-  return axios.get(`${API_URL}/company/users`, {
+  return axios.get(`${API_URL}/team/users`, {
     validateStatus(status) {
       return true
     },
