@@ -120,7 +120,7 @@ export const AddLeadsModal = ({
   }
 
   const handleUploadCsv = async (formik: any) => {
-    const newFilteredUrls = JSON.parse(formik.values.csvFile)
+    const newFilteredUrls = JSON.parse(formik.values.csvFile).filter((item: string) => item !== '')
     try {
       setLoading(true)
       if (campaignId) {

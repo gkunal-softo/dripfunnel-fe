@@ -85,7 +85,7 @@ export const ActivityLogs = () => {
               {!allActivities.length ? (
                 <NoDataPage
                   noDataText={formatMessage({
-                    id: 'You havent created any workflow yet, Please go to the workflow menu and create a new workflow',
+                    id: 'Looks like there is no activity performed yet by this campaign. Please make sure the campaign is active and revisit after some time.',
                   })}
                 />
               ) : (
