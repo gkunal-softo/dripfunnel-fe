@@ -73,7 +73,7 @@ const LeadsHome = () => {
       if (leadListData.success) {
         if (flag) setLeadList((prev) => [...prev, ...leadListData.data])
       }
-      if (usersListData.success) {
+      if (usersListData && usersListData.success) {
         if (flag) setUsersData((prev) => [...prev, ...usersListData.data])
       }
       setGetLeadsLoader(false)
