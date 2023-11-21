@@ -18,7 +18,7 @@ export const CancelConfirmationModal = ({
   showGeneralModal: boolean
   setGeneralShowModal: Dispatch<SetStateAction<boolean>>
   headingMessage: string
-  description: string
+  description?: string
   handleConfirm?: any
   generalLoading?: boolean
   buttonText: string
