@@ -112,7 +112,7 @@ export function TemplateCard({
               <div className='pb-5 d-flex flex-column'>
                 <h5 className='card-title m-0 font-size-16 pb-3 font-weight-600'>{btnText}</h5>
                 <div className='font-size-12 text-black font-weight-400'>
-                  {formatMessage({id: 'Save on: '})}
+                  {formatMessage({id: 'Saved on: '})}
                   <span>
                     {getDateValue(creationDate?.toString())
                       ? getDateValue(creationDate?.toString())
