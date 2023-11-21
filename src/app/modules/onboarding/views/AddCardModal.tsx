@@ -241,7 +241,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
             billingClick === 'card' ? (
               <h2 className='font-size-16'>{formatMessage({id: 'Edit Card Details'})}</h2>
             ) : billingClick === 'address' ? (
-              <h2 className='font-size-16'>{formatMessage({id: 'Edit Address Details'})}</h2>
+              <h2 className='font-size-16'>{formatMessage({id: 'Update billing address'})}</h2>
             ) : (
               <h2 className='font-size-16'>{formatMessage({id: 'Your Card Details'})}</h2>
             )
@@ -317,7 +317,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
         <div>
           {billingClick === 'card' ? (
             <BasicButton
-              buttonText={formatMessage({id: 'Update Card Details'})}
+              buttonText={formatMessage({id: 'Update'})}
               height='44px'
               color='#4776E6'
               textColor='white'
@@ -332,7 +332,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
             />
           ) : billingClick === 'address' ? (
             <BasicButton
-              buttonText={formatMessage({id: 'Update Address Details'})}
+              buttonText={formatMessage({id: 'Update'})}
               height='44px'
               color='#4776E6'
               textColor='white'
