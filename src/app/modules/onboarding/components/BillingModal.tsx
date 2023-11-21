@@ -71,7 +71,6 @@ export const BillingModal = ({
     setCouponCode,
     setUserToken,
   } = useAuth()
-  console.log(billingData, 'billingdtat')
 
   const previousSelectedRef = useRef(selected)
   useEffect(() => {
