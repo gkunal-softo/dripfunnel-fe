@@ -18,7 +18,6 @@ import {OverlayTrigger, Tooltip} from 'react-bootstrap'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
-  const [currencyCode, setCurrencyCode] = useState('')
   const {getBillingDetailsAPI} = useGetBillingData()
   const [getApiLoading, setApiLoading] = useState(true)
   const {
@@ -30,7 +29,10 @@ export const OnboardingPage = () => {
     saveAuth,
     setSelectedPlan,
     active,
+    currencyCode,
+    setCurrencyCode,
   } = useAuth()
+
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
   const initialValues = {
