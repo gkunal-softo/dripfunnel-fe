@@ -6,7 +6,7 @@ import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import TextArea from '../../../widgets/components/Input/TextArea'
 import {useCSVReader, formatFileSize} from 'react-papaparse'
-
+import {Link} from 'react-router-dom'
 export const CampaignModalTab = ({
   formik,
   setKey,
@@ -88,6 +88,20 @@ export const CampaignModalTab = ({
             className='mr-3 mt-2 fw-bolder text-black'
           >
             <div className='mt-4'>
+              <div className='mb-4'>
+                {formatMessage({id: 'Take a look at the sample csv file for reference. '})}
+                <Link
+                  to={'/media/file/sampleFile.csv'}
+                  download='Sample-CSV-file'
+                  target='_blank'
+                  rel='noreferrer'
+                >
+                  <span className='blue-color fw-semibold cursor-pointer'>
+                    {formatMessage({id: 'Click here'})}
+                  </span>
+                </Link>
+              </div>
+
               <div>
                 <CSVReader
                   onUploadAccepted={(results: any) => {
