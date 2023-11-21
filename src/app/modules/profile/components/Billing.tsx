@@ -335,7 +335,7 @@ export function Billing({
             ? formatMessage({id: 'restore'})
             : formatMessage({id: 'cancel'})
         } ${formatMessage({id: ' your plan?'})}`}
-        buttonText='Confirm'
+        buttonText={formatMessage({id: 'Confirm'})}
         handleConfirm={onCancelSubscription}
         generalLoading={loading}
         revokeSubscription={
