@@ -71,6 +71,7 @@ export const BillingModal = ({
     setCouponCode,
     setUserToken,
   } = useAuth()
+  console.log(billingData, 'billingdtat')
 
   const previousSelectedRef = useRef(selected)
   useEffect(() => {
@@ -351,7 +352,7 @@ export const BillingModal = ({
             <h2 className='font-size-16 text-black'>{formatMessage({id: 'Upgrade your plan'})}</h2>{' '}
             <ToolTipUI
               tooltipText={formatMessage({
-                id: 'Upgrade your plan to unlock a host of premium features and elevate your experience with enhanced benefits.',
+                id: 'Upgrade your plan to unlock premium features and elevate your experience with enhanced benefits.',
               })}
             />
             <div className='d-flex mx-auto align-items-center'>
@@ -676,8 +677,8 @@ export const BillingModal = ({
           }
           currentPeriodEnd={
             billingData && priceId === billingData?.plan?.id
-              ? billingData.current_period_end
-              : getFutureDate()
+              ? billingData?.current_period_end
+              : billingData?.current_period_end
           }
           amount={
             billingData && priceId === billingData?.plan?.id ? billingData.plan.amount : amount

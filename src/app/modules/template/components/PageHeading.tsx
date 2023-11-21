@@ -30,9 +30,9 @@ const PageHeading = ({
   const {formatMessage} = useIntl()
 
   return (
-    <div className='p-0'>
+    <div className='p-0 text-black'>
       {title && (
-        <div className='font-size-20 fw-bold'>
+        <div className='font-size-20 fw-bold mt-1 mt-sm-0'>
           {title}
           {tooltipText ? (
             <span>
@@ -49,7 +49,7 @@ const PageHeading = ({
             ''
           )}
           {!showDescription && description && (
-            <div className='font-size-14 fw-normal'>{description}</div>
+            <div className='font-size-14 fw-normal mt-4 mt-sm-0'>{description}</div>
           )}
         </div>
       )}

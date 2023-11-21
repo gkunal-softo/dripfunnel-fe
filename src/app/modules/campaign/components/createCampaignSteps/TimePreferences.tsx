@@ -164,7 +164,7 @@ export const TimePreferences = ({
           if (submitStep) {
             submitStep()
           }
-          toast.success(formatMessage({id: 'Time Selected successfully'}))
+          toast.success(formatMessage({id: 'Campaign working hours set successfully'}))
         } else {
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))

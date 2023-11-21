@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {CampaignListTableBody} from './CampaignListTableBody'
 import '../styles/_campaign.scss'
-import {campaignObject} from '../core/_models'
+import {User, campaignObject} from '../core/_models'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 import {useAuth} from '../../auth'
 import {AddCardModal} from '../../onboarding/views/AddCardModal'
@@ -29,11 +29,47 @@ export const CampaignListTableHead = ({
       toast.error(err.message)
     }
   }
-
+  const [windowSize, setWindowSize] = useState({width: window.innerWidth})
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowSize({width: window.innerWidth})
+    }
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
   return (
     <>
-      <div className='table-responsive'>
-        <table className='table table-hover campaigns-table'>
+      {windowSize.width > 450 ? (
+        <div className='table-responsive'>
+          <table className='table table-hover campaigns-table'>
+            {campaignsData.map((item: campaignObject) => (
+              <>
+                <CampaignListTableBody
+                  key={item.campaignId}
+                  name={item.name}
+                  campaignId={item.campaignId}
+                  progressPercent={'40'}
+                  listOfLeads={'1'}
+                  allLeads={'55'}
+                  acceptanceRate={'67'}
+                  replyRate={'100'}
+                  createdAtDate={item.createdAt}
+                  status={item.status}
+                  getCampaignsList={getCampaignsList}
+                  leadlistCount={item.leadlistCount}
+                  totalLeadsCount={item.totalLeadsCount}
+                  checkedValue={checkedValue}
+                  user={item.user}
+                />
+                <div className='mt-5'></div>
+              </>
+            ))}
+          </table>
+        </div>
+      ) : (
+        <div>
           {campaignsData.map((item: campaignObject) => (
             <>
               <CampaignListTableBody
@@ -53,11 +89,10 @@ export const CampaignListTableHead = ({
                 checkedValue={checkedValue}
                 user={item.user}
               />
-              <div className='mt-5'></div>
             </>
           ))}
-        </table>
-      </div>
+        </div>
+      )}
       <BillingSummaryModal
         currentPeriodStart={billingData?.current_period_start}
         currentPeriodEnd={billingData?.current_period_end}

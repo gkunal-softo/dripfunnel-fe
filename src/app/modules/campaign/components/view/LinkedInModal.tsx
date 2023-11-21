@@ -182,14 +182,14 @@ export const LinkedInModal = ({
                 <div className='font-size-20 text-center'>
                   {!loading ? (
                     <>
-                      <span className='fw-bold'>{formatMessage({id: 'Enter your Linkedin'})}</span>
+                      <span className='fw-bold'>{formatMessage({id: 'Enter your LinkedIn'})}</span>
                       <br />
                       <span>{formatMessage({id: ' Login and Password'})}</span>
                     </>
                   ) : (
                     <>
                       <span className='fw-bold'>
-                        {formatMessage({id: 'Please, Hold and Wait for sometime'})}
+                        {formatMessage({id: 'It can take few minutes'})}
                       </span>
                       <br />
                       <div className='mb-5 font-size-14'>
@@ -320,7 +320,7 @@ export const LinkedInModal = ({
                   ) : (
                     <>
                       <span className='fw-bold'>
-                        {formatMessage({id: 'Please, Hold and Wait for sometime'})}
+                        {formatMessage({id: 'It can take few minutes'})}
                       </span>
                       <br />
                       <div className='mb-5 font-size-14'>
