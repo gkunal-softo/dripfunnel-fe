@@ -48,9 +48,6 @@ export const NewCampaignModal = ({
       if (success) {
         setCampaignModalLoader(false)
         setNewCampaign(data)
-        toast.success(
-          formatMessage({id: "Campaign created successfully and it's ready to be launched!"})
-        )
         setCampaignName('')
         navigate(`create-flow/${data.campaignId}`)
       } else {
