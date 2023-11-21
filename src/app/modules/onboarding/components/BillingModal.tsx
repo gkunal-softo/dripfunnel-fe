@@ -31,8 +31,6 @@ export const BillingModal = ({
   onAccessBillingPortal?: () => Promise<void>
 }) => {
   const [loading, setLoading] = useState(false)
-  const [selectedCurrency, setSelectedCurrency] = useState('INR')
-  const [currencyCode, setCurrencyCode] = useState('INR')
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
   const [plans, setPlans] = useState<any>([])
@@ -69,8 +67,12 @@ export const BillingModal = ({
     setProRatedData,
     setInvalidCoupon,
     setCouponCode,
+    setUserToken,
+    currencyCode,
+    setCurrencyCode,
+    selectedCurrency,
+    setSelectedCurrency,
   } = useAuth()
-  console.log(billingData, 'billingdtat')
 
   const previousSelectedRef = useRef(selected)
   useEffect(() => {
@@ -176,6 +178,7 @@ export const BillingModal = ({
           setModalShow(false)
           toast.success(formatMessage({id: 'Successful Update Plan'}))
           const result: any = await getBillingDetails!()
+          setUserToken(result.token)
           setBillingData(result.billingDetails)
         } else {
           setLoading(false)

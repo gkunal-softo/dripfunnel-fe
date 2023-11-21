@@ -107,7 +107,7 @@ export const AddLeadsPage = ({
                   <PageHeading
                     title={formatMessage({id: 'Add Leads'})}
                     description={formatMessage({
-                      id: 'Please add the individuals from LinkedIn for whom the campaign is intended to be targeted',
+                      id: 'You can start adding leads from your LinkedIn search or sales navigator just by copying and pasting search page URLs.',
                     })}
                     tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
                     breadcrumbs={profileBreadCrumbs}

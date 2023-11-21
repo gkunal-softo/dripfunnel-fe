@@ -166,7 +166,7 @@ export const AllCampaignList = () => {
               <PageHeading
                 title={formatMessage({id: 'Campaign'})}
                 description={formatMessage({
-                  id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+                  id: 'Start creating your own campaigns with pre-defined workflows or by creating your own workflows.',
                 })}
                 tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
                 breadcrumbs={profileBreadCrumbs}
@@ -230,7 +230,7 @@ export const AllCampaignList = () => {
               <PageHeading
                 title={formatMessage({id: 'Campaign'})}
                 description={formatMessage({
-                  id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+                  id: 'Start creating your own campaigns with pre-defined workflows or by creating your own workflows.',
                 })}
                 tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
                 breadcrumbs={profileBreadCrumbs}

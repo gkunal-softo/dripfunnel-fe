@@ -151,7 +151,7 @@ export function Activity() {
             <PageHeading
               title={formatMessage({id: 'Activity Control'})}
               description={formatMessage({
-                id: 'Activity control is a fundamental aspect of ensuring data privacy and user security in a web app.',
+                id: 'You can set your particular action to be performed how many times per day by the slider against each.',
               })}
               tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ACTIVITY.CONTROL.TITLE'})}
               breadcrumbs={profileBreadCrumbs}

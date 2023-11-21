@@ -18,7 +18,7 @@ export const CancelConfirmationModal = ({
   showGeneralModal: boolean
   setGeneralShowModal: Dispatch<SetStateAction<boolean>>
   headingMessage: string
-  description: string
+  description?: string
   handleConfirm?: any
   generalLoading?: boolean
   buttonText: string
@@ -63,8 +63,10 @@ export const CancelConfirmationModal = ({
               ''
             ) : (
               <>
-                You can still <span className='fw-bold'>revoke</span> your subscription till the{' '}
-                <span className='fw-bold'>expiry date</span>.
+                {formatMessage({id: 'You can still'})}{' '}
+                <span className='fw-bold'>{formatMessage({id: 'restore'})}</span>{' '}
+                {formatMessage({id: 'your subscription till the'})}{' '}
+                <span className='fw-bold'>{formatMessage({id: 'expiry date'})}</span>.
               </>
             )}
           </p>

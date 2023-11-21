@@ -22,12 +22,14 @@ export const getLeads = ({
   searchLead,
   campaignId,
   leadListId,
+  userId,
 }: {
   currentPage: number
   size: number
   searchLead: string
   campaignId: number
   leadListId: number
+  userId?: number
 }) => {
   const object = {
     page: currentPage,
@@ -35,8 +37,8 @@ export const getLeads = ({
     search: searchLead,
     campaignId: campaignId,
     leadListId: leadListId,
+    userId: userId,
   }
-
   return axios.get(`${GET_LEADS_URL}?${serialize(object)}`, {
     validateStatus() {
       return true

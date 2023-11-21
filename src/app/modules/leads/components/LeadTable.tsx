@@ -245,7 +245,9 @@ const LeadTable = ({
                 </div>
               ) : (
                 <NoDataPage
-                  noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                  noDataText={formatMessage({
+                    id: 'There are no leads added to the platform so far. Please start creating campaigns to populate the leads.',
+                  })}
                 />
               )}
             </div>
