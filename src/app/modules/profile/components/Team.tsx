@@ -12,7 +12,7 @@ import {RolesName} from '../core/_constants'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {Roles} from '../core/_constants'
-import {resendVerification} from '../../auth/core/_requests'
+import {resendInvite, resendVerification} from '../../auth/core/_requests'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
 
 export const Team = ({
@@ -136,11 +136,11 @@ export const Team = ({
     }
   }
 
-  const handleResetVerification = async (values: any) => {
+  const handleResendInvite = async (values: any) => {
     try {
       const {
         data: {data, success, errors},
-      } = await resendVerification(values)
+      } = await resendInvite(values.email)
       if (success) {
         toast.success(formatMessage({id: data}))
       } else {
@@ -411,7 +411,7 @@ export const Team = ({
                                   <div
                                     className='m-0'
                                     onClick={() => {
-                                      handleResetVerification({email: user.email})
+                                      handleResendInvite({email: user.email})
                                     }}
                                   >
                                     {formatMessage({id: 'Resend invitation'})}
