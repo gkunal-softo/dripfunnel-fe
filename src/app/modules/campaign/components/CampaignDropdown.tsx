@@ -67,7 +67,11 @@ export const CampaignDropdown = ({
   const handleDeleteLeadList = async () => {
     if (leadListId) {
       if (leadListCount === 1) {
-        toast.error(formatMessage({id: 'Campaign cannot have zero lead lists'}))
+        toast.error(
+          formatMessage({
+            id: 'There should be at least one lead list in a campaigns, If you wish to delete it, Please add another lead list first',
+          })
+        )
         setOpenDeleteCampaignModal(false)
         return
       }

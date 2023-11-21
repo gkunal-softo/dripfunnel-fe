@@ -133,7 +133,12 @@ export const CampaignModalTab = ({
                             </div>
                           </>
                         ) : (
-                          'Drop CSV file here or click to upload'
+                          <div
+                            className='upload-text'
+                            /* Add a class here for styling */ style={{cursor: 'pointer'}}
+                          >
+                            'Drop CSV file here or click to upload'
+                          </div>
                         )}
                       </div>
                     </>
