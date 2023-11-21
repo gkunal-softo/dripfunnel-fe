@@ -13,16 +13,22 @@ import {Spinner} from '../../../widgets/components/General/Spinner'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {LeadList} from '../singleCampaignPage/LeadList'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import {Roles, profileBreadCrumbs} from '../../../profile/core/_constants'
 
 export const AddLeadsPage = ({
   submitStep,
   setCampaignName,
   campaignName,
+  teamLength,
+  currentUser,
+  prevStep,
 }: {
   submitStep: any
   setCampaignName: React.Dispatch<React.SetStateAction<string | undefined>>
   campaignName: string | undefined
+  teamLength?: number | undefined
+  currentUser?: any
+  prevStep?: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [leadlist, setLeadList] = useState<leadListObject[]>([])
@@ -140,7 +146,9 @@ export const AddLeadsPage = ({
                   <div className='add-leads-container ms-15'>
                     <img src={addImg} height='280px' width='290px' />
                     <p className='fw-bold mt-11 font-weight-600 font-size-14'>
-                      {formatMessage({id: 'Add new campaign'})}
+                      {formatMessage({
+                        id: 'Looks like there are no leads added yet, start adding leads from LinkedIn.',
+                      })}
                     </p>
                   </div>
                 )}
@@ -148,6 +156,20 @@ export const AddLeadsPage = ({
             </div>
             <div className='d-flex flex-stack pt-5'>
               <div className='d-flex gap-6 justify-content-end w-100'>
+                {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+                  teamLength &&
+                  teamLength > 1 && (
+                    <BasicButton
+                      buttonText={formatMessage({id: 'Back'})}
+                      onClick={prevStep}
+                      height='40px'
+                      border='1px solid var(--orange-color)'
+                      color='var(--orange-color)'
+                      textColor='white'
+                      minWidth={75}
+                      hoverColor='var(--orange-hover-color)'
+                    />
+                  )}
                 {leadlist.length > 0 && (
                   <BasicButton
                     buttonText={formatMessage({id: 'Next'})}

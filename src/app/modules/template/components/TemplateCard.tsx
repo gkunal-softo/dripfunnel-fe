@@ -98,8 +98,8 @@ export function TemplateCard({
                       className='delete-icon cursor-pointer'
                       src={toAbsoluteUrl('/media/icons/investor-updates/deleteIcon.svg')}
                       alt='delete'
-                      height='24px'
-                      width='24px'
+                      height='18px'
+                      width='18px'
                     />
                   )}
                 </div>

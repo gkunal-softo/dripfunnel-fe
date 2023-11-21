@@ -13,6 +13,7 @@ import {useDateFormat} from '../../../hooks/useDateFormat'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {useAuth} from '../../auth'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
+import {User} from '../core/_models'
 
 export const CampaignListTableBody = ({
   key,
@@ -29,6 +30,7 @@ export const CampaignListTableBody = ({
   leadlistCount,
   totalLeadsCount,
   checkedValue,
+  user,
 }: {
   key: number
   name: string
@@ -44,6 +46,7 @@ export const CampaignListTableBody = ({
   leadlistCount: number | undefined
   totalLeadsCount: number | undefined
   checkedValue: boolean
+  user: User | undefined
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -154,19 +157,22 @@ export const CampaignListTableBody = ({
                     width='64px'
                   />
                 </div>
-                <div className='text-black font-size-16 font-weight-600 d-flex align-items-center'>
+                <div
+                  className={`text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center ${
+                    user ? 'mt-4' : ''
+                  }`}
+                >
                   {' '}
-                  {name}
-                  {/* <div className='col-md-10 h-6px progress w-150px'>
-                  <div
-                    className='progress-bar'
-                    role='progressbar'
-                    style={{
-                      width: `${progressPercent}%`,
-                    }}
-                  ></div>
-                </div>
-                <p className='progress-bar-text'>68</p> */}
+                  <div>{name}</div>
+                  {user && (
+                    <div
+                      className='
+                    h-6px
+                    complete rounded-pill px-4 pb-6 pt-2'
+                    >
+                      <p className='font-size-10 font-weight-500 m-0'>{user?.email}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             </td>
@@ -368,21 +374,18 @@ export const CampaignListTableBody = ({
                   width='48px'
                 />
               </div>
-              <div className='text-black font-size-16 font-weight-600'>
+              <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
                 {' '}
-                {name}
-                {/* <div className='d-flex align-items-center'>
-                  <div className='col-md-10 h-6px progress w-150px mt-1'>
-                    <div
-                      className='progress-bar'
-                      role='progressbar'
-                      style={{
-                        width: `${progressPercent}%`,
-                      }}
-                    ></div>
+                <div>{name}</div>
+                {user && (
+                  <div
+                    className='
+                    h-6px
+                    complete rounded-pill px-4 pb-6 pt-2'
+                  >
+                    <p className='font-size-10 font-weight-500 m-0'>{user?.email}</p>
                   </div>
-                  <div className='progress-bar-text ms-1'>68</div>
-                </div> */}
+                )}
               </div>
             </div>
             <div className='d-flex align-items-center'>

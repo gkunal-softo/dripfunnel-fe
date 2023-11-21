@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {AnalyticsRow} from './AnalyticsRow'
 import {AnalyticsDataCards} from './AnalyticsDataCards'
@@ -11,11 +11,13 @@ import {useNavigate} from 'react-router-dom'
 import {useAuth} from '../../../../../../src/app/modules/auth/core/Auth'
 import {useIntl} from 'react-intl'
 import {toast} from 'react-toastify'
+import {getUserList} from '../../../profile/core/_requests'
+import {Roles} from '../../../profile/core/_constants'
 
 export const CampaignAnalyticsSection = () => {
   const [campaignData, setCampaignData] = useState<CampaignObject>()
   const navigate = useNavigate()
-  const {setStepperIndex} = useAuth()
+  const {setStepperIndex, currentUser, teamLength, setTeamLength} = useAuth()
   const {campaignId} = useParams()
   const [loader, setLoader] = useState<boolean>(false)
   const {formatMessage} = useIntl()
@@ -27,16 +29,36 @@ export const CampaignAnalyticsSection = () => {
         const {
           data: {success, errors, data},
         } = await getCampaignDetails(campaignValue)
+
         if (success) {
-          if (data.leadLists.length === 0) {
-            setStepperIndex(1)
-            navigate(`/campaigns/create-flow/${campaignValue}`)
-          } else if (data.workflow === null) {
-            setStepperIndex(2)
-            navigate(`/campaigns/create-flow/${campaignValue}`)
-          } else if (data.workingHour === null) {
-            setStepperIndex(3)
-            navigate(`/campaigns/create-flow/${campaignValue}`)
+          if (
+            (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+            teamLength > 1
+          ) {
+            if (data.userId === null) {
+              setStepperIndex(1)
+              navigate(`/campaigns/create-flow/${campaignValue}`)
+            } else if (data.leadLists.length === 0) {
+              setStepperIndex(2)
+              navigate(`/campaigns/create-flow/${campaignValue}`)
+            } else if (data.workflow === null) {
+              setStepperIndex(3)
+              navigate(`/campaigns/create-flow/${campaignValue}`)
+            } else if (data.workingHour === null) {
+              setStepperIndex(4)
+              navigate(`/campaigns/create-flow/${campaignValue}`)
+            }
+          } else {
+            if (data.leadLists?.length === 0) {
+              setStepperIndex(2)
+              navigate(`/campaigns/create-flow/${campaignValue}`)
+            } else if (data.workflow === null) {
+              setStepperIndex(3)
+              navigate(`/campaigns/create-flow/${campaignValue}`)
+            } else if (data.workingHour === null) {
+              setStepperIndex(4)
+              navigate(`/campaigns/create-flow/${campaignValue}`)
+            }
           }
           setCampaignData(data)
         } else {
@@ -54,8 +76,20 @@ export const CampaignAnalyticsSection = () => {
   }
 
   useEffect(() => {
-    getCampaignData()
+    getTeamUsers()
   }, [])
+
+  const getTeamUsers = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getUserList()
+      setTeamLength(data.length)
+      getCampaignData()
+    } catch (err) {
+      console.log(err)
+    }
+  }
 
   return (
     <>

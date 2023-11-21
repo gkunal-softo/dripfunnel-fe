@@ -115,6 +115,19 @@ export const CampaignSettings = ({
                         <td>{totalLeadsCount}</td>
                       </tr>
                       <tr>
+                        <td>{formatMessage({id: 'Workflow'})}</td>
+                        <td>-</td>
+                        <td>
+                          {workflowName}
+                          {formik.dirty}
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>{formatMessage({id: 'Time Zone'})}</td>
+                        <td>-</td>
+                        <td>{workingHour?.timezone?.title}</td>
+                      </tr>
+                      <tr>
                         <td>{formatMessage({id: 'Start time'})}</td>
                         <td>-</td>
                         <td> {getTimeUnit(workingHour?.startTime)}</td>
@@ -123,19 +136,6 @@ export const CampaignSettings = ({
                         <td>{formatMessage({id: 'End time'})}</td>
                         <td>-</td>
                         <td> {getTimeUnit(workingHour?.endTime)}</td>
-                      </tr>
-                      <tr>
-                        <td>{formatMessage({id: 'Time Zone'})}</td>
-                        <td>-</td>
-                        <td>{workingHour?.timezone?.title}</td>
-                      </tr>
-                      <tr>
-                        <td>{formatMessage({id: 'Workflow'})}</td>
-                        <td>-</td>
-                        <td>
-                          {workflowName}
-                          {formik.dirty}
-                        </td>
                       </tr>
                     </tbody>
                   </table>

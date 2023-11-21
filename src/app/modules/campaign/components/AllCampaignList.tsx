@@ -5,7 +5,7 @@ import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
 import {getAllCampaigns, createCampaigns, checkLinkedIn} from '../core/_requests'
 import {toast} from 'react-toastify'
-import {useNavigate} from 'react-router-dom'
+import {useLocation, useNavigate} from 'react-router-dom'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {LinkedInModal} from './view/LinkedInModal'
 import {campaignObject, newCampaignObject} from '../core/_models'
@@ -14,9 +14,10 @@ import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
 import NoDataPage from '../../widgets/components/NoDataPage'
-import {profileData} from '../../profile/core/_requests'
+import {getUser, profileData} from '../../profile/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {ReverseCounterModal} from './ReverseCounterModal'
+import {getUserById} from '../../apps/user-management/users-list/core/_requests'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -26,26 +27,45 @@ export const AllCampaignList = () => {
   const [campaignsCount, setCampaignsCount] = useState<number>(0)
   const [campaignName, setCampaignName] = useState<string>('')
   const [newCampaign, setNewCampaign] = useState<newCampaignObject>()
-  const {selected} = useAuth()
+  const {selected, currentUser} = useAuth()
   const [checkedValue, setcheckedValue] = useState(false)
   const [serverProvisioned, setServerProvisioned] = useState<boolean>(false)
   const [showCounterModal, setShowCounterModal] = useState<boolean>(false)
   const [buttonLoadingCounter, setButtonLoadingCounter] = useState<boolean>(false)
   const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
   const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
+  const [isLinkedInEmailPresent, setIsLinkedInEmailPresent] = useState<boolean>(false)
 
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
   const currentGMTTime = new Date()
   const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
   const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
+
   const openSuitableModal = () => {
-    if (campaignsData.length == 0 && !serverProvisioned) {
+    if (!serverProvisioned) {
       setShowCounterModal(true)
     } else {
       checkButton()
     }
   }
+
+  const getUserDetails = async () => {
+    try {
+      const {
+        data: {data, success},
+      } = await profileData()
+      if (success) {
+        setIsLinkedInEmailPresent(!!data.linkedInEmail)
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    getUserDetails()
+  }, [])
 
   const getCampaignsList = async (status?: string) => {
     try {
@@ -70,11 +90,12 @@ export const AllCampaignList = () => {
 
   const checkButton = async () => {
     try {
-      if (campaignsData.length == 0) {
+      if (!isLinkedInEmailPresent) {
         const {
           data: {success, errors, data},
         } = await checkLinkedIn()
         if (success) {
+          getUserDetails()
           if (!data.isLinkedInCredsAvailable) {
             setOpenLinkedInModal(true)
           } else {

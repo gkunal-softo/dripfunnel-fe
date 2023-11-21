@@ -31,8 +31,6 @@ export const BillingModal = ({
   onAccessBillingPortal?: () => Promise<void>
 }) => {
   const [loading, setLoading] = useState(false)
-  const [selectedCurrency, setSelectedCurrency] = useState('INR')
-  const [currencyCode, setCurrencyCode] = useState('INR')
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
   const [plans, setPlans] = useState<any>([])
@@ -69,6 +67,10 @@ export const BillingModal = ({
     setProRatedData,
     setInvalidCoupon,
     setCouponCode,
+    currencyCode,
+    setCurrencyCode,
+    selectedCurrency,
+    setSelectedCurrency,
   } = useAuth()
 
   const previousSelectedRef = useRef(selected)
@@ -556,9 +558,7 @@ export const BillingModal = ({
                             <span>{formatMessage({id: 'Select Plan'})}</span>
                           )}
                         </div>
-                        <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}>
-                          {formatMessage({id: '*No Credit Card Required'})}
-                        </div>
+                        <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}></div>
                         <div className={`text-center free-trial mt-4 fw-bold`}>
                           {featureItem?.trial_period}{' '}
                           {featureItem?.trial_period > 1
@@ -674,8 +674,8 @@ export const BillingModal = ({
           }
           currentPeriodEnd={
             billingData && priceId === billingData?.plan?.id
-              ? billingData.current_period_end
-              : getFutureDate()
+              ? billingData?.current_period_end
+              : billingData?.current_period_end
           }
           amount={
             billingData && priceId === billingData?.plan?.id ? billingData.plan.amount : amount

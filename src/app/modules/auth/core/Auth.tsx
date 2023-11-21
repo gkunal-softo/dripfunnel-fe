@@ -81,6 +81,12 @@ type AuthContextProps = {
   setInvalidCoupon: Dispatch<SetStateAction<any>>
   couponCode: string
   setCouponCode: Dispatch<SetStateAction<any>>
+  teamLength: number
+  setTeamLength: Dispatch<SetStateAction<number>>
+  selectedCurrency: string
+  setSelectedCurrency: Dispatch<SetStateAction<string>>
+  currencyCode: string
+  setCurrencyCode: Dispatch<SetStateAction<string>>
 }
 
 const initAuthContextPropsState = {
@@ -150,6 +156,12 @@ const initAuthContextPropsState = {
   setInvalidCoupon: () => {},
   couponCode: '',
   setCouponCode: () => {},
+  teamLength: 0,
+  setTeamLength: () => {},
+  selectedCurrency: 'INR',
+  setSelectedCurrency: () => {},
+  currencyCode: 'INR',
+  setCurrencyCode: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -191,6 +203,10 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [percentoff, setPercentOff] = useState<number | null>(null)
   const [invalidCoupon, setInvalidCoupon] = useState<string>('')
   const [couponCode, setCouponCode] = useState<string>('')
+  const [teamLength, setTeamLength] = useState<number>(0)
+  const [selectedCurrency, setSelectedCurrency] = useState<string>('INR')
+  const [currencyCode, setCurrencyCode] = useState('INR')
+
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
@@ -281,6 +297,12 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setInvalidCoupon,
         couponCode,
         setCouponCode,
+        teamLength,
+        setTeamLength,
+        selectedCurrency,
+        setSelectedCurrency,
+        currencyCode,
+        setCurrencyCode,
       }}
     >
       {children}
