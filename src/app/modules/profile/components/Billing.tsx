@@ -330,11 +330,11 @@ export function Billing({
       <CancelConfirmationModal
         showGeneralModal={showCancelModal}
         setGeneralShowModal={setShowCancelModal}
-        headingMessage={`Are you sure, you want to ${
+        headingMessage={`${formatMessage({id: 'Are you sure, you want to'})}${
           billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
-            ? 'restore'
-            : 'cancel'
-        } your plan?`}
+            ? formatMessage({id: 'restore'})
+            : formatMessage({id: 'cancel'})
+        } ${formatMessage({id: 'your plan?'})}`}
         description='i am in the description'
         buttonText='Confirm'
         handleConfirm={onCancelSubscription}
