@@ -70,6 +70,7 @@ export const BillingModal = ({
     setInvalidCoupon,
     setCouponCode,
   } = useAuth()
+  console.log(billingData, 'billingdtat')
 
   const previousSelectedRef = useRef(selected)
   useEffect(() => {
@@ -674,8 +675,8 @@ export const BillingModal = ({
           }
           currentPeriodEnd={
             billingData && priceId === billingData?.plan?.id
-              ? billingData.current_period_end
-              : getFutureDate()
+              ? billingData?.current_period_end
+              : billingData?.current_period_end
           }
           amount={
             billingData && priceId === billingData?.plan?.id ? billingData.plan.amount : amount
