@@ -35,7 +35,8 @@ export const BillingSummaryModal = ({
   const [couponDiscount, setCouponDiscount] = useState<any>()
   const [initialSubTotal, setInitialSubTotal] = useState<any>()
   const [initialTax, setInitialTax] = useState<any>()
-  const [localCoupon, setLocalCoupon] = useState<string>('')
+  const [successText, setSuccessText] = useState<string>('')
+  const [disabled, setDisabled] = useState<boolean>(false)
   const {
     setPaymentModal,
     setShowBillingSummary,
@@ -53,8 +54,6 @@ export const BillingSummaryModal = ({
     setCouponCode,
   } = useAuth()
   const {formatMessage} = useIntl()
-
-  console.log(couponCode, 'couponcode')
 
   const handleDowngrade = async (
     selected: string,
@@ -86,7 +85,7 @@ export const BillingSummaryModal = ({
     }
   }
 
-  const HandleCouponDiscount = async () => {
+  const handleCouponDiscount = async () => {
     setCouponLoading(true)
     try {
       const {
@@ -94,14 +93,17 @@ export const BillingSummaryModal = ({
       } = await applyCouponDiscount(couponCode)
       if (success) {
         setPercentOff(data?.percent_off)
+        setSuccessText('Coupon code applied successfully')
+        setDisabled(true)
       } else {
         setInvalidCoupon(errors[0])
+        setSuccessText('')
       }
     } catch (err) {
       console.log(err)
+      setSuccessText('')
     } finally {
       setCouponLoading(false)
-      setLocalCoupon('')
     }
   }
 
@@ -127,6 +129,7 @@ export const BillingSummaryModal = ({
       setSubTotal(subtotal_after_coupon_discount)
     }
     setPercentOff(null)
+    setInvalidCoupon('')
   }, [percentoff, tax])
 
   useEffect(() => {
@@ -147,6 +150,9 @@ export const BillingSummaryModal = ({
     setPercentOff(null)
     setCouponDiscount(null)
     setInvalidCoupon('')
+    setCouponCode('')
+    setSuccessText('')
+    setDisabled(false)
     if (showBillingSummary) {
       if (proRatedData && isPlanUpgraded) {
         setSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
@@ -157,6 +163,15 @@ export const BillingSummaryModal = ({
       }
     }
   }, [showBillingSummary])
+
+  const handleRemoveDiscount = () => {
+    setCouponDiscount('')
+    setCouponCode('')
+    setSubTotal(initialSubTotal)
+    setTax(initialTax)
+    setSuccessText('')
+    setDisabled(false)
+  }
 
   return (
     <>
@@ -238,52 +253,86 @@ export const BillingSummaryModal = ({
               </span>
             </div>
             <div className='d-flex justify-content-between mb-5 font-weight-500'>
-              <span className=' font-size-16'>{formatMessage({id: 'SubTotal'})}</span>{' '}
+              <span className='font-size-16'>{formatMessage({id: 'SubTotal'})}</span>{' '}
               <span className='font-size-16'>
-                {currency === 'inr' ? '₹' : '$'}
-                {SubTotal}
+                {couponDiscount ? (
+                  <span className=''>
+                    <span className='strike-through me-3'>
+                      {currency === 'inr' ? '₹' : '$'}
+                      {initialSubTotal}
+                    </span>
+                    {currency === 'inr' ? '₹' : '$'}
+                    {SubTotal}
+                  </span>
+                ) : (
+                  <>
+                    {currency === 'inr' ? '₹' : '$'}
+                    {SubTotal}
+                  </>
+                )}
               </span>
             </div>
+
             <div className='d-flex justify-content-between mb-5 font-weight-500'>
-              <span className=' font-size-16 '> {formatMessage({id: 'Tax'})}</span>{' '}
+              <span className=' font-size-16 '> {formatMessage({id: 'GST 18%'})}</span>{' '}
               <span className='font-size-16'>
-                {currency === 'inr' ? '₹' : '$'}
-                {isPlanUpgraded ? taxRate / 100 : tax}
+                {couponDiscount ? (
+                  <>
+                    <span className='strike-through me-3'>
+                      {currency === 'inr' ? '₹' : '$'}
+                      {initialTax}
+                    </span>
+                    {currency === 'inr' ? '₹' : '$'}
+                    {tax}
+                  </>
+                ) : (
+                  <>
+                    {currency === 'inr' ? '₹' : '$'}
+                    {tax}
+                  </>
+                )}
               </span>
             </div>
-            {couponDiscount && (
-              <div className='d-flex justify-content-between mb-5 font-weight-500'>
-                <span className='font-size-16'> {formatMessage({id: 'Discount'})}</span>{' '}
-                <span className='font-size-16'>
-                  {' '}
-                  {currency === 'inr' ? '₹' : '$'}
-                  {couponDiscount.toFixed(2)}
-                </span>
-              </div>
-            )}
 
             <div className='d-flex justify-content-between font-weight-500'>
               <span className='font-size-16 fw-400'>{formatMessage({id: 'Coupon Code'})}</span>
               <div className='d-flex flex-row'>
-                <input
-                  className='form-check-input-coupon'
-                  value={localCoupon}
-                  onChange={(e) => {
-                    setCouponCode(e.target.value)
-                    setLocalCoupon(e.target.value) //it is only used for the local state
-                  }}
-                />
+                <div className='d-flex flex-column'>
+                  <input
+                    className='form-check-input-coupon'
+                    value={couponCode}
+                    disabled={disabled}
+                    onChange={(e) => {
+                      setCouponCode(e.target.value)
+                    }}
+                  />
+                  <span className='fw-bold font-size-12 mt-2 text-red'>
+                    {invalidCoupon ? invalidCoupon : ''}
+                  </span>
+                  <span
+                    className={`fw-bold font-size-12 ${couponDiscount ? 'text-green' : 'text-red'}`}
+                  >
+                    {successText ? successText : ''}
+                  </span>
+                </div>
 
-                <div className='fw-bold'>{invalidCoupon ? invalidCoupon : ''}</div>
                 <BasicButton
-                  buttonText={formatMessage({id: 'Apply'})}
+                  buttonText={
+                    couponDiscount ? formatMessage({id: 'Remove'}) : formatMessage({id: 'Apply'})
+                  }
                   height='40px'
                   padding='12px 24px'
                   btnColor='btn_bg_color'
                   textColor='white'
                   minWidth={40}
                   disabled={!couponCode}
-                  onClick={HandleCouponDiscount}
+                  onClick={() => {
+                    if (couponDiscount) {
+                      handleRemoveDiscount()
+                    } else {
+                      handleCouponDiscount()
+                    }
+                  }}
                   loading={couponloading}
                 />
               </div>
