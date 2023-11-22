@@ -155,7 +155,7 @@ export const AnalyticsRow = ({
             breadcrumbTitle={data?.name}
           ></PageHeading>
         </div>
-
+        <div className='separator my-4'></div>
         <div className='title d-md-flex justify-content-md-between'>
           <div className='table-responsive m-0 p-0 w-100 mt-4' key={key}>
             <table className='table table-hover campaigns-table'>

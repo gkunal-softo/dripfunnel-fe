@@ -9,17 +9,22 @@ import {Activity} from '../core/models/Activity'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import NoDataPage from '../../widgets/components/NoDataPage'
 import {toast} from 'react-toastify'
-import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {Roles, profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
+import {useAuth} from '../../../../app/modules/auth'
+import {getUserList} from '../../profile/core/_requests'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
+  const {currentUser, teamLength, setTeamLength} = useAuth()
   const [page, setPage] = useState<number>(1)
   const [totalActivityCount, setTotalActivityCount] = useState<number>(0)
   const [recentActivities, setRecentActivities] = useState<Activity[]>([])
   const [userList, setUserList] = useState<any[]>([])
   const [campaignList, setCampaignList] = useState<any[]>([])
-  const [selectedUserId, setSelectedUserId] = useState<number>(0)
+  const [selectedUserId, setSelectedUserId] = useState<number>(
+    currentUser?.role !== Roles.MEMBER ? 0 : currentUser?.userId ?? 0
+  )
   const [selectedCampaignId, setSelectedCampaignId] = useState<number>(0)
   const [pageLength, setPageLength] = useState<number>(10)
   const [loader, setLoader] = useState<boolean>(true)
@@ -80,10 +85,10 @@ export function ActivityLog() {
         data: {data: data, success, errors},
       } = await getAllUsersOfTeam()
       if (success) {
-        setUserList([{userId: 0, userName: 'All users'}])
+        setUserList([{userId: 0, linkedin_name: 'All Accounts'}])
         const newData = data.map((user: any) => ({
           userId: user.userId,
-          userName: user.firstName,
+          linkedin_name: user.linkedin_name,
         }))
         setUserList((prev: any) => [...prev, ...newData])
       } else {
@@ -120,7 +125,24 @@ export function ActivityLog() {
 
   useEffect(() => {
     getAllCampaignList()
-    getAllUsers()
+    if (currentUser?.role !== Roles.MEMBER) {
+      getAllUsers()
+    }
+  }, [])
+
+  const getTeamUsers = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getUserList()
+      setTeamLength(data.length)
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    getTeamUsers()
   }, [])
 
   const handleUserList = (e: any) => {
@@ -160,21 +182,26 @@ export function ActivityLog() {
             <div className='row'>
               <div className='px-0'>
                 <div className='d-md-flex justify-content-md-end gap-4 mb-4'>
-                  <div className='w-md-25'>
-                    <select
-                      name=''
-                      id=''
-                      className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                      value={selectedUserId}
-                      onChange={(e) => handleUserList(e)}
-                    >
-                      {userList.map(({userId, userName}: any) => (
-                        <option value={userId} key={userId}>
-                          {userName}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
+                    teamLength > 1 && (
+                      <div className='w-md-25'>
+                        <select
+                          name=''
+                          id=''
+                          className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                          value={selectedUserId}
+                          onChange={(e) => handleUserList(e)}
+                        >
+                          {userList.map(
+                            ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
+                              <option value={userId} key={userId}>
+                                {linkedin_name}
+                              </option>
+                            )
+                          )}
+                        </select>
+                      </div>
+                    )}
                   <div className='w-md-25'>
                     <select
                       name=''
@@ -194,7 +221,9 @@ export function ActivityLog() {
                 {!recentActivities.length ? (
                   <div className='py-3 no-data-radius color-white'>
                     <NoDataPage
-                      noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                      noDataText={formatMessage({
+                        id: 'There are no activities performed by the platform so far. Please start by creating campaigns to perform automated activity.',
+                      })}
                     />
                   </div>
                 ) : (

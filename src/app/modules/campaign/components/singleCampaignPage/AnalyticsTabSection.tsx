@@ -30,7 +30,10 @@ export const AnalyticsTabSection = ({
       >
         {
           <Tab title={formatMessage({id: 'Audience'})} className={`mr-3 mt-2`}>
-            <AudiencePageAnalytics leadListCountValue={campaignData?.leadLists.length} />
+            <AudiencePageAnalytics
+              leadListCountValue={campaignData?.leadLists.length}
+              getCampaignData={getCampaignData}
+            />
           </Tab>
         }
         <Tab title={formatMessage({id: 'Workflow'})} className={`mr-3 mt-2`}>
@@ -60,9 +63,10 @@ export const AnalyticsTabSection = ({
             excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
             excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
             getCampaignData={getCampaignData}
-            totalLeadsCount={campaignData?.totalLeadsCount}
+            totalLeadsCount={campaignData?.leadLists.length}
             workingHour={campaignData?.workingHour}
             workflowName={campaignData?.workflow.name}
+            leadsCount={campaignData?.totalLeadsCount}
           />
         </Tab>
       </Tabs>

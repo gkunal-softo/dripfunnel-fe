@@ -77,7 +77,7 @@ export const AddAccountsPage = ({
   }
   return (
     <>
-      <div className='card row w-100'>
+      <div className='row w-100'>
         <div className='card-body'>
           <div className='row d-flex'>
             <div className='col-md-6 col-12'>
@@ -86,6 +86,7 @@ export const AddAccountsPage = ({
               </h4>
             </div>
           </div>
+
           <div className='row'>
             <div className='col-12'>
               <div className='table table-responsive custom-table mt-4'>

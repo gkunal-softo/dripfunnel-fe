@@ -38,6 +38,7 @@ export const LinkedInModal = ({
   const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
+  const [otpString, setOtpString] = useState<string>('')
   let intervalId: any
   const initialValues = {
     linkedinEmail: '' || email,
@@ -101,6 +102,7 @@ export const LinkedInModal = ({
       } = await checkChallenge()
       if (success) {
         setOpenOtpModal(data.data)
+        if (data.data) setOtpString(data.message)
       }
     } catch (err) {
       console.log(err)
@@ -175,16 +177,36 @@ export const LinkedInModal = ({
   return (
     <>
       <Modal show={openLinkedInModal} aria-labelledby='contained-modal-title-vcenter' centered>
-        <Modal.Body>
+        <Modal.Body className='mx-10'>
           {!openOtpModal ? (
             <>
               <div className='d-flex flex-center '>
-                <div className='font-size-20 text-center'>
+                <div className='text-center'>
                   {!loading ? (
                     <>
-                      <span className='fw-bold'>{formatMessage({id: 'Enter your LinkedIn'})}</span>
+                      <div className='w-100'>
+                        <img
+                          src={toAbsoluteUrl('/media/logos/linkedinLogo.svg')}
+                          height='40px'
+                          width='100px'
+                          alt='img_icon'
+                          className='rounded-1 '
+                        />
+                        <span
+                          style={{position: 'absolute', right: '0%', fontSize: 'x-large'}}
+                          className='cursor-pointer'
+                          onClick={() => {
+                            setOpenLinkedInModal(false)
+                            setLoading(false)
+                          }}
+                        >
+                          x
+                        </span>
+                      </div>
                       <br />
-                      <span>{formatMessage({id: ' Login and Password'})}</span>
+                      <span className='font-size-14 fw-400'>
+                        {formatMessage({id: 'Sign in with your LinkedIn credentials'})}
+                      </span>
                     </>
                   ) : (
                     <>
@@ -238,8 +260,8 @@ export const LinkedInModal = ({
                             fieldType={'text'}
                             fieldName={'linkedinEmail'}
                             formik={formik}
-                            placeholder={formatMessage({id: 'Linkedin User'})}
-                            label={formatMessage({id: 'Linkedin User'})}
+                            placeholder={formatMessage({id: 'Linkedin Email'})}
+                            label={formatMessage({id: 'Linkedin Email'})}
                             toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
                             isStarRequired={true}
                           />
@@ -255,40 +277,20 @@ export const LinkedInModal = ({
                             })}
                             isStarRequired={true}
                           />
-                          <div className='mb-5'>
-                            <span className='text-clre88'>
-                              *
-                              {formatMessage({
-                                id: ` Please Don't close the browser or refresh the page`,
-                              })}
-                            </span>
-                          </div>
-                          <div className='d-flex justify-content-end'>
-                            <div className='me-3'>
+                          <div className='d-flex'>
+                            <div className='me-3 col-12'>
                               <BasicButton
                                 height='40px'
                                 border='none'
-                                color='#F5F8FA'
-                                textColor='#7E8299'
+                                color='#006699'
+                                textColor='#FFFFFF'
                                 padding='12px 16px'
-                                onClick={() => {
-                                  setOpenLinkedInModal(false)
-                                  setLoading(false)
-                                }}
-                                disabled={loading}
-                                buttonText='Cancel'
-                                minWidth={56}
+                                width='100'
+                                onClick={formik.handleSubmit}
+                                disabled={!formik.isValid}
+                                buttonText={formatMessage({id: 'Sign In'})}
                               />
                             </div>
-                            <CustomButton
-                              isSubmitting={formik.isSubmitting}
-                              isValid={formik.isValid}
-                              buttonText={formatMessage({id: 'Continue'})}
-                              loading={loading}
-                              height={40}
-                              marginButtom={'m-0'}
-                              isdisable={loading}
-                            />
                           </div>
                         </Form>
                       )
@@ -316,6 +318,11 @@ export const LinkedInModal = ({
                   {!loading1 ? (
                     <>
                       <span className='fw-bold'>{formatMessage({id: 'Enter your OTP'})}</span>
+                      <br />
+                      <span className='font-size-14'>
+                        {formatMessage({id: 'You will get OTP via '})}
+                        {otpString}
+                      </span>
                     </>
                   ) : (
                     <>

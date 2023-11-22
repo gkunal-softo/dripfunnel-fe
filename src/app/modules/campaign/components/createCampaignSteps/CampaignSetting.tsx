@@ -22,6 +22,7 @@ export const CampaignSettings = ({
   getCampaignData,
   prevStep,
   submitStep,
+  leadsCount,
 }: {
   campaignName: string | undefined
   totalLeadsCount: number | undefined
@@ -34,6 +35,7 @@ export const CampaignSettings = ({
   getCampaignData: () => Promise<void>
   prevStep?: any
   submitStep?: any
+  leadsCount: number | undefined
 }) => {
   const {formatMessage} = useIntl()
   const {getTimeUnit} = useTimeUnit()
@@ -113,6 +115,11 @@ export const CampaignSettings = ({
                         <td>{formatMessage({id: 'Lead list count'})}</td>
                         <td>-</td>
                         <td>{totalLeadsCount}</td>
+                      </tr>
+                      <tr>
+                        <td>{formatMessage({id: 'All leads'})}</td>
+                        <td>-</td>
+                        <td>{leadsCount}</td>
                       </tr>
                       <tr>
                         <td>{formatMessage({id: 'Workflow'})}</td>

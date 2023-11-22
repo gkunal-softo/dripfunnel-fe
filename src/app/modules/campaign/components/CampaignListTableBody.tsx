@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
 import {useNavigate} from 'react-router-dom'
-import {campaignStatus} from '../core/_constants'
+import {campaignStatus, subscriptionError} from '../core/_constants'
 import {updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
 import {toast} from 'react-toastify'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -74,14 +74,18 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        setShowBillingModal(true)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
+          if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
+            setShowBillingModal(true)
+          }
           toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
-      setShowBillingModal(true)
+      if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
+        setShowBillingModal(true)
+      }
       setUpdateToggle(false)
       console.log(err)
     }
@@ -103,14 +107,18 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        setShowBillingModal(true)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
+          if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
+            setShowBillingModal(true)
+          }
         })
       }
     } catch (err) {
-      setShowBillingModal(true)
+      if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
+        setShowBillingModal(true)
+      }
       setUpdateToggle(false)
       console.log(err)
     }
@@ -157,7 +165,11 @@ export const CampaignListTableBody = ({
                     width='64px'
                   />
                 </div>
-                <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
+                <div
+                  className={`text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center ${
+                    user ? 'mt-4' : ''
+                  }`}
+                >
                   {' '}
                   <div>{name}</div>
                   {user && (
@@ -308,7 +320,9 @@ export const CampaignListTableBody = ({
                   <div className='slider'></div>
                   {showTooltip && (
                     <div className='tooltip-toggle'>
-                      {formatMessage({id: 'Complete Campaign to turn it to active'})}
+                      {formatMessage({
+                        id: 'The campaign is not complete, Please complete the campaign first to activate it.',
+                      })}
                     </div>
                   )}
                 </div>
@@ -405,7 +419,9 @@ export const CampaignListTableBody = ({
                   <div className='slider'></div>
                   {showTooltip && (
                     <div className='tooltip-toggle'>
-                      {formatMessage({id: 'Complete Campaign to turn it to active'})}
+                      {formatMessage({
+                        id: 'The campaign is not complete, Please complete the campaign first to activate it.',
+                      })}
                     </div>
                   )}
                 </div>

@@ -19,6 +19,7 @@ export const AddLeadsModal = ({
   campaignId,
   getAllLeadList,
   leadListLoader,
+  getCampaignData,
 }: {
   openLeadsModal: boolean
   setOpenLeadsModal: (value: boolean) => void
@@ -26,6 +27,7 @@ export const AddLeadsModal = ({
   campaignId: string | undefined
   getAllLeadList: () => Promise<void>
   leadListLoader: boolean
+  getCampaignData?: () => void
 }) => {
   const {formatMessage} = useIntl()
   const initialValues = {
@@ -102,6 +104,9 @@ export const AddLeadsModal = ({
         if (success) {
           setleadListLoader(false)
           getAllLeadList()
+          if (getCampaignData) {
+            getCampaignData()
+          }
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
         } else {
@@ -120,7 +125,7 @@ export const AddLeadsModal = ({
   }
 
   const handleUploadCsv = async (formik: any) => {
-    const newFilteredUrls = JSON.parse(formik.values.csvFile)
+    const newFilteredUrls = JSON.parse(formik.values.csvFile).filter((item: string) => item !== '')
     try {
       setLoading(true)
       if (campaignId) {
@@ -213,7 +218,7 @@ export const AddLeadsModal = ({
                     <div>
                       <TextInput
                         fieldType={'text'}
-                        label={formatMessage({id: 'Give your list a name'})}
+                        label={formatMessage({id: 'Enter lead list name'})}
                         fieldName={'name'}
                         formik={formik}
                         placeholder={formatMessage({id: 'Enter name'})}
@@ -222,8 +227,8 @@ export const AddLeadsModal = ({
                       />
                     </div>
                     <div>
-                      <div className='fw-bold mt-7 text-center'>
-                        {formatMessage({id: 'How would you like to add leads? Need Help?'})}
+                      <div className='fw-bold mt-4 font-size-14'>
+                        {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
                       <CampaignModalTab formik={formik} setKey={setKey} />
                     </div>

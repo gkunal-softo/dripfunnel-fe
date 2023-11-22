@@ -26,8 +26,7 @@ export function ResetPassword() {
   const [resetPasswordError, setResetPasswordError] = useState<boolean | undefined>()
   const navigate = useNavigate()
   let {pathname} = useLocation()
-  const token = pathname.split('/')[3]
-
+  const token = pathname.split('/')[2]
   const resetPasswordSchema = Yup.object().shape({
     password: Yup.string()
       .min(6, formatMessage({id: 'Minimum 6 characters'}))

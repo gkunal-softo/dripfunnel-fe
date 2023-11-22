@@ -287,7 +287,7 @@ export function Billing({
                   <BasicButton
                     buttonText={
                       billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
-                        ? formatMessage({id: 'Revoke Subscription'})
+                        ? formatMessage({id: 'Restore Subscription'})
                         : billingData?.status === Status.ACTIVE ||
                           billingData?.status === Status.TRIAL
                         ? formatMessage({id: 'Cancel Subscription'})
@@ -330,13 +330,12 @@ export function Billing({
       <CancelConfirmationModal
         showGeneralModal={showCancelModal}
         setGeneralShowModal={setShowCancelModal}
-        headingMessage={`Are you sure, you want to ${
+        headingMessage={`${formatMessage({id: 'Are you sure, you want to '})}${
           billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
-            ? 'revoke'
-            : 'cancel'
-        } your plan?`}
-        description='i am in the description'
-        buttonText='Confirm'
+            ? formatMessage({id: 'restore'})
+            : formatMessage({id: 'cancel'})
+        } ${formatMessage({id: ' your plan?'})}`}
+        buttonText={formatMessage({id: 'Confirm'})}
         handleConfirm={onCancelSubscription}
         generalLoading={loading}
         revokeSubscription={

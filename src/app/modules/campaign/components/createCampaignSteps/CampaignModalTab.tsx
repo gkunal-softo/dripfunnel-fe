@@ -6,7 +6,7 @@ import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import TextArea from '../../../widgets/components/Input/TextArea'
 import {useCSVReader, formatFileSize} from 'react-papaparse'
-
+import {Link} from 'react-router-dom'
 export const CampaignModalTab = ({
   formik,
   setKey,
@@ -37,7 +37,7 @@ export const CampaignModalTab = ({
                   <div className='mt-5'>
                     {formatMessage({id: 'Filter profiles in the '})}
                     <span className='text-add-search text-decoration-underline'>
-                      <a href='https://www.linkedin.com/search' target='_blank'>
+                      <a href='https://www.linkedin.com/search/results/people/' target='_blank'>
                         {formatMessage({id: 'Linkedin search'})}
                       </a>
                     </span>
@@ -51,7 +51,9 @@ export const CampaignModalTab = ({
                     fieldType={'text'}
                     fieldName={'linkedInURL'}
                     formik={formik}
-                    placeholder={formatMessage({id: 'Linkedin search'})}
+                    placeholder={formatMessage({
+                      id: 'https://www.linkedin.com/search/results/people',
+                    })}
                     isStarRequired={false}
                     isTooltipNotRequired={true}
                     isMargin={'mb-0'}
@@ -88,6 +90,20 @@ export const CampaignModalTab = ({
             className='mr-3 mt-2 fw-bolder text-black'
           >
             <div className='mt-4'>
+              <div className='mb-4'>
+                {formatMessage({id: 'Take a look at the sample csv file for reference. '})}
+                <Link
+                  to={'/media/file/sampleFile.csv'}
+                  download='Sample-CSV-file'
+                  target='_blank'
+                  rel='noreferrer'
+                >
+                  <span className='blue-color fw-semibold cursor-pointer'>
+                    {formatMessage({id: 'Click here'})}
+                  </span>
+                </Link>
+              </div>
+
               <div>
                 <CSVReader
                   onUploadAccepted={(results: any) => {
@@ -133,7 +149,12 @@ export const CampaignModalTab = ({
                             </div>
                           </>
                         ) : (
-                          'Drop CSV file here or click to upload'
+                          <div
+                            className='upload-text'
+                            /* Add a class here for styling */ style={{cursor: 'pointer'}}
+                          >
+                            'Drop CSV file here or click to upload'
+                          </div>
                         )}
                       </div>
                     </>

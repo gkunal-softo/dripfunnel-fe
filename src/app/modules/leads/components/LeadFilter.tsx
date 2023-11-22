@@ -5,7 +5,10 @@ import {Dropdown, Image} from 'react-bootstrap'
 import '../styles/leads.scss'
 import {filterList} from '../core/_constants'
 import {LeadListObject} from '../core/model/lead'
-import {campaignObject} from '../../campaign/core/_models'
+import {campaignObject, userObject} from '../../campaign/core/_models'
+import {Roles} from '../../profile/core/_constants'
+import {useAuth} from '../../../../app/modules/auth'
+import {getUserList} from '../../profile/core/_requests'
 const LeadFilter = ({
   searchLead,
   setSearchLead,
@@ -15,6 +18,9 @@ const LeadFilter = ({
   leadList,
   leadListId,
   setLeadListId,
+  usersData,
+  userId,
+  setUserId,
 }: {
   searchLead: string
   setSearchLead: React.Dispatch<React.SetStateAction<string>>
@@ -24,14 +30,21 @@ const LeadFilter = ({
   leadList: LeadListObject[]
   leadListId: number
   setLeadListId: React.Dispatch<React.SetStateAction<number>>
+  usersData: userObject[]
+  userId: number
+  setUserId: React.Dispatch<React.SetStateAction<number>>
 }) => {
   const [leadFilter, setLeadFilter] = useState(false)
   const {formatMessage} = useIntl()
+  const {currentUser, teamLength, setTeamLength} = useAuth()
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
   }
   const handleLeadListChange = (value: number) => {
     setLeadListId(value)
+  }
+  const handleChangeUser = (value: number) => {
+    setUserId(value)
   }
   const handleFilter = () => {}
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
@@ -46,6 +59,22 @@ const LeadFilter = ({
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+
+  const getTeamUsers = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getUserList()
+      setTeamLength(data.length)
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    getTeamUsers()
+  }, [])
+
   return (
     <>
       {windowSize.width > 450 ? (
@@ -148,6 +177,25 @@ const LeadFilter = ({
                     ))}
                 </select>
               </div>
+              {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
+                teamLength > 1 && (
+                  <div className='w-25  '>
+                    <select
+                      className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
+                      onChange={(e) => handleChangeUser(parseInt(e.target.value))}
+                      value={userId}
+                    >
+                      {usersData &&
+                        usersData?.map(
+                          ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
+                            <option value={userId} key={userId}>
+                              {linkedin_name}
+                            </option>
+                          )
+                        )}
+                    </select>
+                  </div>
+                )}
             </div>
           </div>
         </>
@@ -209,6 +257,24 @@ const LeadFilter = ({
                     ))}
                 </select>
               </div>
+              {currentUser?.role !== Roles.MEMBER && (
+                <div className='w-100'>
+                  <select
+                    className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
+                    onChange={(e) => handleChangeUser(parseInt(e.target.value))}
+                    value={userId}
+                  >
+                    {usersData &&
+                      usersData?.map(
+                        ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
+                          <option value={userId} key={userId}>
+                            {linkedin_name}
+                          </option>
+                        )
+                      )}
+                  </select>
+                </div>
+              )}
             </div>
           </div>
         </>
