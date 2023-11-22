@@ -60,7 +60,7 @@ export const AnalyticsTabSection = ({
             excludeOtherCampaignLeadValue={campaignData?.excludeOtherCampaignLead}
             excludeTeamCampaignLeadValue={campaignData?.excludeTeamCampaignLead}
             getCampaignData={getCampaignData}
-            totalLeadsCount={campaignData?.totalLeadsCount}
+            totalLeadsCount={campaignData?.leadLists.length}
             workingHour={campaignData?.workingHour}
             workflowName={campaignData?.workflow.name}
           />
