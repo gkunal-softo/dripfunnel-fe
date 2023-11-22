@@ -114,6 +114,7 @@ export function User({
             ...currentUser,
             firstName: data.firstName,
             profileImg: data.profileImage,
+            lastName: data.lastName,
           })
           setImgName(data.profileImage)
           userInitialValues.firstName = data.firstName
