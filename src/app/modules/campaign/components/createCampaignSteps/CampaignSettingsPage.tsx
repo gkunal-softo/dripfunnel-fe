@@ -93,6 +93,7 @@ export const CampaignSettingsPage = ({
               getCampaignData={getCampaignData}
               prevStep={prevStep}
               submitStep={submitStep}
+              leadsCount={campaignDataList?.totalLeadsCount}
             />
           </div>
         </div>
