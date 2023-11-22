@@ -14,6 +14,7 @@ const PageHeading = ({
   breadcrumbTitle,
   workflowName,
   showDescription,
+  campaignName,
 }: {
   title: string
   description: string
@@ -22,6 +23,7 @@ const PageHeading = ({
   breadcrumbTitle?: string
   workflowName?: string
   showDescription?: boolean
+  campaignName?: string
 }) => {
   const [pageBreadcrumbs, setPageBreadcrumbs] = useState<Array<PageLink>>([])
   useEffect(() => {
@@ -77,8 +79,18 @@ const PageHeading = ({
             )}
           </li>
         ))}
+        {campaignName ? (
+          <>
+            <li className='breadcrumb-item text-black'>{campaignName}</li>
+            <span className='h-1px bullet me-2'></span>
+          </>
+        ) : (
+          ''
+        )}
         {breadcrumbTitle !== 'undefined' ? (
-          <li className='breadcrumb-item text-black'>{breadcrumbTitle}</li>
+          <li className={`breadcrumb-item text-black ${campaignName ? 'fw-semibold' : ''}`}>
+            {breadcrumbTitle}
+          </li>
         ) : (
           ''
         )}
