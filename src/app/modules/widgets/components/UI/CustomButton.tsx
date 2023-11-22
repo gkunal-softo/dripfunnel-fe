@@ -50,7 +50,8 @@ export const CustomButton = ({
 
   return (
     <div
-      className={`d-grid ${marginButtom ? marginButtom : 'mb-10'} ${margin ? margin : ''}
+      className={`d-grid ${marginButtom ? marginButtom : 'mb-10'} ${margin ? margin : ''} ${
+        width ? `w-${width}` : ''
       }`}
     >
       {isModal ? (
@@ -83,7 +84,9 @@ export const CustomButton = ({
           onClick={onSubmit}
           className={`btn ${margin} ${
             buttonColor ? buttonColor : 'text-white'
-          } custom-button-property d-flex align-items-center ${height ? `h-${height}px` : ''}  ${
+          } custom-button-property d-flex align-items-center justify-content-center ${
+            height ? `h-${height}px` : ''
+          }  ${
             isSubmitting || !isValid || (!isAcceptTerms && isAcceptTermsPresent) || isdisable
               ? 'btn-disable-color'
               : 'btn_bg_color'

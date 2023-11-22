@@ -52,7 +52,7 @@ export const BasicButton = ({
       type='button'
       className={`h-${height} ${loading ? 'opacity-50' : ''}  ${hidden ? 'd-none' : ''}
       ${investorCard ? '' : `min-w-${minWidth ? `${minWidth}px` : '150px'} `}
-      btn d-flex align-items-center custom-button-property ${btnColor} ${customClass} w-${width} ${
+      btn d-flex align-items-center justify-content-center custom-button-property ${btnColor} ${customClass} w-${width} ${
         darkTheme && 'basicDark'
       }`}
       style={{

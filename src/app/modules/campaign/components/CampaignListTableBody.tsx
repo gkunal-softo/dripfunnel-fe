@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
 import {useNavigate} from 'react-router-dom'
-import {campaignStatus} from '../core/_constants'
+import {campaignStatus, subscriptionError} from '../core/_constants'
 import {updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
 import {toast} from 'react-toastify'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -74,14 +74,18 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        setShowBillingModal(true)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
+          if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
+            setShowBillingModal(true)
+          }
           toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
-      setShowBillingModal(true)
+      if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
+        setShowBillingModal(true)
+      }
       setUpdateToggle(false)
       console.log(err)
     }
@@ -103,14 +107,18 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        setShowBillingModal(true)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
+          if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
+            setShowBillingModal(true)
+          }
         })
       }
     } catch (err) {
-      setShowBillingModal(true)
+      if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
+        setShowBillingModal(true)
+      }
       setUpdateToggle(false)
       console.log(err)
     }
