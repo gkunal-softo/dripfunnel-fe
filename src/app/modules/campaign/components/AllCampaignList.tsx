@@ -184,16 +184,17 @@ export const AllCampaignList = () => {
                     padding='12px 16px'
                   />
                 </div>
-                <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
-                  <input
-                    id='activeOnlyCheckbox'
-                    className='form-check-input custom-checkbox'
-                    type='checkbox'
-                    checked={checkedValue}
-                    onChange={(e) => handleToggleResponseClick(e)}
-                  />
-                  <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
-                  {campaignsData.length !== 0 && (
+                {campaignsData.length !== 0 && (
+                  <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
+                    <input
+                      id='activeOnlyCheckbox'
+                      className='form-check-input custom-checkbox'
+                      type='checkbox'
+                      checked={checkedValue}
+                      onChange={(e) => handleToggleResponseClick(e)}
+                    />
+                    <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
+
                     <div className='mb-1'>
                       <ToolTipUI
                         tooltipText={formatMessage({
@@ -201,8 +202,8 @@ export const AllCampaignList = () => {
                         })}
                       />
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

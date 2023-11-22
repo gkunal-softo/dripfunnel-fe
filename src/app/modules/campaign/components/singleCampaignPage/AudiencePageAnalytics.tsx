@@ -11,8 +11,10 @@ import {CreateLeadList} from '../../core/_requests'
 import {LeadList} from './LeadList'
 export const AudiencePageAnalytics = ({
   leadListCountValue,
+  getCampaignData,
 }: {
   leadListCountValue: number | undefined
+  getCampaignData: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [leadList, setLeadList] = useState([])
@@ -101,6 +103,7 @@ export const AudiencePageAnalytics = ({
             campaignId={campaignId}
             getAllLeadList={getListOfList}
             leadListLoader={leadListLoader}
+            getCampaignData={getCampaignData}
           />
         </>
       )}
