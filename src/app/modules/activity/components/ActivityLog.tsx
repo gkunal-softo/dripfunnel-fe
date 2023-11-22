@@ -12,10 +12,11 @@ import {toast} from 'react-toastify'
 import {Roles, profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
 import {useAuth} from '../../../../app/modules/auth'
+import {getUserList} from '../../profile/core/_requests'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
-  const {currentUser} = useAuth()
+  const {currentUser, teamLength, setTeamLength} = useAuth()
   const [page, setPage] = useState<number>(1)
   const [totalActivityCount, setTotalActivityCount] = useState<number>(0)
   const [recentActivities, setRecentActivities] = useState<Activity[]>([])
@@ -129,6 +130,21 @@ export function ActivityLog() {
     }
   }, [])
 
+  const getTeamUsers = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getUserList()
+      setTeamLength(data.length)
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
+  useEffect(() => {
+    getTeamUsers()
+  }, [])
+
   const handleUserList = (e: any) => {
     setRecentActivities([])
     setTotalActivityCount(0)
@@ -166,25 +182,26 @@ export function ActivityLog() {
             <div className='row'>
               <div className='px-0'>
                 <div className='d-md-flex justify-content-md-end gap-4 mb-4'>
-                  {currentUser?.role !== Roles.MEMBER && (
-                    <div className='w-md-25'>
-                      <select
-                        name=''
-                        id=''
-                        className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                        value={selectedUserId}
-                        onChange={(e) => handleUserList(e)}
-                      >
-                        {userList.map(
-                          ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
-                            <option value={userId} key={userId}>
-                              {linkedin_name}
-                            </option>
-                          )
-                        )}
-                      </select>
-                    </div>
-                  )}
+                  {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
+                    teamLength > 1 && (
+                      <div className='w-md-25'>
+                        <select
+                          name=''
+                          id=''
+                          className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                          value={selectedUserId}
+                          onChange={(e) => handleUserList(e)}
+                        >
+                          {userList.map(
+                            ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
+                              <option value={userId} key={userId}>
+                                {linkedin_name}
+                              </option>
+                            )
+                          )}
+                        </select>
+                      </div>
+                    )}
                   <div className='w-md-25'>
                     <select
                       name=''

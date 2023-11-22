@@ -35,8 +35,7 @@ const LeadsHome = () => {
   const [usersData, setUsersData] = useState<userObject[]>([
     {
       userId: 0,
-      firstName: 'All',
-      lastName: 'Accounts',
+      linkedin_name: 'All Accounts',
     },
   ])
   const [leadListId, setLeadListId] = useState<number>(0)

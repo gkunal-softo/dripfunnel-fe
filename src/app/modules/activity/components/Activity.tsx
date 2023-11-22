@@ -151,9 +151,8 @@ export function Activity() {
 
   useEffect(() => {
     getUsersList()
+    getTeamUsers()
   }, [])
-
-  console.log(teamLength, ' team')
 
   return (
     <>
@@ -220,9 +219,9 @@ export function Activity() {
                               value={selectedTeamMember}
                               onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
                             >
-                              {userList?.map(({userId, firstName, lastName}: any) => (
+                              {userList?.map(({userId, linkedin_name}: any) => (
                                 <option value={userId} key={userId}>
-                                  {firstName} {lastName}
+                                  {linkedin_name}
                                 </option>
                               ))}
                             </select>
