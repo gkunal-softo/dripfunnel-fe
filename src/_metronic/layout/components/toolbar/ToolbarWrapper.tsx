@@ -109,6 +109,7 @@ const ToolbarWrapper = () => {
           ...currentUser,
           firstName: data.firstName,
           profileImg: data.profileImage,
+          lastName: data.lastName,
         })
         userInitialValues.firstName = data.firstName
         userInitialValues.lastName = data.lastName

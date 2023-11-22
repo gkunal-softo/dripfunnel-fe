@@ -964,6 +964,11 @@
   "You can choose from the pre defined workflows provided by us or you can create your own custom workflow": "You can choose from the pre defined workflows provided by us or you can create your own custom workflow",
   "You can start adding leads from your LinkedIn search or sales navigator just by copying and pasting search page URLs.": "You can start adding leads from your LinkedIn search or sales navigator just by copying and pasting search page URLs.",
   "Start creating your own campaigns with pre-defined workflows or by creating your own workflows.": "Start creating your own campaigns with pre-defined workflows or by creating your own workflows.",
+  "Enter Payment Details": "Enter Payment Details",
+  "Enter billing address": "Enter billing address",
+  "GST 18%": "GST 18%",
+  "Sign in with your LinkedIn credentials": "Sign in with your LinkedIn credentials",
+  "You will get OTP via ": "You will get OTP via ",
   "Input your Linkedin message": "Input your Linkedin message",
   "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing."
 }
