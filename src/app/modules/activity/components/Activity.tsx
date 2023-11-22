@@ -38,7 +38,6 @@ export function Activity() {
     {rangeId: 10, range: 10},
   ]
 
-  const defaultValue = [10, 15]
   const handleOnChangeRange = (rangeValue: number) => {
     setRange(rangeValue)
     setDragged(true)
@@ -57,7 +56,7 @@ export function Activity() {
     try {
       const {
         data: {success, errors},
-      } = await updateUserActivity(body)
+      } = await updateUserActivity(body, selectedTeamMember)
       if (success) {
         getActivity()
         setDragged(false)
@@ -94,9 +93,10 @@ export function Activity() {
       console.log(err)
     }
   }
+
   useEffect(() => {
     getActivity()
-  }, [selectedTeamMember])
+  }, [])
 
   useEffect(() => {
     if (activityControl && userActivityControl) {
@@ -151,8 +151,20 @@ export function Activity() {
 
   useEffect(() => {
     getUsersList()
+  }, [])
+
+  useEffect(() => {
     getTeamUsers()
   }, [])
+
+  useEffect(() => {
+    if (
+      (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+      teamLength > 1
+    ) {
+      getActivity()
+    }
+  }, [selectedTeamMember])
 
   return (
     <>
@@ -218,6 +230,7 @@ export function Activity() {
                               className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
                               value={selectedTeamMember}
                               onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
+                              defaultValue={currentUser?.userId}
                             >
                               {userList?.map(({userId, linkedin_name}: any) => (
                                 <option value={userId} key={userId}>
@@ -243,14 +256,16 @@ export function Activity() {
                               index: number
                             ) => (
                               <tr className='table-tbody-row' key={activityKey}>
-                                <td>{activityMessage(activityKey)}</td>
+                                <td>
+                                  {activityMessage(activityKey)}
+                                  {activityValue?.userLimit}
+                                </td>
                                 <td className='w-75 pt-5'>
                                   <RangeSlider
-                                    initialValue={
-                                      activityValue?.userLimit
-                                        ? [activityValue.userLimit - range, activityValue.userLimit]
-                                        : defaultValue
-                                    }
+                                    initialValue={[
+                                      activityValue.userLimit - range,
+                                      activityValue.userLimit,
+                                    ]}
                                     difference={range}
                                     perDayLimit={
                                       currentUser?.metadata?.activityLimit
@@ -262,6 +277,9 @@ export function Activity() {
                                     initialRange={initialRange}
                                     setInitialRange={setInitialRange}
                                     fullLimit={activityValue.full}
+                                    selectedTeamMember={selectedTeamMember}
+                                    currentUser={currentUser}
+                                    teamLength={teamLength}
                                   />
                                 </td>
                                 <td>{activityValue.full}</td>
