@@ -911,7 +911,6 @@ const TreeDiagram = ({
       getWorkflowActionRestrictions()
     }
   }, [])
-
   const createWorkflowSteps = async (
     workflowId: number,
     workflowStepId: number | null,
@@ -933,9 +932,15 @@ const TreeDiagram = ({
             workflowActionId === workflowActionIdEnum.SEND_AN_INVITE
           ) {
             setOpenInputBoxModal(true)
-            setWorkflowStep(data?.step_added?.workflowStepId)
-            setPrimaryValue(data?.step_added?.primaryValue)
-            setSecondaryValue(data?.step_added?.secondaryValue)
+            if (workflowStepId) {
+              setWorkflowStep(data?.step_added?.workflowStepId)
+              setPrimaryValue(data?.step_added?.primaryValue)
+              setSecondaryValue(data?.step_added?.secondaryValue)
+            } else {
+              setWorkflowStep(data?.workflowStepId)
+              setPrimaryValue(data?.primaryValue)
+              setSecondaryValue(data?.secondaryValue)
+            }
           }
         } else {
           errors.forEach((error: string) => {
