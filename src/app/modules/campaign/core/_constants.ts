@@ -153,3 +153,7 @@ export const campaignBreadcrumbs: Array<PageLink> = [
     isActive: false,
   },
 ]
+
+export const subscriptionError = {
+  CANCELLED_SUBSCRIPTION: 'Subscription is cancelled. Please renew your subscription',
+}
