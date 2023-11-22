@@ -51,7 +51,9 @@ export const CampaignModalTab = ({
                     fieldType={'text'}
                     fieldName={'linkedInURL'}
                     formik={formik}
-                    placeholder={formatMessage({id: 'https://www.linkedin.com/search'})}
+                    placeholder={formatMessage({
+                      id: 'https://www.linkedin.com/search/results/people',
+                    })}
                     isStarRequired={false}
                     isTooltipNotRequired={true}
                     isMargin={'mb-0'}
@@ -147,7 +149,12 @@ export const CampaignModalTab = ({
                             </div>
                           </>
                         ) : (
-                          'Drop CSV file here or click to upload'
+                          <div
+                            className='upload-text'
+                            /* Add a class here for styling */ style={{cursor: 'pointer'}}
+                          >
+                            'Drop CSV file here or click to upload'
+                          </div>
                         )}
                       </div>
                     </>

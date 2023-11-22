@@ -43,12 +43,6 @@ export const AnalyticsDataCards = () => {
       dataNumber: '100',
       img: 'failed',
     },
-    {
-      id: '6',
-      smallHeading: 'Blacklisted',
-      dataNumber: '0',
-      img: 'blacklisted',
-    },
   ]
 
   const {formatMessage} = useIntl()

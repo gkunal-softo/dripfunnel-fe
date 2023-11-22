@@ -239,7 +239,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
         <div className=' d-flex fw-bold'>
           {cardDigits ? (
             billingClick === 'card' ? (
-              <h2 className='font-size-16'>{formatMessage({id: 'Edit Card Details'})}</h2>
+              <h2 className='font-size-16'>{formatMessage({id: 'Enter new card'})}</h2>
             ) : billingClick === 'address' ? (
               <h2 className='font-size-16'>{formatMessage({id: 'Update billing address'})}</h2>
             ) : (
