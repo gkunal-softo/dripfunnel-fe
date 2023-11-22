@@ -312,7 +312,9 @@ export const CampaignListTableBody = ({
                   <div className='slider'></div>
                   {showTooltip && (
                     <div className='tooltip-toggle'>
-                      {formatMessage({id: 'Complete Campaign to turn it to active'})}
+                      {formatMessage({
+                        id: 'The campaign is not complete, Please complete the campaign first to activate it.',
+                      })}
                     </div>
                   )}
                 </div>
@@ -409,7 +411,9 @@ export const CampaignListTableBody = ({
                   <div className='slider'></div>
                   {showTooltip && (
                     <div className='tooltip-toggle'>
-                      {formatMessage({id: 'Complete Campaign to turn it to active'})}
+                      {formatMessage({
+                        id: 'The campaign is not complete, Please complete the campaign first to activate it.',
+                      })}
                     </div>
                   )}
                 </div>

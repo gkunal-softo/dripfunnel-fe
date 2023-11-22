@@ -323,7 +323,7 @@ const ToolbarWrapper = () => {
               <PageHeading
                 title={formatMessage({id: 'Settings'})}
                 description={formatMessage({
-                  id: 'Settings in a web app provide users with customizable options to tailor their experience and preferences.',
+                  id: 'You can customize the profile, billing, transaction, and many more options here.',
                 })}
                 tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.SETTINGS.TITLE'})}
                 breadcrumbs={profileBreadCrumbs}
