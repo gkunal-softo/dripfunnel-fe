@@ -11,6 +11,7 @@ export interface workflowAction {
   hasMessage: boolean
   updatedAt: string | null
   imageOnSteps: string
+  imageOnHover: string
 }
 export interface workflowSteps {
   workflowStepId: number | null
