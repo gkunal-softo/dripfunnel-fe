@@ -227,7 +227,7 @@ export const AddLeadsModal = ({
                       />
                     </div>
                     <div>
-                      <div className='fw-bold mt-7 text-center'>
+                      <div className='fw-bold mt-4 font-size-14'>
                         {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
                       <CampaignModalTab formik={formik} setKey={setKey} />
