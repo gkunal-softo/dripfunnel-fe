@@ -75,18 +75,18 @@ const AddEndNodeDrawer = ({
           className='upload-options-drawer-wrapper'
           container={ref.current}
         >
-          <Offcanvas.Header className='pb-0'>
-            <Offcanvas.Title className='text-center text-black px-5 py-3'>
+          <Offcanvas.Header className='pt-4 pb-0'>
+            <Offcanvas.Title className='text-black'>
               {' '}
-              <div className='add-action-mobile'>
-                <div className='font-size-20 fw-bold'>{formatMessage({id: 'Add Actions'})}</div>
+              <div className='d-flex justify-content-start align-items-center'>
+                <div className='font-size-16 fw-bold'>{formatMessage({id: 'Add Actions'})}</div>
                 <ToolTipUI
                   tooltipText={formatMessage({
                     id: 'Add actions to the workflow',
                   })}
                 />
               </div>
-              <div className='font-size-14 fw-normal'>
+              <div className='font-size-13 fw-normal'>
                 {formatMessage({id: 'You can choose any action which are active.'})}
               </div>
             </Offcanvas.Title>
@@ -105,14 +105,14 @@ const AddEndNodeDrawer = ({
               />
             </div>
           </Offcanvas.Header>
-          <Offcanvas.Body className='text-center p-2 pb-6'>
-            <div className='offcanvas-body-mobile'>
+          <Offcanvas.Body className='text-center p-2 pb-1'>
+            <div className='offcanvas-body-mobile px-sm-6'>
               {newOptionsDataArray?.map((option: workflowAction) =>
                 option.type === 'CONDITION' ? null : option.isDisable ? (
                   <>
                     <div className='add-action-mobile'>
                       <div
-                        className='new-option-padding-two p-4 my-2'
+                        className='new-option-padding-two p-4 margin-top-bottom'
                         key={option?.workflowActionId}
                       >
                         <div className='option-action mb-0 d-flex align-items-center'>
@@ -163,7 +163,7 @@ const AddEndNodeDrawer = ({
                 ) : (
                   <div className='add-action-mobile'>
                     <div
-                      className='new-option-padding p-4 my-2'
+                      className='new-option-padding p-4 margin-top-bottom'
                       key={option?.workflowActionId}
                       onClick={() => handleOptionClick(option?.workflowActionId)}
                       onMouseEnter={() => setIsHovered(option?.workflowActionId)}
@@ -224,19 +224,19 @@ const AddEndNodeDrawer = ({
                 )
               )}
             </div>
-            <div className='px-5 py-4'>
-              <div className='font-size-16 text-black fw-bold'>
+            <div className='d-flex justify-content-start ps-6 py-2'>
+              <div className='font-size-15 text-black fw-bold'>
                 {formatMessage({id: 'Conditions:'})}
               </div>
             </div>
-            <div className='offcanvas-body-mobile'>
+            <div className='offcanvas-body-mobile px-sm-6'>
               {newOptionsDataArray?.map((option: workflowAction) =>
                 option.type === 'CONDITION' ? (
                   option.isDisable ? (
                     <>
                       <div className='add-action-mobile'>
                         <div
-                          className='new-option-padding-two p-4 my-2'
+                          className='new-option-padding-two p-4 margin-top-bottom'
                           key={option?.workflowActionId}
                         >
                           <div className='option-action mb-0 d-flex align-items-center'>
@@ -288,7 +288,7 @@ const AddEndNodeDrawer = ({
                   ) : (
                     <div className='add-action-mobile'>
                       <div
-                        className='new-option-padding p-4 my-2'
+                        className='new-option-padding p-4 margin-top-bottom'
                         key={option?.workflowActionId}
                         onClick={() => {
                           handleOptionClick(option?.workflowActionId)

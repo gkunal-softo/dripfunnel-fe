@@ -14,7 +14,7 @@ export function ActivityTypeMessage() {
     } else if (activityKey === Limits.FOLLOWS) {
       return formatMessage({id: 'Follows'})
     } else if (activityKey === Limits.INMAIL) {
-      return formatMessage({id: 'Mail'})
+      return formatMessage({id: 'InMail'})
     } else if (activityKey === Limits.ENDORSEMENTS) {
       return formatMessage({id: 'Endorsements'})
     } else if (activityKey === Limits.MESSAGE) {

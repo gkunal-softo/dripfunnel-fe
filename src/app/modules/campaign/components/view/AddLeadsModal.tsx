@@ -19,6 +19,7 @@ export const AddLeadsModal = ({
   campaignId,
   getAllLeadList,
   leadListLoader,
+  getCampaignData,
 }: {
   openLeadsModal: boolean
   setOpenLeadsModal: (value: boolean) => void
@@ -26,6 +27,7 @@ export const AddLeadsModal = ({
   campaignId: string | undefined
   getAllLeadList: () => Promise<void>
   leadListLoader: boolean
+  getCampaignData?: () => void
 }) => {
   const {formatMessage} = useIntl()
   const initialValues = {
@@ -102,6 +104,9 @@ export const AddLeadsModal = ({
         if (success) {
           setleadListLoader(false)
           getAllLeadList()
+          if (getCampaignData) {
+            getCampaignData()
+          }
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
         } else {
@@ -222,7 +227,7 @@ export const AddLeadsModal = ({
                       />
                     </div>
                     <div>
-                      <div className='fw-bold mt-7 text-center'>
+                      <div className='fw-bold mt-4 font-size-14'>
                         {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
                       <CampaignModalTab formik={formik} setKey={setKey} />

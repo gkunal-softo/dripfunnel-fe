@@ -354,7 +354,10 @@ const ToolbarWrapper = () => {
                 }
               }}
             >
-              <Tab title={formatMessage({id: 'User'})} className='mr-3 mt-2 fw-bolder text-black'>
+              <Tab
+                title={formatMessage({id: 'Profile'})}
+                className='mr-3 mt-2 fw-bolder text-black'
+              >
                 <div className='mt-4'>
                   <User
                     key={key}
@@ -447,27 +450,6 @@ const ToolbarWrapper = () => {
                     setRunTimezoneApi={setRunTimezoneApi}
                     runTimezoneApi={runTimezoneApi}
                   />
-                </div>
-              </Tab>
-
-              <Tab
-                title={formatMessage({id: 'Referral'})}
-                className='mr-3 mt-2 fw-bolder text-black'
-              >
-                <div className='mt-4'>
-                  <div className='card py-4'>
-                    <NoDataPage noDataText={formatMessage({id: 'Coming Soon'})} />
-                  </div>
-                  {/* <Referral
-                    key={key}
-                    paypalId={paypalId}
-                    referral={referral}
-                    totalEarning={totalEarning}
-                    totalReferred={totalReferred}
-                    setPaypalId={setPaypalId}
-                    totalPaidUsers={totalPaidUsers}
-                    totalTrialUsers={totalTrialUsers}
-                  /> */}
                 </div>
               </Tab>
             </Tabs>

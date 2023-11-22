@@ -456,13 +456,12 @@
 .new-option-padding {
   cursor: pointer;
   font-size: 14px;
-  font-weight: 600;
-  height: 40px;
-  padding: 8px 16px;
+  font-weight: 500;
+  height: 38px;
   background-color: var(--blue-color);
   color: var(--plain-white) !important;
   border-radius: 4px;
-  width: fit-content;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -470,17 +469,15 @@
 }
 .new-option-padding-two {
   font-size: 14px;
-  font-weight: 600;
-  height: 40px;
-  padding: 8px 16px;
-  background-color: var(--blue-color);
+  font-weight: 500;
+  height: 38px;
+  background-color: #729ec8;
   color: var(--plain-white) !important;
   border-radius: 4px;
-  width: fit-content;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.6;
   white-space: nowrap;
 }
 .new-tooltip {
@@ -508,6 +505,10 @@
 }
 .rb-tabs-items {
   justify-content: start !important;
+}
+.margin-top-bottom {
+  margin-top: 3px;
+  margin-bottom: 3px;
 }
 @media (max-width: 450px) {
   .workflow-title-mobile {
@@ -551,4 +552,7 @@
   .close-icon-mobile {
     display: none;
   }
+}
+.highlight-empty-msg {
+  color: var(--orange-color);
 }
