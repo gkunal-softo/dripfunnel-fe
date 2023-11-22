@@ -246,7 +246,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
               <h2 className='font-size-16'>{formatMessage({id: 'Your Card Details'})}</h2>
             )
           ) : (
-            <h2 className='font-size-16'>{formatMessage({id: 'Enter Payment Details'})}</h2>
+            <h2 className='font-size-16'>{formatMessage({id: 'Payment details'})}</h2>
           )}
         </div>
       </Modal.Header>
@@ -285,6 +285,9 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
             )
           ) : (
             <>
+              <h2 className='font-size-14 fw-bold mb-2'>
+                {formatMessage({id: 'Enter card details'})}
+              </h2>
               <div className='my-3 border border-1 p-4 rounded'>
                 <CardElement
                   onChange={(event) => setIsCardFilled(event.complete)}
@@ -301,7 +304,9 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
                   }}
                 />
               </div>
-              <h2 className='font-size-14 mb-5'>{formatMessage({id: 'Enter billing address'})}</h2>
+              <h2 className='font-size-14 mb-2 fw-bold'>
+                {formatMessage({id: 'Enter billing address'})}
+              </h2>
               <AddressElement
                 options={{mode: 'billing'}}
                 onChange={(event) => {
@@ -355,7 +360,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
               color='#4776E6'
               textColor='white'
               padding='12px 12px'
-              disabled={!cardDigits || !isCardAddressFilled || !isCardFilled}
+              disabled={cardDigits ? false : !isCardAddressFilled || !isCardFilled}
               onClick={() => {
                 if (cardDigits && billingData?.status === Status.ACTIVE) {
                   proceedToCardPayment(selected, priceId, billingData?.currency)
