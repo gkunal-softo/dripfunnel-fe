@@ -35,6 +35,7 @@ export const BillingSummaryModal = ({
   const [couponDiscount, setCouponDiscount] = useState<any>()
   const [initialSubTotal, setInitialSubTotal] = useState<any>()
   const [initialTax, setInitialTax] = useState<any>()
+  const [localCoupon, setLocalCoupon] = useState<string>('')
   const {
     setPaymentModal,
     setShowBillingSummary,
@@ -52,6 +53,8 @@ export const BillingSummaryModal = ({
     setCouponCode,
   } = useAuth()
   const {formatMessage} = useIntl()
+
+  console.log(couponCode, 'couponcode')
 
   const handleDowngrade = async (
     selected: string,
@@ -98,6 +101,7 @@ export const BillingSummaryModal = ({
       console.log(err)
     } finally {
       setCouponLoading(false)
+      setLocalCoupon('')
     }
   }
 
@@ -185,9 +189,9 @@ export const BillingSummaryModal = ({
                     <div className='fw-bold font-size-20 p-2 text-clre88'>
                       {formatMessage({id: 'Upgrading'})}
                     </div>
-                    <div className='p-2'>
+                    <div className='p-2 font-size-14 info-card-description'>
                       {formatMessage({
-                        id: ' You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
+                        id: 'You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
                       })}
                     </div>
                   </>
@@ -196,7 +200,7 @@ export const BillingSummaryModal = ({
                     <div className='fw-bold font-size-20 p-2 text-clre88'>
                       {formatMessage({id: 'Downgrading'})}
                     </div>
-                    <div className='px-2'>
+                    <div className='px-2 font-size-14 info-card-description'>
                       {formatMessage({
                         id: `The existing subscription  ${billingData?.productName} - ${billingData?.planCycle} will remain active till ${new Date(
                           currentPeriodEnd * 1000
@@ -214,7 +218,7 @@ export const BillingSummaryModal = ({
               </span>{' '}
               <span className='text-clre88 font-size-16'>{selected}</span>
             </div>
-            <div className='d-flex justify-content-between mb-5'>
+            <div className='d-flex justify-content-between mb-5 font-weight-500'>
               <span className='font-size-16'>
                 {billingData?.status === Status.CANCELED
                   ? formatMessage({id: 'Current Billing Date'})
@@ -227,20 +231,20 @@ export const BillingSummaryModal = ({
                   : new Date(currentPeriodEnd * 1000).toDateString()}
               </span>
             </div>
-            <div className='d-flex justify-content-between mb-5'>
-              <span className='font-size-16'> {formatMessage({id: 'Billing Cycle'})} </span>{' '}
+            <div className='d-flex justify-content-between mb-5 font-weight-500'>
+              <span className='font-size-16 '> {formatMessage({id: 'Billing Cycle'})} </span>{' '}
               <span className='font-size-16'>
                 {(active + 'ly').charAt(0).toUpperCase() + (active + 'ly').slice(1)}
               </span>
             </div>
-            <div className='d-flex justify-content-between mb-5'>
-              <span className=' font-size-16 '>{formatMessage({id: 'SubTotal'})}</span>{' '}
+            <div className='d-flex justify-content-between mb-5 font-weight-500'>
+              <span className=' font-size-16'>{formatMessage({id: 'SubTotal'})}</span>{' '}
               <span className='font-size-16'>
                 {currency === 'inr' ? '₹' : '$'}
                 {SubTotal}
               </span>
             </div>
-            <div className='d-flex justify-content-between mb-5'>
+            <div className='d-flex justify-content-between mb-5 font-weight-500'>
               <span className=' font-size-16 '> {formatMessage({id: 'Tax'})}</span>{' '}
               <span className='font-size-16'>
                 {currency === 'inr' ? '₹' : '$'}
@@ -248,8 +252,8 @@ export const BillingSummaryModal = ({
               </span>
             </div>
             {couponDiscount && (
-              <div className='d-flex justify-content-between mb-5'>
-                <span className='font-size-16 '> {formatMessage({id: 'Discount'})}</span>{' '}
+              <div className='d-flex justify-content-between mb-5 font-weight-500'>
+                <span className='font-size-16'> {formatMessage({id: 'Discount'})}</span>{' '}
                 <span className='font-size-16'>
                   {' '}
                   {currency === 'inr' ? '₹' : '$'}
@@ -258,35 +262,36 @@ export const BillingSummaryModal = ({
               </div>
             )}
 
-            <div className='d-flex justify-content-between'>
-              <span className='font-size-16'>{formatMessage({id: 'Coupon Code'})}</span>
-              <div>
+            <div className='d-flex justify-content-between font-weight-500'>
+              <span className='font-size-16 fw-400'>{formatMessage({id: 'Coupon Code'})}</span>
+              <div className='d-flex flex-row'>
                 <input
                   className='form-check-input-coupon'
-                  value={couponCode}
-                  onChange={(e) => setCouponCode(e.target.value)}
+                  value={localCoupon}
+                  onChange={(e) => {
+                    setCouponCode(e.target.value)
+                    setLocalCoupon(e.target.value) //it is only used for the local state
+                  }}
                 />
 
                 <div className='fw-bold'>{invalidCoupon ? invalidCoupon : ''}</div>
+                <BasicButton
+                  buttonText={formatMessage({id: 'Apply'})}
+                  height='40px'
+                  padding='12px 24px'
+                  btnColor='btn_bg_color'
+                  textColor='white'
+                  minWidth={40}
+                  disabled={!couponCode}
+                  onClick={HandleCouponDiscount}
+                  loading={couponloading}
+                />
               </div>
-            </div>
-            <div className='mt-2 apply-coupon-button d-flex flex-end'>
-              <BasicButton
-                buttonText={formatMessage({id: 'Apply'})}
-                height='44px'
-                padding='12px 24px'
-                btnColor='btn_bg_color'
-                textColor='white'
-                minWidth={55}
-                disabled={!couponCode}
-                onClick={HandleCouponDiscount}
-                loading={couponloading}
-              />
             </div>
             <hr />
             <div className='d-flex justify-content-between'>
-              <span className=' font-size-16 '> {formatMessage({id: 'Total'})}</span>{' '}
-              <span className='font-size-16'>
+              <span className=' font-size-16 fw-bold'> {formatMessage({id: 'Total'})}</span>{' '}
+              <span className='font-size-16 fw-bold'>
                 {currency === 'inr' ? '₹' : '$'}
                 {isPlanUpgraded
                   ? (parseFloat(SubTotal) + taxRate / 100).toFixed(2)
