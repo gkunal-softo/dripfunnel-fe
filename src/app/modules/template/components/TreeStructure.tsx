@@ -618,6 +618,7 @@ const BinaryTree = ({
         setSaveMessageLoading(false)
       }
     } catch (err) {
+      setOpenInputBoxModal(false)
       setSaveMessageLoading(false)
       console.log(err)
     }
