@@ -245,6 +245,7 @@ const TreeStructure = ({
   const binaryCounts = countBinaryChildrenForNode(node)
   const leftColumnWidth = `${binaryCounts.left * 250 + 15}px`
   const rightColumnWidth = `${binaryCounts.right * 250 + 15}px`
+  console.log(node?.primaryValue)
   return (
     <>
       <div
@@ -280,7 +281,9 @@ const TreeStructure = ({
                 : node?.workflowAction?.type === actionType.END
                 ? 'end-item'
                 : 'action-item'
-            } value-item font-size-14 fw-bold px-2`}
+            } 
+            ${!node?.primaryValue && node?.workflowAction?.hasMessage ? 'highlight-empty-msg' : ''}
+            value-item font-size-14 fw-bold px-2`}
           >
             <img
               src={node?.workflowAction?.imageOnSteps}
