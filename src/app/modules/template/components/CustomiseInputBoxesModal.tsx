@@ -6,7 +6,7 @@ import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {VariablesMoreOption} from './VariablesMoreOption'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
-
+import Accordion from 'react-bootstrap/Accordion'
 export const CustomiseInputBoxesModal = ({
   openInputBoxModal,
   setOpenInputBoxModal,
@@ -101,12 +101,15 @@ export const CustomiseInputBoxesModal = ({
           }}
           aria-labelledby='contained-modal-title-vcenter'
           centered
+          dialogClassName='customize-input-modal'
           container={ref.current}
         >
-          <Modal.Header closeButton>
-            <h2>{formatMessage({id: 'Add Input Message'})}</h2>
+          <Modal.Header closeButton className='border-bottom-0 py-4'>
+            <div className='font-size-16 fw-bold'>
+              {formatMessage({id: 'Input your Linkedin message'})}
+            </div>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body className='py-0'>
             <div>
               <div className='d-flex justify-content-between'>
                 <button
@@ -128,7 +131,7 @@ export const CustomiseInputBoxesModal = ({
                   {formatMessage({id: 'Position'})}
                 </button>
               </div>
-              <div className='d-flex justify-content-between my-5'>
+              <div className='d-flex justify-content-between my-3'>
                 <button
                   className='variable-buttons'
                   onClick={() => appendVariableToPrimaryMsg(' %%company%% ')}
@@ -149,8 +152,9 @@ export const CustomiseInputBoxesModal = ({
                   >
                     {formatMessage({id: 'More'})}
                     <img
-                      className='ms-2'
-                      src={toAbsoluteUrl('/media/icons/investor/DownArrow.svg')}
+                      height='26px'
+                      width='26px'
+                      src={toAbsoluteUrl('/media/icons/duotune/general/downArrow.svg')}
                     />
                   </button>
                   <VariablesMoreOption
@@ -161,18 +165,18 @@ export const CustomiseInputBoxesModal = ({
               </div>
             </div>
             <div>
-              <label htmlFor='uploadLink' className='form-label'>
+              <label htmlFor='uploadLink' className='form-label fw-normal'>
                 {formatMessage({id: 'Message'})}
               </label>
               <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.MESSAGE_NODE'})} />
               <textarea
                 required
-                className={`form-control font-size-13 font-weight-400 ${
+                className={`form-control font-size-14 font-weight-400 ${
                   msgErr ? 'border border-danger' : ''
                 }`}
                 id='message'
                 name='message'
-                placeholder={formatMessage({id: 'Message *'})}
+                placeholder={formatMessage({id: 'Message'})}
                 onChange={(e) => {
                   setPrimaryMsg(e.target.value)
                   setMsgErr(false)
@@ -185,52 +189,66 @@ export const CustomiseInputBoxesModal = ({
                 <p className='text-danger'>{formatMessage({id: 'Please enter message.'})}</p>
               )}
             </div>
-            <div className='mt-5'>
-              <div className='d-flex justify-content-between my-5'>
-                <button
-                  className='variable-buttons'
-                  onClick={() => appendVariableToSecondaryMsg(' %%first_name%% ')}
-                >
-                  {formatMessage({id: 'First name'})}
-                </button>
-                <button
-                  className='variable-buttons'
-                  onClick={() => appendVariableToSecondaryMsg(' %%last_name%% ')}
-                >
-                  {formatMessage({id: 'Last name'})}
-                </button>
-                <button
-                  className='variable-buttons'
-                  onClick={() => appendVariableToSecondaryMsg(' %%country%% ')}
-                >
-                  {formatMessage({id: 'Country'})}
-                </button>
-              </div>
-              <label htmlFor='uploadLink' className='form-label'>
-                {formatMessage({id: 'Alternative Message'})}
-              </label>
-              <textarea
-                required
-                className='form-control font-size-13 font-weight-400'
-                id='alternateMsg'
-                name='alternateMsg'
-                placeholder={formatMessage({id: 'Alternative Message'})}
-                onChange={(e) => {
-                  setSecondaryMsg(e.target.value)
-                }}
-                value={secondaryMsg}
-                ref={textAreaRefSecondaryMsg}
-                onFocus={handleInputFocus}
-              ></textarea>
-            </div>
+            <Accordion flush>
+              <Accordion.Item eventKey='0'>
+                <Accordion.Header className='input-accordion p-0 mt-4'>
+                  <div className='font-size-14 text-black fw-normal'>
+                    {formatMessage({id: 'Alternative message'})}
+                  </div>
+                </Accordion.Header>
+                <Accordion.Body className='p-0'>
+                  <div>
+                    <div className='alternative-text pt-3'>
+                      {formatMessage({
+                        id: 'Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.',
+                      })}
+                    </div>
+                    <div className='d-flex justify-content-between my-3'>
+                      <button
+                        className='variable-buttons'
+                        onClick={() => appendVariableToSecondaryMsg(' %%first_name%% ')}
+                      >
+                        {formatMessage({id: 'First name'})}
+                      </button>
+                      <button
+                        className='variable-buttons'
+                        onClick={() => appendVariableToSecondaryMsg(' %%last_name%% ')}
+                      >
+                        {formatMessage({id: 'Last name'})}
+                      </button>
+                      <button
+                        className='variable-buttons'
+                        onClick={() => appendVariableToSecondaryMsg(' %%country%% ')}
+                      >
+                        {formatMessage({id: 'Country'})}
+                      </button>
+                    </div>
+                    <textarea
+                      required
+                      className='form-control font-size-14 font-weight-400'
+                      id='alternateMsg'
+                      name='alternateMsg'
+                      rows={2}
+                      placeholder={formatMessage({id: 'Alternative Message'})}
+                      onChange={(e) => {
+                        setSecondaryMsg(e.target.value)
+                      }}
+                      value={secondaryMsg}
+                      ref={textAreaRefSecondaryMsg}
+                      onFocus={handleInputFocus}
+                    ></textarea>
+                  </div>
+                </Accordion.Body>
+              </Accordion.Item>
+            </Accordion>
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className='border-top-0 py-4'>
             <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
               <BasicButton
                 height='40px'
-                border='none'
-                color='#F5F8FA'
-                textColor='#7E8299'
+                border='1px solid var(--orange-color)'
+                color='#fff'
+                textColor='var(--orange-color)'
                 padding='12px 16px'
                 onClick={() => {
                   setOpenInputBoxModal(false)
@@ -238,18 +256,18 @@ export const CustomiseInputBoxesModal = ({
                 }}
                 buttonText='Cancel'
                 minWidth={56}
+                customClass='me-2'
               />
 
               <BasicButton
                 height='40px'
-                border='1px solid #4776E6'
-                color='#4776E6'
-                textColor='white'
+                color='var(--orange-color)'
+                textColor='var(--plain-white)'
                 padding='12px 24px'
                 onClick={() => {
                   handleUpdateWorkflowStepValue()
                 }}
-                buttonText={formatMessage({id: 'Save Message'})}
+                buttonText={formatMessage({id: 'Save'})}
                 minWidth={56}
                 loading={saveMessageLoading}
                 disabled={saveMessageLoading || msgErr}

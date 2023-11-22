@@ -963,5 +963,7 @@
   "Looks like there is no activity performed yet by this campaign. Please make sure the campaign is active and revisit after some time.": "Looks like there is no activity performed yet by this campaign. Please make sure the campaign is active and revisit after some time.",
   "You can choose from the pre defined workflows provided by us or you can create your own custom workflow": "You can choose from the pre defined workflows provided by us or you can create your own custom workflow",
   "You can start adding leads from your LinkedIn search or sales navigator just by copying and pasting search page URLs.": "You can start adding leads from your LinkedIn search or sales navigator just by copying and pasting search page URLs.",
-  "Start creating your own campaigns with pre-defined workflows or by creating your own workflows.": "Start creating your own campaigns with pre-defined workflows or by creating your own workflows."
+  "Start creating your own campaigns with pre-defined workflows or by creating your own workflows.": "Start creating your own campaigns with pre-defined workflows or by creating your own workflows.",
+  "Input your Linkedin message": "Input your Linkedin message",
+  "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing."
 }
