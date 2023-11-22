@@ -69,7 +69,7 @@ export const CampaignDropdown = ({
       if (leadListCount === 1) {
         toast.error(
           formatMessage({
-            id: 'There should be at least one lead list in a campaigns, If you wish to delete it, Please add another lead list first',
+            id: 'There should be at least one lead list in a campaign, If you wish to delete it, Please add another lead list first',
           })
         )
         setOpenDeleteCampaignModal(false)

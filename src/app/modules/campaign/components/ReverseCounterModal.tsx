@@ -154,7 +154,7 @@ export const ReverseCounterModal = ({
         )}
       </Modal.Body>
       <Modal.Footer
-        className={`border-top-0 ${
+        className={`border-top-0 z-index-1 ${
           timeGap < 300 && timeGap > 0 && !functionCallBool ? 'mt-n20' : ''
         }`}
       >
@@ -167,7 +167,7 @@ export const ReverseCounterModal = ({
           onClick={() => {
             resetTimer()
           }}
-          buttonText='Dismiss'
+          buttonText='Ok'
           minWidth={56}
         />
       </Modal.Footer>

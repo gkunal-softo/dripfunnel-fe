@@ -11,7 +11,7 @@ import NoDataPage from '../../../widgets/components/NoDataPage'
 import {templateStatus, templateType} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/core/_constants'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {KTSVG, toAbsoluteUrl} from '../../../../../_metronic/helpers'
 export const SelectWorkflowPage = ({
@@ -121,10 +121,9 @@ export const SelectWorkflowPage = ({
               id: 'You can choose from the pre defined workflows provided by us or you can create your own custom workflow',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SELECT_TEMPLATE'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={
-              formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Select a workflow`
-            }
+            breadcrumbs={campaignDetailsBreadCrumbs}
+            breadcrumbTitle={formatMessage({id: 'Select a workflow'})}
+            campaignName={campaignName}
           ></PageHeading>
         </div>
         <div className=''>

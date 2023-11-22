@@ -245,6 +245,7 @@ const TreeStructure = ({
   const binaryCounts = countBinaryChildrenForNode(node)
   const leftColumnWidth = `${binaryCounts.left * 250 + 15}px`
   const rightColumnWidth = `${binaryCounts.right * 250 + 15}px`
+
   return (
     <>
       <div
@@ -280,16 +281,29 @@ const TreeStructure = ({
                 : node?.workflowAction?.type === actionType.END
                 ? 'end-item'
                 : 'action-item'
-            } value-item font-size-14 fw-bold px-2`}
+            } 
+            ${!node?.primaryValue && node?.workflowAction?.hasMessage ? 'highlight-empty-msg' : ''}
+            value-item font-size-14 fw-bold px-2`}
           >
-            <img
-              src={node?.workflowAction?.imageOnSteps}
-              height='16px'
-              width='16px'
-              alt='icon'
-              className='ms-1 me-2'
-              style={{fill: 'white'}}
-            />
+            {!node?.primaryValue && node?.workflowAction?.hasMessage ? (
+              <img
+                src={node?.workflowAction?.imageOnHover}
+                height='16px'
+                width='16px'
+                alt='icon'
+                className='ms-1 me-2'
+                style={{fill: 'white'}}
+              />
+            ) : (
+              <img
+                src={node?.workflowAction?.imageOnSteps}
+                height='16px'
+                width='16px'
+                alt='icon'
+                className='ms-1 me-2'
+                style={{fill: 'white'}}
+              />
+            )}
             {node?.workflowAction?.type === actionType.WAIT
               ? parseInt(node?.primaryValue) < 1
                 ? formatMessage({id: 'No Delay'})
@@ -493,6 +507,12 @@ const BinaryTree = ({
   actionIDs,
   openInputBoxModal,
   setOpenInputBoxModal,
+  workflowStep,
+  setWorkflowStep,
+  primaryValue,
+  setPrimaryValue,
+  secondaryValue,
+  setSecondaryValue,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -517,6 +537,12 @@ const BinaryTree = ({
   actionIDs: string[]
   openInputBoxModal: boolean
   setOpenInputBoxModal: Dispatch<SetStateAction<boolean>>
+  workflowStep: number | null
+  setWorkflowStep: Dispatch<SetStateAction<number | null>>
+  primaryValue: string
+  setPrimaryValue: Dispatch<SetStateAction<string>>
+  secondaryValue: string
+  setSecondaryValue: Dispatch<SetStateAction<string>>
 }) => {
   const {formatMessage} = useIntl()
   const [zoomLevel, setZoomLevel] = useState(1)
@@ -526,9 +552,9 @@ const BinaryTree = ({
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
-  const [primaryValue, setPrimaryValue] = useState<string>('')
-  const [secondaryValue, setSecondaryValue] = useState<string>('')
-  const [workflowStep, setWorkflowStep] = useState<number | null>(0)
+  // const [primaryValue, setPrimaryValue] = useState<string>('')
+  // const [secondaryValue, setSecondaryValue] = useState<string>('')
+  // const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [msgErr, setMsgErr] = useState<boolean>(false)
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
@@ -618,6 +644,7 @@ const BinaryTree = ({
         setSaveMessageLoading(false)
       }
     } catch (err) {
+      setOpenInputBoxModal(false)
       setSaveMessageLoading(false)
       console.log(err)
     }
@@ -822,6 +849,9 @@ const TreeDiagram = ({
   const [notAllowedFirstActionIds, setNotAllowedFirstActionIds] = useState<string[]>([])
   const [actionIDs, setActionIDs] = useState<string[]>([])
   const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
+  const [workflowStep, setWorkflowStep] = useState<number | null>(0)
+  const [primaryValue, setPrimaryValue] = useState<string>('')
+  const [secondaryValue, setSecondaryValue] = useState<string>('')
   const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
     placement: 'right',
     modifiers: [
@@ -881,7 +911,6 @@ const TreeDiagram = ({
       getWorkflowActionRestrictions()
     }
   }, [])
-
   const createWorkflowSteps = async (
     workflowId: number,
     workflowStepId: number | null,
@@ -892,7 +921,7 @@ const TreeDiagram = ({
       setOpenAddActionBtn(null)
       if (workflowId && workflowActionId) {
         const {
-          data: {success, errors},
+          data: {data, success, errors},
         } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
         if (success) {
           toast.success(formatMessage({id: 'Action added successfully'}))
@@ -903,6 +932,15 @@ const TreeDiagram = ({
             workflowActionId === workflowActionIdEnum.SEND_AN_INVITE
           ) {
             setOpenInputBoxModal(true)
+            if (workflowStepId) {
+              setWorkflowStep(data?.step_added?.workflowStepId)
+              setPrimaryValue(data?.step_added?.primaryValue)
+              setSecondaryValue(data?.step_added?.secondaryValue)
+            } else {
+              setWorkflowStep(data?.workflowStepId)
+              setPrimaryValue(data?.primaryValue)
+              setSecondaryValue(data?.secondaryValue)
+            }
           }
         } else {
           errors.forEach((error: string) => {
@@ -1000,6 +1038,12 @@ const TreeDiagram = ({
           actionIDs={actionIDs}
           openInputBoxModal={openInputBoxModal}
           setOpenInputBoxModal={setOpenInputBoxModal}
+          workflowStep={workflowStep}
+          setWorkflowStep={setWorkflowStep}
+          primaryValue={primaryValue}
+          setPrimaryValue={setPrimaryValue}
+          secondaryValue={secondaryValue}
+          setSecondaryValue={setSecondaryValue}
         />
       ) : workflowSteps ? (
         <BinaryTree
@@ -1021,6 +1065,12 @@ const TreeDiagram = ({
           actionIDs={actionIDs}
           openInputBoxModal={openInputBoxModal}
           setOpenInputBoxModal={setOpenInputBoxModal}
+          workflowStep={workflowStep}
+          setWorkflowStep={setWorkflowStep}
+          primaryValue={primaryValue}
+          setPrimaryValue={setPrimaryValue}
+          secondaryValue={secondaryValue}
+          setSecondaryValue={setSecondaryValue}
         />
       ) : (
         <div className='card p-8 add-step-container card-option-wrapper'>

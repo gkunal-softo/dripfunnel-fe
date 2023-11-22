@@ -37,7 +37,7 @@ export const CampaignModalTab = ({
                   <div className='mt-5'>
                     {formatMessage({id: 'Filter profiles in the '})}
                     <span className='text-add-search text-decoration-underline'>
-                      <a href='https://www.linkedin.com/search/results/people' target='_blank'>
+                      <a href='https://www.linkedin.com/search/results/people/' target='_blank'>
                         {formatMessage({id: 'Linkedin search'})}
                       </a>
                     </span>

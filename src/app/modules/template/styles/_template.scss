@@ -189,13 +189,17 @@
 }
 
 .variable-buttons {
-  width: 100px;
-  padding: 7px;
-  border-radius: 0.625rem 0.625rem 0.625rem 0.625rem;
-  background-color: var(--orange-color);
-  border: none;
-  color: white;
-  font-weight: 500;
+  width: 104px;
+  height: 38px;
+  background-color: var(--blue-color);
+  color: var(--plain-white);
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .more-variable-dropdown {
@@ -205,7 +209,7 @@
   width: 220px;
   z-index: 1;
   right: -70px;
-  top: 100px;
+  top: 77px;
 }
 
 .coming-soon {
@@ -456,13 +460,12 @@
 .new-option-padding {
   cursor: pointer;
   font-size: 14px;
-  font-weight: 600;
-  height: 40px;
-  padding: 8px 16px;
+  font-weight: 500;
+  height: 38px;
   background-color: var(--blue-color);
   color: var(--plain-white) !important;
   border-radius: 4px;
-  width: fit-content;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -470,17 +473,15 @@
 }
 .new-option-padding-two {
   font-size: 14px;
-  font-weight: 600;
-  height: 40px;
-  padding: 8px 16px;
-  background-color: var(--blue-color);
+  font-weight: 500;
+  height: 38px;
+  background-color: #729ec8;
   color: var(--plain-white) !important;
   border-radius: 4px;
-  width: fit-content;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.6;
   white-space: nowrap;
 }
 .new-tooltip {
@@ -508,6 +509,22 @@
 }
 .rb-tabs-items {
   justify-content: start !important;
+}
+.customize-input-modal {
+  width: 392px;
+}
+.alternative-text {
+  color: var(--gray-color);
+}
+.input-accordion.p-0 > button {
+  height: 32px;
+  border-radius: 4px !important;
+  background-color: var(--white-color) !important;
+  z-index: 0 !important;
+}
+.margin-top-bottom {
+  margin-top: 3px;
+  margin-bottom: 3px;
 }
 @media (max-width: 450px) {
   .workflow-title-mobile {
@@ -551,4 +568,7 @@
   .close-icon-mobile {
     display: none;
   }
+}
+.highlight-empty-msg {
+  color: var(--orange-color);
 }

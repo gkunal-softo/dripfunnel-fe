@@ -13,7 +13,7 @@ import {Spinner} from '../../../widgets/components/General/Spinner'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {LeadList} from '../singleCampaignPage/LeadList'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {Roles, profileBreadCrumbs} from '../../../profile/core/_constants'
+import {Roles, campaignDetailsBreadCrumbs} from '../../../profile/core/_constants'
 
 export const AddLeadsPage = ({
   submitStep,
@@ -110,10 +110,9 @@ export const AddLeadsPage = ({
                       id: 'You can start adding leads from your LinkedIn search or sales navigator just by copying and pasting search page URLs.',
                     })}
                     tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.ADD_LEADS'})}
-                    breadcrumbs={profileBreadCrumbs}
-                    breadcrumbTitle={
-                      formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Add leads`
-                    }
+                    breadcrumbs={campaignDetailsBreadCrumbs}
+                    breadcrumbTitle={formatMessage({id: 'Add leads'})}
+                    campaignName={campaignName}
                   ></PageHeading>
                   <div>
                     <BasicButton

@@ -17,6 +17,7 @@ export const SettingsAnalyticsPage = ({
   totalLeadsCount,
   workingHour,
   workflowName,
+  leadsCount,
 }: {
   campaignName: string | undefined
   excludeOtherCampaignLeadValue: boolean | undefined
@@ -25,6 +26,7 @@ export const SettingsAnalyticsPage = ({
   totalLeadsCount: number | undefined
   workingHour: workingHour | undefined
   workflowName: string | undefined
+  leadsCount?: number
 }) => {
   const {formatMessage} = useIntl()
   const [excludeTeamCampaignLead, setExcludeTeamCampaignLead] = useState<boolean | undefined>()
@@ -58,6 +60,7 @@ export const SettingsAnalyticsPage = ({
           isCampaignDetails={true}
           name={name}
           getCampaignData={getCampaignData}
+          leadsCount={leadsCount}
         />
       </div>
     </>

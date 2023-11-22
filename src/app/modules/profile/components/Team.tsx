@@ -12,7 +12,7 @@ import {RolesName} from '../core/_constants'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {Roles} from '../core/_constants'
-import {resendInvite, resendVerification} from '../../auth/core/_requests'
+import {resendInvite} from '../../auth/core/_requests'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
 
 export const Team = ({
@@ -296,7 +296,7 @@ export const Team = ({
                                             setFlag(true)
                                           }}
                                         >
-                                          {formatMessage({id: 'Edit'})}
+                                          {formatMessage({id: 'Change role'})}
                                         </div>
                                       </div>
                                       <div className='border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
@@ -307,7 +307,7 @@ export const Team = ({
                                             setDeleteShowModal(!showDeleteModal)
                                           }}
                                         >
-                                          {formatMessage({id: 'Delete'})}
+                                          {formatMessage({id: 'Remove'})}
                                         </div>
                                       </div>
                                     </div>
@@ -350,6 +350,7 @@ export const Team = ({
                 <thead>
                   <tr className='custom-thead font-size-12 font-weight-400'>
                     <td className='pb-4'>{formatMessage({id: 'Name'})}</td>
+                    <td className='pb-4'>{formatMessage({id: 'Role'})}</td>
                     <td className='pb-4'>{formatMessage({id: 'Email Address'})}</td>
                     <td className='pb-4'>
                       <div className='d-flex gap-2'>
@@ -373,6 +374,7 @@ export const Team = ({
                         <td className='pt-4'>
                           {user.name} {showUserId}
                         </td>
+                        <td className=' min-w-175px'>{RolesName[user.role]}</td>
                         <td>
                           {user.email} {user.userId}
                         </td>
