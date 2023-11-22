@@ -319,45 +319,35 @@ export function User({
                         </div>
                       ) : (
                         <div className='d-flex mt-3 text-black'>
-                          <div className='col-6 mt-3'>
-                            {formatMessage({id: 'Your current Linkedin account'})}
-                          </div>
-                          <div className='d-flex align-items-center col-6'>
-                            <div>
-                              <div className='d-flex justify-content-between'>
-                                <a href={linkedinUrl} target='_blank'>
-                                  {linkedinName}
-                                </a>
+                          <div className='d-flex align-items-center col-12'>
+                            <div className='col-6'>
+                              <div className='d-flex align-items-center'>
                                 <img
                                   src={toAbsoluteUrl('/media/svg/social-logos/linkedin.svg')}
                                   height='18px'
                                   width='18px'
                                   alt='img_icon'
-                                  className='rounded-1 me-2'
+                                  className='rounded-1 me-5'
                                 />
+                                <a href={linkedinUrl} target='_blank'>
+                                  {linkedinName}
+                                </a>
                               </div>
-                              <div
-                                className='me-4'
-                                style={{
-                                  width: '200px',
-                                  overflow: 'hidden',
-                                  textOverflow: 'ellipsis',
-                                }}
-                              >
-                                {linkedinEmail}
-                              </div>
+                              <div className='me-4'>{linkedinEmail}</div>
                             </div>
-                            <BasicButton
-                              height='40px'
-                              border='1px solid var(--orange-color)'
-                              color='#fff'
-                              textColor='var(--orange-color)'
-                              padding='12px 16px'
-                              buttonText='Disconnect'
-                              minWidth={56}
-                              customClass='me-4'
-                              onClick={() => setOpenDisconnectModal(true)}
-                            />
+                            <div className='d-flex justify-content-end col-4'>
+                              <BasicButton
+                                height='40px'
+                                border='1px solid var(--orange-color)'
+                                color='#fff'
+                                textColor='var(--orange-color)'
+                                padding='12px 16px'
+                                buttonText='Disconnect'
+                                minWidth={56}
+                                customClass='me-4'
+                                onClick={() => setOpenDisconnectModal(true)}
+                              />
+                            </div>
                           </div>
                         </div>
                       )}
