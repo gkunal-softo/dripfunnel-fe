@@ -218,7 +218,7 @@ export const AddLeadsModal = ({
                     <div>
                       <TextInput
                         fieldType={'text'}
-                        label={formatMessage({id: 'Give your list a name'})}
+                        label={formatMessage({id: 'Enter lead list name'})}
                         fieldName={'name'}
                         formik={formik}
                         placeholder={formatMessage({id: 'Enter name'})}
