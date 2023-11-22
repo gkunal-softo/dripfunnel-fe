@@ -60,7 +60,7 @@ const VerifyInvite = () => {
   return (
     <>
       <Toaster />
-      <div className='founder-crate-bg added_height d-flex justify-content-center align-items-center'>
+      <div className='dripfunnel-bg added_height d-flex justify-content-center align-items-center'>
         {errors?.map((error: string) => (
           <div className='card m-2'>
             <div className='card-body text-dark font-size-13'>{error}</div>

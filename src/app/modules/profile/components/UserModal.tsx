@@ -105,7 +105,7 @@ const UserModal = ({
         if (success) {
           setLoading(false)
           setAddModal(!addModal)
-          toast.success(formatMessage({id: 'User Updated'}))
+          toast.success(formatMessage({id: 'Role changed successfully'}))
           getUserList()
         } else {
           setLoading(false)
