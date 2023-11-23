@@ -289,7 +289,7 @@ import {singleWorkflow, workflowSteps} from './models/_treeStructure'
 // };
 
 // even new code
-
+// ---imp
 function findParentStepId(
   data: singleWorkflow,
   targetStepId: number | null,
@@ -341,6 +341,63 @@ function findParentStepId(
   findStepRecursive(data?.workflowSteps, targetStepId, null)
   return parent_action_set
 }
+// ---imp
+
+// queue code
+// function findParentStepId(
+//   data: singleWorkflow,
+//   targetStepId: number | null,
+//   parent_action_set: Set<string> = new Set()
+// ): Set<string> {
+//   console.log(targetStepId);
+
+//   const queue: workflowSteps[] = [];
+//   const visited: Set<number|null> = new Set();
+
+//   if (data?.workflowSteps) {
+//     queue.push(data.workflowSteps);
+//     visited.add(data?.workflowSteps?.workflowStepId);
+//   }
+//   while (queue.length > 0) {
+//     const currentStep = queue.shift();
+//     if (!currentStep) {
+//       continue;
+//     }
+
+//     if (currentStep.workflowStepId === targetStepId) {
+//       break; // Stop traversal if the targetStepId is found
+//     }
+
+//     const positiveStep = currentStep.positiveStep;
+//     const negativeStep = currentStep.negativeStep;
+
+//     if (positiveStep && !visited.has(positiveStep.workflowStepId)) {
+//       queue.push(positiveStep);
+//       visited.add(positiveStep.workflowStepId);
+//     }
+
+//     if (negativeStep && !visited.has(negativeStep.workflowStepId)) {
+//       queue.push(negativeStep);
+//       visited.add(negativeStep.workflowStepId);
+//     }
+
+//     const workflowActionId = currentStep.workflowAction?.workflowActionId;
+//     if (workflowActionId !== 'WAIT_TIME') {
+//       if (currentStep.workflowAction?.isBinary) {
+//         parent_action_set.add(
+//           workflowActionId +
+//             (currentStep.positiveStep?.workflowStepId === targetStepId ? '+' : '-')
+//         );
+//       } else {
+//         if (workflowActionId) parent_action_set.add(workflowActionId);
+//       }
+//     }
+//   }
+
+//   return parent_action_set;
+// }
+
+// queue code end
 
 function allowedWorkflowActions(
   workflowActionIds: string[],
@@ -385,6 +442,8 @@ export const getEnableDisableList = (
     workflowStepId !== 0
       ? findParentStepId(data, workflowStepId, new Set<string>())
       : new Set<string>()
+  console.log(action_set)
+  console.log('hi')
   return allowedWorkflowActions(actionIDs, workflowStepId, actionFlow, data, action_set)
 }
 
@@ -448,6 +507,7 @@ export const getEnableDisableList = (
 
 //   return parent_action_set;
 // }
+
 // function allowedWorkflowActions(
 //   workflowActionIds: string[],
 //   workflowStepId: number | null,
@@ -496,5 +556,6 @@ export const getEnableDisableList = (
 // ): boolean[] => {
 //   const action_set =
 //     workflowStepId !== 0 ? findParentStepId(data, workflowStepId, new Set<string>()) : new Set<string>();
+//     console.log(allowedWorkflowActions(actionIDs, workflowStepId, actionFlow, data, action_set))
 //   return allowedWorkflowActions(actionIDs, workflowStepId, actionFlow, data, action_set);
 // };
