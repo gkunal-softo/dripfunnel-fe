@@ -256,10 +256,7 @@ export function Activity() {
                               index: number
                             ) => (
                               <tr className='table-tbody-row' key={activityKey}>
-                                <td>
-                                  {activityMessage(activityKey)}
-                                  {activityValue?.userLimit}
-                                </td>
+                                <td>{activityMessage(activityKey)}</td>
                                 <td className='w-75 pt-5'>
                                   <RangeSlider
                                     initialValue={[
@@ -268,9 +265,11 @@ export function Activity() {
                                     ]}
                                     difference={range}
                                     perDayLimit={
-                                      currentUser?.metadata?.activityLimit
+                                      currentUser?.metadata?.activityLimit === 'true'
                                         ? activityValue.limited
-                                        : activityValue.full
+                                        : currentUser?.metadata?.activityLimit === 'false'
+                                        ? activityValue.full
+                                        : 0
                                     }
                                     currentSlider={sliderValues[index]}
                                     userActivityLimitId={userActivityLimitId}
