@@ -609,3 +609,17 @@
 .upload-text {
   cursor: pointer;
 }
+
+.account-table tbody tr td:nth-child(1) {
+  width: 25%;
+}
+.account-table tbody tr td:nth-child(2) {
+  width: 30%;
+}
+
+.account-table tbody tr td:nth-child(3) {
+  width: 25%;
+}
+.account-table tbody tr td:nth-child(4) {
+  width: 30%;
+}
