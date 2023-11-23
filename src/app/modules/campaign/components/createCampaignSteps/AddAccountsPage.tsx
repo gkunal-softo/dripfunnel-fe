@@ -76,7 +76,6 @@ export const AddAccountsPage = ({
     setMemberId(value.toString())
   }
 
-  console.log(userList)
   return (
     <>
       <div className='row w-100 m-0 m-8'>
