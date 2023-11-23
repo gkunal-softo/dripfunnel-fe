@@ -256,10 +256,7 @@ export function Activity() {
                               index: number
                             ) => (
                               <tr className='table-tbody-row' key={activityKey}>
-                                <td>
-                                  {activityMessage(activityKey)}
-                                  {activityValue?.userLimit}
-                                </td>
+                                <td>{activityMessage(activityKey)}</td>
                                 <td className='w-75 pt-5'>
                                   <RangeSlider
                                     initialValue={[
