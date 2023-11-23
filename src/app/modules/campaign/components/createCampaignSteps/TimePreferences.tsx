@@ -193,7 +193,20 @@ export const TimePreferences = ({
 
   const timePreferenceValidationSchema = Yup.object().shape({
     timezone: Yup.string().required('Time Zone is required'),
-    startTime: Yup.string().required('Start Time is required'),
+    startTime: Yup.string()
+      .required('Start Time is required')
+      .test({
+        test: function (startTime, {parent}) {
+          const startHour = startTime ? parseInt(startTime, 10) : 0
+          const endHour = parseInt(parent.endTime, 10)
+          return (
+            endHour - startHour >= 4 ||
+            this.createError({
+              message: 'Start Time must be at least 4 hours before End Time',
+            })
+          )
+        },
+      }),
     endTime: Yup.string()
       .required('End Time is required')
       .when('startTime', (startTime, schema) => {
@@ -202,8 +215,8 @@ export const TimePreferences = ({
             const startHour = parseInt(startTime, 10)
             const endHour = parseInt(endTime, 10)
             return (
-              startHour < endHour ||
-              this.createError({message: 'End Time cannot be before Start Time'})
+              endHour - startHour >= 4 ||
+              this.createError({message: 'End Time must be at least 4 hours after Start Time'})
             )
           },
         })
