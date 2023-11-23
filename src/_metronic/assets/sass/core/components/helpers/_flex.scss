@@ -33,13 +33,13 @@
     }
 
     .flex#{$infix}-start {
-      justify-content: start;
-      align-items: start;
+      justify-content: flex-start;
+      align-items: flex-start;
     }
 
     .flex#{$infix}-end {
-      justify-content: end;
-      align-items: end;
+      justify-content: flex-end;
+      align-items: flex-end;
     }
 
     .flex#{$infix}-stack {
