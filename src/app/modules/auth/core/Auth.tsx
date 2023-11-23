@@ -210,7 +210,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
-      authHelper.setAuth(auth)
+      authHelper.setAuth({token: auth.token})
 
       const {data} = await getUserByToken(auth.token)
       if (data) {
