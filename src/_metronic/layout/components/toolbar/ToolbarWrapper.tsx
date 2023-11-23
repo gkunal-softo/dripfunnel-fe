@@ -299,8 +299,6 @@ const ToolbarWrapper = () => {
     }
   }, [transactionDetails])
 
-  console.log(selected, ' plan')
-
   const isPageTitleVisible = showPageTitle(
     config.app?.toolbar?.layout,
     config.app?.pageTitle?.display

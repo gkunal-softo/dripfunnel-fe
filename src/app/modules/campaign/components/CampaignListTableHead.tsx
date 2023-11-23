@@ -40,7 +40,6 @@ export const CampaignListTableHead = ({
     }
   }, [])
 
-  console.log(campaignsData)
   return (
     <>
       {windowSize.width > 450 ? (
