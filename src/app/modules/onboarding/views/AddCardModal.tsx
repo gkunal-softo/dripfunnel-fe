@@ -246,7 +246,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
               <h2 className='font-size-16'>{formatMessage({id: 'Your Card Details'})}</h2>
             )
           ) : (
-            <h2 className='font-size-16'>{formatMessage({id: 'Add Card Details'})}</h2>
+            <h2 className='font-size-16'>{formatMessage({id: 'Payment details'})}</h2>
           )}
         </div>
       </Modal.Header>
@@ -285,6 +285,9 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
             )
           ) : (
             <>
+              <h2 className='font-size-14 fw-bold mb-2'>
+                {formatMessage({id: 'Enter card details'})}
+              </h2>
               <div className='my-3 border border-1 p-4 rounded'>
                 <CardElement
                   onChange={(event) => setIsCardFilled(event.complete)}
@@ -301,6 +304,9 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
                   }}
                 />
               </div>
+              <h2 className='font-size-14 mb-2 fw-bold'>
+                {formatMessage({id: 'Enter billing address'})}
+              </h2>
               <AddressElement
                 options={{mode: 'billing'}}
                 onChange={(event) => {
@@ -347,7 +353,9 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
             />
           ) : (
             <BasicButton
-              buttonText={formatMessage({id: 'Pay Now'})}
+              buttonText={
+                cardDigits ? formatMessage({id: 'Pay Now'}) : formatMessage({id: 'Proceed to pay'})
+              }
               height='44px'
               color='#4776E6'
               textColor='white'

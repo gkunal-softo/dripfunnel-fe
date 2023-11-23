@@ -12,6 +12,9 @@ export function RangeSlider({
   initialRange,
   setInitialRange,
   fullLimit,
+  selectedTeamMember,
+  currentUser,
+  teamLength,
 }: {
   initialValue: number[]
   difference: number
@@ -21,8 +24,11 @@ export function RangeSlider({
   initialRange: number | undefined
   setInitialRange: React.Dispatch<React.SetStateAction<number | undefined>>
   fullLimit: number
+  selectedTeamMember: number | undefined
+  currentUser: any
+  teamLength: number
 }) {
-  const [value, setValue] = useState<number[]>(initialValue)
+  const [value, setValue] = useState<number[]>([10, 15])
   const [initialApiCall, setInitialApiCall] = useState<boolean>(false)
 
   const handleSliderChange = (newValue: number[], index: number) => {
@@ -50,9 +56,9 @@ export function RangeSlider({
     try {
       const {
         data: {success},
-      } = await updateUserActivity(body)
+      } = await updateUserActivity(body, selectedTeamMember)
       if (success) {
-        getUserActivity()
+        getUserActivity(selectedTeamMember)
       }
     } catch (error) {
       console.log(error)
@@ -84,6 +90,10 @@ export function RangeSlider({
 
     handleDifferenceChange()
   }, [difference, perDayLimit])
+
+  useEffect(() => {
+    setValue(initialValue)
+  }, [initialValue])
 
   return (
     <>
