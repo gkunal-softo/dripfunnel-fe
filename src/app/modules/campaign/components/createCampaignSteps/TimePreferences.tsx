@@ -6,7 +6,7 @@ import {getLocation} from '../../../auth/core/_requests'
 import {hoursOptions} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/core/_constants'
 import '../../../campaign/styles/_campaign.scss'
 import {Form, Formik} from 'formik'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
@@ -237,10 +237,9 @@ export const TimePreferences = ({
                 id: 'Please select your desired timezone and time duration for your campaign to run',
               })}
               tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TIME'})}
-              breadcrumbs={profileBreadCrumbs}
-              breadcrumbTitle={
-                formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Time preference setting`
-              }
+              breadcrumbs={campaignDetailsBreadCrumbs}
+              breadcrumbTitle={formatMessage({id: 'Time preference setting'})}
+              campaignName={campaignName}
             ></PageHeading>
           )}
           <Formik
