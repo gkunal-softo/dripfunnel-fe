@@ -972,5 +972,8 @@
   "Sign in with your LinkedIn credentials": "Sign in with your LinkedIn credentials",
   "You will get OTP via ": "You will get OTP via ",
   "Input your Linkedin message": "Input your Linkedin message",
-  "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing."
+  "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.",
+  "You cannot upgrade your plan while downgrading the frequency.": "You cannot upgrade your plan while downgrading the frequency.",
+  "Coupon code is invalid or expired!": "Coupon code is invalid or expired!",
+  "Coupon code applied!": "Coupon code applied!"
 }

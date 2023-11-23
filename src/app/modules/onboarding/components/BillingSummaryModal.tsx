@@ -93,10 +93,10 @@ export const BillingSummaryModal = ({
       } = await applyCouponDiscount(couponCode)
       if (success) {
         setPercentOff(data?.percent_off)
-        setSuccessText('Coupon code applied successfully')
+        setSuccessText(formatMessage({id: 'Coupon code applied!'}))
         setDisabled(true)
       } else {
-        setInvalidCoupon(errors[0])
+        setInvalidCoupon(formatMessage({id: 'Coupon code is invalid or expired!'}))
         setSuccessText('')
       }
     } catch (err) {
@@ -150,16 +150,17 @@ export const BillingSummaryModal = ({
     setPercentOff(null)
     setCouponDiscount(null)
     setInvalidCoupon('')
-    setCouponCode('')
     setSuccessText('')
     setDisabled(false)
     if (showBillingSummary) {
       if (proRatedData && isPlanUpgraded) {
         setSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
         setTax(taxRate / 100)
+        setCouponCode('')
       } else {
         setSubTotal(amount / 100)
         setTax(parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2)))
+        setCouponCode('')
       }
     }
   }, [showBillingSummary])
@@ -342,9 +343,7 @@ export const BillingSummaryModal = ({
               <span className=' font-size-16 fw-bold'> {formatMessage({id: 'Total'})}</span>{' '}
               <span className='font-size-16 fw-bold'>
                 {currency === 'inr' ? '₹' : '$'}
-                {isPlanUpgraded
-                  ? (parseFloat(SubTotal) + taxRate / 100).toFixed(2)
-                  : (parseFloat(SubTotal) + (taxRate / 100) * SubTotal).toFixed(2)}
+                {(parseFloat(SubTotal) + tax).toFixed(2)}
               </span>
             </div>
           </Modal.Body>

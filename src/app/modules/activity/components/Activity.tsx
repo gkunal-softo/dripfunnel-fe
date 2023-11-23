@@ -265,9 +265,11 @@ export function Activity() {
                                     ]}
                                     difference={range}
                                     perDayLimit={
-                                      currentUser?.metadata?.activityLimit
+                                      currentUser?.metadata?.activityLimit === 'true'
                                         ? activityValue.limited
-                                        : activityValue.full
+                                        : currentUser?.metadata?.activityLimit === 'false'
+                                        ? activityValue.full
+                                        : 0
                                     }
                                     currentSlider={sliderValues[index]}
                                     userActivityLimitId={userActivityLimitId}

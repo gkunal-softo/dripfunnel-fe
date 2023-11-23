@@ -38,6 +38,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
     billingClick,
     couponCode,
     setUpdateCardDetails,
+    saveAuth,
   } = useAuth()
 
   const [loading, setLoading] = useState<boolean>(false)
@@ -148,6 +149,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
+      saveAuth(result)
       setBillingData(result?.billingDetails)
     } catch (error) {
       console.log(error)
