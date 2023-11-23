@@ -135,7 +135,7 @@ export const AddAccountsPage = ({
                                     />
 
                                     {user.linkedin_url ? (
-                                      <span className='fw-bold font-size-14 font-weight-600'>
+                                      <span className='fw-bold font-size-14 font-weight-600 linkedin-text'>
                                         {user.linkedin_name}
                                       </span>
                                     ) : (
