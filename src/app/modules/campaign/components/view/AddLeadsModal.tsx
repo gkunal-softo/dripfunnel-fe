@@ -42,6 +42,8 @@ export const AddLeadsModal = ({
     name: '',
     csvFile: '',
   }
+  const [availableLeads, setAvailableLeads] = useState(0)
+
   const handleProfileUrls = async (formik: any) => {
     const inputText = formik.values.profileURLs
     const parts: string[] = inputText
@@ -100,7 +102,12 @@ export const AddLeadsModal = ({
         const campaignValue = parseInt(campaignId, 10)
         const {
           data: {success, errors, data},
-        } = await CreateLeadList(formik.values.name, formik.values.linkedInURL, campaignValue)
+        } = await CreateLeadList(
+          formik.values.name,
+          formik.values.linkedInURL,
+          formik.values.expectedLeads,
+          campaignValue
+        )
         if (success) {
           setleadListLoader(false)
           getAllLeadList()
@@ -155,6 +162,10 @@ export const AddLeadsModal = ({
 
   const addLeadsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
+    expectedLeads: Yup.number()
+      .required('Please enter a value')
+      .min(1, 'Minimum 1 lead is required')
+      .max(availableLeads, `Maximum ${availableLeads} leads can be added.`),
     linkedInURL: Yup.string()
       .matches(
         /^(https:\/\/www\.linkedin\.com\/search\/results\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/lists\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/search\/people\?(.*)?)$/,
@@ -230,7 +241,13 @@ export const AddLeadsModal = ({
                       <div className='fw-bold mt-4 font-size-14'>
                         {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
-                      <CampaignModalTab formik={formik} setKey={setKey} />
+                      <CampaignModalTab
+                        formik={formik}
+                        setKey={setKey}
+                        campaignId={campaignId}
+                        availableLeads={availableLeads}
+                        setAvailableLeads={setAvailableLeads}
+                      />
                     </div>
                   </Modal.Body>
                   <Modal.Footer className='pt-0 border-top-0'>
