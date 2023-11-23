@@ -11,7 +11,7 @@ import {Limit, LimitType} from '../core/models/LimitType'
 import {ActivityTypeMessage} from './ActivityTypeMessage'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
-import {profileBreadCrumbs} from '../../profile/core/_constants'
+import {Roles, profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
 import {useAuth} from '../../../../app/modules/auth'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
@@ -19,7 +19,7 @@ import {getUserList} from '../../profile/core/_requests'
 
 export function Activity() {
   const {formatMessage} = useIntl()
-  const {currentUser} = useAuth()
+  const {currentUser, teamLength, setTeamLength} = useAuth()
   const [range, setRange] = useState<number>(0)
   const [activityControl, setActivityControl] = useState<LimitType>()
   const [userActivityLimitId, setUserActivityLimitId] = useState<number>(0)
@@ -32,12 +32,12 @@ export function Activity() {
   const [isShieldOn, setIsShieldOn] = useState(false)
   const [userList, setUserList] = useState<[]>()
   const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
+
   const rangeArr = [
     {rangeId: 5, range: 5},
     {rangeId: 10, range: 10},
   ]
 
-  const defaultValue = [10, 15]
   const handleOnChangeRange = (rangeValue: number) => {
     setRange(rangeValue)
     setDragged(true)
@@ -56,7 +56,7 @@ export function Activity() {
     try {
       const {
         data: {success, errors},
-      } = await updateUserActivity(body)
+      } = await updateUserActivity(body, selectedTeamMember)
       if (success) {
         getActivity()
         setDragged(false)
@@ -93,9 +93,10 @@ export function Activity() {
       console.log(err)
     }
   }
+
   useEffect(() => {
     getActivity()
-  }, [selectedTeamMember])
+  }, [])
 
   useEffect(() => {
     if (activityControl && userActivityControl) {
@@ -137,9 +138,33 @@ export function Activity() {
     }
   }
 
+  const getTeamUsers = async () => {
+    try {
+      const {
+        data: {success, data, errors},
+      } = await getUserList()
+      setTeamLength(data.length)
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
   useEffect(() => {
     getUsersList()
   }, [])
+
+  useEffect(() => {
+    getTeamUsers()
+  }, [])
+
+  useEffect(() => {
+    if (
+      (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+      teamLength > 1
+    ) {
+      getActivity()
+    }
+  }, [selectedTeamMember])
 
   return (
     <>
@@ -151,7 +176,7 @@ export function Activity() {
             <PageHeading
               title={formatMessage({id: 'Activity Control'})}
               description={formatMessage({
-                id: 'Activity control is a fundamental aspect of ensuring data privacy and user security in a web app.',
+                id: 'You can set your particular action to be performed how many times per day by the slider against each.',
               })}
               tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ACTIVITY.CONTROL.TITLE'})}
               breadcrumbs={profileBreadCrumbs}
@@ -196,21 +221,25 @@ export function Activity() {
                             ))}
                         </select>
                       </div>
-                      <div className='w-md-50'>
-                        <select
-                          name=''
-                          id=''
-                          className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                          value={selectedTeamMember}
-                          onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
-                        >
-                          {userList?.map(({userId, firstName, lastName}: any) => (
-                            <option value={userId} key={userId}>
-                              {firstName} {lastName}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
+                      {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+                        teamLength > 1 && (
+                          <div className='w-md-50'>
+                            <select
+                              name=''
+                              id=''
+                              className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                              value={selectedTeamMember}
+                              onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
+                              defaultValue={currentUser?.userId}
+                            >
+                              {userList?.map(({userId, linkedin_name}: any) => (
+                                <option value={userId} key={userId}>
+                                  {linkedin_name}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                        )}
                     </div>
                   </div>
 
@@ -230,22 +259,26 @@ export function Activity() {
                                 <td>{activityMessage(activityKey)}</td>
                                 <td className='w-75 pt-5'>
                                   <RangeSlider
-                                    initialValue={
-                                      activityValue?.userLimit
-                                        ? [activityValue.userLimit - range, activityValue.userLimit]
-                                        : defaultValue
-                                    }
+                                    initialValue={[
+                                      activityValue.userLimit - range,
+                                      activityValue.userLimit,
+                                    ]}
                                     difference={range}
                                     perDayLimit={
-                                      currentUser?.metadata?.activityLimit
+                                      currentUser?.metadata?.activityLimit === 'true'
                                         ? activityValue.limited
-                                        : activityValue.full
+                                        : currentUser?.metadata?.activityLimit === 'false'
+                                        ? activityValue.full
+                                        : 0
                                     }
                                     currentSlider={sliderValues[index]}
                                     userActivityLimitId={userActivityLimitId}
                                     initialRange={initialRange}
                                     setInitialRange={setInitialRange}
                                     fullLimit={activityValue.full}
+                                    selectedTeamMember={selectedTeamMember}
+                                    currentUser={currentUser}
+                                    teamLength={teamLength}
                                   />
                                 </td>
                                 <td>{activityValue.full}</td>

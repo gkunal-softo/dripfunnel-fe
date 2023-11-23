@@ -44,6 +44,7 @@ export type CampaignObject = {
   totalLeadsCount: number
   status: string
   createdAt: string
+  user: userObject
 }
 
 export type workingHour = {
@@ -76,4 +77,9 @@ export type User = {
   firstName: string
   lastName: string
   email: string
+  linkedin_name: string
+}
+export type userObject = {
+  userId: number
+  linkedin_name: string
 }

@@ -11,7 +11,7 @@ import {Spinner} from '../../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
 import {CampaignSettings} from './CampaignSetting'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {profileBreadCrumbs} from '../../../profile/core/_constants'
+import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/core/_constants'
 
 export const CampaignSettingsPage = ({
   prevStep,
@@ -77,8 +77,9 @@ export const CampaignSettingsPage = ({
               id: 'Enhance your campaign by utilizing the available options on the settings page. Additionally, review the details of your previous selections in the preceding steps',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.SETTING'})}
-            breadcrumbs={profileBreadCrumbs}
-            breadcrumbTitle={formatMessage({id: 'Campaign'}) + ` - ${campaignName} - Settings`}
+            breadcrumbs={campaignDetailsBreadCrumbs}
+            breadcrumbTitle={formatMessage({id: 'Settings'})}
+            campaignName={campaignName}
           ></PageHeading>
           <div className='pt-8'>
             <CampaignSettings
@@ -93,6 +94,7 @@ export const CampaignSettingsPage = ({
               getCampaignData={getCampaignData}
               prevStep={prevStep}
               submitStep={submitStep}
+              leadsCount={campaignDataList?.totalLeadsCount}
             />
           </div>
         </div>

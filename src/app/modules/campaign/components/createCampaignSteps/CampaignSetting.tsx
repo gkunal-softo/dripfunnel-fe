@@ -22,6 +22,7 @@ export const CampaignSettings = ({
   getCampaignData,
   prevStep,
   submitStep,
+  leadsCount,
 }: {
   campaignName: string | undefined
   totalLeadsCount: number | undefined
@@ -34,6 +35,7 @@ export const CampaignSettings = ({
   getCampaignData: () => Promise<void>
   prevStep?: any
   submitStep?: any
+  leadsCount: number | undefined
 }) => {
   const {formatMessage} = useIntl()
   const {getTimeUnit} = useTimeUnit()
@@ -115,19 +117,9 @@ export const CampaignSettings = ({
                         <td>{totalLeadsCount}</td>
                       </tr>
                       <tr>
-                        <td>{formatMessage({id: 'Start time'})}</td>
+                        <td>{formatMessage({id: 'All leads'})}</td>
                         <td>-</td>
-                        <td> {getTimeUnit(workingHour?.startTime)}</td>
-                      </tr>
-                      <tr>
-                        <td>{formatMessage({id: 'End time'})}</td>
-                        <td>-</td>
-                        <td> {getTimeUnit(workingHour?.endTime)}</td>
-                      </tr>
-                      <tr>
-                        <td>{formatMessage({id: 'Time Zone'})}</td>
-                        <td>-</td>
-                        <td>{workingHour?.timezone?.title}</td>
+                        <td>{leadsCount}</td>
                       </tr>
                       <tr>
                         <td>{formatMessage({id: 'Workflow'})}</td>
@@ -136,6 +128,21 @@ export const CampaignSettings = ({
                           {workflowName}
                           {formik.dirty}
                         </td>
+                      </tr>
+                      <tr>
+                        <td>{formatMessage({id: 'Time Zone'})}</td>
+                        <td>-</td>
+                        <td>{workingHour?.timezone?.title}</td>
+                      </tr>
+                      <tr>
+                        <td>{formatMessage({id: 'Start time'})}</td>
+                        <td>-</td>
+                        <td> {getTimeUnit(workingHour?.startTime)}</td>
+                      </tr>
+                      <tr>
+                        <td>{formatMessage({id: 'End time'})}</td>
+                        <td>-</td>
+                        <td> {getTimeUnit(workingHour?.endTime)}</td>
                       </tr>
                     </tbody>
                   </table>

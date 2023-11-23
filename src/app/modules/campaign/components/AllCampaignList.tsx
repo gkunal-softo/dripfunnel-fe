@@ -18,6 +18,7 @@ import {getUser, profileData} from '../../profile/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {ReverseCounterModal} from './ReverseCounterModal'
 import {getUserById} from '../../apps/user-management/users-list/core/_requests'
+import {GeneralInfoModal} from './GeneralInfoModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -35,6 +36,8 @@ export const AllCampaignList = () => {
   const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
   const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
   const [isLinkedInEmailPresent, setIsLinkedInEmailPresent] = useState<boolean>(false)
+  const [showGeneralInfoModal, setShowGeneralInfoModal] = useState<boolean>(false)
+  const [generalInfoLoader, setGeneralInfoLoader] = useState<boolean>(false)
 
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
@@ -46,7 +49,17 @@ export const AllCampaignList = () => {
     if (!serverProvisioned) {
       setShowCounterModal(true)
     } else {
-      checkButton()
+      if (currentUser?.metadata?.isCampaignLimit === 'false') {
+        checkButton()
+      } else {
+        if (currentUser?.metadata) {
+          if (parseInt(currentUser?.metadata?.campaignLimit, 10) === campaignsData.length) {
+            setShowGeneralInfoModal(true)
+          } else {
+            checkButton()
+          }
+        }
+      }
     }
   }
 
@@ -166,7 +179,7 @@ export const AllCampaignList = () => {
               <PageHeading
                 title={formatMessage({id: 'Campaign'})}
                 description={formatMessage({
-                  id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+                  id: 'Start creating your own campaigns with pre-defined workflows or by creating your own workflows.',
                 })}
                 tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
                 breadcrumbs={profileBreadCrumbs}
@@ -184,16 +197,17 @@ export const AllCampaignList = () => {
                     padding='12px 16px'
                   />
                 </div>
-                <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
-                  <input
-                    id='activeOnlyCheckbox'
-                    className='form-check-input custom-checkbox'
-                    type='checkbox'
-                    checked={checkedValue}
-                    onChange={(e) => handleToggleResponseClick(e)}
-                  />
-                  <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
-                  {campaignsData.length !== 0 && (
+                {campaignsData.length !== 0 && (
+                  <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
+                    <input
+                      id='activeOnlyCheckbox'
+                      className='form-check-input custom-checkbox'
+                      type='checkbox'
+                      checked={checkedValue}
+                      onChange={(e) => handleToggleResponseClick(e)}
+                    />
+                    <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
+
                     <div className='mb-1'>
                       <ToolTipUI
                         tooltipText={formatMessage({
@@ -201,8 +215,8 @@ export const AllCampaignList = () => {
                         })}
                       />
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -230,7 +244,7 @@ export const AllCampaignList = () => {
               <PageHeading
                 title={formatMessage({id: 'Campaign'})}
                 description={formatMessage({
-                  id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+                  id: 'Start creating your own campaigns with pre-defined workflows or by creating your own workflows.',
                 })}
                 tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
                 breadcrumbs={profileBreadCrumbs}
@@ -307,6 +321,16 @@ export const AllCampaignList = () => {
         timeGap={timeDifferenceInSeconds}
         getProfileInfo={getProfileInfo}
         functionCallBool={functionCallBool}
+      />
+      <GeneralInfoModal
+        showGeneralInfoModal={showGeneralInfoModal}
+        setShowGeneralInfoModal={setShowGeneralInfoModal}
+        headingMessage={formatMessage({id: 'Upgrade Your Plan'})}
+        description={formatMessage({
+          id: 'Your current plan (Starter) does not support more than 3 campaigns. Please upgrade your subscription to be to create unlimited campaigns.',
+        })}
+        generalLoading={generalInfoLoader}
+        buttonText={formatMessage({id: 'Upgrade Plan'})}
       />
     </>
   )

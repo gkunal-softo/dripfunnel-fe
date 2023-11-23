@@ -19,6 +19,7 @@ export const AddLeadsModal = ({
   campaignId,
   getAllLeadList,
   leadListLoader,
+  getCampaignData,
 }: {
   openLeadsModal: boolean
   setOpenLeadsModal: (value: boolean) => void
@@ -26,6 +27,7 @@ export const AddLeadsModal = ({
   campaignId: string | undefined
   getAllLeadList: () => Promise<void>
   leadListLoader: boolean
+  getCampaignData?: () => void
 }) => {
   const {formatMessage} = useIntl()
   const initialValues = {
@@ -40,6 +42,8 @@ export const AddLeadsModal = ({
     name: '',
     csvFile: '',
   }
+  const [availableLeads, setAvailableLeads] = useState(0)
+
   const handleProfileUrls = async (formik: any) => {
     const inputText = formik.values.profileURLs
     const parts: string[] = inputText
@@ -98,10 +102,18 @@ export const AddLeadsModal = ({
         const campaignValue = parseInt(campaignId, 10)
         const {
           data: {success, errors, data},
-        } = await CreateLeadList(formik.values.name, formik.values.linkedInURL, campaignValue)
+        } = await CreateLeadList(
+          formik.values.name,
+          formik.values.linkedInURL,
+          formik.values.expectedLeads,
+          campaignValue
+        )
         if (success) {
           setleadListLoader(false)
           getAllLeadList()
+          if (getCampaignData) {
+            getCampaignData()
+          }
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
         } else {
@@ -120,7 +132,7 @@ export const AddLeadsModal = ({
   }
 
   const handleUploadCsv = async (formik: any) => {
-    const newFilteredUrls = JSON.parse(formik.values.csvFile)
+    const newFilteredUrls = JSON.parse(formik.values.csvFile).filter((item: string) => item !== '')
     try {
       setLoading(true)
       if (campaignId) {
@@ -150,6 +162,10 @@ export const AddLeadsModal = ({
 
   const addLeadsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
+    expectedLeads: Yup.number()
+      .required('Please enter a value')
+      .min(1, 'Minimum 1 lead is required')
+      .max(availableLeads, `Maximum ${availableLeads} leads can be added.`),
     linkedInURL: Yup.string()
       .matches(
         /^(https:\/\/www\.linkedin\.com\/search\/results\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/lists\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/search\/people\?(.*)?)$/,
@@ -213,7 +229,7 @@ export const AddLeadsModal = ({
                     <div>
                       <TextInput
                         fieldType={'text'}
-                        label={formatMessage({id: 'Give your list a name'})}
+                        label={formatMessage({id: 'Enter lead list name'})}
                         fieldName={'name'}
                         formik={formik}
                         placeholder={formatMessage({id: 'Enter name'})}
@@ -222,10 +238,16 @@ export const AddLeadsModal = ({
                       />
                     </div>
                     <div>
-                      <div className='fw-bold mt-7 text-center'>
+                      <div className='fw-bold mt-4 font-size-14'>
                         {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
-                      <CampaignModalTab formik={formik} setKey={setKey} />
+                      <CampaignModalTab
+                        formik={formik}
+                        setKey={setKey}
+                        campaignId={campaignId}
+                        availableLeads={availableLeads}
+                        setAvailableLeads={setAvailableLeads}
+                      />
                     </div>
                   </Modal.Body>
                   <Modal.Footer className='pt-0 border-top-0'>

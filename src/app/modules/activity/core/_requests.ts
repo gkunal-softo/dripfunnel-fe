@@ -31,9 +31,15 @@ export const getUserActivity = (userId?: number) => {
   })
 }
 
-export const updateUserActivity = (body: Record<string, number | Limit | string | boolean>) => {
+export const updateUserActivity = (
+  body: Record<string, number | Limit | string | boolean>,
+  selectedTeamMember: number | undefined
+) => {
+  const object = {
+    userId: selectedTeamMember,
+  }
   return axios.put(
-    `${`${API_URL}/edit-activity-limit`}`,
+    `${API_URL}/edit-activity-limit?${serialize(object)}`,
     {...body},
     {
       validateStatus(status) {
@@ -44,7 +50,7 @@ export const updateUserActivity = (body: Record<string, number | Limit | string 
 }
 
 export const getAllUsersOfTeam = () => {
-  return axios.get(`${API_URL}/company/users`, {
+  return axios.get(`${API_URL}/team/users`, {
     validateStatus(status) {
       return true
     },

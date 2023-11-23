@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
 import {useNavigate} from 'react-router-dom'
-import {campaignStatus} from '../core/_constants'
+import {campaignStatus, subscriptionError} from '../core/_constants'
 import {updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
 import {toast} from 'react-toastify'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -74,14 +74,18 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        setShowBillingModal(true)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
+          if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
+            setShowBillingModal(true)
+          }
           toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
-      setShowBillingModal(true)
+      if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
+        setShowBillingModal(true)
+      }
       setUpdateToggle(false)
       console.log(err)
     }
@@ -103,14 +107,18 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
-        setShowBillingModal(true)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
+          if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
+            setShowBillingModal(true)
+          }
         })
       }
     } catch (err) {
-      setShowBillingModal(true)
+      if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
+        setShowBillingModal(true)
+      }
       setUpdateToggle(false)
       console.log(err)
     }
@@ -157,16 +165,28 @@ export const CampaignListTableBody = ({
                     width='64px'
                   />
                 </div>
-                <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
+                <div
+                  className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center 
+                   
+                  '
+                >
                   {' '}
                   <div>{name}</div>
-                  {user && (
+                  {user?.linkedin_name && (
                     <div
                       className='
                     h-6px
-                    complete rounded-pill px-4 pb-6 pt-2'
+                   pb-6 pt-2 d-flex'
                     >
-                      <p className='font-size-10 font-weight-500 m-0'>{user?.email}</p>
+                      <img
+                        className='me-2'
+                        src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
+                        height='16px'
+                        width='16px'
+                      />
+                      <p className='font-size-14 font-weight-600 m-0 linkedin-text'>
+                        {user?.linkedin_name}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -308,7 +328,9 @@ export const CampaignListTableBody = ({
                   <div className='slider'></div>
                   {showTooltip && (
                     <div className='tooltip-toggle'>
-                      {formatMessage({id: 'Complete Campaign to turn it to active'})}
+                      {formatMessage({
+                        id: 'The campaign is not complete, Please complete the campaign first to activate it.',
+                      })}
                     </div>
                   )}
                 </div>
@@ -405,7 +427,9 @@ export const CampaignListTableBody = ({
                   <div className='slider'></div>
                   {showTooltip && (
                     <div className='tooltip-toggle'>
-                      {formatMessage({id: 'Complete Campaign to turn it to active'})}
+                      {formatMessage({
+                        id: 'The campaign is not complete, Please complete the campaign first to activate it.',
+                      })}
                     </div>
                   )}
                 </div>

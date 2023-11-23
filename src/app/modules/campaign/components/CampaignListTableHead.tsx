@@ -13,12 +13,10 @@ export const CampaignListTableHead = ({
   campaignsData,
   getCampaignsList,
   checkedValue,
-  user,
 }: {
   campaignsData: campaignObject[]
   getCampaignsList: (value?: string) => void
   checkedValue: boolean
-  user?: User | undefined
 }) => {
   const {billingData} = useAuth()
 
@@ -41,6 +39,7 @@ export const CampaignListTableHead = ({
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+
   return (
     <>
       {windowSize.width > 450 ? (
@@ -63,7 +62,7 @@ export const CampaignListTableHead = ({
                   leadlistCount={item.leadlistCount}
                   totalLeadsCount={item.totalLeadsCount}
                   checkedValue={checkedValue}
-                  user={user}
+                  user={item.user}
                 />
                 <div className='mt-5'></div>
               </>

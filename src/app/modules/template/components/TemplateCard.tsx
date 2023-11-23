@@ -81,26 +81,28 @@ export function TemplateCard({
         <div className='Template-Card-Wrapper'>
           <div className='card'>
             <div className='image-border p-5'>
-              {userId && teamId && (
-                <div className='font-size-12 view-text'>
-                  {formatMessage({id: 'Last edited: '})}&nbsp;
-                  <span>
-                    {getDateValue(lastEditedDate?.toString())
-                      ? getDateValue(lastEditedDate?.toString())
-                      : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
-                  </span>
-                </div>
-              )}
-              <div onClick={() => setOpenDeleteModal(true)}>
+              <div className='d-flex justify-content-between'>
                 {userId && teamId && (
-                  <img
-                    className='delete-icon cursor-pointer'
-                    src={toAbsoluteUrl('/media/icons/investor-updates/deleteIcon.svg')}
-                    alt='delete'
-                    height='24px'
-                    width='24px'
-                  />
+                  <div className='font-size-12 view-text'>
+                    <span>{formatMessage({id: 'Last edited: '})}</span>
+                    <span className='text-nowrap'>
+                      {getDateValue(lastEditedDate?.toString())
+                        ? getDateValue(lastEditedDate?.toString())
+                        : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
+                    </span>
+                  </div>
                 )}
+                <div onClick={() => setOpenDeleteModal(true)}>
+                  {userId && teamId && (
+                    <img
+                      className='delete-icon cursor-pointer'
+                      src={toAbsoluteUrl('/media/icons/investor-updates/deleteIcon.svg')}
+                      alt='delete'
+                      height='18px'
+                      width='18px'
+                    />
+                  )}
+                </div>
               </div>
               <div className='d-flex justify-content-center align-items-center'>
                 <img src={thumbnailImg} className={`img-fluid`} alt='Card' />
@@ -110,7 +112,7 @@ export function TemplateCard({
               <div className='pb-5 d-flex flex-column'>
                 <h5 className='card-title m-0 font-size-16 pb-3 font-weight-600'>{btnText}</h5>
                 <div className='font-size-12 text-black font-weight-400'>
-                  {formatMessage({id: 'Save on: '})}
+                  {formatMessage({id: 'Saved on: '})}
                   <span>
                     {getDateValue(creationDate?.toString())
                       ? getDateValue(creationDate?.toString())

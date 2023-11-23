@@ -80,9 +80,9 @@ export type FormikProps = {
 }
 
 export interface metaDataStructure {
-  activityLimit: boolean
+  activityLimit: string
   campaignLimit: string
-  isCampaignLimit: boolean
+  isCampaignLimit: string
   members: string
-  team: boolean
+  team: string
 }

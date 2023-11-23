@@ -90,13 +90,13 @@ export function Template() {
           <PageHeading
             title={formatMessage({id: 'Workflow'})}
             description={formatMessage({
-              id: 'A workflow is like a carefully planned set of steps that decide how and when you connect with potential customers in a campaign.',
+              id: 'We have provided a few predefined templates for you as well as you can create your own custom template according to your needs.',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.WORKFLOW.TITLE'})}
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Workflow'})}
           ></PageHeading>
-          <div className='workflow-title-mobile'>
+          <div>
             <BasicButton
               buttonText={formatMessage({id: 'Create Workflow'})}
               onClick={() => setOpenCreateWorkflowModal(true)}

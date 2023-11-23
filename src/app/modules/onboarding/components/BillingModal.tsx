@@ -31,8 +31,6 @@ export const BillingModal = ({
   onAccessBillingPortal?: () => Promise<void>
 }) => {
   const [loading, setLoading] = useState(false)
-  const [selectedCurrency, setSelectedCurrency] = useState('INR')
-  const [currencyCode, setCurrencyCode] = useState('INR')
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
   const [plans, setPlans] = useState<any>([])
@@ -69,6 +67,12 @@ export const BillingModal = ({
     setProRatedData,
     setInvalidCoupon,
     setCouponCode,
+    setUserToken,
+    currencyCode,
+    setCurrencyCode,
+    selectedCurrency,
+    setSelectedCurrency,
+    saveAuth,
   } = useAuth()
 
   const previousSelectedRef = useRef(selected)
@@ -117,7 +121,8 @@ export const BillingModal = ({
   }
 
   useEffect(() => {
-    if (billingData) {
+    if (billingData && showBillingModal) {
+      setPriceId(billingData?.plan?.id)
       setCurrentPriceId(billingData?.plan?.id)
     }
   }, [showBillingModal])
@@ -175,6 +180,8 @@ export const BillingModal = ({
           setModalShow(false)
           toast.success(formatMessage({id: 'Successful Update Plan'}))
           const result: any = await getBillingDetails!()
+          await saveAuth(result)
+          setUserToken(result.token)
           setBillingData(result.billingDetails)
         } else {
           setLoading(false)
@@ -556,16 +563,16 @@ export const BillingModal = ({
                             <span>{formatMessage({id: 'Select Plan'})}</span>
                           )}
                         </div>
-                        <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}>
-                          {formatMessage({id: '*No Credit Card Required'})}
-                        </div>
-                        <div className={`text-center free-trial mt-4 fw-bold`}>
-                          {featureItem?.trial_period}{' '}
-                          {featureItem?.trial_period > 1
-                            ? `${featureItem?.trial_period_unit}`
-                            : featureItem?.trial_period_unit}{' '}
-                          {formatMessage({id: 'free trial'})}
-                        </div>
+                        <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}></div>
+                        {location.pathname.includes('/onboarding') && (
+                          <div className={`text-center free-trial mt-4 fw-bold`}>
+                            {featureItem?.trial_period}{' '}
+                            {featureItem?.trial_period > 1
+                              ? `${featureItem?.trial_period_unit}`
+                              : featureItem?.trial_period_unit}{' '}
+                            {formatMessage({id: 'free trial'})}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -573,8 +580,10 @@ export const BillingModal = ({
             </div>
             <div>
               {isNotAllowedDownGraded && (
-                <div className='fw-bold font-size-16 mt-4'>
-                  {formatMessage({id: 'oops,you cannot upgrade below the current billing cycle!'})}
+                <div className='fw-bold font-size-16 mt-4 d-flex flex-end mt-2 text-clre88'>
+                  {formatMessage({
+                    id: 'You cannot upgrade your plan while downgrading the frequency.',
+                  })}
                 </div>
               )}
             </div>
@@ -674,8 +683,8 @@ export const BillingModal = ({
           }
           currentPeriodEnd={
             billingData && priceId === billingData?.plan?.id
-              ? billingData.current_period_end
-              : getFutureDate()
+              ? billingData?.current_period_end
+              : billingData?.current_period_end
           }
           amount={
             billingData && priceId === billingData?.plan?.id ? billingData.plan.amount : amount
