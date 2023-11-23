@@ -18,6 +18,7 @@ import {getUser, profileData} from '../../profile/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {ReverseCounterModal} from './ReverseCounterModal'
 import {getUserById} from '../../apps/user-management/users-list/core/_requests'
+import {GeneralInfoModal} from './GeneralInfoModal'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -35,6 +36,8 @@ export const AllCampaignList = () => {
   const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
   const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
   const [isLinkedInEmailPresent, setIsLinkedInEmailPresent] = useState<boolean>(false)
+  const [showGeneralInfoModal, setShowGeneralInfoModal] = useState<boolean>(false)
+  const [generalInfoLoader, setGeneralInfoLoader] = useState<boolean>(false)
 
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
@@ -46,7 +49,15 @@ export const AllCampaignList = () => {
     if (!serverProvisioned) {
       setShowCounterModal(true)
     } else {
-      checkButton()
+      if (!currentUser?.metadata?.isCampaignLimit) {
+        checkButton()
+      } else {
+        if (parseInt(currentUser?.metadata?.campaignLimit, 10) === campaignsData.length) {
+          setShowGeneralInfoModal(true)
+        } else {
+          checkButton()
+        }
+      }
     }
   }
 
@@ -308,6 +319,16 @@ export const AllCampaignList = () => {
         timeGap={timeDifferenceInSeconds}
         getProfileInfo={getProfileInfo}
         functionCallBool={functionCallBool}
+      />
+      <GeneralInfoModal
+        showGeneralInfoModal={showGeneralInfoModal}
+        setShowGeneralInfoModal={setShowGeneralInfoModal}
+        headingMessage={formatMessage({id: 'Upgrade Your Plan'})}
+        description={formatMessage({
+          id: 'Your current plan (Starter) does not support more than 3 campaigns. Please upgrade your subscription to be to create unlimited campaigns.',
+        })}
+        generalLoading={generalInfoLoader}
+        buttonText={formatMessage({id: 'Upgrade Plan'})}
       />
     </>
   )
