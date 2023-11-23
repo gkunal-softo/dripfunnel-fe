@@ -96,7 +96,7 @@ export const AddAccountsPage = ({
                   userList.map((user: any) => (
                     <tbody key={user.userId}>
                       <tr>
-                        <div key={user.userId} className='mb-8 Template-Card-Wrapper'>
+                        <div className='mb-8 Template-Card-Wrapper'>
                           <div className='w-100 d-flex flex-column'>
                             <div className='d-flex flex-row justify-content-between m-8'>
                               <td className=''>
