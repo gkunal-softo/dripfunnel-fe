@@ -10,7 +10,7 @@ import {useDateFormat} from '../../../../hooks/useDateFormat'
 import {useTimeZone} from '../../../../hooks/useTimeZone'
 import {userType} from '../../core/models/_userListType'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {Link, useParams} from 'react-router-dom'
+import {useParams} from 'react-router-dom'
 import {updateCampaignDetail, updateCampaignDetails} from '../../core/_requests'
 import {useAuth} from '../../../auth'
 import {values} from 'lodash'
@@ -152,13 +152,12 @@ export const AddAccountsPage = ({
                               <td className=''>
                                 {' '}
                                 <div className='my-3'>
-                                  <Link to={`n`} className='text-black' target='_blank'>
-                                    <div className='d-flex justify-content-md-start mb-0'>
-                                      <span className='fw-bold font-size-14 font-weight-600'>
-                                        {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
-                                      </span>
-                                    </div>
-                                  </Link>
+                                  <div className='d-flex justify-content-md-start mb-0'>
+                                    <span className='fw-bold font-size-14 font-weight-600'>
+                                      {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
+                                    </span>
+                                  </div>
+
                                   <div className='font-size-12 font-weight-400 text-muted pt-2'>
                                     {formatMessage({id: 'Role'})}
                                   </div>
