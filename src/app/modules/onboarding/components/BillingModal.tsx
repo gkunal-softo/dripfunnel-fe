@@ -121,7 +121,8 @@ export const BillingModal = ({
   }
 
   useEffect(() => {
-    if (billingData) {
+    if (billingData && showBillingModal) {
+      setPriceId(billingData?.plan?.id)
       setCurrentPriceId(billingData?.plan?.id)
     }
   }, [showBillingModal])
@@ -563,13 +564,15 @@ export const BillingModal = ({
                           )}
                         </div>
                         <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}></div>
-                        <div className={`text-center free-trial mt-4 fw-bold`}>
-                          {featureItem?.trial_period}{' '}
-                          {featureItem?.trial_period > 1
-                            ? `${featureItem?.trial_period_unit}`
-                            : featureItem?.trial_period_unit}{' '}
-                          {formatMessage({id: 'free trial'})}
-                        </div>
+                        {location.pathname.includes('/onboarding') && (
+                          <div className={`text-center free-trial mt-4 fw-bold`}>
+                            {featureItem?.trial_period}{' '}
+                            {featureItem?.trial_period > 1
+                              ? `${featureItem?.trial_period_unit}`
+                              : featureItem?.trial_period_unit}{' '}
+                            {formatMessage({id: 'free trial'})}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -577,8 +580,10 @@ export const BillingModal = ({
             </div>
             <div>
               {isNotAllowedDownGraded && (
-                <div className='fw-bold font-size-16 mt-4'>
-                  {formatMessage({id: 'oops,you cannot upgrade below the current billing cycle!'})}
+                <div className='fw-bold font-size-16 mt-4 d-flex flex-end mt-2 text-clre88'>
+                  {formatMessage({
+                    id: 'You cannot upgrade your plan while downgrading the frequency.',
+                  })}
                 </div>
               )}
             </div>
