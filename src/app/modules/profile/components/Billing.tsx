@@ -57,6 +57,7 @@ export function Billing({
     setUpdateCardDetails,
     percentoff,
     setPercentOff,
+    saveAuth,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
@@ -92,6 +93,7 @@ export function Billing({
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
+      await saveAuth(result)
       setBillingData(result?.billingDetails)
     } catch (error) {
       console.log(error)
