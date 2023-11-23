@@ -166,19 +166,27 @@ export const CampaignListTableBody = ({
                   />
                 </div>
                 <div
-                  className={`text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center ${
-                    user ? 'mt-4' : ''
-                  }`}
+                  className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center 
+                   
+                  '
                 >
                   {' '}
                   <div>{name}</div>
-                  {user && (
+                  {user?.linkedin_name && (
                     <div
                       className='
                     h-6px
-                    complete rounded-pill px-4 pb-6 pt-2'
+                   pb-6 pt-2 d-flex'
                     >
-                      <p className='font-size-10 font-weight-500 m-0'>{user?.email}</p>
+                      <img
+                        className='me-2'
+                        src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
+                        height='16px'
+                        width='16px'
+                      />
+                      <p className='font-size-14 font-weight-600 m-0 linkedin-text'>
+                        {user?.linkedin_name}
+                      </p>
                     </div>
                   )}
                 </div>

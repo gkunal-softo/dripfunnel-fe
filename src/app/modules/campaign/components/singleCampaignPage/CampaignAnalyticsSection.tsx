@@ -29,7 +29,6 @@ export const CampaignAnalyticsSection = () => {
         const {
           data: {success, errors, data},
         } = await getCampaignDetails(campaignValue)
-
         if (success) {
           if (
             (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
