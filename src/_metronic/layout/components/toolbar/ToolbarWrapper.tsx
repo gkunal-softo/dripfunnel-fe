@@ -299,6 +299,8 @@ const ToolbarWrapper = () => {
     }
   }, [transactionDetails])
 
+  console.log(selected, ' plan')
+
   const isPageTitleVisible = showPageTitle(
     config.app?.toolbar?.layout,
     config.app?.pageTitle?.display
@@ -344,7 +346,7 @@ const ToolbarWrapper = () => {
                   setRunCardDetailsApi(true)
                 } else if (tab === 3) {
                   setTransactionDetails(true)
-                } else if (tab === 4 && selected === 'Starter') {
+                } else if (tab === 4 && (selected === 'Starter' || selected === 'Professional')) {
                   setSelectPlanModal(true)
                 } else if (tab === 4) {
                   setTeamTabData(true)
@@ -416,7 +418,10 @@ const ToolbarWrapper = () => {
                           alt='lock icon'
                           width={15}
                           className={`me-2  ${
-                            billingData?.productName === 'Starter' ? 'd-block' : 'd-none'
+                            billingData?.productName === 'Starter' ||
+                            billingData?.productName === 'Professional'
+                              ? 'd-block'
+                              : 'd-none'
                           }`}
                           height={15}
                         />
@@ -429,7 +434,8 @@ const ToolbarWrapper = () => {
                   currentUser?.role === 'member' ? 'd-none' : 'd-block'
                 }`}
               >
-                {billingData?.productName !== 'Starter' && (
+                {(billingData?.productName !== 'Starter' ||
+                  billingData?.productName === 'Professional') && (
                   <div className='mt-4'>
                     <Team
                       key={key}

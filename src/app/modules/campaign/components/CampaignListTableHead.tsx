@@ -39,6 +39,8 @@ export const CampaignListTableHead = ({
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+
+  console.log(campaignsData)
   return (
     <>
       {windowSize.width > 450 ? (
