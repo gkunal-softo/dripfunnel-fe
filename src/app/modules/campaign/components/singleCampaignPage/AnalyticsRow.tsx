@@ -171,19 +171,26 @@ export const AnalyticsRow = ({
                           width='64px'
                         />
                       </div>
-                      <div className='text-black font-size-14 font-weight-600 d-flex align-items-center'>
+                      <div className='text-black font-size-14 font-weight-600 d-flex flex-column justify-content-center'>
                         {' '}
-                        {data?.name}
-                        {/* <div className='col-md-10 h-6px progress w-150px'>
+                        <div>{data?.name}</div>
+                        {data?.user?.linkedin_name && (
                           <div
-                            className='progress-bar'
-                            role='progressbar'
-                            style={{
-                              width: `${progressPercent}%`,
-                            }}
-                          ></div>
-                        </div>
-                        <p className='progress-bar-text'>68</p> */}
+                            className='
+                    h-6px
+                   pb-6 pt-2 d-flex'
+                          >
+                            <img
+                              className='me-2'
+                              src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
+                              height='16px'
+                              width='16px'
+                            />
+                            <p className='font-size-14 font-weight-600 m-0 linkedin-text'>
+                              {data?.user?.linkedin_name}
+                            </p>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </td>
