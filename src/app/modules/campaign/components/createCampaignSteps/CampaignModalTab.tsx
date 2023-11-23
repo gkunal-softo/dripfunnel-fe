@@ -46,7 +46,6 @@ export const CampaignModalTab = ({
   }
 
   useEffect(() => {
-    console.log(formik.errors)
     if (!!formik.values.linkedInURL && !formik.errors.linkedInURL && campaignId) {
       fetchLeadCount(formik.values.linkedInURL, campaignId)
     }
