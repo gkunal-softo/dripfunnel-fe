@@ -49,13 +49,15 @@ export const AllCampaignList = () => {
     if (!serverProvisioned) {
       setShowCounterModal(true)
     } else {
-      if (!currentUser?.metadata?.isCampaignLimit) {
+      if (currentUser?.metadata?.isCampaignLimit === 'false') {
         checkButton()
       } else {
-        if (parseInt(currentUser?.metadata?.campaignLimit, 10) === campaignsData.length) {
-          setShowGeneralInfoModal(true)
-        } else {
-          checkButton()
+        if (currentUser?.metadata) {
+          if (parseInt(currentUser?.metadata?.campaignLimit, 10) === campaignsData.length) {
+            setShowGeneralInfoModal(true)
+          } else {
+            checkButton()
+          }
         }
       }
     }
