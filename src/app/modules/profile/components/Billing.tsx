@@ -16,11 +16,6 @@ import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryMod
 import {PlanCycle} from '../../onboarding/core/_constants'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CancelConfirmationModal} from './CancelConfirmationModal'
-import lock from '../../../../_metronic/assets/images/svg/profile/lock.svg'
-import visa from '../../../../_metronic/assets/images/svg/profile/visa.svg'
-import mastercard from '../../../../_metronic/assets/images/svg/profile/mastercard.svg'
-import americanExpress from '../../../../_metronic/assets/images/svg/profile/americanExpress.svg'
-import maestro from '../../../../_metronic/assets/images/svg/profile/maestro.svg'
 import {CardDetails} from './CardDetails'
 
 export function Billing({

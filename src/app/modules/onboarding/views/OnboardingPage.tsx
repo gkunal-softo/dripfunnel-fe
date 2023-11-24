@@ -31,6 +31,7 @@ export const OnboardingPage = () => {
     active,
     currencyCode,
     setCurrencyCode,
+    showBillingModal,
   } = useAuth()
 
   const [loading, setLoading] = useState(false)

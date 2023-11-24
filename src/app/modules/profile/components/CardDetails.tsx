@@ -4,7 +4,7 @@ import lock from '../../../../_metronic/assets/images/svg/profile/lock.svg'
 import visa from '../../../../_metronic/assets/images/svg/profile/visa.svg'
 import mastercard from '../../../../_metronic/assets/images/svg/profile/mastercard.svg'
 import americanExpress from '../../../../_metronic/assets/images/svg/profile/americanExpress.svg'
-import maestro from '../../../../_metronic/assets/images/svg/profile/maestro.svg'
+import defaultCard from '../../../../_metronic/assets/images/svg/profile/defaultcard.svg'
 import {useAuth} from '../../auth'
 import {Link} from 'react-router-dom'
 
@@ -41,14 +41,14 @@ export const CardDetails = () => {
         <div className='row bg-gray-100 mx-0 gap-3 padding-16px h-25 mt-4'>
           <div className='d-flex flex-row justify-content-between'>
             <div className='d-flex flex-row'>
-              <div className='me-3 '>
-                {cardBrand === 'visa' && <img src={visa} alt='visa-card' />}
-                {cardBrand === 'mastercard' && <img src={mastercard} alt='master-card' />}
-                {cardBrand === 'americanexpress' && (
-                  <img src={americanExpress} alt='american-express' />
-                )}
-                {cardBrand === 'maetro' && <img src={maestro} alt='maestro-card' />}
+              <div className='me-3'>
+                {(cardBrand === 'visa' && <img src={visa} alt='visa-card' />) ||
+                  (cardBrand === 'mastercard' && <img src={mastercard} alt='master-card' />) ||
+                  (cardBrand === 'amex' && (
+                    <img src={americanExpress} alt='american-express' />
+                  )) || <img src={defaultCard} alt='default-card' />}
               </div>
+
               <div className='color-grey'>**** **** **** {cardDigits}</div>
             </div>
             <div className='card-digits color-grey'>
@@ -86,8 +86,9 @@ export const CardDetails = () => {
               </Link>
             </div>
           </div>
-          <div className='color-grey'>
+          <div className='color-grey address-billing-column'>
             <div>{cardBillingDetails?.address?.line1}</div>
+            <div>{cardBillingDetails?.address?.line2}</div>
             <div>{cardBillingDetails?.address?.city}</div>
             <div>
               {cardBillingDetails?.address?.state} {cardBillingDetails?.address?.postal_code}

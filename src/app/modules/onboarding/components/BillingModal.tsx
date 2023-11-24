@@ -44,6 +44,7 @@ export const BillingModal = ({
   const [isUpgraded, setIsUpgraded] = useState<boolean>(false)
   const [isNotAllowedDownGraded, setIsNotAllowedDowngraded] = useState<boolean>(false)
   const [currentPriceId, setCurrentPriceId] = useState<string>('')
+  const [isContinueClicked, setIsContinueClicked] = useState<boolean>(false)
 
   const {
     setBillingData,
@@ -74,6 +75,8 @@ export const BillingModal = ({
     setSelectedCurrency,
   } = useAuth()
 
+  console.log(selectedPlan, 'selectedplan')
+
   const previousSelectedRef = useRef(selected)
   useEffect(() => {
     previousSelectedRef.current = selected
@@ -88,6 +91,12 @@ export const BillingModal = ({
     setSelectedCurrency(event.target.value)
     setCurrencyCode(event.target.value)
   }
+
+  useEffect(() => {
+    if (showBillingModal) {
+      setIsContinueClicked(false)
+    }
+  }, [showBillingModal])
 
   const {formatMessage} = useIntl()
   const location = useLocation()
@@ -345,6 +354,10 @@ export const BillingModal = ({
           setCycleUpgradRun(false)
           setModalShow(false)
           setIsNotAllowedDowngraded(false)
+          if (!isContinueClicked) {
+            setActive(selectedPlan[0]?.period_unit)
+            setSelected(selectedPlan[0]?.title)
+          }
         }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
@@ -561,16 +574,23 @@ export const BillingModal = ({
                             <span>{formatMessage({id: 'Select Plan'})}</span>
                           )}
                         </div>
-                        <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}></div>
-                        {location.pathname.includes('/onboarding') && (
-                          <div className={`text-center free-trial mt-4 fw-bold`}>
-                            {featureItem?.trial_period}{' '}
-                            {featureItem?.trial_period > 1
-                              ? `${featureItem?.trial_period_unit}`
-                              : featureItem?.trial_period_unit}{' '}
-                            {formatMessage({id: 'free trial'})}
-                          </div>
-                        )}
+                        <div>
+                          {location.pathname.includes('/onboarding') && (
+                            <>
+                              <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}>
+                                {' '}
+                                {formatMessage({id: '*No Credit card required'})}{' '}
+                              </div>
+                              <div className={`text-center free-trial mt-4 fw-bold`}>
+                                {featureItem?.trial_period}{' '}
+                                {featureItem?.trial_period > 1
+                                  ? `${featureItem?.trial_period_unit}`
+                                  : featureItem?.trial_period_unit}{' '}
+                                {formatMessage({id: 'free trial'})}
+                              </div>
+                            </>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -600,6 +620,10 @@ export const BillingModal = ({
                 setModalShow(false)
                 setInvalidCoupon('')
                 setCouponCode('')
+                if (!isContinueClicked) {
+                  setActive(selectedPlan[0]?.period_unit)
+                  setSelected(selectedPlan[0]?.title)
+                }
               }}
               border='none'
               color='#F5F8FA'
@@ -649,6 +673,7 @@ export const BillingModal = ({
                 } else {
                   setPropeties()
                   setShowBillingModal(false)
+                  setIsContinueClicked(true)
                 }
               }}
               loading={loading}
