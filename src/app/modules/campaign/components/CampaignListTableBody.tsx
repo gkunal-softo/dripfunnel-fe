@@ -298,7 +298,7 @@ export const CampaignListTableBody = ({
                       (getDateValue(createdAtDate?.toString())
                         ? getDateValue(createdAtDate?.toString())
                         : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')) +
-                      '                       ' +
+                      ' ' +
                       (getTimeValue(createdAtDate?.toString())
                         ? getTimeValue(createdAtDate?.toString())
                         : DateTime.fromISO(createdAtDate).toFormat('H:m:s'))
