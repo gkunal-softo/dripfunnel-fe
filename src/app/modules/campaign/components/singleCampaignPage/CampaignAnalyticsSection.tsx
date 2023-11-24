@@ -29,7 +29,6 @@ export const CampaignAnalyticsSection = () => {
         const {
           data: {success, errors, data},
         } = await getCampaignDetails(campaignValue)
-
         if (success) {
           if (
             (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
@@ -50,13 +49,13 @@ export const CampaignAnalyticsSection = () => {
             }
           } else {
             if (data.leadLists?.length === 0) {
-              setStepperIndex(2)
+              setStepperIndex(1)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             } else if (data.workflow === null) {
-              setStepperIndex(3)
+              setStepperIndex(2)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             } else if (data.workingHour === null) {
-              setStepperIndex(4)
+              setStepperIndex(3)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             }
           }

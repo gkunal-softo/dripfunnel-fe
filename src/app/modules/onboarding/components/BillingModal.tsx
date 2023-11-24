@@ -73,6 +73,7 @@ export const BillingModal = ({
     setCurrencyCode,
     selectedCurrency,
     setSelectedCurrency,
+    saveAuth,
   } = useAuth()
 
   console.log(selectedPlan, 'selectedplan')
@@ -188,6 +189,7 @@ export const BillingModal = ({
           setModalShow(false)
           toast.success(formatMessage({id: 'Successful Update Plan'}))
           const result: any = await getBillingDetails!()
+          await saveAuth(result)
           setUserToken(result.token)
           setBillingData(result.billingDetails)
         } else {

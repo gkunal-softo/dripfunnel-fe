@@ -188,16 +188,16 @@ export const CreateCampaignFlowPage = () => {
         <div className='card gap-5 w-100 rounded-3 spinner mt-5'>
           <div className='d-flex flex-row-fluid bg-body rounded'>
             <div className='w-100'>
-              <div data-kt-stepper-element='content' className='current'>
-                {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                  teamLength > 1 && (
+              {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+                teamLength > 1 && (
+                  <div data-kt-stepper-element='content' className='current'>
                     <AddAccountsPage
                       submitStep={submitStep}
                       memberId={memberId}
                       setMemberId={setMemberId}
                     />
-                  )}
-              </div>
+                  </div>
+                )}
 
               <div
                 className={
