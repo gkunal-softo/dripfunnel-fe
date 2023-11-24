@@ -12,14 +12,14 @@ export const Footer = (props: any) => {
         &copy; {new Date().getFullYear()} {formatMessage({id: 'DripFunnel'})}
       </div>
       <a
-        href='https://www.dripfunnel.com/privacypolicy.html'
+        href='https://www.dripfunnel.com/privacy-policy/'
         target='_blank'
         className={`me-24px ${props.color == 'gray' ? 'text-gray-700' : 'text-white'}`}
       >
         {formatMessage({id: 'Privacy Policy'})}
       </a>
       <a
-        href='https://www.dripfunnel.com/termsofservice.html'
+        href='https://www.dripfunnel.com/terms-of-use/'
         target='_blank'
         className={`me-24px ${props.color == 'gray' ? 'text-gray-700' : 'text-white'}`}
       >
