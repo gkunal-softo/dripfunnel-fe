@@ -82,4 +82,5 @@ export type User = {
 export type userObject = {
   userId: number
   linkedin_name: string
+  linkedin_url: string
 }

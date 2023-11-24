@@ -85,10 +85,11 @@ export function ActivityLog() {
         data: {data: data, success, errors},
       } = await getAllUsersOfTeam()
       if (success) {
-        setUserList([{userId: 0, linkedin_name: 'All Accounts'}])
+        setUserList([{userId: 0, linkedin_name: 'All Accounts', linkedin_url: 'linkedin_url'}])
         const newData = data.map((user: any) => ({
           userId: user.userId,
           linkedin_name: user.linkedin_name,
+          linkedin_url: user.linkedin_url,
         }))
         setUserList((prev: any) => [...prev, ...newData])
       } else {
@@ -192,12 +193,21 @@ export function ActivityLog() {
                           value={selectedUserId}
                           onChange={(e) => handleUserList(e)}
                         >
-                          {userList.map(
-                            ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
-                              <option value={userId} key={userId}>
-                                {linkedin_name}
-                              </option>
-                            )
+                          {userList?.map(
+                            ({
+                              userId,
+                              linkedin_name,
+                              linkedin_url,
+                            }: {
+                              userId: number
+                              linkedin_name: string
+                              linkedin_url: string
+                            }) =>
+                              !!linkedin_url && (
+                                <option value={userId} key={userId}>
+                                  {linkedin_name}
+                                </option>
+                              )
                           )}
                         </select>
                       </div>
