@@ -193,7 +193,7 @@ export function Activity() {
                         {formatMessage({id: 'Daily Activity Limits'})}
                       </h1>
                     </div>
-                    <div className='d-flex justify-content-between'>
+                    <div className='d-flex justify-content-between gap-4'>
                       <div className='d-flex justify-content-end align-items-center'>
                         <div className='mb-2'>
                           {' '}
@@ -209,7 +209,7 @@ export function Activity() {
                         <select
                           name=''
                           id=''
-                          className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                          className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 range-dropdown'
                           onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
                           value={range}
                         >
@@ -227,16 +227,19 @@ export function Activity() {
                             <select
                               name=''
                               id=''
-                              className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                              className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 team-dropdown'
                               value={selectedTeamMember}
                               onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
                               defaultValue={currentUser?.userId}
                             >
-                              {userList?.map(({userId, linkedin_name}: any) => (
-                                <option value={userId} key={userId}>
-                                  {linkedin_name}
-                                </option>
-                              ))}
+                              {userList?.map(
+                                ({userId, linkedin_name, linkedin_url}: any) =>
+                                  !!linkedin_url && (
+                                    <option value={userId} key={userId}>
+                                      {linkedin_name}
+                                    </option>
+                                  )
+                              )}
                             </select>
                           </div>
                         )}

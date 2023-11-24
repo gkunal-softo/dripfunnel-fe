@@ -184,7 +184,9 @@ const UserModal = ({
                     <div className='col-12 mb-4'>
                       <label className='ps-0 font-size-13'>
                         {formatMessage({id: 'Assign Role'})}
-                        <ToolTipUI tooltipText={formatMessage({id: 'Assign Role'})} />
+                        <ToolTipUI
+                          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.ASSIGN_ROLE'})}
+                        />
                       </label>
                     </div>
                     <div className='row'>
