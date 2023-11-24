@@ -37,7 +37,6 @@ export function ActivityLog() {
           const {
             data: {data: data, success, errors},
           } = await getUserActivityLogs(page, selectedCampaignId, selectedUserId)
-          console.log(data, ' data')
           if (success) {
             const {activities, totalActivityCount} = data
             setPageLength(activities.length)
