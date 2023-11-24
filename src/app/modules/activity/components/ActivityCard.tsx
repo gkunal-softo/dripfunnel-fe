@@ -97,7 +97,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/view.svg')}
-                    alt='inmail'
+                    alt='view'
                     className='p-3 z-index-1 bg-white'
                   />
                   <div
@@ -161,7 +161,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/message.svg')}
-                    alt='inmail'
+                    alt='message'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -227,7 +227,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/endorsement.svg')}
-                    alt='inmail'
+                    alt='endorsement'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -293,7 +293,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/like.svg')}
-                    alt='inmail'
+                    alt='like'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -359,7 +359,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/follow.svg')}
-                    alt='inmail'
+                    alt='follow'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -425,7 +425,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-1 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/request.svg')}
-                    alt='inmail'
+                    alt='request'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -491,7 +491,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/email_request.svg')}
-                    alt='inmail'
+                    alt='email_request'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -556,8 +556,8 @@ export const ActivityCard = ({
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
-                    src={toAbsoluteUrl('/media/icons/activity/email_request.svg')}
-                    alt='inmail'
+                    src={toAbsoluteUrl('/media/icons/activity/search.svg')}
+                    alt='search'
                     className='p-3 z-index-1 bg-white'
                   />
 
