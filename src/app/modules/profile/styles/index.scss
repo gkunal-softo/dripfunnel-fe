@@ -201,3 +201,8 @@
 .table-border-bottom-right {
   border-bottom-right-radius: 0.625rem;
 }
+.team-kebab-menu {
+  position: absolute !important;
+  left: -20px;
+  z-index: 999;
+}
