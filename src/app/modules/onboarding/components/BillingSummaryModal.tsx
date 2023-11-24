@@ -116,9 +116,7 @@ export const BillingSummaryModal = ({
     if (percentoff) {
       coupon_discount = parseFloat(((percentoff / 100) * initialSubTotal).toFixed(2))
 
-      subtotal_after_coupon_discount = parseFloat(
-        (((100 - percentoff) / 100) * initialSubTotal).toFixed(2)
-      )
+      subtotal_after_coupon_discount = ((100 - percentoff) / 100) * initialSubTotal
 
       tax_discount = parseFloat(((percentoff / 100) * initialTax).toFixed(2))
 
@@ -126,7 +124,7 @@ export const BillingSummaryModal = ({
 
       setTax(tax_after_coupen_discount)
       setCouponDiscount(coupon_discount + tax_discount)
-      setSubTotal(subtotal_after_coupon_discount)
+      setSubTotal(subtotal_after_coupon_discount.toFixed(2))
     }
     setPercentOff(null)
     setInvalidCoupon('')
@@ -155,10 +153,10 @@ export const BillingSummaryModal = ({
     if (showBillingSummary) {
       if (proRatedData && isPlanUpgraded) {
         setSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
-        setTax(taxRate / 100)
+        setTax((taxRate / 100).toFixed(2))
         setCouponCode('')
       } else {
-        setSubTotal(amount / 100)
+        setSubTotal((amount / 100).toFixed(2))
         setTax(parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2)))
         setCouponCode('')
       }
@@ -218,9 +216,13 @@ export const BillingSummaryModal = ({
                     </div>
                     <div className='px-2 font-size-14 info-card-description'>
                       {formatMessage({
-                        id: `The existing subscription  ${billingData?.productName} - ${billingData?.planCycle} will remain active till ${new Date(
+                        id: `The existing subscription  ${billingData?.productName} - ${
+                          billingData?.planCycle + 'ly'
+                        } will remain active till ${new Date(
                           currentPeriodEnd * 1000
-                        ).toDateString()} and the account will be switched to ${selected} - ${active} and charged afterwards`,
+                        ).toDateString()} and the account will be switched to ${selected} - ${
+                          active + 'ly'
+                        } and charged afterwards`,
                       })}
                     </div>
                   </>

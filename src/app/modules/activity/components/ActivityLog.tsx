@@ -85,10 +85,11 @@ export function ActivityLog() {
         data: {data: data, success, errors},
       } = await getAllUsersOfTeam()
       if (success) {
-        setUserList([{userId: 0, linkedin_name: 'All Accounts'}])
+        setUserList([{userId: 0, linkedin_name: 'All Accounts', linkedin_url: 'linkedin_url'}])
         const newData = data.map((user: any) => ({
           userId: user.userId,
           linkedin_name: user.linkedin_name,
+          linkedin_url: user.linkedin_url,
         }))
         setUserList((prev: any) => [...prev, ...newData])
       } else {
@@ -178,10 +179,10 @@ export function ActivityLog() {
               breadcrumbTitle={formatMessage({id: 'Activity Log'})}
             ></PageHeading>
           </div>
-          <div className='settings-profile-container me-0 mt-4'>
-            <div className='row'>
+          <div className='settings-profile-container me-0 mt-8'>
+            <div className='card p-8 row'>
               <div className='px-0'>
-                <div className='d-md-flex justify-content-md-end gap-4 mb-4'>
+                <div className='d-md-flex justify-content-md-end gap-4 mb-6'>
                   {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
                     teamLength > 1 && (
                       <div className='w-md-25'>
@@ -192,12 +193,21 @@ export function ActivityLog() {
                           value={selectedUserId}
                           onChange={(e) => handleUserList(e)}
                         >
-                          {userList.map(
-                            ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
-                              <option value={userId} key={userId}>
-                                {linkedin_name}
-                              </option>
-                            )
+                          {userList?.map(
+                            ({
+                              userId,
+                              linkedin_name,
+                              linkedin_url,
+                            }: {
+                              userId: number
+                              linkedin_name: string
+                              linkedin_url: string
+                            }) =>
+                              !!linkedin_url && (
+                                <option value={userId} key={userId}>
+                                  {linkedin_name}
+                                </option>
+                              )
                           )}
                         </select>
                       </div>

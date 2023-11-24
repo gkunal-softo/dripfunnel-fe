@@ -84,6 +84,7 @@
   "GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT": "GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT",
   "GLOBAL.TOOLTIP.USER.ADMIN": "The admin holds full access to the platform, managing campaigns and leads, including those of other users, except for billing and transactions.",
   "GLOBAL.TOOLTIP.USER.MEMBER": "The members can only manage his campaigns and leads.",
+  "GLOBAL.TOOLTIP.USER.ASSIGN_ROLE": "You can assign any role according to your needs.",
   "Submit": "Submit",
   "Forgot Password": "Forgot Password",
   "Continue": "Continue",
@@ -975,5 +976,6 @@
   "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.",
   "You cannot upgrade your plan while downgrading the frequency.": "You cannot upgrade your plan while downgrading the frequency.",
   "Coupon code is invalid or expired!": "Coupon code is invalid or expired!",
-  "Coupon code applied!": "Coupon code applied!"
+  "Coupon code applied!": "Coupon code applied!",
+  "*No Credit card required": "*No Credit card required"
 }

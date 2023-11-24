@@ -368,7 +368,7 @@ export const Team = ({
                   </tr>
                 </thead>
                 <tbody className='font-size-13 font-weight-400'>
-                  {pendingUserList.map((user: any) => (
+                  {pendingUserList.map((user: any, index: number) => (
                     <>
                       <tr key={user.userId}>
                         <td className='pt-4'>
@@ -408,7 +408,11 @@ export const Team = ({
                               ></Dropdown.Toggle>
                             </div>
                             {showKebabMenu && user.inviteId === showUserId && (
-                              <div className='card h-120px shadow rounded kebab-menu-dropdown cursor-pointer'>
+                              <div
+                                className={`card h-120px shadow rounded ${
+                                  index === 0 ? 'team-kebab-menu' : 'kebab-menu-dropdown'
+                                } cursor-pointer`}
+                              >
                                 <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                   <div
                                     className='m-0'

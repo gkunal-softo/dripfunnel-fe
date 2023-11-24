@@ -34,7 +34,7 @@ export const ActivityCard = ({
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/inmail.svg')}
                     alt='inmail'
-                    className='p-3 z-index-1  bg-white'
+                    className='p-3 z-index-1 bg-white'
                   />
                   <div
                     className={`timeline-line ${
@@ -64,22 +64,90 @@ export const ActivityCard = ({
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
                           )}
-                          {formatMessage({id: 'on'})}&nbsp;
-                          <span>
-                            {getDateValue(activity?.updatedAt?.toString())
-                              ? getDateValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )}
-                            {activity?.updatedAt &&
-                              getTimeZoneValue(activity?.updatedAt?.toString())}
-                          </span>
-                          &nbsp;{formatMessage({id: 'at'})}&nbsp;
-                          <span>
-                            {getTimeValue(activity?.updatedAt?.toString())
-                              ? getTimeValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
-                          </span>
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          case RequestLimits.VIEW:
+            return (
+              <div className=' w-100 d-md-flex justify-content-md-center d-flex justify-content-start '>
+                <div className='d-flex align-items-center me-2 position-relative'>
+                  <img
+                    src={toAbsoluteUrl('/media/icons/activity/view.svg')}
+                    alt='view'
+                    className='p-3 z-index-1 bg-white'
+                  />
+                  <div
+                    className={`timeline-line ${
+                      length - 1 === index && length !== 1 ? 'timeline-update-last' : ' '
+                    } ${0 === index && length !== 1 ? 'timeline-update-first' : ' '} ${
+                      length === 1 && 'timeline-update-only-one'
+                    }`}
+                  ></div>
+                </div>
+                <div className='card recent-activity py-md-4 mb-4'>
+                  <div className='card-body  p-0'>
+                    <div className='d-flex justify-content-between px-5 pt-3 pt-md-0'>
+                      <div className='overflow-auto d-flex flex-column gap-2'>
+                        <p className='fs-6 fw-semibold m-0 pt-3'>
+                          &nbsp;{formatMessage({id: 'Viewed profile of'})}&nbsp;
+                          <span className='text-info'>
+                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                              {activity?.lead?.firstName}
+                            </a>
+                          </span>{' '}
+                          {!isCampaign && (
+                            <span>
+                              &nbsp;{formatMessage({id: 'in'})}&nbsp;
+                              <span className='text-info'>
+                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                              </span>{' '}
+                              &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
+                            </span>
+                          )}
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
@@ -93,7 +161,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/message.svg')}
-                    alt='inmail'
+                    alt='message'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -126,20 +194,26 @@ export const ActivityCard = ({
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
                           )}
-                          {formatMessage({id: 'on'})}&nbsp;
-                          <span>
-                            {getDateValue(activity?.updatedAt?.toString())
-                              ? getDateValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )}
-                          </span>
-                          &nbsp; {formatMessage({id: 'at'})}&nbsp;
-                          <span>
-                            {getTimeValue(activity?.updatedAt?.toString())
-                              ? getTimeValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
-                          </span>
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
@@ -153,7 +227,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/endorsement.svg')}
-                    alt='inmail'
+                    alt='endorsement'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -186,20 +260,26 @@ export const ActivityCard = ({
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
                           )}
-                          {formatMessage({id: 'on'})}&nbsp;
-                          <span>
-                            {getDateValue(activity?.updatedAt?.toString())
-                              ? getDateValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )}
-                          </span>
-                          &nbsp;{formatMessage({id: 'at'})}&nbsp;
-                          <span>
-                            {getTimeValue(activity?.updatedAt?.toString())
-                              ? getTimeValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
-                          </span>
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
@@ -213,7 +293,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/like.svg')}
-                    alt='inmail'
+                    alt='like'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -246,20 +326,26 @@ export const ActivityCard = ({
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
                           )}
-                          {formatMessage({id: 'on'})}&nbsp;
-                          <span>
-                            {getDateValue(activity?.updatedAt?.toString())
-                              ? getDateValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )}
-                          </span>
-                          &nbsp;{formatMessage({id: 'at'})}&nbsp;
-                          <span>
-                            {getTimeValue(activity?.updatedAt?.toString())
-                              ? getTimeValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
-                          </span>
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
@@ -273,7 +359,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/follow.svg')}
-                    alt='inmail'
+                    alt='follow'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -306,20 +392,26 @@ export const ActivityCard = ({
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
                           )}
-                          {formatMessage({id: 'on'})}&nbsp;
-                          <span>
-                            {getDateValue(activity?.updatedAt?.toString())
-                              ? getDateValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )}
-                          </span>
-                          &nbsp;{formatMessage({id: 'at'})}&nbsp;
-                          <span>
-                            {getTimeValue(activity?.updatedAt?.toString())
-                              ? getTimeValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
-                          </span>
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
@@ -333,7 +425,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-1 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/request.svg')}
-                    alt='inmail'
+                    alt='request'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -366,20 +458,26 @@ export const ActivityCard = ({
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
                           )}
-                          {formatMessage({id: 'on'})}&nbsp;
-                          <span>
-                            {getDateValue(activity?.updatedAt?.toString())
-                              ? getDateValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )}
-                          </span>
-                          &nbsp;{formatMessage({id: 'at'})}&nbsp;
-                          <span>
-                            {getTimeValue(activity?.updatedAt?.toString())
-                              ? getTimeValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
-                          </span>
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
@@ -393,7 +491,7 @@ export const ActivityCard = ({
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/email_request.svg')}
-                    alt='inmail'
+                    alt='email_request'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -426,20 +524,26 @@ export const ActivityCard = ({
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
                           )}
-                          {formatMessage({id: 'on'})}&nbsp;
-                          <span>
-                            {getDateValue(activity?.updatedAt?.toString())
-                              ? getDateValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )}
-                          </span>
-                          &nbsp;{formatMessage({id: 'at'})}&nbsp;
-                          <span>
-                            {getTimeValue(activity?.updatedAt?.toString())
-                              ? getTimeValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
-                          </span>
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
@@ -452,8 +556,8 @@ export const ActivityCard = ({
               <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
-                    src={toAbsoluteUrl('/media/icons/activity/email_request.svg')}
-                    alt='inmail'
+                    src={toAbsoluteUrl('/media/icons/activity/search.svg')}
+                    alt='search'
                     className='p-3 z-index-1 bg-white'
                   />
 
@@ -486,20 +590,26 @@ export const ActivityCard = ({
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
                           )}
-                          {formatMessage({id: 'on'})}&nbsp;
-                          <span>
-                            {getDateValue(activity?.updatedAt?.toString())
-                              ? getDateValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt?.toString()).toLocaleString(
-                                  DateTime.DATE_MED
-                                )}
-                          </span>
-                          &nbsp;{formatMessage({id: 'at'})}&nbsp;
-                          <span>
-                            {getTimeValue(activity?.updatedAt?.toString())
-                              ? getTimeValue(activity?.updatedAt?.toString())
-                              : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
-                          </span>
+                          {activity.updatedAt && (
+                            <span>
+                              {formatMessage({id: 'on'})}&nbsp;
+                              <span>
+                                {getDateValue(activity?.updatedAt?.toString())
+                                  ? getDateValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(
+                                      activity?.updatedAt?.toString()
+                                    ).toLocaleString(DateTime.DATE_MED)}
+                                {activity?.updatedAt &&
+                                  getTimeZoneValue(activity?.updatedAt?.toString())}
+                              </span>
+                              &nbsp;{formatMessage({id: 'at'})}&nbsp;
+                              <span>
+                                {getTimeValue(activity?.updatedAt?.toString())
+                                  ? getTimeValue(activity?.updatedAt?.toString())
+                                  : DateTime.fromISO(activity?.updatedAt).toFormat('H:m:s')}
+                              </span>
+                            </span>
+                          )}
                         </p>
                       </div>
                     </div>
