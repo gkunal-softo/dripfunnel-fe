@@ -37,6 +37,7 @@ export function ActivityLog() {
           const {
             data: {data: data, success, errors},
           } = await getUserActivityLogs(page, selectedCampaignId, selectedUserId)
+          console.log(data, ' data')
           if (success) {
             const {activities, totalActivityCount} = data
             setPageLength(activities.length)
@@ -179,10 +180,10 @@ export function ActivityLog() {
               breadcrumbTitle={formatMessage({id: 'Activity Log'})}
             ></PageHeading>
           </div>
-          <div className='settings-profile-container me-0 mt-4'>
-            <div className='row'>
+          <div className='settings-profile-container me-0 mt-8'>
+            <div className='card p-8 row'>
               <div className='px-0'>
-                <div className='d-md-flex justify-content-md-end gap-4 mb-4'>
+                <div className='d-md-flex justify-content-md-end gap-4 mb-6'>
                   {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
                     teamLength > 1 && (
                       <div className='w-md-25'>
