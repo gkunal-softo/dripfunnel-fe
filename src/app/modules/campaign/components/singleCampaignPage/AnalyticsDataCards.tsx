@@ -3,32 +3,33 @@ import '../../styles/_campaign.scss'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {useIntl} from 'react-intl'
+import {CampaignDetails} from '../../core/_models'
 
-export const AnalyticsDataCards = () => {
+export const AnalyticsDataCards = ({details}: {details: CampaignDetails | undefined}) => {
   const cardDetails = [
     {
       id: '0',
       smallHeading: 'All leads',
-      dataNumber: '100',
+      dataNumber: details?.leadListsCount,
       showImg: true,
       img: 'lead',
     },
     {
       id: '1',
       smallHeading: 'In progress',
-      dataNumber: '100',
+      dataNumber: details?.inProgress,
       img: 'in_progress',
     },
     {
       id: '2',
       smallHeading: 'Completed',
-      dataNumber: '100',
+      dataNumber: details?.completed,
       img: 'completed',
     },
     {
       id: '3',
       smallHeading: 'Awaiting',
-      dataNumber: '100',
+      dataNumber: details?.awaiting,
       img: 'awaiting',
     },
     {
@@ -40,7 +41,7 @@ export const AnalyticsDataCards = () => {
     {
       id: '5',
       smallHeading: 'Failed',
-      dataNumber: '100',
+      dataNumber: details?.failed,
       img: 'failed',
     },
   ]
