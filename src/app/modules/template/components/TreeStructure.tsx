@@ -1,35 +1,35 @@
 import '../styles/_template.scss'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import { toAbsoluteUrl } from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
-import {TreeNodeDropdown} from './TreeNodeDropdown'
-import {AddEndNodeDropdown} from './AddEndNodeDropdown'
-import {useIntl} from 'react-intl'
+import { TreeNodeDropdown } from './TreeNodeDropdown'
+import { AddEndNodeDropdown } from './AddEndNodeDropdown'
+import { useIntl } from 'react-intl'
 import {
   createWorkflowStep,
   getSingleWorkflow,
   getWorkflowActions,
   getAllowedWorkflowActions,
 } from '../core/_requests'
-import {toast} from 'react-toastify'
-import {useLocation} from 'react-router-dom'
-import {singleWorkflow, workflowSteps} from '../core/models/_treeStructure'
-import {workflowActionFlowType} from '../core/models/_workflowActionFlow'
-import {workflowAction} from '../core/models/_actionsDropdown'
-import {usePopper} from 'react-popper'
-import {workflowBreadCrumbs} from '../../profile/core/_constants'
-import {PageHeading} from './PageHeading'
-import {FullScreen, useFullScreenHandle} from 'react-full-screen'
-import {createUseGesture, dragAction, pinchAction, wheelAction, useDrag} from '@use-gesture/react'
-import {useSpring, animated} from '@react-spring/web'
-import {actionType, workflowActionIdEnum} from '../core/_contants'
-import {AddWaitTimeModal} from './AddWaitTimeModal'
-import {Dispatch, SetStateAction, useEffect, useState} from 'react'
+import { toast } from 'react-toastify'
+import { useLocation } from 'react-router-dom'
+import { singleWorkflow, workflowSteps } from '../core/models/_treeStructure'
+import { workflowActionFlowType } from '../core/models/_workflowActionFlow'
+import { workflowAction } from '../core/models/_actionsDropdown'
+import { usePopper } from 'react-popper'
+import { workflowBreadCrumbs } from '../../profile/core/_constants'
+import { PageHeading } from './PageHeading'
+import { FullScreen, useFullScreenHandle } from 'react-full-screen'
+import { createUseGesture, dragAction, pinchAction, wheelAction, useDrag } from '@use-gesture/react'
+import { useSpring, animated } from '@react-spring/web'
+import { actionType, workflowActionIdEnum } from '../core/_contants'
+import { AddWaitTimeModal } from './AddWaitTimeModal'
+import { Dispatch, SetStateAction, useEffect, useState } from 'react'
 import React from 'react'
 import AddEndNodeDrawer from './AddEndNodeDrawer'
-import {updateWorkflowStep, deleteWorkflowStep} from '../core/_requests'
-import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
-import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
-import {getEnableDisableList} from '../core/_workflowUtil'
+import { updateWorkflowStep, deleteWorkflowStep } from '../core/_requests'
+import { CustomiseInputBoxesModal } from './CustomiseInputBoxesModal'
+import { DeleteConfirmationModal } from '../../widgets/components/DeleteConfirmationModal'
+import { getEnableDisableList } from '../core/_workflowUtil'
 
 const TreeStructure = ({
   node,
@@ -103,21 +103,21 @@ const TreeStructure = ({
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
-  const {formatMessage} = useIntl()
+  const { formatMessage } = useIntl()
 
   const [referenceElement, setReferenceElement] = useState<any>(null)
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [buttonClick, setButtonClick] = useState<boolean>(false)
-  const {styles, attributes} = usePopper(referenceElement, popperElement, {
+  const { styles, attributes } = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
       {
         name: 'arrow',
-        options: {element: arrowElement},
+        options: { element: arrowElement },
       },
-      {name: 'preventOverflow', options: {mainAxis: true}},
-      {name: 'flip', options: {fallbackPlacements: ['left', 'top', 'bottom']}},
+      { name: 'preventOverflow', options: { mainAxis: true } },
+      { name: 'flip', options: { fallbackPlacements: ['left', 'top', 'bottom'] } },
     ],
   })
   const popperStyles = {
@@ -196,7 +196,7 @@ const TreeStructure = ({
                 width='16px'
                 className='mx-2'
               />
-              {formatMessage({id: 'Add action'})}
+              {formatMessage({ id: 'Add action' })}
             </button>
           </div>
           <button
@@ -205,7 +205,7 @@ const TreeStructure = ({
               createWorkflowSteps(workflowId, parentStepId, endSequenceAction, isPositive)
             }
           >
-            {formatMessage({id: 'End'})}
+            {formatMessage({ id: 'End' })}
           </button>
         </div>
       </div>
@@ -220,17 +220,17 @@ const TreeStructure = ({
       setWorkflowStep(node?.workflowStepId)
     }
   }
-  const countBinaryChildrenForNode = (node: workflowSteps): {left: number; right: number} => {
+  const countBinaryChildrenForNode = (node: workflowSteps): { left: number; right: number } => {
     if (!node) {
-      return {left: 0, right: 1}
+      return { left: 0, right: 1 }
     }
     if (node?.workflowAction?.type === actionType.END) {
-      return {left: 0, right: 1}
+      return { left: 0, right: 1 }
     }
     if (node?.workflowAction?.type === actionType.WAIT) {
       return countBinaryChildrenForNode(node.positiveStep)
     }
-    let binaryCount = {left: 0, right: 0}
+    let binaryCount = { left: 0, right: 0 }
 
     if (node.negativeStep) {
       const leftCounts = countBinaryChildrenForNode(node.negativeStep)
@@ -249,18 +249,16 @@ const TreeStructure = ({
   return (
     <>
       <div
-        className={`${
-          node?.workflowAction?.isBinary
+        className={`${node?.workflowAction?.isBinary
             ? 'binary-node'
             : node?.workflowAction?.type === actionType.END
-            ? 'end-node'
-            : 'action-node'
-        } node-temp`}
+              ? 'end-node'
+              : 'action-node'
+          } node-temp`}
       >
         <div
-          className={`${
-            node?.workflowAction?.type === actionType.WAIT ? 'cursor-pointer' : ''
-          } d-flex first-row`}
+          className={`${node?.workflowAction?.type === actionType.WAIT ? 'cursor-pointer' : ''
+            } d-flex first-row`}
           onClick={() => handleAddWaitTime(node?.workflowAction?.type)}
         >
           {node?.workflowAction?.isBinary ? (
@@ -275,13 +273,12 @@ const TreeStructure = ({
             ''
           )}
           <div
-            className={`${
-              node?.workflowAction?.type === actionType.WAIT
+            className={`${node?.workflowAction?.type === actionType.WAIT
                 ? 'wait-item'
                 : node?.workflowAction?.type === actionType.END
-                ? 'end-item'
-                : 'action-item'
-            } 
+                  ? 'end-item'
+                  : 'action-item'
+              } 
             ${!node?.primaryValue && node?.workflowAction?.hasMessage ? 'highlight-empty-msg' : ''}
             value-item font-size-14 fw-bold px-2`}
           >
@@ -292,7 +289,7 @@ const TreeStructure = ({
                 width='16px'
                 alt='icon'
                 className='ms-1 me-2'
-                style={{fill: 'white'}}
+                style={{ fill: 'white' }}
               />
             ) : (
               <img
@@ -301,56 +298,56 @@ const TreeStructure = ({
                 width='16px'
                 alt='icon'
                 className='ms-1 me-2'
-                style={{fill: 'white'}}
+                style={{ fill: 'white' }}
               />
             )}
             {node?.workflowAction?.type === actionType.WAIT
               ? parseInt(node?.primaryValue) < 1
-                ? formatMessage({id: 'No Delay'})
+                ? formatMessage({ id: 'No Delay' })
                 : parseInt(node?.primaryValue) === 1
-                ? node?.primaryValue +
+                  ? node?.primaryValue +
                   ' ' +
                   (node?.secondaryValue === 'days'
-                    ? formatMessage({id: 'day'})
-                    : formatMessage({id: 'hour'}))
-                : node?.primaryValue + ' ' + node?.secondaryValue
+                    ? formatMessage({ id: 'day' })
+                    : formatMessage({ id: 'hour' }))
+                  : node?.primaryValue + ' ' + node?.secondaryValue
               : node?.workflowAction?.name}
             {(node?.workflowAction?.type === actionType.END ||
               node?.workflowAction?.type === actionType.ACTION ||
               node?.workflowAction?.type === actionType.CONDITION) && (
-              <div className='card-option-wrapper mb-1 ms-1'>
-                <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
-                  <div
-                    onClick={() => {
-                      setIsOpenTreeNode(!isOpenTreeNode)
-                      setWorkflowStep(node?.workflowStepId)
-                      setPrimaryValue(node?.primaryValue)
-                      setSecondaryValue(node?.secondaryValue)
-                    }}
-                  >
-                    {' '}
-                    {userId &&
-                      ((showDescription && node?.workflowAction?.hasMessage) ||
-                        !showDescription) && (
-                        <img
-                          className='cursor-pointer'
-                          height='18px'
-                          width='18px'
-                          src={toAbsoluteUrl('/media/icons/duotune/general/kebab-menu.svg')}
-                          alt='kebab-menu'
-                        ></img>
-                      )}
-                  </div>{' '}
-                  <TreeNodeDropdown
-                    isOpenTreeNode={isOpenTreeNode}
-                    hasMessage={node?.workflowAction?.hasMessage}
-                    showDescription={showDescription}
-                    setOpenInputBoxModal={setOpenInputBoxModal}
-                    setShowDeleteStepModal={setShowDeleteStepModal}
-                  />
-                </OutsideClickHandler>
-              </div>
-            )}
+                <div className='card-option-wrapper mb-1 ms-1'>
+                  <OutsideClickHandler onOutsideClick={() => setIsOpenTreeNode(false)}>
+                    <div
+                      onClick={() => {
+                        setIsOpenTreeNode(!isOpenTreeNode)
+                        setWorkflowStep(node?.workflowStepId)
+                        setPrimaryValue(node?.primaryValue)
+                        setSecondaryValue(node?.secondaryValue)
+                      }}
+                    >
+                      {' '}
+                      {userId &&
+                        ((showDescription && node?.workflowAction?.hasMessage) ||
+                          !showDescription) && (
+                          <img
+                            className='cursor-pointer'
+                            height='18px'
+                            width='18px'
+                            src={toAbsoluteUrl('/media/icons/duotune/general/kebab-menu.svg')}
+                            alt='kebab-menu'
+                          ></img>
+                        )}
+                    </div>{' '}
+                    <TreeNodeDropdown
+                      isOpenTreeNode={isOpenTreeNode}
+                      hasMessage={node?.workflowAction?.hasMessage}
+                      showDescription={showDescription}
+                      setOpenInputBoxModal={setOpenInputBoxModal}
+                      setShowDeleteStepModal={setShowDeleteStepModal}
+                    />
+                  </OutsideClickHandler>
+                </div>
+              )}
           </div>
           {node?.workflowAction?.isBinary ? (
             <img
@@ -370,9 +367,9 @@ const TreeStructure = ({
             <>
               <div
                 className='node-binary-children-temp'
-                style={{gridTemplateColumns: `${leftColumnWidth} ${rightColumnWidth}`}}
+                style={{ gridTemplateColumns: `${leftColumnWidth} ${rightColumnWidth}` }}
               >
-                <div className='left-branch' style={{width: `${leftColumnWidth}`}}>
+                <div className='left-branch' style={{ width: `${leftColumnWidth}` }}>
                   <TreeStructure
                     node={node.negativeStep}
                     workflowId={workflowId}
@@ -407,7 +404,7 @@ const TreeStructure = ({
                     actionIDs={actionIDs}
                   />
                 </div>
-                <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
+                <div className='right-branch' style={{ width: `${rightColumnWidth}` }}>
                   <TreeStructure
                     node={node.positiveStep}
                     workflowId={workflowId}
@@ -544,7 +541,7 @@ const BinaryTree = ({
   secondaryValue: string
   setSecondaryValue: Dispatch<SetStateAction<string>>
 }) => {
-  const {formatMessage} = useIntl()
+  const { formatMessage } = useIntl()
   const [zoomLevel, setZoomLevel] = useState(1)
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
   const [isPositiveDrawer, setIsPositiveDrawer] = useState<boolean | null>(false)
@@ -589,17 +586,17 @@ const BinaryTree = ({
   const ref = React.useRef<HTMLDivElement>(null)
   useGesture(
     {
-      onDrag: ({pinching, cancel, offset: [x, y], ...rest}) => {
+      onDrag: ({ pinching, cancel, offset: [x, y], ...rest }) => {
         if (pinching) return cancel()
-        api.start({x, y})
+        api.start({ x, y })
       },
-      onPinch: ({origin: [ox, oy], first, movement: [ms], offset: [s, a], memo}) => {
+      onPinch: ({ origin: [ox, oy], first, movement: [ms], offset: [s, a], memo }) => {
         setZoomLevel(s)
-        api.start({scale: s})
+        api.start({ scale: s })
         return memo
       },
 
-      onWheel: ({event, memo = 0, offset: [_, y]}) => {
+      onWheel: ({ event, memo = 0, offset: [_, y] }) => {
         const isMouseOrTouchpad = event && event.deltaY !== undefined
 
         if (!isMouseOrTouchpad) {
@@ -608,7 +605,7 @@ const BinaryTree = ({
           const minScale = 0.2
           const maxScale = 2
           const clampedScale = Math.min(maxScale, Math.max(minScale, newScale))
-          api.start({scale: clampedScale})
+          api.start({ scale: clampedScale })
           setZoomLevel(clampedScale)
         }
 
@@ -617,8 +614,8 @@ const BinaryTree = ({
     },
     {
       target: ref,
-      drag: {from: () => [style.x.get(), style.y.get()]},
-      pinch: {scaleBounds: {min: 0.2, max: 2}, rubberband: true},
+      drag: { from: () => [style.x.get(), style.y.get()] },
+      pinch: { scaleBounds: { min: 0.2, max: 2 }, rubberband: true },
     }
   )
   const handleUpdateWorkflowStepValue = async () => {
@@ -629,17 +626,17 @@ const BinaryTree = ({
     try {
       setSaveMessageLoading(true)
       const {
-        data: {success, errors},
+        data: { success, errors },
       } = await updateWorkflowStep(primaryValue, secondaryValue, workflowStep)
       if (success) {
         setOpenInputBoxModal(false)
-        toast.success(formatMessage({id: 'Message saved successfully'}))
+        toast.success(formatMessage({ id: 'Message saved successfully' }))
         setSaveMessageLoading(false)
         getSingleWorkflowData(workflowId)
       } else {
         setOpenInputBoxModal(false)
         errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
+          toast.error(formatMessage({ id: error }))
         })
         setSaveMessageLoading(false)
       }
@@ -653,17 +650,17 @@ const BinaryTree = ({
     try {
       setDeletingStep(true)
       const {
-        data: {success, errors},
+        data: { success, errors },
       } = await deleteWorkflowStep(workflowStep)
       if (success) {
         setDeletingStep(false)
         setShowDeleteStepModal(false)
         getSingleWorkflowData(workflowId)
-        toast.success(formatMessage({id: 'Workflow Step Deleted successfully'}))
+        toast.success(formatMessage({ id: 'Workflow Step Deleted successfully' }))
       } else {
         setDeletingStep(false)
         errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
+          toast.error(formatMessage({ id: error }))
         })
       }
     } catch (err) {
@@ -675,7 +672,7 @@ const BinaryTree = ({
     <div className='card p-8 add-step-container card-option-wrapper'>
       <div>
         <PageHeading
-          title={formatMessage({id: 'Workflow'})}
+          title={formatMessage({ id: 'Workflow' })}
           description={formatMessage({
             id: 'A workflow is like a carefully planned set of steps that decide how and when you connect with potential customers in a campaign.',
           })}
@@ -686,13 +683,13 @@ const BinaryTree = ({
         ></PageHeading>
       </div>
       <FullScreen handle={handle} className='mt-8'>
-        <div className='add-step-content' style={{overflow: 'clip'}}>
+        <div className='add-step-content' style={{ overflow: 'clip' }}>
           <div className='zoom text-center'>
             <button
               className='btn border border-primary zoom-in blue-color'
               onClick={() => {
                 setZoomLevel(style.scale.get() + 0.1)
-                api.start({scale: style.scale.get() + 0.1})
+                api.start({ scale: style.scale.get() + 0.1 })
               }}
               disabled={zoomLevel >= 2}
             >
@@ -702,16 +699,16 @@ const BinaryTree = ({
               className='blue-color py-2 cursor-pointer'
               onClick={() => {
                 setZoomLevel(1)
-                api.start({scale: 1, x: 0, y: 0})
+                api.start({ scale: 1, x: 0, y: 0 })
               }}
             >
-              {formatMessage({id: 'Reset position'})}
+              {formatMessage({ id: 'Reset position' })}
             </div>
             <button
               className='btn border border-primary zoom-out blue-color'
               onClick={() => {
                 setZoomLevel(style.scale.get() - 0.1)
-                api.start({scale: style.scale.get() - 0.1})
+                api.start({ scale: style.scale.get() - 0.1 })
               }}
               disabled={zoomLevel <= 0.2}
             >
@@ -802,7 +799,7 @@ const BinaryTree = ({
         <DeleteConfirmationModal
           showDeleteModal={showDeleteStepModal}
           setDeleteShowModal={setShowDeleteStepModal}
-          headingMessage={formatMessage({id: 'Delete Workflow Step'})}
+          headingMessage={formatMessage({ id: 'Delete Workflow Step' })}
           description={formatMessage({
             id: 'Are you sure you want to delete this step?',
           })}
@@ -811,9 +808,9 @@ const BinaryTree = ({
         />
       </FullScreen>
       <div className='font-size-12 position-absolute instructionLine'>
-        <span>{formatMessage({id: 'Use'})}</span>&nbsp;
-        <span className='text-danger'>{formatMessage({id: 'ctrl+mousewheel'})}</span>&nbsp;
-        <span>{formatMessage({id: 'to zoom in / out of sequence tree'})}</span>
+        <span>{formatMessage({ id: 'Use' })}</span>&nbsp;
+        <span className='text-danger'>{formatMessage({ id: 'ctrl+mousewheel' })}</span>&nbsp;
+        <span>{formatMessage({ id: 'to zoom in / out of sequence tree' })}</span>
       </div>
     </div>
   )
@@ -852,19 +849,19 @@ const TreeDiagram = ({
   const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
-  const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
+  const { styles, attributes } = usePopper(referenceElementFirst, popperElementFirst, {
     placement: 'right',
     modifiers: [
       {
         name: 'arrow',
-        options: {element: arrowElementFirst},
+        options: { element: arrowElementFirst },
       },
-      {name: 'preventOverflow', options: {mainAxis: true}},
-      {name: 'flip', options: {fallbackPlacements: ['left', 'top', 'bottom']}},
+      { name: 'preventOverflow', options: { mainAxis: true } },
+      { name: 'flip', options: { fallbackPlacements: ['left', 'top', 'bottom'] } },
     ],
   })
 
-  const {formatMessage} = useIntl()
+  const { formatMessage } = useIntl()
   const location = useLocation()
   const pathname = location.pathname
   const parts = pathname.split('/')
@@ -872,13 +869,13 @@ const TreeDiagram = ({
   const getSingleWorkflowData = async (workflowId: number) => {
     try {
       const {
-        data: {data, success, errors},
+        data: { data, success, errors },
       } = await getSingleWorkflow(workflowId)
       if (success) {
         setSingleWorkflowData(data)
       } else {
         errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
+          toast.error(formatMessage({ id: error }))
         })
       }
     } catch (err) {
@@ -889,13 +886,13 @@ const TreeDiagram = ({
   const getWorkflowActionRestrictions = async () => {
     try {
       const {
-        data: {data, success, errors},
+        data: { data, success, errors },
       } = await getAllowedWorkflowActions()
       if (success) {
         setWorkflowActionFlow(data)
       } else {
         errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
+          toast.error(formatMessage({ id: error }))
         })
       }
     } catch (err) {
@@ -921,10 +918,10 @@ const TreeDiagram = ({
       setOpenAddActionBtn(null)
       if (workflowId && workflowActionId) {
         const {
-          data: {data, success, errors},
+          data: { data, success, errors },
         } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
         if (success) {
-          toast.success(formatMessage({id: 'Action added successfully'}))
+          toast.success(formatMessage({ id: 'Action added successfully' }))
           getSingleWorkflowData!(workflowId)
           if (
             workflowActionId === workflowActionIdEnum.MESSAGE ||
@@ -944,7 +941,7 @@ const TreeDiagram = ({
           }
         } else {
           errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
+            toast.error(formatMessage({ id: error }))
           })
         }
       }
@@ -955,29 +952,29 @@ const TreeDiagram = ({
   const getAllWorkflowActions = async () => {
     try {
       const {
-        data: {data, success, errors},
+        data: { data, success, errors },
       } = await getWorkflowActions()
 
       if (success) {
         setDropdownOptionsList(
           data.filter(
-            (obj: {type: string}) =>
+            (obj: { type: string }) =>
               obj.type === actionType.ACTION || obj.type === actionType.CONDITION
           )
         )
         const actionConditionData = data.filter(
-          (obj: {type: string}) =>
+          (obj: { type: string }) =>
             obj.type === actionType.ACTION || obj.type === actionType.CONDITION
         )
         const workflowActionIds = actionConditionData.map(
-          (item: {workflowActionId: string}) => item.workflowActionId
+          (item: { workflowActionId: string }) => item.workflowActionId
         )
         setActionIDs(workflowActionIds)
-        const endAction = data.filter((item: {type: string}) => item.type === actionType.END)!
+        const endAction = data.filter((item: { type: string }) => item.type === actionType.END)!
         setEndSequenceAction(endAction)
       } else {
         errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
+          toast.error(formatMessage({ id: error }))
         })
       }
     } catch (err) {
@@ -1076,7 +1073,7 @@ const TreeDiagram = ({
         <div className='card p-8 add-step-container card-option-wrapper'>
           <div>
             <PageHeading
-              title={formatMessage({id: 'Workflow'})}
+              title={formatMessage({ id: 'Workflow' })}
               description={formatMessage({
                 id: 'A workflow is like a carefully planned set of steps that decide how and when you connect with potential customers in a campaign.',
               })}
@@ -1095,7 +1092,7 @@ const TreeDiagram = ({
                   &#43;
                 </button>
                 <div className='blue-color py-2 cursor-pointer'>
-                  {formatMessage({id: 'Reset position'})}
+                  {formatMessage({ id: 'Reset position' })}
                 </div>
                 <button
                   className='btn border border-primary zoom-out py-1 px-3 blue-color'
@@ -1113,7 +1110,7 @@ const TreeDiagram = ({
                 />
               </div>
               <div className='add-action text-center'>
-                <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>
+                <div className='fw-bold my-2'>{formatMessage({ id: 'Add new Actions' })}</div>
                 <button
                   ref={setReferenceElementFirst}
                   className='btn add-step-button fw-bold'
@@ -1126,7 +1123,7 @@ const TreeDiagram = ({
                     width='16px'
                     className='me-2'
                   />
-                  {formatMessage({id: 'Add Action'})}
+                  {formatMessage({ id: 'Add Action' })}
                 </button>
               </div>
             </div>
@@ -1142,9 +1139,9 @@ const TreeDiagram = ({
             />
           </FullScreen>
           <div className='font-size-12 position-absolute instructionLine'>
-            <span>{formatMessage({id: 'Use'})}</span>&nbsp;
-            <span className='text-danger'>{formatMessage({id: 'cntrl+mousewheel'})}</span>&nbsp;
-            <span>{formatMessage({id: 'to zoom in / out of sequence tree'})}</span>
+            <span>{formatMessage({ id: 'Use' })}</span>&nbsp;
+            <span className='text-danger'>{formatMessage({ id: 'cntrl+mousewheel' })}</span>&nbsp;
+            <span>{formatMessage({ id: 'to zoom in / out of sequence tree' })}</span>
           </div>
         </div>
       )}
