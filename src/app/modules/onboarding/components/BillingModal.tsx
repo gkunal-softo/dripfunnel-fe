@@ -376,6 +376,8 @@ export const BillingModal = ({
           setCycleUpgradRun(false)
           setModalShow(false)
           setIsNotAllowedDowngraded(false)
+          setActive(billingData?.planCycle)
+          setSelected(billingData?.productName)
           if (!isContinueClicked && location.pathname.includes('/onboarding')) {
             setActive(selectedPlan[0]?.period_unit)
             setSelected(selectedPlan[0]?.title)
@@ -642,6 +644,8 @@ export const BillingModal = ({
                 setModalShow(false)
                 setInvalidCoupon('')
                 setCouponCode('')
+                setActive(billingData?.planCycle)
+                setSelected(billingData?.productName)
                 if (!isContinueClicked) {
                   setActive(selectedPlan[0]?.period_unit)
                   setSelected(selectedPlan[0]?.title)
