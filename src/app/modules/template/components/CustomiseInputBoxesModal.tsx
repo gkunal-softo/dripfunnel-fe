@@ -184,6 +184,7 @@ export const CustomiseInputBoxesModal = ({
                 value={primaryMsg}
                 ref={textAreaRef}
                 onFocus={handleInputFocus}
+                style={{height: '120px'}}
               ></textarea>
               {msgErr && (
                 <p className='text-danger'>{formatMessage({id: 'Please enter message.'})}</p>
