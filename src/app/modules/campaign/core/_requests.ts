@@ -249,11 +249,15 @@ export const checkLinkedIn = () => {
 }
 
 export const disconnectLinkedInAccount = () => {
-  return axios.put(`${DISCONNECT_LINKEDIN}`, {
-    validateStatus() {
-      return true
-    },
-  })
+  return axios.put(
+    `${DISCONNECT_LINKEDIN}`,
+    {},
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
 
 export const fetchLeadCountFromUrl = (searchUrl: string, campaignId: string) => {
