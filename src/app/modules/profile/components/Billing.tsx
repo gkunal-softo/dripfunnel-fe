@@ -213,7 +213,7 @@ export function Billing({
                           billingData?.plan?.amount_decimal > 0
                             ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
                             : billingData?.plan?.amount_decimal?.toFixed(2)
-                        }${billingData?.currency === 'inr' ? ' (+18% GST)' : ''}`}
+                        }${billingData?.currency === 'inr' ? ' +(18% GST)' : ''}`}
                   </p>
                 </div>
                 <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>

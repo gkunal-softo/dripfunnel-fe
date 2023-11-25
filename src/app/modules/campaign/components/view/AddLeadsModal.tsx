@@ -1,16 +1,16 @@
-import React, { useState } from 'react'
-import { Modal } from 'react-bootstrap'
-import { BasicButton } from '../../../widgets/components/UI/BasicButton'
-import { ToolTipUI } from '../../../widgets/components/UI/ToolTipUI'
+import React, {useState} from 'react'
+import {Modal} from 'react-bootstrap'
+import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
-import { useIntl } from 'react-intl'
-import { CampaignModalTab } from '../createCampaignSteps/CampaignModalTab'
+import {useIntl} from 'react-intl'
+import {CampaignModalTab} from '../createCampaignSteps/CampaignModalTab'
 import * as Yup from 'yup'
-import { Form, Formik } from 'formik'
-import { AddLeads, CreateLeadList } from '../../core/_requests'
-import { toast } from 'react-toastify'
+import {Form, Formik} from 'formik'
+import {AddLeads, CreateLeadList} from '../../core/_requests'
+import {toast} from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
-import { CustomButton } from '../../../widgets/components/UI/CustomButton'
+import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 
 export const AddLeadsModal = ({
   openLeadsModal,
@@ -29,7 +29,7 @@ export const AddLeadsModal = ({
   leadListLoader: boolean
   getCampaignData?: () => void
 }) => {
-  const { formatMessage } = useIntl()
+  const {formatMessage} = useIntl()
   const initialValues = {
     name: '',
     linkedInURL: '',
@@ -74,17 +74,17 @@ export const AddLeadsModal = ({
       if (campaignId) {
         const campaignValue = parseInt(campaignId, 10)
         const {
-          data: { success, errors, data },
+          data: {success, errors, data},
         } = await AddLeads(formik.values.name, newFilteredUrls, campaignValue)
         if (success) {
           setLoading(false)
           getAllLeadList()
-          toast.success(formatMessage({ id: 'Lead List Created successfully' }))
+          toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
         } else {
           setLoading(false)
           errors.forEach((error: string) => {
-            toast.error(formatMessage({ id: error }))
+            toast.error(formatMessage({id: error}))
           })
         }
       } else {
@@ -101,7 +101,7 @@ export const AddLeadsModal = ({
       if (campaignId) {
         const campaignValue = parseInt(campaignId, 10)
         const {
-          data: { success, errors, data },
+          data: {success, errors, data},
         } = await CreateLeadList(
           formik.values.name,
           formik.values.linkedInURL,
@@ -114,12 +114,12 @@ export const AddLeadsModal = ({
           if (getCampaignData) {
             getCampaignData()
           }
-          toast.success(formatMessage({ id: 'Lead List Created successfully' }))
+          toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
         } else {
           setleadListLoader(false)
           errors.forEach((error: string) => {
-            toast.error(formatMessage({ id: error }))
+            toast.error(formatMessage({id: error}))
           })
         }
       } else {
@@ -138,17 +138,17 @@ export const AddLeadsModal = ({
       if (campaignId) {
         const campaignValue = parseInt(campaignId, 10)
         const {
-          data: { success, errors, data },
+          data: {success, errors, data},
         } = await AddLeads(formik.values.name, newFilteredUrls, campaignValue)
         if (success) {
           setLoading(false)
           getAllLeadList()
-          toast.success(formatMessage({ id: 'Lead List Created successfully' }))
+          toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
         } else {
           setLoading(false)
           errors.forEach((error: string) => {
-            toast.error(formatMessage({ id: error }))
+            toast.error(formatMessage({id: error}))
           })
         }
       } else {
@@ -197,8 +197,8 @@ export const AddLeadsModal = ({
     key === 1
       ? addLeadsValidationSchema
       : key === 2
-        ? profileUrlsValidationSchema
-        : uploadCsvValidationSchema
+      ? profileUrlsValidationSchema
+      : uploadCsvValidationSchema
   return (
     <>
       <Modal
@@ -212,7 +212,7 @@ export const AddLeadsModal = ({
       >
         <Formik
           initialValues={formikInitialValues}
-          onSubmit={() => { }}
+          onSubmit={() => {}}
           validationSchema={formikValidationSchema}
           enableReinitialize={true}
           validateOnMount
@@ -223,24 +223,24 @@ export const AddLeadsModal = ({
                 <Form>
                   <Modal.Header closeButton className='border-bottom-0 pb-0'>
                     <div className='font-size-16 fw-bold'>
-                      {formatMessage({ id: 'Add Lead list' })}
+                      {formatMessage({id: 'Add Lead list'})}
                     </div>
                   </Modal.Header>
                   <Modal.Body>
                     <div>
                       <TextInput
                         fieldType={'text'}
-                        label={formatMessage({ id: 'Enter lead list name' })}
+                        label={formatMessage({id: 'Enter lead list name'})}
                         fieldName={'name'}
                         formik={formik}
-                        placeholder={formatMessage({ id: 'Enter name' })}
-                        toolTipText={formatMessage({ id: 'GLOBAL.TOOLTIP.ADD_LEADS.NAME' })}
+                        placeholder={formatMessage({id: 'Enter name'})}
+                        toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.NAME'})}
                         isStarRequired={true}
                       />
                     </div>
                     <div>
                       <div className='fw-bold mt-4 font-size-14'>
-                        {formatMessage({ id: 'How would you like to add leads?' })}
+                        {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
                       <CampaignModalTab
                         formik={formik}
@@ -270,7 +270,7 @@ export const AddLeadsModal = ({
                         <CustomButton
                           isSubmitting={formik.isSubmitting}
                           isValid={formik.isValid}
-                          buttonText={formatMessage({ id: 'Create lead list' })}
+                          buttonText={formatMessage({id: 'Create lead list'})}
                           width={2}
                           widthLoading={2}
                           height={40}
@@ -283,7 +283,7 @@ export const AddLeadsModal = ({
                         <CustomButton
                           isSubmitting={formik.isSubmitting}
                           isValid={formik.isValid}
-                          buttonText={formatMessage({ id: 'Create lead list' })}
+                          buttonText={formatMessage({id: 'Create lead list'})}
                           width={2}
                           widthLoading={2}
                           height={40}
@@ -297,7 +297,7 @@ export const AddLeadsModal = ({
                         <CustomButton
                           isSubmitting={formik.isSubmitting}
                           isValid={formik.isValid}
-                          buttonText={formatMessage({ id: 'Create lead list' })}
+                          buttonText={formatMessage({id: 'Create lead list'})}
                           width={2}
                           widthLoading={2}
                           height={40}
