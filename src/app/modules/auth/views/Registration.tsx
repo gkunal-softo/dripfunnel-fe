@@ -243,8 +243,8 @@ export function Registration() {
                 formik={formik}
                 linkText1={formatMessage({id: 'Terms of use'})}
                 linkText2={formatMessage({id: 'Privacy Policy'})}
-                slug1={'https://www.dripfunnel.com/termsofservice.html'}
-                slug2={'https://www.dripfunnel.com/privacypolicy.html'}
+                slug1={'https://www.dripfunnel.com/terms-of-use/'}
+                slug2={'https://www.dripfunnel.com/privacy-policy/'}
                 customText={formatMessage({id: 'I Agree'})}
                 placeholder=''
                 fieldType={'checkbox'}
