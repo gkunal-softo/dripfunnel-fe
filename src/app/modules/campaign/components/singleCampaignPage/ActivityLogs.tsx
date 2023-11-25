@@ -82,7 +82,7 @@ export const ActivityLogs = () => {
 
           <div className='card row'>
             <div className='card-body p-0 m-0'>
-              {!!allActivities.length ? (
+              {!allActivities.length ? (
                 <NoDataPage
                   noDataText={formatMessage({
                     id: 'Looks like there is no activity performed yet by this campaign. Please make sure the campaign is active and revisit after some time.',
