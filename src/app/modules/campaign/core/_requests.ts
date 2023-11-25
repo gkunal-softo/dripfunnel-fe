@@ -15,7 +15,7 @@ export const DELETE_CAMPAIGN = `${API_URL}/campaign`
 export const CHECK_LINKEDIN = `${API_URL}/campaign/check-linkedIn-creds`
 export const DISCONNECT_LINKEDIN = `${API_URL}/linkedin/disconnect`
 export const LEADS_COUNT = `${API_URL}/leads/count`
-
+export const CAMPAIGN_DETAILS = `${API_URL}/campaign/details`
 export const getAllCampaigns = (status?: string) => {
   const object = {
     status,
@@ -272,4 +272,12 @@ export const fetchLeadCountFromUrl = (searchUrl: string, campaignId: string) => 
       },
     }
   )
+}
+
+export const fetchCampaignDetails = (campaignId: number) => {
+  return axios.get(`${CAMPAIGN_DETAILS}/${campaignId}`, {
+    validateStatus() {
+      return true
+    },
+  })
 }

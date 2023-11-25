@@ -35,6 +35,7 @@ export const LinkedInModal = ({
   const [openOtpModal, setOpenOtpModal] = useState<boolean>(false)
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
+  const [apiCall, setApiCall] = useState(false)
   const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
@@ -63,7 +64,9 @@ export const LinkedInModal = ({
       const {
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
-      if (!success) {
+      if (success) {
+        setApiCall(true)
+      } else {
         setLoading(false)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -132,6 +135,7 @@ export const LinkedInModal = ({
           setOpenLinkedIn(false)
           setLoading1(false)
           setLoading(false)
+          setApiCall(false)
           setEmail('')
           setPassword('')
           getProfileInfo()
@@ -139,12 +143,14 @@ export const LinkedInModal = ({
         if (data.linkedInError === 'Invalid Username or Password') {
           await postLinkedinMessage(data.linkedInError)
           setLoading(false)
+          setApiCall(false)
           toast.error(data.linkedInError)
         }
         if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
           setLoading(false)
           setEmail('')
+          setApiCall(false)
           setPassword('')
           toast.error(data.linkedInError)
         }
@@ -155,7 +161,7 @@ export const LinkedInModal = ({
   }
 
   useEffect(() => {
-    if (openLinkedInModal) {
+    if (apiCall) {
       const intervalId = setInterval(async () => {
         await getMessage()
       }, 5000)
@@ -163,9 +169,9 @@ export const LinkedInModal = ({
         clearInterval(intervalId)
       }
     }
-  }, [openLinkedInModal])
+  }, [apiCall])
   useEffect(() => {
-    if (openLinkedInModal) {
+    if (apiCall) {
       intervalId = setInterval(async () => {
         await getCheckChallenge()
       }, 5000)
@@ -173,7 +179,7 @@ export const LinkedInModal = ({
         clearInterval(intervalId)
       }
     }
-  }, [openLinkedInModal])
+  }, [apiCall])
   return (
     <>
       <Modal show={openLinkedInModal} aria-labelledby='contained-modal-title-vcenter' centered>

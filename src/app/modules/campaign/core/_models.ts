@@ -84,3 +84,15 @@ export type userObject = {
   linkedin_name: string
   linkedin_url: string
 }
+
+export type CampaignDetails = {
+  acceptanceRate: string
+  awaiting: number
+  completed: number
+  createdAt: string
+  failed: number
+  inProgress: number
+  leadListsCount: number
+  leadsCount: number
+  replyRate: string
+}
