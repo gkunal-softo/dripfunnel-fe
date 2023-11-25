@@ -12,7 +12,7 @@ export enum Limits {
 export enum RequestLimits {
   EMAILREQUEST = 'EMAILREQUEST',
   LIKE = 'LIKE',
-  VIEWS = 'VIEWS',
+  VIEW = 'VIEW',
   FOLLOW = 'FOLLOW',
   INMAIL = 'INMAIL',
   ENDORSEMENT = 'ENDORSEMENT',

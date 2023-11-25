@@ -172,6 +172,7 @@ export function Template() {
                         firstStepId={cardData?.firstStepId}
                         getAllWorkflowsData={getAllWorkflowsData}
                         status={cardData?.status}
+                        workflowUpdatedBy={cardData.workflowUpdatedBy}
                       />
                     ))}
                   </div>
