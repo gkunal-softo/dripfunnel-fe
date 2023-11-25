@@ -1,14 +1,14 @@
-import React, { useEffect, SetStateAction, Dispatch, useState } from 'react'
+import React, {useEffect, SetStateAction, Dispatch, useState} from 'react'
 import '../../styles/_campaign.scss'
-import { useIntl } from 'react-intl'
-import Tabs, { Tab } from 'react-best-tabs'
-import { ToolTipUI } from '../../../widgets/components/UI/ToolTipUI'
+import {useIntl} from 'react-intl'
+import Tabs, {Tab} from 'react-best-tabs'
+import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import TextArea from '../../../widgets/components/Input/TextArea'
-import { useCSVReader, formatFileSize } from 'react-papaparse'
-import { toast } from 'react-toastify'
-import { fetchLeadCountFromUrl } from '../../core/_requests'
-import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
+import {useCSVReader, formatFileSize} from 'react-papaparse'
+import {toast} from 'react-toastify'
+import {fetchLeadCountFromUrl} from '../../core/_requests'
+import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 export const CampaignModalTab = ({
   formik,
   setKey,
@@ -22,24 +22,24 @@ export const CampaignModalTab = ({
   availableLeads: number
   setAvailableLeads: Dispatch<SetStateAction<number>>
 }) => {
-  const { formatMessage } = useIntl()
-  const { CSVReader } = useCSVReader()
+  const {formatMessage} = useIntl()
+  const {CSVReader} = useCSVReader()
   const [validateLoading, setValidateLoading] = useState(false)
 
   const fetchLeadCount = async (url: string, campaignId: string) => {
     try {
       setValidateLoading(true)
       const {
-        data: { success, data },
+        data: {success, data},
       } = await fetchLeadCountFromUrl(url, campaignId)
 
       if (success) {
         setAvailableLeads(data.numberOfResults)
       } else {
-        toast.error(formatMessage({ id: 'Could not validate search URL' }))
+        toast.error(formatMessage({id: 'Could not validate search URL'}))
       }
     } catch (err) {
-      toast.error(formatMessage({ id: 'Could not validate search URL' }))
+      toast.error(formatMessage({id: 'Could not validate search URL'}))
       console.log(err)
     } finally {
       setValidateLoading(false)
@@ -63,22 +63,22 @@ export const CampaignModalTab = ({
           onClick={(event, tab) => setKey(tab)}
         >
           <Tab
-            title={formatMessage({ id: 'Linkedin Search URL' })}
+            title={formatMessage({id: 'Linkedin Search URL'})}
             className={`mr-3 mt-2 fw-bolder text-black`}
           >
             <div>
               <div className='mt-4'>
                 <div className='mt-5'>
-                  {formatMessage({ id: 'Filter profiles in the ' })}
+                  {formatMessage({id: 'Filter profiles in the '})}
                   <span className='text-add-search text-decoration-underline'>
                     <a href='https://www.linkedin.com/search/results/people/' target='_blank'>
-                      {formatMessage({ id: 'Linkedin search' })}
+                      {formatMessage({id: 'Linkedin search'})}
                     </a>
                   </span>
-                  &nbsp;{formatMessage({ id: 'and paste the URL below ' })}
-                  <span className='text-danger'>{formatMessage({ id: '*' })}</span>{' '}
+                  &nbsp;{formatMessage({id: 'and paste the URL below '})}
+                  <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
                   <ToolTipUI
-                    tooltipText={formatMessage({ id: 'GLOBAL.TOOLTIP.ADD_LEADS.SEARCH_URL' })}
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.SEARCH_URL'})}
                   />
                 </div>
                 <TextInput
@@ -95,14 +95,23 @@ export const CampaignModalTab = ({
                 />
                 {validateLoading && (
                   <>
-                    <span className='fw-semibold'>{formatMessage({ id: 'Please wait...' })}&nbsp;</span>
-                    <img height={18} src={toAbsoluteUrl('/media/misc/miniloader.gif')} alt='Loader' />
+                    <span className='fw-semibold'>
+                      {formatMessage({id: 'Please wait...'})}&nbsp;
+                    </span>
+                    <img
+                      height={18}
+                      src={toAbsoluteUrl('/media/misc/miniloader.gif')}
+                      alt='Loader'
+                    />
                   </>
                 )}
                 {!!availableLeads && !validateLoading && (
                   <div>
-                    <span className='fw-bold'>{formatMessage({ id: 'Available Leads:' })}&nbsp;</span>
-                    <span className='fw-semibold'> {availableLeads >= 1000 ? '1000+' : availableLeads}</span>
+                    <span className='fw-bold'>{formatMessage({id: 'Available Leads:'})}&nbsp;</span>
+                    <span className='fw-semibold'>
+                      {' '}
+                      {availableLeads >= 1000 ? '1000+' : availableLeads}
+                    </span>
                     <TextInput
                       fieldType={'number'}
                       fieldName={'expectedLeads'}
@@ -121,16 +130,16 @@ export const CampaignModalTab = ({
           </Tab>
 
           <Tab
-            title={formatMessage({ id: 'Paste profile URLs' })}
+            title={formatMessage({id: 'Paste profile URLs'})}
             className={`mr-3 mt-2 fw-bolder text-black`}
           >
             <div className='mt-4'>
               <div>
                 <div className='mt-5'>
-                  {formatMessage({ id: 'Insert the LinkedIn profile URLs' })}
-                  <span className='text-danger'>{formatMessage({ id: '*' })}</span>
+                  {formatMessage({id: 'Insert the LinkedIn profile URLs'})}
+                  <span className='text-danger'>{formatMessage({id: '*'})}</span>
                   <ToolTipUI
-                    tooltipText={formatMessage({ id: 'GLOBAL.TOOLTIP.ADD_LEADS.PASTE_PROFILE_URL' })}
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.PASTE_PROFILE_URL'})}
                   />
                 </div>
                 <TextArea
