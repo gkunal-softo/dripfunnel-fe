@@ -39,7 +39,6 @@ export function Billing({
   const {getBillingDetailsAPI} = useGetBillingData()
   const [showCancelModal, setShowCancelModal] = useState<boolean>(false)
   const {
-    setBillingData,
     setShowBillingSummary,
     cardDigits,
     setCardDigits,
@@ -54,7 +53,8 @@ export function Billing({
     setPercentOff,
     saveAuth,
     scheduleDowngradeData,
-    setScheduleDowngradeData,
+    setActive,
+    setSelected,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
