@@ -6,6 +6,7 @@ import {useAuth} from '../../auth'
 import {Status} from '../../../core/_constants'
 import {applyCouponDiscount, handleDownGradeApi} from '../core/_requests'
 import {toast} from 'react-toastify'
+import useGetBillingData from '../../../hooks/useGetBillingData'
 
 export const BillingSummaryModal = ({
   currentPeriodStart,
@@ -51,7 +52,10 @@ export const BillingSummaryModal = ({
     setInvalidCoupon,
     couponCode,
     setCouponCode,
+    scheduleDowngradeData,
+    setScheduleDowngradeData,
   } = useAuth()
+  const {getBillingDetailsAPI} = useGetBillingData()
   const {formatMessage} = useIntl()
 
   const handleDowngrade = async (
@@ -73,6 +77,7 @@ export const BillingSummaryModal = ({
       )
       if (success) {
         toast.success(data)
+        downgradeData()
       } else {
         toast.error(errors)
       }
@@ -81,6 +86,15 @@ export const BillingSummaryModal = ({
     } finally {
       setLoading(false)
       setShowBillingSummary(false)
+    }
+  }
+
+  const downgradeData = async () => {
+    try {
+      const result = await getBillingDetailsAPI()
+      setScheduleDowngradeData(result?.schedule)
+    } catch (error) {
+      console.log(error)
     }
   }
 
