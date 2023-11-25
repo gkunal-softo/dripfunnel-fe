@@ -6,6 +6,7 @@ import {useAuth} from '../../auth'
 import {Status} from '../../../core/_constants'
 import {applyCouponDiscount, handleDownGradeApi} from '../core/_requests'
 import {toast} from 'react-toastify'
+import useGetBillingData from '../../../hooks/useGetBillingData'
 
 export const BillingSummaryModal = ({
   currentPeriodStart,
@@ -15,8 +16,7 @@ export const BillingSummaryModal = ({
   taxRate,
   active,
   isPlanUpgraded,
-  TotalProrationAmount,
-  setIsUpgraded,
+  TotalProrationAmount, // setIsUpgraded,
 }: {
   currentPeriodStart: number
   currentPeriodEnd: number
@@ -26,15 +26,15 @@ export const BillingSummaryModal = ({
   active?: any
   isPlanUpgraded?: boolean
   TotalProrationAmount?: any
-  setIsUpgraded?: Dispatch<SetStateAction<boolean>>
+  // setIsUpgraded?: Dispatch<SetStateAction<boolean>>
 }) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [couponloading, setCouponLoading] = useState<boolean>(false)
-  const [SubTotal, setSubTotal] = useState<any>()
-  const [tax, setTax] = useState<any>()
-  const [couponDiscount, setCouponDiscount] = useState<any>()
-  const [initialSubTotal, setInitialSubTotal] = useState<any>()
-  const [initialTax, setInitialTax] = useState<any>()
+  const [SubTotal, setSubTotal] = useState<any>(0)
+  const [tax, setTax] = useState<any>(0)
+  const [couponDiscount, setCouponDiscount] = useState<number | null>(null)
+  const [initialSubTotal, setInitialSubTotal] = useState<any>(0)
+  const [initialTax, setInitialTax] = useState<any>(0)
   const [successText, setSuccessText] = useState<string>('')
   const [disabled, setDisabled] = useState<boolean>(false)
   const {
@@ -52,7 +52,10 @@ export const BillingSummaryModal = ({
     setInvalidCoupon,
     couponCode,
     setCouponCode,
+    scheduleDowngradeData,
+    setScheduleDowngradeData,
   } = useAuth()
+  const {getBillingDetailsAPI} = useGetBillingData()
   const {formatMessage} = useIntl()
 
   const handleDowngrade = async (
@@ -74,6 +77,7 @@ export const BillingSummaryModal = ({
       )
       if (success) {
         toast.success(data)
+        downgradeData()
       } else {
         toast.error(errors)
       }
@@ -82,6 +86,15 @@ export const BillingSummaryModal = ({
     } finally {
       setLoading(false)
       setShowBillingSummary(false)
+    }
+  }
+
+  const downgradeData = async () => {
+    try {
+      const result = await getBillingDetailsAPI()
+      setScheduleDowngradeData(result?.schedule)
+    } catch (error) {
+      console.log(error)
     }
   }
 
@@ -116,7 +129,9 @@ export const BillingSummaryModal = ({
     if (percentoff) {
       coupon_discount = parseFloat(((percentoff / 100) * initialSubTotal).toFixed(2))
 
-      subtotal_after_coupon_discount = ((100 - percentoff) / 100) * initialSubTotal
+      subtotal_after_coupon_discount = parseFloat(
+        (((100 - percentoff) / 100) * initialSubTotal).toFixed(2)
+      )
 
       tax_discount = parseFloat(((percentoff / 100) * initialTax).toFixed(2))
 
@@ -128,21 +143,21 @@ export const BillingSummaryModal = ({
     }
     setPercentOff(null)
     setInvalidCoupon('')
-  }, [percentoff, tax])
+  }, [percentoff])
 
   useEffect(() => {
     if (proRatedData && isPlanUpgraded) {
       setSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
-      setTax(taxRate / 100)
-      setInitialSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
-      setInitialTax(taxRate / 100)
+      setTax(parseFloat((taxRate / 100).toFixed(2)))
+      setInitialSubTotal(parseFloat((proRatedData?.prorationSubTotal / 100).toFixed(2)))
+      setInitialTax(parseFloat((taxRate / 100).toFixed(2)))
     } else {
-      setSubTotal(amount / 100)
+      setSubTotal((amount / 100).toFixed(2))
       setTax(parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2)))
-      setInitialSubTotal(amount / 100)
+      setInitialSubTotal(parseFloat((amount / 100).toFixed(2)))
       setInitialTax(parseFloat(((taxRate / 100) * (amount / 100)).toFixed(2)))
     }
-  }, [proRatedData, amount])
+  }, [proRatedData, amount, taxRate, isPlanUpgraded])
 
   useEffect(() => {
     setPercentOff(null)
@@ -152,8 +167,8 @@ export const BillingSummaryModal = ({
     setDisabled(false)
     if (showBillingSummary) {
       if (proRatedData && isPlanUpgraded) {
-        setSubTotal((proRatedData?.prorationSubTotal / 100).toFixed(2))
-        setTax((taxRate / 100).toFixed(2))
+        setSubTotal(proRatedData?.prorationSubTotal / 100)
+        setTax(taxRate / 100)
         setCouponCode('')
       } else {
         setSubTotal((amount / 100).toFixed(2))
@@ -164,230 +179,223 @@ export const BillingSummaryModal = ({
   }, [showBillingSummary])
 
   const handleRemoveDiscount = () => {
-    setCouponDiscount('')
+    setCouponDiscount(null)
     setCouponCode('')
-    setSubTotal(initialSubTotal)
-    setTax(initialTax)
+    setSubTotal(initialSubTotal.toFixed(2))
+    setTax(initialTax.toFixed(2))
     setSuccessText('')
     setDisabled(false)
   }
 
   return (
     <>
-      {billingData || proRatedData ? (
-        <Modal
-          show={showBillingSummary}
-          onHide={() => {
-            if (setIsUpgraded) {
-              setIsUpgraded(false)
-            }
-            if (percentoff) {
-              setPercentOff(null)
-            }
-            setShowBillingSummary(false)
-          }}
-          aria-labelledby='contained-modal-title-vcenter'
-          centered
-          className='px-3'
-        >
-          <Modal.Header closeButton>
-            <div className=' d-flex fw-bold'>
-              <h2 className='font-size-16'>{formatMessage({id: 'Billing Summary'})}</h2>
+      <Modal
+        show={showBillingSummary}
+        onHide={() => {
+          if (percentoff) {
+            setPercentOff(null)
+          }
+          setShowBillingSummary(false)
+        }}
+        aria-labelledby='contained-modal-title-vcenter'
+        centered
+        className='px-3'
+      >
+        <Modal.Header closeButton>
+          <div className=' d-flex fw-bold'>
+            <h2 className='font-size-16'>{formatMessage({id: 'Billing Summary'})}</h2>
+          </div>
+        </Modal.Header>
+        <Modal.Body className='py-3'>
+          {billingData?.status !== Status.CANCELED && billingData?.status !== Status.TRIAL && (
+            <div className='info-card mb-3'>
+              {isPlanUpgraded ? (
+                <>
+                  <div className='fw-bold font-size-20 p-2 text-clre88'>
+                    {formatMessage({id: 'Upgrading'})}
+                  </div>
+                  <div className='p-2 font-size-14 info-card-description'>
+                    {formatMessage({
+                      id: 'You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
+                    })}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className='fw-bold font-size-20 p-2 text-clre88'>
+                    {formatMessage({id: 'Downgrading'})}
+                  </div>
+                  <div className='px-2 font-size-14 info-card-description'>
+                    {formatMessage({
+                      id: `The existing subscription  ${billingData?.productName} - ${
+                        billingData?.planCycle + 'ly'
+                      } will remain active till ${new Date(
+                        currentPeriodEnd * 1000
+                      ).toDateString()} and the account will be switched to ${selected} - ${
+                        active + 'ly'
+                      } and charged afterwards`,
+                    })}
+                  </div>
+                </>
+              )}
             </div>
-          </Modal.Header>
-          <Modal.Body className='py-3'>
-            {billingData?.status !== Status.CANCELED && billingData?.status !== Status.TRIAL && (
-              <div className='info-card mb-3'>
-                {isPlanUpgraded ? (
-                  <>
-                    <div className='fw-bold font-size-20 p-2 text-clre88'>
-                      {formatMessage({id: 'Upgrading'})}
-                    </div>
-                    <div className='p-2 font-size-14 info-card-description'>
-                      {formatMessage({
-                        id: 'You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
-                      })}
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className='fw-bold font-size-20 p-2 text-clre88'>
-                      {formatMessage({id: 'Downgrading'})}
-                    </div>
-                    <div className='px-2 font-size-14 info-card-description'>
-                      {formatMessage({
-                        id: `The existing subscription  ${billingData?.productName} - ${
-                          billingData?.planCycle + 'ly'
-                        } will remain active till ${new Date(
-                          currentPeriodEnd * 1000
-                        ).toDateString()} and the account will be switched to ${selected} - ${
-                          active + 'ly'
-                        } and charged afterwards`,
-                      })}
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
+          )}
 
-            <div className='mb-5'>
-              <span className='font-weight-600 font-size-16'>
-                {formatMessage({id: 'Your Selected Plan:'})}{' '}
-              </span>{' '}
-              <span className='text-clre88 font-size-16'>{selected}</span>
-            </div>
-            <div className='d-flex justify-content-between mb-5 font-weight-500'>
-              <span className='font-size-16'>
-                {billingData?.status === Status.CANCELED
-                  ? formatMessage({id: 'Current Billing Date'})
-                  : formatMessage({id: 'Next Billing Date'})}
-              </span>
+          <div className='mb-5'>
+            <span className='font-weight-600 font-size-16'>
+              {formatMessage({id: 'Your Selected Plan:'})}{' '}
+            </span>{' '}
+            <span className='text-clre88 font-size-16'>{selected}</span>
+          </div>
+          <div className='d-flex justify-content-between mb-5 font-weight-500'>
+            <span className='font-size-16'>
+              {billingData?.status === Status.CANCELED
+                ? formatMessage({id: 'Current Billing Date'})
+                : formatMessage({id: 'Next Billing Date'})}
+            </span>
 
-              <span className='font-size-16'>
-                {billingData?.status === Status.CANCELED
-                  ? new Date().toDateString()
-                  : new Date(currentPeriodEnd * 1000).toDateString()}
-              </span>
-            </div>
-            <div className='d-flex justify-content-between mb-5 font-weight-500'>
-              <span className='font-size-16 '> {formatMessage({id: 'Billing Cycle'})} </span>{' '}
-              <span className='font-size-16'>
-                {(active + 'ly').charAt(0).toUpperCase() + (active + 'ly').slice(1)}
-              </span>
-            </div>
-            <div className='d-flex justify-content-between mb-5 font-weight-500'>
-              <span className='font-size-16'>{formatMessage({id: 'SubTotal'})}</span>{' '}
-              <span className='font-size-16'>
-                {couponDiscount ? (
-                  <span className=''>
-                    <span className='strike-through me-3'>
-                      {currency === 'inr' ? '₹' : '$'}
-                      {initialSubTotal}
-                    </span>
+            <span className='font-size-16'>
+              {billingData?.status === Status.CANCELED
+                ? new Date().toDateString()
+                : new Date(currentPeriodEnd * 1000).toDateString()}
+            </span>
+          </div>
+          <div className='d-flex justify-content-between mb-5 font-weight-500'>
+            <span className='font-size-16 '> {formatMessage({id: 'Billing Cycle'})} </span>{' '}
+            <span className='font-size-16'>
+              {(active + 'ly').charAt(0).toUpperCase() + (active + 'ly').slice(1)}
+            </span>
+          </div>
+          <div className='d-flex justify-content-between mb-5 font-weight-500'>
+            <span className='font-size-16'>{formatMessage({id: 'SubTotal'})}</span>{' '}
+            <span className='font-size-16'>
+              {couponDiscount ? (
+                <span className=''>
+                  <span className='strike-through me-3'>
                     {currency === 'inr' ? '₹' : '$'}
-                    {SubTotal}
+                    {initialSubTotal}
                   </span>
-                ) : (
-                  <>
-                    {currency === 'inr' ? '₹' : '$'}
-                    {SubTotal}
-                  </>
-                )}
-              </span>
-            </div>
+                  {currency === 'inr' ? '₹' : '$'}
+                  {SubTotal}
+                </span>
+              ) : (
+                <>
+                  {currency === 'inr' ? '₹' : '$'}
+                  {SubTotal}
+                </>
+              )}
+            </span>
+          </div>
 
-            <div className='d-flex justify-content-between mb-5 font-weight-500'>
-              <span className=' font-size-16 '> {formatMessage({id: 'GST 18%'})}</span>{' '}
-              <span className='font-size-16'>
-                {couponDiscount ? (
-                  <>
-                    <span className='strike-through me-3'>
-                      {currency === 'inr' ? '₹' : '$'}
-                      {initialTax}
-                    </span>
+          <div className='d-flex justify-content-between mb-5 font-weight-500'>
+            <span className=' font-size-16 '> {formatMessage({id: 'GST 18%'})}</span>{' '}
+            <span className='font-size-16'>
+              {couponDiscount ? (
+                <>
+                  <span className='strike-through me-3'>
                     {currency === 'inr' ? '₹' : '$'}
-                    {tax}
-                  </>
-                ) : (
-                  <>
-                    {currency === 'inr' ? '₹' : '$'}
-                    {tax}
-                  </>
-                )}
-              </span>
-            </div>
-
-            <div className='d-flex justify-content-between font-weight-500'>
-              <span className='font-size-16 fw-400'>{formatMessage({id: 'Coupon Code'})}</span>
-              <div className='d-flex flex-row'>
-                <div className='d-flex flex-column'>
-                  <input
-                    className='form-check-input-coupon'
-                    value={couponCode}
-                    disabled={disabled}
-                    onChange={(e) => {
-                      setCouponCode(e.target.value)
-                    }}
-                  />
-                  <span className='fw-bold font-size-12 mt-2 text-red'>
-                    {invalidCoupon ? invalidCoupon : ''}
+                    {initialTax}
                   </span>
-                  <span
-                    className={`fw-bold font-size-12 ${couponDiscount ? 'text-green' : 'text-red'}`}
-                  >
-                    {successText ? successText : ''}
-                  </span>
-                </div>
+                  {currency === 'inr' ? '₹' : '$'}
+                  {tax}
+                </>
+              ) : (
+                <>
+                  {currency === 'inr' ? '₹' : '$'}
+                  {tax}
+                </>
+              )}
+            </span>
+          </div>
 
-                <BasicButton
-                  buttonText={
-                    couponDiscount ? formatMessage({id: 'Remove'}) : formatMessage({id: 'Apply'})
-                  }
-                  height='40px'
-                  padding='12px 24px'
-                  btnColor='btn_bg_color'
-                  textColor='white'
-                  minWidth={40}
-                  disabled={!couponCode}
-                  onClick={() => {
-                    if (couponDiscount) {
-                      handleRemoveDiscount()
-                    } else {
-                      handleCouponDiscount()
-                    }
+          <div className='d-flex justify-content-between font-weight-500'>
+            <span className='font-size-16 fw-400'>{formatMessage({id: 'Coupon Code'})}</span>
+            <div className='d-flex flex-row'>
+              <div className='d-flex flex-column'>
+                <input
+                  className='form-check-input-coupon'
+                  value={couponCode}
+                  disabled={disabled}
+                  onChange={(e) => {
+                    setCouponCode(e.target.value)
                   }}
-                  loading={couponloading}
                 />
+                <span className='fw-bold font-size-12 mt-2 text-red'>
+                  {invalidCoupon ? invalidCoupon : ''}
+                </span>
+                <span
+                  className={`fw-bold font-size-12 ${couponDiscount ? 'text-green' : 'text-red'}`}
+                >
+                  {successText ? successText : ''}
+                </span>
               </div>
-            </div>
-            <hr />
-            <div className='d-flex justify-content-between'>
-              <span className=' font-size-16 fw-bold'> {formatMessage({id: 'Total'})}</span>{' '}
-              <span className='font-size-16 fw-bold'>
-                {currency === 'inr' ? '₹' : '$'}
-                {(parseFloat(SubTotal) + tax).toFixed(2)}
-              </span>
-            </div>
-          </Modal.Body>
-          <Modal.Footer>
-            <div>
+
               <BasicButton
                 buttonText={
-                  isPlanUpgraded ||
-                  billingData?.status === Status.CANCELED ||
-                  billingData?.status === Status.TRIAL
-                    ? formatMessage({id: 'Proceed to Payment'})
-                    : formatMessage({id: 'Change Subscription'})
+                  couponDiscount ? formatMessage({id: 'Remove'}) : formatMessage({id: 'Apply'})
                 }
-                height='44px'
-                color='#4776E6'
-                textColor='white'
-                loading={loading}
-                onClick={() => {
-                  if (
-                    !(
-                      isPlanUpgraded ||
-                      billingData?.status === Status.CANCELED ||
-                      billingData?.status === Status.TRIAL
-                    )
-                  ) {
-                    handleDowngrade(selected, priceId, billingData?.currency, true)
-                  } else {
-                    if (setIsUpgraded) {
-                      setIsUpgraded(false)
-                    }
-                    setShowBillingSummary(false)
-                    setBillingClick('')
-                    setPaymentModal(true)
-                  }
-                }}
+                height='40px'
                 padding='12px 24px'
                 btnColor='btn_bg_color'
+                textColor='white'
+                minWidth={40}
+                disabled={!couponCode}
+                onClick={() => {
+                  if (couponDiscount) {
+                    handleRemoveDiscount()
+                  } else {
+                    handleCouponDiscount()
+                  }
+                }}
+                loading={couponloading}
               />
             </div>
-          </Modal.Footer>
-        </Modal>
-      ) : null}
+          </div>
+          <hr />
+          <div className='d-flex justify-content-between'>
+            <span className=' font-size-16 fw-bold'> {formatMessage({id: 'Total'})}</span>{' '}
+            <span className='font-size-16 fw-bold'>
+              {currency === 'inr' ? '₹' : '$'}
+              {(parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}
+            </span>
+          </div>
+        </Modal.Body>
+
+        <Modal.Footer>
+          <div>
+            <BasicButton
+              buttonText={
+                isPlanUpgraded ||
+                billingData?.status === Status.CANCELED ||
+                billingData?.status === Status.TRIAL
+                  ? formatMessage({id: 'Proceed to Payment'})
+                  : formatMessage({id: 'Change Subscription'})
+              }
+              height='44px'
+              color='#4776E6'
+              textColor='white'
+              loading={loading}
+              onClick={() => {
+                if (
+                  !(
+                    isPlanUpgraded ||
+                    billingData?.status === Status.CANCELED ||
+                    billingData?.status === Status.TRIAL
+                  )
+                ) {
+                  handleDowngrade(selected, priceId, billingData?.currency, true)
+                } else {
+                  setShowBillingSummary(false)
+                  setBillingClick('')
+                  setPaymentModal(true)
+                }
+              }}
+              padding='12px 24px'
+              btnColor='btn_bg_color'
+            />
+          </div>
+        </Modal.Footer>
+      </Modal>
     </>
   )
 }
