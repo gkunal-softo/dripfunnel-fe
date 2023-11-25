@@ -190,7 +190,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [paymentModal, setPaymentModal] = useState<boolean>(false)
   const [clicked, setClickedId] = useState<string>('')
   const [priceId, setPriceId] = useState<string>('')
-  const [showBillingSummary, setShowBillingSummary] = useState(false)
+  const [showBillingSummary, setShowBillingSummary] = useState<boolean>(false)
   const [cardDigits, setCardDigits] = useState<string>('')
   const [expiryDateMonth, setExpiryDateMonth] = useState<string>('')
   const [expiryDateYear, setExpiryDateYear] = useState<string>('')

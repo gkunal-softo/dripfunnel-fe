@@ -8,6 +8,7 @@ import TextArea from '../../../widgets/components/Input/TextArea'
 import {useCSVReader, formatFileSize} from 'react-papaparse'
 import {toast} from 'react-toastify'
 import {fetchLeadCountFromUrl} from '../../core/_requests'
+import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 export const CampaignModalTab = ({
   formik,
   setKey,
@@ -84,6 +85,7 @@ export const CampaignModalTab = ({
                   fieldType={'text'}
                   fieldName={'linkedInURL'}
                   formik={formik}
+                  isDisabled={validateLoading}
                   placeholder={formatMessage({
                     id: 'https://www.linkedin.com/search/results/people',
                   })}
@@ -92,12 +94,24 @@ export const CampaignModalTab = ({
                   isMargin={'mb-0'}
                 />
                 {validateLoading && (
-                  <span className='fw-semibold'>{formatMessage({id: 'Please wait...'})}</span>
+                  <>
+                    <span className='fw-semibold'>
+                      {formatMessage({id: 'Please wait...'})}&nbsp;
+                    </span>
+                    <img
+                      height={18}
+                      src={toAbsoluteUrl('/media/misc/miniloader.gif')}
+                      alt='Loader'
+                    />
+                  </>
                 )}
                 {!!availableLeads && !validateLoading && (
                   <div>
                     <span className='fw-bold'>{formatMessage({id: 'Available Leads:'})}&nbsp;</span>
-                    <span className='fw-semibold'> {availableLeads}</span>
+                    <span className='fw-semibold'>
+                      {' '}
+                      {availableLeads >= 1000 ? '1000+' : availableLeads}
+                    </span>
                     <TextInput
                       fieldType={'number'}
                       fieldName={'expectedLeads'}

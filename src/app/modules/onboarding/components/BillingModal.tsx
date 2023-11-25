@@ -44,6 +44,7 @@ export const BillingModal = ({
   const [isUpgraded, setIsUpgraded] = useState<boolean>(false)
   const [isNotAllowedDownGraded, setIsNotAllowedDowngraded] = useState<boolean>(false)
   const [currentPriceId, setCurrentPriceId] = useState<string>('')
+  const [isContinueClicked, setIsContinueClicked] = useState<boolean>(false)
 
   const {
     setBillingData,
@@ -90,6 +91,13 @@ export const BillingModal = ({
     setCurrencyCode(event.target.value)
   }
 
+  useEffect(() => {
+    if (showBillingModal) {
+      setIsUpgraded(false)
+      setShowBillingSummary(false)
+    }
+  }, [showBillingModal])
+
   const {formatMessage} = useIntl()
   const location = useLocation()
 
@@ -124,13 +132,17 @@ export const BillingModal = ({
     if (billingData && showBillingModal) {
       setPriceId(billingData?.plan?.id)
       setCurrentPriceId(billingData?.plan?.id)
+      setShowBillingSummary(false)
     }
   }, [showBillingModal])
 
   useEffect(() => {
     if (billingData?.plan?.id && showBillingModal) {
       setClickedId(billingData?.plan?.id)
-      if (billingData?.plan?.interval_count === 1 && billingData?.plan?.interval === 'month') {
+      if (
+        billingData?.plan?.interval_count === 1 &&
+        billingData?.plan?.interval === PlanCycle.MONTHLY
+      ) {
         setActive(PlanCycle.MONTHLY)
         setSelected(billingData?.productName)
         setSelectedCard(billingData.plan.product)
@@ -140,7 +152,7 @@ export const BillingModal = ({
         setSelectedCard(billingData.plan.product)
       } else if (
         billingData?.plan?.interval_count === 1 &&
-        billingData?.plan?.interval === 'year'
+        billingData?.plan?.interval === PlanCycle.YEARLY
       ) {
         setActive(PlanCycle.YEARLY)
         setSelected(billingData?.productName)
@@ -152,21 +164,29 @@ export const BillingModal = ({
   useEffect(() => {
     if (plans) {
       if (active === PlanCycle.YEARLY) {
-        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'year')
+        const selectedFeaturelist = plans.filter(
+          (item: any) => item.period_unit === PlanCycle.YEARLY
+        )
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       } else if (active === PlanCycle.QUARTERLY) {
-        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'quarter')
+        const selectedFeaturelist = plans.filter(
+          (item: any) => item.period_unit === PlanCycle.QUARTERLY
+        )
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       }
       if (active === PlanCycle.MONTHLY) {
-        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'month')
+        const selectedFeaturelist = plans.filter(
+          (item: any) => item.period_unit === PlanCycle.MONTHLY
+        )
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       }
     }
   }, [active, plans])
+
+  console.log(active, 'active')
 
   const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
@@ -245,6 +265,12 @@ export const BillingModal = ({
     getAllPlans()
   }, [currencyCode])
 
+  useEffect(() => {
+    if (showBillingModal) {
+      setIsUpgraded(false)
+    }
+  }, [showBillingModal])
+
   //This function is checking which plan has period and plantype in it
   const setPropeties = () => {
     const selectedBenfits = featureList?.filter((features: any) => features?.price_id === clicked)
@@ -322,8 +348,9 @@ export const BillingModal = ({
     if (cycleUpgradRun) {
       if (
         isUpgradedPlan &&
-        ((billingData.planCycle === 'year' && (active === 'month' || active === 'quarter')) ||
-          (billingData.planCycle === 'quarter' && active === 'month'))
+        ((billingData.planCycle === PlanCycle.YEARLY &&
+          (active === PlanCycle.MONTHLY || active === PlanCycle.QUARTERLY)) ||
+          (billingData.planCycle === PlanCycle.QUARTERLY && active === PlanCycle.MONTHLY))
       ) {
         setIsNotAllowedDowngraded(true)
       } else {
@@ -347,6 +374,10 @@ export const BillingModal = ({
           setCycleUpgradRun(false)
           setModalShow(false)
           setIsNotAllowedDowngraded(false)
+          if (!isContinueClicked && location.pathname.includes('/onboarding')) {
+            setActive(selectedPlan[0]?.period_unit)
+            setSelected(selectedPlan[0]?.title)
+          }
         }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
@@ -451,11 +482,11 @@ export const BillingModal = ({
                             <span className='price-text'>
                               {currencyCode === 'INR' ? (
                                 <span className={`price-text`}>
-                                  {featureItem.period_unit === 'year' ? (
+                                  {featureItem.period_unit === PlanCycle.YEARLY ? (
                                     <span className='price-text'>
                                       {Math.ceil(featureItem.price / 100 / 12)}
                                     </span>
-                                  ) : featureItem.period_unit === 'quarter' ? (
+                                  ) : featureItem.period_unit === PlanCycle.QUARTERLY ? (
                                     <span className='price-text'>
                                       {Math.ceil(featureItem.price / 100 / 3)}
                                     </span>
@@ -467,11 +498,11 @@ export const BillingModal = ({
                                 </span>
                               ) : (
                                 <span className={`price-text`}>
-                                  {featureItem.period_unit === 'year' ? (
+                                  {featureItem.period_unit === PlanCycle.YEARLY ? (
                                     <span className='price-text'>
                                       {Math.ceil(featureItem.price / 100 / 12)}
                                     </span>
-                                  ) : featureItem.period_unit === 'quarter' ? (
+                                  ) : featureItem.period_unit === PlanCycle.QUARTERLY ? (
                                     <span className='price-text'>
                                       {Math.ceil(featureItem.price / 100 / 3)}
                                     </span>
@@ -488,9 +519,9 @@ export const BillingModal = ({
                               {formatMessage({id: '/month'})}
                             </span>
                             <span className='ms-1 font-size-14 fw-bold'>
-                              {featureItem.period_unit === 'quarter'
+                              {featureItem.period_unit === PlanCycle.QUARTERLY
                                 ? formatMessage({id: '(billed quarterly)'})
-                                : featureItem.period_unit === 'year'
+                                : featureItem.period_unit === PlanCycle.YEARLY
                                 ? formatMessage({id: '(billed yearly)'})
                                 : null}
                             </span>
@@ -563,16 +594,23 @@ export const BillingModal = ({
                             <span>{formatMessage({id: 'Select Plan'})}</span>
                           )}
                         </div>
-                        <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}></div>
-                        {location.pathname.includes('/onboarding') && (
-                          <div className={`text-center free-trial mt-4 fw-bold`}>
-                            {featureItem?.trial_period}{' '}
-                            {featureItem?.trial_period > 1
-                              ? `${featureItem?.trial_period_unit}`
-                              : featureItem?.trial_period_unit}{' '}
-                            {formatMessage({id: 'free trial'})}
-                          </div>
-                        )}
+                        <div>
+                          {location.pathname.includes('/onboarding') && (
+                            <>
+                              <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}>
+                                {' '}
+                                {formatMessage({id: '*No Credit card required'})}{' '}
+                              </div>
+                              <div className={`text-center free-trial mt-4 fw-bold`}>
+                                {featureItem?.trial_period}{' '}
+                                {featureItem?.trial_period > 1
+                                  ? `${featureItem?.trial_period_unit}`
+                                  : featureItem?.trial_period_unit}{' '}
+                                {formatMessage({id: 'free trial'})}
+                              </div>
+                            </>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -602,6 +640,10 @@ export const BillingModal = ({
                 setModalShow(false)
                 setInvalidCoupon('')
                 setCouponCode('')
+                if (!isContinueClicked) {
+                  setActive(selectedPlan[0]?.period_unit)
+                  setSelected(selectedPlan[0]?.title)
+                }
               }}
               border='none'
               color='#F5F8FA'
@@ -651,6 +693,7 @@ export const BillingModal = ({
                 } else {
                   setPropeties()
                   setShowBillingModal(false)
+                  setIsContinueClicked(true)
                 }
               }}
               loading={loading}
@@ -672,7 +715,6 @@ export const BillingModal = ({
           TotalProrationAmount={proRatedData?.prorationTotal}
           active={active}
           isPlanUpgraded={true}
-          setIsUpgraded={setIsUpgraded}
         />
       ) : (
         <BillingSummaryModal

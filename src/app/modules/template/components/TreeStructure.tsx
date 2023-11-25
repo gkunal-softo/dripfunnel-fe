@@ -852,6 +852,14 @@ const TreeDiagram = ({
   const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
+  const [campaignWorkflowSteps, setCampaignWorkflowSteps] = useState<workflowSteps>()
+
+  useEffect(() => {
+    if (workflowSteps) {
+      setCampaignWorkflowSteps(workflowSteps)
+    }
+  }, [workflowSteps])
+
   const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
     placement: 'right',
     modifiers: [
@@ -875,7 +883,11 @@ const TreeDiagram = ({
         data: {data, success, errors},
       } = await getSingleWorkflow(workflowId)
       if (success) {
-        setSingleWorkflowData(data)
+        if (isCampaign) {
+          setCampaignWorkflowSteps(data.workflowSteps)
+        } else {
+          setSingleWorkflowData(data)
+        }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -1045,9 +1057,9 @@ const TreeDiagram = ({
           secondaryValue={secondaryValue}
           setSecondaryValue={setSecondaryValue}
         />
-      ) : workflowSteps ? (
+      ) : campaignWorkflowSteps ? (
         <BinaryTree
-          tree={workflowSteps}
+          tree={campaignWorkflowSteps}
           workflowId={workflowIdCamp ? workflowIdCamp : 0}
           getSingleWorkflowData={getSingleWorkflowData}
           userId={userIdValue ?? 0}

@@ -205,6 +205,7 @@ export const AddLeadsModal = ({
         show={openLeadsModal}
         onHide={() => {
           setOpenLeadsModal(false)
+          setAvailableLeads(0)
         }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
@@ -260,6 +261,7 @@ export const AddLeadsModal = ({
                         padding='12px 16px'
                         onClick={() => {
                           setOpenLeadsModal(false)
+                          setAvailableLeads(0)
                         }}
                         buttonText='Cancel'
                         minWidth={56}

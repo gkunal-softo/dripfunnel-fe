@@ -741,7 +741,7 @@
   "Full name is required": "Full name is required",
   "Follows": "Follows",
   "LinkedIn Profile Shield": "LinkedIn Profile Shield",
-  "Request": "Request",
+  "Connection Request": "Connection Request",
   "Mail": "Mail",
   "Lists of leads": "Lists of leads",
   "Delete Pending Invites": "Delete Pending Invites",
@@ -976,5 +976,7 @@
   "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.",
   "You cannot upgrade your plan while downgrading the frequency.": "You cannot upgrade your plan while downgrading the frequency.",
   "Coupon code is invalid or expired!": "Coupon code is invalid or expired!",
-  "Coupon code applied!": "Coupon code applied!"
+  "Coupon code applied!": "Coupon code applied!",
+  "*No Credit card required": "*No Credit card required",
+  "Kindly note that charges will be incurred upon the conclusion of the current plan, not at right now.": "Kindly note that charges will be incurred upon the conclusion of the current plan, not at right now."
 }
