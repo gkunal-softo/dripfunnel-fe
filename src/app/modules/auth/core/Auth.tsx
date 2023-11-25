@@ -87,6 +87,8 @@ type AuthContextProps = {
   setSelectedCurrency: Dispatch<SetStateAction<string>>
   currencyCode: string
   setCurrencyCode: Dispatch<SetStateAction<string>>
+  scheduleDowngradeData: any
+  setScheduleDowngradeData: Dispatch<SetStateAction<any>>
 }
 
 const initAuthContextPropsState = {
@@ -162,6 +164,8 @@ const initAuthContextPropsState = {
   setSelectedCurrency: () => {},
   currencyCode: 'INR',
   setCurrencyCode: () => {},
+  scheduleDowngradeData: undefined,
+  setScheduleDowngradeData: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -206,6 +210,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [teamLength, setTeamLength] = useState<number>(0)
   const [selectedCurrency, setSelectedCurrency] = useState<string>('INR')
   const [currencyCode, setCurrencyCode] = useState('INR')
+  const [scheduleDowngradeData, setScheduleDowngradeData] = useState<any>()
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -303,6 +308,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setSelectedCurrency,
         currencyCode,
         setCurrencyCode,
+        scheduleDowngradeData,
+        setScheduleDowngradeData,
       }}
     >
       {children}

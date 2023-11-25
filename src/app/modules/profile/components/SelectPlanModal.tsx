@@ -3,6 +3,7 @@ import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useEffect} from 'react'
 import useGetBillingData from '../../../hooks/useGetBillingData'
+import {useAuth} from '../../auth'
 
 export const SelectPlanModal = ({
   selectPlanModal,
@@ -23,12 +24,14 @@ export const SelectPlanModal = ({
 }) => {
   const {formatMessage} = useIntl()
   const {getBillingDetailsAPI} = useGetBillingData()
+  const {setScheduleDowngradeData} = useAuth()
 
   useEffect(() => {
     const getBillingDetails = async () => {
       const result = await getBillingDetailsAPI()
       setBillingData(result?.billingDetails)
       setPriceId(result?.billingDetails?.plan?.id)
+      setScheduleDowngradeData(result?.schedule)
     }
     if (runCardDetailsApi || runUserDetailsApi) {
       getBillingDetails()
