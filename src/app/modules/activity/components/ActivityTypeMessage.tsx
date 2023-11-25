@@ -20,7 +20,7 @@ export function ActivityTypeMessage() {
     } else if (activityKey === Limits.MESSAGE) {
       return formatMessage({id: 'Messages'})
     } else if (activityKey === Limits.REQUEST) {
-      return formatMessage({id: 'Request'})
+      return formatMessage({id: 'Connection Request'})
     } else {
       return ''
     }

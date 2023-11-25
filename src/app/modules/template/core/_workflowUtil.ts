@@ -2,7 +2,7 @@ import {particularActionFlow, workflowActionFlowType} from './models/_workflowAc
 import {singleWorkflow, workflowSteps} from './models/_treeStructure'
 
 let topMost: string | undefined
-const parent_action_list: any[] = []
+let parent_action_list: any[] = []
 
 function findParentStepId(data: singleWorkflow, targetStepId: number | null) {
   function findStepRecursive(
@@ -116,7 +116,6 @@ function allowedWorkflowAction(
     if (notAllowed) {
       return false
     }
-
     return true
   }
 }
@@ -129,6 +128,7 @@ export const getEnableDisableList = (
 ) => {
   topMost = data.workflowSteps?.workflowAction?.workflowActionId
   const finalListOfActions = new Array(12)
+  parent_action_list = []
   for (let i = 0; i < actionIDs.length; i++) {
     const currentActionID = actionIDs[i]
     let x = allowedWorkflowAction(currentActionID, workflowStepId, actionFlow, data)
