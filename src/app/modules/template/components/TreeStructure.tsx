@@ -282,7 +282,14 @@ const TreeStructure = ({
                 ? 'end-item'
                 : 'action-item'
             } 
-            ${!node?.primaryValue && node?.workflowAction?.hasMessage ? 'highlight-empty-msg' : ''}
+            ${
+              !node?.primaryValue &&
+              node?.workflowAction?.hasMessage &&
+              node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE'
+                ? 'highlight-empty-msg'
+                : ''
+            }
+           
             value-item font-size-14 fw-bold px-2`}
           >
             {!node?.primaryValue && node?.workflowAction?.hasMessage ? (

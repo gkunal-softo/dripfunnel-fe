@@ -66,7 +66,7 @@ export const CampaignListTableBody = ({
         data: {success, errors, data},
       } = await updateStatusActiveToInactive(campaignId)
       if (success) {
-        toast.success(formatMessage({id: 'Campaign updated successfully'}))
+        toast.success(formatMessage({id: 'Campaign deactivated successfully'}))
         setUpdateToggle(false)
         if (checkedValue) {
           getCampaignsList('ACTIVE')
@@ -98,7 +98,7 @@ export const CampaignListTableBody = ({
         data: {success, errors, data},
       } = await updateStatusInactiveToActive(campaignId)
       if (success) {
-        toast.success(formatMessage({id: 'Campaign updated successfully'}))
+        toast.success(formatMessage({id: 'Campaign activated successfully'}))
         setUpdateToggle(false)
 
         if (checkedValue) {

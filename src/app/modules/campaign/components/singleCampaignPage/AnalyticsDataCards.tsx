@@ -70,7 +70,7 @@ export const AnalyticsDataCards = () => {
                     {' '}
                     <ToolTipUI
                       tooltipText={formatMessage({
-                        id: 'GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT',
+                        id: `GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT.${data.smallHeading}`,
                       })}
                     />
                   </span>{' '}
