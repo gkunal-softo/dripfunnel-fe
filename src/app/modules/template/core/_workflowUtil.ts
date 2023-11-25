@@ -1,8 +1,10 @@
 import {particularActionFlow, workflowActionFlowType} from './models/_workflowActionFlow'
 import {singleWorkflow, workflowSteps} from './models/_treeStructure'
 
-let topMost: string | undefined
+let topMostWorkFlowActionId: string | undefined
+let topMostWorkStepId: number | undefined | null
 let parent_action_list: any[] = []
+let parentWorkStepId: number | undefined | null
 
 function findParentStepId(data: singleWorkflow, targetStepId: number | null) {
   function findStepRecursive(
@@ -55,17 +57,17 @@ function findParentStepId(data: singleWorkflow, targetStepId: number | null) {
             parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId)
         }
       }
+      parentWorkStepId = parentFoundStep.workflowStepId
 
-      if (!parent_action_list.includes(topMost)) {
+      if (!parent_action_list.includes(topMostWorkFlowActionId)) {
         findStepRecursive(data?.workflowSteps, parentFoundStep?.workflowStepId, null)
       }
     }
     return parentFoundStep
   }
-  if (!parent_action_list.includes(topMost)) {
+  if (parentWorkStepId !== topMostWorkStepId) {
     findStepRecursive(data?.workflowSteps, targetStepId, null)
   }
-
   return parent_action_list
 }
 
@@ -126,9 +128,13 @@ export const getEnableDisableList = (
   data: singleWorkflow,
   actionIDs: string[]
 ) => {
-  topMost = data.workflowSteps?.workflowAction?.workflowActionId
+  if (data.workflowSteps === null) {
+    parent_action_list = []
+  }
+  topMostWorkStepId = data.workflowSteps?.workflowStepId
+  topMostWorkFlowActionId = data.workflowSteps?.workflowAction?.workflowActionId
+  parentWorkStepId = null
   const finalListOfActions = new Array(12)
-  parent_action_list = []
   for (let i = 0; i < actionIDs.length; i++) {
     const currentActionID = actionIDs[i]
     let x = allowedWorkflowAction(currentActionID, workflowStepId, actionFlow, data)
