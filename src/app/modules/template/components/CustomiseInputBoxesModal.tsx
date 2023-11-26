@@ -104,7 +104,7 @@ export const CustomiseInputBoxesModal = ({
           dialogClassName='customize-input-modal'
           container={ref.current}
         >
-          <Modal.Header closeButton className='border-bottom-0 py-4'>
+          <Modal.Header closeButton className='border-bottom-0 py-4 mx-2 my-4'>
             <div className='font-size-16 fw-bold'>
               {formatMessage({id: 'Input your Linkedin message'})}
             </div>
@@ -194,7 +194,7 @@ export const CustomiseInputBoxesModal = ({
               <Accordion.Item eventKey='0'>
                 <Accordion.Header className='input-accordion p-0 mt-4'>
                   <div className='font-size-14 text-black fw-normal'>
-                    {formatMessage({id: 'Alternative message'})}
+                    {formatMessage({id: 'Alternate message (optional)'})}
                   </div>
                 </Accordion.Header>
                 <Accordion.Body className='p-0'>
@@ -226,10 +226,10 @@ export const CustomiseInputBoxesModal = ({
                     </div>
                     <textarea
                       required
-                      className='form-control font-size-14 font-weight-400'
+                      className='form-control font-size-14 font-weight-400 fw-bold'
                       id='alternateMsg'
                       name='alternateMsg'
-                      rows={2}
+                      rows={4}
                       placeholder={formatMessage({id: 'Alternative Message'})}
                       onChange={(e) => {
                         setSecondaryMsg(e.target.value)
