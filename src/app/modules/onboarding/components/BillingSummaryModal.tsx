@@ -52,8 +52,9 @@ export const BillingSummaryModal = ({
     setInvalidCoupon,
     couponCode,
     setCouponCode,
-    scheduleDowngradeData,
     setScheduleDowngradeData,
+    setActive,
+    setSelected,
   } = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
   const {formatMessage} = useIntl()
@@ -195,6 +196,8 @@ export const BillingSummaryModal = ({
           if (percentoff) {
             setPercentOff(null)
           }
+          setActive(billingData?.planCycle)
+          setSelected(billingData?.productName)
           setShowBillingSummary(false)
         }}
         aria-labelledby='contained-modal-title-vcenter'
