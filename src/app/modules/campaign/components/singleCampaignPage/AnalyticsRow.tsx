@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
-import {CampaignObject, campaignObject} from '../../core/_models'
+import {CampaignDetails, CampaignObject, campaignObject} from '../../core/_models'
 import {DeleteConfirmationModal} from '../../../widgets/components/DeleteConfirmationModal'
 import {campaignStatus} from '../../core/_constants'
 import {toast} from 'react-toastify'
@@ -23,20 +23,14 @@ export const AnalyticsRow = ({
   key,
   data,
   progressPercent,
-  listOfLeads,
-  allLeads,
-  acceptanceRate,
-  replyRate,
+  details,
   createdAtDate,
   getCampaignData,
 }: {
   key: string
   data: CampaignObject | undefined
   progressPercent: string
-  listOfLeads: string
-  allLeads: string
-  acceptanceRate: string
-  replyRate: string
+  details: CampaignDetails | undefined
   createdAtDate: string
   getCampaignData: () => void
 }) => {
@@ -201,7 +195,7 @@ export const AnalyticsRow = ({
                         src={toAbsoluteUrl('/media/campaign/filter.svg')}
                       />
                       <p className='fw-bold table-body-dynamic-text text-black font-size-14 font-weight-600'>
-                        {data?.leadLists.length}
+                        {details?.leadListsCount}
                         <span className='ms-2'>
                           {' '}
                           <ToolTipUI
@@ -226,7 +220,7 @@ export const AnalyticsRow = ({
                         width='20px'
                       />
                       <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
-                        {data?.totalLeadsCount}
+                        {details?.leadsCount}
                         <span className='ms-2'>
                           {' '}
                           <ToolTipUI
@@ -248,7 +242,7 @@ export const AnalyticsRow = ({
                         width='20px'
                       />
                       <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
-                        {acceptanceRate}%
+                        {details?.acceptanceRate}
                         <span className='ms-2'>
                           {' '}
                           <ToolTipUI
@@ -272,7 +266,7 @@ export const AnalyticsRow = ({
                         width='20px'
                       />
                       <p className='fw-bold table-body-dynamic-text text-black font-size-14 font-weight-600'>
-                        {replyRate}%
+                        {details?.replyRate}
                         <span className='ms-2'>
                           {' '}
                           <ToolTipUI
