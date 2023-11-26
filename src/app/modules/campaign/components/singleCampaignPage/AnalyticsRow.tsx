@@ -142,7 +142,7 @@ export const AnalyticsRow = ({
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
-              id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+              id: 'Check the overview of the campaign, workflow, leads, and performance analytics.',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
             breadcrumbs={campaignDetailsBreadCrumbs}
