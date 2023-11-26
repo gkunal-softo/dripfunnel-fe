@@ -215,28 +215,6 @@ export const AnalyticsRow = ({
                     <div className='d-flex justify-content-md-start'>
                       <img
                         className='me-2'
-                        src={toAbsoluteUrl('/media/campaign/lead.svg')}
-                        height='20px '
-                        width='20px'
-                      />
-                      <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
-                        {details?.leadsCount}
-                        <span className='ms-2'>
-                          {' '}
-                          <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.CAMPAIGN.ALL_LEADS',
-                            })}
-                          />
-                        </span>
-                      </p>
-                    </div>
-                    <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
-                  </td>
-                  <td className=''>
-                    <div className='d-flex justify-content-md-start'>
-                      <img
-                        className='me-2'
                         src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
                         height='20px '
                         width='20px'
