@@ -137,6 +137,8 @@ export function Billing({
     }
   }, [runCardDetailsApi, updateCardDetails])
 
+  return <AddCardModal />
+
   return (
     <>
       {billingData && Object.keys(billingData).length !== 0 && (
