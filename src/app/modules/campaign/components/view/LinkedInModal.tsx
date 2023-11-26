@@ -284,7 +284,7 @@ export const LinkedInModal = ({
                             isStarRequired={true}
                           />
                           <div className='d-flex'>
-                            <div className='me-3 col-12'>
+                            <div className='me-3 col-12 mb-4'>
                               <BasicButton
                                 height='40px'
                                 border='none'

@@ -313,7 +313,7 @@ const TreeStructure = ({
             )}
             {node?.workflowAction?.type === actionType.WAIT
               ? parseInt(node?.primaryValue) < 1
-                ? formatMessage({id: 'No Delay'})
+                ? formatMessage({id: 'No delay'})
                 : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
@@ -811,7 +811,7 @@ const BinaryTree = ({
           setDeleteShowModal={setShowDeleteStepModal}
           headingMessage={formatMessage({id: 'Delete Workflow Step'})}
           description={formatMessage({
-            id: 'Are you sure you want to delete this step?',
+            id: 'Are you sure, you want to delete this step? ',
           })}
           handleDelete={handleDeleteWorkflowStep}
           deleteLoading={deletingStep}
