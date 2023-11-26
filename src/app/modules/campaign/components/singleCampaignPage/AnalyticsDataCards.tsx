@@ -10,7 +10,7 @@ export const AnalyticsDataCards = ({details}: {details: CampaignDetails | undefi
     {
       id: '0',
       smallHeading: 'All leads',
-      dataNumber: details?.leadListsCount,
+      dataNumber: details?.leadsCount,
       showImg: true,
       img: 'lead',
     },
