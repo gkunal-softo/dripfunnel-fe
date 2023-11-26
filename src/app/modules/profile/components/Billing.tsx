@@ -262,7 +262,7 @@ export function Billing({
             <div className='d-flex mt-5 gap-3 flex-wrap'>
               <BasicButton
                 buttonText={
-                  billingData?.status === Status.CANCELED
+                  billingData?.status === Status.CANCELED || billingData?.status === Status.EXPIRED
                     ? formatMessage({id: 'Activate Subscription'})
                     : billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
                     ? formatMessage({id: 'Activate Subscription'})

@@ -70,7 +70,13 @@ export const postProceedToPayment = (
     currencyId,
     promoCode,
   }
-  return axios.post(PROCEED_TO_PAYMENT, payload, {
+  // return axios.post(PROCEED_TO_PAYMENT, payload, {
+  //   validateStatus() {
+  //     return true
+  //   },
+  // })
+
+ return axios.post(`${API_URL}/billing/create-setup-intent`, payload, {
     validateStatus() {
       return true
     },

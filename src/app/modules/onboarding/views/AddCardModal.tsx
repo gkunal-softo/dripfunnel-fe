@@ -73,16 +73,15 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
       } = await postProceedToPayment(id, priceId, currencyId === 'inr' ? 'IN' : 'US', couponCode)
       if (success) {
         if (billingStatus === Status.ACTIVE) {
-          toast.success(client_secret)
           setPaymentModal(false)
         } else {
-          const result = await stripe.confirmCardPayment(client_secret, {
-            setup_future_usage: 'off_session',
-          })
-          if (result.paymentIntent.status === 'succeeded') {
+          const result = await stripe.confirmCardSetup(client_secret)
+          if (result.setupIntent?.status === 'succeeded') {
             toast.success(formatMessage({id: 'Payment Added Successfully'}))
             setPaymentModal(false)
             getBillingDetails()
+          } else {
+            toast.error(result.setupIntent?.last_setup_error?.message)
           }
         }
         getCardDetails()
@@ -109,7 +108,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
         const result = await stripe.confirmCardPayment(data?.client_secret, {
           setup_future_usage: 'off_session',
         })
-        if (result.paymentIntent.status === 'succeeded') {
+        if (result.paymentIntent?.status === 'succeeded') {
           toast.success(formatMessage({id: 'Plan Upgraded Successfully'}))
           setPaymentModal(false)
           getBillingDetails()
@@ -138,7 +137,7 @@ export const AddCardModal = ({getCardDetails, billingStatus, currencyId}: any) =
         const result = await stripe.confirmCardPayment(data?.payment_client_secret, {
           setup_future_usage: 'off_session',
         })
-        if (result.paymentIntent.status === 'succeeded') {
+        if (result.paymentIntent?.status === 'succeeded') {
           toast.success(formatMessage({id: 'Plan Activated Successfully'}))
           setPaymentModal(false)
           getBillingDetails()
