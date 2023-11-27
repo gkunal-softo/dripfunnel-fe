@@ -182,12 +182,9 @@ const LeadTable = ({
                                 </div>
                               </td>
                               <td>
-                                <a
-                                  href='#'
-                                  className='text-dark fw-bold text-hover-primary d-block fs-6'
-                                >
+                                <span className='text-dark fw-bold text-hover-primary d-block fs-6'>
                                   {item?.currentCompany}
-                                </a>
+                                </span>
                                 <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
                                   {item?.currentTitle && item?.currentTitle.length > 25
                                     ? `${item.currentTitle.substring(0, 25)}...`
