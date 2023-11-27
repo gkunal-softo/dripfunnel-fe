@@ -1002,5 +1002,6 @@
   " your plan?": " your plan?",
   "Are you sure, you want to ": "Are you sure, you want to ",
   "Activate Subscription": "Activate Subscription",
+  "We require access to your LinkedIn to run campaigns from your account. Rest assured, our access is secure, encrypted, and you retain the option to disconnect at any time.": "We require access to your LinkedIn to run campaigns from your account. Rest assured, our access is secure, encrypted, and you retain the option to disconnect at any time.",
   "{{lead?.leadsCount}} out of {{lead?.expectedLeads}} leads have been successfully loaded.": "{{lead?.leadsCount}} out of {{lead?.expectedLeads}} leads have been successfully loaded."
 }
