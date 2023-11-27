@@ -144,7 +144,7 @@ const LeadTable = ({
                       <tr className='fw-bold text-muted'>
                         <th className='min-w-150px '>{formatMessage({id: 'Name'})}</th>
                         <th className='min-w-140px'>{formatMessage({id: 'Company'})}</th>
-                        <th className='min-w-120px'>{formatMessage({id: 'Email'})}</th>
+                        {/* <th className='min-w-120px'>{formatMessage({id: 'Email'})}</th> */}
                         <th className='min-w-100px '>{formatMessage({id: 'Last Activity'})}</th>
                         <th className='min-w-100px '> {formatMessage({id: 'Action'})}</th>
                       </tr>
@@ -194,7 +194,7 @@ const LeadTable = ({
                                     : item?.currentTitle}
                                 </span>
                               </td>
-                              <td className=''>
+                              {/* <td className=''>
                                 <div className='d-flex flex-column w-100 me-2'>
                                   <div className='d-flex flex-stack mb-2'>
                                     <span className='text-muted me-2 fs-7 fw-semibold'>
@@ -202,7 +202,7 @@ const LeadTable = ({
                                     </span>
                                   </div>
                                 </div>
-                              </td>
+                              </td> */}
                               <td>
                                 <div className='d-flex  flex-shrink-0'>
                                   <div className='d-flex flex-stack mb-2'>

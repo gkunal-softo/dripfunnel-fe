@@ -39,7 +39,6 @@ export function Billing({
   const {getBillingDetailsAPI} = useGetBillingData()
   const [showCancelModal, setShowCancelModal] = useState<boolean>(false)
   const {
-    setBillingData,
     setShowBillingSummary,
     cardDigits,
     setCardDigits,
@@ -53,6 +52,9 @@ export function Billing({
     percentoff,
     setPercentOff,
     saveAuth,
+    scheduleDowngradeData,
+    setActive,
+    setSelected,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
@@ -74,7 +76,6 @@ export function Billing({
       } = await cancelSubscription(action)
       if (success) {
         toast.success(data?.message)
-        getBillingDetails()
       }
     } catch (error) {
       toast.error(error as string)
@@ -82,16 +83,6 @@ export function Billing({
     } finally {
       setLoading(false)
       setShowCancelModal(false)
-    }
-  }
-
-  const getBillingDetails = async () => {
-    try {
-      const result = await getBillingDetailsAPI()
-      await saveAuth(result)
-      setBillingData(result?.billingDetails)
-    } catch (error) {
-      console.log(error)
     }
   }
 
@@ -153,99 +144,111 @@ export function Billing({
           <div className='card-body'>
             <span className='card-label fs-5 fw-bold '>{formatMessage({id: 'Billing'})}</span>
             <div className='d-flex flex-column flex-md-row justify-content-between'>
-              <div className='col-md-6 row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5 mb-5 mb-md-0'>
-                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                    {formatMessage({id: 'Current Plan'})}
-                  </p>
-                  <div>
-                    <p className='mb-0 font-size-13'>
-                      {billingData?.productName}
-                      <div className='mx-2 badge badge-pill badge-success'>
-                        {billingData?.status === 'trialing' && billingData?.cancel_at_period_end
-                          ? 'Cancelled'
-                          : billingData?.status === 'trialing'
-                          ? 'In Trial'
-                          : billingData?.status === 'active' && billingData?.cancel_at_period_end
-                          ? 'Active'
-                          : billingData?.status === 'active'
-                          ? 'Active'
-                          : billingData?.status === 'canceled'
-                          ? 'Cancelled'
-                          : null}
-                      </div>
-
-                      {billingData?.status === 'trialing' && (
-                        <div className='fw-bold font-size-14 text-black'>
-                          <Link
-                            to=''
-                            onClick={() => setShowBillingSummary(true)}
-                            className='link-primary'
-                          >
-                            {formatMessage({id: 'Pay Now'})}
-                          </Link>
+              <div className='d-flex flex-column col-md-6'>
+                <div className=' row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5 mb-5 mb-md-0'>
+                  <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                    <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                      {formatMessage({id: 'Current Plan'})}
+                    </p>
+                    <div>
+                      <p className='mb-0 font-size-13'>
+                        {billingData?.productName}
+                        <div className='mx-2 badge badge-pill badge-success'>
+                          {billingData?.status === 'trialing' && billingData?.cancel_at_period_end
+                            ? 'Cancelled'
+                            : billingData?.status === 'trialing'
+                            ? 'In Trial'
+                            : billingData?.status === 'active' && billingData?.cancel_at_period_end
+                            ? 'Active'
+                            : billingData?.status === 'active'
+                            ? 'Active'
+                            : billingData?.status === 'canceled'
+                            ? 'Cancelled'
+                            : null}
                         </div>
-                      )}
+
+                        {billingData?.status === 'trialing' && (
+                          <div className='fw-bold font-size-14 text-black'>
+                            <Link
+                              to=''
+                              onClick={() => setShowBillingSummary(true)}
+                              className='link-primary'
+                            >
+                              {formatMessage({id: 'Pay Now'})}
+                            </Link>
+                          </div>
+                        )}
+                      </p>
+                    </div>
+                    {billingData?.status === Status.TRIAL && !billingData?.cancel_at_period_end && (
+                      <div className='ms-1 fw-bold'>
+                        {billingData?.current_period_end
+                          ? Math.ceil(
+                              (((new Date(billingData?.current_period_end * 1000) as any) -
+                                new Date().getTime()) as any) /
+                                (1000 * 60 * 60 * 24)
+                            )
+                          : 0}{' '}
+                        Days Remaining
+                      </div>
+                    )}
+                  </div>
+                  <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                    <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                      {' '}
+                      {formatMessage({id: 'Next Billing Amount'})}
+                    </p>
+                    <p className='col-6 mb-0 font-size-13'>
+                      {billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
+                        ? `${billingData?.currency === 'inr' ? '₹' : '$'} 0`
+                        : `${billingData?.currency === 'inr' ? '₹' : '$'}${
+                            billingData?.plan?.amount_decimal > 0
+                              ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
+                              : billingData?.plan?.amount_decimal?.toFixed(2)
+                          }${billingData?.currency === 'inr' ? ' +(18% GST)' : ''}`}
                     </p>
                   </div>
-                  {billingData?.status === Status.TRIAL && !billingData?.cancel_at_period_end && (
-                    <div className='ms-1 fw-bold'>
-                      {billingData?.current_period_end
-                        ? Math.ceil(
-                            (((new Date(billingData?.current_period_end * 1000) as any) -
-                              new Date().getTime()) as any) /
-                              (1000 * 60 * 60 * 24)
-                          )
-                        : 0}{' '}
-                      Days Remaining
-                    </div>
-                  )}
-                </div>
-                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                    {' '}
-                    {formatMessage({id: 'Next Billing Amount'})}
-                  </p>
-                  <p className='col-6 mb-0 font-size-13'>
-                    {billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
-                      ? `${billingData?.currency === 'inr' ? '₹' : '$'} 0`
-                      : `${billingData?.currency === 'inr' ? '₹' : '$'}${
-                          billingData?.plan?.amount_decimal > 0
-                            ? (billingData?.plan?.amount_decimal / 100)?.toFixed(2)
-                            : billingData?.plan?.amount_decimal?.toFixed(2)
-                        }`}
-                  </p>
-                </div>
-                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                    {' '}
-                    {formatMessage({id: 'Billing Cycle'})}
-                  </p>
+                  <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                    <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                      {' '}
+                      {formatMessage({id: 'Billing Cycle'})}
+                    </p>
 
-                  <p className='col-6 mb-0 font-size-13'>
-                    {billingData?.planCycle &&
-                      billingData.planCycle.charAt(0).toUpperCase() +
-                        billingData.planCycle.slice(1) +
-                        'ly'}
-                  </p>
-                </div>
-                <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
-                  <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
-                    {billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end ? (
-                      <div className='mx-2 badge badge-pill badge-success'>
-                        {formatMessage({id: 'Cancellation Date'})}
-                      </div>
-                    ) : (
-                      formatMessage({id: 'Next Billing Date'})
-                    )}
-                  </p>
+                    <p className='col-6 mb-0 font-size-13'>
+                      {billingData?.planCycle &&
+                        billingData.planCycle.charAt(0).toUpperCase() +
+                          billingData.planCycle.slice(1) +
+                          'ly'}
+                    </p>
+                  </div>
+                  <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
+                    <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
+                      {billingData?.status === Status.ACTIVE &&
+                      billingData?.cancel_at_period_end ? (
+                        <div className='mx-2 badge badge-pill badge-success'>
+                          {formatMessage({id: 'Cancellation Date'})}
+                        </div>
+                      ) : (
+                        formatMessage({id: 'Next Billing Date'})
+                      )}
+                    </p>
 
-                  <p className='col-6 mb-0 font-size-13'>
-                    {isNaN(billingData?.current_period_start)
-                      ? '-'
-                      : new Date(billingData?.current_period_end * 1000).toDateString()}
-                  </p>
+                    <p className='col-6 mb-0 font-size-13'>
+                      {isNaN(billingData?.current_period_start)
+                        ? '-'
+                        : new Date(billingData?.current_period_end * 1000).toDateString()}
+                    </p>
+                  </div>
                 </div>
+                {scheduleDowngradeData && (
+                  <div className='mt-3 bg-gray-100 p-3'>{`You have opted to downgrade the plan from ${billingData?.productName} - ${
+                    billingData?.planCycle + 'ly'
+                  } to ${scheduleDowngradeData?.planName} - ${
+                    scheduleDowngradeData?.period_unit + 'ly'
+                  } which will be done on ${new Date(
+                    scheduleDowngradeData?.planStarts * 1000
+                  ).toDateString()}`}</div>
+                )}
               </div>
               {!(billingData?.status === Status.TRIAL) && cardDigits ? (
                 <>

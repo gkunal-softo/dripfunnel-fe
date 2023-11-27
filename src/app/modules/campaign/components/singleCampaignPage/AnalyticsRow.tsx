@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
-import {CampaignObject, campaignObject} from '../../core/_models'
+import {CampaignDetails, CampaignObject, campaignObject} from '../../core/_models'
 import {DeleteConfirmationModal} from '../../../widgets/components/DeleteConfirmationModal'
 import {campaignStatus} from '../../core/_constants'
 import {toast} from 'react-toastify'
@@ -23,20 +23,14 @@ export const AnalyticsRow = ({
   key,
   data,
   progressPercent,
-  listOfLeads,
-  allLeads,
-  acceptanceRate,
-  replyRate,
+  details,
   createdAtDate,
   getCampaignData,
 }: {
   key: string
   data: CampaignObject | undefined
   progressPercent: string
-  listOfLeads: string
-  allLeads: string
-  acceptanceRate: string
-  replyRate: string
+  details: CampaignDetails | undefined
   createdAtDate: string
   getCampaignData: () => void
 }) => {
@@ -148,7 +142,7 @@ export const AnalyticsRow = ({
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
-              id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+              id: 'Check the overview of the campaign, workflow, leads, and performance analytics.',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
             breadcrumbs={campaignDetailsBreadCrumbs}
@@ -201,7 +195,7 @@ export const AnalyticsRow = ({
                         src={toAbsoluteUrl('/media/campaign/filter.svg')}
                       />
                       <p className='fw-bold table-body-dynamic-text text-black font-size-14 font-weight-600'>
-                        {data?.leadLists.length}
+                        {details?.leadListsCount}
                         <span className='ms-2'>
                           {' '}
                           <ToolTipUI
@@ -221,34 +215,12 @@ export const AnalyticsRow = ({
                     <div className='d-flex justify-content-md-start'>
                       <img
                         className='me-2'
-                        src={toAbsoluteUrl('/media/campaign/lead.svg')}
-                        height='20px '
-                        width='20px'
-                      />
-                      <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
-                        {data?.totalLeadsCount}
-                        <span className='ms-2'>
-                          {' '}
-                          <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.CAMPAIGN.ALL_LEADS',
-                            })}
-                          />
-                        </span>
-                      </p>
-                    </div>
-                    <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
-                  </td>
-                  <td className=''>
-                    <div className='d-flex justify-content-md-start'>
-                      <img
-                        className='me-2'
                         src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
                         height='20px '
                         width='20px'
                       />
                       <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
-                        {acceptanceRate}%
+                        {details?.acceptanceRate}
                         <span className='ms-2'>
                           {' '}
                           <ToolTipUI
@@ -272,7 +244,7 @@ export const AnalyticsRow = ({
                         width='20px'
                       />
                       <p className='fw-bold table-body-dynamic-text text-black font-size-14 font-weight-600'>
-                        {replyRate}%
+                        {details?.replyRate}
                         <span className='ms-2'>
                           {' '}
                           <ToolTipUI

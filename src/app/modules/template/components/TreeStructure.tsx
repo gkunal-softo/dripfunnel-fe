@@ -282,7 +282,14 @@ const TreeStructure = ({
                 ? 'end-item'
                 : 'action-item'
             } 
-            ${!node?.primaryValue && node?.workflowAction?.hasMessage ? 'highlight-empty-msg' : ''}
+            ${
+              !node?.primaryValue &&
+              node?.workflowAction?.hasMessage &&
+              node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE'
+                ? 'highlight-empty-msg'
+                : ''
+            }
+           
             value-item font-size-14 fw-bold px-2`}
           >
             {!node?.primaryValue && node?.workflowAction?.hasMessage ? (
@@ -306,7 +313,7 @@ const TreeStructure = ({
             )}
             {node?.workflowAction?.type === actionType.WAIT
               ? parseInt(node?.primaryValue) < 1
-                ? formatMessage({id: 'No Delay'})
+                ? formatMessage({id: 'No delay'})
                 : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
@@ -804,7 +811,7 @@ const BinaryTree = ({
           setDeleteShowModal={setShowDeleteStepModal}
           headingMessage={formatMessage({id: 'Delete Workflow Step'})}
           description={formatMessage({
-            id: 'Are you sure you want to delete this step?',
+            id: 'Are you sure, you want to delete this step? ',
           })}
           handleDelete={handleDeleteWorkflowStep}
           deleteLoading={deletingStep}
@@ -852,6 +859,14 @@ const TreeDiagram = ({
   const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
+  const [campaignWorkflowSteps, setCampaignWorkflowSteps] = useState<workflowSteps>()
+
+  useEffect(() => {
+    if (workflowSteps) {
+      setCampaignWorkflowSteps(workflowSteps)
+    }
+  }, [workflowSteps])
+
   const {styles, attributes} = usePopper(referenceElementFirst, popperElementFirst, {
     placement: 'right',
     modifiers: [
@@ -875,7 +890,11 @@ const TreeDiagram = ({
         data: {data, success, errors},
       } = await getSingleWorkflow(workflowId)
       if (success) {
-        setSingleWorkflowData(data)
+        if (isCampaign) {
+          setCampaignWorkflowSteps(data.workflowSteps)
+        } else {
+          setSingleWorkflowData(data)
+        }
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -1045,9 +1064,9 @@ const TreeDiagram = ({
           secondaryValue={secondaryValue}
           setSecondaryValue={setSecondaryValue}
         />
-      ) : workflowSteps ? (
+      ) : campaignWorkflowSteps ? (
         <BinaryTree
-          tree={workflowSteps}
+          tree={campaignWorkflowSteps}
           workflowId={workflowIdCamp ? workflowIdCamp : 0}
           getSingleWorkflowData={getSingleWorkflowData}
           userId={userIdValue ?? 0}

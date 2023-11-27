@@ -1,8 +1,12 @@
 import {particularActionFlow, workflowActionFlowType} from './models/_workflowActionFlow'
 import {singleWorkflow, workflowSteps} from './models/_treeStructure'
 
+let topMostWorkFlowActionId: string | undefined
+let topMostWorkStepId: number | undefined | null
+let parent_action_list: any[] = []
+let parentWorkStepId: number | undefined | null
+
 function findParentStepId(data: singleWorkflow, targetStepId: number | null) {
-  const parent_action_list: any[] = []
   function findStepRecursive(
     currentStep: workflowSteps | null,
     target: number | null,
@@ -32,19 +36,38 @@ function findParentStepId(data: singleWorkflow, targetStepId: number | null) {
       if (parentFoundStep?.workflowAction?.workflowActionId !== 'WAIT_TIME') {
         if (parentFoundStep?.workflowAction?.isBinary) {
           if (parentFoundStep?.positiveStep?.workflowStepId === target) {
-            parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId + '+')
+            if (
+              !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId) &&
+              !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId + '+')
+            )
+              parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId + '+')
           } else {
-            parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId + '-')
+            if (
+              !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId) &&
+              !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId + '-')
+            )
+              parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId + '-')
           }
         } else {
-          parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId)
+          if (
+            !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId) &&
+            !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId + '+') &&
+            !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId + '-')
+          )
+            parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId)
         }
       }
-      findStepRecursive(data?.workflowSteps, parentFoundStep?.workflowStepId, null)
+      parentWorkStepId = parentFoundStep.workflowStepId
+
+      if (!parent_action_list.includes(topMostWorkFlowActionId)) {
+        findStepRecursive(data?.workflowSteps, parentFoundStep?.workflowStepId, null)
+      }
     }
     return parentFoundStep
   }
-  findStepRecursive(data?.workflowSteps, targetStepId, null)
+  if (parentWorkStepId !== topMostWorkStepId) {
+    findStepRecursive(data?.workflowSteps, targetStepId, null)
+  }
   return parent_action_list
 }
 
@@ -95,7 +118,6 @@ function allowedWorkflowAction(
     if (notAllowed) {
       return false
     }
-
     return true
   }
 }
@@ -106,6 +128,12 @@ export const getEnableDisableList = (
   data: singleWorkflow,
   actionIDs: string[]
 ) => {
+  if (data.workflowSteps === null) {
+    parent_action_list = []
+  }
+  topMostWorkStepId = data.workflowSteps?.workflowStepId
+  topMostWorkFlowActionId = data.workflowSteps?.workflowAction?.workflowActionId
+  parentWorkStepId = null
   const finalListOfActions = new Array(12)
   for (let i = 0; i < actionIDs.length; i++) {
     const currentActionID = actionIDs[i]
