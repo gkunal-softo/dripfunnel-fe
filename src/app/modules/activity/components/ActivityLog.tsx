@@ -179,55 +179,55 @@ export function ActivityLog() {
               breadcrumbTitle={formatMessage({id: 'Activity Log'})}
             ></PageHeading>
           </div>
-          <div className='settings-profile-container me-0 mt-8'>
-            <div className='card p-8 row'>
-              <div className='px-0'>
-                <div className='d-md-flex justify-content-md-end gap-4 mb-6'>
-                  {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
-                    teamLength > 1 && (
-                      <div className='w-md-25'>
-                        <select
-                          name=''
-                          id=''
-                          className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                          value={selectedUserId}
-                          onChange={(e) => handleUserList(e)}
-                        >
-                          {userList?.map(
-                            ({
-                              userId,
-                              linkedin_name,
-                              linkedin_url,
-                            }: {
-                              userId: number
-                              linkedin_name: string
-                              linkedin_url: string
-                            }) =>
-                              !!linkedin_url && (
-                                <option value={userId} key={userId}>
-                                  {linkedin_name}
-                                </option>
-                              )
-                          )}
-                        </select>
-                      </div>
-                    )}
+          <div className='settings-profile-container me-0 mt-4'>
+            <div className='d-md-flex justify-content-md-end gap-4 mb-4'>
+              {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
+                teamLength > 1 && (
                   <div className='w-md-25'>
                     <select
                       name=''
                       id=''
                       className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                      value={selectedCampaignId}
-                      onChange={(e) => handleCampaignList(e)}
+                      value={selectedUserId}
+                      onChange={(e) => handleUserList(e)}
                     >
-                      {campaignList?.map(({campaignId, campaignName}: any) => (
-                        <option value={campaignId} key={campaignId}>
-                          {campaignName}
-                        </option>
-                      ))}
+                      {userList?.map(
+                        ({
+                          userId,
+                          linkedin_name,
+                          linkedin_url,
+                        }: {
+                          userId: number
+                          linkedin_name: string
+                          linkedin_url: string
+                        }) =>
+                          !!linkedin_url && (
+                            <option value={userId} key={userId}>
+                              {linkedin_name}
+                            </option>
+                          )
+                      )}
                     </select>
                   </div>
-                </div>
+                )}
+              <div className='w-md-25'>
+                <select
+                  name=''
+                  id=''
+                  className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                  value={selectedCampaignId}
+                  onChange={(e) => handleCampaignList(e)}
+                >
+                  {campaignList?.map(({campaignId, campaignName}: any) => (
+                    <option value={campaignId} key={campaignId}>
+                      {campaignName}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div className='card p-8 row'>
+              <div className='px-0'>
                 {!recentActivities.length ? (
                   <div className='py-3 no-data-radius color-white'>
                     <NoDataPage

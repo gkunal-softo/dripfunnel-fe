@@ -245,7 +245,6 @@ const TreeStructure = ({
   const binaryCounts = countBinaryChildrenForNode(node)
   const leftColumnWidth = `${binaryCounts.left * 250 + 15}px`
   const rightColumnWidth = `${binaryCounts.right * 250 + 15}px`
-
   return (
     <>
       <div
@@ -292,7 +291,9 @@ const TreeStructure = ({
            
             value-item font-size-14 fw-bold px-2`}
           >
-            {!node?.primaryValue && node?.workflowAction?.hasMessage ? (
+            {!node?.primaryValue &&
+            node?.workflowAction?.hasMessage &&
+            node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE' ? (
               <img
                 src={node?.workflowAction?.imageOnHover}
                 height='16px'
@@ -313,7 +314,7 @@ const TreeStructure = ({
             )}
             {node?.workflowAction?.type === actionType.WAIT
               ? parseInt(node?.primaryValue) < 1
-                ? formatMessage({id: 'No Delay'})
+                ? formatMessage({id: 'No delay'})
                 : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
@@ -811,7 +812,7 @@ const BinaryTree = ({
           setDeleteShowModal={setShowDeleteStepModal}
           headingMessage={formatMessage({id: 'Delete Workflow Step'})}
           description={formatMessage({
-            id: 'Are you sure you want to delete this step?',
+            id: 'Are you sure, you want to delete this step? ',
           })}
           handleDelete={handleDeleteWorkflowStep}
           deleteLoading={deletingStep}

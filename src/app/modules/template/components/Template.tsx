@@ -182,7 +182,7 @@ export function Template() {
               <div className='py-14 bg-white mt-4 no-data-radius'>
                 <NoDataPage
                   noDataText={formatMessage({
-                    id: 'You havent created any workflow yet, Please go to the workflow menu and create a new workflow.',
+                    id: "You haven't created any workflows yet. Please click on Create Workflow to begin.",
                   })}
                 />
               </div>

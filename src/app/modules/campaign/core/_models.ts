@@ -29,6 +29,8 @@ export type leadListObject = {
   linkedInURL: string
   createdAt: string
   leadsCount: number
+  isScrapeCompleted: boolean
+  expectedLeads: number
 }
 
 export type CampaignObject = {
@@ -78,9 +80,22 @@ export type User = {
   lastName: string
   email: string
   linkedin_name: string
+  linkedin_url: string
 }
 export type userObject = {
   userId: number
   linkedin_name: string
   linkedin_url: string
+}
+
+export type CampaignDetails = {
+  acceptanceRate: string
+  awaiting: number
+  completed: number
+  createdAt: string
+  failed: number
+  inProgress: number
+  leadListsCount: number
+  leadsCount: number
+  replyRate: string
 }

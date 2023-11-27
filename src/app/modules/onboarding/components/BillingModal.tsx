@@ -74,6 +74,8 @@ export const BillingModal = ({
     selectedCurrency,
     setSelectedCurrency,
     saveAuth,
+    proRatedLoading,
+    setProRatedLoading,
   } = useAuth()
 
   const previousSelectedRef = useRef(selected)
@@ -295,7 +297,7 @@ export const BillingModal = ({
   }
 
   async function proRatedPrice(priceId: string, currencyId: string) {
-    setLoading(true)
+    setProRatedLoading(true)
     try {
       const {
         data: {data, success, errors},
@@ -303,12 +305,12 @@ export const BillingModal = ({
       if (success) {
         setProRatedData(data)
       } else {
-        setLoading(false)
+        setProRatedLoading(false)
       }
     } catch (err: any) {
       console.log(err)
     } finally {
-      setLoading(false)
+      setProRatedLoading(false)
     }
   }
 
@@ -374,6 +376,8 @@ export const BillingModal = ({
           setCycleUpgradRun(false)
           setModalShow(false)
           setIsNotAllowedDowngraded(false)
+          setActive(billingData?.planCycle)
+          setSelected(billingData?.productName)
           if (!isContinueClicked && location.pathname.includes('/onboarding')) {
             setActive(selectedPlan[0]?.period_unit)
             setSelected(selectedPlan[0]?.title)
@@ -640,6 +644,8 @@ export const BillingModal = ({
                 setModalShow(false)
                 setInvalidCoupon('')
                 setCouponCode('')
+                setActive(billingData?.planCycle)
+                setSelected(billingData?.productName)
                 if (!isContinueClicked) {
                   setActive(selectedPlan[0]?.period_unit)
                   setSelected(selectedPlan[0]?.title)
@@ -701,7 +707,7 @@ export const BillingModal = ({
           </div>
         </Modal.Footer>
       </Modal>
-      {isUpgraded ? (
+      {isUpgraded && !proRatedLoading ? (
         <BillingSummaryModal
           currentPeriodStart={new Date().getTime() / 1000}
           currentPeriodEnd={getFutureDate()}
