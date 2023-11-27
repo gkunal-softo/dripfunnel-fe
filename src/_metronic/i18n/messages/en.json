@@ -1020,12 +1020,8 @@
   "Save & Proceed": "Save & Proceed",
   "Time preference setting": "Time preference setting",
   "Please select your desired timezone and time duration for your campaign to run": "Please select your desired timezone and time duration for your campaign to run",
-  "Upgrade your plan to unlock premium features and elevate your experience with enhanced benefits.": "Upgrade your plan to unlock premium features and elevate your experience with enhanced benefits.",
-  "Coupon Code": "Coupon Code",
   "Select a workflow": "Select a workflow",
-  "Added from": "Added from",
   "Select time preferences": "Select time preferences",
-  "Your current plan (Starter) does not support the Team feature. Please upgrade your subscription to access this.": "Your current plan (Starter) does not support the Team feature. Please upgrade your subscription to access this.",
-  "Upgrade plan": "Upgrade plan",
-  "Add leads": "Add leads"
+  "Add leads": "Add leads",
+  "You haven't created any workflows yet. Please click on Create Workflow to begin.": "You haven't created any workflows yet. Please click on Create Workflow to begin."
 }
