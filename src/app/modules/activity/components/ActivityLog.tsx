@@ -61,9 +61,6 @@ export function ActivityLog() {
 
   useEffect(() => {
     const container = containerRef.current
-    console.log(
-      container && container.scrollTop + container.clientHeight >= container.scrollHeight - 10
-    )
     const handleScroll = () => {
       if (
         container &&
