@@ -51,11 +51,11 @@ export const LinkedInModal = ({
   const linkedinSchema = Yup.object().shape({
     linkedinEmail: Yup.string()
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Linkedin User is required'})),
+      .required(formatMessage({id: 'LinkedIn User is required'})),
     linkedinPassword: Yup.string()
       .min(6, formatMessage({id: 'Minimum 6 characters'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Linkedin Password is required'})),
+      .required(formatMessage({id: 'LinkedIn Password is required'})),
   })
   const linkedinConnect = async (values: any) => {
     try {
@@ -255,8 +255,8 @@ export const LinkedInModal = ({
                             fieldType={'text'}
                             fieldName={'linkedinEmail'}
                             formik={formik}
-                            placeholder={formatMessage({id: 'Linkedin Email'})}
-                            label={formatMessage({id: 'Linkedin Email'})}
+                            placeholder={formatMessage({id: 'LinkedIn Email'})}
+                            label={formatMessage({id: 'LinkedIn Email'})}
                             toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
                             isStarRequired={true}
                           />
@@ -265,8 +265,8 @@ export const LinkedInModal = ({
                             fieldName={'linkedinPassword'}
                             formik={formik}
                             isPassword={true}
-                            placeholder={formatMessage({id: 'Linkedin Password'})}
-                            label={formatMessage({id: 'Linkedin Password'})}
+                            placeholder={formatMessage({id: 'LinkedIn Password'})}
+                            label={formatMessage({id: 'LinkedIn Password'})}
                             toolTipText={formatMessage({
                               id: 'GLOBAL.TOOLTIP.LINKEDIN.PASSWORD',
                             })}
