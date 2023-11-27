@@ -30,6 +30,7 @@ export type leadListObject = {
   createdAt: string
   leadsCount: number
   isScrapeCompleted: boolean
+  expectedLeads: number
 }
 
 export type CampaignObject = {

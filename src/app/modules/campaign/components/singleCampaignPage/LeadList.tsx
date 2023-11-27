@@ -6,6 +6,7 @@ import {dateConvert} from '../../core/models/_dateConvert'
 import {useState} from 'react'
 import {leadListObject} from '../../core/_models'
 import {Link} from 'react-router-dom'
+import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 
 export const LeadList = ({
   lead,
@@ -34,7 +35,6 @@ export const LeadList = ({
       setOpenLeadsDeleteModal(null)
     }
   }
-
   return (
     <>
       <div key={lead.leadListId} className='mb-4 Template-Card-Wrapper'>
@@ -60,8 +60,15 @@ export const LeadList = ({
                   width='16px'
                 />
                 <span className='fw-bold font-size-14 font-weight-600'>
-                  {lead?.leadsCount} {formatMessage({id: 'Leads'})}
+                  {lead?.leadsCount} / {lead?.expectedLeads} {formatMessage({id: 'Leads'})}
                 </span>
+                <div className='mb-n1'>
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: `${lead?.leadsCount} out of ${lead?.expectedLeads} leads have been successfully loaded.`,
+                    })}
+                  />
+                </div>
               </div>
               <span className='font-size-12 font-weight-400 text-muted'>
                 {formatMessage({id: 'All leads'})}
