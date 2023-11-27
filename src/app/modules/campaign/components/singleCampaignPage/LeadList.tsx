@@ -70,7 +70,7 @@ export const LeadList = ({
             <div className='my-3'>
               <div className='d-flex justify-content-md-start mb-0'>
                 <span className='fw-bold font-size-14 font-weight-600'>
-                  {formatMessage({id: 'Crawls status'})}
+                  {formatMessage({id: 'Crawl status'})}
                 </span>
               </div>
               <div
