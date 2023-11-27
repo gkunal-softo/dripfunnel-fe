@@ -19,13 +19,6 @@ export const VariablesMoreOption = ({
             <p className='mb-0 text-dark'>{formatMessage({id: 'City'})}</p>
           </div>
           <div className='separator border-gray-200'></div>
-          <div
-            className='option-padding'
-            onClick={() => appendVariableToPrimaryMsg(' %%industry%% ')}
-          >
-            <p className='mb-0 text-dark'>{formatMessage({id: 'Industry'})}</p>
-          </div>
-          <div className='separator border-gray-200'></div>
           <div className='disable-option-padding'>
             <p className='mb-0 text-dark'>
               <span className='coming-soon'>
