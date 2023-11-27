@@ -47,11 +47,15 @@ export const CampaignModalTab = ({
   }
 
   useEffect(() => {
-    if (!!formik.values.linkedInURL && !formik.errors.linkedInURL && campaignId) {
+    if (
+      !!formik.values.linkedInURL &&
+      !formik.errors.linkedInURL &&
+      campaignId &&
+      formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/')
+    ) {
       fetchLeadCount(formik.values.linkedInURL, campaignId)
     }
   }, [formik.values.linkedInURL, formik.errors.linkedInURL, campaignId])
-
   return (
     <>
       <>
@@ -105,7 +109,7 @@ export const CampaignModalTab = ({
                     />
                   </>
                 )}
-                {!!availableLeads && !validateLoading && (
+                {!formik.errors.linkedInURL && !!availableLeads && !validateLoading && (
                   <div>
                     <span className='fw-bold'>{formatMessage({id: 'Available Leads:'})}&nbsp;</span>
                     <span className='fw-semibold'>
