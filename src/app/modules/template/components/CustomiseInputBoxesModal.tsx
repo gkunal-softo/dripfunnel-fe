@@ -142,7 +142,7 @@ export const CustomiseInputBoxesModal = ({
                   className='variable-buttons'
                   onClick={() => appendVariableToPrimaryMsg(' %%country%% ')}
                 >
-                  {formatMessage({id: 'Country'})}
+                  {formatMessage({id: 'City'})}
                 </button>
                 <OutsideClickHandler onOutsideClick={() => setIsOpenVariables(false)}>
                   <button
