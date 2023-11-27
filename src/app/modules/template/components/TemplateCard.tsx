@@ -81,14 +81,35 @@ export function TemplateCard({
       setFormattedStatus(formattedStatus)
     }
   }, [status])
+
+  const timeDifference = () => {
+    const creationDateTime = DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')
+    const updatedDateTime = DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')
+    const creationMinute = DateTime.fromISO(creationDate).toFormat('H:m:s')
+    const updationMinute = DateTime.fromISO(lastEditedDate).toFormat('H:m:s')
+
+    const diffInMinutes = DateTime.fromFormat(updationMinute, 'H:m:s').diff(
+      DateTime.fromFormat(creationMinute, 'H:m:s'),
+      'minutes'
+    ).minutes
+    return (
+      creationDateTime !== updatedDateTime ||
+      (creationDateTime === updatedDateTime && diffInMinutes > 2)
+    )
+  }
+
   return (
     <>
       <div className='col px-3 template-col'>
         <div className='Template-Card-Wrapper'>
           <div className='card'>
             <div className='image-border p-5'>
-              <div className='d-flex justify-content-between'>
-                {userId && teamId && (
+              <div
+                className={`d-flex ${
+                  timeDifference() ? 'justify-content-between' : 'justify-content-end'
+                }`}
+              >
+                {userId && teamId && timeDifference() && (
                   <div className='font-size-12 view-text'>
                     <span>{formatMessage({id: 'Last edited: '})}</span>
                     {workflowUpdatedBy?.firstName + ' ' + workflowUpdatedBy?.lastName}{' '}
