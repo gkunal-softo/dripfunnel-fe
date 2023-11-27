@@ -28,12 +28,17 @@ export function ActivityLog() {
   const [selectedCampaignId, setSelectedCampaignId] = useState<number>(0)
   const [pageLength, setPageLength] = useState<number>(10)
   const [loader, setLoader] = useState<boolean>(true)
-
+  const [cardLoader, setCardLoader] = useState<boolean>()
   useEffect(() => {
     if ((recentActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
       const getActivityLogs = async () => {
         try {
-          setLoader(true)
+          if (page === 1) {
+            setLoader(true)
+          }
+          if (page > 1) {
+            setCardLoader(true)
+          }
           const {
             data: {data: data, success, errors},
           } = await getUserActivityLogs(page, selectedCampaignId, selectedUserId)
@@ -43,6 +48,8 @@ export function ActivityLog() {
             setTotalActivityCount(totalActivityCount)
             setRecentActivities((prevData: any) => [...prevData, ...activities])
             setLoader(false)
+
+            setCardLoader(false)
           } else {
             errors.forEach((error: string) => {
               toast.error(formatMessage({id: error}))
@@ -161,7 +168,7 @@ export function ActivityLog() {
     setSelectedCampaignId(parseInt(e.target.value))
     setPage(1)
   }
-
+  console.log(cardLoader, page, page > 1)
   return (
     <>
       {loader ? (
@@ -238,14 +245,18 @@ export function ActivityLog() {
                   </div>
                 ) : (
                   <div className='activity-log-container' ref={containerRef}>
-                    {recentActivities.map((activity: Activity, index: number) => (
-                      <ActivityCard
-                        activity={activity}
-                        index={index}
-                        length={recentActivities?.length}
-                        isCampaign={false}
-                      />
-                    ))}
+                    {cardLoader ? (
+                      <Spinner />
+                    ) : (
+                      recentActivities.map((activity: Activity, index: number) => (
+                        <ActivityCard
+                          activity={activity}
+                          index={index}
+                          length={recentActivities?.length}
+                          isCampaign={false}
+                        />
+                      ))
+                    )}
                   </div>
                 )}
               </div>
