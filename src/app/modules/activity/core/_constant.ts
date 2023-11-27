@@ -19,4 +19,6 @@ export enum RequestLimits {
   MESSAGE = 'MESSAGE',
   REQUEST = 'REQUEST',
   SEARCH = 'SEARCH',
+  IFOPEN = 'IFOPEN',
+  IFPREMIUM = 'IFPREMIUM',
 }
