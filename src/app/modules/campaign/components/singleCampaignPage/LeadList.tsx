@@ -39,7 +39,7 @@ export const LeadList = ({
     <>
       <div key={lead.leadListId} className='mb-4 Template-Card-Wrapper'>
         <div className='w-100 d-flex flex-column'>
-          <div className='d-flex flex-row justify-content-between align-items-center m-8'>
+          <div className='d-flex flex-row justify-content-between m-8 align-items-center'>
             <div className='d-flex flex-row'>
               <img
                 src={toAbsoluteUrl('/media/icons/duotune/general/Leads.svg')}
@@ -73,6 +73,24 @@ export const LeadList = ({
               <span className='font-size-12 font-weight-400 text-muted'>
                 {formatMessage({id: 'All leads'})}
               </span>
+            </div>
+            <div className='my-3'>
+              <div className='d-flex justify-content-md-start mb-0'>
+                <span className='fw-bold font-size-14 font-weight-600'>
+                  {formatMessage({id: 'Crawl status'})}
+                </span>
+              </div>
+              <div
+                className={`${
+                  lead?.isScrapeCompleted ? 'complete' : 'bg-warning'
+                } rounded-pill py-2 d-flex justify-content-center`}
+              >
+                <p className='font-size-10 font-weight-500 m-0'>
+                  {lead?.isScrapeCompleted
+                    ? formatMessage({id: 'Completed'})
+                    : formatMessage({id: 'Pending'})}
+                </p>
+              </div>
             </div>
             <div className='my-3'>
               {lead?.linkedInURL ? (
@@ -112,7 +130,7 @@ export const LeadList = ({
               <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead.leadListId)}>
                 <span onClick={() => handleClick(lead.leadListId)}>
                   <img
-                    className='ms-2 mt-4'
+                    className='ms-2'
                     src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
                   />
                 </span>
