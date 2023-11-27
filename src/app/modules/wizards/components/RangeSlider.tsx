@@ -126,7 +126,7 @@ export function RangeSlider({
         <div
           className='custom-slider-limit'
           style={{
-            width: `${((perDayLimit - 1) / fullLimit - 0) * 100}%`,
+            width: `${(perDayLimit / fullLimit) * 100}%`,
           }}
         ></div>
       </div>
