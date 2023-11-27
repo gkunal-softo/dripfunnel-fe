@@ -10,13 +10,18 @@ import {Link, useSearchParams} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {cancelSubscription} from '../core/_requests'
 import useGetBillingData from '../../../hooks/useGetBillingData'
-import {cardDetails} from '../../onboarding/core/_requests'
+import {
+  cardDetails,
+  postProceedToPayment,
+  postProceedToPaymentCard,
+} from '../../onboarding/core/_requests'
 import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 import {PlanCycle} from '../../onboarding/core/_constants'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CancelConfirmationModal} from './CancelConfirmationModal'
 import {CardDetails} from './CardDetails'
+import {Stripe} from '@stripe/stripe-js/types/stripe-js'
 
 export function Billing({
   key,
@@ -33,6 +38,8 @@ export function Billing({
   runCardDetailsApi: boolean
   setRunCardDetailsApi: Dispatch<SetStateAction<boolean>>
 }) {
+  const stripe: any = useStripe()
+  const elements: any = useElements()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
   const {setShowBillingModal, paymentModal, setPaymentModal, priceId} = useAuth()
@@ -86,6 +93,63 @@ export function Billing({
     }
   }
 
+  // const proceedToPayment = async (id: string, priceId: string) => {
+  //   try {
+  //     const {
+  //       data: { data: client_secret, success, errors },
+  //     } = await postProceedToPayment(id, priceId, currencyId === 'inr' ? 'IN' : 'US', couponCode)
+  //     if (success) {
+  //       if (billingStatus === Status.ACTIVE) {
+  //         toast.success(client_secret)
+  //         setPaymentModal(false)
+  //       } else {
+  //         const result = await stripe.confirmCardPayment(client_secret, {
+  //           setup_future_usage: 'off_session',
+  //         })
+  //         if (result.paymentIntent.status === 'succeeded') {
+  //           toast.success(formatMessage({ id: 'Payment Added Successfully' }))
+  //           setPaymentModal(false)
+  //           getBillingDetails()
+  //         }
+  //       }
+  //       getCardDetails()
+  //     }
+  //   } catch (err: any) {
+  //     toast.error(err.message)
+  //   } finally {
+  //     setLoading(false)
+  //   }
+  // }
+
+  // const proceedToCardRePayment = async (selected: string, priceId: string, currencyId: string) => {
+  //   setLoading(true)
+  //   try {
+  //     const {
+  //       data: { data, success, errors },
+  //     } = await postProceedToPaymentCard(
+  //       selected,
+  //       priceId,
+  //       currencyId === 'inr' ? 'IN' : 'US',
+  //       couponCode
+  //     )
+  //     if (success) {
+  //       const result = await stripe.confirmCardPayment(data?.payment_client_secret, {
+  //         setup_future_usage: 'off_session',
+  //       })
+  //       if (result.paymentIntent.status === 'succeeded') {
+  //         toast.success(formatMessage({ id: 'Plan Activated Successfully' }))
+  //         setPaymentModal(false)
+  //         getBillingDetails()
+  //       }
+  //     }
+  //     getCardDetails()
+  //   } catch (err: any) {
+  //     console.log(err)
+  //   } finally {
+  //     setLoading(false)
+  //   }
+  // }
+
   function getFutureDate(): number {
     const currentDate = new Date()
 
@@ -112,6 +176,8 @@ export function Billing({
         data: {data, success},
       } = await cardDetails()
       if (success) {
+        console.log(data)
+
         setCardDigits(data?.card?.last4)
         setCardBillingDetails(data?.billing_details)
         setExpiryDateMonth(data?.card?.exp_month)
@@ -137,8 +203,6 @@ export function Billing({
     }
   }, [runCardDetailsApi, updateCardDetails])
 
-  return <AddCardModal />
-
   return (
     <>
       {billingData && Object.keys(billingData).length !== 0 && (
@@ -146,8 +210,8 @@ export function Billing({
           <div className='card-body'>
             <span className='card-label fs-5 fw-bold '>{formatMessage({id: 'Billing'})}</span>
             <div className='d-flex flex-column flex-md-row justify-content-between'>
-              <div className='d-flex flex-column col-md-6'>
-                <div className=' row bg-gray-100 mx-0 gap-3 padding-16px h-75 mt-5 mb-5 mb-md-0'>
+              <div className='bg-gray-100 d-flex flex-column col-md-6'>
+                <div className=' row  mx-0 gap-3 padding-16px h-75 mt-5 mb-5 mb-md-0'>
                   <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
                     <p className='col-6 mb-0 pb-3 text-gray-700 font-size-13'>
                       {formatMessage({id: 'Current Plan'})}
@@ -243,22 +307,24 @@ export function Billing({
                   </div>
                 </div>
                 {scheduleDowngradeData && (
-                  <div className='mt-3 bg-gray-100 p-3'>{`You have opted to downgrade the plan from ${billingData?.productName} - ${
-                    billingData?.planCycle + 'ly'
-                  } to ${scheduleDowngradeData?.planName} - ${
-                    scheduleDowngradeData?.period_unit + 'ly'
-                  } which will be done on ${new Date(
-                    scheduleDowngradeData?.planStarts * 1000
-                  ).toDateString()}`}</div>
+                  <div className='mt-3 bg-white'>
+                    <div className='mt-3 bg-gray-100 p-3 '>{`You have opted to downgrade the plan from ${billingData?.productName} - ${
+                      billingData?.planCycle + 'ly'
+                    } to ${scheduleDowngradeData?.planName} - ${
+                      scheduleDowngradeData?.period_unit + 'ly'
+                    } which will be done on ${new Date(
+                      scheduleDowngradeData?.planStarts * 1000
+                    ).toDateString()}`}</div>
+                  </div>
                 )}
               </div>
-              {!(billingData?.status === Status.TRIAL) && cardDigits ? (
+              {cardDigits && (
                 <>
                   <div className=''>
                     <CardDetails />
                   </div>
                 </>
-              ) : null}
+              )}
             </div>
 
             <div className='d-flex mt-5 gap-3 flex-wrap'>
@@ -328,6 +394,9 @@ export function Billing({
         getCardDetails={getCardDetails}
         billingStatus={billingData?.status}
         currencyId={billingData?.currency}
+        elements={elements}
+        stripe={stripe}
+        setRunCardDetailsApi={setRunCardDetailsApi}
       />
       <CancelConfirmationModal
         showGeneralModal={showCancelModal}

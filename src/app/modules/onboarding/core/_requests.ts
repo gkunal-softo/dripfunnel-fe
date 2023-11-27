@@ -58,14 +58,8 @@ export const putLinkedInOTP = (linkedinOtp: string) => {
   })
 }
 //proceed to payment
-export const postProceedToPayment = (
-  paymentToken: string,
-  priceId: string,
-  currencyId: string,
-  promoCode?: string
-) => {
+export const postProceedToPayment = (priceId: string, currencyId: string, promoCode?: string) => {
   const payload = {
-    paymentToken,
     priceId,
     currencyId,
     promoCode,
@@ -76,11 +70,31 @@ export const postProceedToPayment = (
     },
   })
 
-//  return axios.post(`${API_URL}/billing/create-setup-intent`, payload, {
-//     validateStatus() {
-//       return true
-//     },
+  //  return axios.post(`${API_URL}/billing/create-setup-intent`, payload, {
+  //     validateStatus() {
+  //       return true
+  //     },
   // })
+}
+
+export const changeCard = (paymentToken: string) => {
+  const payload = {
+    paymentToken,
+  }
+
+  return axios.post(`${API_URL}/billing/create-setup-intent`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const confirmCardChange = () => {
+  return axios.get(`${API_URL}/billing/confirm-card-change`, {
+    validateStatus() {
+      return true
+    },
+  })
 }
 
 export const handleDownGradeApi = (

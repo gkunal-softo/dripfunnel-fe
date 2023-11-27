@@ -707,7 +707,7 @@ export const BillingModal = ({
           </div>
         </Modal.Footer>
       </Modal>
-      {isUpgraded && !proRatedLoading ? (
+      {isUpgraded ? (
         <BillingSummaryModal
           currentPeriodStart={new Date().getTime() / 1000}
           currentPeriodEnd={getFutureDate()}

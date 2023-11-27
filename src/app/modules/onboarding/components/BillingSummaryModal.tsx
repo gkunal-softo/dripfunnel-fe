@@ -370,7 +370,8 @@ export const BillingSummaryModal = ({
               buttonText={
                 isPlanUpgraded ||
                 billingData?.status === Status.CANCELED ||
-                billingData?.status === Status.TRIAL
+                billingData?.status === Status.TRIAL ||
+                billingData?.status === 'past_due'
                   ? formatMessage({id: 'Proceed to Payment'})
                   : formatMessage({id: 'Change Subscription'})
               }
@@ -383,11 +384,15 @@ export const BillingSummaryModal = ({
                   !(
                     isPlanUpgraded ||
                     billingData?.status === Status.CANCELED ||
-                    billingData?.status === Status.TRIAL
+                    billingData?.status === Status.TRIAL ||
+                    billingData?.status === 'past_due'
                   )
                 ) {
                   handleDowngrade(selected, priceId, billingData?.currency, true)
                 } else {
+                  if (isPlanUpgraded) {
+                    setBillingClick('card')
+                  }
                   setShowBillingSummary(false)
                   setBillingClick('')
                   setPaymentModal(true)

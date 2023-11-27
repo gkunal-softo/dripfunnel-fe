@@ -22,6 +22,7 @@ export const BasicButton = ({
   darkTheme,
   btnColor,
   img,
+  type,
 }: {
   buttonText?: string
   height?: string
@@ -43,13 +44,14 @@ export const BasicButton = ({
   darkTheme?: boolean
   btnColor?: string
   img?: string
+  type?: string
 }) => {
   const {formatMessage} = useIntl()
   const [isHovered, setIsHovered] = useState(false)
   return (
     <button
       id={id ? id : ''}
-      type='button'
+      type={type ? 'submit' : 'button'}
       className={`h-${height} ${loading ? 'opacity-50' : ''}  ${hidden ? 'd-none' : ''}
       ${investorCard ? '' : `min-w-${minWidth ? `${minWidth}px` : '150px'} `}
       btn d-flex align-items-center justify-content-center custom-button-property ${btnColor} ${customClass} w-${width} ${
