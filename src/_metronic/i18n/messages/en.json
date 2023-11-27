@@ -1001,5 +1001,6 @@
   "Are you sure, you want to cancel  your plan?": "Are you sure, you want to cancel  your plan?",
   " your plan?": " your plan?",
   "Are you sure, you want to ": "Are you sure, you want to ",
-  "Activate Subscription": "Activate Subscription"
+  "Activate Subscription": "Activate Subscription",
+  "{{lead?.leadsCount}} out of {{lead?.expectedLeads}} leads have been successfully loaded.": "{{lead?.leadsCount}} out of {{lead?.expectedLeads}} leads have been successfully loaded."
 }
