@@ -234,20 +234,9 @@ export const LinkedInModal = ({
               </div>
               {!loading ? (
                 <div className='col-12 mt-10'>
-                  <div className='font-size-14 mb-24px'>
-                    <span className='fw-bold'>
-                      {formatMessage({id: 'Your Linkedin credentials are fully encrypted'})}
-                    </span>
+                  <div className='font-size-14 mb-24px text-black '>
                     {formatMessage({
-                      id: ' and required to perform automated actions in background.',
-                    })}
-                    <span className='fw-bold'>
-                      {formatMessage({
-                        id: ' We do not have direct access and control over your Linkedin',
-                      })}
-                    </span>
-                    {formatMessage({
-                      id: ' account and you can deactivate this connection in your settings anytime.',
+                      id: 'We require access to your LinkedIn to run campaigns from your account. Rest assured, our access is secure, encrypted, and you retain the option to disconnect at any time.',
                     })}
                   </div>
                   <Formik
