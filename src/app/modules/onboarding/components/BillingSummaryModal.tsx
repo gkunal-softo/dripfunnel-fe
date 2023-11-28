@@ -376,7 +376,7 @@ export const BillingSummaryModal = ({
           </div>
           {billingData?.status === Status.TRIAL && (
             <div className='d-flex justify-content-between font-size-16 fw-bold'>
-              {formatMessage({id: 'Warning: Trail will end if you proceed to payment'})}
+              {formatMessage({id: 'Warning: Trial will end if you proceed to payment'})}
             </div>
           )}
         </Modal.Body>
