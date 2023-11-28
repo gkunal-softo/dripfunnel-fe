@@ -170,7 +170,6 @@ export function ActivityLog() {
     setSelectedCampaignId(parseInt(e.target.value))
     setPage(1)
   }
-  console.log(cardLoader, page, page > 1)
   return (
     <>
       {loader ? (
