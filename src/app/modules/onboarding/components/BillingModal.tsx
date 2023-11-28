@@ -188,15 +188,13 @@ export const BillingModal = ({
     }
   }, [active, plans])
 
-  console.log(active, 'active')
-
   const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
       if (upgrade) {
         setLoading(true)
         const {
           data: {success, errors},
-        } = await updateBillingAccess(selected, price_id, currencyCode)
+        } = await updateBillingAccess(selected, price_id, currencyCode!)
         if (success) {
           setLoading(false)
           setModalShow(false)
@@ -227,34 +225,13 @@ export const BillingModal = ({
     }
   }
 
-  useEffect(() => {
-    const getTimeZone = async () => {
-      try {
-        const {
-          data: {
-            data: {country: country_name},
-          },
-        } = await getLocation()
-        if (country_name === 'India') {
-          setSelectedCurrency('INR')
-          setCurrencyCode('INR')
-        } else {
-          setSelectedCurrency('USD')
-          setCurrencyCode('USD')
-        }
-      } catch (err) {
-        setCurrencyCode('INR')
-        console.log(err)
-      }
-    }
-    getTimeZone()
-  }, [])
-
   const getAllPlans = async () => {
     try {
+      const response = await fetch(`https://api.ipify.org/`)
+      const ip: any = await response.text()
       const {
         data: {data, success, errors},
-      } = await getPlans(currencyCode)
+      } = await getPlans(ip, currencyCode)
       if (success) {
         setPlans(data)
       }
@@ -449,8 +426,8 @@ export const BillingModal = ({
                   value={selectedCurrency}
                   onChange={handleCurrencyChange}
                 >
-                  <option value='USD'>{formatMessage({id: 'USD'})}</option>
                   <option value='INR'>{formatMessage({id: 'INR'})}</option>
+                  <option value='USD'>{formatMessage({id: 'USD'})}</option>
                 </select>
               </div>
             </div>
@@ -665,12 +642,16 @@ export const BillingModal = ({
                 isNotAllowedDownGraded ||
                 (priceId === currentPriceId &&
                   !(
-                    billingData?.status === Status.TRIAL || billingData?.status === Status.CANCELED
+                    billingData?.status === Status.TRIAL ||
+                    billingData?.status === Status.CANCELED ||
+                    billingData?.status === Status.INCOMPLETE_EXPIRED
                   ) &&
                   location.pathname.includes('/settings'))
               }
               buttonText={
-                location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
+                location.pathname.includes('/settings') ||
+                billingData?.status === Status.CANCELED ||
+                billingData?.status === Status.INCOMPLETE_EXPIRED
                   ? formatMessage({id: 'Proceed'})
                   : formatMessage({id: 'Continue'})
               }
@@ -707,7 +688,7 @@ export const BillingModal = ({
           </div>
         </Modal.Footer>
       </Modal>
-      {isUpgraded && !proRatedLoading ? (
+      {isUpgraded ? (
         <BillingSummaryModal
           currentPeriodStart={new Date().getTime() / 1000}
           currentPeriodEnd={getFutureDate()}

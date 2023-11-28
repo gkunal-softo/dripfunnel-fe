@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
-import {getPlans, provisionResources} from '../../onboarding/core/_requests'
+import {getIpAddress, getPlans, provisionResources} from '../../onboarding/core/_requests'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {updateBillingAccess} from '../../profile/core/_requests'
@@ -79,23 +79,28 @@ export const OnboardingPage = () => {
   const getAllPlans = async () => {
     try {
       setApiLoading(true)
+      const response = await fetch(`https://api.ipify.org/`)
+      const ip: any = await response.text()
       const {
         data: {data, success, errors},
-      } = await getPlans(currencyCode)
+      } = await getPlans(ip, currencyCode)
+
       if (success) {
-        setApiLoading(false)
         const defaultPlan = data.filter((plan: any) => {
-          if (currencyCode === 'INR') {
+          if (plan.currency_code === 'INR') {
             return plan?.default === 'true'
-          } else if (currencyCode === 'USD') {
+          } else if (plan.currency_code === 'USD') {
             return plan?.default === 'true'
           }
         })
+        setApiLoading(false)
         setSelectedPlan(defaultPlan)
       }
     } catch (err) {
       setApiLoading(false)
       console.log(err)
+    } finally {
+      setApiLoading(false)
     }
   }
 
@@ -117,30 +122,28 @@ export const OnboardingPage = () => {
     }
   }, [])
   useEffect(() => {
-    if (currencyCode) {
-      getAllPlans()
-    }
+    getAllPlans()
   }, [currencyCode])
 
-  useEffect(() => {
-    const getTimeZone = async () => {
-      try {
-        const {
-          data: {
-            data: {country: country_name},
-          },
-        } = await getLocation()
-        if (country_name === 'India') {
-          setCurrencyCode('INR')
-        } else {
-          setCurrencyCode('USD')
-        }
-      } catch (err) {
-        console.log(err)
-      }
-    }
-    getTimeZone()
-  }, [])
+  // useEffect(() => {
+  //   const getTimeZone = async () => {
+  //     try {
+  //       const {
+  //         data: {
+  //           data: {country: country_name},
+  //         },
+  //       } = await getLocation()
+  //       if (country_name === 'India') {
+  //         setCurrencyCode('INR')
+  //       } else {
+  //         setCurrencyCode('USD')
+  //       }
+  //     } catch (err) {
+  //       console.log(err)
+  //     }
+  //   }
+  //   getTimeZone()
+  // }, [])
 
   return (
     <>
