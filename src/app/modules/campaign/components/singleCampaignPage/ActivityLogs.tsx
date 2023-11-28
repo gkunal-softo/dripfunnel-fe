@@ -17,12 +17,18 @@ export const ActivityLogs = () => {
   const [pageLength, setPageLength] = useState<number>(10)
   const [loader, setLoader] = useState<boolean>(false)
   const {formatMessage} = useIntl()
+  const [cardLoader, setCardLoader] = useState<boolean>()
 
   useEffect(() => {
     if ((allActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
       const getActivityLogs = async () => {
         try {
-          setLoader(true)
+          if (page === 1) {
+            setLoader(true)
+          }
+          if (page > 1) {
+            setCardLoader(true)
+          }
           if (campaignId) {
             const campaignValue = parseInt(campaignId, 10)
             const {
@@ -34,8 +40,10 @@ export const ActivityLogs = () => {
               setAllActivities((prevData: any) => [...prevData, ...activities])
               setTotalActivityCount(totalActivityCount)
               setLoader(false)
+              setCardLoader(false)
             } else {
               setLoader(false)
+              setCardLoader(false)
               errors.forEach((error: string) => {
                 toast.error(formatMessage({id: error}))
               })
@@ -45,6 +53,7 @@ export const ActivityLogs = () => {
           }
         } catch (error: any) {
           setLoader(false)
+          setCardLoader(false)
           console.log(error)
         }
       }
@@ -98,6 +107,13 @@ export const ActivityLogs = () => {
                       isCampaign={true}
                     />
                   ))}
+                  {cardLoader && (
+                    <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
+                      <div className='d-flex align-items-center me-2 position-relative'>
+                        <Spinner isActivityLoader={true} />
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

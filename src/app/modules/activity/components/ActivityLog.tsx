@@ -48,14 +48,16 @@ export function ActivityLog() {
             setTotalActivityCount(totalActivityCount)
             setRecentActivities((prevData: any) => [...prevData, ...activities])
             setLoader(false)
-
             setCardLoader(false)
           } else {
+            setLoader(false)
+            setCardLoader(false)
             errors.forEach((error: string) => {
               toast.error(formatMessage({id: error}))
             })
           }
         } catch (error: any) {
+          setCardLoader(false)
           setLoader(false)
           console.log(error)
         }
