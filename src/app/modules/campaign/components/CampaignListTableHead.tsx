@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {CampaignListTableBody} from './CampaignListTableBody'
 import '../styles/_campaign.scss'
-import {User, campaignObject} from '../core/_models'
+import {Analytics, User, campaignObject} from '../core/_models'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 import {useAuth} from '../../auth'
 import {AddCardModal} from '../../onboarding/views/AddCardModal'
@@ -13,12 +13,15 @@ export const CampaignListTableHead = ({
   campaignsData,
   getCampaignsList,
   checkedValue,
+  campaignAnalyticsData,
 }: {
   campaignsData: campaignObject[]
   getCampaignsList: (value?: string) => void
   checkedValue: boolean
+  campaignAnalyticsData: Analytics[]
 }) => {
   const {billingData} = useAuth()
+  const [campaignList, setCampaignList] = useState<campaignObject[]>([])
 
   const getCardDetails = async () => {
     try {
@@ -40,12 +43,27 @@ export const CampaignListTableHead = ({
     }
   }, [])
 
+  useEffect(() => {
+    const campaignObject: any = {}
+    campaignAnalyticsData?.forEach((item: Analytics) => {
+      campaignObject[item.campaignId] = item
+    })
+    const finalList = campaignsData?.map((item: campaignObject) => {
+      const campaignValue = campaignObject[item.campaignId]
+      return {
+        ...item,
+        ...(campaignValue || {}),
+      }
+    })
+    setCampaignList(finalList)
+  }, [campaignsData, campaignAnalyticsData])
+
   return (
     <>
       {windowSize.width > 450 ? (
         <div className='table-responsive'>
           <table className='table table-hover campaigns-table'>
-            {campaignsData.map((item: campaignObject) => (
+            {campaignList.map((item: campaignObject) => (
               <>
                 <CampaignListTableBody
                   key={item.campaignId}
@@ -54,8 +72,8 @@ export const CampaignListTableHead = ({
                   progressPercent={'40'}
                   listOfLeads={'1'}
                   allLeads={'55'}
-                  acceptanceRate={'67'}
-                  replyRate={'100'}
+                  acceptanceRate={item.acceptanceRate}
+                  replyRate={item.replyRate}
                   createdAtDate={item.createdAt}
                   status={item.status}
                   getCampaignsList={getCampaignsList}

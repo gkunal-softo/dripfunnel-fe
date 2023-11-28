@@ -40,8 +40,8 @@ export const CampaignListTableBody = ({
   progressPercent: string
   listOfLeads: string
   allLeads: string
-  acceptanceRate: string
-  replyRate: string
+  acceptanceRate: string | undefined
+  replyRate: string | undefined
   createdAtDate: string
   status: string
   getCampaignsList: (value?: string) => void
@@ -256,7 +256,7 @@ export const CampaignListTableBody = ({
                   width='20px'
                 />
                 <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {acceptanceRate}%{' '}
+                  {acceptanceRate}
                   <span className='ps-2'>
                     {' '}
                     <ToolTipUI
@@ -278,7 +278,7 @@ export const CampaignListTableBody = ({
                   width='20px'
                 />
                 <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {replyRate}%
+                  {replyRate}
                   <span className='ps-2'>
                     {' '}
                     <ToolTipUI
@@ -537,7 +537,7 @@ export const CampaignListTableBody = ({
                   width='12px'
                 />
                 <span className='fw-bold text-black font-size-12 font-weight-600'>
-                  {acceptanceRate}%{' '}
+                  {acceptanceRate}
                 </span>
               </div>
               <div className='text-black d-flex text-nowrap'>
