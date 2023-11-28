@@ -103,7 +103,6 @@ const TreeStructure = ({
   actionIDs: string[]
 }) => {
   //useStates
-  console.log('ho')
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
   const {formatMessage} = useIntl()
 
