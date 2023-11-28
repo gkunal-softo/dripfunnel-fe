@@ -21,7 +21,7 @@ export const CampaignListTableHead = ({
   campaignAnalyticsData: Analytics[]
 }) => {
   const {billingData} = useAuth()
-  const [campaignList, setCampaignList] = useState<any>([])
+  const [campaignList, setCampaignList] = useState<campaignObject[]>([])
 
   const getCardDetails = async () => {
     try {
