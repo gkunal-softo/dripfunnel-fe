@@ -184,7 +184,7 @@ export const CampaignListTableBody = ({
                         height='16px'
                         width='16px'
                       />
-                      <p className='font-size-14 font-weight-600 m-0 '>
+                      <p className='font-size-14 font-weight-600 m-0 linkedin-text-hover'>
                         <a href={user.linkedin_url} className='linkedin-text' target='_blank'>
                           {user?.linkedin_name}
                         </a>
