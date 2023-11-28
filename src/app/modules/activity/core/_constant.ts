@@ -10,7 +10,7 @@ export enum Limits {
 }
 
 export enum RequestLimits {
-  EMAILREQUEST = 'EMAILREQUEST', //
+  EMAILREQUEST = 'EMAILREQUEST',
 
   LIKE = 'LIKE_A_POST',
   VIEW = 'VIEW_PROFILE',
@@ -21,9 +21,9 @@ export enum RequestLimits {
   ENDORSEMENT = 'ENDORSE_SKILLS',
   MESSAGE = 'MESSAGE',
 
-  REQUEST = 'REQUEST', //
-  SEARCH = 'SEARCH', //
-  IF_PREMIUM = 'IF_PREMIUM', //
+  REQUEST = 'REQUEST',
+  SEARCH = 'SEARCH',
+  IF_PREMIUM = 'IF_PREMIUM',
 
   SEND_AN_INVITE = 'SEND_AN_INVITE',
   IF_OPEN_PROFILE = 'IF_OPEN_PROFILE',
