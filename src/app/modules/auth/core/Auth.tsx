@@ -83,14 +83,16 @@ type AuthContextProps = {
   setCouponCode: Dispatch<SetStateAction<any>>
   teamLength: number
   setTeamLength: Dispatch<SetStateAction<number>>
-  selectedCurrency: string
-  setSelectedCurrency: Dispatch<SetStateAction<string>>
-  currencyCode: string
-  setCurrencyCode: Dispatch<SetStateAction<string>>
+  selectedCurrency: string | undefined
+  setSelectedCurrency: Dispatch<SetStateAction<string | undefined>>
+  currencyCode: string | undefined
+  setCurrencyCode: Dispatch<SetStateAction<string | undefined>>
   scheduleDowngradeData: any
   setScheduleDowngradeData: Dispatch<SetStateAction<any>>
   proRatedLoading: boolean
   setProRatedLoading: Dispatch<SetStateAction<boolean>>
+  workflowActionValue: string
+  setworkflowActionValue: Dispatch<SetStateAction<string>>
 }
 
 const initAuthContextPropsState = {
@@ -162,14 +164,16 @@ const initAuthContextPropsState = {
   setCouponCode: () => {},
   teamLength: 0,
   setTeamLength: () => {},
-  selectedCurrency: 'INR',
+  selectedCurrency: undefined,
   setSelectedCurrency: () => {},
-  currencyCode: 'INR',
+  currencyCode: undefined,
   setCurrencyCode: () => {},
   scheduleDowngradeData: undefined,
   setScheduleDowngradeData: () => {},
   proRatedLoading: false,
   setProRatedLoading: () => {},
+  workflowActionValue: '',
+  setworkflowActionValue: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -212,10 +216,11 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [invalidCoupon, setInvalidCoupon] = useState<string>('')
   const [couponCode, setCouponCode] = useState<string>('')
   const [teamLength, setTeamLength] = useState<number>(0)
-  const [selectedCurrency, setSelectedCurrency] = useState<string>('INR')
-  const [currencyCode, setCurrencyCode] = useState('INR')
+  const [selectedCurrency, setSelectedCurrency] = useState<string | undefined>()
+  const [currencyCode, setCurrencyCode] = useState<string | undefined>()
   const [scheduleDowngradeData, setScheduleDowngradeData] = useState<any>()
   const [proRatedLoading, setProRatedLoading] = useState<boolean>(false)
+  const [workflowActionValue, setworkflowActionValue] = useState<string>('')
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -317,6 +322,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setScheduleDowngradeData,
         proRatedLoading,
         setProRatedLoading,
+        workflowActionValue,
+        setworkflowActionValue,
       }}
     >
       {children}

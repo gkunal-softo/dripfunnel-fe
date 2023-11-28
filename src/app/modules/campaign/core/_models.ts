@@ -18,6 +18,7 @@ export type campaignObject = {
   user?: User
   acceptanceRate?: string
   replyRate?: string
+  leadLists?: leadListObject[]
 }
 
 export type newCampaignObject = {
@@ -33,6 +34,10 @@ export type leadListObject = {
   leadsCount: number
   isScrapeCompleted: boolean
   expectedLeads: number
+  updatedAt: string
+  userId: number
+  teamId: number
+  campaignId: number
 }
 
 export type CampaignObject = {

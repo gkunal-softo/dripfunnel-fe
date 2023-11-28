@@ -17,6 +17,7 @@ export const BillingSummaryModal = ({
   active,
   isPlanUpgraded,
   TotalProrationAmount, // setIsUpgraded,
+  paymentModalLoading,
 }: {
   currentPeriodStart: number
   currentPeriodEnd: number
@@ -26,6 +27,7 @@ export const BillingSummaryModal = ({
   active?: any
   isPlanUpgraded?: boolean
   TotalProrationAmount?: any
+  paymentModalLoading?: boolean
   // setIsUpgraded?: Dispatch<SetStateAction<boolean>>
 }) => {
   const [loading, setLoading] = useState<boolean>(false)
@@ -58,6 +60,8 @@ export const BillingSummaryModal = ({
   } = useAuth()
   const {getBillingDetailsAPI} = useGetBillingData()
   const {formatMessage} = useIntl()
+
+  console.log(paymentModalLoading)
 
   const handleDowngrade = async (
     selected: string,
@@ -210,38 +214,46 @@ export const BillingSummaryModal = ({
           </div>
         </Modal.Header>
         <Modal.Body className='py-3'>
-          {billingData?.status !== Status.CANCELED && billingData?.status !== Status.TRIAL && (
-            <div className='info-card mb-3'>
-              {isPlanUpgraded ? (
-                <>
-                  <div className='fw-bold font-size-20 p-2 text-clre88'>
-                    {formatMessage({id: 'Upgrading'})}
-                  </div>
-                  <div className='p-2 font-size-14 info-card-description'>
-                    {formatMessage({
-                      id: 'You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
-                    })}
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className='fw-bold font-size-20 p-2 text-clre88'>
-                    {formatMessage({id: 'Downgrading'})}
-                  </div>
-                  <div className='px-2 font-size-14 info-card-description'>
-                    {formatMessage({
-                      id: `The existing subscription  ${billingData?.productName} - ${
-                        billingData?.planCycle + 'ly'
-                      } will remain active till ${new Date(
-                        currentPeriodEnd * 1000
-                      ).toDateString()} and the account will be switched to ${selected} - ${
-                        active + 'ly'
-                      } and charged afterwards`,
-                    })}
-                  </div>
-                </>
+          {!(
+            billingData?.status === Status.INCOMPLETE ||
+            billingData?.status === Status.PASTDUE ||
+            billingData?.status === Status.INCOMPLETE_EXPIRED
+          ) && (
+            <>
+              {billingData?.status !== Status.CANCELED && billingData?.status !== Status.TRIAL && (
+                <div className='info-card mb-3'>
+                  {isPlanUpgraded ? (
+                    <>
+                      <div className='fw-bold font-size-20 p-2 text-clre88'>
+                        {formatMessage({id: 'Upgrading'})}
+                      </div>
+                      <div className='p-2 font-size-14 info-card-description'>
+                        {formatMessage({
+                          id: 'You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
+                        })}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className='fw-bold font-size-20 p-2 text-clre88'>
+                        {formatMessage({id: 'Downgrading'})}
+                      </div>
+                      <div className='px-2 font-size-14 info-card-description'>
+                        {formatMessage({
+                          id: `The existing subscription  ${billingData?.productName} - ${
+                            billingData?.planCycle + 'ly'
+                          } will remain active till ${new Date(
+                            currentPeriodEnd * 1000
+                          ).toDateString()} and the account will be switched to ${selected} - ${
+                            active + 'ly'
+                          } and charged afterwards`,
+                        })}
+                      </div>
+                    </>
+                  )}
+                </div>
               )}
-            </div>
+            </>
           )}
 
           <div className='mb-5'>
@@ -362,6 +374,11 @@ export const BillingSummaryModal = ({
               {(parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}
             </span>
           </div>
+          {billingData?.status === Status.TRIAL && (
+            <div className='d-flex justify-content-between font-size-16 fw-bold'>
+              {formatMessage({id: 'Warning: Trial will end if you proceed to payment'})}
+            </div>
+          )}
         </Modal.Body>
 
         <Modal.Footer>
@@ -370,24 +387,37 @@ export const BillingSummaryModal = ({
               buttonText={
                 isPlanUpgraded ||
                 billingData?.status === Status.CANCELED ||
-                billingData?.status === Status.TRIAL
+                billingData?.status === Status.TRIAL ||
+                billingData?.status === Status.PASTDUE ||
+                billingData?.status === Status.INCOMPLETE ||
+                billingData?.status === Status.INCOMPLETE_EXPIRED
                   ? formatMessage({id: 'Proceed to Payment'})
                   : formatMessage({id: 'Change Subscription'})
               }
               height='44px'
               color='#4776E6'
               textColor='white'
-              loading={loading}
+              loading={paymentModalLoading || loading}
               onClick={() => {
                 if (
                   !(
                     isPlanUpgraded ||
                     billingData?.status === Status.CANCELED ||
-                    billingData?.status === Status.TRIAL
+                    billingData?.status === Status.TRIAL ||
+                    billingData?.status === Status.INCOMPLETE ||
+                    billingData?.status === Status.PASTDUE ||
+                    billingData?.status === Status.INCOMPLETE_EXPIRED
                   )
                 ) {
                   handleDowngrade(selected, priceId, billingData?.currency, true)
                 } else {
+                  if (
+                    isPlanUpgraded ||
+                    billingData?.status === Status.INCOMPLETE ||
+                    billingData?.status === Status.PASTDUE
+                  ) {
+                    setBillingClick('card')
+                  }
                   setShowBillingSummary(false)
                   setBillingClick('')
                   setPaymentModal(true)
