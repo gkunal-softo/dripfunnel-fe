@@ -1,4 +1,4 @@
-import React, {CSSProperties, useEffect, useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
@@ -159,14 +159,6 @@ export const CampaignListTableBody = ({
       }
     })
   }, [])
-
-  const override: CSSProperties = {
-    display: 'block',
-    margin: '0 auto',
-    borderColor: 'red',
-  }
-  let [loading, setLoading] = useState(true)
-  let [color, setColor] = useState('#ffffff')
 
   return (
     <>
