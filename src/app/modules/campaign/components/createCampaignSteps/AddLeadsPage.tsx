@@ -14,6 +14,7 @@ import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {LeadList} from '../singleCampaignPage/LeadList'
 import {PageHeading} from '../../../template/components/PageHeading'
 import {Roles, campaignDetailsBreadCrumbs} from '../../../profile/core/_constants'
+import NoDataPage from '../../../widgets/components/NoDataPage'
 
 export const AddLeadsPage = ({
   submitStep,
@@ -142,13 +143,12 @@ export const AddLeadsPage = ({
                   </div>
                 )}
                 {leadlist.length === 0 && (
-                  <div className='add-leads-container ms-15'>
-                    <img src={addImg} height='280px' width='290px' />
-                    <p className='fw-bold mt-11 font-weight-600 font-size-14'>
-                      {formatMessage({
+                  <div>
+                    <NoDataPage
+                      noDataText={formatMessage({
                         id: 'Looks like there are no leads added yet, start adding leads from LinkedIn.',
                       })}
-                    </p>
+                    />
                   </div>
                 )}
               </div>
