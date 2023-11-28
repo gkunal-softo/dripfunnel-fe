@@ -28,7 +28,7 @@ export const getPlans = (ip: string, currencyCode?: string) => {
     validateStatus() {
       return true
     },
-  })
+  });
 }
 
 export const getIpAddress = () => {
