@@ -102,7 +102,7 @@ const LeadFilter = ({
                 </form>
               </div>
             </div>
-            <div className='col-lg-7 col-md-7 col-xl-7 col-12  d-flex justify-content-end mb-3 pe-0 gap-3'>
+            <div className='col-lg-7 col-md-7 col-xl-7 col-12  d-flex justify-content-end mb-4 pe-0 gap-3'>
               {/* <div className='height-36px border bg-white d-flex align-items-center rounded'>
             <Dropdown className='dropdown-container '>
               <Dropdown.Toggle

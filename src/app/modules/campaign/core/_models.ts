@@ -29,6 +29,7 @@ export type leadListObject = {
   linkedInURL: string
   createdAt: string
   leadsCount: number
+  isScrapeCompleted: boolean
   expectedLeads: number
 }
 
