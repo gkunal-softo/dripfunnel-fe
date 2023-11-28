@@ -140,7 +140,7 @@ export const CustomiseInputBoxesModal = ({
                 </button>
                 <button
                   className='variable-buttons'
-                  onClick={() => appendVariableToPrimaryMsg(' %%country%% ')}
+                  onClick={() => appendVariableToPrimaryMsg(' %%city%% ')}
                 >
                   {formatMessage({id: 'City'})}
                 </button>
@@ -184,7 +184,7 @@ export const CustomiseInputBoxesModal = ({
                 value={primaryMsg}
                 ref={textAreaRef}
                 onFocus={handleInputFocus}
-                style={{height: '120px'}}
+                rows={4}
               ></textarea>
               {msgErr && (
                 <p className='text-danger'>{formatMessage({id: 'Please enter message.'})}</p>
@@ -192,7 +192,11 @@ export const CustomiseInputBoxesModal = ({
             </div>
             <Accordion flush>
               <Accordion.Item eventKey='0'>
-                <Accordion.Header className='input-accordion p-0 mt-4'>
+                <Accordion.Header
+                  className={`${
+                    secondaryMsg ? 'accordion-highlight' : ''
+                  } input-accordion p-0 mt-4`}
+                >
                   <div className='font-size-14 text-black fw-normal'>
                     {formatMessage({id: 'Alternate message (optional)'})}
                   </div>

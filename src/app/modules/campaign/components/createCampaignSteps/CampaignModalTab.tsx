@@ -15,12 +15,14 @@ export const CampaignModalTab = ({
   campaignId,
   availableLeads,
   setAvailableLeads,
+  setNameConstant,
 }: {
   formik?: any
   setKey: (value: number) => void
   campaignId: string | undefined
   availableLeads: number
   setAvailableLeads: Dispatch<SetStateAction<number>>
+  setNameConstant: (value: string) => void
 }) => {
   const {formatMessage} = useIntl()
   const {CSVReader} = useCSVReader()
@@ -64,7 +66,10 @@ export const CampaignModalTab = ({
           className='font-size-13'
           ulClassName='text-muted  dark-border setting-tabs'
           activityClassName='bg-primary'
-          onClick={(event, tab) => setKey(tab)}
+          onClick={(event, tab) => {
+            setNameConstant(formik.values.name)
+            setKey(tab)
+          }}
         >
           <Tab
             title={formatMessage({id: 'Linkedin Search URL'})}

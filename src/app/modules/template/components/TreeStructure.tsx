@@ -30,6 +30,7 @@ import {updateWorkflowStep, deleteWorkflowStep} from '../core/_requests'
 import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
 import {getEnableDisableList} from '../core/_workflowUtil'
+import {useAuth} from '../../auth'
 
 const TreeStructure = ({
   node,
@@ -109,6 +110,7 @@ const TreeStructure = ({
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [buttonClick, setButtonClick] = useState<boolean>(false)
+
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -567,6 +569,8 @@ const BinaryTree = ({
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
   const [notAllowedActionIds, setNotAllowedActionIds] = useState<string[]>([])
+  const {workflowActionValue} = useAuth()
+
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
@@ -630,8 +634,12 @@ const BinaryTree = ({
     }
   )
   const handleUpdateWorkflowStepValue = async () => {
-    if (!primaryValue) {
+    if (!primaryValue && workflowActionValue !== 'SEND_AN_INVITE') {
       setMsgErr(true)
+      return
+    }
+    if (!primaryValue && workflowActionValue === 'SEND_AN_INVITE') {
+      setOpenInputBoxModal(false)
       return
     }
     try {
@@ -861,7 +869,6 @@ const TreeDiagram = ({
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
   const [campaignWorkflowSteps, setCampaignWorkflowSteps] = useState<workflowSteps>()
-
   useEffect(() => {
     if (workflowSteps) {
       setCampaignWorkflowSteps(workflowSteps)
