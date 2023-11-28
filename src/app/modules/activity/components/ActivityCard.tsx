@@ -12,17 +12,18 @@ export const ActivityCard = ({
   index,
   length,
   isCampaign,
+  cardLoader,
 }: {
   activity: Activity
   index: number
   length: number
   isCampaign: boolean
+  cardLoader?: boolean | undefined
 }) => {
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const {getTimeValue} = useTimeFormat()
   const {getTimeZoneValue} = useTimeZone()
-
   return (
     <>
       {(() => {
@@ -618,7 +619,7 @@ export const ActivityCard = ({
               </div>
             )
         }
-      })()}
+      })()}{' '}
     </>
   )
 }

@@ -245,17 +245,21 @@ export function ActivityLog() {
                   </div>
                 ) : (
                   <div className='activity-log-container' ref={containerRef}>
-                    {cardLoader ? (
-                      <Spinner />
-                    ) : (
-                      recentActivities.map((activity: Activity, index: number) => (
-                        <ActivityCard
-                          activity={activity}
-                          index={index}
-                          length={recentActivities?.length}
-                          isCampaign={false}
-                        />
-                      ))
+                    {recentActivities.map((activity: Activity, index: number) => (
+                      <ActivityCard
+                        activity={activity}
+                        index={index}
+                        length={recentActivities?.length}
+                        isCampaign={false}
+                        cardLoader={cardLoader}
+                      />
+                    ))}
+                    {cardLoader && (
+                      <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
+                        <div className='d-flex align-items-center me-2 position-relative'>
+                          <Spinner isActivityLoader={true} />
+                        </div>
+                      </div>
                     )}
                   </div>
                 )}
