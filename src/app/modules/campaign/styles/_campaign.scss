@@ -627,7 +627,10 @@
 .linkedin-text {
   color: #145da3;
   &:hover {
-    text-decoration: underline;
     color: #145da3;
   }
+}
+.linkedin-text-hover:hover {
+  color: #145da3;
+  text-decoration: underline;
 }
