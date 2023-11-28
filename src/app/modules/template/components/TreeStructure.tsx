@@ -30,6 +30,7 @@ import {updateWorkflowStep, deleteWorkflowStep} from '../core/_requests'
 import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
 import {getEnableDisableList} from '../core/_workflowUtil'
+import {useAuth} from '../../auth'
 
 const TreeStructure = ({
   node,
@@ -109,6 +110,7 @@ const TreeStructure = ({
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [buttonClick, setButtonClick] = useState<boolean>(false)
+
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -245,7 +247,6 @@ const TreeStructure = ({
   const binaryCounts = countBinaryChildrenForNode(node)
   const leftColumnWidth = `${binaryCounts.left * 250 + 15}px`
   const rightColumnWidth = `${binaryCounts.right * 250 + 15}px`
-
   return (
     <>
       <div
@@ -292,7 +293,9 @@ const TreeStructure = ({
            
             value-item font-size-14 fw-bold px-2`}
           >
-            {!node?.primaryValue && node?.workflowAction?.hasMessage ? (
+            {!node?.primaryValue &&
+            node?.workflowAction?.hasMessage &&
+            node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE' ? (
               <img
                 src={node?.workflowAction?.imageOnHover}
                 height='16px'
@@ -313,7 +316,7 @@ const TreeStructure = ({
             )}
             {node?.workflowAction?.type === actionType.WAIT
               ? parseInt(node?.primaryValue) < 1
-                ? formatMessage({id: 'No Delay'})
+                ? formatMessage({id: 'No delay'})
                 : parseInt(node?.primaryValue) === 1
                 ? node?.primaryValue +
                   ' ' +
@@ -566,6 +569,8 @@ const BinaryTree = ({
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
   const [notAllowedActionIds, setNotAllowedActionIds] = useState<string[]>([])
+  const {workflowActionValue} = useAuth()
+
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
     if (handle.active) {
@@ -629,8 +634,12 @@ const BinaryTree = ({
     }
   )
   const handleUpdateWorkflowStepValue = async () => {
-    if (!primaryValue) {
+    if (!primaryValue && workflowActionValue !== 'SEND_AN_INVITE') {
       setMsgErr(true)
+      return
+    }
+    if (!primaryValue && workflowActionValue === 'SEND_AN_INVITE') {
+      setOpenInputBoxModal(false)
       return
     }
     try {
@@ -811,7 +820,7 @@ const BinaryTree = ({
           setDeleteShowModal={setShowDeleteStepModal}
           headingMessage={formatMessage({id: 'Delete Workflow Step'})}
           description={formatMessage({
-            id: 'Are you sure you want to delete this step?',
+            id: 'Are you sure, you want to delete this step? ',
           })}
           handleDelete={handleDeleteWorkflowStep}
           deleteLoading={deletingStep}
@@ -860,7 +869,6 @@ const TreeDiagram = ({
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
   const [campaignWorkflowSteps, setCampaignWorkflowSteps] = useState<workflowSteps>()
-
   useEffect(() => {
     if (workflowSteps) {
       setCampaignWorkflowSteps(workflowSteps)

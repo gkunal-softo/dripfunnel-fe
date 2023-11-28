@@ -142,7 +142,7 @@ export const AnalyticsRow = ({
           <PageHeading
             title={formatMessage({id: 'Campaign'})}
             description={formatMessage({
-              id: 'A campaign in DripFunnel is like a scheduled task where you use automation to reach out to a specific group of people with pre-set actions at certain times.',
+              id: 'Check the overview of the campaign, workflow, leads, and performance analytics.',
             })}
             tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.CAMPAIGNS.TITLE'})}
             breadcrumbs={campaignDetailsBreadCrumbs}
@@ -180,8 +180,14 @@ export const AnalyticsRow = ({
                               height='16px'
                               width='16px'
                             />
-                            <p className='font-size-14 font-weight-600 m-0 linkedin-text'>
-                              {data?.user?.linkedin_name}
+                            <p className='font-size-14 font-weight-600 m-0 linkedin-text-hover'>
+                              <a
+                                href={data?.user.linkedin_url}
+                                className='linkedin-text'
+                                target='_blank'
+                              >
+                                {data?.user?.linkedin_name}
+                              </a>
                             </p>
                           </div>
                         )}

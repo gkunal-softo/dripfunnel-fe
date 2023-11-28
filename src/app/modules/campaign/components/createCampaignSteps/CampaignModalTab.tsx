@@ -15,12 +15,14 @@ export const CampaignModalTab = ({
   campaignId,
   availableLeads,
   setAvailableLeads,
+  setNameConstant,
 }: {
   formik?: any
   setKey: (value: number) => void
   campaignId: string | undefined
   availableLeads: number
   setAvailableLeads: Dispatch<SetStateAction<number>>
+  setNameConstant: (value: string) => void
 }) => {
   const {formatMessage} = useIntl()
   const {CSVReader} = useCSVReader()
@@ -47,11 +49,15 @@ export const CampaignModalTab = ({
   }
 
   useEffect(() => {
-    if (!!formik.values.linkedInURL && !formik.errors.linkedInURL && campaignId) {
+    if (
+      !!formik.values.linkedInURL &&
+      !formik.errors.linkedInURL &&
+      campaignId &&
+      formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/')
+    ) {
       fetchLeadCount(formik.values.linkedInURL, campaignId)
     }
   }, [formik.values.linkedInURL, formik.errors.linkedInURL, campaignId])
-
   return (
     <>
       <>
@@ -60,7 +66,10 @@ export const CampaignModalTab = ({
           className='font-size-13'
           ulClassName='text-muted  dark-border setting-tabs'
           activityClassName='bg-primary'
-          onClick={(event, tab) => setKey(tab)}
+          onClick={(event, tab) => {
+            setNameConstant(formik.values.name)
+            setKey(tab)
+          }}
         >
           <Tab
             title={formatMessage({id: 'Linkedin Search URL'})}
@@ -105,7 +114,7 @@ export const CampaignModalTab = ({
                     />
                   </>
                 )}
-                {!!availableLeads && !validateLoading && (
+                {!formik.errors.linkedInURL && !!availableLeads && !validateLoading && (
                   <div>
                     <span className='fw-bold'>{formatMessage({id: 'Available Leads:'})}&nbsp;</span>
                     <span className='fw-semibold'>
