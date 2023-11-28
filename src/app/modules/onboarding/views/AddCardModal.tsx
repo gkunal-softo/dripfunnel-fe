@@ -24,83 +24,21 @@ import {
 import {PaymentCheckoutElement} from '../components/PaymentCheckoutElement'
 import {CardDetails} from '../../profile/components/CardDetails'
 
-// const CheckoutForm = () => {
-//   const stripe = useStripe()
-//   const elements = useElements()
-
-//   const [errorMessage, setErrorMessage] = useState<any>(null)
-
-//   const handleSubmit = async (event: any) => {
-//     event.preventDefault()
-
-//     if (elements == null || !stripe) {
-//       return
-//     }
-
-//     // Trigger form validation and wallet collection
-//     const { error: submitError } = await elements.submit()
-//     if (submitError) {
-//       // Show error to your customer
-//       setErrorMessage(submitError.message)
-//       return
-//     }
-
-//     const { error } = await stripe.confirmPayment({
-//       //`Elements` instance that was used to create the Payment Element
-//       elements,
-//       clientSecret: 'pi_3OGjXZSHrVcy9Gyq02KldwDp_secret_KpH9j46BbfuON2nzu8RYXpY1I',
-//       confirmParams: {
-//         return_url: 'https://example.com/order/123/complete',
-//       },
-//     })
-
-//     if (error) {
-//       // This point will only be reached if there is an immediate error when
-//       // confirming the payment. Show error to your customer (for example, payment
-//       // details incomplete)
-//       setErrorMessage(error.message)
-//     } else {
-//       // Your customer will be redirected to your `return_url`. For some payment
-//       // methods like iDEAL, your customer will be redirected to an intermediate
-//       // site first to authorize the payment, then redirected to the `return_url`.
-//     }
-//   }
-
-//   return (
-//     <form onSubmit={handleSubmit}>
-//       <PaymentElement />
-//       <button type='submit' disabled={!stripe || !elements}>
-//         Pay
-//       </button>
-//       {/* Show error message to your customers */}
-//       {errorMessage && <div>{errorMessage}</div>}
-//     </form>
-//   )
-// }
-
-// export const AddCardModal = (props: any) => {
-
-//   const stripe = useStripe()
-//   return (
-//     <Elements
-//       stripe={stripe}
-//       options={{ clientSecret: 'pi_3OGjXZSHrVcy9Gyq02KldwDp_secret_KpH9j46BbfuON2nzu8RYXpY1I' }}
-//     >
-//       <CheckoutForm />
-//     </Elements>
-//   )
-// }
-
-export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any) => {
+export const AddCardModal = ({
+  getCardDetails,
+  stripe,
+  setRunCardDetailsApi,
+  setPaymentModalLoading,
+  paymentModalLoading,
+  getBillingDetails,
+}: any) => {
   const elements: any = useElements()
   const [isCardAddressFilled, setIsCardAddressFilled] = useState(false)
   const [isCardFilled, setIsCardFilled] = useState(false)
   const [cardAddress, setCardAddress] = useState<any>()
   const {formatMessage} = useIntl()
-  const {getBillingDetailsAPI} = useGetBillingData()
   const {
     priceId,
-    setBillingData,
     paymentModal,
     setPaymentModal,
     cardDigits,
@@ -112,8 +50,6 @@ export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any
     setUpdateCardDetails,
     saveAuth,
   } = useAuth()
-
-  console.log(billingClick)
 
   const [loading, setLoading] = useState<boolean>(false)
   const [paymentClientSecret, setPaymentClientSecret] = useState('')
@@ -176,15 +112,6 @@ export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any
     }
   }
 
-  const getBillingDetails = async () => {
-    try {
-      const result = await getBillingDetailsAPI()
-      saveAuth(result)
-      setBillingData(result?.billingDetails)
-    } catch (error) {
-      console.log(error)
-    }
-  }
   const handleUpdate = async (token: string) => {
     try {
       const {
@@ -227,6 +154,7 @@ export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any
 
   useEffect(() => {
     if (paymentModal) {
+      setPaymentModalLoading(true)
       getPaymentClientSecret()
     }
   }, [paymentModal])
@@ -234,12 +162,21 @@ export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any
   const getPaymentClientSecret = async () => {
     try {
       const {
-        data: {data, success, errors},
-      } = await postProceedToPayment(billingData.plan.id, 'inr')
+        data: {data, success},
+      } = await postProceedToPayment(
+        billingData.plan.id,
+        billingData?.currency === 'inr' ? 'IN' : 'USD',
+        couponCode
+      )
       if (success) {
         setPaymentClientSecret(data)
+        setPaymentModal(true)
       }
-    } catch (error) {}
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setPaymentModalLoading(false)
+    }
   }
   const handleUpdateCard = async () => {
     setLoading(true)
@@ -257,6 +194,7 @@ export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any
       handleUpdate(token.id)
     }
   }
+
   return (
     <Modal
       show={paymentModal}
@@ -267,7 +205,7 @@ export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any
     >
       <Modal.Header closeButton>
         <div className=' d-flex fw-bold'>
-          {cardDigits ? (
+          {cardDigits.length > 0 ? (
             billingClick === 'card' ? (
               <h2 className='font-size-16'>{formatMessage({id: 'Enter new card'})}</h2>
             ) : (
@@ -282,7 +220,9 @@ export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any
         <>
           {cardDigits ? (
             <>
-              {billingData?.status !== Status.TRIAL && billingClick === 'card' ? (
+              {billingData?.status !== Status.TRIAL &&
+              billingData?.status !== Status.INCOMPLETE &&
+              billingClick === 'card' ? (
                 <div className='my-3  '>
                   <div className='border border-1 p-4 rounded'>
                     <CardElement
@@ -348,14 +288,25 @@ export const AddCardModal = ({getCardDetails, stripe, setRunCardDetailsApi}: any
             </>
           ) : (
             <>
-              {paymentClientSecret && (
+              {paymentClientSecret ? (
                 <Elements stripe={stripe} options={{clientSecret: paymentClientSecret}}>
                   <PaymentCheckoutElement
                     paymentClientSecret={paymentClientSecret}
                     getCardDetails={getCardDetails}
                     setRunCardDetailsApi={setRunCardDetailsApi}
+                    getBillingDetails={getBillingDetails}
                   />
                 </Elements>
+              ) : (
+                <div className='w-100 d-flex justify-content-center align-items-center'>
+                  <div
+                    className={`spinner-border d-center`}
+                    style={{width: '3rem', height: '3rem'}}
+                    role='status'
+                  >
+                    <span className='visually-hidden'>Loading...</span>
+                  </div>
+                </div>
               )}
             </>
           )}

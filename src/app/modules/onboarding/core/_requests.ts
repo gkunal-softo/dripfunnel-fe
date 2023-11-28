@@ -15,17 +15,33 @@ const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
 const PRO_RATED_PRICE = `${API_URL}/billing/proration`
 const UPDATE_CARD_DETAILS = `${API_URL}/billing/update-card`
 const COUPON_DISCOUNT = `${API_URL}/billing/coupon`
+const GET_IP_ADDRESS = `https://api.ipify.org/`
 //getLocation
 
 //get all plans
 
-export const getPlans = (currencyCode: string) => {
-  return axios.get(`${GET_PLAN_URL}?currency_code=${currencyCode}`, {
+export const getPlans = (ip: string, currencyCode?: string) => {
+  return axios.get(`${GET_PLAN_URL}${currencyCode ? `?currency_code=${currencyCode}` : ''}`, {
+    headers: {
+      'client-ip': ip,
+    },
     validateStatus() {
       return true
     },
   })
 }
+
+export const getIpAddress = () => {
+  return axios.get(`${GET_IP_ADDRESS}`, {
+    headers: {
+      Authorization: '',
+    },
+    validateStatus() {
+      return true
+    },
+  })
+}
+
 //CONNECT Linkedin
 export const connectLinkedin = (linkedInEmail: string, linkedInPassword: string) => {
   const payload = {

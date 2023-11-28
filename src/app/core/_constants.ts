@@ -4,4 +4,6 @@ export enum Status {
   TRIAL = 'trialing',
   EXPIRED = 'expired',
   INCOMPLETE = 'incomplete',
+  PASTDUE = 'past_due',
+  INCOMPLETE_EXPIRED = 'incomplete_expired',
 }

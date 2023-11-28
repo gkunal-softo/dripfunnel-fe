@@ -83,10 +83,10 @@ type AuthContextProps = {
   setCouponCode: Dispatch<SetStateAction<any>>
   teamLength: number
   setTeamLength: Dispatch<SetStateAction<number>>
-  selectedCurrency: string
-  setSelectedCurrency: Dispatch<SetStateAction<string>>
-  currencyCode: string
-  setCurrencyCode: Dispatch<SetStateAction<string>>
+  selectedCurrency: string | undefined
+  setSelectedCurrency: Dispatch<SetStateAction<string | undefined>>
+  currencyCode: string | undefined
+  setCurrencyCode: Dispatch<SetStateAction<string | undefined>>
   scheduleDowngradeData: any
   setScheduleDowngradeData: Dispatch<SetStateAction<any>>
   proRatedLoading: boolean
@@ -162,9 +162,9 @@ const initAuthContextPropsState = {
   setCouponCode: () => {},
   teamLength: 0,
   setTeamLength: () => {},
-  selectedCurrency: 'INR',
+  selectedCurrency: undefined,
   setSelectedCurrency: () => {},
-  currencyCode: 'INR',
+  currencyCode: undefined,
   setCurrencyCode: () => {},
   scheduleDowngradeData: undefined,
   setScheduleDowngradeData: () => {},
@@ -212,8 +212,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [invalidCoupon, setInvalidCoupon] = useState<string>('')
   const [couponCode, setCouponCode] = useState<string>('')
   const [teamLength, setTeamLength] = useState<number>(0)
-  const [selectedCurrency, setSelectedCurrency] = useState<string>('INR')
-  const [currencyCode, setCurrencyCode] = useState('INR')
+  const [selectedCurrency, setSelectedCurrency] = useState<string | undefined>()
+  const [currencyCode, setCurrencyCode] = useState<string | undefined>()
   const [scheduleDowngradeData, setScheduleDowngradeData] = useState<any>()
   const [proRatedLoading, setProRatedLoading] = useState<boolean>(false)
 

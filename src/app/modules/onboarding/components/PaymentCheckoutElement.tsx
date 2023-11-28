@@ -6,24 +6,27 @@ import {Stripe} from '@stripe/stripe-js'
 import {Modal} from 'react-bootstrap'
 import {postProceedToPayment} from '../core/_requests'
 import {useAuth} from '../../auth'
+import {toast} from 'react-toastify'
 
 export const PaymentCheckoutElement = ({
   paymentClientSecret,
   getCardDetails,
   setRunCardDetailsApi,
+  getBillingDetails,
 }: {
   paymentClientSecret: string
   getCardDetails: () => void
   setRunCardDetailsApi: React.Dispatch<React.SetStateAction<boolean>>
+  getBillingDetails: () => void
 }) => {
   const stripe = useStripe()
   const elements = useElements()
   const [loading, setLoading] = useState(false)
   const {formatMessage} = useIntl()
+  const {setPaymentModal} = useAuth()
 
   const proceedToCardPayment = async () => {
     setLoading(true)
-    console.log(paymentClientSecret)
 
     try {
       if (!stripe || !elements) return
@@ -38,11 +41,13 @@ export const PaymentCheckoutElement = ({
         elements,
         clientSecret: paymentClientSecret,
         confirmParams: {
-          return_url: 'http://localhost:3001/settings?tabKey=2',
+          return_url: 'https://app.dripfunnel.com/settings?tabKey=2',
         },
         redirect: 'if_required',
       })
-
+      toast.success('Payment Successfully')
+      setPaymentModal(false)
+      getBillingDetails()
       getCardDetails()
     } catch (err: any) {
       console.log(err)

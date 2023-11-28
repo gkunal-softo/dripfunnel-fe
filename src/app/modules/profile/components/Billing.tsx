@@ -43,6 +43,7 @@ export function Billing({
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
   const {setShowBillingModal, paymentModal, setPaymentModal, priceId} = useAuth()
+  const [paymentModalLoading, setPaymentModalLoading] = useState(false)
   const {getBillingDetailsAPI} = useGetBillingData()
   const [showCancelModal, setShowCancelModal] = useState<boolean>(false)
   const {
@@ -62,8 +63,19 @@ export function Billing({
     scheduleDowngradeData,
     setActive,
     setSelected,
+    setBillingData,
   } = useAuth()
   const [modal, setModal] = useState(false)
+
+  const getBillingDetails = async () => {
+    try {
+      const result = await getBillingDetailsAPI()
+      saveAuth(result)
+      setBillingData(result?.billingDetails)
+    } catch (error) {
+      console.log(error)
+    }
+  }
 
   async function onCancelSubscription() {
     let action
@@ -83,6 +95,7 @@ export function Billing({
       } = await cancelSubscription(action)
       if (success) {
         toast.success(data?.message)
+        getBillingDetails()
       }
     } catch (error) {
       toast.error(error as string)
@@ -222,6 +235,14 @@ export function Billing({
                         <div className='mx-2 badge badge-pill badge-success'>
                           {billingData?.status === 'trialing' && billingData?.cancel_at_period_end
                             ? 'Cancelled'
+                            : billingData?.status === 'past_due'
+                            ? 'Payment Pending'
+                            : billingData?.status === 'expired'
+                            ? 'Cancelled'
+                            : billingData?.status === 'incomplete'
+                            ? 'Payment Pending'
+                            : billingData?.status === 'incomplete_expired'
+                            ? 'Cancelled'
                             : billingData?.status === 'trialing'
                             ? 'In Trial'
                             : billingData?.status === 'active' && billingData?.cancel_at_period_end
@@ -233,7 +254,9 @@ export function Billing({
                             : null}
                         </div>
 
-                        {billingData?.status === 'trialing' && (
+                        {(billingData?.status === 'trialing' ||
+                          billingData?.status === 'incomplete' ||
+                          billingData?.status === 'past_due') && (
                           <div className='fw-bold font-size-14 text-black'>
                             <Link
                               to=''
@@ -330,7 +353,9 @@ export function Billing({
             <div className='d-flex mt-5 gap-3 flex-wrap'>
               <BasicButton
                 buttonText={
-                  billingData?.status === Status.CANCELED || billingData?.status === Status.EXPIRED
+                  billingData?.status === Status.CANCELED ||
+                  billingData?.status === Status.EXPIRED ||
+                  billingData?.status === Status.INCOMPLETE_EXPIRED
                     ? formatMessage({id: 'Activate Subscription'})
                     : billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
                     ? formatMessage({id: 'Activate Subscription'})
@@ -350,7 +375,11 @@ export function Billing({
                 }}
                 btnColor='btn_bg_color'
               />
-              {!(billingData?.status === Status.CANCELED) && (
+              {!(
+                billingData?.status === Status.CANCELED ||
+                billingData?.status === Status.INCOMPLETE ||
+                billingData?.status === Status.INCOMPLETE_EXPIRED
+              ) && (
                 <>
                   <BasicButton
                     buttonText={
@@ -389,6 +418,7 @@ export function Billing({
             ? billingData?.default_tax_rates[0].effective_percentage
             : 18
         }
+        paymentModalLoading={paymentModalLoading}
       />
       <AddCardModal
         getCardDetails={getCardDetails}
@@ -397,6 +427,9 @@ export function Billing({
         elements={elements}
         stripe={stripe}
         setRunCardDetailsApi={setRunCardDetailsApi}
+        setPaymentModalLoading={setPaymentModalLoading}
+        paymentModalLoading={paymentModalLoading}
+        getBillingDetails={getBillingDetails}
       />
       <CancelConfirmationModal
         showGeneralModal={showCancelModal}
