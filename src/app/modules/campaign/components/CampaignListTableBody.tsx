@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {CSSProperties, useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
@@ -13,7 +13,8 @@ import {useDateFormat} from '../../../hooks/useDateFormat'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {useAuth} from '../../auth'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
-import {User} from '../core/_models'
+import {User, leadListObject} from '../core/_models'
+import {BarLoader} from 'react-spinners'
 
 export const CampaignListTableBody = ({
   key,
@@ -31,6 +32,7 @@ export const CampaignListTableBody = ({
   totalLeadsCount,
   checkedValue,
   user,
+  leadLists,
 }: {
   key: number
   name: string
@@ -47,6 +49,7 @@ export const CampaignListTableBody = ({
   totalLeadsCount: number | undefined
   checkedValue: boolean
   user: User | undefined
+  leadLists?: leadListObject[] | undefined
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -58,6 +61,7 @@ export const CampaignListTableBody = ({
   const [campaignStatusString, setCampaignStatusString] = useState<string>(status)
   const [showTooltip, setShowTooltip] = useState(false)
   const {setShowBillingModal} = useAuth()
+  const [scrapeCompleted, setScrapeCompleted] = useState<boolean>(true)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -147,6 +151,23 @@ export const CampaignListTableBody = ({
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+
+  useEffect(() => {
+    leadLists?.map(({isScrapeCompleted}) => {
+      if (!isScrapeCompleted) {
+        setScrapeCompleted(false)
+      }
+    })
+  }, [])
+
+  const override: CSSProperties = {
+    display: 'block',
+    margin: '0 auto',
+    borderColor: 'red',
+  }
+  let [loading, setLoading] = useState(true)
+  let [color, setColor] = useState('#ffffff')
+
   return (
     <>
       {windowSize.width > 450 ? (
@@ -232,6 +253,7 @@ export const CampaignListTableBody = ({
                 </p>
               </div>
               <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
+              {!scrapeCompleted && <BarLoader color='#E88B5B' loading={true} width={65} />}
             </td>
             <td className='pt-md-13'>
               <div className='d-flex justify-content-md-start'>
