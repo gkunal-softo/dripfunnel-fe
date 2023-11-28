@@ -23,7 +23,7 @@ export function HeaderWrapper() {
         {config.app.sidebar?.display && (
           <>
             <div
-              className='d-flex align-items-center d-lg-none ms-n2 me-2'
+              className='d-flex align-items-center d-lg-none me-2 ms-4'
               title='Show sidebar menu'
             >
               <div
@@ -31,7 +31,6 @@ export function HeaderWrapper() {
                 id='kt_app_sidebar_mobile_toggle'
               >
                 <KTSVG path='/media/icons/duotune/general/hamburger.svg' className=' svg-icon-1' />
-                {/* <span>hhdh</span> */}
               </div>
               <div className='d-flex align-items-center flex-grow-1 flex-lg-grow-0'>
                 <Link to='/campaigns' className='d-lg-none'>
