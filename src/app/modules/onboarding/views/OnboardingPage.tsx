@@ -15,7 +15,6 @@ import logo from '../../../../_metronic/assets/images/svg/drip-funnel.svg'
 import '../styles/onboarding.scss'
 import {AiOutlineInfoCircle} from 'react-icons/ai'
 import {OverlayTrigger, Tooltip} from 'react-bootstrap'
-import ipify from 'ipify'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
@@ -45,7 +44,7 @@ export const OnboardingPage = () => {
       setLoading(true)
       const [updateBillingResponse] = await Promise.all([
         updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD'),
-        // provisionResources(),
+        provisionResources(),
       ])
       const {
         data: {success, errors},
