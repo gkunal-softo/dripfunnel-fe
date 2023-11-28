@@ -34,3 +34,7 @@ export enum RequestLimits {
   WAIT_TIME = 'WAIT_TIME',
   REPLIED_MESSAGE = 'REPLIED_MESSAGE',
 }
+export enum Status {
+  SUCCESS = 'SUCCESS',
+  FAILED = 'FAILED',
+}
