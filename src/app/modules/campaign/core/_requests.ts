@@ -26,6 +26,13 @@ export const getAllCampaigns = (status?: string) => {
     },
   })
 }
+export const getCampaignAnalytics = () => {
+  return axios.get(`${GET_CAMPAIGNS_URL}/analytics`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
 
 export const getCampaign = (campaignId: number) => {
   return axios.get(`${GET_CAMPAIGNS_URL}/${campaignId}`, {
