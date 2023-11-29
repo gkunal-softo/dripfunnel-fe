@@ -26,6 +26,7 @@ export const PaymentCheckoutElement = ({
   const {setPaymentModal} = useAuth()
 
   const proceedToCardPayment = async () => {
+    const {formatMessage} = useIntl()
     setLoading(true)
 
     try {
@@ -45,6 +46,11 @@ export const PaymentCheckoutElement = ({
         },
         redirect: 'if_required',
       })
+      if (error) {
+        toast.error(formatMessage({id: 'Something went wrong with the payment. Please try again'}))
+        setPaymentModal(false)
+        return
+      }
       toast.success('Payment Successfully')
       setPaymentModal(false)
       getBillingDetails()
