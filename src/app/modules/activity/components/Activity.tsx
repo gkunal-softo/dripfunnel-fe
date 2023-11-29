@@ -168,168 +168,160 @@ export function Activity() {
 
   return (
     <>
-      {loader ? (
-        <Spinner />
-      ) : (
-        <>
-          <div className='card p-8'>
-            <PageHeading
-              title={formatMessage({id: 'Activity Control'})}
-              description={formatMessage({
-                id: 'You can set your particular action to be performed how many times per day by the slider against each.',
-              })}
-              tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ACTIVITY.CONTROL.TITLE'})}
-              breadcrumbs={profileBreadCrumbs}
-              breadcrumbTitle={formatMessage({id: 'Activity Control'})}
-            ></PageHeading>
-          </div>
-          <div className='d-md-flex flex-md-row d-flex flex-column pt-8 acivity-main-block'>
-            <div className='activity-control settings-profile-container'>
-              <div className='card row ms-0'>
-                <div className='card-body'>
-                  <div className='d-md-flex justify-content-between'>
-                    <div>
-                      <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
-                        {formatMessage({id: 'Daily Activity Limits'})}
-                      </h1>
+      <div className='card p-8'>
+        <PageHeading
+          title={formatMessage({id: 'Activity Control'})}
+          description={formatMessage({
+            id: 'You can set your particular action to be performed how many times per day by the slider against each.',
+          })}
+          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ACTIVITY.CONTROL.TITLE'})}
+          breadcrumbs={profileBreadCrumbs}
+          breadcrumbTitle={formatMessage({id: 'Activity Control'})}
+        ></PageHeading>
+      </div>
+      <div className='d-md-flex flex-md-row d-flex flex-column pt-8 acivity-main-block'>
+        <div className='activity-control settings-profile-container'>
+          <div className='card row ms-0'>
+            <div className='card-body'>
+              <div className='d-md-flex justify-content-between'>
+                <div>
+                  <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
+                    {formatMessage({id: 'Daily Activity Limits'})}
+                  </h1>
+                </div>
+                <div className='d-flex justify-content-between gap-4'>
+                  <div className='d-flex justify-content-end align-items-center'>
+                    <div className='mb-2'>
+                      {' '}
+                      <ToolTipUI
+                        tooltipText={formatMessage({
+                          id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
+                        })}
+                      />
                     </div>
-                    <div className='d-flex justify-content-between gap-4'>
-                      <div className='d-flex justify-content-end align-items-center'>
-                        <div className='mb-2'>
-                          {' '}
-                          <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
-                            })}
-                          />
-                        </div>
-                        <label className='form-label fs-6 fw-bold mx-3'>
-                          {formatMessage({id: 'Range:'})}
-                        </label>
+                    <label className='form-label fs-6 fw-bold mx-3'>
+                      {formatMessage({id: 'Range:'})}
+                    </label>
+                    <select
+                      name=''
+                      id=''
+                      className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 range-dropdown'
+                      onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
+                      value={range}
+                    >
+                      {rangeArr &&
+                        rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
+                          <option value={rangeId} key={rangeId}>
+                            {range}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
+                  {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+                    teamLength > 1 && (
+                      <div className='w-md-50'>
                         <select
                           name=''
                           id=''
-                          className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 range-dropdown'
-                          onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
-                          value={range}
+                          className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 team-dropdown'
+                          value={selectedTeamMember}
+                          onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
+                          defaultValue={currentUser?.userId}
                         >
-                          {rangeArr &&
-                            rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
-                              <option value={rangeId} key={rangeId}>
-                                {range}
-                              </option>
-                            ))}
+                          {userList?.map(
+                            ({userId, linkedin_name, linkedin_url}: any) =>
+                              !!linkedin_url && (
+                                <option value={userId} key={userId}>
+                                  {linkedin_name}
+                                </option>
+                              )
+                          )}
                         </select>
                       </div>
-                      {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                        teamLength > 1 && (
-                          <div className='w-md-50'>
-                            <select
-                              name=''
-                              id=''
-                              className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 team-dropdown'
-                              value={selectedTeamMember}
-                              onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
-                              defaultValue={currentUser?.userId}
-                            >
-                              {userList?.map(
-                                ({userId, linkedin_name, linkedin_url}: any) =>
-                                  !!linkedin_url && (
-                                    <option value={userId} key={userId}>
-                                      {linkedin_name}
-                                    </option>
-                                  )
-                              )}
-                            </select>
-                          </div>
-                        )}
-                    </div>
-                  </div>
-
-                  <div className='table table-responsive h-100 pt-8'>
-                    <Table className='w-100'>
-                      <tbody>
-                        {userActivityControl &&
-                          userActivityControl.map(
-                            (
-                              [activityKey, activityValue]: [
-                                activityKey: string,
-                                activityValue: Limit,
-                              ],
-                              index: number
-                            ) => (
-                              <tr className='table-tbody-row' key={activityKey}>
-                                <td>{activityMessage(activityKey)}</td>
-                                <td className='w-75 pt-5'>
-                                  <RangeSlider
-                                    initialValue={[
-                                      activityValue.userLimit - range,
-                                      activityValue.userLimit,
-                                    ]}
-                                    difference={range}
-                                    perDayLimit={
-                                      currentUser?.metadata?.activityLimit === 'true'
-                                        ? activityValue.limited
-                                        : currentUser?.metadata?.activityLimit === 'false'
-                                        ? activityValue.full
-                                        : 0
-                                    }
-                                    currentSlider={sliderValues[index]}
-                                    userActivityLimitId={userActivityLimitId}
-                                    initialRange={initialRange}
-                                    setInitialRange={setInitialRange}
-                                    fullLimit={activityValue.full}
-                                    selectedTeamMember={selectedTeamMember}
-                                    currentUser={currentUser}
-                                    teamLength={teamLength}
-                                  />
-                                </td>
-                                <td>{activityValue.full}</td>
-                              </tr>
-                            )
-                          )}
-                      </tbody>
-                    </Table>
-                  </div>
+                    )}
                 </div>
               </div>
+
+              {loader && <Spinner />}
+              <div className='table table-responsive h-100 pt-8'>
+                <Table className='w-100'>
+                  <tbody>
+                    {userActivityControl &&
+                      userActivityControl.map(
+                        (
+                          [activityKey, activityValue]: [activityKey: string, activityValue: Limit],
+                          index: number
+                        ) => (
+                          <tr className='table-tbody-row' key={activityKey}>
+                            <td>{activityMessage(activityKey)}</td>
+                            <td className='w-75 pt-5'>
+                              <RangeSlider
+                                initialValue={[
+                                  activityValue.userLimit - range,
+                                  activityValue.userLimit,
+                                ]}
+                                difference={range}
+                                perDayLimit={
+                                  currentUser?.metadata?.activityLimit === 'true'
+                                    ? activityValue.limited
+                                    : currentUser?.metadata?.activityLimit === 'false'
+                                    ? activityValue.full
+                                    : 0
+                                }
+                                currentSlider={sliderValues[index]}
+                                userActivityLimitId={userActivityLimitId}
+                                initialRange={initialRange}
+                                setInitialRange={setInitialRange}
+                                fullLimit={activityValue.full}
+                                selectedTeamMember={selectedTeamMember}
+                                currentUser={currentUser}
+                                teamLength={teamLength}
+                              />
+                            </td>
+                            <td>{activityValue.full}</td>
+                          </tr>
+                        )
+                      )}
+                  </tbody>
+                </Table>
+              </div>
             </div>
-            <div className='profile-shield ms-8 settings-profile-container'>
-              <div className='card row'>
-                <div className='card-body'>
+          </div>
+        </div>
+        <div className='profile-shield ms-8 settings-profile-container'>
+          <div className='card row'>
+            <div className='card-body'>
+              <div>
+                <div>
+                  {' '}
+                  <img alt='Logo' src={toAbsoluteUrl('/media/logos/linkedin-shield.svg')} />
+                </div>
+                <div className='mt-5'>
+                  <div className='d-flex justify-content-between'>
+                    <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
+                      {formatMessage({id: 'LinkedIn Profile Shield'})}
+                    </h1>{' '}
+                    <Form.Check
+                      type='switch'
+                      id='custom-switch'
+                      checked={isShieldOn}
+                      onChange={handleToggle}
+                    />
+                  </div>
                   <div>
-                    <div>
+                    <p>
                       {' '}
-                      <img alt='Logo' src={toAbsoluteUrl('/media/logos/linkedin-shield.svg')} />
-                    </div>
-                    <div className='mt-5'>
-                      <div className='d-flex justify-content-between'>
-                        <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
-                          {formatMessage({id: 'LinkedIn Profile Shield'})}
-                        </h1>{' '}
-                        <Form.Check
-                          type='switch'
-                          id='custom-switch'
-                          checked={isShieldOn}
-                          onChange={handleToggle}
-                        />
-                      </div>
-                      <div>
-                        <p>
-                          {' '}
-                          {formatMessage({
-                            id: 'Advanced safety feature that ensures gradual growth of your LinkedIn Performance and may adjust your daily connecting and messaging limits in order to avoid your account from being flagged by Linkedin for excessive activity.',
-                          })}
-                        </p>
-                      </div>
-                    </div>
+                      {formatMessage({
+                        id: 'Advanced safety feature that ensures gradual growth of your LinkedIn Performance and may adjust your daily connecting and messaging limits in order to avoid your account from being flagged by Linkedin for excessive activity.',
+                      })}
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </>
-      )}
+        </div>
+      </div>
     </>
   )
 }
