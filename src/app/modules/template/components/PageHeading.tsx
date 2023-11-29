@@ -37,7 +37,7 @@ const PageHeading = ({
         <div className='font-size-20 fw-bold mt-1 mt-sm-0'>
           {title}
           {tooltipText ? (
-            <span className='ms-n1'>
+            <span className='ms-1'>
               <ToolTipUI tooltipText={tooltipText} />
             </span>
           ) : (

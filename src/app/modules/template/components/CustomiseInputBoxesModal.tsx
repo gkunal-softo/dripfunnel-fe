@@ -201,7 +201,7 @@ export const CustomiseInputBoxesModal = ({
                     {formatMessage({id: 'Alternate message (optional)'})}
                     <ToolTipUI
                       tooltipText={formatMessage({
-                        id: 'Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.',
+                        id: 'Set an alternative message template that will be sent if at least one of variables used in the main message template is missing.',
                       })}
                     />
                   </div>
