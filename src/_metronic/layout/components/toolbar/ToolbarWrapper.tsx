@@ -85,6 +85,7 @@ const ToolbarWrapper = () => {
   const [linkedinUrl, setLinkedinUrl] = useState<string>('')
   const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
   const [selectPlanModal, setSelectPlanModal] = useState<boolean>(false)
+  const [transactionLoading, setTransactionLoading] = useState(false)
   // api calling starts
   //Billing API Call
 
@@ -280,14 +281,17 @@ const ToolbarWrapper = () => {
 
   async function getTransactions() {
     try {
+      setTransactionLoading(true)
       const {
         data: {data},
       } = await getTransactionData()
       {
+        setTransactionLoading(false)
         setTransactionData(data)
         setTransactionDetails(false)
       }
     } catch (error) {
+      setTransactionLoading(false)
       console.log(error)
       setTransactionDetails(false)
     }
@@ -402,7 +406,11 @@ const ToolbarWrapper = () => {
                 }`}
               >
                 <div className='mt-4'>
-                  <Transaction key={key} transactionData={transactionData} />
+                  <Transaction
+                    key={key}
+                    transactionData={transactionData}
+                    transactionLoading={transactionLoading}
+                  />
                 </div>
               </Tab>
 
