@@ -137,10 +137,9 @@ export const CampaignModalTab = ({
               </div>
             </div>
           </Tab>
-
           <Tab
             title={formatMessage({id: 'Paste profile URLs'})}
-            className={`mr-3 mt-2 fw-bolder text-black`}
+            className={`mr-3 mt-2 fw-bolder text-black d-none`}
           >
             <div className='mt-4'>
               <div>
@@ -160,7 +159,6 @@ export const CampaignModalTab = ({
               </div>
             </div>
           </Tab>
-
           {/* <Tab
             title={formatMessage({id: 'Upload CSV file'})}
             className='mr-3 mt-2 fw-bolder text-black'
