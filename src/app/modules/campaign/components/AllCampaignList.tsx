@@ -51,6 +51,8 @@ export const AllCampaignList = () => {
   const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
   const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
 
+  console.log(campaignsData, 'camapignsdata')
+
   const openSuitableModal = () => {
     if (!serverProvisioned) {
       setShowCounterModal(true)
