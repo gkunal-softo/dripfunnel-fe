@@ -44,7 +44,6 @@ export const AllCampaignList = () => {
   const [showGeneralInfoModal, setShowGeneralInfoModal] = useState<boolean>(false)
   const [generalInfoLoader, setGeneralInfoLoader] = useState<boolean>(false)
   const [campaignAnalyticsData, setCampaignAnalyticsData] = useState<any>()
-
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
   const currentGMTTime = new Date()
@@ -225,7 +224,7 @@ export const AllCampaignList = () => {
                     padding='12px 16px'
                   />
                 </div>
-                {campaignsData.length !== 0 && (
+                {((campaignsData.length === 0 && checkedValue) || campaignsData.length !== 0) && (
                   <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
                     <input
                       id='activeOnlyCheckbox'
