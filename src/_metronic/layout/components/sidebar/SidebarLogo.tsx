@@ -35,7 +35,7 @@ const SidebarLogo = () => {
       <div className='accordion-button collapsed w-100 app-sidebar-logo-default'>
         <Link to='/' data-bs-dismiss-='click'>
           <img
-            src={toAbsoluteUrl('/media/logos/SidebarDripFunnelLogo.svg')}
+            src={toAbsoluteUrl('/media/logos/dripFunnelBetaLogo.svg')}
             alt='logo'
             width='180'
             height='50'

@@ -984,6 +984,8 @@
   "Coupon code applied!": "Coupon code applied!",
   "*No Credit card required": "*No Credit card required",
   "Kindly note that charges will be incurred upon the conclusion of the current plan, not at right now.": "Kindly note that charges will be incurred upon the conclusion of the current plan, not at right now.",
+  "Warning: Trial will end if you proceed to payment": "Warning: Trial will end if you proceed to payment",
+  "Choose plan": "Choose plan",
   "Alternative Message": "Alternative Message",
   "No delay": "No delay",
   "Added from": "Added from",
@@ -1023,5 +1025,6 @@
   "Select a workflow": "Select a workflow",
   "Select time preferences": "Select time preferences",
   "Add leads": "Add leads",
-  "You haven't created any workflows yet. Please click on Create Workflow to begin.": "You haven't created any workflows yet. Please click on Create Workflow to begin."
+  "You haven't created any workflows yet. Please click on Create Workflow to begin.": "You haven't created any workflows yet. Please click on Create Workflow to begin.",
+  "Something went wrong with the payment. Please try again": "Something went wrong with the payment. Please try again"
 }

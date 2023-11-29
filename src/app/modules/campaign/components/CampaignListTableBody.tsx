@@ -13,7 +13,8 @@ import {useDateFormat} from '../../../hooks/useDateFormat'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {useAuth} from '../../auth'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
-import {User} from '../core/_models'
+import {User, leadListObject} from '../core/_models'
+import {BarLoader} from 'react-spinners'
 
 export const CampaignListTableBody = ({
   key,
@@ -31,6 +32,7 @@ export const CampaignListTableBody = ({
   totalLeadsCount,
   checkedValue,
   user,
+  leadLists,
 }: {
   key: number
   name: string
@@ -38,8 +40,8 @@ export const CampaignListTableBody = ({
   progressPercent: string
   listOfLeads: string
   allLeads: string
-  acceptanceRate: string
-  replyRate: string
+  acceptanceRate: string | undefined
+  replyRate: string | undefined
   createdAtDate: string
   status: string
   getCampaignsList: (value?: string) => void
@@ -47,6 +49,7 @@ export const CampaignListTableBody = ({
   totalLeadsCount: number | undefined
   checkedValue: boolean
   user: User | undefined
+  leadLists?: leadListObject[] | undefined
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -58,6 +61,7 @@ export const CampaignListTableBody = ({
   const [campaignStatusString, setCampaignStatusString] = useState<string>(status)
   const [showTooltip, setShowTooltip] = useState(false)
   const {setShowBillingModal} = useAuth()
+  const [scrapeCompleted, setScrapeCompleted] = useState<boolean>(true)
 
   const updateActiveToInactive = async (campaignId: number) => {
     try {
@@ -147,6 +151,15 @@ export const CampaignListTableBody = ({
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+
+  useEffect(() => {
+    leadLists?.map(({isScrapeCompleted}) => {
+      if (!isScrapeCompleted) {
+        setScrapeCompleted(false)
+      }
+    })
+  }, [])
+
   return (
     <>
       {windowSize.width > 450 ? (
@@ -184,7 +197,7 @@ export const CampaignListTableBody = ({
                         height='16px'
                         width='16px'
                       />
-                      <p className='font-size-14 font-weight-600 m-0 '>
+                      <p className='font-size-14 font-weight-600 m-0 linkedin-text-hover'>
                         <a href={user.linkedin_url} className='linkedin-text' target='_blank'>
                           {user?.linkedin_name}
                         </a>
@@ -232,6 +245,7 @@ export const CampaignListTableBody = ({
                 </p>
               </div>
               <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
+              {!scrapeCompleted && <BarLoader color='#E88B5B' loading={true} width={65} />}
             </td>
             <td className='pt-md-13'>
               <div className='d-flex justify-content-md-start'>
@@ -242,7 +256,7 @@ export const CampaignListTableBody = ({
                   width='20px'
                 />
                 <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {acceptanceRate}%{' '}
+                  {acceptanceRate}
                   <span className='ps-2'>
                     {' '}
                     <ToolTipUI
@@ -264,7 +278,7 @@ export const CampaignListTableBody = ({
                   width='20px'
                 />
                 <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {replyRate}%
+                  {replyRate}
                   <span className='ps-2'>
                     {' '}
                     <ToolTipUI
@@ -523,7 +537,7 @@ export const CampaignListTableBody = ({
                   width='12px'
                 />
                 <span className='fw-bold text-black font-size-12 font-weight-600'>
-                  {acceptanceRate}%{' '}
+                  {acceptanceRate}
                 </span>
               </div>
               <div className='text-black d-flex text-nowrap'>

@@ -180,8 +180,14 @@ export const AnalyticsRow = ({
                               height='16px'
                               width='16px'
                             />
-                            <p className='font-size-14 font-weight-600 m-0 linkedin-text'>
-                              {data?.user?.linkedin_name}
+                            <p className='font-size-14 font-weight-600 m-0 linkedin-text-hover'>
+                              <a
+                                href={data?.user.linkedin_url}
+                                className='linkedin-text'
+                                target='_blank'
+                              >
+                                {data?.user?.linkedin_name}
+                              </a>
                             </p>
                           </div>
                         )}

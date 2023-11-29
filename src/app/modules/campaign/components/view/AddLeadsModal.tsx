@@ -29,17 +29,18 @@ export const AddLeadsModal = ({
   leadListLoader: boolean
   getCampaignData?: () => void
 }) => {
+  const [nameConstant, setNameConstant] = useState('')
   const {formatMessage} = useIntl()
   const initialValues = {
-    name: '',
+    name: nameConstant,
     linkedInURL: '',
   }
   const profileUrlsInitialValues = {
-    name: '',
+    name: nameConstant,
     profileURLs: '',
   }
   const csvFileInitialValues = {
-    name: '',
+    name: nameConstant,
     csvFile: '',
   }
   const [availableLeads, setAvailableLeads] = useState(0)
@@ -81,6 +82,7 @@ export const AddLeadsModal = ({
           getAllLeadList()
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
+          setNameConstant('')
         } else {
           setLoading(false)
           errors.forEach((error: string) => {
@@ -119,6 +121,7 @@ export const AddLeadsModal = ({
           }
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
+          setNameConstant('')
         } else {
           setleadListLoader(false)
           errors.forEach((error: string) => {
@@ -148,6 +151,7 @@ export const AddLeadsModal = ({
           getAllLeadList()
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
+          setNameConstant('')
         } else {
           setLoading(false)
           errors.forEach((error: string) => {
@@ -209,6 +213,7 @@ export const AddLeadsModal = ({
         onHide={() => {
           setOpenLeadsModal(false)
           setAvailableLeads(0)
+          setNameConstant('')
         }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
@@ -251,6 +256,7 @@ export const AddLeadsModal = ({
                         campaignId={campaignId}
                         availableLeads={availableLeads}
                         setAvailableLeads={setAvailableLeads}
+                        setNameConstant={setNameConstant}
                       />
                     </div>
                   </Modal.Body>
@@ -265,6 +271,7 @@ export const AddLeadsModal = ({
                         onClick={() => {
                           setOpenLeadsModal(false)
                           setAvailableLeads(0)
+                          setNameConstant('')
                         }}
                         buttonText='Cancel'
                         minWidth={56}
