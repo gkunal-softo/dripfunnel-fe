@@ -47,7 +47,7 @@ export const PaymentCheckoutElement = ({
         redirect: 'if_required',
       })
       if (error) {
-        toast.error(formatMessage({id: 'Payment is not Successfully'}))
+        toast.error(formatMessage({id: 'Something went wrong with the payment. Please try again'}))
         setPaymentModal(false)
         return
       }
