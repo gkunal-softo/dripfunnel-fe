@@ -199,15 +199,15 @@ export const CustomiseInputBoxesModal = ({
                 >
                   <div className='font-size-14 text-black fw-normal'>
                     {formatMessage({id: 'Alternate message (optional)'})}
+                    <ToolTipUI
+                      tooltipText={formatMessage({
+                        id: 'Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.',
+                      })}
+                    />
                   </div>
                 </Accordion.Header>
                 <Accordion.Body className='p-0'>
                   <div>
-                    <div className='alternative-text pt-3'>
-                      {formatMessage({
-                        id: 'Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.',
-                      })}
-                    </div>
                     <div className='d-flex justify-content-between my-3'>
                       <button
                         className='variable-buttons'
