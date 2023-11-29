@@ -185,7 +185,7 @@ export const CreateCampaignFlowPage = () => {
             </div>
           </div>
         </div>
-        <div className='card gap-5 w-100 rounded-3 spinner mt-5'>
+        <div className='gap-5 w-100 rounded-3 mt-5'>
           <div className='d-flex flex-row-fluid bg-body rounded'>
             <div className='w-100'>
               {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
