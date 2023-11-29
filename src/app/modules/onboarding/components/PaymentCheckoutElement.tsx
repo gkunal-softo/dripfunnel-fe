@@ -2,9 +2,7 @@ import {Elements, PaymentElement, useElements, useStripe} from '@stripe/react-st
 import React, {useState} from 'react'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
-import {Stripe} from '@stripe/stripe-js'
 import {Modal} from 'react-bootstrap'
-import {postProceedToPayment} from '../core/_requests'
 import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
 
@@ -26,7 +24,6 @@ export const PaymentCheckoutElement = ({
   const {setPaymentModal} = useAuth()
 
   const proceedToCardPayment = async () => {
-    const {formatMessage} = useIntl()
     setLoading(true)
 
     try {
