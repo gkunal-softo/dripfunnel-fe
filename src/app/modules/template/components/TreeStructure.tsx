@@ -64,6 +64,7 @@ const TreeStructure = ({
   notAllowedActionIds,
   setNotAllowedActionIds,
   actionIDs,
+  actionLoader,
 }: {
   node: workflowSteps
   workflowId: number
@@ -101,6 +102,7 @@ const TreeStructure = ({
   notAllowedActionIds: string[]
   setNotAllowedActionIds: (value: string[]) => void
   actionIDs: string[]
+  actionLoader: number | null
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -110,7 +112,6 @@ const TreeStructure = ({
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [buttonClick, setButtonClick] = useState<boolean>(false)
-
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -175,7 +176,6 @@ const TreeStructure = ({
   useEffect(() => {
     if (!isDrawerOpen) setButtonClick(false)
   }, [isDrawerOpen])
-
   if (!node) {
     return (
       <div className='node-temp'>
@@ -187,18 +187,27 @@ const TreeStructure = ({
               ref={setReferenceElement}
               onClick={handleDrawerOpen}
             >
-              <img
-                src={
-                  buttonClick
-                    ? toAbsoluteUrl('/media/icons/duotune/general/plusOrange.svg')
-                    : toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')
-                }
-                alt='plus'
-                height='16px'
-                width='16px'
-                className='mx-2'
-              />
-              {formatMessage({id: 'Add action'})}
+              {actionLoader === parentStepId ? (
+                <span className='indicator-label font-size-14 p-0 orange-color'>
+                  {formatMessage({id: 'Adding...'})}
+                  <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                </span>
+              ) : (
+                <>
+                  <img
+                    src={
+                      buttonClick
+                        ? toAbsoluteUrl('/media/icons/duotune/general/plusOrange.svg')
+                        : toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')
+                    }
+                    alt='plus'
+                    height='16px'
+                    width='16px'
+                    className='mx-2'
+                  />
+                  {formatMessage({id: 'Add action'})}
+                </>
+              )}
             </button>
           </div>
           <button
@@ -427,6 +436,7 @@ const TreeStructure = ({
                     notAllowedActionIds={notAllowedActionIds}
                     setNotAllowedActionIds={setNotAllowedActionIds}
                     actionIDs={actionIDs}
+                    actionLoader={actionLoader}
                   />
                 </div>
                 <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
@@ -462,6 +472,7 @@ const TreeStructure = ({
                     notAllowedActionIds={notAllowedActionIds}
                     setNotAllowedActionIds={setNotAllowedActionIds}
                     actionIDs={actionIDs}
+                    actionLoader={actionLoader}
                   />
                 </div>
               </div>
@@ -501,6 +512,7 @@ const TreeStructure = ({
                   notAllowedActionIds={notAllowedActionIds}
                   setNotAllowedActionIds={setNotAllowedActionIds}
                   actionIDs={actionIDs}
+                  actionLoader={actionLoader}
                 />
               </div>
             </>
@@ -535,6 +547,9 @@ const BinaryTree = ({
   setPrimaryValue,
   secondaryValue,
   setSecondaryValue,
+  actionLoader,
+  parentStepIdDrawer,
+  setParentStepIdDrawer,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -565,12 +580,14 @@ const BinaryTree = ({
   setPrimaryValue: Dispatch<SetStateAction<string>>
   secondaryValue: string
   setSecondaryValue: Dispatch<SetStateAction<string>>
+  actionLoader: number | null
+  parentStepIdDrawer: number | null
+  setParentStepIdDrawer: (value: number | null) => void
 }) => {
   const {formatMessage} = useIntl()
   const [zoomLevel, setZoomLevel] = useState(1)
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
   const [isPositiveDrawer, setIsPositiveDrawer] = useState<boolean | null>(false)
-  const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
@@ -789,6 +806,7 @@ const BinaryTree = ({
                   notAllowedActionIds={notAllowedActionIds}
                   setNotAllowedActionIds={setNotAllowedActionIds}
                   actionIDs={actionIDs}
+                  actionLoader={actionLoader}
                 />
               </div>
             </div>
@@ -880,6 +898,8 @@ const TreeDiagram = ({
   const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
+  const [actionLoader, setActionLoader] = useState<number | null>(0)
+  const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
   const [campaignWorkflowSteps, setCampaignWorkflowSteps] = useState<workflowSteps>()
   useEffect(() => {
     if (workflowSteps) {
@@ -958,11 +978,13 @@ const TreeDiagram = ({
   ) => {
     try {
       setOpenAddActionBtn(null)
+      setActionLoader(parentStepIdDrawer)
       if (workflowId && workflowActionId) {
         const {
           data: {data, success, errors},
         } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
         if (success) {
+          setActionLoader(0)
           toast.success(formatMessage({id: 'Action added successfully'}))
           getSingleWorkflowData!(workflowId)
           if (
@@ -982,12 +1004,14 @@ const TreeDiagram = ({
             }
           }
         } else {
+          setActionLoader(0)
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
           })
         }
       }
     } catch (err) {
+      setActionLoader(0)
       console.log(err)
     }
   }
@@ -1083,6 +1107,9 @@ const TreeDiagram = ({
           setPrimaryValue={setPrimaryValue}
           secondaryValue={secondaryValue}
           setSecondaryValue={setSecondaryValue}
+          actionLoader={actionLoader}
+          parentStepIdDrawer={parentStepIdDrawer}
+          setParentStepIdDrawer={setParentStepIdDrawer}
         />
       ) : campaignWorkflowSteps ? (
         <BinaryTree
@@ -1110,6 +1137,9 @@ const TreeDiagram = ({
           setPrimaryValue={setPrimaryValue}
           secondaryValue={secondaryValue}
           setSecondaryValue={setSecondaryValue}
+          actionLoader={actionLoader}
+          parentStepIdDrawer={parentStepIdDrawer}
+          setParentStepIdDrawer={setParentStepIdDrawer}
         />
       ) : (
         <div className='card p-8 add-step-container card-option-wrapper'>
