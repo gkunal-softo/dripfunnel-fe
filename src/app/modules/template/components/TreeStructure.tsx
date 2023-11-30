@@ -31,7 +31,7 @@ import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
 import {getEnableDisableList} from '../core/_workflowUtil'
 import {useAuth} from '../../auth'
-
+import _debounce from 'lodash/debounce'
 const TreeStructure = ({
   node,
   workflowId,
@@ -645,9 +645,14 @@ const BinaryTree = ({
     {
       target: ref,
       drag: {from: () => [style.x.get(), style.y.get()]},
-      pinch: {scaleBounds: {min: 0.2, max: 2}, rubberband: true},
+      pinch: {
+        from: () => [style.scale.get(), 0],
+        scaleBounds: {min: 0.2, max: 2},
+        rubberband: true,
+      },
     }
   )
+
   const handleUpdateWorkflowStepValue = async () => {
     if (!primaryValue && workflowActionValue !== 'SEND_AN_INVITE') {
       setMsgErr(true)
@@ -702,6 +707,61 @@ const BinaryTree = ({
       console.log(err)
     }
   }
+  const treeContainerRef = React.useRef<HTMLDivElement>(null)
+  const binaryTreeRef = React.useRef<HTMLDivElement>(null)
+  const handleResize = _debounce(() => {
+    const treeContainer = treeContainerRef.current
+    const binaryTree = binaryTreeRef.current
+    if (treeContainer && binaryTree) {
+      const widthScale = treeContainer.clientWidth / binaryTree.clientWidth
+      const heightScale = treeContainer.clientHeight / binaryTree.clientHeight
+      const s = Math.min(widthScale, heightScale) - 0.07
+      if (s < 1) {
+        if (s > 0.2) {
+          setZoomLevel(s)
+          api.start({scale: s})
+        } else {
+          setZoomLevel(0.2)
+          api.start({scale: 0.2})
+        }
+      } else {
+        setZoomLevel(1)
+        api.start({scale: 1})
+      }
+    }
+  }, 200)
+  useEffect(() => {
+    const binaryTree = binaryTreeRef.current
+    if (binaryTree) {
+      const resizeObserver = new ResizeObserver(handleResize)
+      resizeObserver.observe(binaryTree)
+      handleResize()
+      return () => {
+        resizeObserver.disconnect()
+      }
+    }
+  }, [binaryTreeRef])
+  const handleResetSize = () => {
+    const treeContainer = treeContainerRef.current
+    const binaryTree = binaryTreeRef.current
+    if (treeContainer && binaryTree) {
+      const widthScale = treeContainer.clientWidth / binaryTree.clientWidth
+      const heightScale = treeContainer.clientHeight / binaryTree.clientHeight
+      const s = Math.min(widthScale, heightScale) - 0.07
+      if (s < 1) {
+        if (s > 0.2) {
+          setZoomLevel(s)
+          api.start({scale: s, x: 0, y: 0})
+        } else {
+          setZoomLevel(0.2)
+          api.start({scale: 0.2, x: 0, y: 0})
+        }
+      } else {
+        setZoomLevel(1)
+        api.start({scale: 1, x: 0, y: 0})
+      }
+    }
+  }
   return (
     <div className='card p-8 add-step-container card-option-wrapper'>
       <div>
@@ -717,7 +777,7 @@ const BinaryTree = ({
         ></PageHeading>
       </div>
       <FullScreen handle={handle} className='mt-8'>
-        <div className='add-step-content' style={{overflow: 'clip'}}>
+        <div className='add-step-content' style={{overflow: 'clip'}} ref={treeContainerRef}>
           <div className='zoom text-center'>
             <button
               className='btn border border-primary zoom-in blue-color'
@@ -729,13 +789,7 @@ const BinaryTree = ({
             >
               &#43;
             </button>
-            <div
-              className='blue-color py-2 cursor-pointer'
-              onClick={() => {
-                setZoomLevel(1)
-                api.start({scale: 1, x: 0, y: 0})
-              }}
-            >
+            <div className='blue-color py-2 cursor-pointer' onClick={handleResetSize}>
               {formatMessage({id: 'Reset position'})}
             </div>
             <button
@@ -759,7 +813,7 @@ const BinaryTree = ({
           </div>
           <animated.div ref={ref} style={style} className='drag-action'>
             <div className='main-screen d-flex justify-content-center align-items-center'>
-              <div className='binary-tree'>
+              <div className='binary-tree' ref={binaryTreeRef}>
                 <TreeStructure
                   node={tree}
                   workflowId={workflowId}
