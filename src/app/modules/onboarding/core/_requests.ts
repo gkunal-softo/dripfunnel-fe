@@ -21,14 +21,14 @@ const GET_IP_ADDRESS = `https://api.ipify.org/`
 //get all plans
 
 export const getPlans = (ip: string, currencyCode?: string) => {
-  return axios.get(`${GET_PLAN_URL}${currencyCode ? `?currency_code=${currencyCode}` : ''}`, {
-    headers: {
-      'client-ip': ip,
-    },
-    validateStatus() {
-      return true
-    },
-  })
+  return axios.get(
+    `${GET_PLAN_URL}${currencyCode ? `?currency_code=${currencyCode}` : `?clientIp=${ip}`}`,
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
 
 export const getIpAddress = () => {
