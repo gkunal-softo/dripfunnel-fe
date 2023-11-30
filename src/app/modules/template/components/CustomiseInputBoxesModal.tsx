@@ -223,9 +223,9 @@ export const CustomiseInputBoxesModal = ({
                       </button>
                       <button
                         className='variable-buttons'
-                        onClick={() => appendVariableToSecondaryMsg(' %%country%% ')}
+                        onClick={() => appendVariableToSecondaryMsg(' %%city%% ')}
                       >
-                        {formatMessage({id: 'Country'})}
+                        {formatMessage({id: 'City'})}
                       </button>
                     </div>
                     <textarea
