@@ -82,8 +82,8 @@ export const LeadList = ({
               </div>
               <div
                 className={`${
-                  lead?.isScrapeCompleted ? 'complete' : 'bg-warning'
-                } rounded-pill py-2 d-flex justify-content-center`}
+                  lead?.isScrapeCompleted ? 'complete w-70px' : 'bg-warning w-60px'
+                } rounded-pill py-1 d-flex justify-content-center `}
               >
                 <p className='font-size-10 font-weight-500 m-0'>
                   {lead?.isScrapeCompleted
