@@ -192,7 +192,7 @@ export const LinkedInModal = ({
                     <>
                       <div className='w-100'>
                         <img
-                          src={toAbsoluteUrl('/media/logos/linkedinLogo.svg')}
+                          src={toAbsoluteUrl('/media/logos/linkedInLogo.svg')}
                           height='40px'
                           width='100px'
                           alt='img_icon'
