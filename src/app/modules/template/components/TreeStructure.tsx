@@ -293,38 +293,50 @@ const TreeStructure = ({
            
             value-item font-size-14 fw-bold px-2`}
           >
-            {!node?.primaryValue &&
-            node?.workflowAction?.hasMessage &&
-            node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE' ? (
-              <img
-                src={node?.workflowAction?.imageOnHover}
-                height='16px'
-                width='16px'
-                alt='icon'
-                className='ms-1 me-2'
-                style={{fill: 'white'}}
-              />
-            ) : (
-              <img
-                src={node?.workflowAction?.imageOnSteps}
-                height='16px'
-                width='16px'
-                alt='icon'
-                className='ms-1 me-2'
-                style={{fill: 'white'}}
-              />
-            )}
-            {node?.workflowAction?.type === actionType.WAIT
-              ? parseInt(node?.primaryValue) < 1
-                ? formatMessage({id: 'No delay'})
-                : parseInt(node?.primaryValue) === 1
-                ? node?.primaryValue +
-                  ' ' +
-                  (node?.secondaryValue === 'days'
-                    ? formatMessage({id: 'day'})
-                    : formatMessage({id: 'hour'}))
-                : node?.primaryValue + ' ' + node?.secondaryValue
-              : node?.workflowAction?.name}
+            <div
+              className={`${node?.workflowAction?.hasMessage ? 'cursor-pointer' : ''}`}
+              onClick={() => {
+                if (node?.workflowAction?.hasMessage) {
+                  setOpenInputBoxModal(true)
+                  setWorkflowStep(node?.workflowStepId)
+                  setPrimaryValue(node?.primaryValue)
+                  setSecondaryValue(node?.secondaryValue)
+                }
+              }}
+            >
+              {!node?.primaryValue &&
+              node?.workflowAction?.hasMessage &&
+              node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE' ? (
+                <img
+                  src={node?.workflowAction?.imageOnHover}
+                  height='16px'
+                  width='16px'
+                  alt='icon'
+                  className='ms-1 me-2'
+                  style={{fill: 'white'}}
+                />
+              ) : (
+                <img
+                  src={node?.workflowAction?.imageOnSteps}
+                  height='16px'
+                  width='16px'
+                  alt='icon'
+                  className='ms-1 me-2'
+                  style={{fill: 'white'}}
+                />
+              )}
+              {node?.workflowAction?.type === actionType.WAIT
+                ? parseInt(node?.primaryValue) < 1
+                  ? formatMessage({id: 'No delay'})
+                  : parseInt(node?.primaryValue) === 1
+                  ? node?.primaryValue +
+                    ' ' +
+                    (node?.secondaryValue === 'days'
+                      ? formatMessage({id: 'day'})
+                      : formatMessage({id: 'hour'}))
+                  : node?.primaryValue + ' ' + node?.secondaryValue
+                : node?.workflowAction?.name}
+            </div>
             {(node?.workflowAction?.type === actionType.END ||
               node?.workflowAction?.type === actionType.ACTION ||
               node?.workflowAction?.type === actionType.CONDITION) && (

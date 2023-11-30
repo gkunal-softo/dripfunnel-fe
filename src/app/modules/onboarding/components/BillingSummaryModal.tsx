@@ -61,8 +61,6 @@ export const BillingSummaryModal = ({
   const {getBillingDetailsAPI} = useGetBillingData()
   const {formatMessage} = useIntl()
 
-  console.log(paymentModalLoading)
-
   const handleDowngrade = async (
     selected: string,
     priceId: string,
