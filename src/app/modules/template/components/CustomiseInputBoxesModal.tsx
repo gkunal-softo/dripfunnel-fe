@@ -7,6 +7,7 @@ import {VariablesMoreOption} from './VariablesMoreOption'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
 import Accordion from 'react-bootstrap/Accordion'
+import {useAuth} from '../../auth'
 export const CustomiseInputBoxesModal = ({
   openInputBoxModal,
   setOpenInputBoxModal,
@@ -33,6 +34,7 @@ export const CustomiseInputBoxesModal = ({
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
   const textAreaRefSecondaryMsg = useRef<HTMLTextAreaElement | null>(null)
+  const {workflowActionValue} = useAuth()
 
   // useStates
   const [lastfocussedId, setLastfocussedId] = useState<string>('')
@@ -106,7 +108,11 @@ export const CustomiseInputBoxesModal = ({
         >
           <Modal.Header closeButton className='border-bottom-0 py-4 mx-2 my-4'>
             <div className='font-size-16 fw-bold'>
-              {formatMessage({id: 'Input your Linkedin message'})}
+              {workflowActionValue === 'MESSAGE' &&
+                formatMessage({id: 'Input your Linkedin message'})}
+              {workflowActionValue === 'SEND_AN_INVITE' &&
+                formatMessage({id: 'Add a personalized note to your request'})}
+              {workflowActionValue === 'INMAIL' && formatMessage({id: 'Input your Inmail Message'})}
             </div>
           </Modal.Header>
           <Modal.Body className='py-0'>
