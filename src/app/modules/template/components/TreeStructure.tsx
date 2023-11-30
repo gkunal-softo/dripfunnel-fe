@@ -296,7 +296,10 @@ const TreeStructure = ({
             <div
               className={`${node?.workflowAction?.hasMessage ? 'cursor-pointer' : ''}`}
               onClick={() => {
-                if (node?.workflowAction?.hasMessage) {
+                if (
+                  node?.workflowAction?.hasMessage &&
+                  node?.workflowAction?.type !== actionType.WAIT
+                ) {
                   setOpenInputBoxModal(true)
                   setWorkflowStep(node?.workflowStepId)
                   setPrimaryValue(node?.primaryValue)
