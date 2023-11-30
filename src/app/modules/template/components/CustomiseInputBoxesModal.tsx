@@ -272,6 +272,7 @@ export const CustomiseInputBoxesModal = ({
                 onClick={() => {
                   setOpenInputBoxModal(false)
                   setMsgErr(false)
+                  setSecondaryMsgErr(false)
                 }}
                 buttonText='Cancel'
                 minWidth={56}
@@ -289,7 +290,7 @@ export const CustomiseInputBoxesModal = ({
                 buttonText={formatMessage({id: 'Save'})}
                 minWidth={56}
                 loading={saveMessageLoading}
-                disabled={saveMessageLoading || msgErr}
+                disabled={saveMessageLoading || msgErr || secondaryMsgErr}
               />
             </div>
           </Modal.Footer>
