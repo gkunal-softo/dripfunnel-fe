@@ -1,12 +1,12 @@
 import {particularActionFlow, workflowActionFlowType} from './models/_workflowActionFlow'
-import {singleWorkflow, workflowSteps} from './models/_treeStructure'
+import {workflowStepArr} from './models/_treeStructure'
 
 function findParentStepId(
-  data: singleWorkflow,
+  data: workflowStepArr[],
   targetStepId: number | null,
   parent_action_set: Set<string> = new Set()
 ): Set<string> {
-  function findStepRecursive(currentStep: any, target: number | null) {
+  function findStepRecursive(currentStep: workflowStepArr[], target: number | null) {
     const parentFoundStep = currentStep?.find(
       (obj: {positiveStepId: number | null; negativeStepId: number | null}) =>
         obj.positiveStepId === target || obj.negativeStepId === target
@@ -35,7 +35,6 @@ function allowedWorkflowActions(
   workflowActionIds: string[],
   workflowStepId: number | null,
   actionFlowData: workflowActionFlowType,
-  data: singleWorkflow,
   action_set: Set<string>
 ): boolean[] {
   const NOT_ALLOWED_FIRSTSTEP = new Set(actionFlowData?.NOT_ALLOWED_FIRSTSTEP || [])
@@ -63,12 +62,12 @@ function allowedWorkflowActions(
 export const getEnableDisableList = (
   workflowStepId: number | null,
   actionFlow: workflowActionFlowType,
-  data: any,
+  data: workflowStepArr[],
   actionIDs: string[]
 ): boolean[] => {
   const action_set =
     workflowStepId !== 0
       ? findParentStepId(data, workflowStepId, new Set<string>())
       : new Set<string>()
-  return allowedWorkflowActions(actionIDs, workflowStepId, actionFlow, data, action_set)
+  return allowedWorkflowActions(actionIDs, workflowStepId, actionFlow, action_set)
 }
