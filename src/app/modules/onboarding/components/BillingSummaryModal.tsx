@@ -82,7 +82,11 @@ export const BillingSummaryModal = ({
         toast.success(data)
         downgradeData()
       } else {
-        toast.error(errors)
+        toast.error(
+          formatMessage({
+            id: "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support",
+          })
+        )
       }
     } catch (err: any) {
       console.log(err)
@@ -95,7 +99,11 @@ export const BillingSummaryModal = ({
   const downgradeData = async () => {
     try {
       const result = await getBillingDetailsAPI()
-      setScheduleDowngradeData(result?.schedule)
+      if (result.success) {
+        setScheduleDowngradeData(result?.schedule)
+      } else {
+        toast.error(result.errors[0])
+      }
     } catch (error) {
       console.log(error)
     }

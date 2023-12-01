@@ -61,19 +61,24 @@ export function Billing({
     setPercentOff,
     saveAuth,
     scheduleDowngradeData,
+    setScheduleDowngradeData,
     setActive,
     setSelected,
     setBillingData,
+    currencyCode,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
+      console.log(result, 'resullt')
+
       saveAuth(result)
       setBillingData(result?.billingDetails)
+      setScheduleDowngradeData(result?.schedule)
     } catch (error) {
-      console.log(error)
+      toast.error(error as string)
     }
   }
 
@@ -92,7 +97,7 @@ export function Billing({
     try {
       const {
         data: {success, data},
-      } = await cancelSubscription(action)
+      } = await cancelSubscription(action, currencyCode!)
       if (success) {
         toast.success(data?.message)
         getBillingDetails()
@@ -105,63 +110,6 @@ export function Billing({
       setShowCancelModal(false)
     }
   }
-
-  // const proceedToPayment = async (id: string, priceId: string) => {
-  //   try {
-  //     const {
-  //       data: { data: client_secret, success, errors },
-  //     } = await postProceedToPayment(id, priceId, currencyId === 'inr' ? 'IN' : 'US', couponCode)
-  //     if (success) {
-  //       if (billingStatus === Status.ACTIVE) {
-  //         toast.success(client_secret)
-  //         setPaymentModal(false)
-  //       } else {
-  //         const result = await stripe.confirmCardPayment(client_secret, {
-  //           setup_future_usage: 'off_session',
-  //         })
-  //         if (result.paymentIntent.status === 'succeeded') {
-  //           toast.success(formatMessage({ id: 'Payment Added Successfully' }))
-  //           setPaymentModal(false)
-  //           getBillingDetails()
-  //         }
-  //       }
-  //       getCardDetails()
-  //     }
-  //   } catch (err: any) {
-  //     toast.error(err.message)
-  //   } finally {
-  //     setLoading(false)
-  //   }
-  // }
-
-  // const proceedToCardRePayment = async (selected: string, priceId: string, currencyId: string) => {
-  //   setLoading(true)
-  //   try {
-  //     const {
-  //       data: { data, success, errors },
-  //     } = await postProceedToPaymentCard(
-  //       selected,
-  //       priceId,
-  //       currencyId === 'inr' ? 'IN' : 'US',
-  //       couponCode
-  //     )
-  //     if (success) {
-  //       const result = await stripe.confirmCardPayment(data?.payment_client_secret, {
-  //         setup_future_usage: 'off_session',
-  //       })
-  //       if (result.paymentIntent.status === 'succeeded') {
-  //         toast.success(formatMessage({ id: 'Plan Activated Successfully' }))
-  //         setPaymentModal(false)
-  //         getBillingDetails()
-  //       }
-  //     }
-  //     getCardDetails()
-  //   } catch (err: any) {
-  //     console.log(err)
-  //   } finally {
-  //     setLoading(false)
-  //   }
-  // }
 
   function getFutureDate(): number {
     const currentDate = new Date()
@@ -378,7 +326,8 @@ export function Billing({
               {!(
                 billingData?.status === Status.CANCELED ||
                 billingData?.status === Status.INCOMPLETE ||
-                billingData?.status === Status.INCOMPLETE_EXPIRED
+                billingData?.status === Status.INCOMPLETE_EXPIRED ||
+                billingData?.status === Status.PASTDUE
               ) && (
                 <>
                   <BasicButton
@@ -388,9 +337,7 @@ export function Billing({
                         : billingData?.status === Status.ACTIVE ||
                           billingData?.status === Status.TRIAL
                         ? formatMessage({id: 'Cancel Subscription'})
-                        : billingData?.status === Status.CANCELED
-                        ? formatMessage({id: 'Revoke Subscription'})
-                        : formatMessage({id: 'Default Subscription Text'})
+                        : ''
                     }
                     height='44px'
                     color='#4776E6'
