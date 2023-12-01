@@ -33,6 +33,7 @@ export const CampaignListTableBody = ({
   checkedValue,
   user,
   leadLists,
+  totalExpectedLeads,
 }: {
   key: number
   name: string
@@ -50,6 +51,7 @@ export const CampaignListTableBody = ({
   checkedValue: boolean
   user: User | undefined
   leadLists?: leadListObject[] | undefined
+  totalExpectedLeads: number | undefined
 }) => {
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
@@ -227,14 +229,14 @@ export const CampaignListTableBody = ({
             <td className='pt-md-13'>
               <div className='d-flex justify-content-md-start'>
                 <img
-                  className='me-2'
+                  className='me-1'
                   src={toAbsoluteUrl('/media/campaign/lead.svg')}
                   height='20px '
-                  width='20px'
+                  width='16px'
                 />
                 <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {totalLeadsCount}
-                  <span className='ps-2'>
+                  {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
+                  <span className=''>
                     {' '}
                     <ToolTipUI
                       tooltipText={formatMessage({
@@ -512,12 +514,12 @@ export const CampaignListTableBody = ({
             <div className='col-3 my-3 d-flex flex-column justify-content-center'>
               <div className='d-flex align-items-center'>
                 <img
-                  className='me-2'
+                  className='me-1'
                   src={toAbsoluteUrl('/media/campaign/lead.svg')}
                   width='16px'
                 />
                 <span className='fw-bold text-black font-size-12 font-weight-600'>
-                  {totalLeadsCount}
+                  {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
                 </span>
               </div>
               <div className='text-black d-flex text-nowrap'>

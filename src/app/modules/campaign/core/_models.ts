@@ -19,6 +19,7 @@ export type campaignObject = {
   acceptanceRate?: string
   replyRate?: string
   leadLists?: leadListObject[]
+  totalExpectedLeads?: number
 }
 
 export type newCampaignObject = {

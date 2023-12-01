@@ -31,7 +31,7 @@ import {CustomiseInputBoxesModal} from './CustomiseInputBoxesModal'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
 import {getEnableDisableList} from '../core/_workflowUtil'
 import {useAuth} from '../../auth'
-
+import _debounce from 'lodash/debounce'
 const TreeStructure = ({
   node,
   workflowId,
@@ -64,6 +64,7 @@ const TreeStructure = ({
   notAllowedActionIds,
   setNotAllowedActionIds,
   actionIDs,
+  actionLoader,
 }: {
   node: workflowSteps
   workflowId: number
@@ -101,6 +102,7 @@ const TreeStructure = ({
   notAllowedActionIds: string[]
   setNotAllowedActionIds: (value: string[]) => void
   actionIDs: string[]
+  actionLoader: number | null
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -110,7 +112,6 @@ const TreeStructure = ({
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [buttonClick, setButtonClick] = useState<boolean>(false)
-
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -175,7 +176,6 @@ const TreeStructure = ({
   useEffect(() => {
     if (!isDrawerOpen) setButtonClick(false)
   }, [isDrawerOpen])
-
   if (!node) {
     return (
       <div className='node-temp'>
@@ -187,18 +187,27 @@ const TreeStructure = ({
               ref={setReferenceElement}
               onClick={handleDrawerOpen}
             >
-              <img
-                src={
-                  buttonClick
-                    ? toAbsoluteUrl('/media/icons/duotune/general/plusOrange.svg')
-                    : toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')
-                }
-                alt='plus'
-                height='16px'
-                width='16px'
-                className='mx-2'
-              />
-              {formatMessage({id: 'Add action'})}
+              {actionLoader === parentStepId ? (
+                <span className='indicator-label font-size-14 p-0 orange-color'>
+                  {formatMessage({id: 'Adding...'})}
+                  <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                </span>
+              ) : (
+                <>
+                  <img
+                    src={
+                      buttonClick
+                        ? toAbsoluteUrl('/media/icons/duotune/general/plusOrange.svg')
+                        : toAbsoluteUrl('/media/icons/duotune/general/plus-blue.svg')
+                    }
+                    alt='plus'
+                    height='16px'
+                    width='16px'
+                    className='mx-2'
+                  />
+                  {formatMessage({id: 'Add action'})}
+                </>
+              )}
             </button>
           </div>
           <button
@@ -296,7 +305,10 @@ const TreeStructure = ({
             <div
               className={`${node?.workflowAction?.hasMessage ? 'cursor-pointer' : ''}`}
               onClick={() => {
-                if (node?.workflowAction?.hasMessage) {
+                if (
+                  node?.workflowAction?.hasMessage &&
+                  node?.workflowAction?.type !== actionType.WAIT
+                ) {
                   setOpenInputBoxModal(true)
                   setWorkflowStep(node?.workflowStepId)
                   setPrimaryValue(node?.primaryValue)
@@ -427,6 +439,7 @@ const TreeStructure = ({
                     notAllowedActionIds={notAllowedActionIds}
                     setNotAllowedActionIds={setNotAllowedActionIds}
                     actionIDs={actionIDs}
+                    actionLoader={actionLoader}
                   />
                 </div>
                 <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
@@ -462,6 +475,7 @@ const TreeStructure = ({
                     notAllowedActionIds={notAllowedActionIds}
                     setNotAllowedActionIds={setNotAllowedActionIds}
                     actionIDs={actionIDs}
+                    actionLoader={actionLoader}
                   />
                 </div>
               </div>
@@ -501,6 +515,7 @@ const TreeStructure = ({
                   notAllowedActionIds={notAllowedActionIds}
                   setNotAllowedActionIds={setNotAllowedActionIds}
                   actionIDs={actionIDs}
+                  actionLoader={actionLoader}
                 />
               </div>
             </>
@@ -535,6 +550,9 @@ const BinaryTree = ({
   setPrimaryValue,
   secondaryValue,
   setSecondaryValue,
+  actionLoader,
+  parentStepIdDrawer,
+  setParentStepIdDrawer,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -565,12 +583,14 @@ const BinaryTree = ({
   setPrimaryValue: Dispatch<SetStateAction<string>>
   secondaryValue: string
   setSecondaryValue: Dispatch<SetStateAction<string>>
+  actionLoader: number | null
+  parentStepIdDrawer: number | null
+  setParentStepIdDrawer: (value: number | null) => void
 }) => {
   const {formatMessage} = useIntl()
   const [zoomLevel, setZoomLevel] = useState(1)
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false)
   const [isPositiveDrawer, setIsPositiveDrawer] = useState<boolean | null>(false)
-  const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
@@ -642,9 +662,14 @@ const BinaryTree = ({
     {
       target: ref,
       drag: {from: () => [style.x.get(), style.y.get()]},
-      pinch: {scaleBounds: {min: 0.2, max: 2}, rubberband: true},
+      pinch: {
+        from: () => [style.scale.get(), 0],
+        scaleBounds: {min: 0.2, max: 2},
+        rubberband: true,
+      },
     }
   )
+
   const handleUpdateWorkflowStepValue = async () => {
     if (!primaryValue && workflowActionValue !== 'SEND_AN_INVITE') {
       setMsgErr(true)
@@ -699,6 +724,61 @@ const BinaryTree = ({
       console.log(err)
     }
   }
+  const treeContainerRef = React.useRef<HTMLDivElement>(null)
+  const binaryTreeRef = React.useRef<HTMLDivElement>(null)
+  const handleResize = _debounce(() => {
+    const treeContainer = treeContainerRef.current
+    const binaryTree = binaryTreeRef.current
+    if (treeContainer && binaryTree) {
+      const widthScale = treeContainer.clientWidth / binaryTree.clientWidth
+      const heightScale = treeContainer.clientHeight / binaryTree.clientHeight
+      const s = Math.min(widthScale, heightScale) - 0.07
+      if (s < 1) {
+        if (s > 0.2) {
+          setZoomLevel(s)
+          api.start({scale: s})
+        } else {
+          setZoomLevel(0.2)
+          api.start({scale: 0.2})
+        }
+      } else {
+        setZoomLevel(1)
+        api.start({scale: 1})
+      }
+    }
+  }, 200)
+  useEffect(() => {
+    const binaryTree = binaryTreeRef.current
+    if (binaryTree) {
+      const resizeObserver = new ResizeObserver(handleResize)
+      resizeObserver.observe(binaryTree)
+      handleResize()
+      return () => {
+        resizeObserver.disconnect()
+      }
+    }
+  }, [binaryTreeRef])
+  const handleResetSize = () => {
+    const treeContainer = treeContainerRef.current
+    const binaryTree = binaryTreeRef.current
+    if (treeContainer && binaryTree) {
+      const widthScale = treeContainer.clientWidth / binaryTree.clientWidth
+      const heightScale = treeContainer.clientHeight / binaryTree.clientHeight
+      const s = Math.min(widthScale, heightScale) - 0.07
+      if (s < 1) {
+        if (s > 0.2) {
+          setZoomLevel(s)
+          api.start({scale: s, x: 0, y: 0})
+        } else {
+          setZoomLevel(0.2)
+          api.start({scale: 0.2, x: 0, y: 0})
+        }
+      } else {
+        setZoomLevel(1)
+        api.start({scale: 1, x: 0, y: 0})
+      }
+    }
+  }
   return (
     <div className='card p-8 add-step-container card-option-wrapper'>
       <div>
@@ -714,7 +794,7 @@ const BinaryTree = ({
         ></PageHeading>
       </div>
       <FullScreen handle={handle} className='mt-8'>
-        <div className='add-step-content' style={{overflow: 'clip'}}>
+        <div className='add-step-content' style={{overflow: 'clip'}} ref={treeContainerRef}>
           <div className='zoom text-center'>
             <button
               className='btn border border-primary zoom-in blue-color'
@@ -726,13 +806,7 @@ const BinaryTree = ({
             >
               &#43;
             </button>
-            <div
-              className='blue-color py-2 cursor-pointer'
-              onClick={() => {
-                setZoomLevel(1)
-                api.start({scale: 1, x: 0, y: 0})
-              }}
-            >
+            <div className='blue-color py-2 cursor-pointer' onClick={handleResetSize}>
               {formatMessage({id: 'Reset position'})}
             </div>
             <button
@@ -756,7 +830,7 @@ const BinaryTree = ({
           </div>
           <animated.div ref={ref} style={style} className='drag-action'>
             <div className='main-screen d-flex justify-content-center align-items-center'>
-              <div className='binary-tree'>
+              <div className='binary-tree' ref={binaryTreeRef}>
                 <TreeStructure
                   node={tree}
                   workflowId={workflowId}
@@ -789,6 +863,7 @@ const BinaryTree = ({
                   notAllowedActionIds={notAllowedActionIds}
                   setNotAllowedActionIds={setNotAllowedActionIds}
                   actionIDs={actionIDs}
+                  actionLoader={actionLoader}
                 />
               </div>
             </div>
@@ -880,6 +955,8 @@ const TreeDiagram = ({
   const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
+  const [actionLoader, setActionLoader] = useState<number | null>(0)
+  const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
   const [campaignWorkflowSteps, setCampaignWorkflowSteps] = useState<workflowSteps>()
   useEffect(() => {
     if (workflowSteps) {
@@ -958,11 +1035,13 @@ const TreeDiagram = ({
   ) => {
     try {
       setOpenAddActionBtn(null)
+      setActionLoader(parentStepIdDrawer)
       if (workflowId && workflowActionId) {
         const {
           data: {data, success, errors},
         } = await createWorkflowStep(workflowId, workflowStepId, workflowActionId, isPositive)
         if (success) {
+          setActionLoader(0)
           toast.success(formatMessage({id: 'Action added successfully'}))
           getSingleWorkflowData!(workflowId)
           if (
@@ -982,12 +1061,14 @@ const TreeDiagram = ({
             }
           }
         } else {
+          setActionLoader(0)
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
           })
         }
       }
     } catch (err) {
+      setActionLoader(0)
       console.log(err)
     }
   }
@@ -1083,6 +1164,9 @@ const TreeDiagram = ({
           setPrimaryValue={setPrimaryValue}
           secondaryValue={secondaryValue}
           setSecondaryValue={setSecondaryValue}
+          actionLoader={actionLoader}
+          parentStepIdDrawer={parentStepIdDrawer}
+          setParentStepIdDrawer={setParentStepIdDrawer}
         />
       ) : campaignWorkflowSteps ? (
         <BinaryTree
@@ -1110,6 +1194,9 @@ const TreeDiagram = ({
           setPrimaryValue={setPrimaryValue}
           secondaryValue={secondaryValue}
           setSecondaryValue={setSecondaryValue}
+          actionLoader={actionLoader}
+          parentStepIdDrawer={parentStepIdDrawer}
+          setParentStepIdDrawer={setParentStepIdDrawer}
         />
       ) : (
         <div className='card p-8 add-step-container card-option-wrapper'>
