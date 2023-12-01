@@ -76,22 +76,6 @@ export const VariablesMoreOption = ({
               {formatMessage({id: '(Coming soon)'})}
             </p>
           </div>
-          <div className='separator border-gray-200'></div>
-          <div className='disable-option-padding'>
-            <p className='mb-0 text-dark'>
-              <span className='coming-soon'>
-                {formatMessage({id: 'Number of company employees (Coming soon)'})}&nbsp;
-              </span>
-              {formatMessage({id: '(Coming soon)'})}
-            </p>
-          </div>
-          <div className='separator border-gray-200'></div>
-          <div className='disable-option-padding'>
-            <p className='mb-0 text-dark'>
-              <span>{formatMessage({id: 'Number of company followers'})}&nbsp;</span>
-              {formatMessage({id: '(Coming soon)'})}
-            </p>
-          </div>
         </div>
       ) : null}
     </>

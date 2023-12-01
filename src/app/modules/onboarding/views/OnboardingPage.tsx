@@ -125,26 +125,6 @@ export const OnboardingPage = () => {
     getAllPlans()
   }, [currencyCode])
 
-  // useEffect(() => {
-  //   const getTimeZone = async () => {
-  //     try {
-  //       const {
-  //         data: {
-  //           data: {country: country_name},
-  //         },
-  //       } = await getLocation()
-  //       if (country_name === 'India') {
-  //         setCurrencyCode('INR')
-  //       } else {
-  //         setCurrencyCode('USD')
-  //       }
-  //     } catch (err) {
-  //       console.log(err)
-  //     }
-  //   }
-  //   getTimeZone()
-  // }, [])
-
   return (
     <>
       {getApiLoading ? (
