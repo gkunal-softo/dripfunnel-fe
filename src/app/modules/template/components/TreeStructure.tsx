@@ -602,6 +602,7 @@ const BinaryTree = ({
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
   const [notAllowedActionIds, setNotAllowedActionIds] = useState<string[]>([])
   const {workflowActionValue} = useAuth()
+  const [secondaryMsgErr, setSecondaryMsgErr] = useState<boolean>(false)
 
   const handle = useFullScreenHandle()
   const handleToggleFullScreen = () => {
@@ -670,7 +671,21 @@ const BinaryTree = ({
     }
   )
 
+  const checkVariable = (text: string) => {
+    const variablesRegex = /%\w+%/g
+    const matches = text?.match(variablesRegex)
+    const allowedVariables = ['%first_name%', '%last_name%', '%country%']
+
+    const intersection = matches?.some((item) => !allowedVariables.includes(item))
+
+    return intersection ? true : false
+  }
   const handleUpdateWorkflowStepValue = async () => {
+    if (checkVariable(secondaryValue)) {
+      setSecondaryMsgErr(true)
+      return
+    }
+
     if (!primaryValue && workflowActionValue !== 'SEND_AN_INVITE') {
       setMsgErr(true)
       return
@@ -679,6 +694,7 @@ const BinaryTree = ({
       setOpenInputBoxModal(false)
       return
     }
+
     try {
       setSaveMessageLoading(true)
       const {
@@ -724,6 +740,13 @@ const BinaryTree = ({
       console.log(err)
     }
   }
+
+  useEffect(() => {
+    if (!checkVariable(secondaryValue)) {
+      setSecondaryMsgErr(false)
+    }
+  }, [secondaryValue])
+
   const treeContainerRef = React.useRef<HTMLDivElement>(null)
   const binaryTreeRef = React.useRef<HTMLDivElement>(null)
   const handleResize = _debounce(() => {
@@ -901,6 +924,9 @@ const BinaryTree = ({
           handleUpdateWorkflowStepValue={handleUpdateWorkflowStepValue}
           msgErr={msgErr}
           setMsgErr={setMsgErr}
+          secondaryMsgErr={secondaryMsgErr}
+          setSecondaryMsgErr={setSecondaryMsgErr}
+          checkVariable={checkVariable}
         />
         <DeleteConfirmationModal
           showDeleteModal={showDeleteStepModal}
