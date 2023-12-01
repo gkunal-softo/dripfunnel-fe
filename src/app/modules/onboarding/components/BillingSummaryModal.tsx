@@ -330,7 +330,7 @@ export const BillingSummaryModal = ({
                   value={couponCode}
                   disabled={disabled}
                   onChange={(e) => {
-                    setCouponCode(e.target.value)
+                    setCouponCode(e.target.value.toUpperCase())
                   }}
                 />
                 <span className='fw-bold font-size-12 mt-2 text-red'>
