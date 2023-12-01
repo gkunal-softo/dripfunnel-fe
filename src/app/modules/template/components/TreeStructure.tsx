@@ -155,14 +155,39 @@ const TreeStructure = ({
 
     return falseActionIDs
   }
+
+  function flattenSteps(data: any) {
+    const result: any = []
+
+    function flatten(step: any) {
+      const flatStep = {
+        workflowStepId: step.workflowStepId,
+        workflowAction: step.workflowAction,
+        primaryValue: step.primaryValue,
+        secondaryValue: step.secondaryValue,
+        positiveStepId: step.positiveStep ? step.positiveStep.workflowStepId : null,
+        negativeStepId: step.negativeStep ? step.negativeStep.workflowStepId : null,
+      }
+
+      result.push(flatStep)
+
+      if (step.positiveStep) {
+        flatten(step.positiveStep)
+      }
+
+      if (step.negativeStep) {
+        flatten(step.negativeStep)
+      }
+    }
+
+    flatten(data.workflowSteps)
+
+    return result
+  }
   const handleDrawerOpen = () => {
+    const arrOfSteps = flattenSteps(entireTreeData)
     if (workflowActionFlow && entireTreeData) {
-      const boolList = getEnableDisableList(
-        parentStepId,
-        workflowActionFlow,
-        entireTreeData,
-        actionIDs
-      )
+      const boolList = getEnableDisableList(parentStepId, workflowActionFlow, arrOfSteps, actionIDs)
       const allowedBoolList = boolList.filter((value) => value !== undefined)
       const result = filterFalseActions(allowedBoolList, actionIDs)
       setNotAllowedActionIds(result)
@@ -1153,9 +1178,10 @@ const TreeDiagram = ({
       handle.enter()
     }
   }
+
   const handleDrawerOpen = () => {
     if (workflowActionFlow && singleWorkflowData) {
-      const boolList = getEnableDisableList(0, workflowActionFlow, singleWorkflowData, actionIDs)
+      const boolList = getEnableDisableList(0, workflowActionFlow, null, actionIDs)
       const allowedBoolList = boolList.filter((value) => value !== undefined)
       const result = filterFalseActions(allowedBoolList, actionIDs)
       setNotAllowedFirstActionIds(result)

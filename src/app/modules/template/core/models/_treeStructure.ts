@@ -27,3 +27,12 @@ export interface singleWorkflow {
   userId: number
   name: string
 }
+
+export interface workflowStepArr {
+  workflowStepId: number | null
+  workflowAction: workflowAction | null
+  positiveStepId: number | null
+  negativeStepId: number | null
+  primaryValue: string
+  secondaryValue: string
+}

@@ -1029,5 +1029,6 @@
   "You haven't created any workflows yet. Please click on Create Workflow to begin.": "You haven't created any workflows yet. Please click on Create Workflow to begin.",
   "Something went wrong with the payment. Please try again": "Something went wrong with the payment. Please try again",
   "Add a personalized note to your request": "Add a personalized note to your request",
-  "Input your Inmail Message": "Input your Inmail Message"
+  "Input your Inmail Message": "Input your Inmail Message",
+  "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support": "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support"
 }
