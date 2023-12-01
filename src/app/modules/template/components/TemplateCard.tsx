@@ -100,7 +100,7 @@ export function TemplateCard({
 
   return (
     <>
-      <div className='col px-3 template-col'>
+      <div className='col px-3 template-col mt-13'>
         <div className='Template-Card-Wrapper'>
           <div className='card'>
             <div className='image-border p-5'>
@@ -161,7 +161,7 @@ export function TemplateCard({
                 <div className='font-size-12 text-black font-weight-400'>
                   {userId && teamId ? (
                     <>
-                      {formatMessage({id: 'Created by : '})}
+                      {formatMessage({id: 'Created by: '})}
                       <span>{fullName}</span>
                       <OverlayTrigger
                         placement='top'
