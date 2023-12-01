@@ -1,144 +1,73 @@
 import {particularActionFlow, workflowActionFlowType} from './models/_workflowActionFlow'
-import {singleWorkflow, workflowSteps} from './models/_treeStructure'
+import {workflowStepArr} from './models/_treeStructure'
 
-let topMostWorkFlowActionId: string | undefined
-let topMostWorkStepId: number | undefined | null
-let parent_action_list: any[] = []
-let parentWorkStepId: number | undefined | null
-
-function findParentStepId(data: singleWorkflow, targetStepId: number | null) {
-  function findStepRecursive(
-    currentStep: workflowSteps | null,
-    target: number | null,
-    parentStep: workflowSteps | null
-  ): workflowSteps | null {
-    if (!currentStep) {
-      return null
-    }
-
-    if (currentStep?.workflowStepId === target) {
-      return parentStep
-    }
-    const positiveResult: workflowSteps | null = findStepRecursive(
-      currentStep?.positiveStep,
-      target,
-      currentStep
+function findParentStepId(
+  data: workflowStepArr[] | null,
+  targetStepId: number | null,
+  parent_action_set: Set<string> = new Set()
+): Set<string> {
+  function findStepRecursive(currentStep: workflowStepArr[] | null, target: number | null) {
+    const parentFoundStep = currentStep?.find(
+      (obj: {positiveStepId: number | null; negativeStepId: number | null}) =>
+        obj.positiveStepId === target || obj.negativeStepId === target
     )
 
-    const negativeResult: workflowSteps | null = findStepRecursive(
-      currentStep?.negativeStep,
-      target,
-      currentStep
-    )
-
-    const parentFoundStep: workflowSteps | null = positiveResult || negativeResult
     if (parentFoundStep) {
-      if (parentFoundStep?.workflowAction?.workflowActionId !== 'WAIT_TIME') {
+      const workflowActionId = parentFoundStep?.workflowAction?.workflowActionId
+      if (workflowActionId !== 'WAIT_TIME') {
         if (parentFoundStep?.workflowAction?.isBinary) {
-          if (parentFoundStep?.positiveStep?.workflowStepId === target) {
-            if (
-              !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId) &&
-              !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId + '+')
-            )
-              parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId + '+')
-          } else {
-            if (
-              !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId) &&
-              !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId + '-')
-            )
-              parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId + '-')
-          }
-        } else {
-          if (
-            !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId) &&
-            !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId + '+') &&
-            !parent_action_list.includes(parentFoundStep?.workflowAction?.workflowActionId + '-')
+          parent_action_set.add(
+            workflowActionId + (parentFoundStep?.positiveStepId === target ? '+' : '-')
           )
-            parent_action_list.push(parentFoundStep?.workflowAction?.workflowActionId)
+        } else {
+          if (workflowActionId) parent_action_set.add(workflowActionId)
         }
       }
-      parentWorkStepId = parentFoundStep.workflowStepId
-
-      if (!parent_action_list.includes(topMostWorkFlowActionId)) {
-        findStepRecursive(data?.workflowSteps, parentFoundStep?.workflowStepId, null)
-      }
+      findStepRecursive(data, parentFoundStep?.workflowStepId)
     }
-    return parentFoundStep
   }
-  if (parentWorkStepId !== topMostWorkStepId) {
-    findStepRecursive(data?.workflowSteps, targetStepId, null)
-  }
-  return parent_action_list
+
+  findStepRecursive(data, targetStepId)
+  return parent_action_set
 }
 
-function allowedWorkflowAction(
-  workflowActionId: string,
+function allowedWorkflowActions(
+  workflowActionIds: string[],
   workflowStepId: number | null,
   actionFlowData: workflowActionFlowType,
-  data: singleWorkflow
-) {
-  if (workflowStepId === 0) {
-    const NOT_ALLOWED_FIRSTSTEP = actionFlowData?.NOT_ALLOWED_FIRSTSTEP
-    if (NOT_ALLOWED_FIRSTSTEP && NOT_ALLOWED_FIRSTSTEP.includes(workflowActionId)) {
-      return false
-    } else {
-      return true
+  action_set: Set<string>
+): boolean[] {
+  const NOT_ALLOWED_FIRSTSTEP = new Set(actionFlowData?.NOT_ALLOWED_FIRSTSTEP || [])
+
+  return workflowActionIds.map((workflowActionId) => {
+    if (!workflowStepId) {
+      return !NOT_ALLOWED_FIRSTSTEP.has(workflowActionId)
     }
-  } else {
+
     const desiredWorkflowAction = actionFlowData?.workflowActionFlow?.find(
       (workflowAction: particularActionFlow) => workflowAction.workflowActionId === workflowActionId
     )
-
-    const action_list = findParentStepId(data, workflowStepId)
     if (desiredWorkflowAction?.OnlyAllowedAction) {
-      if (action_list.includes(desiredWorkflowAction?.OnlyAllowedAction)) {
-        return true
-      } else {
-        return false
-      }
+      return action_set.has(desiredWorkflowAction?.OnlyAllowedAction)
     } else if (desiredWorkflowAction?.canBeAllowedActions) {
-      let allowed = false
-      for (const action of action_list) {
-        if (desiredWorkflowAction.canBeAllowedActions.includes(action)) {
-          allowed = true
-          break
-        }
-      }
-      if (allowed) {
-        return true
-      }
+      return desiredWorkflowAction.canBeAllowedActions.some((action) => action_set.has(action))
+    } else if (desiredWorkflowAction?.NotAllowedActions) {
+      return !desiredWorkflowAction.NotAllowedActions.some((action) => action_set.has(action))
     }
-    let notAllowed = false
-    for (const action of action_list) {
-      if (desiredWorkflowAction?.NotAllowedActions.includes(action)) {
-        notAllowed = true
-        break
-      }
-    }
-    if (notAllowed) {
-      return false
-    }
+
     return true
-  }
+  })
 }
 
 export const getEnableDisableList = (
   workflowStepId: number | null,
   actionFlow: workflowActionFlowType,
-  data: singleWorkflow,
+  data: workflowStepArr[] | null,
   actionIDs: string[]
-) => {
-  if (data.workflowSteps === null) {
-    parent_action_list = []
-  }
-  topMostWorkStepId = data.workflowSteps?.workflowStepId
-  topMostWorkFlowActionId = data.workflowSteps?.workflowAction?.workflowActionId
-  parentWorkStepId = null
-  const finalListOfActions = new Array(12)
-  for (let i = 0; i < actionIDs.length; i++) {
-    const currentActionID = actionIDs[i]
-    let x = allowedWorkflowAction(currentActionID, workflowStepId, actionFlow, data)
-    finalListOfActions.push(x)
-  }
-  return finalListOfActions
+): boolean[] => {
+  const action_set =
+    workflowStepId !== 0
+      ? findParentStepId(data, workflowStepId, new Set<string>())
+      : new Set<string>()
+  return allowedWorkflowActions(actionIDs, workflowStepId, actionFlow, action_set)
 }
