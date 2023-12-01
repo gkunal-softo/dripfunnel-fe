@@ -146,7 +146,6 @@ export function Template() {
                         teamId={cardData?.teamId}
                         firstStepId={cardData?.firstStepId}
                         getAllWorkflowsData={getAllWorkflowsData}
-                        workflowLength={workflowSystemData?.length}
                       />
                     </div>
                   ))}
@@ -177,7 +176,6 @@ export function Template() {
                           getAllWorkflowsData={getAllWorkflowsData}
                           status={cardData?.status}
                           workflowUpdatedBy={cardData.workflowUpdatedBy}
-                          workflowLength={workflowUserData?.length}
                         />
                       </div>
                     ))}

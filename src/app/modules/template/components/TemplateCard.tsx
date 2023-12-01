@@ -28,7 +28,6 @@ export function TemplateCard({
   getAllWorkflowsData,
   status,
   workflowUpdatedBy,
-  workflowLength,
 }: {
   btnText: string
   thumbnailImg: string
@@ -43,7 +42,6 @@ export function TemplateCard({
   getAllWorkflowsData: (value: string) => void
   status?: string
   workflowUpdatedBy?: user | undefined
-  workflowLength?: number | undefined
 }) {
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
