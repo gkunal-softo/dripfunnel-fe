@@ -130,8 +130,8 @@ export function Template() {
             key={key}
           >
             <div>
-              <div className='gap-3 mt-4'>
-                <div className='row g-5 d-flex align-content-stretch flex-wrap'>
+              <div className='gap-3 mb-4'>
+                <div className='row d-flex align-content-stretch flex-wrap justify-content-between'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <TemplateCard
                       btnText={cardData?.name}
@@ -156,8 +156,8 @@ export function Template() {
           <div>
             {workflowUserData.length !== 0 ? (
               <>
-                <div className='gap-3 mt-4'>
-                  <div className='row g-5 d-flex align-content-stretch flex-wrap'>
+                <div className='gap-3 mb-4'>
+                  <div className='row d-flex align-content-stretch flex-wrap justify-content-between'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <TemplateCard
                         btnText={cardData?.name}
@@ -179,7 +179,7 @@ export function Template() {
                 </div>
               </>
             ) : (
-              <div className='py-14 bg-white mt-4 no-data-radius'>
+              <div className='py-14 bg-white no-data-radius mt-4'>
                 <NoDataPage
                   noDataText={formatMessage({
                     id: "You haven't created any workflows yet. Please click on Create Workflow to begin.",
