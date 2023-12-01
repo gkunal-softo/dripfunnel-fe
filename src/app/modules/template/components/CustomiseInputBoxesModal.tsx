@@ -19,6 +19,9 @@ export const CustomiseInputBoxesModal = ({
   handleUpdateWorkflowStepValue,
   msgErr,
   setMsgErr,
+  secondaryMsgErr,
+  setSecondaryMsgErr,
+  checkVariable,
 }: {
   openInputBoxModal: boolean
   setOpenInputBoxModal: Dispatch<SetStateAction<boolean>>
@@ -30,6 +33,9 @@ export const CustomiseInputBoxesModal = ({
   handleUpdateWorkflowStepValue: () => void
   msgErr: boolean
   setMsgErr: Dispatch<SetStateAction<boolean>>
+  secondaryMsgErr: boolean
+  setSecondaryMsgErr: Dispatch<SetStateAction<boolean>>
+  checkVariable: (text: string) => boolean
 }) => {
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
@@ -100,6 +106,7 @@ export const CustomiseInputBoxesModal = ({
           onHide={() => {
             setOpenInputBoxModal(false)
             setMsgErr(false)
+            setSecondaryMsgErr(false)
           }}
           aria-labelledby='contained-modal-title-vcenter'
           centered
@@ -248,6 +255,13 @@ export const CustomiseInputBoxesModal = ({
                       ref={textAreaRefSecondaryMsg}
                       onFocus={handleInputFocus}
                     ></textarea>
+                    {secondaryMsgErr && (
+                      <p className='text-danger'>
+                        {formatMessage({
+                          id: 'Please use only these variables First Name,Last Name,Country .',
+                        })}
+                      </p>
+                    )}
                   </div>
                 </Accordion.Body>
               </Accordion.Item>
@@ -264,6 +278,7 @@ export const CustomiseInputBoxesModal = ({
                 onClick={() => {
                   setOpenInputBoxModal(false)
                   setMsgErr(false)
+                  setSecondaryMsgErr(false)
                 }}
                 buttonText='Cancel'
                 minWidth={56}
@@ -281,7 +296,7 @@ export const CustomiseInputBoxesModal = ({
                 buttonText={formatMessage({id: 'Save'})}
                 minWidth={56}
                 loading={saveMessageLoading}
-                disabled={saveMessageLoading || msgErr}
+                disabled={saveMessageLoading || msgErr || secondaryMsgErr}
               />
             </div>
           </Modal.Footer>
