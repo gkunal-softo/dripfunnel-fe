@@ -22,6 +22,7 @@ import {checkLinkedIn} from '../../campaign/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {DisconnectModal} from '../../campaign/components/view/DisconnectModal'
 import {ReverseCounterModal} from '../../campaign/components/ReverseCounterModal'
+import {ConfirmChangePasswordModal} from '../../auth/components/ConfirmChangePasswordModal'
 
 export function User({
   key,
@@ -63,6 +64,7 @@ export function User({
   const [showCounterModal, setShowCounterModal] = useState<boolean>(false)
   const [buttonLoadingCounter, setButtonLoadingCounter] = useState<boolean>(false)
   const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
+  const [confirmModalShow, setConfirmModalShow] = useState(false)
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
   const currentGMTTime = new Date()
@@ -151,6 +153,7 @@ export function User({
           data: {success},
         } = await forgotPassword(currentUser?.email)
         if (success) {
+          setConfirmModalShow(false)
           setShowModal(true)
           setHasErrors(false)
         } else {
@@ -356,9 +359,8 @@ export function User({
                       <div className='d-grid me-3 mt-5 pt-2'>
                         <BasicButton
                           buttonText={formatMessage({id: 'Change password'})}
-                          onClick={getForgotedPassword}
+                          onClick={() => setConfirmModalShow(true)}
                           disabled={changePasswordLoading}
-                          loading={changePasswordLoading}
                           height='40px'
                           border='1px solid #4776E6'
                           color='white'
@@ -383,6 +385,13 @@ export function User({
             </Formik>
           </div>
         </div>
+        <ConfirmChangePasswordModal
+          confirmModalShow={confirmModalShow}
+          setConfirmModalShow={setConfirmModalShow}
+          getForgotedPassword={getForgotedPassword}
+          changePasswordLoading={changePasswordLoading}
+        />
+
         <ChangePasswordModal
           show={showModal}
           handleClose={() => setShowModal(false)}

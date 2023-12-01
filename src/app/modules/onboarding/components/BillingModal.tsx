@@ -44,6 +44,7 @@ export const BillingModal = ({
   const [isUpgraded, setIsUpgraded] = useState<boolean>(false)
   const [isNotAllowedDownGraded, setIsNotAllowedDowngraded] = useState<boolean>(false)
   const [currentPriceId, setCurrentPriceId] = useState<string>('')
+  const [isContinueClicked, setIsContinueClicked] = useState<boolean>(false)
 
   const {
     setBillingData,
@@ -72,6 +73,9 @@ export const BillingModal = ({
     setCurrencyCode,
     selectedCurrency,
     setSelectedCurrency,
+    saveAuth,
+    proRatedLoading,
+    setProRatedLoading,
   } = useAuth()
 
   const previousSelectedRef = useRef(selected)
@@ -88,6 +92,13 @@ export const BillingModal = ({
     setSelectedCurrency(event.target.value)
     setCurrencyCode(event.target.value)
   }
+
+  useEffect(() => {
+    if (showBillingModal) {
+      setIsUpgraded(false)
+      setShowBillingSummary(false)
+    }
+  }, [showBillingModal])
 
   const {formatMessage} = useIntl()
   const location = useLocation()
@@ -120,15 +131,20 @@ export const BillingModal = ({
   }
 
   useEffect(() => {
-    if (billingData) {
+    if (billingData && showBillingModal) {
+      setPriceId(billingData?.plan?.id)
       setCurrentPriceId(billingData?.plan?.id)
+      setShowBillingSummary(false)
     }
   }, [showBillingModal])
 
   useEffect(() => {
     if (billingData?.plan?.id && showBillingModal) {
       setClickedId(billingData?.plan?.id)
-      if (billingData?.plan?.interval_count === 1 && billingData?.plan?.interval === 'month') {
+      if (
+        billingData?.plan?.interval_count === 1 &&
+        billingData?.plan?.interval === PlanCycle.MONTHLY
+      ) {
         setActive(PlanCycle.MONTHLY)
         setSelected(billingData?.productName)
         setSelectedCard(billingData.plan.product)
@@ -138,7 +154,7 @@ export const BillingModal = ({
         setSelectedCard(billingData.plan.product)
       } else if (
         billingData?.plan?.interval_count === 1 &&
-        billingData?.plan?.interval === 'year'
+        billingData?.plan?.interval === PlanCycle.YEARLY
       ) {
         setActive(PlanCycle.YEARLY)
         setSelected(billingData?.productName)
@@ -150,16 +166,22 @@ export const BillingModal = ({
   useEffect(() => {
     if (plans) {
       if (active === PlanCycle.YEARLY) {
-        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'year')
+        const selectedFeaturelist = plans.filter(
+          (item: any) => item.period_unit === PlanCycle.YEARLY
+        )
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       } else if (active === PlanCycle.QUARTERLY) {
-        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'quarter')
+        const selectedFeaturelist = plans.filter(
+          (item: any) => item.period_unit === PlanCycle.QUARTERLY
+        )
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       }
       if (active === PlanCycle.MONTHLY) {
-        const selectedFeaturelist = plans.filter((item: any) => item.period_unit === 'month')
+        const selectedFeaturelist = plans.filter(
+          (item: any) => item.period_unit === PlanCycle.MONTHLY
+        )
         setFeatureList(selectedFeaturelist)
         handlePlanChange(selectedFeaturelist)
       }
@@ -172,12 +194,13 @@ export const BillingModal = ({
         setLoading(true)
         const {
           data: {success, errors},
-        } = await updateBillingAccess(selected, price_id, currencyCode)
+        } = await updateBillingAccess(selected, price_id, currencyCode!)
         if (success) {
           setLoading(false)
           setModalShow(false)
           toast.success(formatMessage({id: 'Successful Update Plan'}))
           const result: any = await getBillingDetails!()
+          await saveAuth(result)
           setUserToken(result.token)
           setBillingData(result.billingDetails)
         } else {
@@ -202,35 +225,16 @@ export const BillingModal = ({
     }
   }
 
-  useEffect(() => {
-    const getTimeZone = async () => {
-      try {
-        const {
-          data: {
-            data: {country: country_name},
-          },
-        } = await getLocation()
-        if (country_name === 'India') {
-          setSelectedCurrency('INR')
-          setCurrencyCode('INR')
-        } else {
-          setSelectedCurrency('USD')
-          setCurrencyCode('USD')
-        }
-      } catch (err) {
-        setCurrencyCode('INR')
-        console.log(err)
-      }
-    }
-    getTimeZone()
-  }, [])
-
   const getAllPlans = async () => {
     try {
+      const response = await fetch(`https://api.ipify.org/`)
+      const ip: any = await response.text()
       const {
         data: {data, success, errors},
-      } = await getPlans(currencyCode)
+      } = await getPlans(ip, currencyCode)
       if (success) {
+        setCurrencyCode(data[0].currency_code)
+        setSelectedCurrency(data[0].currency_code)
         setPlans(data)
       }
     } catch (err) {
@@ -241,6 +245,12 @@ export const BillingModal = ({
   useEffect(() => {
     getAllPlans()
   }, [currencyCode])
+
+  useEffect(() => {
+    if (showBillingModal) {
+      setIsUpgraded(false)
+    }
+  }, [showBillingModal])
 
   //This function is checking which plan has period and plantype in it
   const setPropeties = () => {
@@ -266,7 +276,7 @@ export const BillingModal = ({
   }
 
   async function proRatedPrice(priceId: string, currencyId: string) {
-    setLoading(true)
+    setProRatedLoading(true)
     try {
       const {
         data: {data, success, errors},
@@ -274,12 +284,12 @@ export const BillingModal = ({
       if (success) {
         setProRatedData(data)
       } else {
-        setLoading(false)
+        setProRatedLoading(false)
       }
     } catch (err: any) {
       console.log(err)
     } finally {
-      setLoading(false)
+      setProRatedLoading(false)
     }
   }
 
@@ -319,8 +329,9 @@ export const BillingModal = ({
     if (cycleUpgradRun) {
       if (
         isUpgradedPlan &&
-        ((billingData.planCycle === 'year' && (active === 'month' || active === 'quarter')) ||
-          (billingData.planCycle === 'quarter' && active === 'month'))
+        ((billingData.planCycle === PlanCycle.YEARLY &&
+          (active === PlanCycle.MONTHLY || active === PlanCycle.QUARTERLY)) ||
+          (billingData.planCycle === PlanCycle.QUARTERLY && active === PlanCycle.MONTHLY))
       ) {
         setIsNotAllowedDowngraded(true)
       } else {
@@ -334,195 +345,228 @@ export const BillingModal = ({
   return (
     <>
       <Toaster />
-      <Modal
-        size='xl'
-        show={modalShow}
-        onHide={() => {
-          setIsUpgradedPlan(false)
-          setIsUpgradedCycle(false)
-          setPlanUpgradRun(false)
-          setCycleUpgradRun(false)
-          setModalShow(false)
-          setIsNotAllowedDowngraded(false)
-        }}
-        aria-labelledby='contained-modal-title-vcenter'
-        centered
-      >
-        <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
-          <div className='fw-bold d-flex flex-row justify-content-between align-items-center w-100'>
-            <h2 className='font-size-16 text-black'>{formatMessage({id: 'Upgrade your plan'})}</h2>{' '}
-            <ToolTipUI
-              tooltipText={formatMessage({
-                id: 'Upgrade your plan to unlock premium features and elevate your experience with enhanced benefits.',
-              })}
-            />
-            <div className='d-flex mx-auto align-items-center'>
-              <div className='d-flex main-block '>
-                <div
-                  className={`${
-                    active === PlanCycle.MONTHLY ? 'active-button' : 'inactive-button'
-                  } d-flex justify-content-center time-period`}
-                  onClick={() => {
-                    setActive(PlanCycle.MONTHLY)
-                    if (billingData?.status == Status.ACTIVE) {
-                      checkUpgradeCycleStatus(PlanCycle.MONTHLY)
-                    }
-                  }}
-                >
-                  Monthly
-                </div>
-                <div
-                  className={`${
-                    active === PlanCycle.QUARTERLY ? 'active-button' : 'inactive-button'
-                  } d-flex justify-content-center time-period`}
-                  onClick={() => {
-                    setActive(PlanCycle.QUARTERLY)
-                    if (billingData?.status == Status.ACTIVE) {
-                      checkUpgradeCycleStatus(PlanCycle.QUARTERLY)
-                    }
-                  }}
-                >
-                  <div className='d-flex flex-column'>
-                    Quarterly
-                    <small className='font-color'>Save up to 15%</small>
+      {currencyCode && (
+        <Modal
+          size='xl'
+          show={modalShow}
+          onHide={() => {
+            setIsUpgradedPlan(false)
+            setIsUpgradedCycle(false)
+            setPlanUpgradRun(false)
+            setCycleUpgradRun(false)
+            setModalShow(false)
+            setIsNotAllowedDowngraded(false)
+            setActive(billingData?.planCycle)
+            setSelected(billingData?.productName)
+            if (!isContinueClicked && location.pathname.includes('/onboarding')) {
+              setActive(selectedPlan[0]?.period_unit)
+              setSelected(selectedPlan[0]?.title)
+            }
+          }}
+          aria-labelledby='contained-modal-title-vcenter'
+          centered
+        >
+          <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
+            <div className='fw-bold d-flex flex-row justify-content-between align-items-center w-100'>
+              <h2 className='font-size-16 text-black'>
+                {formatMessage({id: 'Upgrade your plan'})}
+              </h2>{' '}
+              <ToolTipUI
+                tooltipText={formatMessage({
+                  id: 'Upgrade your plan to unlock premium features and elevate your experience with enhanced benefits.',
+                })}
+              />
+              <div className='d-flex mx-auto align-items-center'>
+                <div className='d-flex main-block '>
+                  <div
+                    className={`${
+                      active === PlanCycle.MONTHLY ? 'active-button' : 'inactive-button'
+                    } d-flex justify-content-center time-period`}
+                    onClick={() => {
+                      setActive(PlanCycle.MONTHLY)
+                      if (billingData?.status == Status.ACTIVE) {
+                        checkUpgradeCycleStatus(PlanCycle.MONTHLY)
+                      }
+                    }}
+                  >
+                    Monthly
+                  </div>
+                  <div
+                    className={`${
+                      active === PlanCycle.QUARTERLY ? 'active-button' : 'inactive-button'
+                    } d-flex justify-content-center time-period`}
+                    onClick={() => {
+                      setActive(PlanCycle.QUARTERLY)
+                      if (billingData?.status == Status.ACTIVE) {
+                        checkUpgradeCycleStatus(PlanCycle.QUARTERLY)
+                      }
+                    }}
+                  >
+                    <div className='d-flex flex-column'>
+                      Quarterly
+                      <small className='font-color'>Save up to 15%</small>
+                    </div>
+                  </div>
+                  <div
+                    className={`${
+                      active === PlanCycle.YEARLY ? 'active-button' : 'inactive-button'
+                    } d-flex justify-content-center time-period`}
+                    onClick={() => {
+                      setActive(PlanCycle.YEARLY)
+                      if (billingData?.status == Status.ACTIVE) {
+                        checkUpgradeCycleStatus(PlanCycle.YEARLY)
+                      }
+                    }}
+                  >
+                    <div className='d-flex flex-column'>
+                      Yearly
+                      <small className='font-color'>Save up to 30%</small>
+                    </div>
                   </div>
                 </div>
-                <div
-                  className={`${
-                    active === PlanCycle.YEARLY ? 'active-button' : 'inactive-button'
-                  } d-flex justify-content-center time-period`}
-                  onClick={() => {
-                    setActive(PlanCycle.YEARLY)
-                    if (billingData?.status == Status.ACTIVE) {
-                      checkUpgradeCycleStatus(PlanCycle.YEARLY)
-                    }
-                  }}
-                >
-                  <div className='d-flex flex-column'>
-                    Yearly
-                    <small className='font-color'>Save up to 30%</small>
-                  </div>
+                <div className='text-right font-size-14 ms-8'>
+                  <select
+                    id=''
+                    className='form-select currency-width border border-secondary text-black'
+                    value={selectedCurrency}
+                    onChange={handleCurrencyChange}
+                  >
+                    <option value='INR'>{formatMessage({id: 'INR'})}</option>
+                    <option value='USD'>{formatMessage({id: 'USD'})}</option>
+                  </select>
                 </div>
-              </div>
-              <div className='text-right font-size-14 ms-8'>
-                <select
-                  id=''
-                  className='form-select currency-width border border-secondary text-black'
-                  value={selectedCurrency}
-                  onChange={handleCurrencyChange}
-                >
-                  <option value='USD'>{formatMessage({id: 'USD'})}</option>
-                  <option value='INR'>{formatMessage({id: 'INR'})}</option>
-                </select>
               </div>
             </div>
-          </div>
-        </Modal.Header>
-        <Modal.Body className='py-2'>
-          <div className='pb-4'>
-            <div className='row mx-4 d-flex justify-content-center' id='onboarding'>
-              {featureList.length > 0 &&
-                featureList.map((featureItem: any, index: number) => (
-                  <div key={index} className={'col-4'}>
-                    <div
-                      className={`card ${
-                        featureItem?.title === selected ? 'selected-card' : 'border border-2'
-                      }`}
-                    >
-                      <div className='card-body'>
-                        <div className='card-title'>
-                          <div className='d-flex flex-row justify-content-between'>
-                            <div className={'price-header'}>{featureItem.title}</div>
-                            {featureItem.title === 'Professional' ? (
-                              <div className={`ps-2 pt-1 most-popular badge rounded-pill`}>
-                                {formatMessage({id: 'Most Popular'})}
-                              </div>
-                            ) : (
-                              ''
-                            )}
-                          </div>
-                          <div className='price'>
-                            <span className={`align-top price-text me-2`}>
-                              {currencyCode === 'INR' ? '₹' : '$'}
-                            </span>
-                            <span className='price-text'>
-                              {currencyCode === 'INR' ? (
-                                <span className={`price-text`}>
-                                  {featureItem.period_unit === 'year' ? (
-                                    <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 100 / 12)}
-                                    </span>
-                                  ) : featureItem.period_unit === 'quarter' ? (
-                                    <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 100 / 3)}
-                                    </span>
-                                  ) : (
-                                    <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 100)}
-                                    </span>
-                                  )}
-                                </span>
+          </Modal.Header>
+          <Modal.Body className='py-2'>
+            <div className='pb-4'>
+              <div className='row mx-4 d-flex justify-content-center' id='onboarding'>
+                {featureList.length > 0 &&
+                  featureList.map((featureItem: any, index: number) => (
+                    <div key={index} className={'col-4'}>
+                      <div
+                        className={`card ${
+                          featureItem?.title === selected ? 'selected-card' : 'border border-2'
+                        }`}
+                      >
+                        <div className='card-body'>
+                          <div className='card-title'>
+                            <div className='d-flex flex-row justify-content-between'>
+                              <div className={'price-header'}>{featureItem.title}</div>
+                              {featureItem.title === 'Professional' ? (
+                                <div className={`ps-2 pt-1 most-popular badge rounded-pill`}>
+                                  {formatMessage({id: 'Most Popular'})}
+                                </div>
                               ) : (
-                                <span className={`price-text`}>
-                                  {featureItem.period_unit === 'year' ? (
-                                    <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 100 / 12)}
-                                    </span>
-                                  ) : featureItem.period_unit === 'quarter' ? (
-                                    <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 100 / 3)}
-                                    </span>
-                                  ) : (
-                                    <span className='price-text'>
-                                      {Math.ceil(featureItem.price / 100)}
-                                    </span>
-                                  )}
-                                </span>
+                                ''
                               )}
-                            </span>
-                            <span className={`after-text font-size-14 fw-bold`}>
-                              {' '}
-                              {formatMessage({id: '/month'})}
-                            </span>
-                            <span className='ms-1 font-size-14 fw-bold'>
-                              {featureItem.period_unit === 'quarter'
-                                ? formatMessage({id: '(billed quarterly)'})
-                                : featureItem.period_unit === 'year'
-                                ? formatMessage({id: '(billed yearly)'})
-                                : null}
-                            </span>
+                            </div>
+                            <div className='price'>
+                              <span className={`align-top price-text me-2`}>
+                                {currencyCode === 'INR' ? '₹' : '$'}
+                              </span>
+                              <span className='price-text'>
+                                {currencyCode === 'INR' ? (
+                                  <span className={`price-text`}>
+                                    {featureItem.period_unit === PlanCycle.YEARLY ? (
+                                      <span className='price-text'>
+                                        {Math.ceil(featureItem.price / 100 / 12)}
+                                      </span>
+                                    ) : featureItem.period_unit === PlanCycle.QUARTERLY ? (
+                                      <span className='price-text'>
+                                        {Math.ceil(featureItem.price / 100 / 3)}
+                                      </span>
+                                    ) : (
+                                      <span className='price-text'>
+                                        {Math.ceil(featureItem.price / 100)}
+                                      </span>
+                                    )}
+                                  </span>
+                                ) : (
+                                  <span className={`price-text`}>
+                                    {featureItem.period_unit === PlanCycle.YEARLY ? (
+                                      <span className='price-text'>
+                                        {Math.ceil(featureItem.price / 100 / 12)}
+                                      </span>
+                                    ) : featureItem.period_unit === PlanCycle.QUARTERLY ? (
+                                      <span className='price-text'>
+                                        {Math.ceil(featureItem.price / 100 / 3)}
+                                      </span>
+                                    ) : (
+                                      <span className='price-text'>
+                                        {Math.ceil(featureItem.price / 100)}
+                                      </span>
+                                    )}
+                                  </span>
+                                )}
+                              </span>
+                              <span className={`after-text font-size-14 fw-bold`}>
+                                {' '}
+                                {formatMessage({id: '/month'})}
+                              </span>
+                              <span className='ms-1 font-size-14 fw-bold'>
+                                {featureItem.period_unit === PlanCycle.QUARTERLY
+                                  ? formatMessage({id: '(billed quarterly)'})
+                                  : featureItem.period_unit === PlanCycle.YEARLY
+                                  ? formatMessage({id: '(billed yearly)'})
+                                  : null}
+                              </span>
+                            </div>
                           </div>
-                        </div>
-                        <div className='card-list'>
-                          <ul className='feature mt-1'>
-                            {featureItem?.features?.map((feature: any, featureIndex: number) => (
-                              <li key={featureIndex} className={`my-2`}>
-                                {feature.title}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div
-                          onClick={() => {
-                            setClickedId(featureItem?.price_id)
-                            setSelected(featureItem?.title)
-                            setSelectedCard(featureItem?.id)
-                            setPriceId(featureItem?.price_id)
-                            setSelectedCurrencyCode(featureItem?.currency_code.toLowerCase())
-                            setAmount(featureItem?.price)
-                            if (billingData?.status === Status.ACTIVE) {
-                              checkUpgradeStatus(featureItem?.title)
-                            }
-                          }}
-                          className={`col-10 btn trial-btn text-center  ${
-                            featureItem?.title === selected ? 'selected-plan' : ''
-                          }`}
-                        >
-                          {featureItem?.price_id === currentPriceId &&
-                          location.pathname.includes('/settings') &&
-                          !(billingData?.status === Status.TRIAL) ? (
-                            <span className='mt-3'>
-                              {featureItem?.title === selected ? (
+                          <div className='card-list'>
+                            <ul className='feature mt-1'>
+                              {featureItem?.features?.map((feature: any, featureIndex: number) => (
+                                <li key={featureIndex} className={`my-2`}>
+                                  {feature.title}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div
+                            onClick={() => {
+                              setClickedId(featureItem?.price_id)
+                              setSelected(featureItem?.title)
+                              setSelectedCard(featureItem?.id)
+                              setPriceId(featureItem?.price_id)
+                              setSelectedCurrencyCode(featureItem?.currency_code.toLowerCase())
+                              setAmount(featureItem?.price)
+                              if (billingData?.status === Status.ACTIVE) {
+                                checkUpgradeStatus(featureItem?.title)
+                              }
+                            }}
+                            className={`col-10 btn trial-btn text-center  ${
+                              featureItem?.title === selected ? 'selected-plan' : ''
+                            }`}
+                          >
+                            {featureItem?.price_id === currentPriceId &&
+                            location.pathname.includes('/settings') &&
+                            !(billingData?.status === Status.TRIAL) ? (
+                              <span className='mt-3'>
+                                {featureItem?.title === selected ? (
+                                  <img
+                                    alt='selected plan'
+                                    src={toAbsoluteUrl(
+                                      '/media/icons/duotune/general/selectedPlan.svg'
+                                    )}
+                                    height={16}
+                                    width={16}
+                                    className='me-1 mb-1'
+                                  />
+                                ) : (
+                                  <img
+                                    alt='selected plan'
+                                    src={toAbsoluteUrl(
+                                      '/media/icons/duotune/general/selectedPlanOrange.svg'
+                                    )}
+                                    height={16}
+                                    width={16}
+                                    className='me-1 mb-1'
+                                  />
+                                )}
+                                {formatMessage({id: 'Current Plan'})}
+                              </span>
+                            ) : featureItem?.title === selected ? (
+                              <span className='mt-3'>
                                 <img
                                   alt='selected plan'
                                   src={toAbsoluteUrl(
@@ -532,125 +576,127 @@ export const BillingModal = ({
                                   width={16}
                                   className='me-1 mb-1'
                                 />
-                              ) : (
-                                <img
-                                  alt='selected plan'
-                                  src={toAbsoluteUrl(
-                                    '/media/icons/duotune/general/selectedPlanOrange.svg'
-                                  )}
-                                  height={16}
-                                  width={16}
-                                  className='me-1 mb-1'
-                                />
-                              )}
-                              {formatMessage({id: 'Current Plan'})}
-                            </span>
-                          ) : featureItem?.title === selected ? (
-                            <span className='mt-3'>
-                              <img
-                                alt='selected plan'
-                                src={toAbsoluteUrl('/media/icons/duotune/general/selectedPlan.svg')}
-                                height={16}
-                                width={16}
-                                className='me-1 mb-1'
-                              />
-                              {formatMessage({id: 'Selected Plan'})}
-                            </span>
-                          ) : (
-                            <span>{formatMessage({id: 'Select Plan'})}</span>
-                          )}
-                        </div>
-                        <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}></div>
-                        <div className={`text-center free-trial mt-4 fw-bold`}>
-                          {featureItem?.trial_period}{' '}
-                          {featureItem?.trial_period > 1
-                            ? `${featureItem?.trial_period_unit}`
-                            : featureItem?.trial_period_unit}{' '}
-                          {formatMessage({id: 'free trial'})}
+                                {formatMessage({id: 'Selected Plan'})}
+                              </span>
+                            ) : (
+                              <span>{formatMessage({id: 'Select Plan'})}</span>
+                            )}
+                          </div>
+                          <div>
+                            {location.pathname.includes('/onboarding') && (
+                              <>
+                                <div className={`fst-italic text-center my-1 font-size-12 fw-bold`}>
+                                  {' '}
+                                  {formatMessage({id: '*No Credit card required'})}{' '}
+                                </div>
+                                <div className={`text-center free-trial mt-4 fw-bold`}>
+                                  {featureItem?.trial_period}{' '}
+                                  {featureItem?.trial_period > 1
+                                    ? `${featureItem?.trial_period_unit}`
+                                    : featureItem?.trial_period_unit}{' '}
+                                  {formatMessage({id: 'free trial'})}
+                                </div>
+                              </>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
+                  ))}
+              </div>
+              <div>
+                {isNotAllowedDownGraded && (
+                  <div className='fw-bold font-size-16 mt-4 d-flex flex-end mt-2 text-clre88'>
+                    {formatMessage({
+                      id: 'You cannot upgrade your plan while downgrading the frequency.',
+                    })}
                   </div>
-                ))}
+                )}
+              </div>
             </div>
-            <div>
-              {isNotAllowedDownGraded && (
-                <div className='fw-bold font-size-16 mt-4'>
-                  {formatMessage({id: 'oops,you cannot upgrade below the current billing cycle!'})}
-                </div>
-              )}
-            </div>
-          </div>
-        </Modal.Body>
-        <Modal.Footer>
-          <div className='w-100 d-flex justify-content-md-end justify-content-around gap-6'>
-            <BasicButton
-              buttonText={formatMessage({id: 'Cancel'})}
-              onClick={() => {
-                setIsUpgradedPlan(false)
-                setIsUpgradedCycle(false)
-                setPlanUpgradRun(false)
-                setCycleUpgradRun(false)
-                setIsNotAllowedDowngraded(false)
-                setModalShow(false)
-                setInvalidCoupon('')
-                setCouponCode('')
-              }}
-              border='none'
-              color='#F5F8FA'
-              textColor='#5E6278'
-              height='40'
-              padding='12px 22px'
-              minWidth={91}
-            />
-
-            <BasicButton
-              disabled={
-                clicked === null ||
-                isNotAllowedDownGraded ||
-                (priceId === currentPriceId &&
-                  !(
-                    billingData?.status === Status.TRIAL || billingData?.status === Status.CANCELED
-                  ) &&
-                  location.pathname.includes('/settings'))
-              }
-              buttonText={
-                location.pathname.includes('/settings') || billingData?.status === Status.CANCELED
-                  ? formatMessage({id: 'Proceed'})
-                  : formatMessage({id: 'Continue'})
-              }
-              border='none'
-              color='var(--orange-color)'
-              hoverColor='var(--orange-hover-color)'
-              textColor='#FFFFFF'
-              height='40'
-              padding='12px 24px'
-              minWidth={137}
-              onClick={() => {
-                if (
-                  location.pathname.includes('/settings') ||
-                  location.pathname.includes('/campaigns')
-                ) {
-                  setPropeties()
+          </Modal.Body>
+          <Modal.Footer>
+            <div className='w-100 d-flex justify-content-md-end justify-content-around gap-6'>
+              <BasicButton
+                buttonText={formatMessage({id: 'Cancel'})}
+                onClick={() => {
                   setIsUpgradedPlan(false)
                   setIsUpgradedCycle(false)
                   setPlanUpgradRun(false)
                   setCycleUpgradRun(false)
-                  setShowBillingModal(false)
                   setIsNotAllowedDowngraded(false)
-                  setShowBillingSummary(true)
+                  setModalShow(false)
                   setInvalidCoupon('')
                   setCouponCode('')
-                } else {
-                  setPropeties()
-                  setShowBillingModal(false)
+                  setActive(billingData?.planCycle)
+                  setSelected(billingData?.productName)
+                  if (!isContinueClicked) {
+                    setActive(selectedPlan[0]?.period_unit)
+                    setSelected(selectedPlan[0]?.title)
+                  }
+                }}
+                border='none'
+                color='#F5F8FA'
+                textColor='#5E6278'
+                height='40'
+                padding='12px 22px'
+                minWidth={91}
+              />
+
+              <BasicButton
+                disabled={
+                  clicked === null ||
+                  isNotAllowedDownGraded ||
+                  (priceId === currentPriceId &&
+                    !(
+                      billingData?.status === Status.TRIAL ||
+                      billingData?.status === Status.CANCELED ||
+                      billingData?.status === Status.INCOMPLETE_EXPIRED
+                    ) &&
+                    location.pathname.includes('/settings'))
                 }
-              }}
-              loading={loading}
-            />
-          </div>
-        </Modal.Footer>
-      </Modal>
+                buttonText={
+                  location.pathname.includes('/settings') ||
+                  billingData?.status === Status.CANCELED ||
+                  billingData?.status === Status.INCOMPLETE_EXPIRED
+                    ? formatMessage({id: 'Proceed'})
+                    : formatMessage({id: 'Continue'})
+                }
+                border='none'
+                color='var(--orange-color)'
+                hoverColor='var(--orange-hover-color)'
+                textColor='#FFFFFF'
+                height='40'
+                padding='12px 24px'
+                minWidth={137}
+                onClick={() => {
+                  if (
+                    location.pathname.includes('/settings') ||
+                    location.pathname.includes('/campaigns')
+                  ) {
+                    setPropeties()
+                    setIsUpgradedPlan(false)
+                    setIsUpgradedCycle(false)
+                    setPlanUpgradRun(false)
+                    setCycleUpgradRun(false)
+                    setShowBillingModal(false)
+                    setIsNotAllowedDowngraded(false)
+                    setShowBillingSummary(true)
+                    setInvalidCoupon('')
+                    setCouponCode('')
+                  } else {
+                    setPropeties()
+                    setShowBillingModal(false)
+                    setIsContinueClicked(true)
+                  }
+                }}
+                loading={loading}
+              />
+            </div>
+          </Modal.Footer>
+        </Modal>
+      )}
+
       {isUpgraded ? (
         <BillingSummaryModal
           currentPeriodStart={new Date().getTime() / 1000}
@@ -665,7 +711,6 @@ export const BillingModal = ({
           TotalProrationAmount={proRatedData?.prorationTotal}
           active={active}
           isPlanUpgraded={true}
-          setIsUpgraded={setIsUpgraded}
         />
       ) : (
         <BillingSummaryModal

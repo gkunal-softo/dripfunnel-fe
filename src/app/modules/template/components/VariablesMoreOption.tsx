@@ -15,17 +15,6 @@ export const VariablesMoreOption = ({
       {isOpenVariables ? (
         <div className='menu menu-sub menu-sub-dropdown data-room-option-dropdown show more-variable-dropdown'>
           <div className='separator border-gray-200'></div>
-          <div className='option-padding' onClick={() => appendVariableToPrimaryMsg(' %%city%% ')}>
-            <p className='mb-0 text-dark'>{formatMessage({id: 'City'})}</p>
-          </div>
-          <div className='separator border-gray-200'></div>
-          <div
-            className='option-padding'
-            onClick={() => appendVariableToPrimaryMsg(' %%industry%% ')}
-          >
-            <p className='mb-0 text-dark'>{formatMessage({id: 'Industry'})}</p>
-          </div>
-          <div className='separator border-gray-200'></div>
           <div className='disable-option-padding'>
             <p className='mb-0 text-dark'>
               <span className='coming-soon'>
@@ -84,22 +73,6 @@ export const VariablesMoreOption = ({
           <div className='disable-option-padding'>
             <p className='mb-0 text-dark'>
               <span className='coming-soon'>{formatMessage({id: 'Company location'})}&nbsp;</span>
-              {formatMessage({id: '(Coming soon)'})}
-            </p>
-          </div>
-          <div className='separator border-gray-200'></div>
-          <div className='disable-option-padding'>
-            <p className='mb-0 text-dark'>
-              <span className='coming-soon'>
-                {formatMessage({id: 'Number of company employees (Coming soon)'})}&nbsp;
-              </span>
-              {formatMessage({id: '(Coming soon)'})}
-            </p>
-          </div>
-          <div className='separator border-gray-200'></div>
-          <div className='disable-option-padding'>
-            <p className='mb-0 text-dark'>
-              <span>{formatMessage({id: 'Number of company followers'})}&nbsp;</span>
               {formatMessage({id: '(Coming soon)'})}
             </p>
           </div>

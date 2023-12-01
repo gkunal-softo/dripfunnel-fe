@@ -199,13 +199,6 @@ export const Team = ({
                     <td className='pb-4'>
                       <div className='d-flex gap-2'>
                         <p>{formatMessage({id: 'Last Modification Date'})}</p>
-                        <img
-                          src={toAbsoluteUrl('/media/icons/profile/down_arrow.svg')}
-                          alt=''
-                          width={10}
-                          className='mt-2'
-                          height={7}
-                        />
                       </div>
                     </td>
                     <td className='text-center pb-4'>{formatMessage({id: 'Action'})}</td>
@@ -355,20 +348,13 @@ export const Team = ({
                     <td className='pb-4'>
                       <div className='d-flex gap-2'>
                         <p>{formatMessage({id: 'Invited At'})}</p>
-                        <img
-                          src={toAbsoluteUrl('/media/icons/profile/down_arrow.svg')}
-                          alt=''
-                          width={10}
-                          className='mt-2'
-                          height={7}
-                        />
                       </div>
                     </td>
                     <td className='text-center pb-4'>{formatMessage({id: 'Action'})}</td>
                   </tr>
                 </thead>
                 <tbody className='font-size-13 font-weight-400'>
-                  {pendingUserList.map((user: any) => (
+                  {pendingUserList.map((user: any, index: number) => (
                     <>
                       <tr key={user.userId}>
                         <td className='pt-4'>
@@ -408,7 +394,11 @@ export const Team = ({
                               ></Dropdown.Toggle>
                             </div>
                             {showKebabMenu && user.inviteId === showUserId && (
-                              <div className='card h-120px shadow rounded kebab-menu-dropdown cursor-pointer'>
+                              <div
+                                className={`card h-120px shadow rounded ${
+                                  index === 0 ? 'team-kebab-menu' : 'kebab-menu-dropdown'
+                                } cursor-pointer`}
+                              >
                                 <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                   <div
                                     className='m-0'

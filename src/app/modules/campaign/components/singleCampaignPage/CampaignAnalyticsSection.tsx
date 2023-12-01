@@ -3,9 +3,9 @@ import '../../styles/_campaign.scss'
 import {AnalyticsRow} from './AnalyticsRow'
 import {AnalyticsDataCards} from './AnalyticsDataCards'
 import {AnalyticsTabSection} from './AnalyticsTabSection'
-import {getCampaignDetails} from '../../core/_requests'
+import {fetchCampaignDetails, getCampaignDetails} from '../../core/_requests'
 import {useParams} from 'react-router'
-import {CampaignObject} from '../../core/_models'
+import {CampaignDetails, CampaignObject} from '../../core/_models'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {useNavigate} from 'react-router-dom'
 import {useAuth} from '../../../../../../src/app/modules/auth/core/Auth'
@@ -16,6 +16,7 @@ import {Roles} from '../../../profile/core/_constants'
 
 export const CampaignAnalyticsSection = () => {
   const [campaignData, setCampaignData] = useState<CampaignObject>()
+  const [campaignDetails, setCampaignDetails] = useState<CampaignDetails>()
   const navigate = useNavigate()
   const {setStepperIndex, currentUser, teamLength, setTeamLength} = useAuth()
   const {campaignId} = useParams()
@@ -29,7 +30,6 @@ export const CampaignAnalyticsSection = () => {
         const {
           data: {success, errors, data},
         } = await getCampaignDetails(campaignValue)
-
         if (success) {
           if (
             (currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
@@ -50,13 +50,13 @@ export const CampaignAnalyticsSection = () => {
             }
           } else {
             if (data.leadLists?.length === 0) {
-              setStepperIndex(2)
+              setStepperIndex(1)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             } else if (data.workflow === null) {
-              setStepperIndex(3)
+              setStepperIndex(2)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             } else if (data.workingHour === null) {
-              setStepperIndex(4)
+              setStepperIndex(3)
               navigate(`/campaigns/create-flow/${campaignValue}`)
             }
           }
@@ -86,11 +86,27 @@ export const CampaignAnalyticsSection = () => {
       } = await getUserList()
       setTeamLength(data.length)
       getCampaignData()
+      getsCampaignDetails()
     } catch (err) {
       console.log(err)
     }
   }
 
+  const getsCampaignDetails = async () => {
+    try {
+      if (campaignId) {
+        const campaignValue = parseInt(campaignId, 10)
+        const {
+          data: {success, data, errors},
+        } = await fetchCampaignDetails(campaignValue)
+        if (success) {
+          setCampaignDetails(data)
+        }
+      }
+    } catch (err) {
+      console.log(err)
+    }
+  }
   return (
     <>
       {loader ? (
@@ -104,14 +120,11 @@ export const CampaignAnalyticsSection = () => {
                 key='1'
                 data={campaignData}
                 progressPercent='25'
-                listOfLeads='2'
-                allLeads='298'
-                acceptanceRate='0'
-                replyRate='0'
+                details={campaignDetails}
                 createdAtDate='Sep 26, 2023'
                 getCampaignData={getCampaignData}
               />
-              <AnalyticsDataCards />
+              <AnalyticsDataCards details={campaignDetails} />
             </table>
           </div>
           <div className='bg-white bar'>

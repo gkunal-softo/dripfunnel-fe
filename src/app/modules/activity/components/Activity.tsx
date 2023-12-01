@@ -188,28 +188,64 @@ export function Activity() {
               <div className='card row ms-0'>
                 <div className='card-body'>
                   <div className='d-md-flex justify-content-between'>
-                    <div>
-                      <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
+                    <div className='d-flex'>
+                      <h1 className='activity-heading text-dark font-size-20 font-weight-600 mb-4'>
                         {formatMessage({id: 'Daily Activity Limits'})}
                       </h1>
+                      <div className='mt-1'>
+                        <ToolTipUI
+                          tooltipText={formatMessage({
+                            id: 'GLOBAL.TOOLTIP.ACTIVITY_LIMITS',
+                          })}
+                        />
+                      </div>
                     </div>
-                    <div className='d-flex justify-content-between'>
-                      <div className='d-flex justify-content-end align-items-center'>
-                        <div className='mb-2'>
+                    <div className='d-flex justify-content-between gap-8'>
+                      {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
+                        teamLength > 1 && (
+                          <div className='w-md-50'>
+                            <label className='form-label font-size-14 font-weight-600'>
+                              {formatMessage({id: 'Account'})}
+                            </label>
+                            <select
+                              name=''
+                              id=''
+                              className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 team-dropdown'
+                              value={selectedTeamMember}
+                              onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
+                              defaultValue={currentUser?.userId}
+                            >
+                              {userList?.map(
+                                ({userId, linkedin_name, linkedin_url}: any) =>
+                                  !!linkedin_url && (
+                                    <option value={userId} key={userId}>
+                                      {linkedin_name}
+                                    </option>
+                                  )
+                              )}
+                            </select>
+                          </div>
+                        )}
+                      <div className=''>
+                        <div className='d-flex'>
                           {' '}
-                          <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
-                            })}
-                          />
+                          <label className='form-label font-size-14 font-weight-600 '>
+                            {formatMessage({id: 'Range:'})}
+                          </label>
+                          <div>
+                            {' '}
+                            <ToolTipUI
+                              tooltipText={formatMessage({
+                                id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
+                              })}
+                            />
+                          </div>
                         </div>
-                        <label className='form-label fs-6 fw-bold mx-3'>
-                          {formatMessage({id: 'Range:'})}
-                        </label>
+
                         <select
                           name=''
                           id=''
-                          className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                          className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 range-dropdown'
                           onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
                           value={range}
                         >
@@ -221,25 +257,6 @@ export function Activity() {
                             ))}
                         </select>
                       </div>
-                      {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
-                        teamLength > 1 && (
-                          <div className='w-md-50'>
-                            <select
-                              name=''
-                              id=''
-                              className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                              value={selectedTeamMember}
-                              onChange={(e) => setSelectedTeamMember(parseInt(e.target.value))}
-                              defaultValue={currentUser?.userId}
-                            >
-                              {userList?.map(({userId, linkedin_name}: any) => (
-                                <option value={userId} key={userId}>
-                                  {linkedin_name}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        )}
                     </div>
                   </div>
 
@@ -256,10 +273,7 @@ export function Activity() {
                               index: number
                             ) => (
                               <tr className='table-tbody-row' key={activityKey}>
-                                <td>
-                                  {activityMessage(activityKey)}
-                                  {activityValue?.userLimit}
-                                </td>
+                                <td>{activityMessage(activityKey)}</td>
                                 <td className='w-75 pt-5'>
                                   <RangeSlider
                                     initialValue={[
@@ -268,9 +282,11 @@ export function Activity() {
                                     ]}
                                     difference={range}
                                     perDayLimit={
-                                      currentUser?.metadata?.activityLimit
+                                      currentUser?.metadata?.activityLimit === 'true'
                                         ? activityValue.limited
-                                        : activityValue.full
+                                        : currentUser?.metadata?.activityLimit === 'false'
+                                        ? activityValue.full
+                                        : 0
                                     }
                                     currentSlider={sliderValues[index]}
                                     userActivityLimitId={userActivityLimitId}

@@ -16,6 +16,10 @@ export type campaignObject = {
   totalLeadsCount?: number
   leadlistCount?: number
   user?: User
+  acceptanceRate?: string
+  replyRate?: string
+  leadLists?: leadListObject[]
+  totalExpectedLeads?: number
 }
 
 export type newCampaignObject = {
@@ -29,6 +33,12 @@ export type leadListObject = {
   linkedInURL: string
   createdAt: string
   leadsCount: number
+  isScrapeCompleted: boolean
+  expectedLeads: number
+  updatedAt: string
+  userId: number
+  teamId: number
+  campaignId: number
 }
 
 export type CampaignObject = {
@@ -44,6 +54,7 @@ export type CampaignObject = {
   totalLeadsCount: number
   status: string
   createdAt: string
+  user: userObject
 }
 
 export type workingHour = {
@@ -76,9 +87,29 @@ export type User = {
   firstName: string
   lastName: string
   email: string
+  linkedin_name: string
+  linkedin_url: string
 }
 export type userObject = {
   userId: number
-
   linkedin_name: string
+  linkedin_url: string
+}
+
+export type CampaignDetails = {
+  acceptanceRate: string
+  awaiting: number
+  completed: number
+  createdAt: string
+  failed: number
+  inProgress: number
+  leadListsCount: number
+  leadsCount: number
+  replyRate: string
+}
+
+export type Analytics = {
+  campaignId: number
+  acceptanceRate: string
+  replyRate: string
 }

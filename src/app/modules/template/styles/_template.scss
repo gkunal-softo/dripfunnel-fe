@@ -303,8 +303,9 @@
 }
 
 .template-col {
-  min-width: 240px;
+  min-width: 256px;
   max-width: 280px;
+  min-height: 290px;
   flex-grow: 1;
 }
 
@@ -571,4 +572,7 @@
 }
 .highlight-empty-msg {
   color: var(--orange-color);
+}
+.accordion-highlight {
+  border: 2px solid var(--blue-color);
 }

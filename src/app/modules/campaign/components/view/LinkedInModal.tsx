@@ -25,16 +25,19 @@ export const LinkedInModal = ({
   setOpenLinkedInModal,
   setOpenLinkedIn,
   getProfileInfo,
+  checkButton,
 }: {
   openLinkedInModal: boolean
   setOpenLinkedInModal: (value: boolean) => void
   setOpenLinkedIn: (value: boolean) => void
   getProfileInfo: () => void
+  checkButton?: () => void
 }) => {
   const {formatMessage} = useIntl()
   const [openOtpModal, setOpenOtpModal] = useState<boolean>(false)
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
+  const [apiCall, setApiCall] = useState(false)
   const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
@@ -50,11 +53,11 @@ export const LinkedInModal = ({
   const linkedinSchema = Yup.object().shape({
     linkedinEmail: Yup.string()
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Linkedin User is required'})),
+      .required(formatMessage({id: 'LinkedIn User is required'})),
     linkedinPassword: Yup.string()
       .min(6, formatMessage({id: 'Minimum 6 characters'}))
       .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'Linkedin Password is required'})),
+      .required(formatMessage({id: 'LinkedIn Password is required'})),
   })
   const linkedinConnect = async (values: any) => {
     try {
@@ -63,7 +66,9 @@ export const LinkedInModal = ({
       const {
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
-      if (!success) {
+      if (success) {
+        setApiCall(true)
+      } else {
         setLoading(false)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -132,19 +137,25 @@ export const LinkedInModal = ({
           setOpenLinkedIn(false)
           setLoading1(false)
           setLoading(false)
+          setApiCall(false)
           setEmail('')
           setPassword('')
           getProfileInfo()
+          if (checkButton) {
+            checkButton()
+          }
         }
         if (data.linkedInError === 'Invalid Username or Password') {
           await postLinkedinMessage(data.linkedInError)
           setLoading(false)
+          setApiCall(false)
           toast.error(data.linkedInError)
         }
         if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
           setLoading(false)
           setEmail('')
+          setApiCall(false)
           setPassword('')
           toast.error(data.linkedInError)
         }
@@ -155,7 +166,7 @@ export const LinkedInModal = ({
   }
 
   useEffect(() => {
-    if (openLinkedInModal) {
+    if (apiCall) {
       const intervalId = setInterval(async () => {
         await getMessage()
       }, 5000)
@@ -163,9 +174,9 @@ export const LinkedInModal = ({
         clearInterval(intervalId)
       }
     }
-  }, [openLinkedInModal])
+  }, [apiCall])
   useEffect(() => {
-    if (openLinkedInModal) {
+    if (apiCall) {
       intervalId = setInterval(async () => {
         await getCheckChallenge()
       }, 5000)
@@ -173,7 +184,7 @@ export const LinkedInModal = ({
         clearInterval(intervalId)
       }
     }
-  }, [openLinkedInModal])
+  }, [apiCall])
   return (
     <>
       <Modal show={openLinkedInModal} aria-labelledby='contained-modal-title-vcenter' centered>
@@ -186,7 +197,7 @@ export const LinkedInModal = ({
                     <>
                       <div className='w-100'>
                         <img
-                          src={toAbsoluteUrl('/media/logos/linkedinLogo.svg')}
+                          src={toAbsoluteUrl('/media/logos/linkedInLogo.svg')}
                           height='40px'
                           width='100px'
                           alt='img_icon'
@@ -228,20 +239,9 @@ export const LinkedInModal = ({
               </div>
               {!loading ? (
                 <div className='col-12 mt-10'>
-                  <div className='font-size-14 mb-24px'>
-                    <span className='fw-bold'>
-                      {formatMessage({id: 'Your Linkedin credentials are fully encrypted'})}
-                    </span>
+                  <div className='font-size-14 mb-24px text-black '>
                     {formatMessage({
-                      id: ' and required to perform automated actions in background.',
-                    })}
-                    <span className='fw-bold'>
-                      {formatMessage({
-                        id: ' We do not have direct access and control over your Linkedin',
-                      })}
-                    </span>
-                    {formatMessage({
-                      id: ' account and you can deactivate this connection in your settings anytime.',
+                      id: 'We require access to your LinkedIn to run campaigns from your account. Rest assured, our access is secure, encrypted, and you retain the option to disconnect at any time.',
                     })}
                   </div>
                   <Formik
@@ -260,8 +260,8 @@ export const LinkedInModal = ({
                             fieldType={'text'}
                             fieldName={'linkedinEmail'}
                             formik={formik}
-                            placeholder={formatMessage({id: 'Linkedin Email'})}
-                            label={formatMessage({id: 'Linkedin Email'})}
+                            placeholder={formatMessage({id: 'LinkedIn Email'})}
+                            label={formatMessage({id: 'LinkedIn Email'})}
                             toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
                             isStarRequired={true}
                           />
@@ -270,15 +270,15 @@ export const LinkedInModal = ({
                             fieldName={'linkedinPassword'}
                             formik={formik}
                             isPassword={true}
-                            placeholder={formatMessage({id: 'Linkedin Password'})}
-                            label={formatMessage({id: 'Linkedin Password'})}
+                            placeholder={formatMessage({id: 'LinkedIn Password'})}
+                            label={formatMessage({id: 'LinkedIn Password'})}
                             toolTipText={formatMessage({
                               id: 'GLOBAL.TOOLTIP.LINKEDIN.PASSWORD',
                             })}
                             isStarRequired={true}
                           />
                           <div className='d-flex'>
-                            <div className='me-3 col-12'>
+                            <div className='me-3 col-12 mb-4'>
                               <BasicButton
                                 height='40px'
                                 border='none'

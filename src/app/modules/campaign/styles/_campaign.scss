@@ -16,8 +16,8 @@
 }
 
 .campaigns-table tbody tr td {
-  padding-left: 12px;
-  padding-right: 14px;
+  padding-left: 8px;
+  padding-right: 8px;
 }
 
 .campaigns-table thead tr th {
@@ -28,7 +28,7 @@
 .campaigns-table tbody tr td:first-child {
   padding-left: 26px;
   padding-right: 12px;
-  min-width: 270px;
+  min-width: 290px;
   border-radius: 10px 0 0 10px;
 }
 .campaign-row {
@@ -54,11 +54,11 @@
 }
 
 .campaigns-table thead tr th:nth-child(5) {
-  width: 20%;
+  width: 15%;
 }
 
 .campaigns-table thead tr th:nth-child(6) {
-  width: 40%;
+  width: 45%;
 }
 
 .campaigns-table thead tr th:nth-child(7) {
@@ -626,4 +626,11 @@
 
 .linkedin-text {
   color: #145da3;
+  &:hover {
+    color: #145da3;
+  }
+}
+.linkedin-text-hover:hover {
+  color: #145da3;
+  text-decoration: underline;
 }

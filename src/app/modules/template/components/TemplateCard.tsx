@@ -9,6 +9,10 @@ import {deleteWorkflow} from '../core/_requests'
 import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmationModal'
 import {toast} from 'react-toastify'
 import {templateType} from '../../campaign/core/_constants'
+import {user} from '../core/models/_workflowCard'
+import OverlayTrigger from 'react-bootstrap/OverlayTrigger'
+import Tooltip from 'react-bootstrap/Tooltip'
+import {useTimeFormat} from '../../../hooks/useTimeFormat'
 
 export function TemplateCard({
   btnText,
@@ -23,6 +27,7 @@ export function TemplateCard({
   firstStepId,
   getAllWorkflowsData,
   status,
+  workflowUpdatedBy,
 }: {
   btnText: string
   thumbnailImg: string
@@ -36,12 +41,13 @@ export function TemplateCard({
   firstStepId: number
   getAllWorkflowsData: (value: string) => void
   status?: string
+  workflowUpdatedBy?: user | undefined
 }) {
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const fullName = userfirstName + ' ' + userLastName
-
+  const {getTimeValue} = useTimeFormat()
   // useStates
   const [openDeleteModal, setOpenDeleteModal] = useState<boolean>(false)
   const [deleteLoading, setDeleteLoading] = useState<boolean>(false)
@@ -75,21 +81,62 @@ export function TemplateCard({
       setFormattedStatus(formattedStatus)
     }
   }, [status])
+
+  const timeDifference = () => {
+    const creationDateTime = DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')
+    const updatedDateTime = DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')
+    const creationMinute = DateTime.fromISO(creationDate).toFormat('H:m:s')
+    const updationMinute = DateTime.fromISO(lastEditedDate).toFormat('H:m:s')
+
+    const diffInMinutes = DateTime.fromFormat(updationMinute, 'H:m:s').diff(
+      DateTime.fromFormat(creationMinute, 'H:m:s'),
+      'minutes'
+    ).minutes
+    return (
+      creationDateTime !== updatedDateTime ||
+      (creationDateTime === updatedDateTime && diffInMinutes > 2)
+    )
+  }
+
   return (
     <>
-      <div className='col px-3 template-col'>
+      <div className='col px-3 template-col mt-13'>
         <div className='Template-Card-Wrapper'>
           <div className='card'>
             <div className='image-border p-5'>
-              <div className='d-flex justify-content-between'>
-                {userId && teamId && (
+              <div
+                className={`d-flex ${
+                  timeDifference() ? 'justify-content-between' : 'justify-content-end'
+                }`}
+              >
+                {userId && teamId && timeDifference() && (
                   <div className='font-size-12 view-text'>
                     <span>{formatMessage({id: 'Last edited: '})}</span>
-                    <span className='text-nowrap'>
-                      {getDateValue(lastEditedDate?.toString())
-                        ? getDateValue(lastEditedDate?.toString())
-                        : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')}
-                    </span>
+                    {workflowUpdatedBy?.firstName + ' ' + workflowUpdatedBy?.lastName}{' '}
+                    <OverlayTrigger
+                      placement='top'
+                      overlay={
+                        <Tooltip>
+                          <span className='text-nowrap view-text'>
+                            {(getDateValue(lastEditedDate?.toString())
+                              ? getDateValue(lastEditedDate?.toString())
+                              : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')) +
+                              ' ' +
+                              (getTimeValue(lastEditedDate?.toString())
+                                ? getTimeValue(lastEditedDate?.toString())
+                                : DateTime.fromISO(lastEditedDate).toFormat('H:m:s'))}
+                          </span>
+                        </Tooltip>
+                      }
+                    >
+                      <img
+                        className='cursor-pointer'
+                        src={toAbsoluteUrl('/media/illustrations/misc/clock.svg')}
+                        alt='clock'
+                        height='18px'
+                        width='18px'
+                      />
+                    </OverlayTrigger>
                   </div>
                 )}
                 <div onClick={() => setOpenDeleteModal(true)}>
@@ -112,12 +159,45 @@ export function TemplateCard({
               <div className='pb-5 d-flex flex-column'>
                 <h5 className='card-title m-0 font-size-16 pb-3 font-weight-600'>{btnText}</h5>
                 <div className='font-size-12 text-black font-weight-400'>
-                  {formatMessage({id: 'Saved on: '})}
-                  <span>
-                    {getDateValue(creationDate?.toString())
-                      ? getDateValue(creationDate?.toString())
-                      : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}
-                  </span>
+                  {userId && teamId ? (
+                    <>
+                      {formatMessage({id: 'Created by: '})}
+                      <span>{fullName}</span>
+                      <OverlayTrigger
+                        placement='top'
+                        overlay={
+                          <Tooltip>
+                            <span className='text-nowrap view-text'>
+                              {(getDateValue(creationDate?.toString())
+                                ? getDateValue(creationDate?.toString())
+                                : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')) +
+                                ' ' +
+                                (getTimeValue(creationDate?.toString())
+                                  ? getTimeValue(creationDate?.toString())
+                                  : DateTime.fromISO(creationDate).toFormat('H:m:s'))}
+                            </span>
+                          </Tooltip>
+                        }
+                      >
+                        <img
+                          className=' cursor-pointer'
+                          src={toAbsoluteUrl('/media/illustrations/misc/clock.svg')}
+                          alt='clock'
+                          height='18px'
+                          width='18px'
+                        />
+                      </OverlayTrigger>
+                    </>
+                  ) : (
+                    <>
+                      {formatMessage({id: 'Saved on: '})}{' '}
+                      <span>
+                        {getDateValue(creationDate?.toString())
+                          ? getDateValue(creationDate?.toString())
+                          : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}
+                      </span>
+                    </>
+                  )}
                 </div>
               </div>
               <div className={`workflow-edit-mobile ${status ? 'workflow-status' : ''}`}>

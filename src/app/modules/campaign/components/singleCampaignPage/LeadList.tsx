@@ -6,6 +6,7 @@ import {dateConvert} from '../../core/models/_dateConvert'
 import {useState} from 'react'
 import {leadListObject} from '../../core/_models'
 import {Link} from 'react-router-dom'
+import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 
 export const LeadList = ({
   lead,
@@ -34,12 +35,11 @@ export const LeadList = ({
       setOpenLeadsDeleteModal(null)
     }
   }
-
   return (
     <>
       <div key={lead.leadListId} className='mb-4 Template-Card-Wrapper'>
         <div className='w-100 d-flex flex-column'>
-          <div className='d-flex flex-row justify-content-between m-8'>
+          <div className='d-flex flex-row justify-content-between m-8 align-items-center'>
             <div className='d-flex flex-row'>
               <img
                 src={toAbsoluteUrl('/media/icons/duotune/general/Leads.svg')}
@@ -60,12 +60,37 @@ export const LeadList = ({
                   width='16px'
                 />
                 <span className='fw-bold font-size-14 font-weight-600'>
-                  {lead?.leadsCount} {formatMessage({id: 'Leads'})}
+                  {lead?.leadsCount} / {lead?.expectedLeads} {formatMessage({id: 'Leads'})}
                 </span>
+                <div className='mb-n1'>
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: `${lead?.leadsCount} out of ${lead?.expectedLeads} leads have been successfully loaded.`,
+                    })}
+                  />
+                </div>
               </div>
               <span className='font-size-12 font-weight-400 text-muted'>
                 {formatMessage({id: 'All leads'})}
               </span>
+            </div>
+            <div className='my-3'>
+              <div className='d-flex justify-content-md-start mb-0'>
+                <span className='fw-bold font-size-14 font-weight-600'>
+                  {formatMessage({id: 'Crawl status'})}
+                </span>
+              </div>
+              <div
+                className={`${
+                  lead?.isScrapeCompleted ? 'complete w-70px' : 'bg-warning w-60px'
+                } rounded-pill py-1 d-flex justify-content-center `}
+              >
+                <p className='font-size-10 font-weight-500 m-0'>
+                  {lead?.isScrapeCompleted
+                    ? formatMessage({id: 'Completed'})
+                    : formatMessage({id: 'Pending'})}
+                </p>
+              </div>
             </div>
             <div className='my-3'>
               {lead?.linkedInURL ? (
@@ -105,7 +130,7 @@ export const LeadList = ({
               <OutsideClickHandler onOutsideClick={() => handleOutsideClick(lead.leadListId)}>
                 <span onClick={() => handleClick(lead.leadListId)}>
                   <img
-                    className='ms-2 mt-4'
+                    className='ms-2'
                     src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
                   />
                 </span>

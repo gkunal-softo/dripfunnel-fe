@@ -184,37 +184,55 @@ const UserModal = ({
                     <div className='col-12 mb-4'>
                       <label className='ps-0 font-size-13'>
                         {formatMessage({id: 'Assign Role'})}
-                        <ToolTipUI tooltipText={formatMessage({id: 'Assign Role'})} />
+                        <ToolTipUI
+                          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.ASSIGN_ROLE'})}
+                        />
                       </label>
                     </div>
                     <div className='row'>
-                      <div className='col-6'>
-                        <TextInput
-                          fieldName={'roles'}
-                          formik={formik}
-                          customText={formatMessage({id: 'Admin'})}
-                          placeholder=''
-                          fieldType={'radio'}
-                          isCheckbox={true}
-                          isWidthNotRequired={false}
-                          margin='0'
-                          isRadio={true}
-                          value={Roles.ADMIN}
-                        />
+                      <div className='col-6 d-flex'>
+                        <div className='col-5'>
+                          <TextInput
+                            fieldName={'roles'}
+                            formik={formik}
+                            customText={formatMessage({id: 'Admin'})}
+                            placeholder=''
+                            fieldType={'radio'}
+                            isCheckbox={true}
+                            isWidthNotRequired={false}
+                            margin='0'
+                            isRadio={true}
+                            value={Roles.ADMIN}
+                          />
+                        </div>
+                        <div className='col-1'>
+                          {' '}
+                          <ToolTipUI
+                            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.ADMIN'})}
+                          />
+                        </div>
                       </div>
-                      <div className='col-6'>
-                        <TextInput
-                          fieldName={'roles'}
-                          formik={formik}
-                          customText={formatMessage({id: 'Member'})}
-                          placeholder=''
-                          fieldType={'radio'}
-                          isCheckbox={true}
-                          isWidthNotRequired={false}
-                          margin='0'
-                          isRadio={true}
-                          value={Roles.MEMBER}
-                        />
+                      <div className='col-6 d-flex'>
+                        <div className='col-5'>
+                          <TextInput
+                            fieldName={'roles'}
+                            formik={formik}
+                            customText={formatMessage({id: 'Member'})}
+                            placeholder=''
+                            fieldType={'radio'}
+                            isCheckbox={true}
+                            isWidthNotRequired={false}
+                            margin='0'
+                            isRadio={true}
+                            value={Roles.MEMBER}
+                          />
+                        </div>
+                        <div className='col-1'>
+                          {' '}
+                          <ToolTipUI
+                            tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.USER.MEMBER'})}
+                          />
+                        </div>
                       </div>
                     </div>
                   </Modal.Body>

@@ -97,7 +97,7 @@
 
 .custom-slider-fill {
   height: 100%;
-  background-color: #abe2fb;
+  background-color: #ffa500;
   position: absolute;
   top: 0;
 }
@@ -116,4 +116,12 @@
 }
 .color-white {
   background-color: var(--plain-white);
+}
+
+.range-dropdown {
+  width: 78px;
+}
+
+.team-dropdown {
+  width: 200px;
 }

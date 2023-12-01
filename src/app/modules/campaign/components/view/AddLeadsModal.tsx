@@ -29,19 +29,22 @@ export const AddLeadsModal = ({
   leadListLoader: boolean
   getCampaignData?: () => void
 }) => {
+  const [nameConstant, setNameConstant] = useState('')
   const {formatMessage} = useIntl()
   const initialValues = {
-    name: '',
+    name: nameConstant,
     linkedInURL: '',
   }
   const profileUrlsInitialValues = {
-    name: '',
+    name: nameConstant,
     profileURLs: '',
   }
   const csvFileInitialValues = {
-    name: '',
+    name: nameConstant,
     csvFile: '',
   }
+  const [availableLeads, setAvailableLeads] = useState(0)
+
   const handleProfileUrls = async (formik: any) => {
     const inputText = formik.values.profileURLs
     const parts: string[] = inputText
@@ -79,17 +82,21 @@ export const AddLeadsModal = ({
           getAllLeadList()
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
+          setNameConstant('')
         } else {
           setLoading(false)
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
           })
+          setOpenLeadsModal(false)
         }
       } else {
         setLoading(false)
+        setOpenLeadsModal(false)
       }
     } catch (err) {
       setLoading(false)
+      setOpenLeadsModal(false)
       console.log(err)
     }
   }
@@ -100,7 +107,12 @@ export const AddLeadsModal = ({
         const campaignValue = parseInt(campaignId, 10)
         const {
           data: {success, errors, data},
-        } = await CreateLeadList(formik.values.name, formik.values.linkedInURL, campaignValue)
+        } = await CreateLeadList(
+          formik.values.name,
+          formik.values.linkedInURL,
+          formik.values.expectedLeads,
+          campaignValue
+        )
         if (success) {
           setleadListLoader(false)
           getAllLeadList()
@@ -109,6 +121,7 @@ export const AddLeadsModal = ({
           }
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
+          setNameConstant('')
         } else {
           setleadListLoader(false)
           errors.forEach((error: string) => {
@@ -138,6 +151,7 @@ export const AddLeadsModal = ({
           getAllLeadList()
           toast.success(formatMessage({id: 'Lead List Created successfully'}))
           setOpenLeadsModal(false)
+          setNameConstant('')
         } else {
           setLoading(false)
           errors.forEach((error: string) => {
@@ -155,6 +169,10 @@ export const AddLeadsModal = ({
 
   const addLeadsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
+    expectedLeads: Yup.number()
+      .required('Please enter a value')
+      .min(1, 'Minimum 1 lead is required')
+      .max(availableLeads, `Maximum ${availableLeads} leads can be added.`),
     linkedInURL: Yup.string()
       .matches(
         /^(https:\/\/www\.linkedin\.com\/search\/results\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/lists\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/search\/people\?(.*)?)$/,
@@ -194,6 +212,8 @@ export const AddLeadsModal = ({
         show={openLeadsModal}
         onHide={() => {
           setOpenLeadsModal(false)
+          setAvailableLeads(0)
+          setNameConstant('')
         }}
         aria-labelledby='contained-modal-title-vcenter'
         centered
@@ -230,7 +250,14 @@ export const AddLeadsModal = ({
                       <div className='fw-bold mt-4 font-size-14'>
                         {formatMessage({id: 'How would you like to add leads?'})}
                       </div>
-                      <CampaignModalTab formik={formik} setKey={setKey} />
+                      <CampaignModalTab
+                        formik={formik}
+                        setKey={setKey}
+                        campaignId={campaignId}
+                        availableLeads={availableLeads}
+                        setAvailableLeads={setAvailableLeads}
+                        setNameConstant={setNameConstant}
+                      />
                     </div>
                   </Modal.Body>
                   <Modal.Footer className='pt-0 border-top-0'>
@@ -243,6 +270,8 @@ export const AddLeadsModal = ({
                         padding='12px 16px'
                         onClick={() => {
                           setOpenLeadsModal(false)
+                          setAvailableLeads(0)
+                          setNameConstant('')
                         }}
                         buttonText='Cancel'
                         minWidth={56}

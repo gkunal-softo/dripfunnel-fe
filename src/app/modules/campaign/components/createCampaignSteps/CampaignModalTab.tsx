@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react'
+import React, {useEffect, SetStateAction, Dispatch, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import Tabs, {Tab} from 'react-best-tabs'
@@ -6,17 +6,58 @@ import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import TextArea from '../../../widgets/components/Input/TextArea'
 import {useCSVReader, formatFileSize} from 'react-papaparse'
-import {Link} from 'react-router-dom'
+import {toast} from 'react-toastify'
+import {fetchLeadCountFromUrl} from '../../core/_requests'
+import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 export const CampaignModalTab = ({
   formik,
   setKey,
+  campaignId,
+  availableLeads,
+  setAvailableLeads,
+  setNameConstant,
 }: {
   formik?: any
   setKey: (value: number) => void
+  campaignId: string | undefined
+  availableLeads: number
+  setAvailableLeads: Dispatch<SetStateAction<number>>
+  setNameConstant: (value: string) => void
 }) => {
   const {formatMessage} = useIntl()
   const {CSVReader} = useCSVReader()
+  const [validateLoading, setValidateLoading] = useState(false)
 
+  const fetchLeadCount = async (url: string, campaignId: string) => {
+    try {
+      setValidateLoading(true)
+      const {
+        data: {success, data},
+      } = await fetchLeadCountFromUrl(url, campaignId)
+
+      if (success) {
+        setAvailableLeads(data.numberOfResults)
+      } else {
+        toast.error(formatMessage({id: 'Could not validate search URL'}))
+      }
+    } catch (err) {
+      toast.error(formatMessage({id: 'Could not validate search URL'}))
+      console.log(err)
+    } finally {
+      setValidateLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    if (
+      !!formik.values.linkedInURL &&
+      !formik.errors.linkedInURL &&
+      campaignId &&
+      formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/')
+    ) {
+      fetchLeadCount(formik.values.linkedInURL, campaignId)
+    }
+  }, [formik.values.linkedInURL, formik.errors.linkedInURL, campaignId])
   return (
     <>
       <>
@@ -25,46 +66,80 @@ export const CampaignModalTab = ({
           className='font-size-13'
           ulClassName='text-muted  dark-border setting-tabs'
           activityClassName='bg-primary'
-          onClick={(event, tab) => setKey(tab)}
+          onClick={(event, tab) => {
+            setNameConstant(formik.values.name)
+            setKey(tab)
+          }}
         >
-          {
-            <Tab
-              title={formatMessage({id: 'Linkedin Search URL'})}
-              className={`mr-3 mt-2 fw-bolder text-black`}
-            >
-              <div>
-                <div className='mt-4'>
-                  <div className='mt-5'>
-                    {formatMessage({id: 'Filter profiles in the '})}
-                    <span className='text-add-search text-decoration-underline'>
-                      <a href='https://www.linkedin.com/search/results/people/' target='_blank'>
-                        {formatMessage({id: 'Linkedin search'})}
-                      </a>
-                    </span>
-                    &nbsp;{formatMessage({id: 'and paste the URL below '})}
-                    <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
-                    <ToolTipUI
-                      tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.SEARCH_URL'})}
-                    />
-                  </div>
-                  <TextInput
-                    fieldType={'text'}
-                    fieldName={'linkedInURL'}
-                    formik={formik}
-                    placeholder={formatMessage({
-                      id: 'https://www.linkedin.com/search/results/people',
-                    })}
-                    isStarRequired={false}
-                    isTooltipNotRequired={true}
-                    isMargin={'mb-0'}
+          <Tab
+            title={formatMessage({id: 'Linkedin Search URL'})}
+            className={`mr-3 mt-2 fw-bolder text-black`}
+          >
+            <div>
+              <div className='mt-4'>
+                <div className='mt-5'>
+                  {formatMessage({id: 'Filter profiles in the '})}
+                  <span className='text-add-search text-decoration-underline'>
+                    <a href='https://www.linkedin.com/search/results/people/' target='_blank'>
+                      {formatMessage({id: 'Linkedin search'})}
+                    </a>
+                  </span>
+                  &nbsp;{formatMessage({id: 'and paste the URL below '})}
+                  <span className='text-danger'>{formatMessage({id: '*'})}</span>{' '}
+                  <ToolTipUI
+                    tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.ADD_LEADS.SEARCH_URL'})}
                   />
                 </div>
+                <TextInput
+                  fieldType={'text'}
+                  fieldName={'linkedInURL'}
+                  formik={formik}
+                  isDisabled={validateLoading}
+                  placeholder={formatMessage({
+                    id: 'https://www.linkedin.com/search/results/people',
+                  })}
+                  isStarRequired={false}
+                  isTooltipNotRequired={true}
+                  isMargin={'mb-0'}
+                />
+                {validateLoading && (
+                  <>
+                    <span className='fw-semibold'>
+                      {formatMessage({id: 'Please wait...'})}&nbsp;
+                    </span>
+                    <img
+                      height={18}
+                      src={toAbsoluteUrl('/media/misc/miniloader.gif')}
+                      alt='Loader'
+                    />
+                  </>
+                )}
+                {!formik.errors.linkedInURL && !!availableLeads && !validateLoading && (
+                  <div>
+                    <span className='fw-bold'>{formatMessage({id: 'Available Leads:'})}&nbsp;</span>
+                    <span className='fw-semibold'>
+                      {' '}
+                      {availableLeads >= 1000 ? '1000+' : availableLeads}
+                    </span>
+                    <TextInput
+                      fieldType={'number'}
+                      fieldName={'expectedLeads'}
+                      formik={formik}
+                      placeholder={formatMessage({
+                        id: 'How many leads do you want to load?',
+                      })}
+                      isStarRequired={false}
+                      isTooltipNotRequired={true}
+                      isMargin={'mb-0'}
+                    />
+                  </div>
+                )}
               </div>
-            </Tab>
-          }
+            </div>
+          </Tab>
           <Tab
             title={formatMessage({id: 'Paste profile URLs'})}
-            className={`mr-3 mt-2 fw-bolder text-black`}
+            className={`mr-3 mt-2 fw-bolder text-black d-none`}
           >
             <div className='mt-4'>
               <div>
@@ -84,8 +159,7 @@ export const CampaignModalTab = ({
               </div>
             </div>
           </Tab>
-
-          <Tab
+          {/* <Tab
             title={formatMessage({id: 'Upload CSV file'})}
             className='mr-3 mt-2 fw-bolder text-black'
           >
@@ -151,7 +225,7 @@ export const CampaignModalTab = ({
                         ) : (
                           <div
                             className='upload-text'
-                            /* Add a class here for styling */ style={{cursor: 'pointer'}}
+                            style={{cursor: 'pointer'}}
                           >
                             'Drop CSV file here or click to upload'
                           </div>
@@ -162,7 +236,7 @@ export const CampaignModalTab = ({
                 </CSVReader>
               </div>
             </div>
-          </Tab>
+          </Tab> */}
         </Tabs>
       </>
     </>

@@ -102,7 +102,7 @@ const LeadFilter = ({
                 </form>
               </div>
             </div>
-            <div className='col-lg-7 col-md-7 col-xl-7 col-12  d-flex justify-content-end mb-3 pe-0 gap-3'>
+            <div className='col-lg-7 col-md-7 col-xl-7 col-12  d-flex justify-content-end mb-4 pe-0 gap-3'>
               {/* <div className='height-36px border bg-white d-flex align-items-center rounded'>
             <Dropdown className='dropdown-container '>
               <Dropdown.Toggle
@@ -187,11 +187,20 @@ const LeadFilter = ({
                     >
                       {usersData &&
                         usersData?.map(
-                          ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
-                            <option value={userId} key={userId}>
-                              {linkedin_name}
-                            </option>
-                          )
+                          ({
+                            userId,
+                            linkedin_name,
+                            linkedin_url,
+                          }: {
+                            userId: number
+                            linkedin_name: string
+                            linkedin_url: string
+                          }) =>
+                            !!linkedin_url && (
+                              <option value={userId} key={userId}>
+                                {linkedin_name}
+                              </option>
+                            )
                         )}
                     </select>
                   </div>
@@ -257,24 +266,34 @@ const LeadFilter = ({
                     ))}
                 </select>
               </div>
-              {currentUser?.role !== Roles.MEMBER && (
-                <div className='w-100'>
-                  <select
-                    className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
-                    onChange={(e) => handleChangeUser(parseInt(e.target.value))}
-                    value={userId}
-                  >
-                    {usersData &&
-                      usersData?.map(
-                        ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
-                          <option value={userId} key={userId}>
-                            {linkedin_name}
-                          </option>
-                        )
-                      )}
-                  </select>
-                </div>
-              )}
+              {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
+                teamLength > 1 && (
+                  <div className='w-100'>
+                    <select
+                      className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
+                      onChange={(e) => handleChangeUser(parseInt(e.target.value))}
+                      value={userId}
+                    >
+                      {usersData &&
+                        usersData?.map(
+                          ({
+                            userId,
+                            linkedin_name,
+                            linkedin_url,
+                          }: {
+                            userId: number
+                            linkedin_name: string
+                            linkedin_url: string
+                          }) =>
+                            !!linkedin_url && (
+                              <option value={userId} key={userId}>
+                                {linkedin_name}
+                              </option>
+                            )
+                        )}
+                    </select>
+                  </div>
+                )}
             </div>
           </div>
         </>

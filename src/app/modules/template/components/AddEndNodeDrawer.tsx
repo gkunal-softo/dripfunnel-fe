@@ -7,6 +7,7 @@ import Offcanvas, {OffcanvasPlacement} from 'react-bootstrap/Offcanvas'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {OverlayTrigger} from 'react-bootstrap'
 import {Tooltip} from 'react-bootstrap'
+import {useAuth} from '../../auth'
 const AddEndNodeDrawer = ({
   isDrawerOpen,
   setIsDrawerOpen,
@@ -34,6 +35,7 @@ const AddEndNodeDrawer = ({
       setIsHovered('')
     }, 500)
   }
+  const {setworkflowActionValue} = useAuth()
 
   const [isHovered, setIsHovered] = useState('')
   const ref = React.useRef<HTMLDivElement>(null)
@@ -63,6 +65,7 @@ const AddEndNodeDrawer = ({
       window.removeEventListener('resize', handleResize)
     }
   }, [windowSize])
+
   return (
     <>
       <div ref={ref}>
@@ -165,7 +168,10 @@ const AddEndNodeDrawer = ({
                     <div
                       className='new-option-padding p-4 margin-top-bottom'
                       key={option?.workflowActionId}
-                      onClick={() => handleOptionClick(option?.workflowActionId)}
+                      onClick={() => {
+                        setworkflowActionValue(option.workflowActionId)
+                        handleOptionClick(option?.workflowActionId)
+                      }}
                       onMouseEnter={() => setIsHovered(option?.workflowActionId)}
                       onMouseLeave={() => setIsHovered('')}
                       onTouchStart={() => setIsHovered(option?.workflowActionId)}
@@ -291,6 +297,7 @@ const AddEndNodeDrawer = ({
                         className='new-option-padding p-4 margin-top-bottom'
                         key={option?.workflowActionId}
                         onClick={() => {
+                          setworkflowActionValue(option.workflowActionId)
                           handleOptionClick(option?.workflowActionId)
                           setIsHovered(option?.workflowActionId)
                         }}

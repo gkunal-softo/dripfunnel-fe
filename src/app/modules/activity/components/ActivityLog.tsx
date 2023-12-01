@@ -28,12 +28,17 @@ export function ActivityLog() {
   const [selectedCampaignId, setSelectedCampaignId] = useState<number>(0)
   const [pageLength, setPageLength] = useState<number>(10)
   const [loader, setLoader] = useState<boolean>(true)
-
+  const [cardLoader, setCardLoader] = useState<boolean>()
   useEffect(() => {
     if ((recentActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
       const getActivityLogs = async () => {
         try {
-          setLoader(true)
+          if (page === 1) {
+            setLoader(true)
+          }
+          if (page > 1) {
+            setCardLoader(true)
+          }
           const {
             data: {data: data, success, errors},
           } = await getUserActivityLogs(page, selectedCampaignId, selectedUserId)
@@ -43,12 +48,16 @@ export function ActivityLog() {
             setTotalActivityCount(totalActivityCount)
             setRecentActivities((prevData: any) => [...prevData, ...activities])
             setLoader(false)
+            setCardLoader(false)
           } else {
+            setLoader(false)
+            setCardLoader(false)
             errors.forEach((error: string) => {
               toast.error(formatMessage({id: error}))
             })
           }
         } catch (error: any) {
+          setCardLoader(false)
           setLoader(false)
           console.log(error)
         }
@@ -85,10 +94,11 @@ export function ActivityLog() {
         data: {data: data, success, errors},
       } = await getAllUsersOfTeam()
       if (success) {
-        setUserList([{userId: 0, linkedin_name: 'All Accounts'}])
+        setUserList([{userId: 0, linkedin_name: 'All Accounts', linkedin_url: 'linkedin_url'}])
         const newData = data.map((user: any) => ({
           userId: user.userId,
           linkedin_name: user.linkedin_name,
+          linkedin_url: user.linkedin_url,
         }))
         setUserList((prev: any) => [...prev, ...newData])
       } else {
@@ -160,7 +170,6 @@ export function ActivityLog() {
     setSelectedCampaignId(parseInt(e.target.value))
     setPage(1)
   }
-
   return (
     <>
       {loader ? (
@@ -179,45 +188,54 @@ export function ActivityLog() {
             ></PageHeading>
           </div>
           <div className='settings-profile-container me-0 mt-4'>
-            <div className='row'>
-              <div className='px-0'>
-                <div className='d-md-flex justify-content-md-end gap-4 mb-4'>
-                  {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
-                    teamLength > 1 && (
-                      <div className='w-md-25'>
-                        <select
-                          name=''
-                          id=''
-                          className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                          value={selectedUserId}
-                          onChange={(e) => handleUserList(e)}
-                        >
-                          {userList.map(
-                            ({userId, linkedin_name}: {userId: number; linkedin_name: string}) => (
-                              <option value={userId} key={userId}>
-                                {linkedin_name}
-                              </option>
-                            )
-                          )}
-                        </select>
-                      </div>
-                    )}
+            <div className='d-md-flex justify-content-md-end gap-4 mb-4'>
+              {(currentUser?.role === Roles.OWNER || currentUser?.role === Roles.ADMIN) &&
+                teamLength > 1 && (
                   <div className='w-md-25'>
                     <select
                       name=''
                       id=''
                       className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
-                      value={selectedCampaignId}
-                      onChange={(e) => handleCampaignList(e)}
+                      value={selectedUserId}
+                      onChange={(e) => handleUserList(e)}
                     >
-                      {campaignList?.map(({campaignId, campaignName}: any) => (
-                        <option value={campaignId} key={campaignId}>
-                          {campaignName}
-                        </option>
-                      ))}
+                      {userList?.map(
+                        ({
+                          userId,
+                          linkedin_name,
+                          linkedin_url,
+                        }: {
+                          userId: number
+                          linkedin_name: string
+                          linkedin_url: string
+                        }) =>
+                          !!linkedin_url && (
+                            <option value={userId} key={userId}>
+                              {linkedin_name}
+                            </option>
+                          )
+                      )}
                     </select>
                   </div>
-                </div>
+                )}
+              <div className='w-md-25'>
+                <select
+                  name=''
+                  id=''
+                  className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                  value={selectedCampaignId}
+                  onChange={(e) => handleCampaignList(e)}
+                >
+                  {campaignList?.map(({campaignId, campaignName}: any) => (
+                    <option value={campaignId} key={campaignId}>
+                      {campaignName}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div className='card p-8 row'>
+              <div className='px-0'>
                 {!recentActivities.length ? (
                   <div className='py-3 no-data-radius color-white'>
                     <NoDataPage
@@ -234,8 +252,16 @@ export function ActivityLog() {
                         index={index}
                         length={recentActivities?.length}
                         isCampaign={false}
+                        cardLoader={cardLoader}
                       />
                     ))}
+                    {cardLoader && (
+                      <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>
+                        <div className='d-flex align-items-center me-2 position-relative'>
+                          <Spinner isActivityLoader={true} />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

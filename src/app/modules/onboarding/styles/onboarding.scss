@@ -37,7 +37,7 @@
 .color-plan {
   color: #ff6b3d;
 }
-.free-color-trail {
+.free-color-trial {
   color: #2b3451 !important;
   font-style: italic;
   line-height: 15px;
@@ -243,6 +243,10 @@
   height: 120px;
   background-color: #f5f8fb;
 }
+.info-card-downgrading {
+  height: 60px;
+  background-color: #f5f8fb;
+}
 
 .apply-coupon-button {
   margin-left: 96px;
@@ -269,4 +273,7 @@
 }
 .text-red {
   color: red;
+}
+.address-billing-column {
+  width: 270px;
 }

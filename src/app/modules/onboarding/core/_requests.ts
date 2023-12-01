@@ -15,17 +15,33 @@ const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
 const PRO_RATED_PRICE = `${API_URL}/billing/proration`
 const UPDATE_CARD_DETAILS = `${API_URL}/billing/update-card`
 const COUPON_DISCOUNT = `${API_URL}/billing/coupon`
+const GET_IP_ADDRESS = `https://api.ipify.org/`
 //getLocation
 
 //get all plans
 
-export const getPlans = (currencyCode: string) => {
-  return axios.get(`${GET_PLAN_URL}?currency_code=${currencyCode}`, {
+export const getPlans = (ip: string, currencyCode?: string) => {
+  return axios.get(
+    `${GET_PLAN_URL}${currencyCode ? `?currency_code=${currencyCode}` : `?clientIp=${ip}`}`,
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
+}
+
+export const getIpAddress = () => {
+  return axios.get(`${GET_IP_ADDRESS}`, {
+    headers: {
+      Authorization: '',
+    },
     validateStatus() {
       return true
     },
   })
 }
+
 //CONNECT Linkedin
 export const connectLinkedin = (linkedInEmail: string, linkedInPassword: string) => {
   const payload = {
@@ -58,19 +74,39 @@ export const putLinkedInOTP = (linkedinOtp: string) => {
   })
 }
 //proceed to payment
-export const postProceedToPayment = (
-  paymentToken: string,
-  priceId: string,
-  currencyId: string,
-  promoCode?: string
-) => {
+export const postProceedToPayment = (priceId: string, currencyId: string, promoCode?: string) => {
   const payload = {
-    paymentToken,
     priceId,
     currencyId,
     promoCode,
   }
   return axios.post(PROCEED_TO_PAYMENT, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+
+  //  return axios.post(`${API_URL}/billing/create-setup-intent`, payload, {
+  //     validateStatus() {
+  //       return true
+  //     },
+  // })
+}
+
+export const changeCard = (paymentToken: string) => {
+  const payload = {
+    paymentToken,
+  }
+
+  return axios.post(`${API_URL}/billing/create-setup-intent`, payload, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+export const confirmCardChange = () => {
+  return axios.get(`${API_URL}/billing/confirm-card-change`, {
     validateStatus() {
       return true
     },

@@ -36,6 +36,7 @@ const LeadsHome = () => {
     {
       userId: 0,
       linkedin_name: 'All Accounts',
+      linkedin_url: 'linkedin_url',
     },
   ])
   const [leadListId, setLeadListId] = useState<number>(0)
