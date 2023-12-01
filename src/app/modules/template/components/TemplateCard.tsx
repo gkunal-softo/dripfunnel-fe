@@ -28,6 +28,7 @@ export function TemplateCard({
   getAllWorkflowsData,
   status,
   workflowUpdatedBy,
+  workflowLength,
 }: {
   btnText: string
   thumbnailImg: string
@@ -42,6 +43,7 @@ export function TemplateCard({
   getAllWorkflowsData: (value: string) => void
   status?: string
   workflowUpdatedBy?: user | undefined
+  workflowLength?: number | undefined
 }) {
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
@@ -100,7 +102,7 @@ export function TemplateCard({
 
   return (
     <>
-      <div className='col px-3 template-col mt-13'>
+      <div className={`col template-col mt-6`}>
         <div className='Template-Card-Wrapper'>
           <div className='card'>
             <div className='image-border p-5'>
