@@ -83,10 +83,10 @@ type AuthContextProps = {
   setCouponCode: Dispatch<SetStateAction<any>>
   teamLength: number
   setTeamLength: Dispatch<SetStateAction<number>>
-  selectedCurrency: string
-  setSelectedCurrency: Dispatch<SetStateAction<string>>
-  currencyCode: string
-  setCurrencyCode: Dispatch<SetStateAction<string>>
+  selectedCurrency: string | undefined
+  setSelectedCurrency: Dispatch<SetStateAction<string | undefined>>
+  currencyCode: string | undefined
+  setCurrencyCode: Dispatch<SetStateAction<string | undefined>>
   scheduleDowngradeData: any
   setScheduleDowngradeData: Dispatch<SetStateAction<any>>
   proRatedLoading: boolean
@@ -164,9 +164,9 @@ const initAuthContextPropsState = {
   setCouponCode: () => {},
   teamLength: 0,
   setTeamLength: () => {},
-  selectedCurrency: 'INR',
+  selectedCurrency: undefined,
   setSelectedCurrency: () => {},
-  currencyCode: 'INR',
+  currencyCode: undefined,
   setCurrencyCode: () => {},
   scheduleDowngradeData: undefined,
   setScheduleDowngradeData: () => {},
@@ -216,8 +216,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [invalidCoupon, setInvalidCoupon] = useState<string>('')
   const [couponCode, setCouponCode] = useState<string>('')
   const [teamLength, setTeamLength] = useState<number>(0)
-  const [selectedCurrency, setSelectedCurrency] = useState<string>('INR')
-  const [currencyCode, setCurrencyCode] = useState('INR')
+  const [selectedCurrency, setSelectedCurrency] = useState<string | undefined>()
+  const [currencyCode, setCurrencyCode] = useState<string | undefined>()
   const [scheduleDowngradeData, setScheduleDowngradeData] = useState<any>()
   const [proRatedLoading, setProRatedLoading] = useState<boolean>(false)
   const [workflowActionValue, setworkflowActionValue] = useState<string>('')
@@ -241,9 +241,41 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setCurrentUser(undefined)
     setUserToken(undefined)
     storeTeamId(undefined)
+    storeInvestorId(undefined)
+    setShowBillingModal(false)
     localStorage.removeItem('teamId')
+    setNewTeam(undefined)
+    setCurrentState('')
+    setSelected('')
+    setCurrencyBill('')
+    setBillingData(undefined)
+    setRole(undefined)
+    setShowBillingAccessModal(false)
+    setBillingPortalUrl(undefined)
+    setSelectedPlan(undefined)
+    setStepperIndex(undefined)
+    setPaymentModal(false)
+    setClickedId('')
+    setPriceId('')
+    setShowBillingSummary(false)
+    setCardDigits('')
+    setExpiryDateMonth('')
+    setExpiryDateYear('')
+    setCardBillingDetails(undefined)
+    setCardBrand('')
+    setBillingClick('')
+    setUpdateCardDetails(false)
+    setProRatedData(undefined)
+    setPercentOff(null)
+    setInvalidCoupon('')
+    setCouponCode('')
+    setTeamLength(0)
+    setSelectedCurrency(undefined)
+    setCurrencyCode(undefined)
+    setScheduleDowngradeData(undefined)
+    setProRatedLoading(false)
+    setworkflowActionValue('')
   }
-
   return (
     <AuthContext.Provider
       value={{

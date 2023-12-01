@@ -16,7 +16,10 @@ export type campaignObject = {
   totalLeadsCount?: number
   leadlistCount?: number
   user?: User
+  acceptanceRate?: string
+  replyRate?: string
   leadLists?: leadListObject[]
+  totalExpectedLeads?: number
 }
 
 export type newCampaignObject = {
@@ -102,5 +105,11 @@ export type CampaignDetails = {
   inProgress: number
   leadListsCount: number
   leadsCount: number
+  replyRate: string
+}
+
+export type Analytics = {
+  campaignId: number
+  acceptanceRate: string
   replyRate: string
 }

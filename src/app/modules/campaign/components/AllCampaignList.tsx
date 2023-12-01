@@ -3,7 +3,12 @@ import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
-import {getAllCampaigns, createCampaigns, checkLinkedIn} from '../core/_requests'
+import {
+  getAllCampaigns,
+  createCampaigns,
+  checkLinkedIn,
+  getCampaignAnalytics,
+} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useLocation, useNavigate} from 'react-router-dom'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
@@ -38,7 +43,8 @@ export const AllCampaignList = () => {
   const [isLinkedInEmailPresent, setIsLinkedInEmailPresent] = useState<boolean>(false)
   const [showGeneralInfoModal, setShowGeneralInfoModal] = useState<boolean>(false)
   const [generalInfoLoader, setGeneralInfoLoader] = useState<boolean>(false)
-
+  const [campaignAnalyticsData, setCampaignAnalyticsData] = useState<any>()
+  const [isLinkedinCredPresent, setIsLinkedinCredPresent] = useState<boolean>(false)
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
   const currentGMTTime = new Date()
@@ -50,13 +56,21 @@ export const AllCampaignList = () => {
       setShowCounterModal(true)
     } else {
       if (currentUser?.metadata?.isCampaignLimit === 'false') {
-        checkButton()
+        if (isLinkedinCredPresent) {
+          setOpenCampaignModal(true)
+        } else {
+          setOpenLinkedInModal(true)
+        }
       } else {
         if (currentUser?.metadata) {
           if (parseInt(currentUser?.metadata?.campaignLimit, 10) === campaignsData.length) {
             setShowGeneralInfoModal(true)
           } else {
-            checkButton()
+            if (isLinkedinCredPresent) {
+              setOpenCampaignModal(true)
+            } else {
+              setOpenLinkedInModal(true)
+            }
           }
         }
       }
@@ -101,6 +115,27 @@ export const AllCampaignList = () => {
     }
   }
 
+  const getAnalytics = async () => {
+    try {
+      setGetCampaignsLoader(true)
+      const {
+        data: {success, errors, data},
+      } = await getCampaignAnalytics()
+      if (success) {
+        setCampaignAnalyticsData(data)
+        setGetCampaignsLoader(false)
+      } else {
+        setGetCampaignsLoader(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setGetCampaignsLoader(false)
+      console.log(err)
+    }
+  }
+
   const checkButton = async () => {
     try {
       if (!isLinkedInEmailPresent) {
@@ -110,9 +145,9 @@ export const AllCampaignList = () => {
         if (success) {
           getUserDetails()
           if (!data.isLinkedInCredsAvailable) {
-            setOpenLinkedInModal(true)
+            setIsLinkedinCredPresent(false)
           } else {
-            setOpenCampaignModal(true)
+            setIsLinkedinCredPresent(true)
           }
         }
       } else {
@@ -146,6 +181,8 @@ export const AllCampaignList = () => {
   useEffect(() => {
     getCampaignsList()
     getProfileInfo()
+    getAnalytics()
+    checkButton()
   }, [])
 
   const handleToggleResponseClick = (e: any) => {
@@ -197,7 +234,7 @@ export const AllCampaignList = () => {
                     padding='12px 16px'
                   />
                 </div>
-                {campaignsData.length !== 0 && (
+                {(campaignsData.length !== 0 || checkedValue) && (
                   <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
                     <input
                       id='activeOnlyCheckbox'
@@ -226,6 +263,7 @@ export const AllCampaignList = () => {
               campaignsData={campaignsData}
               getCampaignsList={getCampaignsList}
               checkedValue={checkedValue}
+              campaignAnalyticsData={campaignAnalyticsData}
             />
           ) : (
             <div className='p-8 bg-white no-data-radius'>
@@ -287,6 +325,7 @@ export const AllCampaignList = () => {
               campaignsData={campaignsData}
               getCampaignsList={getCampaignsList}
               checkedValue={checkedValue}
+              campaignAnalyticsData={campaignAnalyticsData}
             />
           ) : (
             <div className='p-8 bg-white no-data-radius'>
@@ -304,6 +343,7 @@ export const AllCampaignList = () => {
         setOpenLinkedInModal={setOpenLinkedInModal}
         setOpenLinkedIn={setOpenLinkedInModal}
         getProfileInfo={getProfileInfo}
+        checkButton={checkButton}
       ></LinkedInModal>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}

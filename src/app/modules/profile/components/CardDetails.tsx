@@ -69,33 +69,6 @@ export const CardDetails = () => {
             </div>
           </div>
         </div>
-        <h4 className='card-label fs-5 mt-5'>{formatMessage({id: 'Billing Details'})}</h4>
-        <div className='row bg-gray-100 mx-0  padding-16px h-100 mt-2'>
-          <div className='d-flex flex-row justify-content-between'>
-            <div className='fw-bold mb-2 font-size-14'>{cardBillingDetails?.name}</div>
-            <div className='fw-bold font-size-14 text-black'>
-              <Link
-                to=''
-                onClick={() => {
-                  setPaymentModal(true)
-                  setBillingClick('address')
-                }}
-                className='link-primary'
-              >
-                {formatMessage({id: 'Change Address'})}
-              </Link>
-            </div>
-          </div>
-          <div className='color-grey address-billing-column'>
-            <div>{cardBillingDetails?.address?.line1}</div>
-            <div>{cardBillingDetails?.address?.line2}</div>
-            <div>{cardBillingDetails?.address?.city}</div>
-            <div>
-              {cardBillingDetails?.address?.state} {cardBillingDetails?.address?.postal_code}
-            </div>
-            <div>{cardBillingDetails?.address?.country}</div>
-          </div>
-        </div>
       </div>
     </>
   )

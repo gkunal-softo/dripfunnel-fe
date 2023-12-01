@@ -199,13 +199,6 @@ export const Team = ({
                     <td className='pb-4'>
                       <div className='d-flex gap-2'>
                         <p>{formatMessage({id: 'Last Modification Date'})}</p>
-                        <img
-                          src={toAbsoluteUrl('/media/icons/profile/down_arrow.svg')}
-                          alt=''
-                          width={10}
-                          className='mt-2'
-                          height={7}
-                        />
                       </div>
                     </td>
                     <td className='text-center pb-4'>{formatMessage({id: 'Action'})}</td>
@@ -355,13 +348,6 @@ export const Team = ({
                     <td className='pb-4'>
                       <div className='d-flex gap-2'>
                         <p>{formatMessage({id: 'Invited At'})}</p>
-                        <img
-                          src={toAbsoluteUrl('/media/icons/profile/down_arrow.svg')}
-                          alt=''
-                          width={10}
-                          className='mt-2'
-                          height={7}
-                        />
                       </div>
                     </td>
                     <td className='text-center pb-4'>{formatMessage({id: 'Action'})}</td>

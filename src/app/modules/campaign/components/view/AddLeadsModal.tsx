@@ -88,12 +88,15 @@ export const AddLeadsModal = ({
           errors.forEach((error: string) => {
             toast.error(formatMessage({id: error}))
           })
+          setOpenLeadsModal(false)
         }
       } else {
         setLoading(false)
+        setOpenLeadsModal(false)
       }
     } catch (err) {
       setLoading(false)
+      setOpenLeadsModal(false)
       console.log(err)
     }
   }
