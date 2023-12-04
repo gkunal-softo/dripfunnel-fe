@@ -1046,5 +1046,6 @@
   "Set an alternative message template that will be sent if at least one of variables used in the main message template is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message template is missing.",
   "Input your Message": "Input your Message",
   "Created by: ": "Created by: ",
-  "Last edited: ": "Last edited: "
+  "Last edited: ": "Last edited: ",
+  "InMail": "InMail"
 }
