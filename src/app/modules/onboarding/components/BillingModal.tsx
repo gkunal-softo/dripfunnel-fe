@@ -78,6 +78,14 @@ export const BillingModal = ({
     setProRatedLoading,
   } = useAuth()
 
+  useEffect(() => {
+    if (showBillingModal) {
+      setIsContinueClicked(false)
+      setActive(selectedPlan[0]?.period_unit)
+      setSelected(selectedPlan[0]?.title)
+    }
+  }, [showBillingModal])
+
   const previousSelectedRef = useRef(selected)
   useEffect(() => {
     previousSelectedRef.current = selected
