@@ -107,6 +107,11 @@ export const CampaignAnalyticsSection = () => {
       console.log(err)
     }
   }
+
+  useEffect(() => {
+    getsCampaignDetails()
+  }, [])
+
   return (
     <>
       {loader ? (

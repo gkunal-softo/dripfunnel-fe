@@ -35,7 +35,7 @@ export const AnalyticsDataCards = ({details}: {details: CampaignDetails | undefi
     {
       id: '4',
       smallHeading: 'Paused',
-      dataNumber: '100',
+      dataNumber: details?.isPaused,
       img: 'paused',
     },
     {
@@ -47,7 +47,7 @@ export const AnalyticsDataCards = ({details}: {details: CampaignDetails | undefi
   ]
 
   const {formatMessage} = useIntl()
-
+  console.log(details, ' nh')
   return (
     <>
       <div className='row bg-white px-8 pb-8 m-0 bottom-bar'>
