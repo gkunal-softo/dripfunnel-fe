@@ -149,9 +149,11 @@ export const OnboardingPage = () => {
                           <div className='d-flex flex-column mb-2'>
                             <span className='font-size-20 fw-bold m-0 mb-2'>
                               {selectedPlan[0]?.title}
-                              <span className='mx-2 font-size-16'>
-                                ({active.charAt(0).toUpperCase() + active.slice(1) + 'ly'})
-                              </span>
+                              {active && (
+                                <span className='mx-2 font-size-16'>
+                                  ({active.charAt(0).toUpperCase() + active.slice(1) + 'ly'})
+                                </span>
+                              )}
                             </span>
                             <span className='font-size-18 fw-semibold fst-italic'>
                               {formatMessage({
