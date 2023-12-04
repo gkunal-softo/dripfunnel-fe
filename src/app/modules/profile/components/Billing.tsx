@@ -42,7 +42,7 @@ export function Billing({
   const elements: any = useElements()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
-  const {setShowBillingModal, paymentModal, setPaymentModal, priceId} = useAuth()
+  const {setShowBillingModal, setCurrencyCode} = useAuth()
   const [paymentModalLoading, setPaymentModalLoading] = useState(false)
   const {getBillingDetailsAPI} = useGetBillingData()
   const [showCancelModal, setShowCancelModal] = useState<boolean>(false)
@@ -72,7 +72,6 @@ export function Billing({
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
-      console.log(result, 'resullt')
 
       saveAuth(result)
       setBillingData(result?.billingDetails)
@@ -271,7 +270,10 @@ export function Billing({
                     </p>
 
                     <p className='col-6 mb-0 font-size-13'>
-                      {isNaN(billingData?.current_period_start)
+                      {isNaN(billingData?.current_period_start) ||
+                      billingData?.status === Status.CANCELED ||
+                      billingData?.status === Status.INCOMPLETE_EXPIRED ||
+                      billingData?.status === Status.EXPIRED
                         ? '-'
                         : new Date(billingData?.current_period_end * 1000).toDateString()}
                     </p>

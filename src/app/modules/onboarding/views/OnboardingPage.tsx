@@ -30,7 +30,6 @@ export const OnboardingPage = () => {
     setSelectedPlan,
     active,
     currencyCode,
-    setCurrencyCode,
   } = useAuth()
 
   const [loading, setLoading] = useState(false)

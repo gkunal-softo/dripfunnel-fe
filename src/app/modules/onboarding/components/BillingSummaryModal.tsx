@@ -308,26 +308,28 @@ export const BillingSummaryModal = ({
             </span>
           </div>
 
-          <div className='d-flex justify-content-between mb-5 font-weight-500'>
-            <span className=' font-size-16 '> {formatMessage({id: 'GST 18%'})}</span>{' '}
-            <span className='font-size-16'>
-              {couponDiscount ? (
-                <>
-                  <span className='strike-through me-3'>
+          {currency === 'inr' && (
+            <div className='d-flex justify-content-between mb-5 font-weight-500'>
+              <span className=' font-size-16 '> {formatMessage({id: 'GST 18%'})}</span>{' '}
+              <span className='font-size-16'>
+                {couponDiscount ? (
+                  <>
+                    <span className='strike-through me-3'>
+                      {currency === 'inr' ? '₹' : '$'}
+                      {initialTax}
+                    </span>
                     {currency === 'inr' ? '₹' : '$'}
-                    {initialTax}
-                  </span>
-                  {currency === 'inr' ? '₹' : '$'}
-                  {tax}
-                </>
-              ) : (
-                <>
-                  {currency === 'inr' ? '₹' : '$'}
-                  {tax}
-                </>
-              )}
-            </span>
-          </div>
+                    {tax}
+                  </>
+                ) : (
+                  <>
+                    {currency === 'inr' ? '₹' : '$'}
+                    {tax}
+                  </>
+                )}
+              </span>
+            </div>
+          )}
 
           <div className='d-flex justify-content-between font-weight-500'>
             <span className='font-size-16 fw-400'>{formatMessage({id: 'Coupon Code'})}</span>
@@ -377,7 +379,11 @@ export const BillingSummaryModal = ({
             <span className=' font-size-16 fw-bold'> {formatMessage({id: 'Total'})}</span>{' '}
             <span className='font-size-16 fw-bold'>
               {currency === 'inr' ? '₹' : '$'}
-              {(parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}
+              {currency === 'inr' ? (
+                <>{(parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}</>
+              ) : (
+                <>{parseFloat(SubTotal).toFixed(2)}</>
+              )}
             </span>
           </div>
           {billingData?.status === Status.TRIAL && (

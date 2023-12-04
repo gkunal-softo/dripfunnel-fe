@@ -1,4 +1,10 @@
-import {Elements, PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js'
+import {
+  AddressElement,
+  Elements,
+  PaymentElement,
+  useElements,
+  useStripe,
+} from '@stripe/react-stripe-js'
 import React, {useState} from 'react'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
@@ -21,7 +27,7 @@ export const PaymentCheckoutElement = ({
   const elements = useElements()
   const [loading, setLoading] = useState(false)
   const {formatMessage} = useIntl()
-  const {setPaymentModal} = useAuth()
+  const {setPaymentModal, currencyCode} = useAuth()
 
   const proceedToCardPayment = async () => {
     setLoading(true)
@@ -61,6 +67,7 @@ export const PaymentCheckoutElement = ({
   return (
     <>
       <PaymentElement />
+      {currencyCode === 'USD' && <AddressElement options={{mode: 'billing'}} />}
       <Modal.Footer>
         <div>
           <BasicButton
