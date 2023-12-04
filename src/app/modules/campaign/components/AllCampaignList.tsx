@@ -24,6 +24,7 @@ import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {ReverseCounterModal} from './ReverseCounterModal'
 import {getUserById} from '../../apps/user-management/users-list/core/_requests'
 import {GeneralInfoModal} from './GeneralInfoModal'
+import {Spinner} from '../../widgets/components/General/Spinner'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -258,6 +259,7 @@ export const AllCampaignList = () => {
             </div>
           </div>
           <div className='border-gray-200'></div>
+          {getCampaignsLoader && <Spinner />}
           {campaignsData.length !== 0 ? (
             <CampaignListTableHead
               campaignsData={campaignsData}
