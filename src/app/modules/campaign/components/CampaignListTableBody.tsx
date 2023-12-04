@@ -115,6 +115,7 @@ export const CampaignListTableBody = ({
       } else {
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
+          console.log('ffh')
           toast.error(formatMessage({id: error}))
           if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
             setShowBillingModal(true)
@@ -122,18 +123,23 @@ export const CampaignListTableBody = ({
         })
       }
     } catch (err) {
+      console.log('nikix`')
       if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
         setShowBillingModal(true)
       }
+
       setUpdateToggle(false)
+
       console.log(err)
     }
   }
 
   const toggle = () => {
+    console.log(updateToggle, ' toggle ')
     if (updateToggle) {
       return null
     } else {
+      console.log(status === campaignStatus.INACTIVE)
       if (status === campaignStatus.INACTIVE) {
         setCampaignStatusString(campaignStatus.ACTIVE)
         updateInactiveToActive(campaignId)
