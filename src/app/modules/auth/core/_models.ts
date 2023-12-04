@@ -84,5 +84,6 @@ export interface metaDataStructure {
   campaignLimit: string
   isCampaignLimit: string
   members: string
+  profileShield: boolean
   team: string
 }
