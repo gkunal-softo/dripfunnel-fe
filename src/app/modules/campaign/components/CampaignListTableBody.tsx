@@ -80,6 +80,7 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
+        setCampaignStatusString(campaignStatus.ACTIVE)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
           if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
@@ -89,6 +90,7 @@ export const CampaignListTableBody = ({
         })
       }
     } catch (err) {
+      setCampaignStatusString(campaignStatus.ACTIVE)
       if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
         setShowBillingModal(true)
       }
@@ -113,6 +115,7 @@ export const CampaignListTableBody = ({
           getCampaignsList()
         }
       } else {
+        setCampaignStatusString(campaignStatus.INACTIVE)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
           console.log('ffh')
@@ -123,13 +126,11 @@ export const CampaignListTableBody = ({
         })
       }
     } catch (err) {
-      console.log('nikix`')
+      setCampaignStatusString(campaignStatus.INACTIVE)
       if (err === subscriptionError.CANCELLED_SUBSCRIPTION) {
         setShowBillingModal(true)
       }
-
       setUpdateToggle(false)
-
       console.log(err)
     }
   }
