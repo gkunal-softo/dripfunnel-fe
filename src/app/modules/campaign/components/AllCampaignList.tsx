@@ -45,7 +45,7 @@ export const AllCampaignList = () => {
   const [showGeneralInfoModal, setShowGeneralInfoModal] = useState<boolean>(false)
   const [generalInfoLoader, setGeneralInfoLoader] = useState<boolean>(false)
   const [campaignAnalyticsData, setCampaignAnalyticsData] = useState<any>()
-
+  const [isLinkedinCredPresent, setIsLinkedinCredPresent] = useState<boolean>(false)
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
   const currentGMTTime = new Date()
@@ -57,13 +57,21 @@ export const AllCampaignList = () => {
       setShowCounterModal(true)
     } else {
       if (currentUser?.metadata?.isCampaignLimit === 'false') {
-        checkButton()
+        if (isLinkedinCredPresent) {
+          setOpenCampaignModal(true)
+        } else {
+          setOpenLinkedInModal(true)
+        }
       } else {
         if (currentUser?.metadata) {
           if (parseInt(currentUser?.metadata?.campaignLimit, 10) === campaignsData.length) {
             setShowGeneralInfoModal(true)
           } else {
-            checkButton()
+            if (isLinkedinCredPresent) {
+              setOpenCampaignModal(true)
+            } else {
+              setOpenLinkedInModal(true)
+            }
           }
         }
       }
@@ -138,9 +146,9 @@ export const AllCampaignList = () => {
         if (success) {
           getUserDetails()
           if (!data.isLinkedInCredsAvailable) {
-            setOpenLinkedInModal(true)
+            setIsLinkedinCredPresent(false)
           } else {
-            setOpenCampaignModal(true)
+            setIsLinkedinCredPresent(true)
           }
         }
       } else {
@@ -175,6 +183,7 @@ export const AllCampaignList = () => {
     getCampaignsList()
     getProfileInfo()
     getAnalytics()
+    checkButton()
   }, [])
 
   const handleToggleResponseClick = (e: any) => {
@@ -226,7 +235,7 @@ export const AllCampaignList = () => {
                     padding='12px 16px'
                   />
                 </div>
-                {campaignsData.length !== 0 && (
+                {(campaignsData.length !== 0 || checkedValue) && (
                   <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
                     <input
                       id='activeOnlyCheckbox'
@@ -336,6 +345,7 @@ export const AllCampaignList = () => {
         setOpenLinkedInModal={setOpenLinkedInModal}
         setOpenLinkedIn={setOpenLinkedInModal}
         getProfileInfo={getProfileInfo}
+        checkButton={checkButton}
       ></LinkedInModal>
       <NewCampaignModal
         openCampaignModal={openCampaignModal}
