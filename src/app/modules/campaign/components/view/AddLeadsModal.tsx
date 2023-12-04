@@ -1,7 +1,6 @@
-import React, {useState} from 'react'
-import {Modal} from 'react-bootstrap'
+import React, {useRef, useState} from 'react'
+import {Modal, Overlay, Tooltip} from 'react-bootstrap'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {CampaignModalTab} from '../createCampaignSteps/CampaignModalTab'
@@ -44,6 +43,11 @@ export const AddLeadsModal = ({
     csvFile: '',
   }
   const [availableLeads, setAvailableLeads] = useState(0)
+  const [showTooltip, setShowTooltip] = useState(false)
+  const targetRef = useRef(null)
+
+  const handleTooltipShow = () => setShowTooltip(true)
+  const handleTooltipHide = () => setShowTooltip(false)
 
   const handleProfileUrls = async (formik: any) => {
     const inputText = formik.values.profileURLs
@@ -249,6 +253,61 @@ export const AddLeadsModal = ({
                     <div>
                       <div className='fw-bold mt-4 font-size-14'>
                         {formatMessage({id: 'How would you like to add leads?'})}
+                        <span
+                          ref={targetRef}
+                          className='ms-2 fw-bold cursor-pointer text-add-search'
+                          onMouseOver={handleTooltipShow}
+                          onMouseOut={handleTooltipHide}
+                        >
+                          {formatMessage({id: 'Need Help?'})}
+                        </span>
+
+                        <Overlay show={showTooltip} target={targetRef.current} placement='top'>
+                          {(props) => (
+                            <Tooltip id='overlay-example' {...props}>
+                              <div className='d-flex flex-column align-items-start '>
+                                <div className='mb-1 '>
+                                  {formatMessage({id: '1. Login to LinkedIn via web.'})}
+                                </div>
+                                <div className='mb-1'>
+                                  {formatMessage({
+                                    id: '2. Click on search and type for keyword to whom',
+                                  })}
+                                  <br />
+                                  <span className='ms-2'>
+                                    {formatMessage({
+                                      id: 'you need to connect and do prospecting.Ex-',
+                                    })}
+                                  </span>
+                                  <br />
+                                  <span className=''>
+                                    {formatMessage({
+                                      id: 'startup sales head, VP marketing,B2B sales',
+                                    })}
+                                  </span>
+                                  <br />
+                                  <span className='ms-5 d-flex flex-row justify-content-start'>
+                                    {formatMessage({id: 'lead etc.'})}
+                                  </span>
+                                </div>
+                                <div className='mb-1'>
+                                  {formatMessage({
+                                    id: '3. Click on people and select other filter based',
+                                  })}
+                                  <br />
+                                  <span className='ms-4 d-flex flex-row justify-content-start'>
+                                    {formatMessage({id: 'on your choice.'})}
+                                  </span>
+                                </div>
+                                <div className='mb-1'>
+                                  {formatMessage({
+                                    id: '4. Copy URL from browser and paste to DripFunnel.',
+                                  })}
+                                </div>
+                              </div>
+                            </Tooltip>
+                          )}
+                        </Overlay>
                       </div>
                       <CampaignModalTab
                         formik={formik}
