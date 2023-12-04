@@ -2,7 +2,7 @@ export interface particularActionFlow {
   NotAllowedActions: string[]
   canBeAllowedActions: string[]
   workflowActionFlowId: number
-  OnlyAllowedAction: string[]
+  OnlyAllowedAction: string
   createdAt: string
   updatedAt: string
   workflowActionId: string

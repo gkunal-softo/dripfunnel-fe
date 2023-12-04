@@ -7,6 +7,7 @@ import {VariablesMoreOption} from './VariablesMoreOption'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
 import Accordion from 'react-bootstrap/Accordion'
+import {useAuth} from '../../auth'
 export const CustomiseInputBoxesModal = ({
   openInputBoxModal,
   setOpenInputBoxModal,
@@ -18,6 +19,9 @@ export const CustomiseInputBoxesModal = ({
   handleUpdateWorkflowStepValue,
   msgErr,
   setMsgErr,
+  secondaryMsgErr,
+  setSecondaryMsgErr,
+  checkVariable,
 }: {
   openInputBoxModal: boolean
   setOpenInputBoxModal: Dispatch<SetStateAction<boolean>>
@@ -29,10 +33,14 @@ export const CustomiseInputBoxesModal = ({
   handleUpdateWorkflowStepValue: () => void
   msgErr: boolean
   setMsgErr: Dispatch<SetStateAction<boolean>>
+  secondaryMsgErr: boolean
+  setSecondaryMsgErr: Dispatch<SetStateAction<boolean>>
+  checkVariable: (text: string) => boolean
 }) => {
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
   const textAreaRefSecondaryMsg = useRef<HTMLTextAreaElement | null>(null)
+  const {workflowActionValue} = useAuth()
 
   // useStates
   const [lastfocussedId, setLastfocussedId] = useState<string>('')
@@ -98,6 +106,7 @@ export const CustomiseInputBoxesModal = ({
           onHide={() => {
             setOpenInputBoxModal(false)
             setMsgErr(false)
+            setSecondaryMsgErr(false)
           }}
           aria-labelledby='contained-modal-title-vcenter'
           centered
@@ -106,7 +115,11 @@ export const CustomiseInputBoxesModal = ({
         >
           <Modal.Header closeButton className='border-bottom-0 py-4 mx-2 my-4'>
             <div className='font-size-16 fw-bold'>
-              {formatMessage({id: 'Input your Linkedin message'})}
+              {workflowActionValue === 'MESSAGE' &&
+                formatMessage({id: 'Input your Linkedin message'})}
+              {workflowActionValue === 'SEND_AN_INVITE' &&
+                formatMessage({id: 'Add a personalized note to your request'})}
+              {workflowActionValue === 'INMAIL' && formatMessage({id: 'Input your Inmail Message'})}
             </div>
           </Modal.Header>
           <Modal.Body className='py-0'>
@@ -201,7 +214,7 @@ export const CustomiseInputBoxesModal = ({
                     {formatMessage({id: 'Alternate message (optional)'})}
                     <ToolTipUI
                       tooltipText={formatMessage({
-                        id: 'Set an alternative message template that will be sent if at least one of variables used in the main message tempalte is missing.',
+                        id: 'Set an alternative message template that will be sent if at least one of variables used in the main message template is missing.',
                       })}
                     />
                   </div>
@@ -223,9 +236,9 @@ export const CustomiseInputBoxesModal = ({
                       </button>
                       <button
                         className='variable-buttons'
-                        onClick={() => appendVariableToSecondaryMsg(' %%country%% ')}
+                        onClick={() => appendVariableToSecondaryMsg(' %%city%% ')}
                       >
-                        {formatMessage({id: 'Country'})}
+                        {formatMessage({id: 'City'})}
                       </button>
                     </div>
                     <textarea
@@ -242,6 +255,13 @@ export const CustomiseInputBoxesModal = ({
                       ref={textAreaRefSecondaryMsg}
                       onFocus={handleInputFocus}
                     ></textarea>
+                    {secondaryMsgErr && (
+                      <p className='text-danger'>
+                        {formatMessage({
+                          id: 'Please use only these variables First Name,Last Name,Country .',
+                        })}
+                      </p>
+                    )}
                   </div>
                 </Accordion.Body>
               </Accordion.Item>
@@ -258,6 +278,7 @@ export const CustomiseInputBoxesModal = ({
                 onClick={() => {
                   setOpenInputBoxModal(false)
                   setMsgErr(false)
+                  setSecondaryMsgErr(false)
                 }}
                 buttonText='Cancel'
                 minWidth={56}
@@ -275,7 +296,7 @@ export const CustomiseInputBoxesModal = ({
                 buttonText={formatMessage({id: 'Save'})}
                 minWidth={56}
                 loading={saveMessageLoading}
-                disabled={saveMessageLoading || msgErr}
+                disabled={saveMessageLoading || msgErr || secondaryMsgErr}
               />
             </div>
           </Modal.Footer>

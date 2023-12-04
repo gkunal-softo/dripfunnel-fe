@@ -184,42 +184,25 @@ export function Activity() {
           <div className='card row ms-0'>
             <div className='card-body'>
               <div className='d-md-flex justify-content-between'>
-                <div>
-                  <h1 className='activity-heading fw-bold fs-4 text-dark mb-4'>
+                <div className='d-flex'>
+                  <h1 className='activity-heading text-dark font-size-20 font-weight-600 mb-4'>
                     {formatMessage({id: 'Daily Activity Limits'})}
                   </h1>
-                </div>
-                <div className='d-flex justify-content-between gap-4'>
-                  <div className='d-flex justify-content-end align-items-center'>
-                    <div className='mb-2'>
-                      {' '}
-                      <ToolTipUI
-                        tooltipText={formatMessage({
-                          id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
-                        })}
-                      />
-                    </div>
-                    <label className='form-label fs-6 fw-bold mx-3'>
-                      {formatMessage({id: 'Range:'})}
-                    </label>
-                    <select
-                      name=''
-                      id=''
-                      className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 range-dropdown'
-                      onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
-                      value={range}
-                    >
-                      {rangeArr &&
-                        rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
-                          <option value={rangeId} key={rangeId}>
-                            {range}
-                          </option>
-                        ))}
-                    </select>
+                  <div className='mt-1'>
+                    <ToolTipUI
+                      tooltipText={formatMessage({
+                        id: 'GLOBAL.TOOLTIP.ACTIVITY_LIMITS',
+                      })}
+                    />
                   </div>
+                </div>
+                <div className='d-flex justify-content-between gap-8'>
                   {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                     teamLength > 1 && (
                       <div className='w-md-50'>
+                        <label className='form-label font-size-14 font-weight-600'>
+                          {formatMessage({id: 'Account'})}
+                        </label>
                         <select
                           name=''
                           id=''
@@ -239,6 +222,37 @@ export function Activity() {
                         </select>
                       </div>
                     )}
+                  <div className=''>
+                    <div className='d-flex'>
+                      {' '}
+                      <label className='form-label font-size-14 font-weight-600 '>
+                        {formatMessage({id: 'Range:'})}
+                      </label>
+                      <div>
+                        {' '}
+                        <ToolTipUI
+                          tooltipText={formatMessage({
+                            id: 'GLOBAL.TOOLTIP.ACTIVITY_CONTROL_RANGE',
+                          })}
+                        />
+                      </div>
+                    </div>
+
+                    <select
+                      name=''
+                      id=''
+                      className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 range-dropdown'
+                      onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
+                      value={range}
+                    >
+                      {rangeArr &&
+                        rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
+                          <option value={rangeId} key={rangeId}>
+                            {range}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
                 </div>
               </div>
 
