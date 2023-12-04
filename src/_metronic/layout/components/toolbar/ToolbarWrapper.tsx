@@ -294,6 +294,8 @@ const ToolbarWrapper = () => {
       setTransactionLoading(false)
       console.log(error)
       setTransactionDetails(false)
+    } finally {
+      setTransactionLoading(false)
     }
   }
 
