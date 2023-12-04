@@ -118,7 +118,6 @@ export const CampaignListTableBody = ({
         setCampaignStatusString(campaignStatus.INACTIVE)
         setUpdateToggle(false)
         errors?.forEach((error: string) => {
-          console.log('ffh')
           toast.error(formatMessage({id: error}))
           if (error === subscriptionError.CANCELLED_SUBSCRIPTION) {
             setShowBillingModal(true)
@@ -136,11 +135,9 @@ export const CampaignListTableBody = ({
   }
 
   const toggle = () => {
-    console.log(updateToggle, ' toggle ')
     if (updateToggle) {
       return null
     } else {
-      console.log(status === campaignStatus.INACTIVE)
       if (status === campaignStatus.INACTIVE) {
         setCampaignStatusString(campaignStatus.ACTIVE)
         updateInactiveToActive(campaignId)
