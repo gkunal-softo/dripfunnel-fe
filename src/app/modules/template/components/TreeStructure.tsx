@@ -65,6 +65,8 @@ const TreeStructure = ({
   setNotAllowedActionIds,
   actionIDs,
   actionLoader,
+  workflowActionType,
+  setWorkflowActionType,
 }: {
   node: workflowSteps
   workflowId: number
@@ -103,6 +105,8 @@ const TreeStructure = ({
   setNotAllowedActionIds: (value: string[]) => void
   actionIDs: string[]
   actionLoader: number | null
+  workflowActionType: string
+  setWorkflowActionType: Dispatch<SetStateAction<string>>
 }) => {
   //useStates
   const [isOpenTreeNode, setIsOpenTreeNode] = useState<boolean>(false)
@@ -335,6 +339,7 @@ const TreeStructure = ({
                   node?.workflowAction?.type !== actionType.WAIT
                 ) {
                   setOpenInputBoxModal(true)
+                  setWorkflowActionType(node?.workflowAction?.type)
                   setWorkflowStep(node?.workflowStepId)
                   setPrimaryValue(node?.primaryValue)
                   setSecondaryValue(node?.secondaryValue)
@@ -385,6 +390,9 @@ const TreeStructure = ({
                       setWorkflowStep(node?.workflowStepId)
                       setPrimaryValue(node?.primaryValue)
                       setSecondaryValue(node?.secondaryValue)
+                      if (node?.workflowAction?.workflowActionId) {
+                        setWorkflowActionType(node?.workflowAction?.workflowActionId)
+                      }
                     }}
                   >
                     {' '}
@@ -465,6 +473,8 @@ const TreeStructure = ({
                     setNotAllowedActionIds={setNotAllowedActionIds}
                     actionIDs={actionIDs}
                     actionLoader={actionLoader}
+                    workflowActionType={workflowActionType}
+                    setWorkflowActionType={setWorkflowActionType}
                   />
                 </div>
                 <div className='right-branch' style={{width: `${rightColumnWidth}`}}>
@@ -501,6 +511,8 @@ const TreeStructure = ({
                     setNotAllowedActionIds={setNotAllowedActionIds}
                     actionIDs={actionIDs}
                     actionLoader={actionLoader}
+                    workflowActionType={workflowActionType}
+                    setWorkflowActionType={setWorkflowActionType}
                   />
                 </div>
               </div>
@@ -541,6 +553,8 @@ const TreeStructure = ({
                   setNotAllowedActionIds={setNotAllowedActionIds}
                   actionIDs={actionIDs}
                   actionLoader={actionLoader}
+                  workflowActionType={workflowActionType}
+                  setWorkflowActionType={setWorkflowActionType}
                 />
               </div>
             </>
@@ -578,6 +592,8 @@ const BinaryTree = ({
   actionLoader,
   parentStepIdDrawer,
   setParentStepIdDrawer,
+  workflowActionType,
+  setWorkflowActionType,
 }: {
   tree: workflowSteps
   workflowId: number
@@ -611,6 +627,8 @@ const BinaryTree = ({
   actionLoader: number | null
   parentStepIdDrawer: number | null
   setParentStepIdDrawer: (value: number | null) => void
+  workflowActionType: string
+  setWorkflowActionType: Dispatch<SetStateAction<string>>
 }) => {
   const {formatMessage} = useIntl()
   const [zoomLevel, setZoomLevel] = useState(1)
@@ -912,6 +930,8 @@ const BinaryTree = ({
                   setNotAllowedActionIds={setNotAllowedActionIds}
                   actionIDs={actionIDs}
                   actionLoader={actionLoader}
+                  workflowActionType={workflowActionType}
+                  setWorkflowActionType={setWorkflowActionType}
                 />
               </div>
             </div>
@@ -952,6 +972,7 @@ const BinaryTree = ({
           secondaryMsgErr={secondaryMsgErr}
           setSecondaryMsgErr={setSecondaryMsgErr}
           checkVariable={checkVariable}
+          workflowActionType={workflowActionType}
         />
         <DeleteConfirmationModal
           showDeleteModal={showDeleteStepModal}
@@ -1003,6 +1024,7 @@ const TreeDiagram = ({
   const [notAllowedFirstActionIds, setNotAllowedFirstActionIds] = useState<string[]>([])
   const [actionIDs, setActionIDs] = useState<string[]>([])
   const [openInputBoxModal, setOpenInputBoxModal] = useState<boolean>(false)
+  const [workflowActionType, setWorkflowActionType] = useState('')
   const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [primaryValue, setPrimaryValue] = useState<string>('')
   const [secondaryValue, setSecondaryValue] = useState<string>('')
@@ -1101,6 +1123,7 @@ const TreeDiagram = ({
             workflowActionId === workflowActionIdEnum.SEND_AN_INVITE
           ) {
             setOpenInputBoxModal(true)
+            setWorkflowActionType(workflowActionId)
             if (workflowStepId) {
               setWorkflowStep(data?.step_added?.workflowStepId)
               setPrimaryValue(data?.step_added?.primaryValue)
@@ -1219,6 +1242,8 @@ const TreeDiagram = ({
           actionLoader={actionLoader}
           parentStepIdDrawer={parentStepIdDrawer}
           setParentStepIdDrawer={setParentStepIdDrawer}
+          workflowActionType={workflowActionType}
+          setWorkflowActionType={setWorkflowActionType}
         />
       ) : campaignWorkflowSteps ? (
         <BinaryTree
@@ -1249,6 +1274,8 @@ const TreeDiagram = ({
           actionLoader={actionLoader}
           parentStepIdDrawer={parentStepIdDrawer}
           setParentStepIdDrawer={setParentStepIdDrawer}
+          workflowActionType={workflowActionType}
+          setWorkflowActionType={setWorkflowActionType}
         />
       ) : (
         <div className='card p-8 add-step-container card-option-wrapper'>
