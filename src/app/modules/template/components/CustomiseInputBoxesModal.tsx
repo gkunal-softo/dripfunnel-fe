@@ -22,6 +22,7 @@ export const CustomiseInputBoxesModal = ({
   secondaryMsgErr,
   setSecondaryMsgErr,
   checkVariable,
+  workflowActionType,
 }: {
   openInputBoxModal: boolean
   setOpenInputBoxModal: Dispatch<SetStateAction<boolean>>
@@ -36,6 +37,7 @@ export const CustomiseInputBoxesModal = ({
   secondaryMsgErr: boolean
   setSecondaryMsgErr: Dispatch<SetStateAction<boolean>>
   checkVariable: (text: string) => boolean
+  workflowActionType: string
 }) => {
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
@@ -94,7 +96,6 @@ export const CustomiseInputBoxesModal = ({
       textareaSecondary!.focus()
     }, 0)
   }
-
   // useStates
   const [isOpenVariables, setIsOpenVariables] = useState<boolean>(false)
   const ref = React.useRef<HTMLDivElement>(null)
@@ -113,13 +114,15 @@ export const CustomiseInputBoxesModal = ({
           dialogClassName='customize-input-modal'
           container={ref.current}
         >
-          <Modal.Header closeButton className='border-bottom-0 py-4 mx-2 my-4'>
+          <Modal.Header closeButton className='border-bottom-0 py-4 mx-2'>
             <div className='font-size-16 fw-bold'>
-              {workflowActionValue === 'MESSAGE' &&
-                formatMessage({id: 'Input your Linkedin message'})}
-              {workflowActionValue === 'SEND_AN_INVITE' &&
-                formatMessage({id: 'Add a personalized note to your request'})}
-              {workflowActionValue === 'INMAIL' && formatMessage({id: 'Input your Inmail Message'})}
+              {workflowActionType === 'MESSAGE'
+                ? formatMessage({id: 'Input your Linkedin message'})
+                : workflowActionType === 'SEND_AN_INVITE'
+                ? formatMessage({id: 'Add a personalized note to your request'})
+                : workflowActionType === 'INMAIL'
+                ? formatMessage({id: 'Input your Inmail Message'})
+                : formatMessage({id: 'Input your Message'})}
             </div>
           </Modal.Header>
           <Modal.Body className='py-0'>

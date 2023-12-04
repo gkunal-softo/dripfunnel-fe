@@ -106,6 +106,7 @@ export type CampaignDetails = {
   leadListsCount: number
   leadsCount: number
   replyRate: string
+  isPaused: number
 }
 
 export type Analytics = {

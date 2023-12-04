@@ -16,6 +16,7 @@ import {profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from './PageHeading'
 import {templateType} from '../../campaign/core/_constants'
 import NoDataPage from '../../widgets/components/NoDataPage'
+import {Spinner} from '../../widgets/components/General/Spinner'
 
 export function Template() {
   const {formatMessage} = useIntl()
@@ -28,9 +29,10 @@ export function Template() {
   const [workflowNameErr, setWorkflowNameErr] = useState<boolean>(false)
   const [creatingWorkflow, setCreatingWorkflow] = useState<boolean>(false)
   const [key, setKey] = useState(1)
-
+  const [workflowLoader, setWorkflowLoader] = useState(false)
   const getAllWorkflowsData = async (type?: string) => {
     try {
+      setWorkflowLoader(true)
       const {
         data: {data, success, errors},
       } = await getAllWorkflows(type)
@@ -50,6 +52,8 @@ export function Template() {
       }
     } catch (err) {
       console.log(err)
+    } finally {
+      setWorkflowLoader(false)
     }
   }
 
@@ -155,6 +159,7 @@ export function Template() {
           </Tab>
         }
         <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
+          {workflowLoader && <Spinner />}
           <div>
             {workflowUserData.length !== 0 ? (
               <>
