@@ -1041,5 +1041,6 @@
   "Input your Inmail Message": "Input your Inmail Message",
   "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support": "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support",
   "LinkedIn Password is required": "LinkedIn Password is required",
-  "LinkedIn User is required": "LinkedIn User is required"
+  "LinkedIn User is required": "LinkedIn User is required",
+  "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - monthly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - monthly and charged afterwards"
 }
