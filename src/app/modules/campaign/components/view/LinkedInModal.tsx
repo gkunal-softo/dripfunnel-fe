@@ -34,7 +34,7 @@ export const LinkedInModal = ({
   checkButton?: () => void
 }) => {
   const {formatMessage} = useIntl()
-  const [openOtpModal, setOpenOtpModal] = useState<boolean>(true)
+  const [openOtpModal, setOpenOtpModal] = useState<boolean>(false)
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [apiCall, setApiCall] = useState(false)
@@ -42,7 +42,7 @@ export const LinkedInModal = ({
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   const [otpString, setOtpString] = useState<string>('')
-  const [request, setRequest] = useState(true)
+  const [request, setRequest] = useState(false)
   let intervalId: any
   const initialValues = {
     linkedinEmail: '' || email,
