@@ -41,7 +41,15 @@ export const Transaction = ({
                       currencyCode,
                       amount,
                       receiptPdfLink,
-                    }: any) => (
+                    }: {
+                      transactionId: string
+                      transactionDate: number
+                      cardType: string
+                      cardNumber: string
+                      currencyCode: string
+                      amount: number
+                      receiptPdfLink: string
+                    }) => (
                       <tr className='border-top border-secondary align-middle' key={transactionId}>
                         <td className='p-4'>{transactionId.slice(-8).toUpperCase()}</td>
                         <td>{new Date(transactionDate * 1000).toDateString()}</td>
