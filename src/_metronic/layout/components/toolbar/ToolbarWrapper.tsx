@@ -286,12 +286,10 @@ const ToolbarWrapper = () => {
         data: {data},
       } = await getTransactionData()
       {
-        setTransactionLoading(false)
         setTransactionData(data)
         setTransactionDetails(false)
       }
     } catch (error) {
-      setTransactionLoading(false)
       console.log(error)
       setTransactionDetails(false)
     } finally {

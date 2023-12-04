@@ -38,7 +38,6 @@ export function Template() {
       } = await getAllWorkflows(type)
 
       if (success) {
-        setWorkflowLoader(false)
         if (type === templateType.USER) {
           setWorkflowUserData(data)
           setWorkflowSystemData([])
@@ -47,14 +46,14 @@ export function Template() {
           setWorkflowUserData([])
         }
       } else {
-        setWorkflowLoader(false)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
       }
     } catch (err) {
-      setWorkflowLoader(false)
       console.log(err)
+    } finally {
+      setWorkflowLoader(false)
     }
   }
 
