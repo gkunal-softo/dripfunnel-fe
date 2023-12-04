@@ -1,9 +1,9 @@
-import {Modal} from 'react-bootstrap'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
+import { Modal } from 'react-bootstrap'
+import { BasicButton } from '../../../widgets/components/UI/BasicButton'
+import { ToolTipUI } from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
-import {useIntl} from 'react-intl'
-import React, {useEffect, useState} from 'react'
+import { useIntl } from 'react-intl'
+import React, { useEffect, useState } from 'react'
 import {
   checkChallenge,
   connectLinkedin,
@@ -12,13 +12,13 @@ import {
   postLinkedinMessage,
   putLinkedInOTP,
 } from '../../../onboarding/core/_requests'
-import {useNavigate} from 'react-router'
-import {toast} from 'react-toastify'
+import { useNavigate } from 'react-router'
+import { toast } from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
-import {Form, Formik} from 'formik'
+import { Form, Formik } from 'formik'
 import * as Yup from 'yup'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
-import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import { CustomButton } from '../../../widgets/components/UI/CustomButton'
+import { toAbsoluteUrl } from '../../../../../_metronic/helpers'
 
 export const LinkedInModal = ({
   openLinkedInModal,
@@ -33,8 +33,8 @@ export const LinkedInModal = ({
   getProfileInfo: () => void
   checkButton?: () => void
 }) => {
-  const {formatMessage} = useIntl()
-  const [openOtpModal, setOpenOtpModal] = useState<boolean>(false)
+  const { formatMessage } = useIntl()
+  const [openOtpModal, setOpenOtpModal] = useState<boolean>(true)
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [apiCall, setApiCall] = useState(false)
@@ -42,6 +42,7 @@ export const LinkedInModal = ({
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   const [otpString, setOtpString] = useState<string>('')
+  const [request, setRequest] = useState(true)
   let intervalId: any
   const initialValues = {
     linkedinEmail: '' || email,
@@ -52,26 +53,26 @@ export const LinkedInModal = ({
   }
   const linkedinSchema = Yup.object().shape({
     linkedinEmail: Yup.string()
-      .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'LinkedIn User is required'})),
+      .max(50, formatMessage({ id: 'Maximum 50 characters' }))
+      .required(formatMessage({ id: 'LinkedIn User is required' })),
     linkedinPassword: Yup.string()
-      .min(6, formatMessage({id: 'Minimum 6 characters'}))
-      .max(50, formatMessage({id: 'Maximum 50 characters'}))
-      .required(formatMessage({id: 'LinkedIn Password is required'})),
+      .min(6, formatMessage({ id: 'Minimum 6 characters' }))
+      .max(50, formatMessage({ id: 'Maximum 50 characters' }))
+      .required(formatMessage({ id: 'LinkedIn Password is required' })),
   })
   const linkedinConnect = async (values: any) => {
     try {
       setEmail(values.linkedinEmail), setPassword(values.linkedinPassword)
       setLoading(true)
       const {
-        data: {data, success, errors},
+        data: { data, success, errors },
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
         setApiCall(true)
       } else {
         setLoading(false)
         errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
+          toast.error(formatMessage({ id: error }))
         })
       }
     } catch (err) {
@@ -81,19 +82,19 @@ export const LinkedInModal = ({
   }
   const OtpSchema = Yup.object().shape({
     otp: Yup.string()
-      .min(6, formatMessage({id: 'Minimum 6 characters'}))
-      .max(6, formatMessage({id: 'Maximum 6 characters'}))
-      .required(formatMessage({id: 'Otp is required'})),
+      .min(6, formatMessage({ id: 'Minimum 6 characters' }))
+      .max(6, formatMessage({ id: 'Maximum 6 characters' }))
+      .required(formatMessage({ id: 'Otp is required' })),
   })
   const OtpValues = async (values: any) => {
     try {
       setLoading1(true)
       const {
-        data: {data, success, errors},
-      } = await putLinkedInOTP(values.otp)
+        data: { data, success, errors },
+      } = await putLinkedInOTP(values.otp || values)
       if (!success) {
         errors.forEach((error: string) => {
-          toast.error(formatMessage({id: error}))
+          toast.error(formatMessage({ id: error }))
         })
       }
     } catch (err) {
@@ -103,11 +104,15 @@ export const LinkedInModal = ({
   const getCheckChallenge = async () => {
     try {
       const {
-        data: {data, success, errors},
+        data: { data, success, errors },
       } = await checkChallenge()
       if (success) {
         setOpenOtpModal(data.data)
-        if (data.data) setOtpString(data.message)
+        if (data.data) {
+          setOtpString(data.message)
+          setLoading1(false)
+          setRequest(false)
+        }
       }
     } catch (err) {
       console.log(err)
@@ -117,20 +122,11 @@ export const LinkedInModal = ({
   const getMessage = async () => {
     try {
       const {
-        data: {data, success, errors},
+        data: { data, success, errors },
       } = await getLinkedinMessage()
       if (success) {
-        if (
-          data.linkedInError != null &&
-          data.linkedInError != 'Success' &&
-          data.linkedInError != 'Invalid Username or Password' &&
-          !data.linkedInError.includes('We could not connect you')
-        ) {
-          await postLinkedinMessage(data.linkedInError)
-          setLoading1(false)
-          toast.error(data.linkedInError)
-        }
-        if (data.linkedInError === 'Success') {
+
+        if (data.linkedInError == 'Success') {
           await postLinkedinMessage(data.linkedInError)
           setOpenLinkedInModal(false)
           toast.success('Your linkedIn login is successful')
@@ -158,6 +154,11 @@ export const LinkedInModal = ({
           setApiCall(false)
           setPassword('')
           toast.error(data.linkedInError)
+        }
+        if (data.linkedInError.include('allow it request')) {
+          await postLinkedinMessage(data.linkedInError)
+          setOpenOtpModal(true)
+          setRequest(true)
         }
       }
     } catch (err) {
@@ -204,7 +205,7 @@ export const LinkedInModal = ({
                           className='rounded-1 '
                         />
                         <span
-                          style={{position: 'absolute', right: '0%', fontSize: 'x-large'}}
+                          style={{ position: 'absolute', right: '0%', fontSize: 'x-large' }}
                           className='cursor-pointer'
                           onClick={() => {
                             setOpenLinkedInModal(false)
@@ -216,13 +217,13 @@ export const LinkedInModal = ({
                       </div>
                       <br />
                       <span className='font-size-14 fw-400'>
-                        {formatMessage({id: 'Sign in with your LinkedIn credentials'})}
+                        {formatMessage({ id: 'Sign in with your LinkedIn credentials' })}
                       </span>
                     </>
                   ) : (
                     <>
                       <span className='fw-bold'>
-                        {formatMessage({id: 'It can take few minutes'})}
+                        {formatMessage({ id: 'It can take few minutes' })}
                       </span>
                       <br />
                       <div className='mb-5 font-size-14'>
@@ -246,7 +247,7 @@ export const LinkedInModal = ({
                   </div>
                   <Formik
                     initialValues={
-                      initialValues || {linkedinEmail: email, linkedinPassword: password}
+                      initialValues || { linkedinEmail: email, linkedinPassword: password }
                     }
                     validationSchema={linkedinSchema}
                     onSubmit={linkedinConnect}
@@ -260,9 +261,9 @@ export const LinkedInModal = ({
                             fieldType={'text'}
                             fieldName={'linkedinEmail'}
                             formik={formik}
-                            placeholder={formatMessage({id: 'LinkedIn Email'})}
-                            label={formatMessage({id: 'LinkedIn Email'})}
-                            toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
+                            placeholder={formatMessage({ id: 'LinkedIn Email or Phone' })}
+                            label={formatMessage({ id: 'LinkedIn Email or Phone' })}
+                            toolTipText={formatMessage({ id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL' })}
                             isStarRequired={true}
                           />
                           <TextInput
@@ -270,8 +271,8 @@ export const LinkedInModal = ({
                             fieldName={'linkedinPassword'}
                             formik={formik}
                             isPassword={true}
-                            placeholder={formatMessage({id: 'LinkedIn Password'})}
-                            label={formatMessage({id: 'LinkedIn Password'})}
+                            placeholder={formatMessage({ id: 'LinkedIn Password' })}
+                            label={formatMessage({ id: 'LinkedIn Password' })}
                             toolTipText={formatMessage({
                               id: 'GLOBAL.TOOLTIP.LINKEDIN.PASSWORD',
                             })}
@@ -288,7 +289,7 @@ export const LinkedInModal = ({
                                 width='100'
                                 onClick={formik.handleSubmit}
                                 disabled={!formik.isValid}
-                                buttonText={formatMessage({id: 'Sign In'})}
+                                buttonText={formatMessage({ id: 'Sign In' })}
                               />
                             </div>
                           </div>
@@ -315,99 +316,151 @@ export const LinkedInModal = ({
             <>
               <div className='d-flex flex-center '>
                 <div className='font-size-20 text-center'>
-                  {!loading1 ? (
+                  {request ? <>
+                    <span className='fw-bold'>check your app</span>
+                  </> :
                     <>
-                      <span className='fw-bold'>{formatMessage({id: 'Enter your OTP'})}</span>
-                      <br />
-                      <span className='font-size-14'>
-                        {formatMessage({id: 'You will get OTP via '})}
-                        {otpString}
-                      </span>
+                      {!loading1 ? (
+                        <>
+                          <span className='fw-bold'>{formatMessage({ id: 'Enter your OTP' })}</span>
+                          <br />
+                          <span className='font-size-14'>
+                            {formatMessage({ id: 'You will get OTP via ' })}
+                            {otpString}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span className='fw-bold'>
+                            {formatMessage({ id: 'It can take few minutes' })}
+                          </span>
+                          <br />
+                          <div className='mb-5 font-size-14'>
+                            <span className='text-clre88'>
+                              *
+                              {formatMessage({
+                                id: ` Please Don't close the browser or refresh the page`,
+                              })}
+                            </span>
+                          </div>
+                        </>
+                      )}
                     </>
+                  }
+                </div>
+              </div>
+              {request ? <>
+                <span className='fw-bold'>
+                  Check your phone and tap on yes, otherwise verify through sms
+                </span>
+                <br />
+                <div className='mb-5 font-size-14'>
+                  <span className='text-clre88'>
+                    *
+                    {formatMessage({
+                      id: ` Please Don't close the browser or refresh the page`,
+                    })}
+                  </span>
+                </div>
+                <div className='d-flex justify-content-around'>
+                  <BasicButton
+                    height='40px'
+                    border='none'
+                    color='#F5F8FA'
+                    textColor='#7E8299'
+                    padding='12px 16px'
+                    width='40'
+                    onClick={() => {
+                      setOpenOtpModal(false)
+                      setLoading1(false)
+                    }}
+                    buttonText='Cancel'
+                    minWidth={56}
+                    disabled={loading1}
+                  />
+
+                  <BasicButton
+                    height='40px'
+                    border='none'
+                    color='var(--orange-color)'
+                    hoverColor='var(--orange-hover-color)'
+                    textColor='#fff'
+                    padding='12px 16px'
+                    width='40'
+                    onClick={() => { OtpValues(1) }}
+                    buttonText={formatMessage({ id: 'Verify with Message' })}
+                  />
+                </div>
+              </> :
+                <>
+                  {!loading1 ? (
+                    <div className='col-12 mt-10'>
+                      <Formik
+                        initialValues={initialOtpValues}
+                        validationSchema={OtpSchema}
+                        onSubmit={OtpValues}
+                        validateOnMount
+                      >
+                        {(formik) => {
+                          return (
+                            <Form>
+                              <TextInput
+                                fieldType={'text'}
+                                fieldName={'otp'}
+                                formik={formik}
+                                placeholder={formatMessage({ id: 'Enter Your OTP' })}
+                                label={formatMessage({ id: 'Enter Your OTP ' })}
+                                toolTipText={formatMessage({ id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL' })}
+                                isStarRequired={true}
+                              />
+
+                              <div className='d-flex justify-content-end'>
+                                <div className='me-3'>
+                                  <BasicButton
+                                    height='40px'
+                                    border='none'
+                                    color='#F5F8FA'
+                                    textColor='#7E8299'
+                                    padding='12px 16px'
+                                    onClick={() => {
+                                      setOpenOtpModal(false)
+                                      setLoading1(false)
+                                    }}
+                                    buttonText='Cancel'
+                                    minWidth={56}
+                                    disabled={loading1}
+                                  />
+                                </div>
+                                <CustomButton
+                                  isSubmitting={formik.isSubmitting}
+                                  isValid={formik.isValid}
+                                  buttonText={formatMessage({ id: 'Enter' })}
+                                  loading={loading1}
+                                  height={40}
+                                  marginButtom={'m-0'}
+                                  isdisable={loading1}
+                                />
+                              </div>
+                            </Form>
+                          )
+                        }}
+                      </Formik>
+                    </div>
                   ) : (
                     <>
-                      <span className='fw-bold'>
-                        {formatMessage({id: 'It can take few minutes'})}
-                      </span>
-                      <br />
-                      <div className='mb-5 font-size-14'>
-                        <span className='text-clre88'>
-                          *
-                          {formatMessage({
-                            id: ` Please Don't close the browser or refresh the page`,
-                          })}
-                        </span>
+                      <div>
+                        <div className='d-flex justify-content-center'>
+                          <img
+                            src={toAbsoluteUrl('/media/avatars/internal.gif')}
+                            height='250px'
+                            width='225px'
+                          />
+                        </div>
                       </div>
                     </>
                   )}
-                </div>
-              </div>
-              {!loading1 ? (
-                <div className='col-12 mt-10'>
-                  <Formik
-                    initialValues={initialOtpValues}
-                    validationSchema={OtpSchema}
-                    onSubmit={OtpValues}
-                    validateOnMount
-                  >
-                    {(formik) => {
-                      return (
-                        <Form>
-                          <TextInput
-                            fieldType={'text'}
-                            fieldName={'otp'}
-                            formik={formik}
-                            placeholder={formatMessage({id: 'Enter Your OTP'})}
-                            label={formatMessage({id: 'Enter Your OTP '})}
-                            toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LINKEDIN.EMAIL'})}
-                            isStarRequired={true}
-                          />
-
-                          <div className='d-flex justify-content-end'>
-                            <div className='me-3'>
-                              <BasicButton
-                                height='40px'
-                                border='none'
-                                color='#F5F8FA'
-                                textColor='#7E8299'
-                                padding='12px 16px'
-                                onClick={() => {
-                                  setOpenOtpModal(false)
-                                  setLoading1(false)
-                                }}
-                                buttonText='Cancel'
-                                minWidth={56}
-                                disabled={loading1}
-                              />
-                            </div>
-                            <CustomButton
-                              isSubmitting={formik.isSubmitting}
-                              isValid={formik.isValid}
-                              buttonText={formatMessage({id: 'Enter'})}
-                              loading={loading1}
-                              height={40}
-                              marginButtom={'m-0'}
-                              isdisable={loading1}
-                            />
-                          </div>
-                        </Form>
-                      )
-                    }}
-                  </Formik>
-                </div>
-              ) : (
-                <>
-                  <div>
-                    <div className='d-flex justify-content-center'>
-                      <img
-                        src={toAbsoluteUrl('/media/avatars/internal.gif')}
-                        height='250px'
-                        width='225px'
-                      />
-                    </div>
-                  </div>
                 </>
-              )}
+              }
             </>
           )}
         </Modal.Body>

@@ -74,7 +74,7 @@
   "GLOBAL.TOOLTIP.COMPOSE_EMAIL.SELECT_EMAIL": "GLOBAL.TOOLTIP.COMPOSE_EMAIL.SELECT_EMAIL",
   "GLOBAL.TOOLTIP.COMPOSE_EMAIL.SUBJECT": "GLOBAL.TOOLTIP.COMPOSE_EMAIL.SUBJECT",
   "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL": "GLOBAL.TOOLTIP.COMPOSE_EMAIL.EMAIL",
-  "GLOBAL.TOOLTIP.LINKEDIN.EMAIL": "Please enter your LinkedIn email address.",
+  "GLOBAL.TOOLTIP.LINKEDIN.EMAIL": "Please enter your LinkedIn email or phone address.",
   "GLOBAL.TOOLTIP.LINKEDIN.PASSWORD": "Please enter your LinkedIn password.",
   "GLOBAL.TOOLTIP.LEADS.TITLE": "The individuals, serving as leads, undergo the well planned sequence of actions within the workflow.",
   "GLOBAL.TOOLTIP.ACTIVITY.CONTROL.TITLE": "Activity control is a method for maintaining compliance with LinkedIn's predetermined daily action limits for a particular user, while concurrently upholding the user's privacy and security.",
@@ -1030,5 +1030,7 @@
   "Something went wrong with the payment. Please try again": "Something went wrong with the payment. Please try again",
   "Add a personalized note to your request": "Add a personalized note to your request",
   "Input your Inmail Message": "Input your Inmail Message",
-  "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support": "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support"
+  "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support": "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support",
+  "LinkedIn Email or Phone":"LinkedIn Email or Phone",
+  "Verify with Message":"Verify with Message"
 }
