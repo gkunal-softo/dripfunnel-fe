@@ -170,11 +170,15 @@ export const updateStatusActiveToInactive = (campaignId: number) => {
 }
 
 export const updateStatusInactiveToActive = (campaignId: number) => {
-  return axios.put(`${INACTIVE_TO_ACTIVE_CAMPAIGN}/${campaignId}`, {
-    validateStatus() {
-      return true
-    },
-  })
+  return axios.put(
+    `${INACTIVE_TO_ACTIVE_CAMPAIGN}/${campaignId}`,
+    {},
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
 
 export const deleteCampaign = (campaignId: number) => {
