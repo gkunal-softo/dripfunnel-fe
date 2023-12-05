@@ -100,7 +100,7 @@ export function TemplateCard({
 
   return (
     <>
-      <div className={`col template-col mt-6`}>
+      <div className='col px-2 template-col'>
         <div className='Template-Card-Wrapper'>
           <div className='card'>
             <div className='image-border p-5'>

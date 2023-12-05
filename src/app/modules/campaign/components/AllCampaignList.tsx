@@ -47,7 +47,7 @@ export const AllCampaignList = () => {
   const [campaignAnalyticsData, setCampaignAnalyticsData] = useState<any>()
   const [isLinkedinCredPresent, setIsLinkedinCredPresent] = useState<boolean>(false)
   const specificGMTTime = new Date(userUpdatedAt)
-  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
+  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 60)
   const currentGMTTime = new Date()
   const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
   const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)

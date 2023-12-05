@@ -592,6 +592,7 @@ const BinaryTree = ({
   actionLoader,
   parentStepIdDrawer,
   setParentStepIdDrawer,
+  workflowStatus,
   workflowActionType,
   setWorkflowActionType,
 }: {
@@ -627,6 +628,7 @@ const BinaryTree = ({
   actionLoader: number | null
   parentStepIdDrawer: number | null
   setParentStepIdDrawer: (value: number | null) => void
+  workflowStatus: string | undefined
   workflowActionType: string
   setWorkflowActionType: Dispatch<SetStateAction<string>>
 }) => {
@@ -845,6 +847,14 @@ const BinaryTree = ({
       }
     }
   }
+  const [formattedStatus, setFormattedStatus] = useState('')
+  useEffect(() => {
+    if (workflowStatus) {
+      const formattedStatus =
+        workflowStatus.charAt(0).toUpperCase() + workflowStatus.slice(1).toLowerCase()
+      setFormattedStatus(formattedStatus)
+    }
+  }, [workflowStatus])
   return (
     <div className='card p-8 add-step-container card-option-wrapper'>
       <div>
@@ -886,13 +896,24 @@ const BinaryTree = ({
               &minus;
             </button>
           </div>
-          <div className='screen-fit cursor-pointer' onClick={handleToggleFullScreen}>
-            <img
-              src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
-              alt='screenFit'
-              height='24px'
-              width='24px'
-            />
+          <div className='screen-fit d-flex'>
+            {workflowStatus && (
+              <div
+                className={`${
+                  workflowStatus === 'COMPLETE' ? 'complete' : 'incomplete'
+                } rounded-pill px-4 py-1 me-6`}
+              >
+                <div className='font-size-10 font-weight-500 m-0'>{formattedStatus}</div>
+              </div>
+            )}
+            <div className='cursor-pointer' onClick={handleToggleFullScreen}>
+              <img
+                src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
+                alt='screenFit'
+                height='24px'
+                width='24px'
+              />
+            </div>
           </div>
           <animated.div ref={ref} style={style} className='drag-action'>
             <div className='main-screen d-flex justify-content-center align-items-center'>
@@ -1242,6 +1263,7 @@ const TreeDiagram = ({
           actionLoader={actionLoader}
           parentStepIdDrawer={parentStepIdDrawer}
           setParentStepIdDrawer={setParentStepIdDrawer}
+          workflowStatus={singleWorkflowData?.status}
           workflowActionType={workflowActionType}
           setWorkflowActionType={setWorkflowActionType}
         />
@@ -1274,6 +1296,7 @@ const TreeDiagram = ({
           actionLoader={actionLoader}
           parentStepIdDrawer={parentStepIdDrawer}
           setParentStepIdDrawer={setParentStepIdDrawer}
+          workflowStatus={singleWorkflowData?.status}
           workflowActionType={workflowActionType}
           setWorkflowActionType={setWorkflowActionType}
         />
@@ -1309,13 +1332,21 @@ const TreeDiagram = ({
                   &minus;
                 </button>
               </div>
-              <div className='screen-fit cursor-pointer' onClick={handleToggleFullScreen}>
-                <img
-                  src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
-                  alt='screenFit'
-                  height='24px'
-                  width='24px'
-                />
+              <div className='screen-fit d-flex'>
+                <div className='incomplete rounded-pill px-4 py-1 me-6'>
+                  <div className='font-size-10 font-weight-500 m-0'>
+                    {formatMessage({id: 'Incomplete'})}
+                  </div>
+                </div>
+
+                <div className='cursor-pointer' onClick={handleToggleFullScreen}>
+                  <img
+                    src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
+                    alt='screenFit'
+                    height='24px'
+                    width='24px'
+                  />
+                </div>
               </div>
               <div className='add-action text-center'>
                 <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>

@@ -29,7 +29,7 @@ export function Activity() {
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
-  const [isShieldOn, setIsShieldOn] = useState(false)
+  const [isShieldOn, setIsShieldOn] = useState(currentUser?.metadata?.profileShield)
   const [userList, setUserList] = useState<[]>()
   const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
 
@@ -82,7 +82,6 @@ export function Activity() {
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
-        setIsShieldOn(activityShieldEnabled)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -97,7 +96,6 @@ export function Activity() {
   useEffect(() => {
     getActivity()
   }, [])
-
   useEffect(() => {
     if (activityControl && userActivityControl) {
       setSliderValues(userActivityControl)
