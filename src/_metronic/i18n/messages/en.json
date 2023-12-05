@@ -1039,5 +1039,7 @@
   "1. Login to LinkedIn via web.": "1. Login to LinkedIn via web.",
   "Add a personalized note to your request": "Add a personalized note to your request",
   "Input your Inmail Message": "Input your Inmail Message",
-  "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support": "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support"
+  "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support": "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support",
+  "LinkedIn Password is required": "LinkedIn Password is required",
+  "LinkedIn User is required": "LinkedIn User is required"
 }
