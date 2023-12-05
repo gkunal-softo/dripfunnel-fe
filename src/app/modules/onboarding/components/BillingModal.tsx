@@ -376,7 +376,7 @@ export const BillingModal = ({
         >
           <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
             <div className='fw-bold d-flex flex-row justify-content-between align-items-center w-100'>
-              <h2 className='font-size-16 text-black'>
+              <h2 className='font-size-16 text-dark text-white'>
                 {formatMessage({id: 'Upgrade your plan'})}
               </h2>{' '}
               <ToolTipUI
@@ -435,7 +435,7 @@ export const BillingModal = ({
                 <div className='text-right font-size-14 ms-8'>
                   <select
                     id=''
-                    className='form-select currency-width border border-secondary text-black'
+                    className='form-select currency-width border border-secondary text-dark text-white'
                     value={selectedCurrency}
                     onChange={handleCurrencyChange}
                   >
@@ -448,16 +448,16 @@ export const BillingModal = ({
           </Modal.Header>
           <Modal.Body className='py-2'>
             <div className='pb-4'>
-              <div className='row mx-4 d-flex justify-content-center' id='onboarding'>
+              <div className='row mx-4 d-flex justify-content-center ' id='onboarding'>
                 {featureList.length > 0 &&
                   featureList.map((featureItem: any, index: number) => (
-                    <div key={index} className={'col-4'}>
+                    <div key={index} className={'col-4 text-white'}>
                       <div
                         className={`card ${
                           featureItem?.title === selected ? 'selected-card' : 'border border-2'
                         }`}
                       >
-                        <div className='card-body'>
+                        <div className='card-body text-white'>
                           <div className='card-title'>
                             <div className='d-flex flex-row justify-content-between'>
                               <div className={'price-header'}>{featureItem.title}</div>

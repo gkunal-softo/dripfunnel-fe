@@ -34,7 +34,7 @@ const PageHeading = ({
   return (
     <div className='p-0 text-black'>
       {title && (
-        <div className='font-size-20 fw-bold mt-1 mt-sm-0'>
+        <div className='font-size-20 fw-bold mt-1 mt-sm-0 text-white text-dark'>
           {title}
           {tooltipText ? (
             <span className='ms-1'>
@@ -71,24 +71,26 @@ const PageHeading = ({
             key={`${item.path}${index}`}
           >
             {!item.isSeparator ? (
-              <Link className='text-muted' to={item.path}>
+              <Link className='text-muted  text-white' to={item.path}>
                 {item.title}
               </Link>
             ) : (
-              <span className='h-1px bullet'></span>
+              <span className='h-1px bullet '></span>
             )}
           </li>
         ))}
         {campaignName ? (
           <>
-            <li className='breadcrumb-item text-black'>{campaignName}</li>
+            <li className='breadcrumb-item  text-dark'>{campaignName}</li>
             <span className='h-1px bullet me-2'></span>
           </>
         ) : (
           ''
         )}
         {breadcrumbTitle !== 'undefined' ? (
-          <li className={`breadcrumb-item text-black ${campaignName ? 'fw-semibold' : ''}`}>
+          <li
+            className={`breadcrumb-item text-dark text-white${campaignName ? 'fw-semibold' : ''}`}
+          >
             {breadcrumbTitle}
           </li>
         ) : (

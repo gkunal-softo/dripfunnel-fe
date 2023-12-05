@@ -239,7 +239,7 @@ export const LinkedInModal = ({
               </div>
               {!loading ? (
                 <div className='col-12 mt-10'>
-                  <div className='font-size-14 mb-24px text-black '>
+                  <div className='font-size-14 mb-24px text-dark text-white '>
                     {formatMessage({
                       id: 'We require access to your LinkedIn to run campaigns from your account. Rest assured, our access is secure, encrypted, and you retain the option to disconnect at any time.',
                     })}

@@ -142,7 +142,11 @@ export const SelectWorkflowPage = ({
             }}
           >
             {
-              <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
+              <Tab
+                title={formatMessage({id: 'System Workflows'})}
+                className={`mr-3 text-white`}
+                key={key}
+              >
                 <div>
                   <div className='gap-3 mt-4'>
                     <div className='row g-5 d-flex align-content-stretch flex-wrap'>
