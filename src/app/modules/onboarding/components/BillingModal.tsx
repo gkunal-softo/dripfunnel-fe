@@ -379,6 +379,8 @@ export const BillingModal = ({
           }}
           aria-labelledby='contained-modal-title-vcenter'
           centered
+          backdrop='static'
+          keyboard={false}
         >
           <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
             <div className='fw-bold d-flex flex-row justify-content-between align-items-center w-100'>
