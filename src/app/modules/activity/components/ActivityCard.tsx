@@ -32,7 +32,7 @@ export const ActivityCard = ({
         switch (activity?.type) {
           case RequestLimits.INMAIL:
             return (
-              <div className=' w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -53,7 +53,7 @@ export const ActivityCard = ({
                     }`}
                   ></div>
                 </div>
-                <div className='card recent-activity mb-4 ms-8'>
+                <div className='card recent-activity mb-4 mt-4 ms-8'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -141,7 +141,7 @@ export const ActivityCard = ({
                     }`}
                   ></div>
                 </div>
-                <div className='card recent-activity mb-4 ms-8'>
+                <div className='card recent-activity mb-4 mt-4 ms-8'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -231,7 +231,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity mb-4 mt-2 ms-8'>
+                <div className='card recent-activity mb-4 mt-4 ms-8'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -321,7 +321,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity mb-4 mt-2 ms-8'>
+                <div className='card recent-activity mb-4 mt-4 ms-8'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -410,7 +410,7 @@ export const ActivityCard = ({
                     }`}
                   ></div>
                 </div>
-                <div className='card recent-activity mb-4 mt-2 ms-8'>
+                <div className='card recent-activity mb-4 mt-4 ms-8'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -500,7 +500,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity mb-4 mt-2 ms-8'>
+                <div className='card recent-activity mb-4 mt-4 ms-8'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -590,7 +590,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity mb-4 mt-2 ms-8'>
+                <div className='card recent-activity mb-4 mt-4 ms-8'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -680,7 +680,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity mb-4 mt-2 ms-8'>
+                <div className='card recent-activity mb-4 mt-4 ms-8'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -766,7 +766,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4 mt-2'>
+                <div className='card recent-activity mb-4 mt-4'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
@@ -834,7 +834,7 @@ export const ActivityCard = ({
                   ></div>
                 </div>
 
-                <div className='card recent-activity py-md-4 mb-4 mt-2'>
+                <div className='card recent-activity mb-4 mt-4'>
                   <div className='card-body p-0 d-flex justify-content-between px-5'>
                     <div className='d-flex justify-content-between'>
                       <div className='overflow-auto d-flex flex-column gap-2'>
