@@ -24,6 +24,7 @@ import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {ReverseCounterModal} from './ReverseCounterModal'
 import {getUserById} from '../../apps/user-management/users-list/core/_requests'
 import {GeneralInfoModal} from './GeneralInfoModal'
+import {Spinner} from '../../widgets/components/General/Spinner'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -46,7 +47,7 @@ export const AllCampaignList = () => {
   const [campaignAnalyticsData, setCampaignAnalyticsData] = useState<any>()
   const [isLinkedinCredPresent, setIsLinkedinCredPresent] = useState<boolean>(false)
   const specificGMTTime = new Date(userUpdatedAt)
-  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
+  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 60)
   const currentGMTTime = new Date()
   const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
   const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
@@ -258,6 +259,7 @@ export const AllCampaignList = () => {
             </div>
           </div>
           <div className='border-gray-200'></div>
+          {getCampaignsLoader && <Spinner />}
           {campaignsData.length !== 0 ? (
             <CampaignListTableHead
               campaignsData={campaignsData}

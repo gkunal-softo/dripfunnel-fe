@@ -22,8 +22,9 @@ export const ReverseCounterModal = ({
   const {formatMessage} = useIntl()
   const [time, setTime] = useState(0)
   const [isActive, setIsActive] = useState(false)
+  const waitTimeVar = 60
   useEffect(() => {
-    if (timeGap < 300 && timeGap > 0 && showCounterModal) {
+    if (timeGap < waitTimeVar && timeGap > 0 && showCounterModal) {
       setTime(timeGap)
       setIsActive(true)
     }
@@ -31,7 +32,7 @@ export const ReverseCounterModal = ({
   useEffect(() => {
     let interval: any
     if (showCounterModal) {
-      if (isActive && time > 0 && time < 300) {
+      if (isActive && time > 0 && time < waitTimeVar) {
         interval = setInterval(() => {
           setTime((prevTime) => prevTime - 1)
         }, 1000)
@@ -109,7 +110,7 @@ export const ReverseCounterModal = ({
         <h3>{formatMessage({id: 'Account setup underway'})}</h3>
       </Modal.Header>
       <Modal.Body className='pb-0'>
-        {timeGap < 300 && timeGap > 0 && !functionCallBool && (
+        {timeGap < waitTimeVar && timeGap > 0 && !functionCallBool && (
           <>
             <h5 className='fw-normal fw-400 font-size-14'>
               {formatMessage({
@@ -135,7 +136,7 @@ export const ReverseCounterModal = ({
             </div>
           </>
         )}
-        {(timeGap >= 300 || timeGap <= 0) && !functionCallBool && (
+        {(timeGap >= waitTimeVar || timeGap <= 0) && !functionCallBool && (
           <div>
             <div className='d-flex justify-content-center mb-2'>
               <img
@@ -155,7 +156,7 @@ export const ReverseCounterModal = ({
       </Modal.Body>
       <Modal.Footer
         className={`border-top-0 z-index-1 ${
-          timeGap < 300 && timeGap > 0 && !functionCallBool ? 'mt-n20' : ''
+          timeGap < waitTimeVar && timeGap > 0 && !functionCallBool ? 'mt-n20' : ''
         }`}
       >
         <BasicButton
