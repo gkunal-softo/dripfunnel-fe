@@ -213,6 +213,8 @@ export const BillingSummaryModal = ({
         aria-labelledby='contained-modal-title-vcenter'
         centered
         className='px-3'
+        backdrop='static'
+        keyboard={false}
       >
         <Modal.Header closeButton>
           <div className=' d-flex fw-bold'>
