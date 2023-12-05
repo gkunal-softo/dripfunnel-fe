@@ -6,6 +6,6 @@ export type Activity = {
   type: string
   lead: Lead
   campaign: Campaign
-  updatedAt: string
+  createdAt: string
   status: string
 }
