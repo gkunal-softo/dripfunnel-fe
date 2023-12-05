@@ -7,6 +7,7 @@ import {Status} from '../../../core/_constants'
 import {applyCouponDiscount, handleDownGradeApi} from '../core/_requests'
 import {toast} from 'react-toastify'
 import useGetBillingData from '../../../hooks/useGetBillingData'
+import {getBillingData} from '../../profile/core/_requests'
 
 export const BillingSummaryModal = ({
   currentPeriodStart,
@@ -28,7 +29,6 @@ export const BillingSummaryModal = ({
   isPlanUpgraded?: boolean
   TotalProrationAmount?: any
   paymentModalLoading?: boolean
-  // setIsUpgraded?: Dispatch<SetStateAction<boolean>>
 }) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [couponloading, setCouponLoading] = useState<boolean>(false)
@@ -57,8 +57,9 @@ export const BillingSummaryModal = ({
     setScheduleDowngradeData,
     setActive,
     setSelected,
+    setIsPlanDowngrade,
+    setPriceId,
   } = useAuth()
-  const {getBillingDetailsAPI} = useGetBillingData()
   const {formatMessage} = useIntl()
 
   const handleDowngrade = async (
@@ -80,7 +81,7 @@ export const BillingSummaryModal = ({
       )
       if (success) {
         toast.success(data)
-        downgradeData()
+        setIsPlanDowngrade(true)
       } else {
         toast.error(
           formatMessage({
@@ -93,19 +94,6 @@ export const BillingSummaryModal = ({
     } finally {
       setLoading(false)
       setShowBillingSummary(false)
-    }
-  }
-
-  const downgradeData = async () => {
-    try {
-      const result = await getBillingDetailsAPI()
-      if (result.success) {
-        setScheduleDowngradeData(result?.schedule)
-      } else {
-        toast.error(result.errors[0])
-      }
-    } catch (error) {
-      console.log(error)
     }
   }
 
@@ -428,8 +416,10 @@ export const BillingSummaryModal = ({
                     billingData?.status === Status.INCOMPLETE ||
                     billingData?.status === Status.PASTDUE
                   ) {
+                    setPriceId(priceId)
                     setBillingClick('card')
                   }
+                  setPriceId(priceId)
                   setShowBillingSummary(false)
                   setBillingClick('')
                   setPaymentModal(true)

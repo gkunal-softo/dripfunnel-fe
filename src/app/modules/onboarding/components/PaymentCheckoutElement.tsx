@@ -41,6 +41,7 @@ export const PaymentCheckoutElement = ({
         return
       }
       setRunCardDetailsApi(true)
+
       const {error} = await stripe.confirmPayment({
         elements,
         clientSecret: paymentClientSecret,

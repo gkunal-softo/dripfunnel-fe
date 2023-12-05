@@ -66,6 +66,7 @@ export function Billing({
     setSelected,
     setBillingData,
     currencyCode,
+    isPlanDowngrade,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
@@ -162,6 +163,10 @@ export function Billing({
       getCardDetails()
     }
   }, [runCardDetailsApi, updateCardDetails])
+
+  useEffect(() => {
+    getBillingDetails()
+  }, [isPlanDowngrade])
 
   return (
     <>
@@ -318,6 +323,7 @@ export function Billing({
                 textColor='white'
                 padding='12px 24px'
                 onClick={() => {
+                  setCurrencyCode(billingData?.currency.toUpperCase())
                   setShowBillingModal(true)
                   if (percentoff) {
                     setPercentOff(null)
@@ -371,9 +377,6 @@ export function Billing({
       />
       <AddCardModal
         getCardDetails={getCardDetails}
-        billingStatus={billingData?.status}
-        currencyId={billingData?.currency}
-        elements={elements}
         stripe={stripe}
         setRunCardDetailsApi={setRunCardDetailsApi}
         setPaymentModalLoading={setPaymentModalLoading}
