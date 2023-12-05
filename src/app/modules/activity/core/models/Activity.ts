@@ -9,3 +9,7 @@ export type Activity = {
   createdAt: string
   status: string
 }
+
+export type ActivityByDate = {
+  [key: string]: Activity[]
+}

@@ -3,7 +3,7 @@ import {getUserActivityLogs} from '../../../activity/core/_requests'
 import {useParams} from 'react-router-dom'
 import NoDataPage from '../../../widgets/components/NoDataPage'
 import {ActivityCard} from '../../../activity/components/ActivityCard'
-import {Activity} from '../../../activity/core/models/Activity'
+import {Activity, ActivityByDate} from '../../../activity/core/models/Activity'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
 import {useIntl} from 'react-intl'
@@ -21,7 +21,7 @@ export const ActivityLogs = () => {
   const {formatMessage} = useIntl()
   const [cardLoader, setCardLoader] = useState<boolean>()
   const {getDateValue} = useDateFormat()
-  const [activityByDate, setActivityByDate] = useState<any[]>([])
+  const [activityByDate, setActivityByDate] = useState<ActivityByDate>({})
 
   useEffect(() => {
     if ((allActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
@@ -86,7 +86,7 @@ export const ActivityLogs = () => {
   }, [allActivities])
 
   const groupActivitiesByDate = (activities: Activity[]) => {
-    const groupedActivities: any = {}
+    const groupedActivities: ActivityByDate = {}
 
     activities.forEach((activity: Activity) => {
       const createdAt =
@@ -125,7 +125,7 @@ export const ActivityLogs = () => {
                 />
               ) : (
                 <div className='activity-log-container' ref={containerRef}>
-                  {Object.keys(activityByDate).map((date: any, i: any) => (
+                  {Object.keys(activityByDate).map((date: string, i: number) => (
                     <>
                       <div
                         className={`pill-color w-125px rounded-pill d-flex justify-content-center my-2`}
@@ -133,7 +133,7 @@ export const ActivityLogs = () => {
                         <p className='font-size-10 font-weight-500 m-0 text-white py-2'>{date}</p>
                       </div>
                       <div className='ms-14'>
-                        {activityByDate[date].map((activity: any, index: any) => (
+                        {activityByDate[date].map((activity: Activity, index: number) => (
                           <ActivityCard
                             key={index}
                             activity={activity}
