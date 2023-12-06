@@ -20,10 +20,13 @@ const GET_IP_ADDRESS = `https://api.ipify.org/`
 
 //get all plans
 
+const controller = new AbortController()
+
 export const getPlans = (ip: string, currencyCode?: string) => {
   return axios.get(
     `${GET_PLAN_URL}${currencyCode ? `?currency_code=${currencyCode}` : `?clientIp=${ip}`}`,
     {
+      signal: controller.signal,
       validateStatus() {
         return true
       },

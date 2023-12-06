@@ -241,8 +241,14 @@ export const BillingModal = ({
         data: {data, success, errors},
       } = await getPlans(ip, currencyCode)
       if (success) {
-        setCurrencyCode(data[0].currency_code)
-        setSelectedCurrency(data[0].currency_code)
+        if (billingData) {
+          setCurrencyCode(billingData.currency.toUpperCase())
+          setSelectedCurrency(data[0].currency_code.toUpperCase())
+        } else {
+          setCurrencyCode(data[0].currency_code)
+          setSelectedCurrency(data[0].currency_code)
+        }
+
         setPlans(data)
       }
     } catch (err) {
