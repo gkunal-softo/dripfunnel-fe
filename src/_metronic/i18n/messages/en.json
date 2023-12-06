@@ -316,6 +316,7 @@
   "Share Link Status Updated Successfully": "Share Link Status Updated Successfully",
   "Share Link deleted successfully": "Share Link deleted successfully",
   "GLOBAL.TOOLTIP.MESSAGE_NODE": "Please enter the message you want to send to the leads of this campaign",
+  "GLOBAL.TOOLTIP.TITLE_INMAIL": "Please enter the title for your InMail",
   "Last Modified": "Last Modified",
   "Recent visits": "Recent visits",
   "Create": "Create",
@@ -1041,5 +1042,6 @@
   "Input your Inmail Message": "Input your Inmail Message",
   "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support": "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support",
   "LinkedIn Password is required": "LinkedIn Password is required",
-  "LinkedIn User is required": "LinkedIn User is required"
+  "LinkedIn User is required": "LinkedIn User is required",
+  "Title (optional)": "Title (optional)"
 }

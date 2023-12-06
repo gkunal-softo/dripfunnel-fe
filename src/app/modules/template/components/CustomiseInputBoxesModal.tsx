@@ -8,6 +8,9 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
 import Accordion from 'react-bootstrap/Accordion'
 import {useAuth} from '../../auth'
+import TextInput from '../../widgets/components/Input/TextInput'
+import {Form, Formik} from 'formik'
+import * as Yup from 'yup'
 export const CustomiseInputBoxesModal = ({
   openInputBoxModal,
   setOpenInputBoxModal,
@@ -43,7 +46,9 @@ export const CustomiseInputBoxesModal = ({
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
   const textAreaRefSecondaryMsg = useRef<HTMLTextAreaElement | null>(null)
   const {workflowActionValue} = useAuth()
-
+  const initialValues = {
+    title: '',
+  }
   // useStates
   const [lastfocussedId, setLastfocussedId] = useState<string>('')
 
@@ -126,6 +131,19 @@ export const CustomiseInputBoxesModal = ({
             </div>
           </Modal.Header>
           <Modal.Body className='py-0'>
+            {workflowActionType === 'INMAIL' && (
+              <div>
+                <label htmlFor='uploadLink' className='form-label fw-normal'>
+                  {formatMessage({id: 'Title (optional)'})}
+                </label>
+                <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.TITLE_INMAIL'})} />
+                <input
+                  className='form-control font-size-14 font-weight-400 mb-3'
+                  id='title'
+                  name='title'
+                />
+              </div>
+            )}
             <div>
               <div className='d-flex justify-content-between'>
                 <button

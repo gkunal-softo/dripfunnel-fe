@@ -339,7 +339,7 @@ const TreeStructure = ({
                   node?.workflowAction?.type !== actionType.WAIT
                 ) {
                   setOpenInputBoxModal(true)
-                  setWorkflowActionType(node?.workflowAction?.type)
+                  setWorkflowActionType(node?.workflowAction?.workflowActionId)
                   setWorkflowStep(node?.workflowStepId)
                   setPrimaryValue(node?.primaryValue)
                   setSecondaryValue(node?.secondaryValue)
