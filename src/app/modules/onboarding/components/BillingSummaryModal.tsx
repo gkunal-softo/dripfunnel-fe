@@ -7,6 +7,7 @@ import {Status} from '../../../core/_constants'
 import {applyCouponDiscount, handleDownGradeApi} from '../core/_requests'
 import {toast} from 'react-toastify'
 import useGetBillingData from '../../../hooks/useGetBillingData'
+import {getBillingData} from '../../profile/core/_requests'
 
 export const BillingSummaryModal = ({
   currentPeriodStart,
@@ -28,7 +29,6 @@ export const BillingSummaryModal = ({
   isPlanUpgraded?: boolean
   TotalProrationAmount?: any
   paymentModalLoading?: boolean
-  // setIsUpgraded?: Dispatch<SetStateAction<boolean>>
 }) => {
   const [loading, setLoading] = useState<boolean>(false)
   const [couponloading, setCouponLoading] = useState<boolean>(false)
@@ -57,8 +57,9 @@ export const BillingSummaryModal = ({
     setScheduleDowngradeData,
     setActive,
     setSelected,
+    setIsPlanDowngrade,
+    setPriceId,
   } = useAuth()
-  const {getBillingDetailsAPI} = useGetBillingData()
   const {formatMessage} = useIntl()
 
   const handleDowngrade = async (
@@ -80,7 +81,7 @@ export const BillingSummaryModal = ({
       )
       if (success) {
         toast.success(data)
-        downgradeData()
+        setIsPlanDowngrade(true)
       } else {
         toast.error(
           formatMessage({
@@ -93,19 +94,6 @@ export const BillingSummaryModal = ({
     } finally {
       setLoading(false)
       setShowBillingSummary(false)
-    }
-  }
-
-  const downgradeData = async () => {
-    try {
-      const result = await getBillingDetailsAPI()
-      if (result.success) {
-        setScheduleDowngradeData(result?.schedule)
-      } else {
-        toast.error(result.errors[0])
-      }
-    } catch (error) {
-      console.log(error)
     }
   }
 
@@ -213,6 +201,8 @@ export const BillingSummaryModal = ({
         aria-labelledby='contained-modal-title-vcenter'
         centered
         className='px-3'
+        backdrop='static'
+        keyboard={false}
       >
         <Modal.Header closeButton>
           <div className=' d-flex fw-bold'>
@@ -308,26 +298,28 @@ export const BillingSummaryModal = ({
             </span>
           </div>
 
-          <div className='d-flex justify-content-between mb-5 font-weight-500'>
-            <span className=' font-size-16 '> {formatMessage({id: 'GST 18%'})}</span>{' '}
-            <span className='font-size-16'>
-              {couponDiscount ? (
-                <>
-                  <span className='strike-through me-3'>
+          {currency === 'inr' && (
+            <div className='d-flex justify-content-between mb-5 font-weight-500'>
+              <span className=' font-size-16 '> {formatMessage({id: 'GST 18%'})}</span>{' '}
+              <span className='font-size-16'>
+                {couponDiscount ? (
+                  <>
+                    <span className='strike-through me-3'>
+                      {currency === 'inr' ? '₹' : '$'}
+                      {initialTax}
+                    </span>
                     {currency === 'inr' ? '₹' : '$'}
-                    {initialTax}
-                  </span>
-                  {currency === 'inr' ? '₹' : '$'}
-                  {tax}
-                </>
-              ) : (
-                <>
-                  {currency === 'inr' ? '₹' : '$'}
-                  {tax}
-                </>
-              )}
-            </span>
-          </div>
+                    {tax}
+                  </>
+                ) : (
+                  <>
+                    {currency === 'inr' ? '₹' : '$'}
+                    {tax}
+                  </>
+                )}
+              </span>
+            </div>
+          )}
 
           <div className='d-flex justify-content-between font-weight-500'>
             <span className='font-size-16 fw-400'>{formatMessage({id: 'Coupon Code'})}</span>
@@ -377,7 +369,11 @@ export const BillingSummaryModal = ({
             <span className=' font-size-16 fw-bold'> {formatMessage({id: 'Total'})}</span>{' '}
             <span className='font-size-16 fw-bold'>
               {currency === 'inr' ? '₹' : '$'}
-              {(parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}
+              {currency === 'inr' ? (
+                <>{(parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}</>
+              ) : (
+                <>{parseFloat(SubTotal).toFixed(2)}</>
+              )}
             </span>
           </div>
           {billingData?.status === Status.TRIAL && (
@@ -422,8 +418,10 @@ export const BillingSummaryModal = ({
                     billingData?.status === Status.INCOMPLETE ||
                     billingData?.status === Status.PASTDUE
                   ) {
+                    setPriceId(priceId)
                     setBillingClick('card')
                   }
+                  setPriceId(priceId)
                   setShowBillingSummary(false)
                   setBillingClick('')
                   setPaymentModal(true)

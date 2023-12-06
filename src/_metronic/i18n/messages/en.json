@@ -1046,5 +1046,18 @@
   "We send a notification to your signed in devices. Open your Linkedin app and tap Yes to confirm your sign-in attempt.": "We send a notification to your signed in devices. Open your Linkedin app and tap Yes to confirm your sign-in attempt.",
   "OR": "OR",
   "Verify with SMS": "Verify with SMS",
-  "Warning": "Warning"
+  "Warning": "Warning",
+  "LinkedIn Password is required": "LinkedIn Password is required",
+  "LinkedIn User is required": "LinkedIn User is required",
+  "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - monthly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - monthly and charged afterwards",
+  "Set an alternative message template that will be sent if at least one of variables used in the main message template is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message template is missing.",
+  "Input your Message": "Input your Message",
+  "Created by: ": "Created by: ",
+  "Last edited: ": "Last edited: ",
+  "InMail": "InMail",
+  "LinkedIn Password": "LinkedIn Password",
+  "LinkedIn Email": "LinkedIn Email",
+  "We'll email you a link to reset your password.": "We'll email you a link to reset your password.",
+  "Forgot your password?": "Forgot your password?",
+  "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards"
 }

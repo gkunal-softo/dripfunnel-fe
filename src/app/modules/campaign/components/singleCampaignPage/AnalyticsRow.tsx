@@ -59,6 +59,7 @@ export const AnalyticsRow = ({
         getCampaignData()
         setUpdateToggle(false)
       } else {
+        setCampaignStatusStr(campaignStatus.ACTIVE)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
@@ -66,6 +67,7 @@ export const AnalyticsRow = ({
       }
     } catch (err) {
       console.log(err)
+      setCampaignStatusStr(campaignStatus.ACTIVE)
       setUpdateToggle(false)
     }
   }
@@ -81,6 +83,7 @@ export const AnalyticsRow = ({
         getCampaignData()
         setUpdateToggle(false)
       } else {
+        setCampaignStatusStr(campaignStatus.INACTIVE)
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
@@ -88,6 +91,7 @@ export const AnalyticsRow = ({
       }
     } catch (err) {
       console.log(err)
+      setCampaignStatusStr(campaignStatus.INACTIVE)
       setUpdateToggle(false)
     }
   }

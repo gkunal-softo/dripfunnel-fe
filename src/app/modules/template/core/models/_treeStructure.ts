@@ -26,6 +26,7 @@ export interface singleWorkflow {
   workflowSteps: workflowSteps | null
   userId: number
   name: string
+  status: string
 }
 
 export interface workflowStepArr {

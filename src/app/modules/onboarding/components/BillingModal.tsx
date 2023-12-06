@@ -241,8 +241,14 @@ export const BillingModal = ({
         data: {data, success, errors},
       } = await getPlans(ip, currencyCode)
       if (success) {
-        setCurrencyCode(data[0].currency_code)
-        setSelectedCurrency(data[0].currency_code)
+        if (billingData) {
+          setCurrencyCode(billingData.currency.toUpperCase())
+          setSelectedCurrency(data[0].currency_code.toUpperCase())
+        } else {
+          setCurrencyCode(data[0].currency_code)
+          setSelectedCurrency(data[0].currency_code)
+        }
+
         setPlans(data)
       }
     } catch (err) {
@@ -373,6 +379,8 @@ export const BillingModal = ({
           }}
           aria-labelledby='contained-modal-title-vcenter'
           centered
+          backdrop='static'
+          keyboard={false}
         >
           <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
             <div className='fw-bold d-flex flex-row justify-content-between align-items-center w-100'>

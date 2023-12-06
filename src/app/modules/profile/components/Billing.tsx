@@ -42,7 +42,7 @@ export function Billing({
   const elements: any = useElements()
   const {formatMessage} = useIntl()
   const [loading, setLoading] = useState<boolean>(false)
-  const {setShowBillingModal, paymentModal, setPaymentModal, priceId} = useAuth()
+  const {setShowBillingModal, setCurrencyCode} = useAuth()
   const [paymentModalLoading, setPaymentModalLoading] = useState(false)
   const {getBillingDetailsAPI} = useGetBillingData()
   const [showCancelModal, setShowCancelModal] = useState<boolean>(false)
@@ -66,13 +66,13 @@ export function Billing({
     setSelected,
     setBillingData,
     currencyCode,
+    isPlanDowngrade,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
   const getBillingDetails = async () => {
     try {
       const result = await getBillingDetailsAPI()
-      console.log(result, 'resullt')
 
       saveAuth(result)
       setBillingData(result?.billingDetails)
@@ -163,6 +163,10 @@ export function Billing({
       getCardDetails()
     }
   }, [runCardDetailsApi, updateCardDetails])
+
+  useEffect(() => {
+    getBillingDetails()
+  }, [isPlanDowngrade])
 
   return (
     <>
@@ -271,7 +275,10 @@ export function Billing({
                     </p>
 
                     <p className='col-6 mb-0 font-size-13'>
-                      {isNaN(billingData?.current_period_start)
+                      {isNaN(billingData?.current_period_start) ||
+                      billingData?.status === Status.CANCELED ||
+                      billingData?.status === Status.INCOMPLETE_EXPIRED ||
+                      billingData?.status === Status.EXPIRED
                         ? '-'
                         : new Date(billingData?.current_period_end * 1000).toDateString()}
                     </p>
@@ -316,6 +323,7 @@ export function Billing({
                 textColor='white'
                 padding='12px 24px'
                 onClick={() => {
+                  setCurrencyCode(billingData?.currency.toUpperCase())
                   setShowBillingModal(true)
                   if (percentoff) {
                     setPercentOff(null)
@@ -369,9 +377,6 @@ export function Billing({
       />
       <AddCardModal
         getCardDetails={getCardDetails}
-        billingStatus={billingData?.status}
-        currencyId={billingData?.currency}
-        elements={elements}
         stripe={stripe}
         setRunCardDetailsApi={setRunCardDetailsApi}
         setPaymentModalLoading={setPaymentModalLoading}
