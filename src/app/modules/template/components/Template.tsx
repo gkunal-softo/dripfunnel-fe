@@ -30,6 +30,7 @@ export function Template() {
   const [creatingWorkflow, setCreatingWorkflow] = useState<boolean>(false)
   const [key, setKey] = useState(1)
   const [workflowLoader, setWorkflowLoader] = useState(false)
+  const [dynamicWidth, setDynamicWidth] = useState<string>('252px')
   const getAllWorkflowsData = async (type?: string) => {
     try {
       setWorkflowLoader(true)
@@ -85,8 +86,44 @@ export function Template() {
   }
   useEffect(() => {
     getAllWorkflowsData(templateType.SYSTEM)
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
+  const ref = React.useRef<HTMLDivElement>(null)
+  const calculateSystemWidth = () => {
+    const containerWidth = ref.current
+    if (containerWidth) {
+      const width = containerWidth.offsetWidth
+      const [width0, width1, width2, width3, width4] = [2, 3, 4, 5, 6].map(
+        (factor) => width / factor
+      )
 
+      const minWidth = 216
+      const maxWidth = 300
+
+      const validWidths = [width0, width1, width2, width3, width4].filter(
+        (w) => w >= minWidth && w <= maxWidth
+      )
+      if (validWidths.length > 0) {
+        const bestWidth = Math.min(...validWidths)
+        console.log(width0, width1, width2, width3, width4)
+        console.log('Best Width:', bestWidth)
+        return `${bestWidth}px`
+      } else {
+        console.log(width0, width1, width2, width3, width4)
+        return '252px'
+      }
+    } else {
+      return '252px'
+    }
+  }
+  const handleResize = () => {
+    const newDynamicWidth = calculateSystemWidth()
+    setDynamicWidth(newDynamicWidth)
+  }
   return (
     <>
       <div className='card p-8'>
@@ -100,7 +137,7 @@ export function Template() {
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Workflow'})}
           ></PageHeading>
-          <div>
+          <div className='ms-4'>
             <BasicButton
               buttonText={formatMessage({id: 'Create Workflow'})}
               onClick={() => setOpenCreateWorkflowModal(true)}
@@ -133,11 +170,15 @@ export function Template() {
             className={`mr-3 fw-bolder`}
             key={key}
           >
-            <div>
+            <div ref={ref}>
               <div className='gap-3 mt-4'>
-                <div className='row g-5 d-flex align-content-stretch flex-wrap'>
+                <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
                   {workflowSystemData?.map((cardData: workflow) => (
-                    <div className='col-3 gx-3' key={cardData?.workflowId}>
+                    <div
+                      className='col px-2 template-col'
+                      key={cardData?.workflowId}
+                      style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                    >
                       <TemplateCard
                         btnText={cardData?.name}
                         thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflowImg.svg')}
@@ -160,13 +201,17 @@ export function Template() {
         }
         <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
           {workflowLoader && <Spinner />}
-          <div>
+          <div ref={ref}>
             {workflowUserData.length !== 0 ? (
               <>
                 <div className='gap-3 mt-4'>
-                  <div className='row g-5 d-flex align-content-stretch flex-wrap'>
+                  <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
                     {workflowUserData?.map((cardData: workflow) => (
-                      <div className='col-3 gx-3' key={cardData?.workflowId}>
+                      <div
+                        className='col px-2 template-col'
+                        key={cardData?.workflowId}
+                        style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                      >
                         <TemplateCard
                           btnText={cardData?.name}
                           thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflowImg.svg')}
