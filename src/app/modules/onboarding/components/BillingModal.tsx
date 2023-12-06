@@ -68,6 +68,7 @@ export const BillingModal = ({
     setProRatedData,
     setInvalidCoupon,
     setCouponCode,
+    couponCode,
     setUserToken,
     currencyCode,
     setCurrencyCode,
@@ -76,10 +77,12 @@ export const BillingModal = ({
     saveAuth,
     proRatedLoading,
     setProRatedLoading,
+    setTaxBeforeCoupon,
+    setTotal,
   } = useAuth()
 
   useEffect(() => {
-    if (showBillingModal) {
+    if (showBillingModal && selectedPlan && selectedPlan.length) {
       setIsContinueClicked(false)
       setActive(selectedPlan[0]?.period_unit)
       setSelected(selectedPlan[0]?.title)
@@ -294,9 +297,11 @@ export const BillingModal = ({
     try {
       const {
         data: {data, success, errors},
-      } = await proceedToProRated(priceId, currencyId === 'inr' ? 'IN' : 'US')
+      } = await proceedToProRated(priceId, currencyId === 'inr' ? 'IN' : 'US', couponCode)
       if (success) {
         setProRatedData(data)
+        setTaxBeforeCoupon(+(data.prorationTax / 100).toFixed(2))
+        setTotal(+(data.prorationTotal / 100).toFixed(2))
       } else {
         setProRatedLoading(false)
       }
