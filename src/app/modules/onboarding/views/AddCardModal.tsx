@@ -1,12 +1,12 @@
 import {
   useStripe,
   useElements,
-  PaymentElement,
   Elements,
   CardElement,
+  AddressElement,
 } from '@stripe/react-stripe-js'
-import {loadStripe} from '@stripe/stripe-js'
-import {useEffect, useState} from 'react'
+import {Stripe, loadStripe} from '@stripe/stripe-js'
+import {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {toast} from 'react-toastify'
@@ -49,13 +49,15 @@ export const AddCardModal = ({
     couponCode,
     setUpdateCardDetails,
     saveAuth,
+    currencyCode,
   } = useAuth()
 
   const [loading, setLoading] = useState<boolean>(false)
   const [paymentClientSecret, setPaymentClientSecret] = useState('')
 
-  const proceedToCardPayment = async (selected: string, priceId: string, currencyId: string) => {
+  const proceedToCardPayment = async (selected: string, currencyId: string) => {
     setLoading(true)
+
     try {
       const {
         data: {data, success, errors},
@@ -69,7 +71,7 @@ export const AddCardModal = ({
         const result = await stripe.confirmCardPayment(data?.client_secret, {
           setup_future_usage: 'off_session',
         })
-        if (result.paymentIntent.status === 'succeeded') {
+        if (result?.paymentIntent?.status === 'succeeded') {
           toast.success(formatMessage({id: 'Plan Upgraded Successfully'}))
           setPaymentModal(false)
           getBillingDetails()
@@ -83,7 +85,7 @@ export const AddCardModal = ({
     }
   }
 
-  const proceedToCardRePayment = async (selected: string, priceId: string, currencyId: string) => {
+  const proceedToCardRePayment = async (selected: string, currencyId: string) => {
     setLoading(true)
     try {
       const {
@@ -98,7 +100,7 @@ export const AddCardModal = ({
         const result = await stripe.confirmCardPayment(data?.payment_client_secret, {
           setup_future_usage: 'off_session',
         })
-        if (result.paymentIntent.status === 'succeeded') {
+        if (result?.paymentIntent?.status === 'succeeded') {
           toast.success(formatMessage({id: 'Plan Activated Successfully'}))
           setPaymentModal(false)
           getBillingDetails()
@@ -119,7 +121,6 @@ export const AddCardModal = ({
       } = await changeCard(token)
       if (success) {
         const result = await stripe.confirmCardSetup(data)
-        console.log(result)
 
         if (result.setupIntent?.status === 'succeeded') {
           const {
@@ -164,7 +165,7 @@ export const AddCardModal = ({
       const {
         data: {data, success},
       } = await postProceedToPayment(
-        billingData.plan.id,
+        priceId,
         billingData?.currency === 'inr' ? 'IN' : 'USD',
         couponCode
       )
@@ -173,6 +174,7 @@ export const AddCardModal = ({
         setPaymentModal(true)
       }
     } catch (error) {
+      setPaymentModal(false)
       console.log(error)
     } finally {
       setPaymentModalLoading(false)
@@ -189,8 +191,6 @@ export const AddCardModal = ({
       setPaymentModal(false)
       toast.error(error.message)
     } else {
-      console.log(token)
-
       handleUpdate(token.id)
     }
   }
@@ -244,6 +244,14 @@ export const AddCardModal = ({
                       }}
                     />
                   </div>
+                  {/* {
+                    currencyCode === "USD" && (
+                      <div className='mt-3'>
+                        <AddressElement options={{ mode: "billing" }} />
+                      </div>
+                    )
+                  } */}
+
                   <Modal.Footer>
                     <BasicButton
                       buttonText={formatMessage({id: 'Update'})}
@@ -251,7 +259,7 @@ export const AddCardModal = ({
                       color='#4776E6'
                       textColor='white'
                       padding='12px 12px'
-                      disabled={!isCardFilled}
+                      disabled={!isCardFilled || !stripe || !elements}
                       onClick={() => {
                         handleUpdateCard()
                       }}
@@ -274,9 +282,9 @@ export const AddCardModal = ({
                         padding='12px 12px'
                         onClick={() => {
                           if (billingData?.status === Status.ACTIVE) {
-                            proceedToCardPayment(selected, priceId, billingData?.currency)
+                            proceedToCardPayment(selected, billingData?.currency)
                           } else if (cardDigits && billingData?.status === Status.CANCELED) {
-                            proceedToCardRePayment(selected, priceId, billingData?.currency)
+                            proceedToCardRePayment(selected, billingData?.currency)
                           }
                         }}
                         btnColor='btn_bg_color'

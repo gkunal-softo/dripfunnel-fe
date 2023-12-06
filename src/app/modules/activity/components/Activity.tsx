@@ -29,10 +29,9 @@ export function Activity() {
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
-  const [isShieldOn, setIsShieldOn] = useState(currentUser?.metadata?.profileShield)
+  const [isShieldOn, setIsShieldOn] = useState(Boolean(currentUser?.metadata?.profileShield))
   const [userList, setUserList] = useState<[]>()
   const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
-
   const rangeArr = [
     {rangeId: 5, range: 5},
     {rangeId: 10, range: 10},

@@ -1043,5 +1043,16 @@
   "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support": "The price specified supports currencies of `usd` which doesn't include the expected currency of `inr`.If any help needed,please contact the support",
   "LinkedIn Password is required": "LinkedIn Password is required",
   "LinkedIn User is required": "LinkedIn User is required",
-  "Title (optional)": "Title (optional)"
+  "Title (optional)": "Title (optional)",
+  "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - monthly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - monthly and charged afterwards",
+  "Set an alternative message template that will be sent if at least one of variables used in the main message template is missing.": "Set an alternative message template that will be sent if at least one of variables used in the main message template is missing.",
+  "Input your Message": "Input your Message",
+  "Created by: ": "Created by: ",
+  "Last edited: ": "Last edited: ",
+  "InMail": "InMail",
+  "LinkedIn Password": "LinkedIn Password",
+  "LinkedIn Email": "LinkedIn Email",
+  "We'll email you a link to reset your password.": "We'll email you a link to reset your password.",
+  "Forgot your password?": "Forgot your password?",
+  "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards"
 }

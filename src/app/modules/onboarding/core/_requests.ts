@@ -20,10 +20,13 @@ const GET_IP_ADDRESS = `https://api.ipify.org/`
 
 //get all plans
 
+const controller = new AbortController()
+
 export const getPlans = (ip: string, currencyCode?: string) => {
   return axios.get(
     `${GET_PLAN_URL}${currencyCode ? `?currency_code=${currencyCode}` : `?clientIp=${ip}`}`,
     {
+      signal: controller.signal,
       validateStatus() {
         return true
       },
@@ -190,12 +193,17 @@ export const provisionResources = () => {
   })
 }
 
-export const proceedToProRated = (priceId: string, currencyId: string) => {
-  return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}&&currencyId=${currencyId}`, {
-    validateStatus() {
-      return true
-    },
-  })
+export const proceedToProRated = (priceId: string, currencyId: string, couponCode?: string) => {
+  return axios.get(
+    `${PRO_RATED_PRICE}?priceId=${priceId}&currencyId=${currencyId}${
+      couponCode ? `&promoCode=${couponCode}` : ''
+    }`,
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
 
 export const updateCard = (
