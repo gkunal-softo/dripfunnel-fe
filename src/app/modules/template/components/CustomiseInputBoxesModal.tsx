@@ -131,19 +131,6 @@ export const CustomiseInputBoxesModal = ({
             </div>
           </Modal.Header>
           <Modal.Body className='py-0'>
-            {workflowActionType === 'INMAIL' && (
-              <div>
-                <label htmlFor='uploadLink' className='form-label fw-normal'>
-                  {formatMessage({id: 'Title (optional)'})}
-                </label>
-                <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.TITLE_INMAIL'})} />
-                <input
-                  className='form-control font-size-14 font-weight-400 mb-3'
-                  id='title'
-                  name='title'
-                />
-              </div>
-            )}
             <div>
               <div className='d-flex justify-content-between'>
                 <button
@@ -199,6 +186,20 @@ export const CustomiseInputBoxesModal = ({
               </div>
             </div>
             <div>
+              {workflowActionType === 'INMAIL' && (
+                <div>
+                  <label htmlFor='uploadLink' className='form-label fw-normal'>
+                    {formatMessage({id: 'Title'})}
+                  </label>
+                  <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.TITLE_INMAIL'})} />
+                  <input
+                    className='form-control font-size-14 font-weight-400 mb-3'
+                    id='title'
+                    name='title'
+                    placeholder={formatMessage({id: 'Title for message'})}
+                  />
+                </div>
+              )}
               <label htmlFor='uploadLink' className='form-label fw-normal'>
                 {formatMessage({id: 'Message'})}
               </label>
@@ -262,6 +263,22 @@ export const CustomiseInputBoxesModal = ({
                         {formatMessage({id: 'Country'})}
                       </button>
                     </div>
+                    {workflowActionType === 'INMAIL' && (
+                      <div>
+                        <label htmlFor='uploadLink' className='form-label fw-normal'>
+                          {formatMessage({id: 'Title'})}
+                        </label>
+                        <ToolTipUI
+                          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.TITLE_INMAIL_ALTERNATE'})}
+                        />
+                        <input
+                          className='form-control font-size-14 font-weight-400 mb-3'
+                          id='title-alternate'
+                          name='title-alternate'
+                          placeholder={formatMessage({id: 'Title for alternate message'})}
+                        />
+                      </div>
+                    )}
                     <textarea
                       required
                       className='form-control font-size-14 font-weight-400 fw-bold'
