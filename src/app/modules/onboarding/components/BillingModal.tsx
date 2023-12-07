@@ -75,7 +75,6 @@ export const BillingModal = ({
     selectedCurrency,
     setSelectedCurrency,
     saveAuth,
-    proRatedLoading,
     setProRatedLoading,
     setTaxBeforeCoupon,
     setTotal,
