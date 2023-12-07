@@ -258,9 +258,9 @@ export function ActivityLog() {
               </select>
             </div>
           </div>
-          <div className='card p-8 row'>
-            {loader && <Spinner />}
-            <div className='px-0'>
+          <div className='card row'>
+            {loader && <Spinner background={true} />}
+            <div className='p-8'>
               {!recentActivities.length ? (
                 <div className='py-3 no-data-radius color-white'>
                   <NoDataPage
