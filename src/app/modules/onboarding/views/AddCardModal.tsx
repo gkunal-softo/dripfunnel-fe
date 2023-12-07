@@ -227,7 +227,7 @@ export const AddCardModal = ({
       setPaymentModal(false)
       toast.error(error.message)
     } else {
-      handleUpdate(token)
+      handleUpdate(token.id)
     }
   }
 
