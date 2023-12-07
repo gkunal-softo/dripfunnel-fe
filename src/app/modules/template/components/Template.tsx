@@ -109,11 +109,8 @@ export function Template() {
       )
       if (validWidths.length > 0) {
         const bestWidth = Math.min(...validWidths)
-        console.log(width0, width1, width2, width3, width4)
-        console.log('Best Width:', bestWidth)
         return `${bestWidth}px`
       } else {
-        console.log(width0, width1, width2, width3, width4)
         return '252px'
       }
     } else {
