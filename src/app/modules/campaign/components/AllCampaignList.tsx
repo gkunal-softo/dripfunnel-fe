@@ -259,23 +259,25 @@ export const AllCampaignList = () => {
             </div>
           </div>
           <div className='border-gray-200'></div>
-          {getCampaignsLoader && <Spinner />}
-          {campaignsData.length !== 0 ? (
-            <CampaignListTableHead
-              campaignsData={campaignsData}
-              getCampaignsList={getCampaignsList}
-              checkedValue={checkedValue}
-              campaignAnalyticsData={campaignAnalyticsData}
-            />
-          ) : (
-            <div className='p-8 bg-white no-data-radius'>
-              <NoDataPage
-                noDataText={formatMessage({
-                  id: 'No campaigns found. Lets start by creating a new campaign',
-                })}
+          <div className='position-relative'>
+            {getCampaignsLoader && <Spinner />}
+            {campaignsData.length !== 0 ? (
+              <CampaignListTableHead
+                campaignsData={campaignsData}
+                getCampaignsList={getCampaignsList}
+                checkedValue={checkedValue}
+                campaignAnalyticsData={campaignAnalyticsData}
               />
-            </div>
-          )}
+            ) : (
+              <div className='p-8 bg-white no-data-radius'>
+                <NoDataPage
+                  noDataText={formatMessage({
+                    id: 'No campaigns found. Lets start by creating a new campaign',
+                  })}
+                />
+              </div>
+            )}
+          </div>
         </>
       ) : (
         <>

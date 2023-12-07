@@ -6,6 +6,10 @@ export type Activity = {
   type: string
   lead: Lead
   campaign: Campaign
-  updatedAt: string
+  createdAt: string
   status: string
+}
+
+export type ActivityByDate = {
+  [key: string]: Activity[]
 }

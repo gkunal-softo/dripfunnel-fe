@@ -67,6 +67,7 @@ export function Billing({
     setBillingData,
     currencyCode,
     isPlanDowngrade,
+    setProRatedData,
   } = useAuth()
   const [modal, setModal] = useState(false)
 
@@ -318,6 +319,7 @@ export function Billing({
                     padding='12px 24px'
                     onClick={() => {
                       setCurrencyCode(billingData?.currency.toUpperCase())
+                      setProRatedData(undefined)
                       setShowBillingModal(true)
                       if (percentoff) {
                         setPercentOff(null)
