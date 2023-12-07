@@ -33,7 +33,6 @@ export const BillingModal = ({
   const [loading, setLoading] = useState(false)
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
-  const [plans, setPlans] = useState<any>([])
   const [amount, setAmount] = useState(0)
   const [selectedCurrencyCode, setSelectedCurrencyCode] = useState('inr')
   const [productName, setProductName] = useState('Professional')
@@ -75,11 +74,22 @@ export const BillingModal = ({
     selectedCurrency,
     setSelectedCurrency,
     saveAuth,
-    proRatedLoading,
     setProRatedLoading,
     setTaxBeforeCoupon,
     setTotal,
+    plans,
+    setPlans,
   } = useAuth()
+
+  useEffect(() => {
+    if (showBillingModal) {
+      if (plans) {
+        setCurrencyCode(plans[0]?.currency_code)
+      } else if (billingData) {
+        setCurrencyCode(billingData.currency.toUpperCase())
+      }
+    }
+  }, [showBillingModal])
 
   useEffect(() => {
     if (showBillingModal && selectedPlan && selectedPlan.length) {
@@ -236,6 +246,13 @@ export const BillingModal = ({
     }
   }
 
+  useEffect(() => {
+    if (billingData) {
+      setCurrencyCode(billingData.currency.toUpperCase())
+      setSelectedCurrency(billingData.currency.toUpperCase())
+    }
+  }, [billingData])
+
   const getAllPlans = async () => {
     try {
       const response = await fetch(`https://api.ipify.org/`)
@@ -244,17 +261,23 @@ export const BillingModal = ({
         data: {data, success, errors},
       } = await getPlans(ip, currencyCode)
       if (success) {
-        if (billingData) {
-          setCurrencyCode(billingData.currency.toUpperCase())
-          setSelectedCurrency(data[0].currency_code.toUpperCase())
-        } else {
+        if (!billingData) {
           setCurrencyCode(data[0].currency_code)
           setSelectedCurrency(data[0].currency_code)
         }
-
         setPlans(data)
       }
     } catch (err) {
+      const {
+        data: {data, success, errors},
+      } = await getPlans(undefined, currencyCode)
+      if (success) {
+        if (!billingData) {
+          setCurrencyCode(data[0].currency_code)
+          setSelectedCurrency(data[0].currency_code)
+        }
+        setPlans(data)
+      }
       console.log(err)
     }
   }

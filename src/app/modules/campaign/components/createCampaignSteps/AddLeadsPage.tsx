@@ -115,7 +115,7 @@ export const AddLeadsPage = ({
                     breadcrumbTitle={formatMessage({id: 'Add leads'})}
                     campaignName={campaignName}
                   ></PageHeading>
-                  <div>
+                  <div className='ms-4'>
                     <BasicButton
                       buttonText={formatMessage({id: 'Add leads'})}
                       onClick={() => setOpenLeadsModal(true)}
