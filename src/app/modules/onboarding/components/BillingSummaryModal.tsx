@@ -109,7 +109,9 @@ export const BillingSummaryModal = ({
         setPercentOff(data?.percent_off)
         setSuccessText(formatMessage({id: 'Coupon code applied!'}))
         setDisabled(true)
-        proRatedPrice()
+        if (proRatedData) {
+          proRatedPrice()
+        }
       } else {
         setInvalidCoupon(formatMessage({id: 'Coupon code is invalid or expired!'}))
         setSuccessText('')
@@ -202,7 +204,9 @@ export const BillingSummaryModal = ({
   }, [showBillingSummary])
 
   const handleRemoveDiscount = () => {
-    proRatedPrice()
+    if (proRatedData) {
+      proRatedPrice()
+    }
     setCouponDiscount(null)
     setCouponCode('')
     setSubTotal(initialSubTotal.toFixed(2))
@@ -325,7 +329,7 @@ export const BillingSummaryModal = ({
                   ) : (
                     <>
                       {currency === 'inr' ? '₹' : '$'}
-                      {SubTotal}
+                      {initialSubTotal}
                     </>
                   )}
                 </>
@@ -483,10 +487,10 @@ export const BillingSummaryModal = ({
                           <>
                             {proRatedData
                               ? total
-                              : (parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}
+                              : (parseFloat(initialSubTotal) + parseFloat(initialTax)).toFixed(2)}
                           </>
                         ) : (
-                          <>{proRatedData ? total : parseFloat(SubTotal).toFixed(2)}</>
+                          <>{proRatedData ? total : parseFloat(initialSubTotal).toFixed(2)}</>
                         )}
                       </span>
 
