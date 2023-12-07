@@ -4,3 +4,35 @@
 .input-background {
   background-color: #f4f6f9 !important;
 }
+.search-box {
+  width: 209px;
+}
+.profile {
+  width: 35%;
+  border-right: 1px solid #808080;
+}
+.chat {
+  width: 35%;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.chat::-webkit-scrollbar {
+  width: 4px;
+}
+
+.chat::-webkit-scrollbar-thumb {
+  background-color: #808080;
+  height: 40px;
+}
+
+.chat::-webkit-scrollbar-track {
+  background-color: #e8e8e8;
+}
+.chat::-webkit-scrollbar-thumb:hover {
+  background-color: #808080 !important;
+}
+
+.text-primary-color {
+  color: #145da3;
+}
