@@ -97,6 +97,10 @@ type AuthContextProps = {
   setIsPlanDowngrade: Dispatch<SetStateAction<boolean>>
   plans: any
   setPlans: Dispatch<SetStateAction<any>>
+  taxBeforeCoupon: number | undefined
+  setTaxBeforeCoupon: Dispatch<SetStateAction<number | undefined>>
+  total: number | undefined
+  setTotal: Dispatch<SetStateAction<number | undefined>>
 }
 
 const initAuthContextPropsState = {
@@ -182,6 +186,10 @@ const initAuthContextPropsState = {
   setIsPlanDowngrade: () => {},
   plans: [],
   setPlans: () => {},
+  taxBeforeCoupon: undefined,
+  setTaxBeforeCoupon: () => {},
+  total: undefined,
+  setTotal: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -231,6 +239,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [workflowActionValue, setworkflowActionValue] = useState<string>('')
   const [isPlanDowngrade, setIsPlanDowngrade] = useState(false)
   const [plans, setPlans] = useState<any>([])
+  const [taxBeforeCoupon, setTaxBeforeCoupon] = useState<number | undefined>()
+  const [total, setTotal] = useState<number | undefined>()
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -370,6 +380,10 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setIsPlanDowngrade,
         plans,
         setPlans,
+        taxBeforeCoupon,
+        setTaxBeforeCoupon,
+        total,
+        setTotal,
       }}
     >
       {children}

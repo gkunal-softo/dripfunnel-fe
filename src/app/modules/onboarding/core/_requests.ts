@@ -199,12 +199,17 @@ export const provisionResources = () => {
   })
 }
 
-export const proceedToProRated = (priceId: string, currencyId: string) => {
-  return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}&&currencyId=${currencyId}`, {
-    validateStatus() {
-      return true
-    },
-  })
+export const proceedToProRated = (priceId: string, currencyId: string, couponCode?: string) => {
+  return axios.get(
+    `${PRO_RATED_PRICE}?priceId=${priceId}&currencyId=${currencyId}${
+      couponCode ? `&promoCode=${couponCode}` : ''
+    }`,
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
 
 export const updateCard = (
