@@ -286,8 +286,12 @@ const TreeStructure = ({
   const binaryCounts = countBinaryChildrenForNode(node)
   const leftColumnWidth = `${binaryCounts.left * 250 + 15}px`
   const rightColumnWidth = `${binaryCounts.right * 250 + 15}px`
-  const nodePrimaryValueData = JSON.parse(node?.primaryValue)
-  const isInMailMsgEmpty = !nodePrimaryValueData?.message
+  let nodePrimaryValueData
+  let isInMailMsgEmpty
+  if (node?.workflowAction?.workflowActionId === 'INMAIL') {
+    nodePrimaryValueData = JSON.parse(node?.primaryValue)
+    isInMailMsgEmpty = !nodePrimaryValueData?.message
+  }
   return (
     <>
       <div
