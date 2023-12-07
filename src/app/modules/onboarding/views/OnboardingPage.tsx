@@ -30,7 +30,19 @@ export const OnboardingPage = () => {
     setSelectedPlan,
     active,
     currencyCode,
+    setCurrencyCode,
+    billingData,
+    setSelectedCurrency,
+    plans,
+    setPlans,
   } = useAuth()
+
+  useEffect(() => {
+    if (billingData) {
+      setCurrencyCode(billingData.currency.toUpperCase())
+      setSelectedCurrency(billingData.currency.toUpperCase())
+    }
+  }, [billingData])
 
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
@@ -76,8 +88,8 @@ export const OnboardingPage = () => {
   }
 
   const getAllPlans = async () => {
+    setApiLoading(true)
     try {
-      setApiLoading(true)
       const response = await fetch(`https://api.ipify.org/`)
       const ip: any = await response.text()
       const {
@@ -92,12 +104,28 @@ export const OnboardingPage = () => {
             return plan?.default === 'true'
           }
         })
+        setPlans(data)
         setApiLoading(false)
         setSelectedPlan(defaultPlan)
       }
     } catch (err) {
-      setApiLoading(false)
+      const {
+        data: {data, success, errors},
+      } = await getPlans(undefined, currencyCode)
+      if (success) {
+        setCurrencyCode(data[0]?.currency_code)
+        const defaultPlan = data.filter((plan: any) => {
+          if (plan.currency_code === 'INR') {
+            return plan?.default === 'true'
+          } else if (plan.currency_code === 'USD') {
+            return plan?.default === 'true'
+          }
+        })
+        setPlans(data)
+        setSelectedPlan(defaultPlan)
+      }
       console.log(err)
+      setApiLoading(false)
     } finally {
       setApiLoading(false)
     }
@@ -120,6 +148,7 @@ export const OnboardingPage = () => {
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+
   useEffect(() => {
     getAllPlans()
   }, [currencyCode])

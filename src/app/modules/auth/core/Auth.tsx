@@ -95,6 +95,8 @@ type AuthContextProps = {
   setworkflowActionValue: Dispatch<SetStateAction<string>>
   isPlanDowngrade: boolean
   setIsPlanDowngrade: Dispatch<SetStateAction<boolean>>
+  plans: any
+  setPlans: Dispatch<SetStateAction<any>>
 }
 
 const initAuthContextPropsState = {
@@ -178,6 +180,8 @@ const initAuthContextPropsState = {
   setworkflowActionValue: () => {},
   isPlanDowngrade: false,
   setIsPlanDowngrade: () => {},
+  plans: [],
+  setPlans: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -226,6 +230,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [proRatedLoading, setProRatedLoading] = useState<boolean>(false)
   const [workflowActionValue, setworkflowActionValue] = useState<string>('')
   const [isPlanDowngrade, setIsPlanDowngrade] = useState(false)
+  const [plans, setPlans] = useState<any>([])
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -363,6 +368,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setworkflowActionValue,
         isPlanDowngrade,
         setIsPlanDowngrade,
+        plans,
+        setPlans,
       }}
     >
       {children}
