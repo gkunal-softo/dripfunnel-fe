@@ -45,10 +45,6 @@ export const CustomiseInputBoxesModal = ({
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
   const textAreaRefSecondaryMsg = useRef<HTMLTextAreaElement | null>(null)
-  const {workflowActionValue} = useAuth()
-  const initialValues = {
-    title: '',
-  }
   // useStates
   const [lastfocussedId, setLastfocussedId] = useState<string>('')
   const [msgTitle, setMsgTitle] = useState<string>('')
