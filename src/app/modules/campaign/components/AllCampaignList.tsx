@@ -260,7 +260,7 @@ export const AllCampaignList = () => {
           </div>
           <div className='border-gray-200'></div>
           <div className='position-relative'>
-            {getCampaignsLoader && <Spinner />}
+            {getCampaignsLoader && <Spinner background={true} />}
             {campaignsData.length !== 0 ? (
               <CampaignListTableHead
                 campaignsData={campaignsData}

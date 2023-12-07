@@ -34,8 +34,8 @@
 
   .spinner-border {
     position: absolute;
-    top: 30%;
-    left: 47%;
+    top: 40%;
+    left: 50%;
     @media only screen and (max-width: 496px) and (min-width: 300px) {
       left: 15%;
     }
@@ -137,4 +137,8 @@
 
 .activity-spinner {
   width: 100% !important;
+}
+.background-white {
+  background-color: var(--plain-white) !important;
+  border-radius: 0.625rem;
 }
