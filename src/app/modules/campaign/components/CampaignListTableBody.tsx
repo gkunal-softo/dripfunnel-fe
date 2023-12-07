@@ -251,7 +251,7 @@ export const CampaignListTableBody = ({
                 </p>
               </div>
               {!scrapeCompleted && status === campaignStatus.ACTIVE && (
-                <BarLoader color='#E88B5B' loading={true} width={65} />
+                <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
               )}
               <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
             </td>
