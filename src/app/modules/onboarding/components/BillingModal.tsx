@@ -83,10 +83,10 @@ export const BillingModal = ({
 
   useEffect(() => {
     if (showBillingModal) {
-      if (plans) {
+      if (plans && !billingData) {
         setCurrencyCode(plans[0]?.currency_code)
-      } else if (billingData) {
-        setCurrencyCode(billingData.currency.toUpperCase())
+      } else if (plans && billingData) {
+        setCurrencyCode(billingData?.currency?.toUpperCase())
       }
     }
   }, [showBillingModal])
