@@ -4,7 +4,7 @@ import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
 import {useAuth} from '../../auth'
 import {Status} from '../../../core/_constants'
-import {applyCouponDiscount, handleDownGradeApi} from '../core/_requests'
+import {applyCouponDiscount, handleDownGradeApi, proceedToProRated} from '../core/_requests'
 import {toast} from 'react-toastify'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {getBillingData} from '../../profile/core/_requests'
@@ -55,10 +55,13 @@ export const BillingSummaryModal = ({
     couponCode,
     setCouponCode,
     setScheduleDowngradeData,
+    setProRatedData,
     setActive,
     setSelected,
     setIsPlanDowngrade,
     setPriceId,
+    taxBeforeCoupon,
+    total,
   } = useAuth()
   const {formatMessage} = useIntl()
 
@@ -107,6 +110,7 @@ export const BillingSummaryModal = ({
         setPercentOff(data?.percent_off)
         setSuccessText(formatMessage({id: 'Coupon code applied!'}))
         setDisabled(true)
+        proRatedPrice()
       } else {
         setInvalidCoupon(formatMessage({id: 'Coupon code is invalid or expired!'}))
         setSuccessText('')
@@ -116,6 +120,19 @@ export const BillingSummaryModal = ({
       setSuccessText('')
     } finally {
       setCouponLoading(false)
+    }
+  }
+
+  async function proRatedPrice() {
+    try {
+      const {
+        data: {data, success, errors},
+      } = await proceedToProRated(priceId, currency === 'inr' ? 'IN' : 'US', couponCode)
+      if (success) {
+        setProRatedData(data)
+      }
+    } catch (err: any) {
+      console.log(err)
     }
   }
 
@@ -135,9 +152,14 @@ export const BillingSummaryModal = ({
       tax_discount = parseFloat(((percentoff / 100) * initialTax).toFixed(2))
 
       tax_after_coupen_discount = parseFloat((((100 - percentoff) / 100) * initialTax).toFixed(2))
+      console.log(coupon_discount, tax_discount)
 
       setTax(tax_after_coupen_discount)
-      setCouponDiscount(coupon_discount + tax_discount)
+      if (currency === 'inr') {
+        setCouponDiscount(coupon_discount + tax_discount)
+      } else {
+        setCouponDiscount(coupon_discount)
+      }
       setSubTotal(subtotal_after_coupon_discount.toFixed(2))
     }
     setPercentOff(null)
@@ -167,7 +189,7 @@ export const BillingSummaryModal = ({
     if (showBillingSummary) {
       if (proRatedData && isPlanUpgraded) {
         setSubTotal(proRatedData?.prorationSubTotal / 100)
-        setTax(taxRate / 100)
+        setTax((proRatedData.prorationTax / 100).toFixed(2))
         setCouponCode('')
       } else {
         setSubTotal((amount / 100).toFixed(2))
@@ -178,6 +200,7 @@ export const BillingSummaryModal = ({
   }, [showBillingSummary])
 
   const handleRemoveDiscount = () => {
+    proRatedPrice()
     setCouponDiscount(null)
     setCouponCode('')
     setSubTotal(initialSubTotal.toFixed(2))
@@ -278,16 +301,44 @@ export const BillingSummaryModal = ({
             </span>
           </div>
           <div className='d-flex justify-content-between mb-5 font-weight-500'>
+            <span className='font-size-16'>{formatMessage({id: 'Plan Amount'})}</span>{' '}
+            <span className='font-size-16'>
+              {proRatedData ? (
+                <span className=''>
+                  {currency === 'inr' ? '₹' : '$'}
+                  {(proRatedData.planAmount / 100).toFixed(2)}
+                </span>
+              ) : (
+                <>
+                  {currency === 'inr' ? '₹' : '$'}
+                  {SubTotal}
+                </>
+              )}
+            </span>
+          </div>
+          {proRatedData && (
+            <div className='d-flex justify-content-between mb-5 font-weight-500'>
+              <span className='font-size-16'>{formatMessage({id: 'Unused Amount'})}</span>{' '}
+              <span className='font-size-16'>
+                {currency === 'inr' ? '₹' : '$'}-{(proRatedData.unUsedAmount / 100).toFixed(2)}
+              </span>
+            </div>
+          )}
+          <div className='d-flex justify-content-between mb-5 font-weight-500'>
             <span className='font-size-16'>{formatMessage({id: 'SubTotal'})}</span>{' '}
             <span className='font-size-16'>
               {couponDiscount ? (
                 <span className=''>
                   <span className='strike-through me-3'>
                     {currency === 'inr' ? '₹' : '$'}
-                    {initialSubTotal}
+                    {proRatedData
+                      ? (proRatedData.prorationSubTotal / 100).toFixed(2)
+                      : initialSubTotal}
                   </span>
                   {currency === 'inr' ? '₹' : '$'}
-                  {SubTotal}
+                  {proRatedData
+                    ? (proRatedData.prorationSubtotalAfterDiscount / 100).toFixed(2)
+                    : SubTotal}
                 </span>
               ) : (
                 <>
@@ -306,7 +357,7 @@ export const BillingSummaryModal = ({
                   <>
                     <span className='strike-through me-3'>
                       {currency === 'inr' ? '₹' : '$'}
-                      {initialTax}
+                      {proRatedData ? taxBeforeCoupon : initialTax}
                     </span>
                     {currency === 'inr' ? '₹' : '$'}
                     {tax}
@@ -365,14 +416,47 @@ export const BillingSummaryModal = ({
             </div>
           </div>
           <hr />
-          <div className='d-flex justify-content-between'>
+          <div className='d-flex justify-content-between font-weight-500'>
             <span className=' font-size-16 fw-bold'> {formatMessage({id: 'Total'})}</span>{' '}
-            <span className='font-size-16 fw-bold'>
-              {currency === 'inr' ? '₹' : '$'}
-              {currency === 'inr' ? (
-                <>{(parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}</>
+            <span className='font-size-16'>
+              {couponDiscount ? (
+                <>
+                  <span className='strike-through me-3'>
+                    {currency === 'inr' ? '₹' : '$'}
+                    {currency === 'inr' ? (
+                      <>
+                        {proRatedData ? total : (parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}
+                      </>
+                    ) : (
+                      <>{proRatedData ? total : parseFloat(SubTotal).toFixed(2)}</>
+                    )}
+                  </span>
+
+                  {currency === 'inr' ? (
+                    <>
+                      {proRatedData
+                        ? (proRatedData.prorationTotal / 100).toFixed(2)
+                        : (parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}
+                    </>
+                  ) : (
+                    <>
+                      {proRatedData
+                        ? (proRatedData.prorationTotal / 100).toFixed(2)
+                        : parseFloat(SubTotal).toFixed(2)}
+                    </>
+                  )}
+                </>
               ) : (
-                <>{parseFloat(SubTotal).toFixed(2)}</>
+                <>
+                  {currency === 'inr' ? '₹' : '$'}
+                  {currency === 'inr' ? (
+                    <>
+                      {proRatedData ? total : (parseFloat(SubTotal) + parseFloat(tax)).toFixed(2)}
+                    </>
+                  ) : (
+                    <>{proRatedData ? total : parseFloat(SubTotal).toFixed(2)}</>
+                  )}
+                </>
               )}
             </span>
           </div>

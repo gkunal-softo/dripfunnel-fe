@@ -1,4 +1,10 @@
-import {useStripe, useElements, Elements, CardElement} from '@stripe/react-stripe-js'
+import {
+  useStripe,
+  useElements,
+  Elements,
+  CardElement,
+  AddressElement,
+} from '@stripe/react-stripe-js'
 import {Stripe, loadStripe} from '@stripe/stripe-js'
 import {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
@@ -43,6 +49,7 @@ export const AddCardModal = ({
     couponCode,
     setUpdateCardDetails,
     saveAuth,
+    currencyCode,
   } = useAuth()
 
   const [loading, setLoading] = useState<boolean>(false)
@@ -114,7 +121,6 @@ export const AddCardModal = ({
       } = await changeCard(token)
       if (success) {
         const result = await stripe.confirmCardSetup(data)
-        console.log(result)
 
         if (result.setupIntent?.status === 'succeeded') {
           const {
@@ -185,8 +191,6 @@ export const AddCardModal = ({
       setPaymentModal(false)
       toast.error(error.message)
     } else {
-      console.log(token)
-
       handleUpdate(token.id)
     }
   }
@@ -240,6 +244,14 @@ export const AddCardModal = ({
                       }}
                     />
                   </div>
+                  {/* {
+                    currencyCode === "USD" && (
+                      <div className='mt-3'>
+                        <AddressElement options={{ mode: "billing" }} />
+                      </div>
+                    )
+                  } */}
+
                   <Modal.Footer>
                     <BasicButton
                       buttonText={formatMessage({id: 'Update'})}
@@ -247,7 +259,7 @@ export const AddCardModal = ({
                       color='#4776E6'
                       textColor='white'
                       padding='12px 12px'
-                      disabled={!isCardFilled}
+                      disabled={!isCardFilled || !stripe || !elements}
                       onClick={() => {
                         handleUpdateCard()
                       }}
