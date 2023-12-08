@@ -155,11 +155,11 @@ export const AnalyticsRow = ({
         </div>
         <div className='separator my-4'></div>
         <div className='title d-md-flex justify-content-md-between'>
-          <div className='table-responsive m-0 p-0 w-100 mt-4' key={key}>
-            <table className='table table-hover campaigns-table'>
+          <div className='table-responsive w-100 p-0' key={key}>
+            <table className='table table-hover campaigns-table mb-0'>
               <tbody key={key}>
                 <tr className='campaign-row bg-white position-relative'>
-                  <td className=''>
+                  <td className='py-8 px-2 ps-8 align-middle'>
                     <div className='d-flex justify-content-md-start'>
                       <div className='mt-md-1'>
                         <img
@@ -169,7 +169,7 @@ export const AnalyticsRow = ({
                           width='64px'
                         />
                       </div>
-                      <div className='text-black font-size-14 font-weight-600 d-flex flex-column justify-content-center'>
+                      <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
                         {' '}
                         <div>{data?.name}</div>
                         {data?.user?.linkedin_name && (
@@ -198,144 +198,156 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className=''>
+                  <td className='py-8 px-2 align-middle'>
                     <div className='d-flex justify-content-md-start mb-0'>
-                      <img
-                        className='mt-n4 me-2'
-                        src={toAbsoluteUrl('/media/campaign/filter.svg')}
-                      />
-                      <p className='fw-bold table-body-dynamic-text text-black font-size-14 font-weight-600'>
+                      <div>
+                        <img className='me-2' src={toAbsoluteUrl('/media/campaign/filter.svg')} />
+                      </div>
+                      <div className='fw-bold font-size-14 font-weight-600'>
                         {details?.leadListsCount}
-                        <span className='ms-2'>
-                          {' '}
-                          <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.CAMPAIGN.LEAD_LIST',
-                            })}
-                          />
-                        </span>
-                      </p>
+                      </div>
                     </div>
-
-                    <p className='mt-n2 table-body-fix-text'>
-                      {formatMessage({id: 'Lists of leads'})}
-                    </p>
+                    <div className='d-flex text-nowrap'>
+                      <div className='font-size-12 table-body-fix-text'>
+                        {formatMessage({id: 'Lists of leads'})}
+                      </div>
+                      <div className='mt-n1'>
+                        <ToolTipUI
+                          tooltipText={formatMessage({
+                            id: 'GLOBAL.TOOLTIP.CAMPAIGN.LEAD_LIST',
+                          })}
+                        />
+                      </div>
+                    </div>
                   </td>
-                  <td className=''>
-                    <div className='d-flex justify-content-md-start'>
-                      <img
-                        className='me-2'
-                        src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
-                        height='20px '
-                        width='20px'
-                      />
-                      <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+                  <td className='py-8 px-2 align-middle'>
+                    <div className='d-flex justify-content-start '>
+                      <div>
+                        <img
+                          className='me-2'
+                          src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
+                          height='16px '
+                          width='16px'
+                        />
+                      </div>
+                      <div className='fw-bold text-black font-size-14 font-weight-600'>
                         {details?.acceptanceRate}
-                        <span className='ms-2'>
-                          {' '}
-                          <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACCEPTANCE_RATE',
-                            })}
-                          />
-                        </span>
-                      </p>
+                      </div>
                     </div>
-                    <p className='mt-n2 table-body-fix-text'>
-                      {formatMessage({id: 'Acceptance rate'})}
-                    </p>
+                    <div className='d-flex justify-content-start'>
+                      <div className='font-size-12 table-body-fix-text text-nowrap'>
+                        {formatMessage({id: 'Acceptance rate'})}
+                      </div>
+                      <div className='mt-n1'>
+                        <ToolTipUI
+                          tooltipText={formatMessage({
+                            id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACCEPTANCE_RATE',
+                          })}
+                        />
+                      </div>
+                    </div>
                   </td>
-                  <td className=''>
-                    <div className='d-flex justify-content-md-start'>
-                      <img
-                        className='me-2'
-                        src={toAbsoluteUrl('/media/campaign/reply_rate.svg')}
-                        height='20px '
-                        width='20px'
-                      />
-                      <p className='fw-bold table-body-dynamic-text text-black font-size-14 font-weight-600'>
+                  <td className='py-8 px-2 align-middle'>
+                    <div className='d-flex'>
+                      <div>
+                        <img
+                          className='me-2'
+                          src={toAbsoluteUrl('/media/campaign/reply_rate.svg')}
+                          height='18px '
+                          width='18px'
+                        />
+                      </div>
+                      <div className='fw-bold text-black font-size-14 font-weight-600'>
                         {details?.replyRate}
-                        <span className='ms-2'>
-                          {' '}
-                          <ToolTipUI
-                            tooltipText={formatMessage({
-                              id: 'GLOBAL.TOOLTIP.CAMPAIGN.REPLY_RATE',
-                            })}
-                          />
-                        </span>
-                      </p>
+                      </div>
                     </div>
-                    <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Reply rate'})}</p>
+                    <div className='d-flex'>
+                      <div className='table-body-fix-text font-size-12 text-nowrap'>
+                        {formatMessage({id: 'Reply rate'})}
+                      </div>
+                      <div className='mt-n1'>
+                        <ToolTipUI
+                          tooltipText={formatMessage({
+                            id: 'GLOBAL.TOOLTIP.CAMPAIGN.REPLY_RATE',
+                          })}
+                        />
+                      </div>
+                    </div>
                   </td>
-                  <td className='pe-0 ps-0'>
+                  <td className='py-8 px-2 align-middle'>
                     <div className='d-flex justify-content-md-start'>
-                      <img
-                        className='me-2'
-                        src={toAbsoluteUrl('/media/campaign/calendar.svg')}
-                        height='20px '
-                        width='20px'
-                      />
-                      <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-60'>
+                      <div>
+                        <img
+                          className='me-2'
+                          src={toAbsoluteUrl('/media/campaign/calendar.svg')}
+                          height='16px '
+                          width='16px'
+                        />
+                      </div>
+                      <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap'>
                         {getDateValue(data?.createdAt?.toString())
                           ? getDateValue(data?.createdAt?.toString())
                           : data?.createdAt &&
                             DateTime.fromISO(data?.createdAt).toFormat('dd MMM, yyyy')}{' '}
-                        <span className=''>
-                          {' '}
-                          <ToolTipUI
-                            tooltipText={
-                              (getDateValue(data?.createdAt?.toString())
-                                ? getDateValue(data?.createdAt?.toString())
-                                : data?.createdAt &&
-                                  DateTime.fromISO(data?.createdAt).toFormat('dd MMM, yyyy')) +
-                              ' ' +
-                              (getTimeValue(data?.createdAt?.toString())
-                                ? getTimeValue(data?.createdAt?.toString())
-                                : data?.createdAt &&
-                                  DateTime.fromISO(data?.createdAt).toFormat('H:m:s'))
-                            }
-                          />
-                        </span>
-                      </p>
+                      </div>
                     </div>
-                    <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Created At'})}</p>
+                    <div className='d-flex'>
+                      <div className='font-size-12 table-body-fix-text'>
+                        {formatMessage({id: 'Created At'})}
+                      </div>
+                      <div className='mt-n1'>
+                        <ToolTipUI
+                          tooltipText={
+                            (getDateValue(data?.createdAt?.toString())
+                              ? getDateValue(data?.createdAt?.toString())
+                              : data?.createdAt &&
+                                DateTime.fromISO(data?.createdAt).toFormat('dd MMM, yyyy')) +
+                            ' ' +
+                            (getTimeValue(data?.createdAt?.toString())
+                              ? getTimeValue(data?.createdAt?.toString())
+                              : data?.createdAt &&
+                                DateTime.fromISO(data?.createdAt).toFormat('H:m:s'))
+                          }
+                        />
+                      </div>
+                    </div>
                   </td>
-                  <td className='pt-3'>
-                    <div className='d-flex flex-column'>
+                  <td className='py-8 px-2 align-middle'>
+                    <div className='d-flex flex-column justify-content-center align-items-center mt-n2'>
                       <div
                         className={`toggle-button ${
                           campaignStatusStr === campaignStatus.ACTIVE
                             ? 'active cursor-pointer'
                             : 'not-active cursor-pointer'
-                        } mt-n2`}
+                        }`}
                         onClick={toggle}
                       >
                         <div className='slider'></div>
                       </div>
-                      <div className='mt-4'>
-                        <p className='me-5 mt-n2 table-body-fix-text active-text'>
-                          {campaignStatusStr === campaignStatus.ACTIVE
-                            ? 'Active'
-                            : campaignStatusStr === campaignStatus.INACTIVE
-                            ? 'Inactive'
-                            : 'Draft'}
-                        </p>
+                      <div className='active-text font-size-12 font-weight-400 table-body-fix-text'>
+                        {campaignStatusStr === campaignStatus.ACTIVE
+                          ? 'Active'
+                          : campaignStatusStr === campaignStatus.INACTIVE
+                          ? 'Inactive'
+                          : 'Draft'}
                       </div>
                     </div>
                   </td>
-                  <td className='pe-8 pt-2'>
+                  <td className='py-8 px-2 pe-6 align-middle'>
                     <div
-                      className='d-flex justify-content-md-start'
+                      className='d-flex justify-content-center mt-n3'
                       onClick={() => {
                         setOpenDeleteModal(!openDeleteModal)
                       }}
                     >
-                      <img
-                        className='cursor-pointer'
-                        src={toAbsoluteUrl('/media/campaign/trash.svg')}
-                        height='32px '
-                        width='32px'
-                      />
+                      <div>
+                        <img
+                          className='cursor-pointer'
+                          src={toAbsoluteUrl('/media/campaign/trash.svg')}
+                          height='32px '
+                          width='32px'
+                        />
+                      </div>
                       <DeleteConfirmationModal
                         showDeleteModal={openDeleteModal}
                         setDeleteShowModal={setOpenDeleteModal}
@@ -347,7 +359,9 @@ export const AnalyticsRow = ({
                         deleteLoading={deletingCampaignInside}
                       />
                     </div>
-                    <p className='table-body-fix-text'>{formatMessage({id: 'Remove'})}</p>
+                    <div className='font-size-12 font-weight-400 table-body-fix-text text-center'>
+                      {formatMessage({id: 'Remove'})}
+                    </div>
                   </td>
                 </tr>
               </tbody>

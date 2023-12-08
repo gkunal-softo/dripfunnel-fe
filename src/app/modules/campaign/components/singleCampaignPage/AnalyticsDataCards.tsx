@@ -51,9 +51,9 @@ export const AnalyticsDataCards = ({details}: {details: CampaignDetails | undefi
     <>
       <div className='row bg-white px-8 pb-8 m-0 bottom-bar'>
         {cardDetails.map((data) => (
-          <div className='col-md-4 col-xl-2 ps-0 pt-3' key={data.id}>
-            <div className='border border-solid border-gray-200 custom-small-cards d-flex flex-column justify-content-center align-items-center'>
-              <div className='d-flex justify-content-start mt-3'>
+          <div className='col-md-2 col-sm-4 col-6 ps-0 pt-3' key={data.id}>
+            <div className='border border-solid border-gray-200 custom-small-cards d-flex flex-column justify-content-center align-items-center p-6'>
+              <div className='d-flex justify-content-start'>
                 <img
                   className='me-4'
                   src={toAbsoluteUrl(`/media/campaign/${data.img}.svg`)}
@@ -63,18 +63,17 @@ export const AnalyticsDataCards = ({details}: {details: CampaignDetails | undefi
                 />
                 <p className='fw-bold fs-4 me-4'>{data?.dataNumber}</p>
               </div>
-              <div>
-                <p className='mt-n2 table-body-fix-text font-size-14 font-weight-500 text-muted'>
+              <div className='d-flex'>
+                <div className='textInputCheckboxLabel font-size-14 font-weight-500 text-nowrap'>
                   {data.smallHeading}
-                  <span className='ps-2'>
-                    {' '}
-                    <ToolTipUI
-                      tooltipText={formatMessage({
-                        id: `GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT.${data.smallHeading}`,
-                      })}
-                    />
-                  </span>{' '}
-                </p>
+                </div>
+                <div>
+                  <ToolTipUI
+                    tooltipText={formatMessage({
+                      id: `GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT.${data.smallHeading}`,
+                    })}
+                  />
+                </div>
               </div>
             </div>
           </div>

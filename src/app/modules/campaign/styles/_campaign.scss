@@ -84,7 +84,7 @@
 }
 
 .campaigns-table tbody .table-body-fix-text {
-  color: #d6d6d6;
+  color: var(--gray-color) !important;
 }
 
 .campaigns-table tbody .progress-bar-text {
@@ -209,7 +209,7 @@
 
 .workflow-Card-Wrapper {
   box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
+  border-radius: 0.625rem;
 
   .workflow-card-body {
     padding: 12px 12px 12px 16px;
@@ -485,9 +485,8 @@
 }
 
 .bottom-bar {
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
-  color: var(--);
+  border-bottom-left-radius: 0.625rem;
+  border-bottom-right-radius: 0.625rem;
 }
 
 .box {

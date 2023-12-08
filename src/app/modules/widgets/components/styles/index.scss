@@ -129,6 +129,7 @@
 .terms {
   height: 18px;
   width: 18px;
+  min-width: 18px;
   border-color: var(--orange-color) !important;
 }
 .terms:checked {
