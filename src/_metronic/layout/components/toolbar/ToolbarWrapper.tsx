@@ -446,6 +446,8 @@ const ToolbarWrapper = () => {
                       getUserList={getUsersList}
                       getPendingUsers={getPendingUserList}
                       billingData={billingData}
+                      runCardDetailsApi={runCardDetailsApi}
+                      runUserDetailsApi={runUserDetailsApi}
                     />
                   </div>
                 )}
@@ -473,6 +475,9 @@ const ToolbarWrapper = () => {
         setPriceId={setPriceId}
         runCardDetailsApi={runCardDetailsApi}
         runUserDetailsApi={runUserDetailsApi}
+        modalText={formatMessage({
+          id: 'Your current plan (Starter) does not support the Team feature. Please upgrade your subscription to access this.',
+        })}
       ></SelectPlanModal>
     </div>
   )
