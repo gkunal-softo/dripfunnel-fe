@@ -28,7 +28,7 @@ const NoDataPage = ({
             width={310}
           />
         </div>
-        <div className='fw-bold font-size-14' style={{order: 1}}>
+        <div className='fw-bold font-size-14 text-center' style={{order: 1}}>
           <p>{noDataText}</p>
         </div>
       </div>
