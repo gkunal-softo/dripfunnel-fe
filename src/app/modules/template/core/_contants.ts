@@ -18,3 +18,9 @@ export const workflowActionIdEnum = {
   VIEW_PROFILE: 'VIEW_PROFILE',
   WITHDRAW_INVITE: 'WITHDRAW_INVITE',
 }
+
+export const CharacterLimits = {
+  MESSAGE_LIMIT: 4000,
+  INMAIL_LIMIT: 1800,
+  SEND_INVITE_LIMIT: 280,
+}
