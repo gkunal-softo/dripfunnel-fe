@@ -207,33 +207,60 @@ export const Inbox = () => {
         <div className='ms-8 settings-profile-container w-25'>
           <div className='card row'>
             <div className='card-body'>
-              <div>
+              <div className='d-flex justify-content-center mt-20'>
                 <img
                   className='me-2'
                   src={toAbsoluteUrl('/media/logos/profile.svg')}
-                  height='48px'
-                  width='48px'
+                  height='94px'
+                  width='94px'
                 />{' '}
               </div>
-              <div className='d-flex'>
-                <div className='d-flex'>
+              <div className='d-flex flex-column'>
+                <div className='d-flex justify-content-center mt-4'>
                   <img
                     className=''
                     src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
                     height='16px'
                     width='16px'
                   />{' '}
-                  <h1 className='font-size-12 font-weight-400 text-black ps-2'>
+                  <h1 className='font-size-18 font-weight-600 text-black ps-2'>
                     {formatMessage({id: 'Mike Jones'})}
                   </h1>
                 </div>
                 <div>
-                  <p className='font-size-14 font-weight-600 text-black ps-2'>
-                    {formatMessage({id: 'Mike Jones'})}
+                  <p className='font-size-14 font-weight-400 text-black ps-2 text-center'>
+                    {formatMessage({id: 'Content creator, Marketing Strategy'})}
                   </p>
                 </div>
               </div>
-              <div></div>
+              <div>
+                <div>
+                  <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
+                    {formatMessage({id: 'Location:'})}
+                  </p>
+                  <p className='font-size-14 font-weight-400 text-black'>
+                    {formatMessage({id: 'India'})}
+                  </p>
+                </div>
+                <div>
+                  <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
+                    {formatMessage({id: 'Status:'})}
+                  </p>
+                  <select
+                    name=''
+                    id=''
+                    className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 team-dropdown'
+                  ></select>
+                </div>
+                <div className='mt-5'>
+                  <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
+                    {formatMessage({id: 'Active campaign:'})}
+                  </p>
+                  <p className='font-size-14 font-weight-400 text-black'>
+                    {formatMessage({id: 'Lead Gen: India L2, 1-10'})}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
