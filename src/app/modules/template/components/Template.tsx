@@ -134,10 +134,10 @@ export function Template() {
             key={key}
           >
             <div>
-              <div className='gap-3 mt-2'>
-                <div className='row d-flex align-content-stretch flex-wrap'>
+              <div className='gap-3 mt-4'>
+                <div className='row g-5 d-flex align-content-stretch flex-wrap'>
                   {workflowSystemData?.map((cardData: workflow) => (
-                    <div className='col-3' key={cardData?.workflowId}>
+                    <div className='col-3 gx-3' key={cardData?.workflowId}>
                       <TemplateCard
                         btnText={cardData?.name}
                         thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflowImg.svg')}
@@ -158,18 +158,15 @@ export function Template() {
             </div>
           </Tab>
         }
-        <Tab
-          title={formatMessage({id: 'Custom Workflows'})}
-          className={`mr-3 fw-bolder text-white`}
-        >
-          {workflowLoader && <Spinner />}
-          <div>
+        <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
+          <div className='position-relative'>
+            {workflowLoader && <Spinner background={true} />}
             {workflowUserData.length !== 0 ? (
               <>
-                <div className='gap-3 mt-2'>
-                  <div className={`row d-flex align-content-stretch flex-wrap`}>
+                <div className='gap-3 mt-4'>
+                  <div className='row g-5 d-flex align-content-stretch flex-wrap'>
                     {workflowUserData?.map((cardData: workflow) => (
-                      <div className='col-3' key={cardData?.workflowId}>
+                      <div className='col-3 gx-3' key={cardData?.workflowId}>
                         <TemplateCard
                           btnText={cardData?.name}
                           thumbnailImg={toAbsoluteUrl('/media/illustrations/misc/workflowImg.svg')}

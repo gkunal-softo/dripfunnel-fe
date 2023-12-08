@@ -29,10 +29,9 @@ export function Activity() {
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
-  const [isShieldOn, setIsShieldOn] = useState(false)
+  const [isShieldOn, setIsShieldOn] = useState(Boolean(currentUser?.metadata?.profileShield))
   const [userList, setUserList] = useState<[]>()
   const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
-
   const rangeArr = [
     {rangeId: 5, range: 5},
     {rangeId: 10, range: 10},
@@ -72,6 +71,7 @@ export function Activity() {
 
   const getActivity = async () => {
     try {
+      setLoader(true)
       const {
         data: {data: data, success, errors},
       } = await getUserActivity(selectedTeamMember)
@@ -82,7 +82,6 @@ export function Activity() {
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
-        setIsShieldOn(activityShieldEnabled)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -97,7 +96,6 @@ export function Activity() {
   useEffect(() => {
     getActivity()
   }, [])
-
   useEffect(() => {
     if (activityControl && userActivityControl) {
       setSliderValues(userActivityControl)
@@ -255,49 +253,53 @@ export function Activity() {
                   </div>
                 </div>
               </div>
-
-              {loader && <Spinner />}
-              <div className='table table-responsive h-100 pt-8'>
-                <Table className='w-100'>
-                  <tbody>
-                    {userActivityControl &&
-                      userActivityControl.map(
-                        (
-                          [activityKey, activityValue]: [activityKey: string, activityValue: Limit],
-                          index: number
-                        ) => (
-                          <tr className='table-tbody-row' key={activityKey}>
-                            <td>{activityMessage(activityKey)}</td>
-                            <td className='w-75 pt-5'>
-                              <RangeSlider
-                                initialValue={[
-                                  activityValue.userLimit - range,
-                                  activityValue.userLimit,
-                                ]}
-                                difference={range}
-                                perDayLimit={
-                                  currentUser?.metadata?.activityLimit === 'true'
-                                    ? activityValue.limited
-                                    : currentUser?.metadata?.activityLimit === 'false'
-                                    ? activityValue.full
-                                    : 0
-                                }
-                                currentSlider={sliderValues[index]}
-                                userActivityLimitId={userActivityLimitId}
-                                initialRange={initialRange}
-                                setInitialRange={setInitialRange}
-                                fullLimit={activityValue.full}
-                                selectedTeamMember={selectedTeamMember}
-                                currentUser={currentUser}
-                                teamLength={teamLength}
-                              />
-                            </td>
-                            <td>{activityValue.full}</td>
-                          </tr>
-                        )
-                      )}
-                  </tbody>
-                </Table>
+              <div className='position-relative'>
+                {loader && <Spinner />}
+                <div className='table table-responsive h-100 pt-8'>
+                  <Table className='w-100'>
+                    <tbody>
+                      {userActivityControl &&
+                        userActivityControl.map(
+                          (
+                            [activityKey, activityValue]: [
+                              activityKey: string,
+                              activityValue: Limit,
+                            ],
+                            index: number
+                          ) => (
+                            <tr className='table-tbody-row' key={activityKey}>
+                              <td>{activityMessage(activityKey)}</td>
+                              <td className='w-75 pt-5'>
+                                <RangeSlider
+                                  initialValue={[
+                                    activityValue.userLimit - range,
+                                    activityValue.userLimit,
+                                  ]}
+                                  difference={range}
+                                  perDayLimit={
+                                    currentUser?.metadata?.activityLimit === 'true'
+                                      ? activityValue.limited
+                                      : currentUser?.metadata?.activityLimit === 'false'
+                                      ? activityValue.full
+                                      : 0
+                                  }
+                                  currentSlider={sliderValues[index]}
+                                  userActivityLimitId={userActivityLimitId}
+                                  initialRange={initialRange}
+                                  setInitialRange={setInitialRange}
+                                  fullLimit={activityValue.full}
+                                  selectedTeamMember={selectedTeamMember}
+                                  currentUser={currentUser}
+                                  teamLength={teamLength}
+                                />
+                              </td>
+                              <td>{activityValue.full}</td>
+                            </tr>
+                          )
+                        )}
+                    </tbody>
+                  </Table>
+                </div>
               </div>
             </div>
           </div>

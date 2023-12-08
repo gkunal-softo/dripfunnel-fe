@@ -33,7 +33,6 @@ export const BillingModal = ({
   const [loading, setLoading] = useState(false)
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
-  const [plans, setPlans] = useState<any>([])
   const [amount, setAmount] = useState(0)
   const [selectedCurrencyCode, setSelectedCurrencyCode] = useState('inr')
   const [productName, setProductName] = useState('Professional')
@@ -68,18 +67,32 @@ export const BillingModal = ({
     setProRatedData,
     setInvalidCoupon,
     setCouponCode,
+    couponCode,
     setUserToken,
     currencyCode,
     setCurrencyCode,
     selectedCurrency,
     setSelectedCurrency,
     saveAuth,
-    proRatedLoading,
     setProRatedLoading,
+    setTaxBeforeCoupon,
+    setTotal,
+    plans,
+    setPlans,
   } = useAuth()
 
   useEffect(() => {
     if (showBillingModal) {
+      if (plans && !billingData) {
+        setCurrencyCode(plans[0]?.currency_code)
+      } else if (plans && billingData) {
+        setCurrencyCode(billingData?.currency?.toUpperCase())
+      }
+    }
+  }, [showBillingModal])
+
+  useEffect(() => {
+    if (showBillingModal && selectedPlan && selectedPlan.length) {
       setIsContinueClicked(false)
       setActive(selectedPlan[0]?.period_unit)
       setSelected(selectedPlan[0]?.title)
@@ -233,6 +246,13 @@ export const BillingModal = ({
     }
   }
 
+  useEffect(() => {
+    if (billingData) {
+      setCurrencyCode(billingData.currency.toUpperCase())
+      setSelectedCurrency(billingData.currency.toUpperCase())
+    }
+  }, [billingData])
+
   const getAllPlans = async () => {
     try {
       const response = await fetch(`https://api.ipify.org/`)
@@ -241,11 +261,23 @@ export const BillingModal = ({
         data: {data, success, errors},
       } = await getPlans(ip, currencyCode)
       if (success) {
-        setCurrencyCode(data[0].currency_code)
-        setSelectedCurrency(data[0].currency_code)
+        if (!billingData) {
+          setCurrencyCode(data[0].currency_code)
+          setSelectedCurrency(data[0].currency_code)
+        }
         setPlans(data)
       }
     } catch (err) {
+      const {
+        data: {data, success, errors},
+      } = await getPlans(undefined, currencyCode)
+      if (success) {
+        if (!billingData) {
+          setCurrencyCode(data[0].currency_code)
+          setSelectedCurrency(data[0].currency_code)
+        }
+        setPlans(data)
+      }
       console.log(err)
     }
   }
@@ -288,9 +320,11 @@ export const BillingModal = ({
     try {
       const {
         data: {data, success, errors},
-      } = await proceedToProRated(priceId, currencyId === 'inr' ? 'IN' : 'US')
+      } = await proceedToProRated(priceId, currencyId === 'inr' ? 'IN' : 'US', couponCode)
       if (success) {
         setProRatedData(data)
+        setTaxBeforeCoupon(+(data.prorationTax / 100).toFixed(2))
+        setTotal(+(data.prorationTotal / 100).toFixed(2))
       } else {
         setProRatedLoading(false)
       }
@@ -373,6 +407,8 @@ export const BillingModal = ({
           }}
           aria-labelledby='contained-modal-title-vcenter'
           centered
+          backdrop='static'
+          keyboard={false}
         >
           <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
             <div className='fw-bold d-flex flex-row justify-content-between align-items-center w-100'>

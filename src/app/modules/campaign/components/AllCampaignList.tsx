@@ -47,7 +47,7 @@ export const AllCampaignList = () => {
   const [campaignAnalyticsData, setCampaignAnalyticsData] = useState<any>()
   const [isLinkedinCredPresent, setIsLinkedinCredPresent] = useState<boolean>(false)
   const specificGMTTime = new Date(userUpdatedAt)
-  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
+  specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 60)
   const currentGMTTime = new Date()
   const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
   const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
@@ -259,23 +259,25 @@ export const AllCampaignList = () => {
             </div>
           </div>
           <div className='border-gray-200'></div>
-          {getCampaignsLoader && <Spinner />}
-          {campaignsData.length !== 0 ? (
-            <CampaignListTableHead
-              campaignsData={campaignsData}
-              getCampaignsList={getCampaignsList}
-              checkedValue={checkedValue}
-              campaignAnalyticsData={campaignAnalyticsData}
-            />
-          ) : (
-            <div className='p-8 bg-white no-data-radius'>
-              <NoDataPage
-                noDataText={formatMessage({
-                  id: 'No campaigns found. Lets start by creating a new campaign',
-                })}
+          <div className='position-relative'>
+            {getCampaignsLoader && <Spinner background={true} />}
+            {campaignsData.length !== 0 ? (
+              <CampaignListTableHead
+                campaignsData={campaignsData}
+                getCampaignsList={getCampaignsList}
+                checkedValue={checkedValue}
+                campaignAnalyticsData={campaignAnalyticsData}
               />
-            </div>
-          )}
+            ) : (
+              <div className='p-8 bg-white no-data-radius'>
+                <NoDataPage
+                  noDataText={formatMessage({
+                    id: 'No campaigns found. Lets start by creating a new campaign',
+                  })}
+                />
+              </div>
+            )}
+          </div>
         </>
       ) : (
         <>
