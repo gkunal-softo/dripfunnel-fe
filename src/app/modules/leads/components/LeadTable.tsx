@@ -106,10 +106,9 @@ const LeadTable = ({
   }, [leadsCount])
   return (
     <>
-      {' '}
-      {getLeadsLoader && <Spinner />}
       {windowSize.width > 450 ? (
         <div className={`card `}>
+          {getLeadsLoader && <Spinner background={true} />}
           <div className='card-header border-0 p-8'>
             <h3 className='card-title align-items-start flex-column mt-n4'>
               <span className='text-muted fw-semibold fs-14'>
@@ -251,6 +250,7 @@ const LeadTable = ({
         </div>
       ) : (
         <div className={`card `}>
+          {getLeadsLoader && <Spinner background={true} />}
           <div className='card-header border-0 pt-5'>
             <h3 className='card-title align-items-start flex-column'>
               <span className='card-label fw-bold fs-3 mb-1'>Leads</span>

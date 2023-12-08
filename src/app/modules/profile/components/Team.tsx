@@ -210,7 +210,7 @@ export const Team = ({
                       user.role === Roles.OWNER ? (
                         <>
                           <tr key={user.userId}>
-                            <td className='pt-4 min-w-175px'>
+                            <td className='min-w-175px'>
                               {user.firstName} {user.lastName}
                             </td>
                             <td className=' min-w-175px'>{RolesName[user.role]}</td>

@@ -53,11 +53,24 @@
   top: 0;
   bottom: 0px;
   transform: translate(50%);
-  border-left-width: 4px;
-  border-left-style: solid;
-  border-left-color: #f5f8fa;
+  border-left-width: 1px;
+  border-left-style: dashed;
+  border-left-color: #145da3;
 }
-
+.timeline-horizontal-line {
+  display: block;
+  content: ' ';
+  justify-content: center;
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 50%;
+  transform: translate(50%);
+  border-bottom-width: 1px;
+  border-bottom-style: dashed;
+  border-bottom-color: #145da3;
+  width: 120%;
+}
 .timeline-update-first {
   height: 50%;
   top: 50%;
@@ -124,4 +137,18 @@
 
 .team-dropdown {
   width: 200px;
+}
+
+.pill-color {
+  background-color: #145da3;
+}
+
+.text-grey {
+  color: #808080;
+}
+.text-blue {
+  color: #145da3;
+}
+.img-border {
+  border-radius: 50%;
 }

@@ -316,6 +316,8 @@
   "Share Link Status Updated Successfully": "Share Link Status Updated Successfully",
   "Share Link deleted successfully": "Share Link deleted successfully",
   "GLOBAL.TOOLTIP.MESSAGE_NODE": "Please enter the message you want to send to the leads of this campaign",
+  "GLOBAL.TOOLTIP.TITLE_INMAIL": "Please enter the title for your InMail message",
+  "GLOBAL.TOOLTIP.TITLE_INMAIL_ALTERNATE": "Please enter the title for your alternate message",
   "Last Modified": "Last Modified",
   "Recent visits": "Recent visits",
   "Create": "Create",
@@ -1059,5 +1061,6 @@
   "LinkedIn Email": "LinkedIn Email",
   "We'll email you a link to reset your password.": "We'll email you a link to reset your password.",
   "Forgot your password?": "Forgot your password?",
-  "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards"
+  "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards",
+  "Card Address is updated successsfully": "Card Address is updated successsfully"
 }
