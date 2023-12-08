@@ -174,11 +174,12 @@
   color: var(--orange-color);
 }
 
-.card-digits::before {
-  content: '• ';
-  color: #808080;
-  display: inline;
-  padding-right: 10px;
+.dot {
+  height: 5px;
+  min-width: 5px;
+  max-width: 5px;
+  background-color: var(--gray-color);
+  border-radius: 50%;
 }
 .card-brand {
   background-color: #d9d9d9;
