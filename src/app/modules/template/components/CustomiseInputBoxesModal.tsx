@@ -11,6 +11,7 @@ import {useAuth} from '../../auth'
 import TextInput from '../../widgets/components/Input/TextInput'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
+import {CharacterLimits} from '../core/_contants'
 export const CustomiseInputBoxesModal = ({
   openInputBoxModal,
   setOpenInputBoxModal,
@@ -51,6 +52,8 @@ export const CustomiseInputBoxesModal = ({
   const [alternateMsgTitle, setAlternateMsgTitle] = useState<string>('')
   const [inmailMsg, setInmailMsg] = useState<string>('')
   const [inmailAltMsg, setInmailAltMsg] = useState<string>('')
+  const [primaryCharacterCount, setPrimaryCharacterCount] = useState<number>(0)
+  const [secondaryCharacterCount, setSecondaryCharacterCount] = useState<number>(0)
 
   const handleInputFocus = (event: any) => {
     if (event.target.id) {
@@ -117,9 +120,31 @@ export const CustomiseInputBoxesModal = ({
       const priorInmailMsgData = JSON.parse(primaryMsg)
       setMsgTitle(priorInmailMsgData?.title)
       setInmailMsg(priorInmailMsgData?.message)
+      if (priorInmailMsgData?.message?.length) {
+        setPrimaryCharacterCount(priorInmailMsgData?.message?.length)
+      } else {
+        setPrimaryCharacterCount(0)
+      }
       let priorInmailAltMsgData = JSON.parse(secondaryMsg)
       setAlternateMsgTitle(priorInmailAltMsgData?.title)
       setInmailAltMsg(priorInmailAltMsgData?.message)
+      if (priorInmailAltMsgData?.message?.length) {
+        setSecondaryCharacterCount(priorInmailAltMsgData?.message?.length)
+      } else {
+        setSecondaryCharacterCount(0)
+      }
+    } else {
+      if (primaryMsg?.length) {
+        setPrimaryCharacterCount(primaryMsg.length)
+      } else {
+        setPrimaryCharacterCount(0)
+      }
+
+      if (secondaryMsg?.length) {
+        setSecondaryCharacterCount(secondaryMsg.length)
+      } else {
+        setSecondaryCharacterCount(0)
+      }
     }
   }, [workflowActionType])
 
@@ -248,13 +273,22 @@ export const CustomiseInputBoxesModal = ({
                 }`}
                 id='message'
                 name='message'
+                maxLength={
+                  workflowActionType === 'INMAIL'
+                    ? CharacterLimits.INMAIL_LIMIT
+                    : workflowActionType === 'MESSAGE'
+                    ? CharacterLimits.MESSAGE_LIMIT
+                    : CharacterLimits.SEND_INVITE_LIMIT
+                }
                 placeholder={formatMessage({id: 'Message'})}
                 onChange={(e) => {
                   if (workflowActionType === 'INMAIL') {
                     setInmailMsg(e.target.value)
-                    // setMsgErr(false)
+                    setPrimaryCharacterCount(e.target.value.length)
+                    setMsgErr(false)
                   } else {
                     setPrimaryMsg(e.target.value)
+                    setPrimaryCharacterCount(e.target.value.length)
                     setMsgErr(false)
                   }
                 }}
@@ -263,6 +297,15 @@ export const CustomiseInputBoxesModal = ({
                 onFocus={handleInputFocus}
                 rows={4}
               ></textarea>
+              <div id='the-count'>
+                <span id='current'>{primaryCharacterCount}</span>
+                <span id='maximum'>
+                  {workflowActionType === 'INMAIL' && `/${CharacterLimits.INMAIL_LIMIT}`}
+                  {workflowActionType === 'MESSAGE' && `/${CharacterLimits.MESSAGE_LIMIT}`}
+                  {workflowActionType === 'SEND_AN_INVITE' &&
+                    `/${CharacterLimits.SEND_INVITE_LIMIT}`}
+                </span>
+              </div>
               {msgErr && (
                 <p className='text-danger'>{formatMessage({id: 'Please enter message.'})}</p>
               )}
@@ -327,20 +370,38 @@ export const CustomiseInputBoxesModal = ({
                       required
                       className='form-control font-size-14 font-weight-400 fw-bold'
                       id='alternateMsg'
+                      maxLength={
+                        workflowActionType === 'INMAIL'
+                          ? CharacterLimits.INMAIL_LIMIT
+                          : workflowActionType === 'MESSAGE'
+                          ? CharacterLimits.MESSAGE_LIMIT
+                          : CharacterLimits.SEND_INVITE_LIMIT
+                      }
                       name='alternateMsg'
                       rows={4}
                       placeholder={formatMessage({id: 'Alternative Message'})}
                       onChange={(e) => {
                         if (workflowActionType === 'INMAIL') {
                           setInmailAltMsg(e.target.value)
+                          setSecondaryCharacterCount(e.target.value.length)
                         } else {
                           setSecondaryMsg(e.target.value)
+                          setSecondaryCharacterCount(e.target.value.length)
                         }
                       }}
                       value={workflowActionType === 'INMAIL' ? inmailAltMsg : secondaryMsg}
                       ref={textAreaRefSecondaryMsg}
                       onFocus={handleInputFocus}
                     ></textarea>
+                    <div id='the-count'>
+                      <span id='current'>{secondaryCharacterCount}</span>
+                      <span id='maximum'>
+                        {workflowActionType === 'INMAIL' && `/${CharacterLimits.INMAIL_LIMIT}`}
+                        {workflowActionType === 'MESSAGE' && `/${CharacterLimits.MESSAGE_LIMIT}`}
+                        {workflowActionType === 'SEND_AN_INVITE' &&
+                          `/${CharacterLimits.SEND_INVITE_LIMIT}`}
+                      </span>
+                    </div>
                     {secondaryMsgErr && (
                       <p className='text-danger'>
                         {formatMessage({
