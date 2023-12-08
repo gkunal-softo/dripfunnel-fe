@@ -159,8 +159,8 @@ export function Template() {
           </Tab>
         }
         <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
-          {workflowLoader && <Spinner />}
-          <div>
+          <div className='position-relative'>
+            {workflowLoader && <Spinner background={true} />}
             {workflowUserData.length !== 0 ? (
               <>
                 <div className='gap-3 mt-4'>

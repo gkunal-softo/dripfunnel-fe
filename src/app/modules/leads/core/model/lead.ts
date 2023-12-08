@@ -3,6 +3,7 @@ export type Lead = {
   firstName: string
   lastName: string
   profileLinkedInURL: string
+  linkedInProfileImageUrl: string
 }
 
 export type LeadDataObject = {
