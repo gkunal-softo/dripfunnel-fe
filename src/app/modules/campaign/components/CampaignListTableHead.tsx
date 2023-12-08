@@ -63,30 +63,32 @@ export const CampaignListTableHead = ({
       {windowSize.width > 450 ? (
         <div className='table-responsive'>
           <table className='table table-hover campaigns-table'>
-            {campaignList.map((item: campaignObject) => (
-              <>
-                <CampaignListTableBody
-                  key={item.campaignId}
-                  name={item.name}
-                  campaignId={item.campaignId}
-                  progressPercent={'40'}
-                  listOfLeads={'1'}
-                  allLeads={'55'}
-                  acceptanceRate={item.acceptanceRate}
-                  replyRate={item.replyRate}
-                  createdAtDate={item.createdAt}
-                  status={item.status}
-                  getCampaignsList={getCampaignsList}
-                  leadlistCount={item.leadlistCount}
-                  totalLeadsCount={item.totalLeadsCount}
-                  checkedValue={checkedValue}
-                  user={item.user}
-                  leadLists={item.leadLists}
-                  totalExpectedLeads={item.totalExpectedLeads}
-                />
-                <div className='mt-5'></div>
-              </>
-            ))}
+            <tbody>
+              {campaignList.map((item: campaignObject) => (
+                <>
+                  <CampaignListTableBody
+                    key={item.campaignId}
+                    name={item.name}
+                    campaignId={item.campaignId}
+                    progressPercent={'40'}
+                    listOfLeads={'1'}
+                    allLeads={'55'}
+                    acceptanceRate={item.acceptanceRate}
+                    replyRate={item.replyRate}
+                    createdAtDate={item.createdAt}
+                    status={item.status}
+                    getCampaignsList={getCampaignsList}
+                    leadlistCount={item.leadlistCount}
+                    totalLeadsCount={item.totalLeadsCount}
+                    checkedValue={checkedValue}
+                    user={item.user}
+                    leadLists={item.leadLists}
+                    totalExpectedLeads={item.totalExpectedLeads}
+                  />
+                  <div className='mt-5'></div>
+                </>
+              ))}
+            </tbody>
           </table>
         </div>
       ) : (
