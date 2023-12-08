@@ -356,7 +356,7 @@ export function User({
                       )}
                     </div>
                     <div className='d-md-flex justify-content-end align-items-end button-margin'>
-                      <div className='d-grid me-3 mt-5 pt-2'>
+                      <div className='d-grid me-md-3 mt-5 pt-2 mb-4 mb-md-0'>
                         <BasicButton
                           buttonText={formatMessage({id: 'Change password'})}
                           onClick={() => setConfirmModalShow(true)}
@@ -373,7 +373,7 @@ export function User({
                         isValid={formik.isValid}
                         buttonText={formatMessage({id: 'Save Changes'})}
                         loading={loading}
-                        width={2}
+                        width={1}
                         widthLoading={2}
                         height={40}
                         marginButtom='mb-0'
