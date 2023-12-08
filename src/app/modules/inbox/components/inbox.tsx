@@ -216,7 +216,7 @@ export const Inbox = () => {
                 />{' '}
               </div>
               <div className='d-flex'>
-                <div>
+                <div className='d-flex'>
                   <img
                     className=''
                     src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
