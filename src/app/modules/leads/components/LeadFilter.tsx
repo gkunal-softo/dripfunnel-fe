@@ -148,7 +148,7 @@ const LeadFilter = ({
               </Dropdown.Menu>
             </Dropdown>
           </div> */}
-              <div className='w-25  '>
+              <div className='w-140px'>
                 <select
                   className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
                   onChange={(e) => handleLeadListChange(parseInt(e.target.value))}
@@ -163,7 +163,7 @@ const LeadFilter = ({
                 </select>
               </div>
 
-              <div className='w-25  '>
+              <div className='w-140px'>
                 <select
                   className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
                   onChange={(e) => handleChangeCampaign(parseInt(e.target.value))}
