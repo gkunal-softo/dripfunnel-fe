@@ -227,7 +227,7 @@ const LeadFilter = ({
                   />
                   <input
                     type='text'
-                    className='bg-body form-control form-control-flush ps-10 height-36px rounded font-weight-400 text-clrA1'
+                    className='bg-body form-control form-control-flush ps-10 height-36px rounded font-weight-400 text-clrA1 border border-secondary'
                     name='search'
                     placeholder={formatMessage({id: 'Search...'})}
                     data-kt-search-element='input'
