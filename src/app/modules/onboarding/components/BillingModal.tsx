@@ -597,7 +597,9 @@ export const BillingModal = ({
                                   {' '}
                                   {formatMessage({id: '*No Credit card required'})}{' '}
                                 </div>
-                                <div className={`text-center free-trial mt-4 fw-bold`}>
+                                <div
+                                  className={`text-center free-trial mt-4 fw-bold text-white text-dark`}
+                                >
                                   {featureItem?.trial_period}{' '}
                                   {featureItem?.trial_period > 1
                                     ? `${featureItem?.trial_period_unit}`

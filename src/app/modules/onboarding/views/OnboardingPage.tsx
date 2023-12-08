@@ -139,7 +139,9 @@ export const OnboardingPage = () => {
               <div className='d-flex justify-content-center align-items-center  text-black my-5'>
                 <div className='company-container container-border d-flex flex-column justify-content-center w-lg-35 px-17'>
                   <div className='font-size-24'>
-                    <span className='fw-bold'>{formatMessage({id: 'Choose plan'})}</span>
+                    <span className='fw-bold text-white text-dark'>
+                      {formatMessage({id: 'Choose plan'})}
+                    </span>
                   </div>
                   <div className='mt-8'>
                     <div className='d-flex flex-row justify-content-start'>
@@ -147,21 +149,21 @@ export const OnboardingPage = () => {
                         <div className='d-flex justify-content-start'>
                           <img src={plant} className='plant mb-1' alt='plant' />
                           <div className='d-flex flex-column mb-2'>
-                            <span className='font-size-20 fw-bold m-0 mb-2'>
+                            <span className='font-size-20 fw-bold m-0 mb-2 text-white text-dark'>
                               {selectedPlan[0]?.title}
                               {active && (
-                                <span className='mx-2 font-size-16'>
+                                <span className='mx-2 font-size-16 text-white text-dark'>
                                   ({active.charAt(0).toUpperCase() + active.slice(1) + 'ly'})
                                 </span>
                               )}
                             </span>
-                            <span className='font-size-18 fw-semibold fst-italic'>
+                            <span className='font-size-18 fw-semibold fst-italic text-white text-dark'>
                               {formatMessage({
                                 id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit} Free trial`,
                               })}
                             </span>
                             <span className='d-flex align-items-center gap-2'>
-                              <p className='m-0 text-muted credit-button mt-1'>
+                              <p className='m-0 text-muted credit-button mt-1 text-white '>
                                 {' '}
                                 {formatMessage({id: '*No Credit Card Required'})}
                               </p>
@@ -179,7 +181,7 @@ export const OnboardingPage = () => {
                         </div>
                         <div className='mt-6 pe-8'>
                           {selectedPlan[0]?.features?.map((feature: any, index: number) => (
-                            <li className='plan-list' key={index}>
+                            <li className='plan-list text-white text-dark' key={index}>
                               {feature.title === 'Daily Activity Limit (Full)' ||
                               feature.title === 'Daily Activity Limit (Limited)' ? (
                                 <OverlayTrigger
@@ -249,7 +251,9 @@ export const OnboardingPage = () => {
                 <div className='d-flex justify-content-center align-items-center text-black'>
                   <div className='company-container d-flex flex-column justify-content-center py-10 w-90 px-10'>
                     <div className='font-size-20'>
-                      <span className='fw-bold'>{formatMessage({id: 'Choose plan'})}</span>
+                      <span className='fw-bold text-white'>
+                        {formatMessage({id: 'Choose plan'})}
+                      </span>
                     </div>
                     <div className=' mt-8'>
                       <div className='d-flex flex-row justify-content-start'>
@@ -257,19 +261,19 @@ export const OnboardingPage = () => {
                           <div className='d-flex justify-content-start'>
                             <img src={plant} className='plant mt-4' alt='plant' />
                             <div className='d-flex flex-column mb-2'>
-                              <h2 className='font-size-16 fw-bold m-0 mb-2'>
+                              <h2 className='font-size-16 fw-bold m-0 mb-2 text-white'>
                                 {selectedPlan[0]?.title}
                               </h2>
-                              <span className='mx-2 font-size-16'>
+                              <span className='mx-2 font-size-16 text-white'>
                                 ({active.charAt(0).toUpperCase() + active.slice(1) + 'ly'})
                               </span>
-                              <span className='font-size-14 fw-semibold fst-italic'>
+                              <span className='font-size-14 fw-semibold fst-italic text-white'>
                                 {formatMessage({
                                   id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit} Free trial`,
                                 })}
                               </span>
                               <div>
-                                <span className='d-flex align-items-center gap-2'>
+                                <span className='d-flex align-items-center gap-2 text-white'>
                                   <p className='m-0 text-muted credit-button mt-2'>
                                     {' '}
                                     {formatMessage({id: '*No Credit Card Required'})}
@@ -287,7 +291,7 @@ export const OnboardingPage = () => {
                               </Link>
                             </div>
                           </div>
-                          <div className='mt-6 pe-8'>
+                          <div className='mt-6 pe-8 text-white'>
                             {selectedPlan[0]?.features?.map((feature: any, index: number) => (
                               <li className='plan-list' key={index}>
                                 {feature.title}
