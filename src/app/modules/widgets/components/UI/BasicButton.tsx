@@ -70,7 +70,7 @@ export const BasicButton = ({
     >
       {!loading && (
         <span
-          className={`indicator-label font-size-14`}
+          className={`indicator-label font-size-14 text-nowrap`}
           style={{
             color: textColor,
           }}

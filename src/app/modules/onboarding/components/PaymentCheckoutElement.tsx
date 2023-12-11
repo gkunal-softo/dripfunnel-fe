@@ -69,7 +69,7 @@ export const PaymentCheckoutElement = ({
     <>
       <PaymentElement />
       {currencyCode === 'USD' && <AddressElement options={{mode: 'billing'}} />}
-      <Modal.Footer>
+      <Modal.Footer className='px-0 border-top-0'>
         <div>
           <BasicButton
             buttonText={formatMessage({id: 'Proceed to pay'})}

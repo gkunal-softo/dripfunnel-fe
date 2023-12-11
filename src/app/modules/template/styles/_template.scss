@@ -303,8 +303,6 @@
 }
 
 .template-col {
-  min-width: 256px;
-  max-width: 280px;
   min-height: 290px;
   flex-grow: 1;
 }
@@ -533,8 +531,8 @@
     right: 2rem;
   }
   .template-col {
-    min-width: 171px;
-    max-width: 208px;
+    min-width: 166px !important;
+    max-width: 200px !important;
   }
   .workflow-edit-mobile {
     display: block;
