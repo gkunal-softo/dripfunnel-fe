@@ -421,7 +421,7 @@ export const CampaignListTableBody = ({
                   <div
                     className='
                     h-6px
-                    complete rounded-pill px-4 pb-6 pt-2'
+                    campaign-complete rounded-pill px-4 pb-6 pt-2'
                   >
                     <p className='font-size-10 font-weight-500 m-0'>{user?.email}</p>
                   </div>
