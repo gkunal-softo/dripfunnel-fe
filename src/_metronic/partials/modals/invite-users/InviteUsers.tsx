@@ -83,7 +83,7 @@ const InviteUsers: FC = () => {
       access: '2',
     },
     {
-      avatar: '/media/avatars/300-21.jpg',
+      avatar: '',
       name: 'Ethan Wilder',
       email: 'ethan@loop.com.au',
       access: '1',

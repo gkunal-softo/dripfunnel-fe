@@ -176,7 +176,7 @@ const defaultUserInfos: Array<UserInfoModel> = [
   },
   {
     name: 'Ethan Wilder',
-    avatar: 'avatars/300-21.jpg',
+    avatar: '',
     email: 'ethan@loop.com.au',
     position: 'Accountant',
     online: true,
