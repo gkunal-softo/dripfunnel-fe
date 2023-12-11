@@ -250,8 +250,10 @@ export const CampaignListTableBody = ({
                   </span>
                 </p>
               </div>
+              {!scrapeCompleted && status === campaignStatus.ACTIVE && (
+                <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
+              )}
               <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
-              {!scrapeCompleted && <BarLoader color='#E88B5B' loading={true} width={65} />}
             </td>
             <td className='pt-md-13'>
               <div className='d-flex justify-content-md-start'>

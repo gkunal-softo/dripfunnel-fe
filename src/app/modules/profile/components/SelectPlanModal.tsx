@@ -13,6 +13,7 @@ export const SelectPlanModal = ({
   setPriceId,
   runCardDetailsApi,
   runUserDetailsApi,
+  modalText,
 }: {
   selectPlanModal: boolean
   setSelectPlanModal: React.Dispatch<React.SetStateAction<boolean>>
@@ -21,6 +22,7 @@ export const SelectPlanModal = ({
   setPriceId: React.Dispatch<React.SetStateAction<string>>
   runCardDetailsApi: boolean
   runUserDetailsApi: boolean
+  modalText: string
 }) => {
   const {formatMessage} = useIntl()
   const {getBillingDetailsAPI} = useGetBillingData()
@@ -50,11 +52,7 @@ export const SelectPlanModal = ({
             <h2>{formatMessage({id: 'Upgrade plan'})}</h2>
           </Modal.Header>
           <Modal.Body>
-            <div>
-              {formatMessage({
-                id: 'Your current plan (Starter) does not support the Team feature. Please upgrade your subscription to access this.',
-              })}
-            </div>
+            <div>{modalText}</div>
           </Modal.Body>
           <Modal.Footer>
             <BasicButton

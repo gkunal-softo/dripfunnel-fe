@@ -89,8 +89,8 @@ export function Template() {
 
   return (
     <>
-      <div className='card p-8'>
-        <div className='title d-flex justify-content-between'>
+      <div className='card p-md-8 mb-5 p-4'>
+        <div className=' campaign-heading-mobile'>
           <PageHeading
             title={formatMessage({id: 'Workflow'})}
             description={formatMessage({
@@ -100,7 +100,7 @@ export function Template() {
             breadcrumbs={profileBreadCrumbs}
             breadcrumbTitle={formatMessage({id: 'Workflow'})}
           ></PageHeading>
-          <div>
+          <div className='campaign-button-mobile'>
             <BasicButton
               buttonText={formatMessage({id: 'Create Workflow'})}
               onClick={() => setOpenCreateWorkflowModal(true)}

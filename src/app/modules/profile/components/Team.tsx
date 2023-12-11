@@ -14,6 +14,7 @@ import {useTimeZone} from '../../../hooks/useTimeZone'
 import {Roles} from '../core/_constants'
 import {resendInvite} from '../../auth/core/_requests'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
+import {SelectPlanModal} from './SelectPlanModal'
 
 export const Team = ({
   key,
@@ -22,6 +23,8 @@ export const Team = ({
   getUserList,
   getPendingUsers,
   billingData,
+  runCardDetailsApi,
+  runUserDetailsApi,
 }: {
   key: number
   userList: any
@@ -29,6 +32,8 @@ export const Team = ({
   getUserList: any
   getPendingUsers: any
   billingData: any
+  runCardDetailsApi?: boolean
+  runUserDetailsApi?: boolean
 }) => {
   const {formatMessage} = useIntl()
   const [showKebabMenu, setShowKebabMenu] = useState(false)
@@ -47,9 +52,11 @@ export const Team = ({
   const [getUserApiSpinner, setUserApiSpinner] = useState(false)
   const [showDeletePendingInvites, setShowPendingInvites] = useState(false)
   const [selectedInviteId, setSelectedInviteId] = useState<any>()
+  const [selectPlanModal, setSelectPlanModal] = useState<boolean>(false)
   const {getDateValue} = useDateFormat()
   const {getTimeValue} = useTimeFormat()
-  const {setUserToken, saveAuth, currentUser} = useAuth()
+  const {setUserToken, saveAuth, currentUser, setBillingData, setShowBillingModal, setPriceId} =
+    useAuth()
 
   const UpdateTransferOwnership = async () => {
     try {
@@ -158,20 +165,52 @@ export const Team = ({
       <div className='card-body'>
         <div className='row d-flex'>
           <div className='col-md-6 col-12'>
-            <h4 className='card-label fs-5'>{formatMessage({id: 'User & Roles'})}</h4>
-            <p className='pt-3'>{formatMessage({id: 'Roles of registered Users'})}</p>
+            <h4 className='card-label fs-5'>{formatMessage({id: 'My Team'})}</h4>
+            <p className='pt-3'>{formatMessage({id: 'Manage your team members'})}</p>
           </div>
           <div className='col-12 d-md-flex flex-md-row justify-content-end col-md-6'>
             <div className='row mt-3'>
               <div className='col-12'>
                 <button
-                  className='btn btn_bg_color text-white font-size-13 custom-button'
+                  className='btn btn_bg_color text-white font-size-13'
                   onClick={() => {
-                    setAddModal(true)
-                    setFlag(false)
+                    if (
+                      currentUser?.metadata?.members &&
+                      parseInt(currentUser?.metadata?.members, 10) !== 1 &&
+                      userList.length < parseInt(currentUser?.metadata?.members, 10)
+                    ) {
+                      setAddModal(true)
+                      setFlag(false)
+                    } else if (
+                      currentUser?.metadata?.members &&
+                      parseInt(currentUser?.metadata?.members, 10) !== 1 &&
+                      userList.length >= parseInt(currentUser?.metadata?.members, 10)
+                    ) {
+                      toast.error(formatMessage({id: 'Please reach out to our customer support'}))
+                    } else if (
+                      currentUser?.metadata?.members &&
+                      parseInt(currentUser?.metadata?.members, 10) == 1
+                    ) {
+                      setSelectPlanModal(true)
+                    }
                   }}
                 >
-                  {formatMessage({id: 'Add New User'})}
+                  <div className='d-flex'>
+                    <img
+                      src={toAbsoluteUrl('/media/icons/investor/whiteLock.svg')}
+                      alt='lock icon'
+                      width={15}
+                      className={`me-2 ${
+                        currentUser?.metadata?.team === 'true' &&
+                        currentUser?.metadata?.members &&
+                        parseInt(currentUser?.metadata?.members, 10) !== 1
+                          ? 'd-none'
+                          : 'd-block'
+                      }`}
+                      height={15}
+                    />
+                    {formatMessage({id: 'Add New User'})}
+                  </div>
                 </button>
                 <UserModal
                   title={formatMessage({id: 'Add New User'})}
@@ -183,6 +222,18 @@ export const Team = ({
                   getPendingUsers={getPendingUsers}
                   billingData={billingData}
                 />
+                <SelectPlanModal
+                  selectPlanModal={selectPlanModal}
+                  setSelectPlanModal={setSelectPlanModal}
+                  setShowBillingModal={setShowBillingModal}
+                  setBillingData={setBillingData}
+                  setPriceId={setPriceId}
+                  runCardDetailsApi={!runCardDetailsApi}
+                  runUserDetailsApi={!runUserDetailsApi}
+                  modalText={formatMessage({
+                    id: `Your current plan (${currentUser?.plan}) does not support more than one user in a team. Please upgrade your subscription to access this.`,
+                  })}
+                ></SelectPlanModal>
               </div>
             </div>
           </div>
@@ -330,50 +381,53 @@ export const Team = ({
         </div>
       </div>
 
-      <div className='card-body'>
-        <div className='row d-flex'>
-          <div className='col-md-6 col-12'>
-            <h4 className='card-label fs-5'>{formatMessage({id: 'Pending Invites'})}</h4>
-          </div>
-        </div>
-        <div className='row'>
-          <div className='col-12'>
-            <div className='table table-responsive custom-table mt-4'>
-              <table className='w-100'>
-                <thead>
-                  <tr className='custom-thead font-size-12 font-weight-400'>
-                    <td className='pb-4'>{formatMessage({id: 'Name'})}</td>
-                    <td className='pb-4'>{formatMessage({id: 'Role'})}</td>
-                    <td className='pb-4'>{formatMessage({id: 'Email Address'})}</td>
-                    <td className='pb-4'>
-                      <div className='d-flex gap-2'>
-                        <p>{formatMessage({id: 'Invited At'})}</p>
-                      </div>
-                    </td>
-                    <td className='text-center pb-4'>{formatMessage({id: 'Action'})}</td>
-                  </tr>
-                </thead>
-                <tbody className='font-size-13 font-weight-400'>
-                  {pendingUserList.map((user: any, index: number) => (
-                    <>
-                      <tr key={user.userId}>
-                        <td className='pt-4'>
-                          {user.name} {showUserId}
+      {currentUser?.metadata?.team === 'true' &&
+        currentUser?.metadata?.members &&
+        parseInt(currentUser?.metadata?.members, 10) !== 1 && (
+          <div className='card-body'>
+            <div className='row d-flex'>
+              <div className='col-md-6 col-12'>
+                <h4 className='card-label fs-5'>{formatMessage({id: 'Pending Invites'})}</h4>
+              </div>
+            </div>
+            <div className='row'>
+              <div className='col-12'>
+                <div className='table table-responsive custom-table mt-4'>
+                  <table className='w-100'>
+                    <thead>
+                      <tr className='custom-thead font-size-12 font-weight-400'>
+                        <td className='pb-4'>{formatMessage({id: 'Name'})}</td>
+                        <td className='pb-4'>{formatMessage({id: 'Role'})}</td>
+                        <td className='pb-4'>{formatMessage({id: 'Email Address'})}</td>
+                        <td className='pb-4'>
+                          <div className='d-flex gap-2'>
+                            <p>{formatMessage({id: 'Invited At'})}</p>
+                          </div>
                         </td>
-                        <td className=' min-w-175px'>{RolesName[user.role]}</td>
-                        <td>
-                          {user.email} {user.userId}
-                        </td>
-                        <td>
-                          {(getDateValue(user.updatedAt?.toString())
-                            ? getDateValue(user.updatedAt?.toString())
-                            : DateTime.fromISO(user.updatedAt).toFormat('dd MMM, yyyy')) +
-                            ' ' +
-                            (getTimeValue(user.updatedAt?.toString())
-                              ? getTimeValue(user.updatedAt?.toString())
-                              : DateTime.fromISO(user.updatedAt).toFormat('H:m:s'))}
-                        </td>
-                        {/* <td
+                        <td className='text-center pb-4'>{formatMessage({id: 'Action'})}</td>
+                      </tr>
+                    </thead>
+                    <tbody className='font-size-13 font-weight-400'>
+                      {pendingUserList.map((user: any, index: number) => (
+                        <>
+                          <tr key={user.userId}>
+                            <td className='pt-4'>
+                              {user.name} {showUserId}
+                            </td>
+                            <td className=' min-w-175px'>{RolesName[user.role]}</td>
+                            <td>
+                              {user.email} {user.userId}
+                            </td>
+                            <td>
+                              {(getDateValue(user.updatedAt?.toString())
+                                ? getDateValue(user.updatedAt?.toString())
+                                : DateTime.fromISO(user.updatedAt).toFormat('dd MMM, yyyy')) +
+                                ' ' +
+                                (getTimeValue(user.updatedAt?.toString())
+                                  ? getTimeValue(user.updatedAt?.toString())
+                                  : DateTime.fromISO(user.updatedAt).toFormat('H:m:s'))}
+                            </td>
+                            {/* <td
                           className='text-center text-primary cursor-pointer'
                           onClick={() => {
                             setShowPendingInvites(true)
@@ -382,59 +436,60 @@ export const Team = ({
                         >
                           {formatMessage({id: 'Delete'})}
                         </td> */}
-                        <td className='text-center p-0 min-w-175px'>
-                          <div className='w-100 d-flex justify-content-center position-relative'>
-                            <div id='remove-investor'>
-                              <Dropdown.Toggle
-                                className='bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark'
-                                onClick={() => {
-                                  setShowKebabMenu(!showKebabMenu)
-                                  setShowUserId(user.inviteId)
-                                }}
-                              ></Dropdown.Toggle>
-                            </div>
-                            {showKebabMenu && user.inviteId === showUserId && (
-                              <div
-                                className={`card h-120px shadow rounded ${
-                                  index === 0 ? 'team-kebab-menu' : 'kebab-menu-dropdown'
-                                } cursor-pointer`}
-                              >
-                                <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
-                                  <div
-                                    className='m-0'
+                            <td className='text-center p-0 min-w-175px'>
+                              <div className='w-100 d-flex justify-content-center position-relative'>
+                                <div id='remove-investor'>
+                                  <Dropdown.Toggle
+                                    className='bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark'
                                     onClick={() => {
-                                      handleResendInvite({email: user.email})
+                                      setShowKebabMenu(!showKebabMenu)
+                                      setShowUserId(user.inviteId)
                                     }}
-                                  >
-                                    {formatMessage({id: 'Resend invitation'})}
-                                    {showKebabMenu} {user.userId}
-                                  </div>
+                                  ></Dropdown.Toggle>
                                 </div>
-                                <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                {showKebabMenu && user.inviteId === showUserId && (
                                   <div
-                                    className='m-0'
-                                    onClick={() => {
-                                      setShowPendingInvites(true)
-                                      setSelectedInviteId(user.inviteId)
-                                    }}
+                                    className={`card h-120px shadow rounded ${
+                                      index === 0 ? 'team-kebab-menu' : 'kebab-menu-dropdown'
+                                    } cursor-pointer`}
                                   >
-                                    {formatMessage({id: 'Revoke invitation'})}
+                                    <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                      <div
+                                        className='m-0'
+                                        onClick={() => {
+                                          handleResendInvite({email: user.email})
+                                        }}
+                                      >
+                                        {formatMessage({id: 'Resend invitation'})}
+                                        {showKebabMenu} {user.userId}
+                                      </div>
+                                    </div>
+                                    <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
+                                      <div
+                                        className='m-0'
+                                        onClick={() => {
+                                          setShowPendingInvites(true)
+                                          setSelectedInviteId(user.inviteId)
+                                        }}
+                                      >
+                                        {formatMessage({id: 'Revoke invitation'})}
+                                      </div>
+                                    </div>
                                   </div>
-                                </div>
+                                )}
                               </div>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                      <div></div>
-                    </>
-                  ))}
-                </tbody>
-              </table>
+                            </td>
+                          </tr>
+                          <div></div>
+                        </>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
+        )}
 
       <div>
         <Modal

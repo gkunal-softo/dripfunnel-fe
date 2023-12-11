@@ -324,7 +324,7 @@ const ToolbarWrapper = () => {
       >
         {location.pathname.includes('settings') && (
           <>
-            <div className='card p-8 w-100'>
+            <div className='card p-md-8 w-100 p-4'>
               <PageHeading
                 title={formatMessage({id: 'Settings'})}
                 description={formatMessage({
@@ -348,9 +348,9 @@ const ToolbarWrapper = () => {
                   setRunCardDetailsApi(true)
                 } else if (tab === 3) {
                   setTransactionDetails(true)
-                } else if (tab === 4 && (selected === 'Starter' || selected === 'Professional')) {
+                } else if (tab === 4 && currentUser?.metadata?.team === 'false') {
                   setSelectPlanModal(true)
-                } else if (tab === 4) {
+                } else if (tab === 4 && currentUser?.metadata?.team === 'true') {
                   setTeamTabData(true)
                 } else if (tab === 5) {
                   setRunTimezoneApi(true)
@@ -424,10 +424,7 @@ const ToolbarWrapper = () => {
                           alt='lock icon'
                           width={15}
                           className={`me-2  ${
-                            billingData?.productName === 'Starter' ||
-                            billingData?.productName === 'Professional'
-                              ? 'd-block'
-                              : 'd-none'
+                            currentUser?.metadata?.team === 'true' ? 'd-none' : 'd-block'
                           }`}
                           height={15}
                         />
@@ -440,8 +437,7 @@ const ToolbarWrapper = () => {
                   currentUser?.role === 'member' ? 'd-none' : 'd-block'
                 }`}
               >
-                {(billingData?.productName !== 'Starter' ||
-                  billingData?.productName === 'Professional') && (
+                {currentUser?.metadata?.team === 'true' && (
                   <div className='mt-4'>
                     <Team
                       key={key}
@@ -450,6 +446,8 @@ const ToolbarWrapper = () => {
                       getUserList={getUsersList}
                       getPendingUsers={getPendingUserList}
                       billingData={billingData}
+                      runCardDetailsApi={runCardDetailsApi}
+                      runUserDetailsApi={runUserDetailsApi}
                     />
                   </div>
                 )}
@@ -477,6 +475,9 @@ const ToolbarWrapper = () => {
         setPriceId={setPriceId}
         runCardDetailsApi={runCardDetailsApi}
         runUserDetailsApi={runUserDetailsApi}
+        modalText={formatMessage({
+          id: 'Your current plan (Starter) does not support the Team feature. Please upgrade your subscription to access this.',
+        })}
       ></SelectPlanModal>
     </div>
   )

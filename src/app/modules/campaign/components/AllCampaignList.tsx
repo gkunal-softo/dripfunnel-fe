@@ -223,7 +223,7 @@ export const AllCampaignList = () => {
                 breadcrumbs={profileBreadCrumbs}
                 breadcrumbTitle={formatMessage({id: 'Campaign'})}
               ></PageHeading>
-              <div className='d-flex align-items-md-end flex-md-column ms-4'>
+              <div className='d-flex align-items-md-end flex-md-column'>
                 <div className='d-flex'>
                   <BasicButton
                     buttonText={formatMessage({id: 'Create Campaign'})}
@@ -281,7 +281,7 @@ export const AllCampaignList = () => {
         </>
       ) : (
         <>
-          <div className='card p-8 mb-5'>
+          <div className='card p-md-8 mb-5 p-4'>
             <div className='campaign-heading-mobile'>
               <PageHeading
                 title={formatMessage({id: 'Campaign'})}
