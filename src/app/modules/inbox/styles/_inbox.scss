@@ -39,3 +39,38 @@
 .text-grey-color {
   color: #808080;
 }
+
+.bg-color {
+  background-color: #145da3;
+}
+
+.chat-container {
+  width: 65%;
+  height: 100vh;
+  overflow-y: auto;
+}
+.chat-container::-webkit-scrollbar {
+  display: none;
+}
+.chat-container {
+  scrollbar-width: none;
+}
+
+.sender-message-content {
+  border-radius: 8px 0px 8px 8px;
+}
+.receiver-message-content {
+  border-radius: 0px 8px 8px 8px;
+}
+
+.message-content {
+  max-width: 75%;
+}
+
+.chat-input {
+  height: 40px;
+}
+
+.status-dropdown {
+  width: 220px;
+}

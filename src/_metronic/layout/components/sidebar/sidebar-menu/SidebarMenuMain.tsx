@@ -36,9 +36,9 @@ const SidebarMenuMain = () => {
 
       <SidebarMenuItem
         to='/inbox'
-        icon='/media/icons/sidebar/leadsWhite.svg'
-        activeIcon='/media/icons/sidebar/leadsBlue.svg'
-        hoverIcon='/media/icons/sidebar/leads.svg'
+        icon='/media/icons/sidebar/inbox.svg'
+        activeIcon='/media/icons/sidebar/inboxBlue.svg'
+        hoverIcon='/media/icons/sidebar/inboxOrange.svg'
         title={intl.formatMessage({id: 'Inbox'})}
         fontIcon='bi-layers'
       />
