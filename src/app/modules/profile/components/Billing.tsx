@@ -176,7 +176,7 @@ export function Billing({
           <div className='card-body'>
             <span className='card-label fs-5 fw-bold '>{formatMessage({id: 'Billing'})}</span>
             <div className='d-flex flex-column flex-md-row justify-content-between'>
-              <div className='d-flex flex-column col-md-6'>
+              <div className='d-flex flex-column col-6 me-6'>
                 <div className='d-flex flex-column col-md-6 w-100'>
                   <div className='row bg-gray-100 mx-0 gap-3 padding-16px mt-5 mb-5 mb-md-0'>
                     <div className='d-flex border-bottom border-secondary border-2 p-0 dark-border'>
@@ -300,7 +300,7 @@ export function Billing({
                     </div>
                   )}
                 </div>
-                <div className='d-flex mt-5 gap-3 flex-wrap'>
+                <div className='d-flex mt-5 gap-3'>
                   <BasicButton
                     buttonText={
                       billingData?.status === Status.CANCELED ||
