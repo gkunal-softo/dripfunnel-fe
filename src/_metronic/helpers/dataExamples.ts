@@ -162,7 +162,7 @@ const defaultUserInfos: Array<UserInfoModel> = [
   },
   {
     name: 'John Miller',
-    avatar: 'avatars/300-13.jpg',
+    avatar: '',
     email: 'miller@mapple.com',
     position: 'Project Manager',
     online: false,

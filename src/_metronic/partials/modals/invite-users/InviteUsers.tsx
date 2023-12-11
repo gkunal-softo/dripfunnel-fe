@@ -71,7 +71,7 @@ const InviteUsers: FC = () => {
       access: '3',
     },
     {
-      avatar: '/media/avatars/300-13.jpg',
+      avatar: '',
       name: 'John Miller',
       email: 'miller@mapple.com',
       access: '3',
