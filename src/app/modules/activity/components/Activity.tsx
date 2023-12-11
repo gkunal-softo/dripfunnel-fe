@@ -166,7 +166,7 @@ export function Activity() {
 
   return (
     <>
-      <div className='card p-8'>
+      <div className='card p-md-8 p-4'>
         <PageHeading
           title={formatMessage({id: 'Activity Control'})}
           description={formatMessage({
