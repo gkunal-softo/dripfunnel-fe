@@ -35,7 +35,8 @@ export const SelectWorkflowPage = ({
   const [key, setKey] = useState(1)
   const [selectedCardId, setSelectedCardId] = useState<string>('')
   const [loader, setLoader] = useState<boolean>()
-
+  const [dynamicWidth, setDynamicWidth] = useState<string>('252px')
+  const ref = React.useRef<HTMLDivElement>(null)
   const selectWorkFlow = (id: string) => {
     setSaveBtnWorkflow(false)
     setSelectedCardId(id)
@@ -109,8 +110,40 @@ export const SelectWorkflowPage = ({
 
   useEffect(() => {
     getSystemTemplates()
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
   }, [])
+  const calculateSystemWidth = () => {
+    const containerWidth = ref.current
+    if (containerWidth) {
+      const width = containerWidth.offsetWidth
+      const [width0, width1, width2, width3, width4] = [2, 3, 4, 5, 6].map(
+        (factor) => width / factor
+      )
 
+      const minWidth = 216
+      const maxWidth = 300
+
+      const validWidths = [width0, width1, width2, width3, width4].filter(
+        (w) => w >= minWidth && w <= maxWidth
+      )
+      if (validWidths.length > 0) {
+        const bestWidth = Math.min(...validWidths)
+        return `${bestWidth}px`
+      } else {
+        return '252px'
+      }
+    } else {
+      return '252px'
+    }
+  }
+  const handleResize = () => {
+    const newDynamicWidth = calculateSystemWidth()
+    setDynamicWidth(newDynamicWidth)
+  }
   return (
     <>
       <div className='gap-2 w-100 p-8'>
@@ -143,9 +176,9 @@ export const SelectWorkflowPage = ({
           >
             {
               <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
-                <div>
+                <div className='position-relative' ref={ref}>
                   <div className='gap-3 mt-4'>
-                    <div className='row g-5 d-flex align-content-stretch flex-wrap'>
+                    <div className='row g-5 d-flex jsutify-content-start align-content-stretch flex-wrap'>
                       {!loader ? (
                         !systemTemplates.length ? (
                           <NoDataPage
@@ -155,7 +188,11 @@ export const SelectWorkflowPage = ({
                           />
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
-                            <div className='col px-3 template-col' key={item.workflowId}>
+                            <div
+                              className='col px-3 template-col'
+                              key={item.workflowId}
+                              style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                            >
                               <button
                                 className='btn p-0 m-0 w-100'
                                 onClick={() => selectWorkFlow(item.workflowId)}
@@ -185,9 +222,9 @@ export const SelectWorkflowPage = ({
               </Tab>
             }
             <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
-              <div>
+              <div className='position-relative' ref={ref}>
                 <div className='gap-3 mt-4'>
-                  <div className='row g-5 d-flex align-content-stretch flex-wrap'>
+                  <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
                     {loader ? (
                       <div className='spinner'>
                         <Spinner />
@@ -198,7 +235,11 @@ export const SelectWorkflowPage = ({
                       />
                     ) : (
                       userTemplates?.map((item: workflowAction) => (
-                        <div className='col px-3 template-col' key={item.workflowId}>
+                        <div
+                          className='col px-2 template-col'
+                          key={item.workflowId}
+                          style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                        >
                           <button
                             className='btn p-0 m-0 w-100'
                             onClick={() => selectWorkFlow(item.workflowId)}

@@ -31,9 +31,7 @@ const Item3: FC = () => {
               data-bs-boundary='window'
               data-bs-placement='top'
               title='Jan Hummer'
-            >
-              <img src={toAbsoluteUrl('/media/avatars/300-23.jpg')} alt='img' />
-            </div>
+            ></div>
           </div>
         </div>
 

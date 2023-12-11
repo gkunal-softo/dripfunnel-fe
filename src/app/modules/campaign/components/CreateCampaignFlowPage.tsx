@@ -85,7 +85,7 @@ export const CreateCampaignFlowPage = () => {
         id='kt_create_account_stepper'
       >
         <div className='card gap-5 w-100 p-4 rounded-3'>
-          <div className='d-flex flex-row gap-md-20 gap-10 w-100 px-4 mt-1 justify-content-between'>
+          <div className='d-flex flex-row w-100 px-4 mt-1 justify-content-between'>
             <div className='stepper-item current' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
                 <div className='stepper-icon w-40px h-40px ms-md-0 ms-n8'>
@@ -93,7 +93,9 @@ export const CreateCampaignFlowPage = () => {
                   <span className='stepper-number'>{formatMessage({id: '1'})}</span>
                 </div>
                 <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2 text-align-start'>
-                  <h3 className='stepper-title font-size-13'>{formatMessage({id: 'Step 1'})}</h3>
+                  <h3 className='stepper-title font-size-13 text-nowrap'>
+                    {formatMessage({id: 'Step 1'})}
+                  </h3>
 
                   <div className='stepper-desc fw-semibold font-size-12'>
                     {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&

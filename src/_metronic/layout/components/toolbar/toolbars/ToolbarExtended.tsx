@@ -26,9 +26,6 @@ const ToolbarExtended: FC = () => {
           {/* end::User */}
 
           {/* begin::User */}
-          <div className='symbol symbol-circle symbol-35px'>
-            <img src={toAbsoluteUrl('/media/avatars/300-1.jpg')} alt='' />
-          </div>
           {/* end::User */}
 
           {/* begin::User */}

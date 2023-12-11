@@ -23,16 +23,6 @@ const Item2: FC = () => {
 
           <div className='d-flex align-items-center mt-1 fs-6'>
             <div className='text-muted me-2 fs-7'>Sent at 4:23 PM by</div>
-
-            <div
-              className='symbol symbol-circle symbol-25px'
-              data-bs-toggle='tooltip'
-              data-bs-boundary='window'
-              data-bs-placement='top'
-              title='Alan Nilson'
-            >
-              <img src={toAbsoluteUrl('/media/avatars/300-1.jpg')} alt='img' />
-            </div>
           </div>
         </div>
       </div>
