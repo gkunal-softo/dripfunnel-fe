@@ -17,18 +17,6 @@ const InviteUsers: FC = () => {
       access: '1',
     },
     {
-      avatar: '/media/avatars/300-1.jpg',
-      name: 'Max Smith',
-      email: 'max@kt.com',
-      access: '3',
-    },
-    {
-      avatar: '/media/avatars/300-1.jpg',
-      name: 'Sean Bean',
-      email: 'sean@dellito.com',
-      access: '2',
-    },
-    {
       avatar: '/media/avatars/300-25.jpg',
       name: 'Brian Cox',
       email: 'brian@exchange.com',
