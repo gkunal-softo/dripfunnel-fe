@@ -303,43 +303,49 @@ export const AllCampaignList = () => {
                   padding='12px 16px'
                 />
               </div>
-              <div className='active-only-mobile d-flex justify-content-end align-items-center text-black'>
-                <input
-                  id='activeOnlyCheckbox'
-                  className='form-check-input custom-checkbox'
-                  type='checkbox'
-                  checked={checkedValue}
-                  onChange={(e) => handleToggleResponseClick(e)}
-                />
-                <label className='font-size-12 ms-2 me-1'>
-                  {formatMessage({id: 'Active only'})}
-                </label>
-                {campaignsData.length !== 0 && (
-                  <ToolTipUI
-                    tooltipText={formatMessage({
-                      id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACTIVE_FILTER',
-                    })}
-                  />
+              <div className='active-only-mobile d-flex justify-content-end align-items-center text-black gap-3'>
+                {(campaignsData.length !== 0 || checkedValue) && (
+                  <>
+                    <input
+                      id='activeOnlyCheckbox'
+                      className='form-check-input custom-checkbox'
+                      type='checkbox'
+                      checked={checkedValue}
+                      onChange={(e) => handleToggleResponseClick(e)}
+                    />
+                    <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
+
+                    <div className='mb-1'>
+                      <ToolTipUI
+                        tooltipText={formatMessage({
+                          id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACTIVE_FILTER',
+                        })}
+                      />
+                    </div>
+                  </>
                 )}
               </div>
             </div>
           </div>
-          {campaignsData.length !== 0 ? (
-            <CampaignListTableHead
-              campaignsData={campaignsData}
-              getCampaignsList={getCampaignsList}
-              checkedValue={checkedValue}
-              campaignAnalyticsData={campaignAnalyticsData}
-            />
-          ) : (
-            <div className='p-8 bg-white no-data-radius'>
-              <NoDataPage
-                noDataText={formatMessage({
-                  id: 'No campaigns found. Lets start by creating a new campaign',
-                })}
+          <div className='position-relative'>
+            {getCampaignsLoader && <Spinner background={true} />}
+            {campaignsData.length !== 0 ? (
+              <CampaignListTableHead
+                campaignsData={campaignsData}
+                getCampaignsList={getCampaignsList}
+                checkedValue={checkedValue}
+                campaignAnalyticsData={campaignAnalyticsData}
               />
-            </div>
-          )}
+            ) : (
+              <div className='p-8 bg-white no-data-radius'>
+                <NoDataPage
+                  noDataText={formatMessage({
+                    id: 'No campaigns found. Lets start by creating a new campaign',
+                  })}
+                />
+              </div>
+            )}
+          </div>
         </>
       )}
       <LinkedInModal
