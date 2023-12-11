@@ -6,6 +6,7 @@ import {useAuth} from '../../auth'
 import {Status} from '../../../core/_constants'
 import {applyCouponDiscount, handleDownGradeApi, proceedToProRated} from '../core/_requests'
 import {toast} from 'react-toastify'
+import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 
 export const BillingSummaryModal = ({
   currentPeriodEnd,
@@ -421,7 +422,14 @@ export const BillingSummaryModal = ({
           )}
 
           <div className='d-flex justify-content-between font-weight-500'>
-            <span className='font-size-16 fw-400'>{formatMessage({id: 'Coupon Code'})}</span>
+            <span className='font-size-16 fw-400'>
+              {formatMessage({id: 'Coupon Code'})}
+              <ToolTipUI
+                tooltipText={formatMessage({
+                  id: 'Unlock exclusive savings with a coupon code, contact us for personalized discounts!',
+                })}
+              />
+            </span>
             <div className='d-flex flex-row'>
               <div className='d-flex flex-column'>
                 <input
