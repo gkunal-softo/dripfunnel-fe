@@ -103,7 +103,7 @@ const LeadsHome = () => {
 
   return (
     <>
-      <div className='card p-8 mb-4'>
+      <div className='card p-md-8 mb-4 p-4'>
         <PageHeading
           title={formatMessage({id: 'Leads'})}
           description={formatMessage({

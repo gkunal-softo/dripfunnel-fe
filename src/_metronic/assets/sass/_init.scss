@@ -204,8 +204,9 @@ input[type='date']::-webkit-calendar-picker-indicator {
   border-radius: 4px !important;
 }
 .rb-tabs,
-.rb-tabs .rb-tabs-header1 {
+.rb-tabs .rb-tabs-header {
   width: 100%;
+  overflow-x: scroll;
 }
 
 .padding-16px {

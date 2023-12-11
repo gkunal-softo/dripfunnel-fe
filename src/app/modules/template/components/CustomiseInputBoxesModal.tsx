@@ -1,4 +1,4 @@
-import React, {Dispatch, SetStateAction, useRef, useState} from 'react'
+import React, {Dispatch, SetStateAction, useEffect, useRef, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
@@ -8,6 +8,10 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
 import Accordion from 'react-bootstrap/Accordion'
 import {useAuth} from '../../auth'
+import TextInput from '../../widgets/components/Input/TextInput'
+import {Form, Formik} from 'formik'
+import * as Yup from 'yup'
+import {CharacterLimits} from '../core/_contants'
 export const CustomiseInputBoxesModal = ({
   openInputBoxModal,
   setOpenInputBoxModal,
@@ -42,10 +46,14 @@ export const CustomiseInputBoxesModal = ({
   const {formatMessage} = useIntl()
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null)
   const textAreaRefSecondaryMsg = useRef<HTMLTextAreaElement | null>(null)
-  const {workflowActionValue} = useAuth()
-
   // useStates
   const [lastfocussedId, setLastfocussedId] = useState<string>('')
+  const [msgTitle, setMsgTitle] = useState<string>('')
+  const [alternateMsgTitle, setAlternateMsgTitle] = useState<string>('')
+  const [inmailMsg, setInmailMsg] = useState<string>('')
+  const [inmailAltMsg, setInmailAltMsg] = useState<string>('')
+  const [primaryCharacterCount, setPrimaryCharacterCount] = useState<number>(0)
+  const [secondaryCharacterCount, setSecondaryCharacterCount] = useState<number>(0)
 
   const handleInputFocus = (event: any) => {
     if (event.target.id) {
@@ -64,7 +72,11 @@ export const CustomiseInputBoxesModal = ({
 
     const updatedMsg = `${messageStart}${variable}${messageEnd}`
 
-    setPrimaryMsg(updatedMsg)
+    if (workflowActionType === 'INMAIL') {
+      setInmailMsg(updatedMsg)
+    } else {
+      setPrimaryMsg(updatedMsg)
+    }
 
     setTimeout(() => {
       const newSelectionStart = startPos + variable.length
@@ -86,8 +98,11 @@ export const CustomiseInputBoxesModal = ({
 
     const updatedMsg = `${messageStart}${variable}${messageEnd}`
 
-    setSecondaryMsg(updatedMsg)
-
+    if (workflowActionType === 'INMAIL') {
+      setInmailAltMsg(updatedMsg)
+    } else {
+      setSecondaryMsg(updatedMsg)
+    }
     setTimeout(() => {
       const newSelectionStart = startPos + variable.length
       const newSelectionEnd = startPos + variable.length
@@ -99,6 +114,56 @@ export const CustomiseInputBoxesModal = ({
   // useStates
   const [isOpenVariables, setIsOpenVariables] = useState<boolean>(false)
   const ref = React.useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (workflowActionType === 'INMAIL') {
+      const priorInmailMsgData = JSON.parse(primaryMsg)
+      setMsgTitle(priorInmailMsgData?.title)
+      setInmailMsg(priorInmailMsgData?.message)
+      if (priorInmailMsgData?.message?.length) {
+        setPrimaryCharacterCount(priorInmailMsgData?.message?.length)
+      } else {
+        setPrimaryCharacterCount(0)
+      }
+      let priorInmailAltMsgData = JSON.parse(secondaryMsg)
+      setAlternateMsgTitle(priorInmailAltMsgData?.title)
+      setInmailAltMsg(priorInmailAltMsgData?.message)
+      if (priorInmailAltMsgData?.message?.length) {
+        setSecondaryCharacterCount(priorInmailAltMsgData?.message?.length)
+      } else {
+        setSecondaryCharacterCount(0)
+      }
+    } else {
+      if (primaryMsg?.length) {
+        setPrimaryCharacterCount(primaryMsg.length)
+      } else {
+        setPrimaryCharacterCount(0)
+      }
+
+      if (secondaryMsg?.length) {
+        setSecondaryCharacterCount(secondaryMsg.length)
+      } else {
+        setSecondaryCharacterCount(0)
+      }
+    }
+  }, [workflowActionType])
+
+  useEffect(() => {
+    if (workflowActionType === 'INMAIL') {
+      const dataPrimary = {
+        title: msgTitle,
+        message: inmailMsg,
+      }
+      const jsonPrimaryData = JSON.stringify(dataPrimary)
+      setPrimaryMsg(jsonPrimaryData)
+      const dataSecondary = {
+        title: alternateMsgTitle,
+        message: inmailAltMsg,
+      }
+      const jsonSecondaryData = JSON.stringify(dataSecondary)
+      setSecondaryMsg(jsonSecondaryData)
+    }
+  }, [workflowActionType, msgTitle, alternateMsgTitle, inmailMsg, inmailAltMsg])
   return (
     <>
       <div ref={ref}>
@@ -181,6 +246,22 @@ export const CustomiseInputBoxesModal = ({
               </div>
             </div>
             <div>
+              {workflowActionType === 'INMAIL' && (
+                <div>
+                  <label htmlFor='uploadLink' className='form-label fw-normal'>
+                    {formatMessage({id: 'Title'})}
+                  </label>
+                  <ToolTipUI tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.TITLE_INMAIL'})} />
+                  <input
+                    className='form-control font-size-14 font-weight-400 mb-3'
+                    id='title'
+                    name='title'
+                    placeholder={formatMessage({id: 'Title for message'})}
+                    onChange={(e) => setMsgTitle(e.target.value)}
+                    value={msgTitle}
+                  />
+                </div>
+              )}
               <label htmlFor='uploadLink' className='form-label fw-normal'>
                 {formatMessage({id: 'Message'})}
               </label>
@@ -192,16 +273,39 @@ export const CustomiseInputBoxesModal = ({
                 }`}
                 id='message'
                 name='message'
+                maxLength={
+                  workflowActionType === 'INMAIL'
+                    ? CharacterLimits.INMAIL_LIMIT
+                    : workflowActionType === 'MESSAGE'
+                    ? CharacterLimits.MESSAGE_LIMIT
+                    : CharacterLimits.SEND_INVITE_LIMIT
+                }
                 placeholder={formatMessage({id: 'Message'})}
                 onChange={(e) => {
-                  setPrimaryMsg(e.target.value)
-                  setMsgErr(false)
+                  if (workflowActionType === 'INMAIL') {
+                    setInmailMsg(e.target.value)
+                    setPrimaryCharacterCount(e.target.value.length)
+                    setMsgErr(false)
+                  } else {
+                    setPrimaryMsg(e.target.value)
+                    setPrimaryCharacterCount(e.target.value.length)
+                    setMsgErr(false)
+                  }
                 }}
-                value={primaryMsg}
+                value={workflowActionType === 'INMAIL' ? inmailMsg : primaryMsg}
                 ref={textAreaRef}
                 onFocus={handleInputFocus}
                 rows={4}
               ></textarea>
+              <div id='the-count'>
+                <span id='current'>{primaryCharacterCount}</span>
+                <span id='maximum'>
+                  {workflowActionType === 'INMAIL' && `/${CharacterLimits.INMAIL_LIMIT}`}
+                  {workflowActionType === 'MESSAGE' && `/${CharacterLimits.MESSAGE_LIMIT}`}
+                  {workflowActionType === 'SEND_AN_INVITE' &&
+                    `/${CharacterLimits.SEND_INVITE_LIMIT}`}
+                </span>
+              </div>
               {msgErr && (
                 <p className='text-danger'>{formatMessage({id: 'Please enter message.'})}</p>
               )}
@@ -244,20 +348,60 @@ export const CustomiseInputBoxesModal = ({
                         {formatMessage({id: 'Country'})}
                       </button>
                     </div>
+                    {workflowActionType === 'INMAIL' && (
+                      <div>
+                        <label htmlFor='uploadLink' className='form-label fw-normal'>
+                          {formatMessage({id: 'Title'})}
+                        </label>
+                        <ToolTipUI
+                          tooltipText={formatMessage({id: 'GLOBAL.TOOLTIP.TITLE_INMAIL_ALTERNATE'})}
+                        />
+                        <input
+                          className='form-control font-size-14 font-weight-400 mb-3'
+                          id='title-alternate'
+                          name='title-alternate'
+                          placeholder={formatMessage({id: 'Title for alternate message'})}
+                          onChange={(e) => setAlternateMsgTitle(e.target.value)}
+                          value={alternateMsgTitle}
+                        />
+                      </div>
+                    )}
                     <textarea
                       required
                       className='form-control font-size-14 font-weight-400 fw-bold'
                       id='alternateMsg'
+                      maxLength={
+                        workflowActionType === 'INMAIL'
+                          ? CharacterLimits.INMAIL_LIMIT
+                          : workflowActionType === 'MESSAGE'
+                          ? CharacterLimits.MESSAGE_LIMIT
+                          : CharacterLimits.SEND_INVITE_LIMIT
+                      }
                       name='alternateMsg'
                       rows={4}
                       placeholder={formatMessage({id: 'Alternative Message'})}
                       onChange={(e) => {
-                        setSecondaryMsg(e.target.value)
+                        if (workflowActionType === 'INMAIL') {
+                          setInmailAltMsg(e.target.value)
+                          setSecondaryCharacterCount(e.target.value.length)
+                        } else {
+                          setSecondaryMsg(e.target.value)
+                          setSecondaryCharacterCount(e.target.value.length)
+                        }
                       }}
-                      value={secondaryMsg}
+                      value={workflowActionType === 'INMAIL' ? inmailAltMsg : secondaryMsg}
                       ref={textAreaRefSecondaryMsg}
                       onFocus={handleInputFocus}
                     ></textarea>
+                    <div id='the-count'>
+                      <span id='current'>{secondaryCharacterCount}</span>
+                      <span id='maximum'>
+                        {workflowActionType === 'INMAIL' && `/${CharacterLimits.INMAIL_LIMIT}`}
+                        {workflowActionType === 'MESSAGE' && `/${CharacterLimits.MESSAGE_LIMIT}`}
+                        {workflowActionType === 'SEND_AN_INVITE' &&
+                          `/${CharacterLimits.SEND_INVITE_LIMIT}`}
+                      </span>
+                    </div>
                     {secondaryMsgErr && (
                       <p className='text-danger'>
                         {formatMessage({
