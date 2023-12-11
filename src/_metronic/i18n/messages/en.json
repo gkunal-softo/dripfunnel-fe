@@ -1115,5 +1115,14 @@
   "Campaign updated successfully": "Campaign updated successfully",
   "Active campaign cannot be deleted": "Active campaign cannot be deleted",
   "Campaign Deleted successfully": "Campaign Deleted successfully",
-  "Workflow Selected successfully": "Workflow Selected successfully"
+  "Workflow Selected successfully": "Workflow Selected successfully",
+  "Enter first name": "Enter first name",
+  "Enter last name": "Enter last name",
+  "Email verification": "Email verification",
+  "To complete your account setup, please click the verification link sent to your email. Check your inbox(including spam folder) for the email.": "To complete your account setup, please click the verification link sent to your email. Check your inbox(including spam folder) for the email.",
+  "Resend verification link": "Resend verification link",
+  "Back to signup": "Back to signup",
+  "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to  - monthly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to  - monthly and charged afterwards",
+  "Open Gmail": "Open Gmail",
+  "Unlock exclusive savings with a coupon code, contact us for personalized discounts!": "Unlock exclusive savings with a coupon code, contact us for personalized discounts!"
 }
