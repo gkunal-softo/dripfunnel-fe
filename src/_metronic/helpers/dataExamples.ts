@@ -112,7 +112,7 @@ const defaultUserInfos: Array<UserInfoModel> = [
   },
   {
     name: 'Francis Mitcham',
-    avatar: 'avatars/300-9.jpg',
+    avatar: '',
     email: 'f.mitcham@kpmg.com.au',
     position: 'Software Arcitect',
     online: false,

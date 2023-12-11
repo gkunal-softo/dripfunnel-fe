@@ -29,7 +29,7 @@ const InviteUsers: FC = () => {
       access: '2',
     },
     {
-      avatar: '/media/avatars/300-9.jpg',
+      avatar: '',
       name: 'Francis Mitcham',
       email: 'f.mitcham@kpmg.com.au',
       access: '3',
