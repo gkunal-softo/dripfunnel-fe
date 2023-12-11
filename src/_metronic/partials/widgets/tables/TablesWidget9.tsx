@@ -357,9 +357,7 @@ const TablesWidget9: React.FC<Props> = ({className}) => {
                 </td>
                 <td>
                   <div className='d-flex align-items-center'>
-                    <div className='symbol symbol-45px me-5'>
-                      <img src={toAbsoluteUrl('/media/avatars/300-23.jpg')} alt='' />
-                    </div>
+                    <div className='symbol symbol-45px me-5'></div>
                     <div className='d-flex justify-content-start flex-column'>
                       <a href='#' className='text-dark fw-bold text-hover-primary fs-6'>
                         Kevin Leonard

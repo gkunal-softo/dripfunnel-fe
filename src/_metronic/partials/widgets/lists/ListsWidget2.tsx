@@ -96,9 +96,6 @@ const ListsWidget2: React.FC<Props> = ({className}) => {
         {/* begin::Item */}
         <div className='d-flex align-items-center'>
           {/* begin::Avatar */}
-          <div className='symbol symbol-50px me-5'>
-            <img src={toAbsoluteUrl('/media/avatars/300-23.jpg')} className='' alt='' />
-          </div>
           {/* end::Avatar */}
           {/* begin::Text */}
           <div className='flex-grow-1'>

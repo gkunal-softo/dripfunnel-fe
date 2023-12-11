@@ -47,7 +47,7 @@ const InviteUsers: FC = () => {
       access: '1',
     },
     {
-      avatar: '/media/avatars/300-23.jpg',
+      avatar: '',
       name: 'Dan Wilson',
       email: 'dam@consilting.com',
       access: '3',

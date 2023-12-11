@@ -212,9 +212,7 @@ const Group: FC = () => {
 
               <div className='d-flex flex-stack py-4'>
                 <div className='d-flex align-items-center'>
-                  <div className='symbol symbol-45px symbol-circle'>
-                    <img alt='Pic' src={toAbsoluteUrl('/media/avatars/300-23.jpg')} />
-                  </div>
+                  <div className='symbol symbol-45px symbol-circle'></div>
 
                   <div className='ms-5'>
                     <a href='#' className='fs-5 fw-bolder text-gray-900 text-hover-primary mb-2'>
@@ -279,9 +277,7 @@ const Group: FC = () => {
                 <div className='symbol symbol-35px symbol-circle'>
                   <span className='symbol-label bg-light-primary text-primary 40px'>N</span>
                 </div>
-                <div className='symbol symbol-35px symbol-circle'>
-                  <img alt='Pic' src={toAbsoluteUrl('/media/avatars/300-23.jpg')} />
-                </div>
+                <div className='symbol symbol-35px symbol-circle'></div>
                 <a
                   href='#'
                   className='symbol symbol-35px symbol-circle'

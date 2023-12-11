@@ -134,7 +134,7 @@ const defaultUserInfos: Array<UserInfoModel> = [
   },
   {
     name: 'Dan Wilson',
-    avatar: 'avatars/300-23.jpg',
+    avatar: '',
     email: 'dam@consilting.com',
     position: 'Web Desinger',
     online: false,

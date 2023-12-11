@@ -194,9 +194,7 @@ const TablesWidget4: React.FC<Props> = ({className}) => {
                   </tr>
                   <tr>
                     <td>
-                      <div className='symbol symbol-50px'>
-                        <img src={toAbsoluteUrl('/media/avatars/300-23.jpg')} alt='' />
-                      </div>
+                      <div className='symbol symbol-50px'></div>
                     </td>
                     <td>
                       <a href='#' className='text-dark fw-bold text-hover-primary mb-1 fs-6'>
