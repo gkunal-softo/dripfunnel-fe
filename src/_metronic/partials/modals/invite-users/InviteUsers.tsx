@@ -5,7 +5,7 @@ import {KTSVG, toAbsoluteUrl} from '../../../helpers'
 const InviteUsers: FC = () => {
   const users = [
     {
-      avatar: '/media/avatars/300-6.jpg',
+      avatar: '',
       name: 'Emma Smith',
       email: 'e.smith@kpmg.com.au',
       access: '1',

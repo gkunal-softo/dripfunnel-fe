@@ -77,7 +77,7 @@ export interface UserInfoModel {
 const defaultUserInfos: Array<UserInfoModel> = [
   {
     name: 'Emma Smith',
-    avatar: 'avatars/300-6.jpg',
+    avatar: '',
     email: 'e.smith@kpmg.com.au',
     position: 'Art Director',
     online: false,

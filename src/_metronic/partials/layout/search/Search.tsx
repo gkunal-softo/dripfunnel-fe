@@ -163,10 +163,6 @@ const Search: FC = () => {
                   href='/#'
                   className='d-flex text-dark text-hover-primary align-items-center mb-5'
                 >
-                  <div className='symbol symbol-40px me-4'>
-                    <img src={toAbsoluteUrl('/media/avatars/300-6.jpg')} alt='' />
-                  </div>
-
                   <div className='d-flex flex-column justify-content-start fw-bold'>
                     <span className='fs-6 fw-bold'>Karina Clark</span>
                     <span className='fs-7 fw-bold text-muted'>Marketing Manager</span>
