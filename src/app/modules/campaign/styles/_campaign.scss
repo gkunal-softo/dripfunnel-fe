@@ -15,20 +15,13 @@
   color: var(--orange-color) !important;
 }
 
-.campaigns-table tbody tr td {
-  padding-left: 8px;
-  padding-right: 8px;
-}
-
 .campaigns-table thead tr th {
   padding-left: 12px;
   padding-right: 14px;
 }
 
 .campaigns-table tbody tr td:first-child {
-  padding-left: 26px;
-  padding-right: 12px;
-  min-width: 290px;
+  min-width: 220px;
   border-radius: 10px 0 0 10px;
 }
 .campaign-row {
@@ -79,33 +72,7 @@
 }
 
 .campaigns-table tbody tr td:last-child {
-  padding-left: 16px;
-  padding-right: 12px;
   border-radius: 0 10px 10px 0;
-}
-
-.campaigns-table tbody tr td:nth-child(2) {
-  width: 20%;
-}
-
-.campaigns-table tbody tr td:nth-child(3) {
-  width: 20%;
-}
-
-.campaigns-table tbody tr td:nth-child(4) {
-  width: 20%;
-}
-
-.campaigns-table tbody tr td:nth-child(5) {
-  width: 20%;
-}
-
-.campaigns-table tbody tr td:nth-child(6) {
-  width: 30%;
-}
-
-.campaigns-table tbody tr td:nth-child(7) {
-  width: 30%;
 }
 
 .campaigns-table tbody .progress .progress-bar {
@@ -117,7 +84,7 @@
 }
 
 .campaigns-table tbody .table-body-fix-text {
-  color: #d6d6d6;
+  color: var(--gray-color) !important;
 }
 
 .campaigns-table tbody .progress-bar-text {
@@ -156,6 +123,7 @@
   box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
   padding: 9px;
   border-radius: 0.625rem;
+  z-index: 9999;
 }
 
 .slider {
@@ -241,7 +209,7 @@
 
 .workflow-Card-Wrapper {
   box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
+  border-radius: 0.625rem;
 
   .workflow-card-body {
     padding: 12px 12px 12px 16px;
@@ -452,8 +420,8 @@
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1) !important;
   overflow: hidden;
   position: absolute;
-  top: 55%;
-  right: 3%;
+  top: 0;
+  right: 0;
   width: 100px;
   z-index: 1;
 }
@@ -517,9 +485,8 @@
 }
 
 .bottom-bar {
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
-  color: var(--);
+  border-bottom-left-radius: 0.625rem;
+  border-bottom-right-radius: 0.625rem;
 }
 
 .box {
