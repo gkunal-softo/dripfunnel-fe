@@ -148,7 +148,7 @@ const defaultUserInfos: Array<UserInfoModel> = [
   },
   {
     name: 'Ana Crown',
-    avatar: 'avatars/300-12.jpg',
+    avatar: '',
     email: 'ana.cf@limtel.com',
     position: 'Customer Relationship',
     online: false,

@@ -59,7 +59,7 @@ const InviteUsers: FC = () => {
       access: '2',
     },
     {
-      avatar: '/media/avatars/300-12.jpg',
+      avatar: '',
       name: 'Ana Crown',
       email: 'ana.cf@limtel.com',
       access: '1',
@@ -89,7 +89,7 @@ const InviteUsers: FC = () => {
       access: '1',
     },
     {
-      avatar: '/media/avatars/300-12.jpg',
+      avatar: '',
       name: 'Ana Crown',
       email: 'ana.cf@limtel.com',
       access: '3',
