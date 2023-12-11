@@ -120,7 +120,6 @@ export const CampaignAnalyticsSection = () => {
         <>
           {' '}
           <div className='table-responsive bar mb-4'>
-            {/* <table className='table table-hover campaigns-table'> */}
             <AnalyticsRow
               key='1'
               data={campaignData}
@@ -130,7 +129,6 @@ export const CampaignAnalyticsSection = () => {
               getCampaignData={getCampaignData}
             />
             <AnalyticsDataCards details={campaignDetails} />
-            {/* </table> */}
           </div>
           <div className='bg-white bar'>
             <AnalyticsTabSection campaignData={campaignData} getCampaignData={getCampaignData} />
