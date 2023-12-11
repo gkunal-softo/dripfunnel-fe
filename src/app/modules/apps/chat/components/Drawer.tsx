@@ -67,7 +67,7 @@ const Drawer: FC = () => {
         </div>
         <div className='col-md-6 col-xxl-4'>
           <Card1
-            avatar='/media/avatars/300-25.jpg'
+            avatar=''
             name='Brian Cox'
             job='UI/UX Designer'
             avgEarnings='$14,560'
