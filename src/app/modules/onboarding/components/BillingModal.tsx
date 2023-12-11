@@ -16,6 +16,7 @@ import {PlanCycle} from '../core/_constants'
 import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from './BillingSummaryModal'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {useGetPlans} from '../../../hooks/useGetPlans'
 
 export const BillingModal = ({
   modalShow,
@@ -30,6 +31,7 @@ export const BillingModal = ({
   getBillingDetails?: () => Promise<void>
   onAccessBillingPortal?: () => Promise<void>
 }) => {
+  const {getAllPlans} = useGetPlans()
   const [loading, setLoading] = useState(false)
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
@@ -44,6 +46,7 @@ export const BillingModal = ({
   const [isNotAllowedDownGraded, setIsNotAllowedDowngraded] = useState<boolean>(false)
   const [currentPriceId, setCurrentPriceId] = useState<string>('')
   const [isContinueClicked, setIsContinueClicked] = useState<boolean>(false)
+  const [isProceedButtonClicked, setIsProceedButtonClicked] = useState<boolean>(false)
 
   const {
     setBillingData,
@@ -78,16 +81,14 @@ export const BillingModal = ({
     setTaxBeforeCoupon,
     setTotal,
     plans,
-    setPlans,
+    plansCurrency,
   } = useAuth()
 
   useEffect(() => {
-    if (showBillingModal) {
-      if (plans && !billingData) {
-        setCurrencyCode(plans[0]?.currency_code)
-      } else if (plans && billingData) {
-        setCurrencyCode(billingData?.currency?.toUpperCase())
-      }
+    if (plans && !billingData) {
+      setCurrencyCode(plans[0]?.currency_code)
+    } else if (plans && billingData && !isProceedButtonClicked && !showBillingModal) {
+      setCurrencyCode(billingData?.currency?.toUpperCase())
     }
   }, [showBillingModal])
 
@@ -96,6 +97,7 @@ export const BillingModal = ({
       setIsContinueClicked(false)
       setActive(selectedPlan[0]?.period_unit)
       setSelected(selectedPlan[0]?.title)
+      setIsProceedButtonClicked(false)
     }
   }, [showBillingModal])
 
@@ -110,7 +112,6 @@ export const BillingModal = ({
   }, [active])
 
   const handleCurrencyChange = (event: any) => {
-    setSelectedCurrency(event.target.value)
     setCurrencyCode(event.target.value)
   }
 
@@ -253,38 +254,9 @@ export const BillingModal = ({
     }
   }, [billingData])
 
-  const getAllPlans = async () => {
-    try {
-      const response = await fetch(`https://api.ipify.org/`)
-      const ip: any = await response.text()
-      const {
-        data: {data, success, errors},
-      } = await getPlans(ip, currencyCode)
-      if (success) {
-        if (!billingData) {
-          setCurrencyCode(data[0].currency_code)
-          setSelectedCurrency(data[0].currency_code)
-        }
-        setPlans(data)
-      }
-    } catch (err) {
-      const {
-        data: {data, success, errors},
-      } = await getPlans(undefined, currencyCode)
-      if (success) {
-        if (!billingData) {
-          setCurrencyCode(data[0].currency_code)
-          setSelectedCurrency(data[0].currency_code)
-        }
-        setPlans(data)
-      }
-      console.log(err)
-    }
-  }
-
   useEffect(() => {
     getAllPlans()
-  }, [currencyCode])
+  }, [billingData, currencyCode, selectedCurrency])
 
   useEffect(() => {
     if (showBillingModal) {
@@ -384,6 +356,8 @@ export const BillingModal = ({
     }
   }, [priceId])
 
+  console.log(billingData, 'billingdata')
+
   return (
     <>
       <Toaster />
@@ -472,7 +446,7 @@ export const BillingModal = ({
                   <select
                     id=''
                     className='form-select currency-width border border-secondary text-black'
-                    value={selectedCurrency}
+                    value={currencyCode}
                     onChange={handleCurrencyChange}
                   >
                     <option value='INR'>{formatMessage({id: 'INR'})}</option>
@@ -507,10 +481,10 @@ export const BillingModal = ({
                             </div>
                             <div className='price'>
                               <span className={`align-top price-text me-2`}>
-                                {currencyCode === 'INR' ? '₹' : '$'}
+                                {plansCurrency === 'INR' ? '₹' : '$'}
                               </span>
                               <span className='price-text'>
-                                {currencyCode === 'INR' ? (
+                                {plansCurrency === 'INR' ? (
                                   <span className={`price-text`}>
                                     {featureItem.period_unit === PlanCycle.YEARLY ? (
                                       <span className='price-text'>
@@ -728,6 +702,7 @@ export const BillingModal = ({
                     setShowBillingSummary(true)
                     setInvalidCoupon('')
                     setCouponCode('')
+                    setIsProceedButtonClicked(true)
                   } else {
                     setPropeties()
                     setShowBillingModal(false)
