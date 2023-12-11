@@ -73,15 +73,18 @@
   bottom: calc(80%);
   left: 0;
   z-index: 999;
+
   .dropdown-items {
     &:hover {
       background-color: #e1e7ed;
     }
   }
 }
+
 .bi-three-dots-vertical::after {
   content: none;
 }
+
 @mixin transition {
   transition: all 200ms ease;
 }
@@ -95,6 +98,7 @@
 .parent-accordion {
   .accordion-button {
     height: 60px !important;
+
     // background-color: white;
     &:not(.hideIt) {
       &::after {
@@ -155,9 +159,10 @@
   line-height: 20px;
   color: #383940;
 }
+
 .linkedin {
   background-color: #f1faff;
-  width: 680px;
+  max-width: 680px;
   padding: 20px;
   border-radius: 8px;
   margin-left: 0px !important;
@@ -180,11 +185,13 @@
   display: inline;
   padding-right: 10px;
 }
+
 .card-brand {
   background-color: #d9d9d9;
   width: 32px;
   height: 21px;
 }
+
 .color-grey {
   color: #808080;
 }
@@ -192,15 +199,19 @@
 .table-border-top-left {
   border-top-left-radius: 0.625rem;
 }
+
 .table-border-top-right {
   border-top-right-radius: 0.625rem;
 }
+
 .table-border-bottom-left {
   border-bottom-left-radius: 0.625rem;
 }
+
 .table-border-bottom-right {
   border-bottom-right-radius: 0.625rem;
 }
+
 .team-kebab-menu {
   position: absolute !important;
   left: -20px;

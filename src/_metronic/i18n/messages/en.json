@@ -1046,7 +1046,6 @@
   "Verify with Message": "Verify with Message",
   "Check your LinkedIn App": "Check your LinkedIn App",
   "We send a notification to your signed in devices. Open your Linkedin app and tap Yes to confirm your sign-in attempt.": "We send a notification to your signed in devices. Open your Linkedin app and tap Yes to confirm your sign-in attempt.",
-  "OR": "OR",
   "Verify with SMS": "Verify with SMS",
   "Warning": "Warning",
   "LinkedIn Password is required": "LinkedIn Password is required",
@@ -1062,5 +1061,6 @@
   "We'll email you a link to reset your password.": "We'll email you a link to reset your password.",
   "Forgot your password?": "Forgot your password?",
   "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards": "The existing subscription  undefined - undefinedly will remain active till Invalid Date and the account will be switched to Business - undefinedly and charged afterwards",
-  "Card Address is updated successsfully": "Card Address is updated successsfully"
+  "Card Address is updated successsfully": "Card Address is updated successsfully",
+  "Please reach out to our customer support": "Please reach out to our customer support"
 }
