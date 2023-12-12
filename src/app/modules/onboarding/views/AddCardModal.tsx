@@ -241,7 +241,7 @@ export const AddCardModal = ({
       backdrop='static'
       keyboard={false}
     >
-      <Modal.Header closeButton>
+      <Modal.Header closeButton className='border-bottom-0'>
         <div className=' d-flex fw-bold'>
           {cardDigits.length > 0 ? (
             billingClick === 'card' ? (
@@ -249,8 +249,10 @@ export const AddCardModal = ({
             ) : (
               <h2 className='font-size-16'>{formatMessage({id: 'Your Card Details'})}</h2>
             )
-          ) : (
+          ) : paymentClientSecret ? (
             <h2 className='font-size-16'>{formatMessage({id: 'Payment details'})}</h2>
+          ) : (
+            ''
           )}
         </div>
       </Modal.Header>

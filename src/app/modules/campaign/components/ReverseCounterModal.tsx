@@ -98,7 +98,7 @@ export const ReverseCounterModal = ({
       </div>
     )
   }
-
+  console.log(timeGap, functionCallBool)
   return (
     <Modal
       show={showCounterModal}
@@ -110,7 +110,7 @@ export const ReverseCounterModal = ({
         <h3>{formatMessage({id: 'Account setup underway'})}</h3>
       </Modal.Header>
       <Modal.Body className='pb-0'>
-        {timeGap < waitTimeVar && timeGap > 0 && !functionCallBool && (
+        {time < waitTimeVar && time > 0 && !functionCallBool && (
           <>
             <h5 className='fw-normal fw-400 font-size-14'>
               {formatMessage({
@@ -136,7 +136,7 @@ export const ReverseCounterModal = ({
             </div>
           </>
         )}
-        {(timeGap >= waitTimeVar || timeGap <= 0) && !functionCallBool && (
+        {(time >= waitTimeVar || time <= 0) && !functionCallBool && (
           <div>
             <div className='d-flex justify-content-center mb-2'>
               <img
@@ -156,7 +156,7 @@ export const ReverseCounterModal = ({
       </Modal.Body>
       <Modal.Footer
         className={`border-top-0 z-index-1 ${
-          timeGap < waitTimeVar && timeGap > 0 && !functionCallBool ? 'mt-n20' : ''
+          time < waitTimeVar && time > 0 && !functionCallBool ? 'mt-n20' : ''
         }`}
       >
         <BasicButton

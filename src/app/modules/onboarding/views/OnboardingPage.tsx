@@ -15,11 +15,13 @@ import logo from '../../../../_metronic/assets/images/svg/drip-funnel.svg'
 import '../styles/onboarding.scss'
 import {AiOutlineInfoCircle} from 'react-icons/ai'
 import {OverlayTrigger, Tooltip} from 'react-bootstrap'
+import {useGetPlans} from '../../../hooks/useGetPlans'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
   const {getBillingDetailsAPI} = useGetBillingData()
-  const [getApiLoading, setApiLoading] = useState(true)
+  const {getAllPlans} = useGetPlans()
+
   const {
     setShowBillingModal,
     setBillingData,
@@ -35,12 +37,13 @@ export const OnboardingPage = () => {
     setSelectedCurrency,
     plans,
     setPlans,
+    plansLoading,
   } = useAuth()
 
   useEffect(() => {
     if (billingData) {
-      setCurrencyCode(billingData.currency.toUpperCase())
-      setSelectedCurrency(billingData.currency.toUpperCase())
+      setCurrencyCode(billingData?.currency.toUpperCase())
+      setSelectedCurrency(billingData?.currency.toUpperCase())
     }
   }, [billingData])
 
@@ -87,50 +90,6 @@ export const OnboardingPage = () => {
     }
   }
 
-  const getAllPlans = async () => {
-    setApiLoading(true)
-    try {
-      const response = await fetch(`https://api.ipify.org/`)
-      const ip: any = await response.text()
-      const {
-        data: {data, success, errors},
-      } = await getPlans(ip, currencyCode)
-
-      if (success) {
-        const defaultPlan = data.filter((plan: any) => {
-          if (plan.currency_code === 'INR') {
-            return plan?.default === 'true'
-          } else if (plan.currency_code === 'USD') {
-            return plan?.default === 'true'
-          }
-        })
-        setPlans(data)
-        setApiLoading(false)
-        setSelectedPlan(defaultPlan)
-      }
-    } catch (err) {
-      const {
-        data: {data, success, errors},
-      } = await getPlans(undefined, currencyCode)
-      if (success) {
-        setCurrencyCode(data[0]?.currency_code)
-        const defaultPlan = data.filter((plan: any) => {
-          if (plan.currency_code === 'INR') {
-            return plan?.default === 'true'
-          } else if (plan.currency_code === 'USD') {
-            return plan?.default === 'true'
-          }
-        })
-        setPlans(data)
-        setSelectedPlan(defaultPlan)
-      }
-      console.log(err)
-      setApiLoading(false)
-    } finally {
-      setApiLoading(false)
-    }
-  }
-
   const continueConnect = async () => {
     try {
       await onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id)
@@ -138,6 +97,7 @@ export const OnboardingPage = () => {
       console.log(err)
     }
   }
+
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
   useEffect(() => {
     const handleResize = () => {
@@ -155,7 +115,7 @@ export const OnboardingPage = () => {
 
   return (
     <>
-      {getApiLoading ? (
+      {plansLoading ? (
         <Spinner placement={true} />
       ) : (
         <>
