@@ -231,7 +231,7 @@ export const Team = ({
                   runCardDetailsApi={!runCardDetailsApi}
                   runUserDetailsApi={!runUserDetailsApi}
                   modalText={formatMessage({
-                    id: `Your current plan (${currentUser?.plan}) does not support more than one user in a team. Please upgrade your subscription to access this.`,
+                    id: `Your current plan (Professional) does not support more than one user in a team. Please upgrade your subscription to access this.`,
                   })}
                 ></SelectPlanModal>
               </div>

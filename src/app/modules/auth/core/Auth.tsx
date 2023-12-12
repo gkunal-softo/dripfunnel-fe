@@ -305,6 +305,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setScheduleDowngradeData(undefined)
     setProRatedLoading(false)
     setworkflowActionValue('')
+    setAuth(undefined)
   }
   return (
     <AuthContext.Provider

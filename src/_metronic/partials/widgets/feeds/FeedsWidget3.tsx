@@ -17,9 +17,6 @@ const FeedsWidget3: React.FC<Props> = ({className}) => {
           {/* begin::User */}
           <div className='d-flex align-items-center flex-grow-1'>
             {/* begin::Avatar */}
-            <div className='symbol symbol-45px me-5'>
-              <img src={toAbsoluteUrl('/media/avatars/300-21.jpg')} alt='' />
-            </div>
             {/* end::Avatar */}
 
             {/* begin::Info */}
@@ -121,9 +118,6 @@ const FeedsWidget3: React.FC<Props> = ({className}) => {
           {/* begin::Reply */}
           <div className='d-flex'>
             {/* begin::Avatar */}
-            <div className='symbol symbol-45px me-5'>
-              <img src={toAbsoluteUrl('/media/avatars/300-9.jpg')} alt='' />
-            </div>
             {/* end::Avatar */}
 
             {/* begin::Info */}
