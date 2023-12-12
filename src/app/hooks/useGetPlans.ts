@@ -30,7 +30,6 @@ export const useGetPlans = () => {
         })
         setPlans(data)
         setPlansCurrency(data[0]?.currency_code)
-        setCurrencyCode(data[0]?.currency_code)
         getPlansApiLoading(false)
         setSelectedPlan(defaultPlan)
       }

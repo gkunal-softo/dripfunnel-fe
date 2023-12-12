@@ -90,7 +90,7 @@ export const BillingModal = ({
     } else if (plans && billingData && !isProceedButtonClicked && !showBillingModal) {
       setCurrencyCode(billingData?.currency?.toUpperCase())
     }
-  }, [showBillingModal])
+  }, [showBillingModal, plans])
 
   useEffect(() => {
     if (showBillingModal && selectedPlan && selectedPlan.length) {
@@ -356,8 +356,6 @@ export const BillingModal = ({
     }
   }, [priceId])
 
-  console.log(billingData, 'billingdata')
-
   return (
     <>
       <Toaster />
@@ -374,6 +372,7 @@ export const BillingModal = ({
             setIsNotAllowedDowngraded(false)
             setActive(billingData?.planCycle)
             setSelected(billingData?.productName)
+
             if (!isContinueClicked && location.pathname.includes('/onboarding')) {
               setActive(selectedPlan[0]?.period_unit)
               setSelected(selectedPlan[0]?.title)

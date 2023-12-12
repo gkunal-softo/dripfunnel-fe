@@ -38,7 +38,6 @@ export const OnboardingPage = () => {
     plans,
     setPlans,
     plansLoading,
-    getPlansApiLoading,
   } = useAuth()
 
   useEffect(() => {
