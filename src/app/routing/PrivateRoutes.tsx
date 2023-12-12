@@ -16,6 +16,7 @@ import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 import TemplateRoutes from '../modules/template/TemplateRoutes'
 import {LoadingPage} from '../modules/onboarding/components/LoadingPage'
 import {Inbox} from '../modules/inbox/components/inbox'
+import InboxRoutes from '../modules/inbox/InboxRoutes'
 
 const PrivateRoutes = () => {
   const {currentUser} = useAuth()
@@ -42,7 +43,7 @@ const PrivateRoutes = () => {
               <Route path='activity-log' element={<ActivityLog />} />
               <Route path='activity' element={<Activity />} />
               <Route path='leads/*' element={<LeadsRoutes />} />
-              <Route path='inbox' element={<Inbox />} />
+              <Route path='inbox/*' element={<InboxRoutes />} />
               <Route path='*' element={<ErrorsPage />} />
             </Route>
           ) : (
