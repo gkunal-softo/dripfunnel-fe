@@ -22,9 +22,9 @@ export const useGetPlans = () => {
 
       if (success) {
         const defaultPlan = data.filter((plan: any) => {
-          if (plan.currency_code === 'INR') {
+          if (plan?.currency_code === 'INR') {
             return plan?.default === 'true'
-          } else if (plan.currency_code === 'USD') {
+          } else if (plan?.currency_code === 'USD') {
             return plan?.default === 'true'
           }
         })
