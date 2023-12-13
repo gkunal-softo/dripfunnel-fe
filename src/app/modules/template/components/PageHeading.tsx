@@ -81,7 +81,7 @@ const PageHeading = ({
         ))}
         {campaignName ? (
           <>
-            <li className='breadcrumb-item text-black'>{campaignName}</li>
+            <li className='breadcrumb-item text-muted'>{campaignName}</li>
             <span className='h-1px bullet me-2'></span>
           </>
         ) : (
