@@ -160,6 +160,12 @@
   color: var(--plain-black);
 }
 
+@media (max-width: 400px) {
+  .add-step-container {
+    padding-bottom: 36px !important;
+  }
+}
+
 .add-step-content {
   height: 100vh;
   display: flex;
@@ -491,6 +497,18 @@
 .instructionLine {
   bottom: 4px;
 }
+@media (max-width: 400px) {
+  .instructionLine {
+    bottom: -2px;
+  }
+}
+
+@media (max-width: 400px) {
+  .pb-25px {
+    padding-bottom: 25px !important;
+  }
+}
+
 .workflow-edit-mobile {
   display: flex;
   justify-content: flex-end;
@@ -569,6 +587,14 @@
   }
   .close-icon-mobile {
     display: none;
+  }
+}
+@media (max-width: 425px) {
+  .incomplete {
+    width: 80px;
+  }
+  .complete {
+    width: 80px;
   }
 }
 .highlight-empty-msg {
