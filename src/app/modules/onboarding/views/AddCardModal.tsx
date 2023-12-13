@@ -156,12 +156,12 @@ export const AddCardModal = ({
         data: {success, errors, data},
       } = await changeCard(token)
       if (success) {
-        const result = await stripe.confirmCardSetup(data)
+        const result = await stripe.confirmCardSetup(data.setupIntentClientSecret)
 
         if (result.setupIntent?.status === 'succeeded') {
           const {
             data: {data: confirmMessage, success},
-          } = await confirmCardChange()
+          } = await confirmCardChange(data.setupIntentId)
           if (success) {
             setUpdateCardDetails(true)
             toast.success(confirmMessage)
