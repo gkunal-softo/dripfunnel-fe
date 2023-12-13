@@ -492,19 +492,19 @@ export const CampaignListTableBody = ({
                       height='15px'
                       width='15px'
                     />
+                    <CampaignDropdown
+                      isOpenCampaignOptions={isOpenCampaignOptions}
+                      campaignId={campaignId}
+                      status={status}
+                      getCampaignsList={getCampaignsList}
+                      textMessage={formatMessage({
+                        id: 'Are you sure you want to delete this campaign?',
+                      })}
+                      headingMessage={formatMessage({
+                        id: 'Delete Campaign',
+                      })}
+                    />
                   </div>
-                  <CampaignDropdown
-                    isOpenCampaignOptions={isOpenCampaignOptions}
-                    campaignId={campaignId}
-                    status={status}
-                    getCampaignsList={getCampaignsList}
-                    textMessage={formatMessage({
-                      id: 'Are you sure you want to delete this campaign?',
-                    })}
-                    headingMessage={formatMessage({
-                      id: 'Delete Campaign',
-                    })}
-                  />
                 </OutsideClickHandler>
               </div>
             </div>

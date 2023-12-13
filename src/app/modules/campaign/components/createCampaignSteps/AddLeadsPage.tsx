@@ -104,7 +104,7 @@ export const AddLeadsPage = ({
           <div className='p-8 w-100'>
             <div className='d-flex flex-row w-100'>
               <div className='col-12'>
-                <div className='d-flex justify-content-between'>
+                <div className='d-flex justify-content-between position-relative'>
                   <PageHeading
                     title={formatMessage({id: 'Add Leads'})}
                     description={formatMessage({
@@ -115,7 +115,7 @@ export const AddLeadsPage = ({
                     breadcrumbTitle={formatMessage({id: 'Add leads'})}
                     campaignName={campaignName}
                   ></PageHeading>
-                  <div className='ms-4'>
+                  <div className='position-absolute top-0 end-0'>
                     <BasicButton
                       buttonText={formatMessage({id: 'Add leads'})}
                       onClick={() => setOpenLeadsModal(true)}

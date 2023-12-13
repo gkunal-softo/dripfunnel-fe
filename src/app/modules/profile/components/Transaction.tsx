@@ -17,9 +17,9 @@ export const Transaction = ({
       {transactionLoading && <Spinner />}
       <div className='card p-8'>
         {Array.isArray(transactionData) && (
-          <div className='border border-secondary rounded-3'>
+          <div className='border border-secondary rounded-3 table-responsive'>
             <table className='table mb-0'>
-              <thead className='table-secondary font-size-14 fw-semibold text-black rounded-3 align-middle'>
+              <thead className='table-secondary font-size-14 fw-semibold text-black rounded-3 align-middle text-nowrap'>
                 <tr>
                   <th className='p-4 table-border-top-left'>
                     {formatMessage({id: 'Transaction ID'})}
@@ -27,7 +27,7 @@ export const Transaction = ({
                   <th>{formatMessage({id: 'Date'})}</th>
                   <th>{formatMessage({id: 'Payment method'})}</th>
                   <th>{formatMessage({id: 'Amount'})}</th>
-                  <th className='table-border-top-right'>{formatMessage({id: 'Receipt'})}</th>
+                  <th className='table-border-top-right pe-3'>{formatMessage({id: 'Receipt'})}</th>
                 </tr>
               </thead>
               <tbody>
@@ -50,7 +50,10 @@ export const Transaction = ({
                       amount: number
                       receiptPdfLink: string
                     }) => (
-                      <tr className='border-top border-secondary align-middle' key={transactionId}>
+                      <tr
+                        className='border-top border-secondary align-middle text-nowrap'
+                        key={transactionId}
+                      >
                         <td className='p-4'>{transactionId.slice(-8).toUpperCase()}</td>
                         <td>{new Date(transactionDate * 1000).toDateString()}</td>
                         <td>
