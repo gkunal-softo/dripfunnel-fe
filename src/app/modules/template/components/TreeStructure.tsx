@@ -212,7 +212,9 @@ const TreeStructure = ({
         <div className={`node-end-add-temp d-flex justify-content-center`}>
           <div className='card-option-wrapper'>
             <button
-              className={`add-end-span-new cursor-pointer ${buttonClick ? 'orange-button' : ''}`}
+              className={`add-end-span-new cursor-pointer px-2 ${
+                buttonClick ? 'orange-button' : ''
+              }`}
               type='button'
               ref={setReferenceElement}
               onClick={handleDrawerOpen}
@@ -233,7 +235,7 @@ const TreeStructure = ({
                     alt='plus'
                     height='16px'
                     width='16px'
-                    className='mx-2'
+                    className='me-2'
                   />
                   {formatMessage({id: 'Add action'})}
                 </>
