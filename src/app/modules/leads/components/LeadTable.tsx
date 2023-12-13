@@ -258,22 +258,24 @@ const LeadTable = ({
                 {formatMessage({id: 'Total Leads:'})} {leadsCount}
               </span>
             </h3>
-            <div
-              className='card-toolbar'
-              data-bs-toggle='tooltip'
-              data-bs-placement='top'
-              data-bs-trigger='hover'
-              title='Click to export the leads'
-            >
-              <a
-                href='#'
-                className='btn btn-sm btn-light-primary'
-                onClick={() => setGeneralShowModal(true)}
+            {leadData.length > 0 && (
+              <div
+                className='card-toolbar my-0'
+                data-bs-toggle='tooltip'
+                data-bs-placement='top'
+                data-bs-trigger='hover'
+                title='Click to export the leads'
               >
-                <KTSVG path='/media/icons/duotune/arrows/arr078.svg' className='svg-icon-2' />
-                {formatMessage({id: 'Export Leads'})}
-              </a>
-            </div>
+                <a
+                  href='#'
+                  className='btn btn-sm create-campaign-btn '
+                  onClick={() => setGeneralShowModal(true)}
+                >
+                  <KTSVG path='/media/icons/duotune/arrows/upload.svg' className='svg-icon-2' />
+                  {formatMessage({id: 'Export Leads'})}
+                </a>
+              </div>
+            )}
           </div>
 
           <div className='m-3'>

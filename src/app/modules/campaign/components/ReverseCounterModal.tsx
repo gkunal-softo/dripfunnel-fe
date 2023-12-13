@@ -98,7 +98,6 @@ export const ReverseCounterModal = ({
       </div>
     )
   }
-  console.log(timeGap, functionCallBool)
   return (
     <Modal
       show={showCounterModal}
