@@ -77,7 +77,7 @@ export const CustomiseInputBoxesModal = ({
     } else {
       setPrimaryMsg(updatedMsg)
     }
-
+    setPrimaryCharacterCount(updatedMsg.length)
     setTimeout(() => {
       const newSelectionStart = startPos + variable.length
       const newSelectionEnd = startPos + variable.length
@@ -103,6 +103,7 @@ export const CustomiseInputBoxesModal = ({
     } else {
       setSecondaryMsg(updatedMsg)
     }
+    setSecondaryCharacterCount(updatedMsg.length)
     setTimeout(() => {
       const newSelectionStart = startPos + variable.length
       const newSelectionEnd = startPos + variable.length
@@ -118,16 +119,26 @@ export const CustomiseInputBoxesModal = ({
   useEffect(() => {
     if (workflowActionType === 'INMAIL') {
       const priorInmailMsgData = JSON.parse(primaryMsg)
-      setMsgTitle(priorInmailMsgData?.title)
-      setInmailMsg(priorInmailMsgData?.message)
+      if (priorInmailMsgData) {
+        setMsgTitle(priorInmailMsgData?.title)
+        setInmailMsg(priorInmailMsgData?.message)
+      } else {
+        setMsgTitle('')
+        setInmailMsg('')
+      }
       if (priorInmailMsgData?.message?.length) {
         setPrimaryCharacterCount(priorInmailMsgData?.message?.length)
       } else {
         setPrimaryCharacterCount(0)
       }
       let priorInmailAltMsgData = JSON.parse(secondaryMsg)
-      setAlternateMsgTitle(priorInmailAltMsgData?.title)
-      setInmailAltMsg(priorInmailAltMsgData?.message)
+      if (priorInmailAltMsgData) {
+        setAlternateMsgTitle(priorInmailAltMsgData?.title)
+        setInmailAltMsg(priorInmailAltMsgData?.message)
+      } else {
+        setAlternateMsgTitle('')
+        setInmailAltMsg('')
+      }
       if (priorInmailAltMsgData?.message?.length) {
         setSecondaryCharacterCount(priorInmailAltMsgData?.message?.length)
       } else {
@@ -146,7 +157,7 @@ export const CustomiseInputBoxesModal = ({
         setSecondaryCharacterCount(0)
       }
     }
-  }, [workflowActionType])
+  }, [workflowActionType, openInputBoxModal])
 
   useEffect(() => {
     if (workflowActionType === 'INMAIL') {
@@ -164,6 +175,16 @@ export const CustomiseInputBoxesModal = ({
       setSecondaryMsg(jsonSecondaryData)
     }
   }, [workflowActionType, msgTitle, alternateMsgTitle, inmailMsg, inmailAltMsg])
+  const getCharacterLimit =
+    workflowActionType === 'INMAIL'
+      ? CharacterLimits.INMAIL_LIMIT
+      : workflowActionType === 'MESSAGE'
+      ? CharacterLimits.MESSAGE_LIMIT
+      : CharacterLimits.SEND_INVITE_LIMIT
+  console.log(primaryMsg)
+  console.log(secondaryMsg)
+  console.log(inmailMsg)
+  console.log(inmailAltMsg)
   return (
     <>
       <div ref={ref}>
@@ -195,19 +216,31 @@ export const CustomiseInputBoxesModal = ({
               <div className='d-flex justify-content-between'>
                 <button
                   className='variable-buttons'
-                  onClick={() => appendVariableToPrimaryMsg(' %%first_name%% ')}
+                  onClick={() => {
+                    if (primaryCharacterCount + ' %%first_name%% '.length <= getCharacterLimit) {
+                      appendVariableToPrimaryMsg(' %%first_name%% ')
+                    }
+                  }}
                 >
                   {formatMessage({id: 'First name'})}
                 </button>
                 <button
                   className='variable-buttons'
-                  onClick={() => appendVariableToPrimaryMsg(' %%last_name%% ')}
+                  onClick={() => {
+                    if (primaryCharacterCount + ' %%last_name%% '.length <= getCharacterLimit) {
+                      appendVariableToPrimaryMsg(' %%last_name%% ')
+                    }
+                  }}
                 >
                   {formatMessage({id: 'Last name'})}
                 </button>
                 <button
                   className='variable-buttons'
-                  onClick={() => appendVariableToPrimaryMsg(' %%position%% ')}
+                  onClick={() => {
+                    if (primaryCharacterCount + ' %%position%% '.length <= getCharacterLimit) {
+                      appendVariableToPrimaryMsg(' %%position%% ')
+                    }
+                  }}
                 >
                   {formatMessage({id: 'Position'})}
                 </button>
@@ -215,20 +248,32 @@ export const CustomiseInputBoxesModal = ({
               <div className='d-flex justify-content-between my-3'>
                 <button
                   className='variable-buttons'
-                  onClick={() => appendVariableToPrimaryMsg(' %%company%% ')}
+                  onClick={() => {
+                    if (primaryCharacterCount + ' %%company%% '.length <= getCharacterLimit) {
+                      appendVariableToPrimaryMsg(' %%company%% ')
+                    }
+                  }}
                 >
                   {formatMessage({id: 'Company'})}
                 </button>
                 <button
                   className='variable-buttons'
-                  onClick={() => appendVariableToPrimaryMsg(' %%city%% ')}
+                  onClick={() => {
+                    if (primaryCharacterCount + ' %%city%% '.length <= getCharacterLimit) {
+                      appendVariableToPrimaryMsg(' %%city%% ')
+                    }
+                  }}
                 >
                   {formatMessage({id: 'City'})}
                 </button>
                 <OutsideClickHandler onOutsideClick={() => setIsOpenVariables(false)}>
                   <button
                     className='variable-buttons'
-                    onClick={() => setIsOpenVariables(!isOpenVariables)}
+                    onClick={() => {
+                      if (primaryCharacterCount <= getCharacterLimit) {
+                        setIsOpenVariables(!isOpenVariables)
+                      }
+                    }}
                     disabled={lastfocussedId === 'alternateMsg'}
                   >
                     {formatMessage({id: 'More'})}
@@ -331,19 +376,40 @@ export const CustomiseInputBoxesModal = ({
                     <div className='d-flex justify-content-between my-3'>
                       <button
                         className='variable-buttons'
-                        onClick={() => appendVariableToSecondaryMsg(' %%first_name%% ')}
+                        onClick={() => {
+                          if (
+                            secondaryCharacterCount + ' %%first_name%% '.length <=
+                            getCharacterLimit
+                          ) {
+                            appendVariableToSecondaryMsg(' %%first_name%% ')
+                          }
+                        }}
                       >
                         {formatMessage({id: 'First name'})}
                       </button>
                       <button
                         className='variable-buttons'
-                        onClick={() => appendVariableToSecondaryMsg(' %%last_name%% ')}
+                        onClick={() => {
+                          if (
+                            secondaryCharacterCount + ' %%last_name%% '.length <=
+                            getCharacterLimit
+                          ) {
+                            appendVariableToSecondaryMsg(' %%last_name%% ')
+                          }
+                        }}
                       >
                         {formatMessage({id: 'Last name'})}
                       </button>
                       <button
                         className='variable-buttons'
-                        onClick={() => appendVariableToSecondaryMsg(' %%country%% ')}
+                        onClick={() => {
+                          if (
+                            secondaryCharacterCount + ' %%country%% '.length <=
+                            getCharacterLimit
+                          ) {
+                            appendVariableToSecondaryMsg(' %%country%% ')
+                          }
+                        }}
                       >
                         {formatMessage({id: 'Country'})}
                       </button>

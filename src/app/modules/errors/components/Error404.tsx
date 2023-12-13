@@ -17,13 +17,14 @@ const Error404: FC = () => {
         <img src={toAbsoluteUrl('/media/illustrations/error/illustration404.svg')} alt='' />
       )}
       <div className={`my-5 ${mode === 'dark' ? 'errorHeadingDark' : 'errorHeading'}`}>
-        404 Error - Page Not Found
+        {formatMessage({id: '404 Error - Page Not Found'})}
       </div>
       <div className={`my-5   ${mode === 'dark' ? 'errorDetailsDark' : 'errorDetails'}`}>
-        The page you are looking for could not be found. Please check the URL or try searching for
-        the page using the search bar. We apologize for any inconvenience this may have caused.
+        {formatMessage({
+          id: 'The page you are looking for could not be found. Please check the URL or try searching for the page using the search bar. We apologize for any inconvenience this may have caused.',
+        })}
       </div>
-      <div className='mb-4'>
+      <div className='mb-4 d-flex justify-content-center'>
         <BasicButton
           buttonText={formatMessage({id: 'Go to Dashboard'})}
           height='52px'
