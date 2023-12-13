@@ -77,6 +77,22 @@ export const CreateCampaignFlowPage = () => {
     }
   }, [])
 
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth)
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth)
+    }
+
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  const shouldApplyMsN8 = windowWidth >= 767
+
   return (
     <>
       <div
@@ -87,8 +103,10 @@ export const CreateCampaignFlowPage = () => {
         <div className='card gap-5 w-100 p-4 rounded-3'>
           <div className='d-flex flex-row w-100 px-4 mt-1 justify-content-between'>
             <div className='stepper-item current' data-kt-stepper-element='nav'>
-              <div className='stepper-wrapper me-4 d-flex flex-md-row flex-column align-items-md-center align-items-start'>
-                <div className='stepper-icon me-md-3 me-0 w-40px h-40px'>
+              <div className='stepper-wrapper d-flex flex-md-row flex-column'>
+                <div
+                  className={`stepper-icon w-40px h-40px ms-md-0 ${shouldApplyMsN8 ? 'ms-n8' : ''}`}
+                >
                   <i className='stepper-check fas fa-check'></i>
                   <span className='stepper-number'>{formatMessage({id: '1'})}</span>
                 </div>
