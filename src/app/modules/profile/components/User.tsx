@@ -82,7 +82,6 @@ export function User({
       checkButton()
     }
   }
-
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -378,7 +377,7 @@ export function User({
                         </div>
                       )}
                     </div>
-                    {process.env.NODE_ENV === 'development' && (
+                    {process.env.REACT_APP_DEV_ENV === 'dev' && (
                       <div>
                         <BasicButton
                           buttonText={formatMessage({id: 'Delete User'})}
