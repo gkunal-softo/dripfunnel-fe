@@ -34,7 +34,7 @@ const PageHeading = ({
   return (
     <div className='p-0 text-black'>
       {title && (
-        <div className='font-size-20 fw-bold mt-1 '>
+        <div className='font-size-20 fw-bold mt-3 '>
           {title}
           {tooltipText ? (
             <span className='ms-1'>
@@ -51,7 +51,7 @@ const PageHeading = ({
             ''
           )}
           {!showDescription && description && (
-            <div className='font-size-14 fw-normal mt-4 '>{description}</div>
+            <div className='font-size-14 fw-normal'>{description}</div>
           )}
         </div>
       )}
