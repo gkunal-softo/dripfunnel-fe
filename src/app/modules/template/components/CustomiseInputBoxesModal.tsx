@@ -181,10 +181,6 @@ export const CustomiseInputBoxesModal = ({
       : workflowActionType === 'MESSAGE'
       ? CharacterLimits.MESSAGE_LIMIT
       : CharacterLimits.SEND_INVITE_LIMIT
-  console.log(primaryMsg)
-  console.log(secondaryMsg)
-  console.log(inmailMsg)
-  console.log(inmailAltMsg)
   return (
     <>
       <div ref={ref}>
