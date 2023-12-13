@@ -38,13 +38,12 @@ export const OnboardingPage = () => {
     plans,
     setPlans,
     plansLoading,
-    getPlansApiLoading,
   } = useAuth()
 
   useEffect(() => {
     if (billingData) {
-      setCurrencyCode(billingData.currency.toUpperCase())
-      setSelectedCurrency(billingData.currency.toUpperCase())
+      setCurrencyCode(billingData?.currency.toUpperCase())
+      setSelectedCurrency(billingData?.currency.toUpperCase())
     }
   }, [billingData])
 
@@ -98,6 +97,7 @@ export const OnboardingPage = () => {
       console.log(err)
     }
   }
+
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
   useEffect(() => {
     const handleResize = () => {
