@@ -58,7 +58,7 @@ export const OnboardingPage = () => {
       setLoading(true)
       const [updateBillingResponse] = await Promise.all([
         updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD'),
-        provisionResources(),
+        // provisionResources(),
       ])
       const {
         data: {success, errors},
