@@ -8,13 +8,13 @@ import {useAuth} from '../core/Auth'
 import SocialLoginButtons from '../components/SocialLoginButtons'
 import TextInput from '../../widgets/components/Input/TextInput'
 import {useIntl} from 'react-intl'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {useNavigate} from 'react-router-dom'
 import {CustomToast} from '../../widgets/components/UI/CustomToast'
 import {FormikProps} from '../core/_models'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {Modal} from 'react-bootstrap'
 import {toast} from 'react-toastify'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 
 /*
   Formik+YUP+Typescript:
@@ -112,7 +112,6 @@ export function Login() {
   }
 
   const {state} = useLocation() as any
-
   return (
     <>
       <Toaster />
@@ -175,15 +174,12 @@ export function Login() {
                       {formatMessage({id: 'Sign Up'})}
                     </Link>
                   </div>
-                  <CustomButton
-                    isSubmitting={formik.isSubmitting}
-                    isValid={formik.isValid}
+                  <GlobalButton
                     buttonText={formatMessage({id: 'Sign In'})}
-                    loading={loading}
-                    width={2}
-                    widthLoading={2}
-                    height={40}
-                    marginButtom={'m-0'}
+                    buttonType='PRIMARY'
+                    isLoading={loading}
+                    isDisable={formik.isSubmitting || !formik.isValid}
+                    onButtonClick={formik.handleSubmit}
                   />
                 </div>
               </Form>
@@ -236,26 +232,23 @@ export function Login() {
                   </div>
                 </Modal.Body>
                 <Modal.Footer className='p-0'>
-                  <button
-                    type='button'
-                    className='btn btn-light font-size-13 font-weight-400'
-                    onClick={() => {
-                      setShowModal(false)
-                      setLoading(false)
-                    }}
-                  >
-                    {formatMessage({id: 'Cancel'})}
-                  </button>
-                  <CustomButton
-                    isSubmitting={formik.isSubmitting}
-                    isValid={formik.isValid}
-                    buttonText={formatMessage({id: 'Resend email'})}
-                    loading={emailLoading}
-                    widthLoading={2}
-                    width={2}
-                    margin={'me-5 mt-5'}
-                    height={40}
-                  />
+                  <div className='d-flex justify-content-between gap-3 my-10 me-10'>
+                    <GlobalButton
+                      buttonText={formatMessage({id: 'Cancel'})}
+                      buttonType='SECONDARY'
+                      onButtonClick={() => {
+                        setShowModal(false)
+                        setLoading(false)
+                      }}
+                    />
+                    <GlobalButton
+                      buttonText={formatMessage({id: 'Resend email'})}
+                      buttonType='PRIMARY'
+                      isLoading={emailLoading}
+                      isDisable={formik.isSubmitting || !formik.isValid}
+                      onButtonClick={formik.handleSubmit}
+                    />
+                  </div>
                 </Modal.Footer>
               </Form>
             )

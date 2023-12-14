@@ -6,6 +6,7 @@ import {resendVerification} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useEffect, useState} from 'react'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 
 export function EmailVerification() {
   const {formatMessage} = useIntl()
@@ -51,7 +52,7 @@ export function EmailVerification() {
       setDomain(email.split('@')[1])
     }
   }, [email])
-
+  console.log(isLinkDisabled)
   return (
     <>
       <Formik initialValues={initialValues} onSubmit={handleResetVerification}>
@@ -120,13 +121,12 @@ export function EmailVerification() {
                   )}
                 </div>
                 <div className='text-center fw-bold font-size-14 text-black mb-24px'>
-                  <Link
-                    to=''
-                    className={`${isLinkDisabled ? 'disabled link-grey' : 'link-primary'}`}
-                    onClick={() => !isLinkDisabled && formik.handleSubmit()}
-                  >
-                    {formatMessage({id: 'Resend verification link'})}
-                  </Link>
+                  <GlobalButton
+                    buttonText={formatMessage({id: 'Resend verification linkYI'})}
+                    buttonType='BUTTON_LINK'
+                    isDisable={isLinkDisabled}
+                    onButtonClick={formik.handleSubmit}
+                  />
                 </div>
                 <div className='text-center fw-bold font-size-14 text-black'>
                   <Link to='/registration/' className='link-primary'>
