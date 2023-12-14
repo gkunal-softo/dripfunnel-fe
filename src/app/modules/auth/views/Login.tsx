@@ -15,6 +15,7 @@ import {Toaster} from '../../widgets/components/General/Toaster'
 import {Modal} from 'react-bootstrap'
 import {toast} from 'react-toastify'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 /*
   Formik+YUP+Typescript:
@@ -176,7 +177,7 @@ export function Login() {
                   </div>
                   <GlobalButton
                     buttonText={formatMessage({id: 'Sign In'})}
-                    buttonType='PRIMARY'
+                    buttonType={ButtonTypes.PRIMARY}
                     isLoading={loading}
                     isDisable={formik.isSubmitting || !formik.isValid}
                     onButtonClick={formik.handleSubmit}
@@ -235,7 +236,7 @@ export function Login() {
                   <div className='d-flex justify-content-between gap-3 my-10 me-10'>
                     <GlobalButton
                       buttonText={formatMessage({id: 'Cancel'})}
-                      buttonType='SECONDARY'
+                      buttonType={ButtonTypes.SECONDARY}
                       onButtonClick={() => {
                         setShowModal(false)
                         setLoading(false)
@@ -243,7 +244,7 @@ export function Login() {
                     />
                     <GlobalButton
                       buttonText={formatMessage({id: 'Resend email'})}
-                      buttonType='PRIMARY'
+                      buttonType={ButtonTypes.PRIMARY}
                       isLoading={emailLoading}
                       isDisable={formik.isSubmitting || !formik.isValid}
                       onButtonClick={formik.handleSubmit}

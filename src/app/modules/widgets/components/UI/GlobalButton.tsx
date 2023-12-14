@@ -1,6 +1,6 @@
 import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
-import {buttonTypes} from '../../core/_constants'
+import {ButtonTypes} from '../../core/_constants'
 
 export const GlobalButton = ({
   buttonText,
@@ -24,18 +24,18 @@ export const GlobalButton = ({
         disabled={isDisable || isLoading}
         onClick={onButtonClick}
         className={`${isLoading && 'opacity-50'} ${
-          buttonType !== buttonTypes.SECONDARY && 'border-0'
+          buttonType !== ButtonTypes.SECONDARY && 'border-0'
         } d-flex align-items-center justify-content-center custom-button-property`}
         style={{
           backgroundColor:
-            buttonType === buttonTypes.PRIMARY
+            buttonType === ButtonTypes.PRIMARY
               ? isHovered
                 ? 'var(--orange-hover-color)'
                 : isDisable
                 ? 'var(--orange-disable-color)'
                 : 'var(--orange-color)'
               : 'var(--plain-white)',
-          border: buttonType === buttonTypes.SECONDARY ? '1px solid var(--orange-color)' : '',
+          border: buttonType === ButtonTypes.SECONDARY ? '1px solid var(--orange-color)' : '',
         }}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -45,9 +45,9 @@ export const GlobalButton = ({
             className={`indicator-label font-size-13 p-0 opacity-50`}
             style={{
               color:
-                buttonType === buttonTypes.PRIMARY
+                buttonType === ButtonTypes.PRIMARY
                   ? 'var(--plain-white)'
-                  : buttonType === buttonTypes.SECONDARY
+                  : buttonType === ButtonTypes.SECONDARY
                   ? isHovered
                     ? 'var(--orange-hover-color)'
                     : isDisable
@@ -68,9 +68,9 @@ export const GlobalButton = ({
             className={`indicator-label font-size-14 text-nowrap`}
             style={{
               color:
-                buttonType === buttonTypes.PRIMARY
+                buttonType === ButtonTypes.PRIMARY
                   ? 'var(--plain-white)'
-                  : buttonType === buttonTypes.SECONDARY
+                  : buttonType === ButtonTypes.SECONDARY
                   ? isHovered
                     ? 'var(--orange-hover-color)'
                     : isDisable
