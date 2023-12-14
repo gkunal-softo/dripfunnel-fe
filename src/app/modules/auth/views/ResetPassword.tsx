@@ -13,7 +13,7 @@ import {useLocation} from 'react-router-dom'
 import {useNavigate} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../widgets/core/_constants'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 const initialValues = {
   password: '',
@@ -131,7 +131,7 @@ export function ResetPassword() {
               <div className='d-flex justify-content-end'>
                 <GlobalButton
                   buttonText={formatMessage({id: 'Update Password Now'})}
-                  buttonType={buttonTypes.PRIMARY}
+                  buttonType={ButtonTypes.PRIMARY}
                   isLoading={loading}
                   isDisable={formik.isSubmitting || !formik.isValid}
                   onButtonClick={formik.handleSubmit}

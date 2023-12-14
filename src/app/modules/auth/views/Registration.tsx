@@ -15,7 +15,7 @@ import {useUtmValidator} from '../../../hooks/useUtmValidator'
 import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZone'
 import {provisionResources} from '../../onboarding/core/_requests'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../widgets/core/_constants'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function Registration() {
   const {utmValues, handleUtmEvents} = useUtmValidator()
@@ -264,7 +264,7 @@ export function Registration() {
                 </div>
                 <GlobalButton
                   buttonText={formatMessage({id: 'Sign Up'})}
-                  buttonType={buttonTypes.PRIMARY}
+                  buttonType={ButtonTypes.PRIMARY}
                   isLoading={loading}
                   isDisable={formik.isSubmitting || !formik.isValid || !formik.values.acceptTerms}
                   onButtonClick={formik.handleSubmit}

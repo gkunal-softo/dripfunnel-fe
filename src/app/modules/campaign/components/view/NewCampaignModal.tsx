@@ -12,7 +12,7 @@ import {CampaignFormValue, newCampaignObject} from '../../core/_models'
 import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../../widgets/core/_constants'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const NewCampaignModal = ({
   openCampaignModal,
@@ -118,7 +118,7 @@ export const NewCampaignModal = ({
                     />
                     <GlobalButton
                       buttonText={formatMessage({id: 'Create'})}
-                      buttonType={buttonTypes.PRIMARY}
+                      buttonType={ButtonTypes.PRIMARY}
                       onButtonClick={formik.handleSubmit}
                       isDisable={formik.isSubmitting || !formik.isValid}
                       isLoading={campaignModalLoader}

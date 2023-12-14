@@ -7,7 +7,7 @@ import {toast} from 'react-toastify'
 import {useEffect, useState} from 'react'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../widgets/core/_constants'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function EmailVerification() {
   const {formatMessage} = useIntl()
@@ -53,7 +53,6 @@ export function EmailVerification() {
       setDomain(email.split('@')[1])
     }
   }, [email])
-  console.log(isLinkDisabled)
   return (
     <>
       <Formik initialValues={initialValues} onSubmit={handleResetVerification}>
@@ -123,8 +122,8 @@ export function EmailVerification() {
                 </div>
                 <div className='text-center fw-bold font-size-14 text-black mb-24px'>
                   <GlobalButton
-                    buttonText={formatMessage({id: 'Resend verification linkYI'})}
-                    buttonType={buttonTypes.BUTTON_LINK}
+                    buttonText={formatMessage({id: 'Resend verification link'})}
+                    buttonType={ButtonTypes.BUTTON_LINK}
                     isDisable={isLinkDisabled}
                     onButtonClick={formik.handleSubmit}
                   />
