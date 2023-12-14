@@ -294,7 +294,7 @@ export const AllCampaignList = () => {
               ></PageHeading>
               <div className='campaign-button-mobile'>
                 <BasicButton
-                  buttonText={formatMessage({id: 'Create campaign'})}
+                  buttonText={formatMessage({id: 'Create Campaign'})}
                   onClick={() => openSuitableModal()}
                   height='40px'
                   color='var(--orange-color)'
