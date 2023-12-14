@@ -134,3 +134,39 @@
   background-color: var(--plain-white) !important;
   border-radius: 0.625rem;
 }
+
+// global button css
+
+.primary_button {
+  border: 0px;
+  background-color: var(--orange-color) !important;
+  color: var(--plain-white);
+  &:hover {
+    background-color: var(--orange-hover-color) !important;
+  }
+  &:disabled {
+    background-color: var(--orange-disable-color) !important;
+  }
+}
+.secondary_button {
+  border: 1px solid var(--orange-color);
+  background-color: var(--plain-white);
+  color: var(--orange-color) !important;
+  &:hover {
+    color: var(--orange-hover-color) !important;
+  }
+  &:disabled {
+    color: var(--orange-disable-color) !important;
+  }
+}
+.button_link {
+  border: 0px;
+  background-color: var(--plain-white);
+  color: var(--blue-color) !important;
+  &:hover {
+    color: var(--blue-hover-color) !important;
+  }
+  &:disabled {
+    color: var(--blue-disable-color) !important;
+  }
+}
