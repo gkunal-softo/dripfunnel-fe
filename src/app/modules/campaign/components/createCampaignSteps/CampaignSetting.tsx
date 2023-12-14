@@ -7,9 +7,10 @@ import {useNavigate, useParams} from 'react-router-dom'
 import {useState} from 'react'
 import {updateCampaignDetails} from '../../core/_requests'
 import {toast} from 'react-toastify'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {workingHour} from '../../core/_models'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {buttonTypes} from '../../../widgets/core/_constants'
 
 export const CampaignSettings = ({
   campaignName,
@@ -199,17 +200,19 @@ export const CampaignSettings = ({
                       />
                     </>
                   )}
-                  <CustomButton
-                    isSubmitting={formik.isSubmitting}
+                  <GlobalButton
                     buttonText={
                       !isCampaignDetails
                         ? formatMessage({id: 'Save & Launch'})
                         : formatMessage({id: 'Save'})
                     }
-                    height={40}
-                    isValid={formik.isValid}
-                    isdisable={isCampaignDetails ? !formik.dirty : false}
-                    marginButtom='mb-0'
+                    buttonType={buttonTypes.PRIMARY}
+                    onButtonClick={formik.handleSubmit}
+                    isDisable={
+                      formik.isSubmitting ||
+                      !formik.isValid ||
+                      (isCampaignDetails ? !formik.dirty : false)
+                    }
                   />
                 </div>
               </div>

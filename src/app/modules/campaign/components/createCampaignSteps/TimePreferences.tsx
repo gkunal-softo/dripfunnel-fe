@@ -12,12 +12,13 @@ import {Form, Formik} from 'formik'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {SelectInput} from '../../../widgets/components/Input/SelectInput'
 import {TimeZoneCustomType, TimeZoneType} from '../../../profile/core/_models'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {toast} from 'react-toastify'
 import {useParams} from 'react-router-dom'
 import {WorkingHourValue} from '../../core/_models'
 import * as Yup from 'yup'
+import {buttonTypes} from '../../../widgets/core/_constants'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 
 export const TimePreferences = ({
   timezoneId,
@@ -339,16 +340,14 @@ export const TimePreferences = ({
                             />
                           </>
                         )}
-                        <CustomButton
-                          isSubmitting={formik.isSubmitting}
-                          isValid={formik.isValid}
+                        <GlobalButton
                           buttonText={
                             !isCampaignDetails
                               ? formatMessage({id: 'Save & Proceed'})
                               : formatMessage({id: 'Save'})
                           }
-                          height={40}
-                          marginButtom={'m-0'}
+                          buttonType={buttonTypes.PRIMARY}
+                          onButtonClick={formik.handleSubmit}
                         />
                       </div>
                     </div>

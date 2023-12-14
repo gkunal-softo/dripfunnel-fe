@@ -8,6 +8,7 @@ import {FormikProps} from '../core/_models'
 import {Link} from 'react-router-dom'
 import {CustomToast} from '../../widgets/components/UI/CustomToast'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {buttonTypes} from '../../widgets/core/_constants'
 
 const initialValues = {
   email: '',
@@ -103,8 +104,8 @@ export function ForgotPassword() {
               </Link>
             </div>
             <GlobalButton
-              buttonText={formatMessage({id: 'Submiti'})}
-              buttonType='PRIMARY'
+              buttonText={formatMessage({id: 'Submit'})}
+              buttonType={buttonTypes.PRIMARY}
               isLoading={loading}
               isDisable={formik.isSubmitting || !formik.isValid}
               onButtonClick={formik.handleSubmit}

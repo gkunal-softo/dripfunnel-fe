@@ -17,8 +17,9 @@ import {toast} from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {buttonTypes} from '../../../widgets/core/_constants'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 
 export const LinkedInModal = ({
   openLinkedInModal,
@@ -481,14 +482,12 @@ export const LinkedInModal = ({
                                     disabled={loading1}
                                   />
                                 </div>
-                                <CustomButton
-                                  isSubmitting={formik.isSubmitting}
-                                  isValid={formik.isValid}
+                                <GlobalButton
                                   buttonText={formatMessage({id: 'Enter'})}
-                                  loading={loading1}
-                                  height={40}
-                                  marginButtom={'m-0'}
-                                  isdisable={loading1}
+                                  buttonType={buttonTypes.PRIMARY}
+                                  onButtonClick={formik.handleSubmit}
+                                  isDisable={formik.isSubmitting || !formik.isValid}
+                                  isLoading={loading1}
                                 />
                               </div>
                             </Form>

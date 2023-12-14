@@ -2,7 +2,6 @@ import React from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 
 export const ConfirmChangePasswordModal = ({
   confirmModalShow,

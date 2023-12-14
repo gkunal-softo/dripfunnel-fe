@@ -9,9 +9,10 @@ import {toast} from 'react-toastify'
 import {useNavigate} from 'react-router-dom'
 import {createCampaigns} from '../../core/_requests'
 import {CampaignFormValue, newCampaignObject} from '../../core/_models'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {buttonTypes} from '../../../widgets/core/_constants'
 
 export const NewCampaignModal = ({
   openCampaignModal,
@@ -115,13 +116,12 @@ export const NewCampaignModal = ({
                       buttonText='Cancel'
                       minWidth={56}
                     />
-                    <CustomButton
-                      isSubmitting={formik.isSubmitting}
-                      isValid={formik.isValid}
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Create'})}
-                      loading={campaignModalLoader}
-                      height={40}
-                      marginButtom={'mb-0'}
+                      buttonType={buttonTypes.PRIMARY}
+                      onButtonClick={formik.handleSubmit}
+                      isDisable={formik.isSubmitting || !formik.isValid}
+                      isLoading={campaignModalLoader}
                     />
                   </div>
                 </Modal.Footer>
