@@ -5,10 +5,10 @@ import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import TextInput from '../../widgets/components/Input/TextInput'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
 import {updateWorkflowStep} from '../core/_requests'
 import {toast} from 'react-toastify'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 
 export const AddWaitTimeModal = ({
   openTimeModal,
@@ -147,14 +147,12 @@ export const AddWaitTimeModal = ({
                       minWidth={56}
                       customClass='me-4'
                     />
-                    <CustomButton
-                      isSubmitting={formik.isSubmitting}
-                      isValid={formik.isValid}
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Apply'})}
-                      loading={delayTimeLoader}
-                      isdisable={delayTimeLoader}
-                      height={40}
-                      marginButtom={'mb-1'}
+                      buttonType='PRIMARY'
+                      isLoading={delayTimeLoader}
+                      isDisable={formik.isSubmitting || !formik.isValid || delayTimeLoader}
+                      onButtonClick={formik.handleSubmit}
                     />
                   </Modal.Footer>
                 </Form>

@@ -13,6 +13,7 @@ import {FormikProps} from '../core/_models'
 import {useLocation} from 'react-router-dom'
 import {useNavigate} from 'react-router-dom'
 import {toast} from 'react-toastify'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 
 const initialValues = {
   password: '',
@@ -128,12 +129,19 @@ export function ResetPassword() {
                 isStarRequired={true}
               />
               <div className='d-flex justify-content-end'>
-                <CustomButton
+                {/* <CustomButton
                   isSubmitting={formik.isSubmitting}
                   isValid={formik.isValid}
                   buttonText={formatMessage({id: 'Update Password Now'})}
                   loading={loading}
                   height={40}
+                /> */}
+                <GlobalButton
+                  buttonText={formatMessage({id: 'Update Password Now'})}
+                  buttonType='PRIMARY'
+                  isLoading={loading}
+                  isDisable={formik.isSubmitting || !formik.isValid}
+                  onButtonClick={formik.handleSubmit}
                 />
               </div>
             </Form>
