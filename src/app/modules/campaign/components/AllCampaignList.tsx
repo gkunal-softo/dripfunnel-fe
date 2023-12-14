@@ -281,7 +281,7 @@ export const AllCampaignList = () => {
         </>
       ) : (
         <>
-          <div className='card p-md-8 mb-5 p-4'>
+          <div className='card p-md-8 mb-6 p-4'>
             <div className='campaign-heading-mobile'>
               <PageHeading
                 title={formatMessage({id: 'Campaign'})}
