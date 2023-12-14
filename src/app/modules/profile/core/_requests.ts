@@ -25,6 +25,7 @@ const COUNTRY_URL = `${API_URL}/country`
 const TIME_ZONE_URL = `${API_URL}/timezones`
 const TRANSACTION_URL = `${API_URL}/billing/transactions`
 const CANCEL_SUBSCRIPTION = `${API_URL}/subscription/cancel`
+const DELETE_USER_PERMANENTLY = `${API_URL}/user/delete`
 
 export const profileData = () => {
   return axios.get(`${GET_PROFILE_DATA}`, {
@@ -329,6 +330,15 @@ export const getTimeZone = () => {
 
 export const cancelSubscription = (action: string | undefined, currencyId: string) => {
   return axios.delete(`${CANCEL_SUBSCRIPTION}?cancel_type=${action}&currencyId=${currencyId}`, {
+    validateStatus() {
+      return true
+    },
+  })
+}
+
+// delete user permanently
+export const deleteUserPermanently = () => {
+  return axios.delete(DELETE_USER_PERMANENTLY, {
     validateStatus() {
       return true
     },
