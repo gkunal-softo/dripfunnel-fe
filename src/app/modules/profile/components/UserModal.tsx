@@ -130,7 +130,6 @@ const UserModal = ({
     initialValues.email = ''
     initialValues.roles = ''
   }
-  console.log(buttonText)
   return (
     <>
       <div>

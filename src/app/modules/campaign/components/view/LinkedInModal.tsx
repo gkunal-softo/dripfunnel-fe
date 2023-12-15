@@ -486,7 +486,7 @@ export const LinkedInModal = ({
                                   buttonText={formatMessage({id: 'Enter'})}
                                   buttonType={ButtonTypes.PRIMARY}
                                   onButtonClick={formik.handleSubmit}
-                                  isDisable={formik.isSubmitting || !formik.isValid}
+                                  isDisable={formik.isSubmitting || !formik.isValid || loading1}
                                   isLoading={loading1}
                                 />
                               </div>

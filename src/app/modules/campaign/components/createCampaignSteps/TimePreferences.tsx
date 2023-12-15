@@ -348,6 +348,7 @@ export const TimePreferences = ({
                           }
                           buttonType={ButtonTypes.PRIMARY}
                           onButtonClick={formik.handleSubmit}
+                          isDisable={formik.isSubmitting || !formik.isValid}
                         />
                       </div>
                     </div>
