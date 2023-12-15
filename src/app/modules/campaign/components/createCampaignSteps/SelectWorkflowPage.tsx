@@ -1,7 +1,7 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import '../../styles/_campaign.scss'
 import {WorkflowCards} from './WorkflowCards'
-import {createWorkFlow, getAllWorkflow, getCampaign} from '../../core/_requests'
+import {createWorkFlow, getAllWorkflow} from '../../core/_requests'
 import {workflowAction} from '../../../template/core/models/_treeStructure'
 import {useIntl} from 'react-intl'
 import {useNavigate, useParams} from 'react-router-dom'
@@ -11,9 +11,10 @@ import NoDataPage from '../../../widgets/components/NoDataPage'
 import {templateStatus, templateType} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/core/_constants'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {KTSVG, toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {campaignDetailsBreadCrumbs} from '../../../profile/core/_constants'
+import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 export const SelectWorkflowPage = ({
   setSaveBtnWorkflow,
   saveBtnWorkflow,
@@ -178,7 +179,7 @@ export const SelectWorkflowPage = ({
               <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
                 <div className='position-relative' ref={ref}>
                   <div className='gap-3 mt-4'>
-                    <div className='row g-5 d-flex jsutify-content-start align-content-stretch flex-wrap'>
+                    <div className='row w-100 g-5 d-flex jsutify-content-start align-content-stretch flex-wrap'>
                       {!loader ? (
                         !systemTemplates.length ? (
                           <NoDataPage
@@ -189,7 +190,7 @@ export const SelectWorkflowPage = ({
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
                             <div
-                              className='col px-3 template-col'
+                              className='col template-col'
                               key={item.workflowId}
                               style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                             >
@@ -224,7 +225,7 @@ export const SelectWorkflowPage = ({
             <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
               <div className='position-relative' ref={ref}>
                 <div className='gap-3 mt-4'>
-                  <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
+                  <div className='row w-100 g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
                     {loader ? (
                       <div className='spinner'>
                         <Spinner />
@@ -236,7 +237,7 @@ export const SelectWorkflowPage = ({
                     ) : (
                       userTemplates?.map((item: workflowAction) => (
                         <div
-                          className='col px-2 template-col'
+                          className='col template-col'
                           key={item.workflowId}
                           style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                         >
@@ -266,27 +267,16 @@ export const SelectWorkflowPage = ({
 
           <div className='d-flex flex-stack pt-10'>
             <div className='d-flex gap-6 justify-content-end w-100'>
-              <BasicButton
-                height='40px'
-                border='1px solid var(--orange-color)'
-                color='#fff'
-                textColor='var(--orange-color)'
-                padding='12px 16px'
-                onClick={prevStep}
-                buttonText='Back'
-                minWidth={56}
+              <GlobalButton
+                buttonText={formatMessage({id: 'Back'})}
+                buttonType={ButtonTypes.SECONDARY}
+                onButtonClick={prevStep}
               />
-
-              <BasicButton
-                height='40px'
-                border='none'
-                color='#e88b5b'
-                textColor='white'
-                padding='12px 24px'
-                buttonText='Select Workflow'
-                minWidth={56}
-                onClick={selectWorkflow}
-                disabled={saveBtnWorkflow}
+              <GlobalButton
+                buttonText={formatMessage({id: 'Select Workflow'})}
+                buttonType={ButtonTypes.PRIMARY}
+                onButtonClick={selectWorkflow}
+                isDisable={saveBtnWorkflow}
               />
             </div>
           </div>

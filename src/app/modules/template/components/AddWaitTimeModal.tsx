@@ -3,12 +3,12 @@ import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import TextInput from '../../widgets/components/Input/TextInput'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
 import {updateWorkflowStep} from '../core/_requests'
 import {toast} from 'react-toastify'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const AddWaitTimeModal = ({
   openTimeModal,
@@ -134,27 +134,19 @@ export const AddWaitTimeModal = ({
                     </div>
                   </Modal.Body>
                   <Modal.Footer className='border-top-0'>
-                    <BasicButton
-                      height='40px'
-                      border='1px solid var(--orange-color)'
-                      color='#fff'
-                      textColor='var(--orange-color)'
-                      padding='12px 16px'
-                      onClick={() => {
+                    <GlobalButton
+                      buttonText={formatMessage({id: 'Cancel'})}
+                      buttonType={ButtonTypes.SECONDARY}
+                      onButtonClick={() => {
                         setOpenTimeModal(false)
                       }}
-                      buttonText='Cancel'
-                      minWidth={56}
-                      customClass='me-4'
                     />
-                    <CustomButton
-                      isSubmitting={formik.isSubmitting}
-                      isValid={formik.isValid}
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Apply'})}
-                      loading={delayTimeLoader}
-                      isdisable={delayTimeLoader}
-                      height={40}
-                      marginButtom={'mb-1'}
+                      buttonType={ButtonTypes.PRIMARY}
+                      isLoading={delayTimeLoader}
+                      isDisable={formik.isSubmitting || !formik.isValid || delayTimeLoader}
+                      onButtonClick={formik.handleSubmit}
                     />
                   </Modal.Footer>
                 </Form>

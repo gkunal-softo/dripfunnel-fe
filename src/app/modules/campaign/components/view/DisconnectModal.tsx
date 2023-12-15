@@ -1,9 +1,10 @@
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {useState} from 'react'
 import {disconnectLinkedInAccount} from '../../core/_requests'
 import {toast} from 'react-toastify'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const DisconnectModal = ({
   openDisconnectModal,
@@ -62,30 +63,20 @@ export const DisconnectModal = ({
           </p>
         </Modal.Body>
         <Modal.Footer className='pt-0 border-top-0'>
-          <BasicButton
-            height='40px'
-            border='1px solid var(--orange-color)'
-            color='#fff'
-            textColor='var(--orange-color)'
-            padding='12px 16px'
-            onClick={() => {
+          <GlobalButton
+            buttonText={formatMessage({id: 'Cancel'})}
+            buttonType={ButtonTypes.SECONDARY}
+            onButtonClick={() => {
               setOpenDisconnectModal(false)
             }}
-            buttonText='Cancel'
-            minWidth={56}
           />
-          <BasicButton
-            height='40px'
-            border='1px solid var(--orange-color)'
-            color='var(--orange-color)'
-            hoverColor='var(--orange-hover-color)'
-            textColor='#fff'
-            padding='12px 24px'
-            onClick={handleDisconnect}
-            buttonText='Disconnect'
-            minWidth={56}
-            loading={loading}
-            disabled={loading}
+
+          <GlobalButton
+            buttonText={formatMessage({id: 'Disconnect'})}
+            buttonType={ButtonTypes.PRIMARY}
+            onButtonClick={handleDisconnect}
+            isLoading={loading}
+            isDisable={loading}
           />
         </Modal.Footer>
       </Modal>
