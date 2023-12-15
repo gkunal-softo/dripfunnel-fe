@@ -36,7 +36,7 @@ const LeadFilter = ({
 }) => {
   const [leadFilter, setLeadFilter] = useState(false)
   const {formatMessage} = useIntl()
-  const {currentUser, teamLength, setTeamLength} = useAuth()
+  const {currentUser, teamLength} = useAuth()
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
   }
@@ -58,21 +58,6 @@ const LeadFilter = ({
     return () => {
       window.removeEventListener('resize', handleResize)
     }
-  }, [])
-
-  const getTeamUsers = async () => {
-    try {
-      const {
-        data: {success, data, errors},
-      } = await getUserList()
-      setTeamLength(data.length)
-    } catch (err) {
-      console.log(err)
-    }
-  }
-
-  useEffect(() => {
-    getTeamUsers()
   }, [])
 
   return (
