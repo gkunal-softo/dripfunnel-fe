@@ -157,3 +157,9 @@ export const campaignBreadcrumbs: Array<PageLink> = [
 export const subscriptionError = {
   CANCELLED_SUBSCRIPTION: 'Subscription is cancelled. Please renew your subscription',
 }
+
+export enum crawlStatus {
+  PENDING = 'PENDING',
+  INPROGRESS = 'INPROGRESS',
+  COMPLETED = 'COMPLETED',
+}
