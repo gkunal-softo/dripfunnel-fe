@@ -3,7 +3,6 @@ import React, {Dispatch, SetStateAction, useState} from 'react'
 import {Form, Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import TextInput from '../../widgets/components/Input/TextInput'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import * as Yup from 'yup'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {addUser, editUser} from '../core/_requests'
@@ -13,6 +12,8 @@ import {useAuth} from '../../auth'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 const initialValues = {
   firstname: '',
@@ -129,6 +130,7 @@ const UserModal = ({
     initialValues.email = ''
     initialValues.roles = ''
   }
+  console.log(buttonText)
   return (
     <>
       <div>
@@ -248,17 +250,12 @@ const UserModal = ({
                         onClick={() => formik.resetForm()}
                       />
 
-                      <CustomButton
-                        isSubmitting={formik.isSubmitting}
-                        isValid={formik.isValid}
+                      <GlobalButton
                         buttonText={buttonText}
-                        loading={loading}
-                        height={40}
-                        widthLoading={1}
-                        width={1}
-                        margin={'me-0'}
-                        onSubmit={formik.handleSubmit}
-                        marginButtom='0'
+                        buttonType={ButtonTypes.PRIMARY}
+                        isLoading={loading}
+                        isDisable={formik.isSubmitting || !formik.isValid}
+                        onButtonClick={formik.handleSubmit}
                       />
                     </div>
                   </Modal.Footer>

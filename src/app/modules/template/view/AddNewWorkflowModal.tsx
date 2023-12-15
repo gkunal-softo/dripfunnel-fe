@@ -6,7 +6,8 @@ import {Form, Formik} from 'formik'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import TextInput from '../../widgets/components/Input/TextInput'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const AddNewWorkflowModal = ({
   openCreateWorkflowModal,
@@ -90,14 +91,12 @@ export const AddNewWorkflowModal = ({
                   minWidth={56}
                   customClass='me-4'
                 />
-                <CustomButton
-                  isSubmitting={formik.isSubmitting}
-                  isValid={formik.isValid}
+                <GlobalButton
                   buttonText={formatMessage({id: 'Add Workflow'})}
-                  loading={creatingWorkflow}
-                  isdisable={creatingWorkflow}
-                  height={40}
-                  marginButtom={'mb-1'}
+                  buttonType={ButtonTypes.PRIMARY}
+                  isLoading={creatingWorkflow}
+                  isDisable={formik.isSubmitting || !formik.isValid || creatingWorkflow}
+                  onButtonClick={formik.handleSubmit}
                 />
               </Modal.Footer>
             </Form>
