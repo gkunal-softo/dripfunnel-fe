@@ -324,7 +324,7 @@ export const TimePreferences = ({
                       </div>
                     </div>
                     <div className='d-md-flex button-margin justify-content-end'>
-                      <div className='d-flex gap-6 justify-content-end w-75'>
+                      <div className='d-flex gap-6 justify-content-end'>
                         {!isCampaignDetails && (
                           <>
                             <BasicButton
