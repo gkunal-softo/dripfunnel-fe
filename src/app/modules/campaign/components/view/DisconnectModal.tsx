@@ -76,6 +76,7 @@ export const DisconnectModal = ({
             buttonType={ButtonTypes.PRIMARY}
             onButtonClick={handleDisconnect}
             isLoading={loading}
+            isDisable={loading}
           />
         </Modal.Footer>
       </Modal>

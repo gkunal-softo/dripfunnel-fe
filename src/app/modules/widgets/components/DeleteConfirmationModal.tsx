@@ -64,6 +64,7 @@ export const DeleteConfirmationModal = ({
                   buttonType={ButtonTypes.PRIMARY}
                   onButtonClick={() => handleDelete(formik)}
                   isLoading={deleteLoading}
+                  isDisable={deleteLoading}
                 />
               )}
 
@@ -79,6 +80,7 @@ export const DeleteConfirmationModal = ({
                     }
                   }}
                   isLoading={deleteLoading}
+                  isDisable={deleteLoading}
                 />
               )}
             </div>

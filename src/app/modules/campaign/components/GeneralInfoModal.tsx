@@ -58,6 +58,7 @@ export const GeneralInfoModal = ({
               setShowBillingModal(true)
             }}
             isLoading={generalLoading}
+            isDisable={generalLoading}
           />
         </Modal.Footer>
       </Modal>

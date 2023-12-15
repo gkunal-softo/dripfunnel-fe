@@ -89,6 +89,7 @@ export const CancelConfirmationModal = ({
             handleConfirm()
           }}
           isLoading={generalLoading}
+          isDisable={generalLoading}
         />
       </Modal.Footer>
     </Modal>

@@ -56,6 +56,7 @@ export const GeneralConfirmationModal = ({
             handleConfirm()
           }}
           isLoading={generalLoading}
+          isDisable={generalLoading}
         />
       </Modal.Footer>
     </Modal>

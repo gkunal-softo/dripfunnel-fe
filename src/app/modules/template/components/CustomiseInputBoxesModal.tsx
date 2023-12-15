@@ -491,7 +491,7 @@ export const CustomiseInputBoxesModal = ({
                 onButtonClick={() => {
                   handleUpdateWorkflowStepValue()
                 }}
-                isDisable={msgErr || secondaryMsgErr}
+                isDisable={msgErr || secondaryMsgErr || saveMessageLoading}
                 isLoading={saveMessageLoading}
               />
             </div>

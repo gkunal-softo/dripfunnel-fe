@@ -161,7 +161,7 @@ export const ReverseCounterModal = ({
       >
         <GlobalButton
           buttonText={formatMessage({id: 'Ok'})}
-          buttonType={ButtonTypes.SECONDARY}
+          buttonType={ButtonTypes.PRIMARY}
           onButtonClick={() => {
             resetTimer()
           }}

@@ -551,7 +551,7 @@ export const BillingSummaryModal = ({
                   ? formatMessage({id: 'Proceed to Payment'})
                   : formatMessage({id: 'Change Subscription'})
               }
-              buttonType={ButtonTypes.SECONDARY}
+              buttonType={ButtonTypes.PRIMARY}
               onButtonClick={() => {
                 if (
                   !(
