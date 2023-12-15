@@ -341,7 +341,7 @@ export const AddLeadsModal = ({
                           buttonText={formatMessage({id: 'Create lead list'})}
                           buttonType={ButtonTypes.PRIMARY}
                           onButtonClick={() => handleCreateLeadList(formik)}
-                          isDisable={formik.isSubmitting || !formik.isValid}
+                          isDisable={formik.isSubmitting || !formik.isValid || leadListLoader}
                           isLoading={leadListLoader}
                         />
                       ) : key === 2 ? (
