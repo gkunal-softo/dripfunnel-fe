@@ -179,7 +179,7 @@ export const SelectWorkflowPage = ({
               <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
                 <div className='position-relative' ref={ref}>
                   <div className='gap-3 mt-4'>
-                    <div className='row g-5 d-flex jsutify-content-start align-content-stretch flex-wrap'>
+                    <div className='row w-100 g-5 d-flex jsutify-content-start align-content-stretch flex-wrap'>
                       {!loader ? (
                         !systemTemplates.length ? (
                           <NoDataPage
@@ -190,7 +190,7 @@ export const SelectWorkflowPage = ({
                         ) : (
                           systemTemplates?.map((item: workflowAction) => (
                             <div
-                              className='col px-3 template-col'
+                              className='col template-col'
                               key={item.workflowId}
                               style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                             >
@@ -225,7 +225,7 @@ export const SelectWorkflowPage = ({
             <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
               <div className='position-relative' ref={ref}>
                 <div className='gap-3 mt-4'>
-                  <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
+                  <div className='row w-100 g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
                     {loader ? (
                       <div className='spinner'>
                         <Spinner />
@@ -237,7 +237,7 @@ export const SelectWorkflowPage = ({
                     ) : (
                       userTemplates?.map((item: workflowAction) => (
                         <div
-                          className='col px-2 template-col'
+                          className='col template-col'
                           key={item.workflowId}
                           style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                         >

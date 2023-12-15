@@ -8,7 +8,6 @@ import {Form, Formik} from 'formik'
 import {AddLeads, CreateLeadList} from '../../core/_requests'
 import {toast} from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../../widgets/core/_constants'
 
@@ -332,45 +331,28 @@ export const AddLeadsModal = ({
                         }}
                       />
                       {key === 1 ? (
-                        <CustomButton
-                          isSubmitting={formik.isSubmitting}
-                          isValid={formik.isValid}
+                        <GlobalButton
                           buttonText={formatMessage({id: 'Create lead list'})}
-                          width={2}
-                          widthLoading={2}
-                          height={40}
-                          marginButtom={'m-0'}
-                          onSubmit={() => handleCreateLeadList(formik)}
-                          loading={leadListLoader}
-                          isdisable={leadListLoader}
+                          buttonType={ButtonTypes.PRIMARY}
+                          onButtonClick={() => handleCreateLeadList(formik)}
+                          isDisable={formik.isSubmitting || !formik.isValid || leadListLoader}
+                          isLoading={leadListLoader}
                         />
                       ) : key === 2 ? (
-                        <CustomButton
-                          isSubmitting={formik.isSubmitting}
-                          isValid={formik.isValid}
+                        <GlobalButton
                           buttonText={formatMessage({id: 'Create lead list'})}
-                          width={2}
-                          widthLoading={2}
-                          height={40}
-                          marginButtom={'m-0'}
-                          loading={loading}
-                          onSubmit={() => {
-                            handleProfileUrls(formik)
-                          }}
+                          buttonType={ButtonTypes.PRIMARY}
+                          onButtonClick={() => handleProfileUrls(formik)}
+                          isDisable={formik.isSubmitting || !formik.isValid}
+                          isLoading={loading}
                         />
                       ) : (
-                        <CustomButton
-                          isSubmitting={formik.isSubmitting}
-                          isValid={formik.isValid}
+                        <GlobalButton
                           buttonText={formatMessage({id: 'Create lead list'})}
-                          width={2}
-                          widthLoading={2}
-                          height={40}
-                          marginButtom={'m-0'}
-                          loading={loading}
-                          onSubmit={() => {
-                            handleUploadCsv(formik)
-                          }}
+                          buttonType={ButtonTypes.PRIMARY}
+                          onButtonClick={() => handleUploadCsv(formik)}
+                          isDisable={formik.isSubmitting || !formik.isValid}
+                          isLoading={loading}
                         />
                       )}
                     </div>

@@ -96,7 +96,9 @@ export const AddLeadsPage = ({
   return (
     <>
       {loader ? (
-        <Spinner />
+        <div className='position-relative spinner w-100'>
+          <Spinner />
+        </div>
       ) : (
         <>
           {' '}

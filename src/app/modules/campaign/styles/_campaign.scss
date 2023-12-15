@@ -116,14 +116,15 @@
 
 .tooltip-toggle {
   position: absolute;
-  top: 20px;
-  left: -100px;
+  top: 22px;
+  left: -70px;
   background-color: white;
   color: black;
   box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
   padding: 9px;
   border-radius: 0.625rem;
   z-index: 9999;
+  width: 170px !important;
 }
 
 .slider {

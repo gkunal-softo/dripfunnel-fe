@@ -4,7 +4,6 @@ import {useIntl} from 'react-intl'
 import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
 import TextInput from '../../widgets/components/Input/TextInput'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
 import {updateWorkflowStep} from '../core/_requests'
 import {toast} from 'react-toastify'
@@ -142,14 +141,12 @@ export const AddWaitTimeModal = ({
                         setOpenTimeModal(false)
                       }}
                     />
-                    <CustomButton
-                      isSubmitting={formik.isSubmitting}
-                      isValid={formik.isValid}
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Apply'})}
-                      loading={delayTimeLoader}
-                      isdisable={delayTimeLoader}
-                      height={40}
-                      marginButtom={'mb-1'}
+                      buttonType={ButtonTypes.PRIMARY}
+                      isLoading={delayTimeLoader}
+                      isDisable={formik.isSubmitting || !formik.isValid || delayTimeLoader}
+                      onButtonClick={formik.handleSubmit}
                     />
                   </Modal.Footer>
                 </Form>

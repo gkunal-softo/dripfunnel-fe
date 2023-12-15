@@ -10,7 +10,6 @@ import '../../../campaign/styles/_campaign.scss'
 import {Form, Formik} from 'formik'
 import {SelectInput} from '../../../widgets/components/Input/SelectInput'
 import {TimeZoneType} from '../../../profile/core/_models'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {toast} from 'react-toastify'
 import {useParams} from 'react-router-dom'
@@ -199,6 +198,11 @@ export const TimePreferences = ({
         test: function (startTime, {parent}) {
           const startHour = startTime ? parseInt(startTime, 10) : 0
           const endHour = parseInt(parent.endTime, 10)
+          if (startHour > endHour) {
+            return this.createError({
+              message: 'The Start Time should not exceed the End Time',
+            })
+          }
           return (
             endHour - startHour >= 4 ||
             this.createError({
@@ -214,6 +218,11 @@ export const TimePreferences = ({
           test: function (endTime: string) {
             const startHour = parseInt(startTime, 10)
             const endHour = parseInt(endTime, 10)
+            if (startHour > endHour) {
+              return this.createError({
+                message: 'The End Time should not be earlier than the Start Time.',
+              })
+            }
             return (
               endHour - startHour >= 4 ||
               this.createError({message: 'End Time must be at least 4 hours after Start Time'})
@@ -324,7 +333,7 @@ export const TimePreferences = ({
                       </div>
                     </div>
                     <div className='d-md-flex button-margin justify-content-end'>
-                      <div className='d-flex gap-6 justify-content-end w-75'>
+                      <div className='d-flex gap-6 justify-content-end'>
                         {!isCampaignDetails && (
                           <>
                             <GlobalButton
@@ -334,16 +343,15 @@ export const TimePreferences = ({
                             />
                           </>
                         )}
-                        <CustomButton
-                          isSubmitting={formik.isSubmitting}
-                          isValid={formik.isValid}
+                        <GlobalButton
                           buttonText={
                             !isCampaignDetails
                               ? formatMessage({id: 'Save & Proceed'})
                               : formatMessage({id: 'Save'})
                           }
-                          height={40}
-                          marginButtom={'m-0'}
+                          buttonType={ButtonTypes.PRIMARY}
+                          onButtonClick={formik.handleSubmit}
+                          isDisable={formik.isSubmitting || !formik.isValid}
                         />
                       </div>
                     </div>

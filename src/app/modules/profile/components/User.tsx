@@ -6,7 +6,6 @@ import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
 import {useIntl} from 'react-intl'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {profileData, updateProfileInfo, deleteUserPermanently} from '../core/_requests'
 import {userInitialValues} from '../core/_constants'
 import {useAuth} from '../../auth'
@@ -383,15 +382,12 @@ export function User({
                           isDisable={changePasswordLoading}
                         />
                       </div>
-                      <CustomButton
-                        isSubmitting={formik.isSubmitting}
-                        isValid={formik.isValid}
+                      <GlobalButton
                         buttonText={formatMessage({id: 'Save Changes'})}
-                        loading={loading}
-                        width={1}
-                        widthLoading={2}
-                        height={40}
-                        marginButtom='mb-0'
+                        buttonType={ButtonTypes.PRIMARY}
+                        isLoading={loading}
+                        isDisable={formik.isSubmitting || !formik.isValid}
+                        onButtonClick={formik.handleSubmit}
                       />
                     </div>
                   </Form>

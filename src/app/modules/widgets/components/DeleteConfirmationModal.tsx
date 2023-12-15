@@ -40,7 +40,7 @@ export const DeleteConfirmationModal = ({
           centered
           container={ref.current}
         >
-          <Modal.Header closeButton className='border-bottom-0'>
+          <Modal.Header closeButton className='border-bottom-0 pb-3'>
             <h2 className='text-black'>{formatMessage({id: headingMessage})}</h2>
           </Modal.Header>
           <Modal.Body className='py-1 font-size-14 text-black'>
