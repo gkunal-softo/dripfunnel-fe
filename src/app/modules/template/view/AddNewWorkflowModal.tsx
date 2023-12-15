@@ -3,8 +3,6 @@ import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
-import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import TextInput from '../../widgets/components/Input/TextInput'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../widgets/core/_constants'
@@ -76,20 +74,14 @@ export const AddNewWorkflowModal = ({
                 />
               </Modal.Body>
               <Modal.Footer className='pt-0 border-top-0'>
-                <BasicButton
-                  height='40px'
-                  border='1px solid var(--orange-color)'
-                  color='#fff'
-                  textColor='var(--orange-color)'
-                  padding='12px 16px'
-                  onClick={() => {
+                <GlobalButton
+                  buttonText={formatMessage({id: 'Cancel'})}
+                  buttonType={ButtonTypes.SECONDARY}
+                  onButtonClick={() => {
                     setOpenCreateWorkflowModal(false)
                     setWorkflowName('')
                     setWorkflowNameErr(false)
                   }}
-                  buttonText='Cancel'
-                  minWidth={56}
-                  customClass='me-4'
                 />
                 <GlobalButton
                   buttonText={formatMessage({id: 'Add Workflow'})}

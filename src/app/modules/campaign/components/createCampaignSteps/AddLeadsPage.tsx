@@ -1,20 +1,19 @@
 import React, {useEffect, useState} from 'react'
-import addImg from '../../../../../_metronic/assets/images/images/campaigns-step.png'
 import {useIntl} from 'react-intl'
 import '../../styles/_campaign.scss'
 import {AddLeadsModal} from '../view/AddLeadsModal'
-import {CreateLeadList, getCampaign} from '../../core/_requests'
+import {getCampaign} from '../../core/_requests'
 import {leadListObject} from '../../core/_models'
 import {toast} from 'react-toastify'
 import {useNavigate, useParams} from 'react-router-dom'
 import {getLeadList} from '../../../leads/core/_requests'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {Spinner} from '../../../widgets/components/General/Spinner'
-import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {LeadList} from '../singleCampaignPage/LeadList'
 import {PageHeading} from '../../../template/components/PageHeading'
 import {Roles, campaignDetailsBreadCrumbs} from '../../../profile/core/_constants'
 import NoDataPage from '../../../widgets/components/NoDataPage'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const AddLeadsPage = ({
   submitStep,
@@ -118,16 +117,10 @@ export const AddLeadsPage = ({
                     campaignName={campaignName}
                   ></PageHeading>
                   <div className='position-absolute top-0 end-0'>
-                    <BasicButton
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Add leads'})}
-                      onClick={() => setOpenLeadsModal(true)}
-                      height='40px'
-                      border='1px solid var(--orange-color)'
-                      color='var(--orange-color)'
-                      textColor='white'
-                      padding='12px 24px'
-                      minWidth={100}
-                      hoverColor='var(--orange-hover-color)'
+                      buttonType={ButtonTypes.PRIMARY}
+                      onButtonClick={() => setOpenLeadsModal(true)}
                     />
                   </div>
                 </div>
@@ -160,28 +153,18 @@ export const AddLeadsPage = ({
                 {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                   teamLength &&
                   teamLength > 1 && (
-                    <BasicButton
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Back'})}
-                      onClick={prevStep}
-                      height='40px'
-                      border='1px solid var(--orange-color)'
-                      color='var(--orange-color)'
-                      textColor='white'
-                      minWidth={75}
-                      hoverColor='var(--orange-hover-color)'
+                      buttonType={ButtonTypes.SECONDARY}
+                      onButtonClick={prevStep ? prevStep : () => {}}
                     />
                   )}
                 {leadlist.length > 0 && (
-                  <BasicButton
+                  <GlobalButton
                     buttonText={formatMessage({id: 'Next'})}
-                    onClick={submitStep}
-                    height='40px'
-                    border='1px solid var(--orange-color)'
-                    color='var(--orange-color)'
-                    textColor='white'
-                    disabled={leadlist.length <= 0}
-                    minWidth={75}
-                    hoverColor='var(--orange-hover-color)'
+                    buttonType={ButtonTypes.PRIMARY}
+                    onButtonClick={submitStep}
+                    isDisable={leadlist.length <= 0}
                   />
                 )}
               </div>

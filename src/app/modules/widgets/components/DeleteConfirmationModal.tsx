@@ -1,8 +1,8 @@
 import React, {Dispatch, SetStateAction} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from './UI/BasicButton'
-import {useAuth} from '../../auth'
+import {ButtonTypes} from '../core/_constants'
+import {GlobalButton} from './UI/GlobalButton'
 
 export const DeleteConfirmationModal = ({
   showDeleteModal,
@@ -52,55 +52,35 @@ export const DeleteConfirmationModal = ({
           </Modal.Body>
           <Modal.Footer className='pt-0 border-top-0'>
             <div className='w-100 d-flex justify-content-end gap-3'>
-              <BasicButton
-                height='40px'
-                border='1px solid var(--orange-color)'
-                color='#fff'
-                textColor='var(--orange-color)'
-                padding='12px 16px'
-                onClick={() => {
-                  setDeleteShowModal(false)
-                }}
-                buttonText='Cancel'
-                minWidth={56}
+              <GlobalButton
+                buttonText={formatMessage({id: 'Cancel'})}
+                buttonType={ButtonTypes.SECONDARY}
+                onButtonClick={() => setDeleteShowModal(false)}
               />
 
               {headingMessage === 'Remove Image' && (
-                <BasicButton
-                  height='40px'
-                  border='1px solid #FF0000'
-                  color='#FF0000'
-                  textColor='white'
-                  padding='12px 24px'
-                  onClick={() => {
-                    handleDelete(formik)
-                  }}
-                  buttonText='Remove Image'
-                  minWidth={56}
-                  loading={deleteLoading}
-                  disabled={deleteLoading}
+                <GlobalButton
+                  buttonText={formatMessage({id: 'Remove Image'})}
+                  buttonType={ButtonTypes.PRIMARY}
+                  onButtonClick={() => handleDelete(formik)}
+                  isLoading={deleteLoading}
+                  isDisable={deleteLoading}
                 />
               )}
 
               {headingMessage !== 'Remove Image' && (
-                <BasicButton
-                  height='40px'
-                  border='1px solid var(--orange-color)'
-                  color='var(--orange-color)'
-                  hoverColor='var(--orange-hover-color)'
-                  textColor='#fff'
-                  padding='12px 24px'
-                  onClick={() => {
+                <GlobalButton
+                  buttonText={formatMessage({id: 'Confirm Delete'})}
+                  buttonType={ButtonTypes.PRIMARY}
+                  onButtonClick={() => {
                     if (activeContentId === companyFolderContentId) {
                       handleDelete(id)
                     } else {
                       handleDelete(id)
                     }
                   }}
-                  buttonText='Confirm Delete'
-                  minWidth={56}
-                  loading={deleteLoading}
-                  disabled={deleteLoading}
+                  isLoading={deleteLoading}
+                  isDisable={deleteLoading}
                 />
               )}
             </div>

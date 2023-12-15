@@ -1,9 +1,10 @@
-import {Form, Modal} from 'react-bootstrap'
+import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useEffect} from 'react'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {useAuth} from '../../auth'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const SelectPlanModal = ({
   selectPlanModal,
@@ -55,14 +56,10 @@ export const SelectPlanModal = ({
             <div>{modalText}</div>
           </Modal.Body>
           <Modal.Footer>
-            <BasicButton
+            <GlobalButton
               buttonText={formatMessage({id: 'Update Subscription'})}
-              border='none'
-              color='#F5F8FA'
-              textColor='#5E6278'
-              minWidth={90}
-              height='40px'
-              onClick={() => {
+              buttonType={ButtonTypes.PRIMARY}
+              onButtonClick={() => {
                 setSelectPlanModal(!selectPlanModal)
                 setShowBillingModal(true)
               }}

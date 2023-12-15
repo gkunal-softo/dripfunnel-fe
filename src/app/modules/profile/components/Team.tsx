@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useState} from 'react'
 import {Modal, Dropdown} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
@@ -6,15 +6,15 @@ import {updateTransferOwnership, getUser, deleteUser, deletePendingInvite} from 
 import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
 import UserModal from './UserModal'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {DateTime} from 'luxon'
 import {RolesName} from '../core/_constants'
 import {useDateFormat} from '../../../hooks/useDateFormat'
-import {useTimeZone} from '../../../hooks/useTimeZone'
 import {Roles} from '../core/_constants'
 import {resendInvite} from '../../auth/core/_requests'
 import {useTimeFormat} from '../../../hooks/useTimeFormat'
 import {SelectPlanModal} from './SelectPlanModal'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const Team = ({
   key,
@@ -633,32 +633,21 @@ export const Team = ({
             </p>
           </Modal.Body>
           <Modal.Footer>
-            <BasicButton
-              height='40px'
-              border='none'
-              color='#F5F8FA'
-              textColor='#7E8299'
-              padding='12px 16px'
-              onClick={() => {
+            <GlobalButton
+              buttonText={formatMessage({id: 'Cancel'})}
+              buttonType={ButtonTypes.SECONDARY}
+              onButtonClick={() => {
                 setDeleteShowModal(!showDeleteModal)
               }}
-              buttonText='Cancel'
-              minWidth={56}
             />
-
-            <BasicButton
-              height='40px'
-              border='1px solid #4776E6'
-              color='#4776E6'
-              textColor='white'
-              padding='12px 24px'
-              onClick={() => {
+            <GlobalButton
+              buttonText={formatMessage({id: 'Confirm Delete'})}
+              buttonType={ButtonTypes.PRIMARY}
+              onButtonClick={() => {
                 DeleteUser()
               }}
-              buttonText='Confirm Delete'
-              minWidth={56}
-              loading={deleteLoading}
-              disabled={deleteLoading}
+              isLoading={deleteLoading}
+              isDisable={deleteLoading}
             />
           </Modal.Footer>
         </Modal>
@@ -681,30 +670,19 @@ export const Team = ({
             </p>
           </Modal.Body>
           <Modal.Footer>
-            <BasicButton
-              height='40px'
-              border='none'
-              color='#F5F8FA'
-              textColor='#7E8299'
-              padding='12px 16px'
-              onClick={() => {
+            <GlobalButton
+              buttonText={formatMessage({id: 'Cancel'})}
+              buttonType={ButtonTypes.SECONDARY}
+              onButtonClick={() => {
                 setShowPendingInvites(false)
               }}
-              buttonText='Cancel'
-              minWidth={56}
             />
-
-            <BasicButton
-              height='40px'
-              border='1px solid #4776E6'
-              color='#4776E6'
-              textColor='white'
-              padding='12px 24px'
-              buttonText='Confirm Delete'
-              minWidth={56}
-              loading={deletePendingLoading}
-              disabled={deletePendingLoading}
-              onClick={() => deleteInvite(selectedInviteId)}
+            <GlobalButton
+              buttonText={formatMessage({id: 'Confirm Delete'})}
+              buttonType={ButtonTypes.PRIMARY}
+              onButtonClick={() => deleteInvite(selectedInviteId)}
+              isLoading={deletePendingLoading}
+              isDisable={deletePendingLoading}
             />
           </Modal.Footer>
         </Modal>
