@@ -91,11 +91,11 @@ export const CampaignSettings = ({
             <Form>
               <div className='row p-8 m-0 setting-page campaigns-setting-table mb-8 pb-0'>
                 <div className='col-md-6'>
-                  <table className=''>
-                    <tbody>
-                      <tr>
-                        <td className=''>{formatMessage({id: 'Campaign name'})}</td>
-                        <td className=''>-</td>
+                  <table>
+                    <tbody className='align-top'>
+                      <tr className={`${isCampaignDetails ? 'align-middle' : ''}`}>
+                        <td>{formatMessage({id: 'Campaign name'})}</td>
+                        <td>-</td>
                         <td>
                           {!isCampaignDetails ? (
                             campaignName
@@ -150,7 +150,7 @@ export const CampaignSettings = ({
                 </div>
                 <div className='col-md-6'>
                   <div className='mt-0 fs-6 flex-row mb-md-4 mb-8 '>
-                    <div className='ms-8'>
+                    <div className='ms-md-8'>
                       <div className=' fw-bold mb-1'>
                         {formatMessage({id: 'Do not add a lead to the campaign if:'})}
                       </div>

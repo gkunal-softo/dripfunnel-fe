@@ -172,7 +172,7 @@ export function Template() {
                 <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap w-100'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <div
-                      className='col px-2 template-col'
+                      className='col template-col'
                       key={cardData?.workflowId}
                       style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                     >
@@ -205,7 +205,7 @@ export function Template() {
                   <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap w-100'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <div
-                        className='col px-2 template-col'
+                        className='col template-col'
                         key={cardData?.workflowId}
                         style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                       >
