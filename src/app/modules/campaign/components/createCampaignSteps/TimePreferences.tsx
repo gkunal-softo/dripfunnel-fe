@@ -199,6 +199,11 @@ export const TimePreferences = ({
         test: function (startTime, {parent}) {
           const startHour = startTime ? parseInt(startTime, 10) : 0
           const endHour = parseInt(parent.endTime, 10)
+          if (startHour > endHour) {
+            return this.createError({
+              message: 'The Start Time should not exceed the End Time',
+            })
+          }
           return (
             endHour - startHour >= 4 ||
             this.createError({
@@ -214,6 +219,11 @@ export const TimePreferences = ({
           test: function (endTime: string) {
             const startHour = parseInt(startTime, 10)
             const endHour = parseInt(endTime, 10)
+            if (startHour > endHour) {
+              return this.createError({
+                message: 'The End Time should not be earlier than the Start Time.',
+              })
+            }
             return (
               endHour - startHour >= 4 ||
               this.createError({message: 'End Time must be at least 4 hours after Start Time'})
