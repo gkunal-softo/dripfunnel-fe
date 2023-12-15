@@ -1,12 +1,13 @@
-import {Dispatch, SetStateAction, useEffect, useState} from 'react'
+import {useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
 import {useAuth} from '../../auth'
 import {Status} from '../../../core/_constants'
 import {applyCouponDiscount, handleDownGradeApi, proceedToProRated} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
+import {ButtonTypes} from '../../widgets/core/_constants'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 
 export const BillingSummaryModal = ({
   currentPeriodEnd,
@@ -450,24 +451,20 @@ export const BillingSummaryModal = ({
                 </span>
               </div>
 
-              <BasicButton
+              <GlobalButton
                 buttonText={
                   couponDiscount ? formatMessage({id: 'Remove'}) : formatMessage({id: 'Apply'})
                 }
-                height='40px'
-                padding='12px 24px'
-                btnColor='btn_bg_color'
-                textColor='white'
-                minWidth={40}
-                disabled={!couponCode}
-                onClick={() => {
+                buttonType={ButtonTypes.PRIMARY}
+                onButtonClick={() => {
                   if (couponDiscount) {
                     handleRemoveDiscount()
                   } else {
                     handleCouponDiscount()
                   }
                 }}
-                loading={couponloading}
+                isLoading={couponloading}
+                isDisable={!couponCode}
               />
             </div>
           </div>
@@ -543,7 +540,7 @@ export const BillingSummaryModal = ({
 
         <Modal.Footer>
           <div>
-            <BasicButton
+            <GlobalButton
               buttonText={
                 isPlanUpgraded ||
                 billingData?.status === Status.CANCELED ||
@@ -554,11 +551,8 @@ export const BillingSummaryModal = ({
                   ? formatMessage({id: 'Proceed to Payment'})
                   : formatMessage({id: 'Change Subscription'})
               }
-              height='44px'
-              color='#4776E6'
-              textColor='white'
-              loading={paymentModalLoading || loading}
-              onClick={() => {
+              buttonType={ButtonTypes.PRIMARY}
+              onButtonClick={() => {
                 if (
                   !(
                     isPlanUpgraded ||
@@ -585,8 +579,7 @@ export const BillingSummaryModal = ({
                   setPaymentModal(true)
                 }
               }}
-              padding='12px 24px'
-              btnColor='btn_bg_color'
+              isLoading={paymentModalLoading || loading}
             />
           </div>
         </Modal.Footer>

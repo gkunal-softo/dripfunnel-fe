@@ -1,8 +1,8 @@
 import React from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const DeleteUserConfirmationModal = ({
   confirmModalShow,
@@ -31,27 +31,18 @@ export const DeleteUserConfirmationModal = ({
       </Modal.Body>
       <Modal.Footer className='pt-0 border-top-0'>
         <div className='w-100 d-flex justify-content-end gap-3'>
-          <BasicButton
-            height='40px'
-            border='1px solid var(--orange-color)'
-            color='#fff'
-            textColor='var(--orange-color)'
-            padding='12px 16px'
-            onClick={() => {
+          <GlobalButton
+            buttonText={formatMessage({id: 'Cancel'})}
+            buttonType={ButtonTypes.SECONDARY}
+            onButtonClick={() => {
               setDeleteUserModalShow(false)
             }}
-            buttonText='Cancel'
-            minWidth={56}
           />
-          <BasicButton
-            height='40px'
-            color='var(--orange-color)'
-            textColor='#fff'
-            padding='12px 16px'
-            loading={deleteUserLoading}
-            onClick={deleteUser}
-            buttonText='Confirm'
-            minWidth={56}
+          <GlobalButton
+            buttonText={formatMessage({id: 'Confirm'})}
+            buttonType={ButtonTypes.PRIMARY}
+            onButtonClick={deleteUser}
+            isLoading={deleteUserLoading}
           />
         </div>
       </Modal.Footer>
