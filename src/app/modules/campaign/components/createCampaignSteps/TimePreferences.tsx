@@ -1,23 +1,23 @@
 import {useIntl} from 'react-intl'
 import {createWorkingHours, getAllTimezones, updateWorkingHours} from '../../core/_requests'
 import {ChangeEvent, useEffect, useState} from 'react'
-import {timeZone} from '../../core/models/_timeZone'
 import {getLocation} from '../../../auth/core/_requests'
 import {hoursOptions} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
-import {campaignDetailsBreadCrumbs, profileBreadCrumbs} from '../../../profile/core/_constants'
+import {campaignDetailsBreadCrumbs} from '../../../profile/core/_constants'
 import '../../../campaign/styles/_campaign.scss'
 import {Form, Formik} from 'formik'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {SelectInput} from '../../../widgets/components/Input/SelectInput'
-import {TimeZoneCustomType, TimeZoneType} from '../../../profile/core/_models'
+import {TimeZoneType} from '../../../profile/core/_models'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {toast} from 'react-toastify'
 import {useParams} from 'react-router-dom'
 import {WorkingHourValue} from '../../core/_models'
 import * as Yup from 'yup'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const TimePreferences = ({
   timezoneId,
@@ -327,15 +327,10 @@ export const TimePreferences = ({
                       <div className='d-flex gap-6 justify-content-end w-75'>
                         {!isCampaignDetails && (
                           <>
-                            <BasicButton
+                            <GlobalButton
                               buttonText={formatMessage({id: 'Back'})}
-                              onClick={prevStep}
-                              height='40px'
-                              border='1px solid #ff8f55'
-                              color='white'
-                              textColor='#ff8f55'
-                              padding='12px 24px'
-                              minWidth={52}
+                              buttonType={ButtonTypes.SECONDARY}
+                              onButtonClick={prevStep ? prevStep : () => {}}
                             />
                           </>
                         )}

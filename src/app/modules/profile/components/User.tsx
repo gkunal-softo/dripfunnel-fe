@@ -8,23 +8,21 @@ import {useIntl} from 'react-intl'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
 import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {profileData, updateProfileInfo, deleteUserPermanently} from '../core/_requests'
-import {FileUpload} from '../../widgets/components/FileUpload'
 import {userInitialValues} from '../core/_constants'
 import {useAuth} from '../../auth'
 import {ChangePasswordModal} from '../../auth/components/ChangePasswordModal'
 import {forgotPassword} from '../../auth/core/_requests'
-import {DisplayImage} from '../../widgets/components/General/DisplayImage'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
 import {checkLinkedIn} from '../../campaign/core/_requests'
-import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {DisconnectModal} from '../../campaign/components/view/DisconnectModal'
 import {ReverseCounterModal} from '../../campaign/components/ReverseCounterModal'
 import {ConfirmChangePasswordModal} from '../../auth/components/ConfirmChangePasswordModal'
 import {DeleteUserConfirmationModal} from './DeleteUserConfirmationModal'
 import {useNavigate} from 'react-router-dom'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function User({
   key,
@@ -328,17 +326,12 @@ export function User({
                       {openLinkedIn ? (
                         <div className='d-flex mt-3 text-black'>
                           <div className='d-flex flex-row justify-content-end w-100 me-5'>
-                            <BasicButton
-                              height='40px'
-                              border='none'
-                              color='#e88b5b'
-                              textColor='white'
-                              padding='12px 18px'
-                              onClick={() => {
+                            <GlobalButton
+                              buttonText={formatMessage({id: 'Connect LinkedIn Account'})}
+                              buttonType={ButtonTypes.PRIMARY}
+                              onButtonClick={() => {
                                 serverProvisioned ? checkButton() : openSuitableModal()
                               }}
-                              buttonText='Connect LinkedIn Account'
-                              minWidth={56}
                             />
                           </div>
                         </div>
@@ -361,16 +354,10 @@ export function User({
                               <div className='me-4'>{linkedinEmail}</div>
                             </div>
                             <div className='d-flex justify-content-end col-4'>
-                              <BasicButton
-                                height='40px'
-                                border='1px solid var(--orange-color)'
-                                color='#fff'
-                                textColor='var(--orange-color)'
-                                padding='12px 16px'
-                                buttonText='Disconnect'
-                                minWidth={56}
-                                customClass='me-4'
-                                onClick={() => setOpenDisconnectModal(true)}
+                              <GlobalButton
+                                buttonText={formatMessage({id: 'Disconnect'})}
+                                buttonType={ButtonTypes.SECONDARY}
+                                onButtonClick={() => setOpenDisconnectModal(true)}
                               />
                             </div>
                           </div>
@@ -379,29 +366,21 @@ export function User({
                     </div>
                     {process.env.REACT_APP_DEV_ENV === 'dev' && (
                       <div>
-                        <BasicButton
+                        <GlobalButton
                           buttonText={formatMessage({id: 'Delete User'})}
-                          onClick={() => setDeleteUserModalShow(true)}
-                          disabled={deleteUserLoading}
-                          height='40px'
-                          border='1px solid #4776E6'
-                          color='white'
-                          textColor='#4776E6'
-                          padding='12px 24px'
+                          buttonType={ButtonTypes.SECONDARY}
+                          onButtonClick={() => setDeleteUserModalShow(true)}
+                          isDisable={deleteUserLoading}
                         />
                       </div>
                     )}
                     <div className='d-md-flex justify-content-end align-items-end button-margin'>
                       <div className='d-grid me-md-3 mt-5 pt-2 mb-4 mb-md-0'>
-                        <BasicButton
+                        <GlobalButton
                           buttonText={formatMessage({id: 'Change password'})}
-                          onClick={() => setConfirmModalShow(true)}
-                          disabled={changePasswordLoading}
-                          height='40px'
-                          border='1px solid #4776E6'
-                          color='white'
-                          textColor='#4776E6'
-                          padding='12px 24px'
+                          buttonType={ButtonTypes.SECONDARY}
+                          onButtonClick={() => setConfirmModalShow(true)}
+                          isDisable={changePasswordLoading}
                         />
                       </div>
                       <CustomButton

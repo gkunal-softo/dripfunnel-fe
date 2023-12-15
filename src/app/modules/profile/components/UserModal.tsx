@@ -7,12 +7,11 @@ import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import * as Yup from 'yup'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {addUser, editUser} from '../core/_requests'
-import {Roles, designationOptions} from '../core/_constants'
+import {Roles} from '../core/_constants'
 import {toast} from 'react-toastify'
-import {useAuth} from '../../auth'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {SelectInput} from '../../widgets/components/Input/SelectInput'
+import {ButtonTypes} from '../../widgets/core/_constants'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 
 const initialValues = {
   firstname: '',
@@ -238,14 +237,10 @@ const UserModal = ({
                   </Modal.Body>
                   <Modal.Footer>
                     <div className='d-flex flex-wrap gap-3'>
-                      <BasicButton
+                      <GlobalButton
                         buttonText={formatMessage({id: 'Discard'})}
-                        border='none'
-                        color='#F5F8FA'
-                        textColor='#5E6278'
-                        minWidth={90}
-                        height='40px'
-                        onClick={() => formik.resetForm()}
+                        buttonType={ButtonTypes.SECONDARY}
+                        onButtonClick={() => formik.resetForm()}
                       />
 
                       <CustomButton

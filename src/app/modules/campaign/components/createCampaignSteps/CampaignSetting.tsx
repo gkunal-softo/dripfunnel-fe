@@ -4,12 +4,12 @@ import {useTimeUnit} from '../../../../hooks/useTimeUnit'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {Form, Formik} from 'formik'
 import {useNavigate, useParams} from 'react-router-dom'
-import {useState} from 'react'
 import {updateCampaignDetails} from '../../core/_requests'
 import {toast} from 'react-toastify'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {workingHour} from '../../core/_models'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 
 export const CampaignSettings = ({
   campaignName,
@@ -187,15 +187,10 @@ export const CampaignSettings = ({
                 <div className='d-flex gap-6 justify-content-end w-100'>
                   {!isCampaignDetails && (
                     <>
-                      <BasicButton
+                      <GlobalButton
                         buttonText={formatMessage({id: 'Back'})}
-                        onClick={prevStep}
-                        height='40px'
-                        border='1px solid #ff8f55'
-                        color='white'
-                        textColor='#ff8f55'
-                        padding='12px 24px'
-                        minWidth={52}
+                        buttonType={ButtonTypes.SECONDARY}
+                        onButtonClick={prevStep}
                       />
                     </>
                   )}

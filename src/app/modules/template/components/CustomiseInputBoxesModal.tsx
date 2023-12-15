@@ -2,16 +2,13 @@ import React, {Dispatch, SetStateAction, useEffect, useRef, useState} from 'reac
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {VariablesMoreOption} from './VariablesMoreOption'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import OutsideClickHandler from 'react-outside-click-handler'
 import Accordion from 'react-bootstrap/Accordion'
-import {useAuth} from '../../auth'
-import TextInput from '../../widgets/components/Input/TextInput'
-import {Form, Formik} from 'formik'
-import * as Yup from 'yup'
 import {CharacterLimits} from '../core/_contants'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 export const CustomiseInputBoxesModal = ({
   openInputBoxModal,
   setOpenInputBoxModal,
@@ -478,34 +475,24 @@ export const CustomiseInputBoxesModal = ({
           </Modal.Body>
           <Modal.Footer className='border-top-0 py-4'>
             <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
-              <BasicButton
-                height='40px'
-                border='1px solid var(--orange-color)'
-                color='#fff'
-                textColor='var(--orange-color)'
-                padding='12px 16px'
-                onClick={() => {
+              <GlobalButton
+                buttonText={formatMessage({id: 'Cancel'})}
+                buttonType={ButtonTypes.SECONDARY}
+                onButtonClick={() => {
                   setOpenInputBoxModal(false)
                   setMsgErr(false)
                   setSecondaryMsgErr(false)
                 }}
-                buttonText='Cancel'
-                minWidth={56}
-                customClass='me-2'
               />
 
-              <BasicButton
-                height='40px'
-                color='var(--orange-color)'
-                textColor='var(--plain-white)'
-                padding='12px 24px'
-                onClick={() => {
+              <GlobalButton
+                buttonText={formatMessage({id: 'Save'})}
+                buttonType={ButtonTypes.PRIMARY}
+                onButtonClick={() => {
                   handleUpdateWorkflowStepValue()
                 }}
-                buttonText={formatMessage({id: 'Save'})}
-                minWidth={56}
-                loading={saveMessageLoading}
-                disabled={saveMessageLoading || msgErr || secondaryMsgErr}
+                isDisable={msgErr || secondaryMsgErr}
+                isLoading={saveMessageLoading}
               />
             </div>
           </Modal.Footer>

@@ -1,9 +1,10 @@
 import React, {Dispatch, SetStateAction} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useAuth} from '../../auth'
 import {Status} from '../../../core/_constants'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const CancelConfirmationModal = ({
   showGeneralModal,
@@ -73,32 +74,21 @@ export const CancelConfirmationModal = ({
         </p>
       </Modal.Body>
       <Modal.Footer>
-        <BasicButton
-          height='40px'
-          border='none'
-          color='#F5F8FA'
-          textColor='#7E8299'
-          padding='12px 16px'
-          onClick={() => {
+        <GlobalButton
+          buttonText={formatMessage({id: 'Cancel'})}
+          buttonType={ButtonTypes.SECONDARY}
+          onButtonClick={() => {
             setGeneralShowModal(false)
           }}
-          buttonText='Cancel'
-          minWidth={56}
         />
 
-        <BasicButton
-          height='40px'
-          color='var(--orange-color)'
-          textColor='white'
-          padding='12px 24px'
-          onClick={() => {
+        <GlobalButton
+          buttonText={buttonText}
+          buttonType={ButtonTypes.PRIMARY}
+          onButtonClick={() => {
             handleConfirm()
           }}
-          btnColor='btn_bg_color'
-          buttonText={buttonText}
-          minWidth={56}
-          loading={generalLoading}
-          disabled={generalLoading}
+          isLoading={generalLoading}
         />
       </Modal.Footer>
     </Modal>

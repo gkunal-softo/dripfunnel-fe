@@ -5,10 +5,10 @@ import {getLeadList} from '../../../leads/core/_requests'
 import {useParams} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../../widgets/components/General/Spinner'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {AddLeadsModal} from '../view/AddLeadsModal'
-import {CreateLeadList} from '../../core/_requests'
 import {LeadList} from './LeadList'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 export const AudiencePageAnalytics = ({
   leadListCountValue,
   getCampaignData,
@@ -70,15 +70,10 @@ export const AudiencePageAnalytics = ({
           <div className='px-8 pt-8'>
             <div className='w-100 bg-white d-flex justify-content-between'>
               <div className='font-size-20 fw-bold'>{formatMessage({id: 'Lists of Leads'})}</div>
-              <BasicButton
+              <GlobalButton
                 buttonText={formatMessage({id: 'Add Leads'})}
-                height='40px'
-                onClick={() => setOpenLeadsModal(true)}
-                border='1px solid var(--orange-color)'
-                color='var(--orange-color)'
-                textColor='white'
-                minWidth={100}
-                hoverColor='var(--orange-hover-color)'
+                buttonType={ButtonTypes.PRIMARY}
+                onButtonClick={() => setOpenLeadsModal(true)}
               />
             </div>
             <div className='py-4'>

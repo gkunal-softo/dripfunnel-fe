@@ -3,9 +3,10 @@ import {useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toast} from 'react-toastify'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {putPaypalReferralEmail} from '../core/_requests'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function Referral({
   referral,
@@ -289,18 +290,12 @@ export function Referral({
                         </div>
                       </div>
                       <div className='col-md-4'>
-                        <BasicButton
-                          disabled={loading}
-                          loading={loading}
+                        <GlobalButton
                           buttonText={formatMessage({id: 'Save'})}
-                          height='40px'
-                          border='none'
-                          color='#4776E6'
-                          textColor='#FFFFFF'
-                          minWidth={80}
-                          padding='8px 24px'
-                          onClick={addPaypalEmail}
-                          btnColor='btn_bg_color'
+                          buttonType={ButtonTypes.PRIMARY}
+                          onButtonClick={addPaypalEmail}
+                          isLoading={loading}
+                          isDisable={loading}
                         />
                       </div>
                     </div>

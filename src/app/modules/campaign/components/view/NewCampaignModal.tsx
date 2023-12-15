@@ -1,7 +1,5 @@
 import React from 'react'
 import {Modal} from 'react-bootstrap'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import TextInput from '../../../widgets/components/Input/TextInput'
@@ -12,6 +10,8 @@ import {CampaignFormValue, newCampaignObject} from '../../core/_models'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import * as Yup from 'yup'
 import {Form, Formik} from 'formik'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const NewCampaignModal = ({
   openCampaignModal,
@@ -102,18 +102,13 @@ export const NewCampaignModal = ({
                 </Modal.Body>
                 <Modal.Footer className='pt-0 border-top-0'>
                   <div className='w-100 d-flex justify-content-end gap-3'>
-                    <BasicButton
-                      height='40px'
-                      border='1px solid var(--orange-color)'
-                      color='#fff'
-                      textColor='var(--orange-color)'
-                      padding='12px 16px'
-                      onClick={() => {
+                    <GlobalButton
+                      buttonText={formatMessage({id: 'Cancel'})}
+                      buttonType={ButtonTypes.SECONDARY}
+                      onButtonClick={() => {
                         setOpenCampaignModal(false)
                         setCampaignName('')
                       }}
-                      buttonText='Cancel'
-                      minWidth={56}
                     />
                     <CustomButton
                       isSubmitting={formik.isSubmitting}

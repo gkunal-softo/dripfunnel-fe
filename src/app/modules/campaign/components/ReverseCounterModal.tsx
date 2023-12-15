@@ -1,9 +1,10 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {toast} from 'react-toastify'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {ButtonTypes} from '../../widgets/core/_constants'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 export const ReverseCounterModal = ({
   showCounterModal,
   setShowCounterModal,
@@ -158,17 +159,12 @@ export const ReverseCounterModal = ({
           time < waitTimeVar && time > 0 && !functionCallBool ? 'mt-n20' : ''
         }`}
       >
-        <BasicButton
-          height='40px'
-          border='1px solid var(--orange-color)'
-          color='#fff'
-          textColor='var(--orange-color)'
-          padding='12px 16px'
-          onClick={() => {
+        <GlobalButton
+          buttonText={formatMessage({id: 'Ok'})}
+          buttonType={ButtonTypes.SECONDARY}
+          onButtonClick={() => {
             resetTimer()
           }}
-          buttonText='Ok'
-          minWidth={56}
         />
       </Modal.Footer>
     </Modal>

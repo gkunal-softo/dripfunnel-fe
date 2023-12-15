@@ -1,6 +1,5 @@
 import React, {useRef, useState} from 'react'
 import {Modal, Overlay, Tooltip} from 'react-bootstrap'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {CampaignModalTab} from '../createCampaignSteps/CampaignModalTab'
@@ -10,6 +9,8 @@ import {AddLeads, CreateLeadList} from '../../core/_requests'
 import {toast} from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {CustomButton} from '../../../widgets/components/UI/CustomButton'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const AddLeadsModal = ({
   openLeadsModal,
@@ -321,19 +322,14 @@ export const AddLeadsModal = ({
                   </Modal.Body>
                   <Modal.Footer className='pt-0 border-top-0'>
                     <div className='w-100 d-flex justify-content-md-end justify-content-around gap-3'>
-                      <BasicButton
-                        height='40px'
-                        border='1px solid var(--orange-color)'
-                        color='#fff'
-                        textColor='var(--orange-color)'
-                        padding='12px 16px'
-                        onClick={() => {
+                      <GlobalButton
+                        buttonText={formatMessage({id: 'Cancel'})}
+                        buttonType={ButtonTypes.SECONDARY}
+                        onButtonClick={() => {
                           setOpenLeadsModal(false)
                           setAvailableLeads(0)
                           setNameConstant('')
                         }}
-                        buttonText='Cancel'
-                        minWidth={56}
                       />
                       {key === 1 ? (
                         <CustomButton

@@ -1,7 +1,8 @@
 import React, {Dispatch, SetStateAction} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from './UI/BasicButton'
+import {ButtonTypes} from '../core/_constants'
+import {GlobalButton} from './UI/GlobalButton'
 
 export const GeneralConfirmationModal = ({
   showGeneralModal,
@@ -40,32 +41,21 @@ export const GeneralConfirmationModal = ({
         </p>
       </Modal.Body>
       <Modal.Footer>
-        <BasicButton
-          height='40px'
-          border='none'
-          color='#F5F8FA'
-          textColor='#7E8299'
-          padding='12px 16px'
-          onClick={() => {
+        <GlobalButton
+          buttonText={formatMessage({id: 'Cancel'})}
+          buttonType={ButtonTypes.SECONDARY}
+          onButtonClick={() => {
             setGeneralShowModal(false)
           }}
-          buttonText='Cancel'
-          minWidth={56}
         />
 
-        <BasicButton
-          height='40px'
-          border='1px solid #4776E6'
-          color='#4776E6'
-          textColor='white'
-          padding='12px 24px'
-          onClick={() => {
+        <GlobalButton
+          buttonText={buttonText}
+          buttonType={ButtonTypes.PRIMARY}
+          onButtonClick={() => {
             handleConfirm()
           }}
-          buttonText={buttonText}
-          minWidth={56}
-          loading={generalLoading}
-          disabled={generalLoading}
+          isLoading={generalLoading}
         />
       </Modal.Footer>
     </Modal>
