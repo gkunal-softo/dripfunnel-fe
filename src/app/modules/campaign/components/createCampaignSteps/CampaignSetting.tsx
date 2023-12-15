@@ -149,7 +149,7 @@ export const CampaignSettings = ({
                 </div>
                 <div className='col-md-6'>
                   <div className='mt-0 fs-6 flex-row mb-md-4 mb-8 '>
-                    <div className='ms-8'>
+                    <div className='ms-md-8'>
                       <div className=' fw-bold mb-1'>
                         {formatMessage({id: 'Do not add a lead to the campaign if:'})}
                       </div>
