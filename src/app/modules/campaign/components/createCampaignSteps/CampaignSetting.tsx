@@ -10,7 +10,7 @@ import {toast} from 'react-toastify'
 import {workingHour} from '../../core/_models'
 import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../../widgets/core/_constants'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const CampaignSettings = ({
   campaignName,
@@ -206,7 +206,7 @@ export const CampaignSettings = ({
                         ? formatMessage({id: 'Save & Launch'})
                         : formatMessage({id: 'Save'})
                     }
-                    buttonType={buttonTypes.PRIMARY}
+                    buttonType={ButtonTypes.PRIMARY}
                     onButtonClick={formik.handleSubmit}
                     isDisable={
                       formik.isSubmitting ||

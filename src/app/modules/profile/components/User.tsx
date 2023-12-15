@@ -25,7 +25,7 @@ import {ConfirmChangePasswordModal} from '../../auth/components/ConfirmChangePas
 import {DeleteUserConfirmationModal} from './DeleteUserConfirmationModal'
 import {useNavigate} from 'react-router-dom'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../widgets/core/_constants'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function User({
   key,
@@ -407,7 +407,7 @@ export function User({
                       </div>
                       <GlobalButton
                         buttonText={formatMessage({id: 'Save Changes'})}
-                        buttonType={buttonTypes.PRIMARY}
+                        buttonType={ButtonTypes.PRIMARY}
                         isLoading={loading}
                         isDisable={formik.isSubmitting || !formik.isValid}
                         onButtonClick={formik.handleSubmit}

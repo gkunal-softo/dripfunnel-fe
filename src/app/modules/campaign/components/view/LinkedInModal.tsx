@@ -18,7 +18,7 @@ import TextInput from '../../../widgets/components/Input/TextInput'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
-import {buttonTypes} from '../../../widgets/core/_constants'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 
 export const LinkedInModal = ({
@@ -484,7 +484,7 @@ export const LinkedInModal = ({
                                 </div>
                                 <GlobalButton
                                   buttonText={formatMessage({id: 'Enter'})}
-                                  buttonType={buttonTypes.PRIMARY}
+                                  buttonType={ButtonTypes.PRIMARY}
                                   onButtonClick={formik.handleSubmit}
                                   isDisable={formik.isSubmitting || !formik.isValid}
                                   isLoading={loading1}

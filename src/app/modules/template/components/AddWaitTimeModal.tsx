@@ -9,7 +9,7 @@ import {SelectInput} from '../../widgets/components/Input/SelectInput'
 import {updateWorkflowStep} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../widgets/core/_constants'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const AddWaitTimeModal = ({
   openTimeModal,
@@ -150,7 +150,7 @@ export const AddWaitTimeModal = ({
                     />
                     <GlobalButton
                       buttonText={formatMessage({id: 'Apply'})}
-                      buttonType={buttonTypes.PRIMARY}
+                      buttonType={ButtonTypes.PRIMARY}
                       isLoading={delayTimeLoader}
                       isDisable={formik.isSubmitting || !formik.isValid || delayTimeLoader}
                       onButtonClick={formik.handleSubmit}

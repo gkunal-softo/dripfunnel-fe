@@ -7,7 +7,7 @@ import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import TextInput from '../../widgets/components/Input/TextInput'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../widgets/core/_constants'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const AddNewWorkflowModal = ({
   openCreateWorkflowModal,
@@ -93,7 +93,7 @@ export const AddNewWorkflowModal = ({
                 />
                 <GlobalButton
                   buttonText={formatMessage({id: 'Add Workflow'})}
-                  buttonType={buttonTypes.PRIMARY}
+                  buttonType={ButtonTypes.PRIMARY}
                   isLoading={creatingWorkflow}
                   isDisable={formik.isSubmitting || !formik.isValid || creatingWorkflow}
                   onButtonClick={formik.handleSubmit}

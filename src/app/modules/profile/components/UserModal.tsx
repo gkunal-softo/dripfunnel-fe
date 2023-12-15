@@ -13,7 +13,7 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../widgets/core/_constants'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 const initialValues = {
   firstname: '',
@@ -252,7 +252,7 @@ const UserModal = ({
 
                       <GlobalButton
                         buttonText={buttonText}
-                        buttonType={buttonTypes.PRIMARY}
+                        buttonType={ButtonTypes.PRIMARY}
                         isLoading={loading}
                         isDisable={formik.isSubmitting || !formik.isValid}
                         onButtonClick={formik.handleSubmit}

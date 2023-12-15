@@ -17,7 +17,7 @@ import {toast} from 'react-toastify'
 import {useParams} from 'react-router-dom'
 import {WorkingHourValue} from '../../core/_models'
 import * as Yup from 'yup'
-import {buttonTypes} from '../../../widgets/core/_constants'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 
 export const TimePreferences = ({
@@ -346,7 +346,7 @@ export const TimePreferences = ({
                               ? formatMessage({id: 'Save & Proceed'})
                               : formatMessage({id: 'Save'})
                           }
-                          buttonType={buttonTypes.PRIMARY}
+                          buttonType={ButtonTypes.PRIMARY}
                           onButtonClick={formik.handleSubmit}
                         />
                       </div>

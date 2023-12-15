@@ -17,7 +17,7 @@ import {getCompanyMetaIdType} from '../core/_models'
 import {getLocaleData} from '../../../../_metronic/partials/layout/core/_requests'
 import {TimeZoneCustomType, TimeZoneType} from '../core/_models'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../widgets/core/_constants'
+import {ButtonTypes} from '../../widgets/core/_constants'
 const localSchema = Yup.object().shape({
   locale: Yup.string(),
   timezone: Yup.string(),
@@ -253,7 +253,7 @@ export const Locale = ({
                   <div className='d-flex justify-content-end button-margin'>
                     <GlobalButton
                       buttonText={formatMessage({id: 'Save Changes'})}
-                      buttonType={buttonTypes.PRIMARY}
+                      buttonType={ButtonTypes.PRIMARY}
                       isLoading={loading}
                       isDisable={formik.isSubmitting || !formik.isValid}
                       onButtonClick={formik.handleSubmit}

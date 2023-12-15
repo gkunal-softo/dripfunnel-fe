@@ -10,7 +10,7 @@ import {AddLeads, CreateLeadList} from '../../core/_requests'
 import {toast} from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
-import {buttonTypes} from '../../../widgets/core/_constants'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const AddLeadsModal = ({
   openLeadsModal,
@@ -339,7 +339,7 @@ export const AddLeadsModal = ({
                       {key === 1 ? (
                         <GlobalButton
                           buttonText={formatMessage({id: 'Create lead list'})}
-                          buttonType={buttonTypes.PRIMARY}
+                          buttonType={ButtonTypes.PRIMARY}
                           onButtonClick={() => handleCreateLeadList(formik)}
                           isDisable={formik.isSubmitting || !formik.isValid}
                           isLoading={leadListLoader}
@@ -347,7 +347,7 @@ export const AddLeadsModal = ({
                       ) : key === 2 ? (
                         <GlobalButton
                           buttonText={formatMessage({id: 'Create lead list'})}
-                          buttonType={buttonTypes.PRIMARY}
+                          buttonType={ButtonTypes.PRIMARY}
                           onButtonClick={() => handleProfileUrls(formik)}
                           isDisable={formik.isSubmitting || !formik.isValid}
                           isLoading={loading}
@@ -355,7 +355,7 @@ export const AddLeadsModal = ({
                       ) : (
                         <GlobalButton
                           buttonText={formatMessage({id: 'Create lead list'})}
-                          buttonType={buttonTypes.PRIMARY}
+                          buttonType={ButtonTypes.PRIMARY}
                           onButtonClick={() => handleUploadCsv(formik)}
                           isDisable={formik.isSubmitting || !formik.isValid}
                           isLoading={loading}
