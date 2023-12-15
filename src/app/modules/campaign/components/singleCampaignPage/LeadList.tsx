@@ -20,8 +20,6 @@ export const LeadList = ({
   getListOfList: () => Promise<void>
   leadListCount: number | undefined
 }) => {
-  console.log(lead)
-
   const [openLeadsDeleteModal, setOpenLeadsDeleteModal] = useState<number | null>(null)
   const {formatMessage} = useIntl()
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
