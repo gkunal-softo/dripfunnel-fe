@@ -11,12 +11,13 @@ import {AddNewWorkflowModal} from '../view/AddNewWorkflowModal'
 import {workflow} from '../core/models/_workflowCard'
 import {useNavigate} from 'react-router-dom'
 import Tabs, {Tab} from 'react-best-tabs'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from './PageHeading'
 import {templateType} from '../../campaign/core/_constants'
 import NoDataPage from '../../widgets/components/NoDataPage'
 import {Spinner} from '../../widgets/components/General/Spinner'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function Template() {
   const {formatMessage} = useIntl()
@@ -135,14 +136,10 @@ export function Template() {
             breadcrumbTitle={formatMessage({id: 'Workflow'})}
           ></PageHeading>
           <div className='campaign-button-mobile'>
-            <BasicButton
+            <GlobalButton
               buttonText={formatMessage({id: 'Create Workflow'})}
-              onClick={() => setOpenCreateWorkflowModal(true)}
-              height='40px'
-              color='var(--orange-color)'
-              hoverColor='var(--orange-hover-color)'
-              textColor='#fff'
-              padding='12px 16px'
+              buttonType={ButtonTypes.PRIMARY}
+              onButtonClick={() => setOpenCreateWorkflowModal(true)}
             />
           </div>
         </div>
