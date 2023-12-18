@@ -29,15 +29,6 @@ export const VariablesMoreOption = ({
             <p className='mb-0 text-dark'>{formatMessage({id: 'Top skill'})}</p>
           </div>
           <div className='separator border-gray-200'></div>
-          <div className='disable-option-padding'>
-            <p className='mb-0 text-dark'>
-              <span className='coming-soon'>
-                {formatMessage({id: 'Company followed by lead'})}&nbsp;
-              </span>
-              {formatMessage({id: '(Coming soon)'})}
-            </p>
-          </div>
-          <div className='separator border-gray-200'></div>
           <div
             className='option-padding'
             onClick={() => appendVariableToPrimaryMsg(' %%mutual_connection%% ')}
@@ -66,13 +57,6 @@ export const VariablesMoreOption = ({
             onClick={() => appendVariableToPrimaryMsg(' %%time_in_current_role%% ')}
           >
             <p className='mb-0 text-dark'>{formatMessage({id: 'Time in current role'})}</p>
-          </div>
-          <div className='separator border-gray-200'></div>
-          <div className='disable-option-padding'>
-            <p className='mb-0 text-dark'>
-              <span className='coming-soon'>{formatMessage({id: 'Company location'})}&nbsp;</span>
-              {formatMessage({id: '(Coming soon)'})}
-            </p>
           </div>
         </div>
       ) : null}

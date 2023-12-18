@@ -44,6 +44,7 @@ const LeadsHome = () => {
   const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
+  const {setTeamLength} = useAuth()
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
@@ -74,7 +75,10 @@ const LeadsHome = () => {
         if (flag) setLeadList((prev) => [...prev, ...leadListData.data])
       }
       if (usersListData && usersListData.success) {
-        if (flag) setUsersData((prev) => [...prev, ...usersListData.data])
+        if (flag) {
+          setTeamLength(usersListData.data.length)
+          setUsersData((prev) => [...prev, ...usersListData.data])
+        }
       }
       setGetLeadsLoader(false)
       setFlag(false)

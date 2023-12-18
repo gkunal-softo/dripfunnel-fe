@@ -44,11 +44,12 @@ export const AddWaitTimeModal = ({
   })
 
   const handleUpdateDelayTimeValue = async (delayTime: string, unitTime: string) => {
+    const delayString = delayTime.toString()
     try {
       setdelayTimeLoader(true)
       const {
         data: {success, errors},
-      } = await updateWorkflowStep(delayTime, unitTime, workflowStepId)
+      } = await updateWorkflowStep(delayString, unitTime, workflowStepId)
       if (success) {
         setOpenTimeModal(false)
         setdelayTimeLoader(false)
