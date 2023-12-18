@@ -607,6 +607,7 @@
 }
 
 .linkedin-login {
+  border: 0px !important;
   color: var(--plain-white);
   background-color: var(--blue-color);
   &:hover {
@@ -616,5 +617,8 @@
   &:disabled {
     background-color: var(--blue-disable-color) !important;
     color: var(--white-color);
+  }
+  span {
+    line-height: 18px !important;
   }
 }
