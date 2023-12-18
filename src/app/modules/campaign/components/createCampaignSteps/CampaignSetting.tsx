@@ -40,7 +40,6 @@ export const CampaignSettings = ({
   const {getTimeUnit} = useTimeUnit()
   const {campaignId} = useParams()
   const navigate = useNavigate()
-
   const updateCampaignData = async (values: any) => {
     try {
       if (campaignId) {
@@ -72,8 +71,8 @@ export const CampaignSettings = ({
 
   const initialValues = {
     name: '' || campaignName,
-    excludeOtherCampaign: false,
-    excludeTeamCampaign: false,
+    excludeOtherCampaign: true,
+    excludeTeamCampaign: true,
   }
 
   return (

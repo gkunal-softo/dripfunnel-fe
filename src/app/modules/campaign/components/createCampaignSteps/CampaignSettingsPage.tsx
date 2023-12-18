@@ -27,12 +27,8 @@ export const CampaignSettingsPage = ({
   campaignName: string | undefined
 }) => {
   const {formatMessage} = useIntl()
-  const navigate = useNavigate()
   const {campaignId} = useParams()
   const [campaignDataList, setCampaignDataList] = useState<CampaignObject>()
-  const [excludeTeamCampaignLead, setExcludeTeamCampaignLead] = useState<boolean>(false)
-  const [excludeOtherCampaignLead, setExcludeOtherCampaignLead] = useState<boolean>(false)
-  const {getTimeUnit} = useTimeUnit()
   const [loader, setLoader] = useState<boolean>(true)
 
   const getCampaignData = async () => {
@@ -85,8 +81,8 @@ export const CampaignSettingsPage = ({
             <CampaignSettings
               campaignName={campaignDataList?.name}
               totalLeadsCount={campaignDataList?.leadLists.length}
-              excludeOtherCampaignLead={excludeOtherCampaignLead}
-              excludeTeamCampaignLead={excludeTeamCampaignLead}
+              excludeOtherCampaignLead={campaignDataList?.excludeOtherCampaignLead}
+              excludeTeamCampaignLead={campaignDataList?.excludeTeamCampaignLead}
               workingHour={campaignDataList?.workingHour}
               workflowName={campaignDataList?.workflow.name}
               isCampaignDetails={false}
