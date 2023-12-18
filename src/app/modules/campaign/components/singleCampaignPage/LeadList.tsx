@@ -7,6 +7,7 @@ import {useEffect, useState} from 'react'
 import {leadListObject} from '../../core/_models'
 import {Link} from 'react-router-dom'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
+import {crawlStatus} from '../../core/_constants'
 
 export const LeadList = ({
   lead,
@@ -95,13 +96,17 @@ export const LeadList = ({
                   </div>
                   <div
                     className={`${
-                      lead?.isScrapeCompleted ? 'complete w-70px' : 'bg-warning w-60px'
+                      lead?.status === crawlStatus.COMPLETED
+                        ? 'complete w-70px'
+                        : 'bg-warning w-70px'
                     } rounded-pill py-1 d-flex justify-content-center `}
                   >
                     <p className='font-size-10 font-weight-500 m-0'>
-                      {lead?.isScrapeCompleted
-                        ? formatMessage({id: 'Completed'})
-                        : formatMessage({id: 'Pending'})}
+                      {lead?.status === crawlStatus.INPROGRESS
+                        ? formatMessage({id: 'In Progress'})
+                        : formatMessage({
+                            id: lead?.status.charAt(0) + lead?.status.slice(1).toLowerCase(),
+                          })}
                     </p>
                   </div>
                 </div>
@@ -240,13 +245,17 @@ export const LeadList = ({
                     <div className='my-3'>
                       <div
                         className={`${
-                          lead?.isScrapeCompleted ? 'complete w-70px' : 'bg-warning w-60px'
+                          lead?.status === crawlStatus.COMPLETED
+                            ? 'complete w-70px'
+                            : 'bg-warning w-70px'
                         } rounded-pill py-1 d-flex justify-content-center `}
                       >
                         <p className='font-size-10 font-weight-500 m-0'>
-                          {lead?.isScrapeCompleted
-                            ? formatMessage({id: 'Completed'})
-                            : formatMessage({id: 'Pending'})}
+                          {lead?.status === crawlStatus.INPROGRESS
+                            ? formatMessage({id: 'In Progress'})
+                            : formatMessage({
+                                id: lead?.status.charAt(0) + lead?.status.slice(1).toLowerCase(),
+                              })}
                         </p>
                       </div>
                       <div className='d-flex justify-content-md-start mb-0'>
