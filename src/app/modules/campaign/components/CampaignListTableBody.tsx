@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
 import {useNavigate} from 'react-router-dom'
-import {campaignStatus, subscriptionError} from '../core/_constants'
+import {campaignStatus, crawlStatus, subscriptionError} from '../core/_constants'
 import {updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
 import {toast} from 'react-toastify'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -159,8 +159,8 @@ export const CampaignListTableBody = ({
   }, [])
 
   useEffect(() => {
-    leadLists?.map(({isScrapeCompleted}) => {
-      if (!isScrapeCompleted) {
+    leadLists?.map(({status}) => {
+      if (status === crawlStatus.PENDING || status === crawlStatus.INPROGRESS) {
         setScrapeCompleted(false)
       }
     })

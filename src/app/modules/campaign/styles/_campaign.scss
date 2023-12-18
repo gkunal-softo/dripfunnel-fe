@@ -605,3 +605,20 @@
   color: #145da3;
   text-decoration: underline;
 }
+
+.linkedin-login {
+  border: 0px !important;
+  color: var(--plain-white);
+  background-color: var(--blue-color);
+  &:hover {
+    background-color: var(--blue-hover-color) !important;
+    color: var(--plain-white);
+  }
+  &:disabled {
+    background-color: var(--blue-disable-color) !important;
+    color: var(--white-color);
+  }
+  span {
+    line-height: 18px !important;
+  }
+}

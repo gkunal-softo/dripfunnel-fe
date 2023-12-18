@@ -3,7 +3,6 @@ import {timezone, workingHour} from '../../core/_models'
 import {TimePreferences} from '../createCampaignSteps/TimePreferences'
 import {hoursOptions} from '../../core/_constants'
 import {useEffect, useState} from 'react'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {updateWorkingHours} from '../../core/_requests'
 import {toast} from 'react-toastify'
 

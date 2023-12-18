@@ -40,7 +40,6 @@ export const CampaignSettings = ({
   const {getTimeUnit} = useTimeUnit()
   const {campaignId} = useParams()
   const navigate = useNavigate()
-
   const updateCampaignData = async (values: any) => {
     try {
       if (campaignId) {
@@ -72,8 +71,8 @@ export const CampaignSettings = ({
 
   const initialValues = {
     name: '' || campaignName,
-    excludeOtherCampaign: false,
-    excludeTeamCampaign: false,
+    excludeOtherCampaign: true,
+    excludeTeamCampaign: true,
   }
 
   return (
@@ -82,8 +81,8 @@ export const CampaignSettings = ({
         {(formik) => {
           if (campaignName) {
             formik.initialValues.name = campaignName
-            formik.initialValues.excludeOtherCampaign = excludeOtherCampaignLead ?? false
-            formik.initialValues.excludeTeamCampaign = excludeTeamCampaignLead ?? false
+            formik.initialValues.excludeOtherCampaign = excludeOtherCampaignLead ?? true
+            formik.initialValues.excludeTeamCampaign = excludeTeamCampaignLead ?? true
           }
           return (
             <Form>
