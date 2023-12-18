@@ -64,6 +64,7 @@ export const LinkedInModal = ({
   const linkedinConnect = async (values: any) => {
     try {
       setEmail(values.linkedinEmail), setPassword(values.linkedinPassword)
+      setResponse('')
       setLoading(true)
       const {
         data: {data, success, errors},
@@ -142,11 +143,10 @@ export const LinkedInModal = ({
           setOpenLinkedInModal(false)
         }
         if (data.linkedInError === 'Invalid Username or Password') {
-          await postLinkedinMessage(data.linkedInError)
           setLoading(false)
           setApiCall(false)
           setResponse(data.linkedInError)
-          await responseCount()
+          await postLinkedinMessage(data.linkedInError)
         }
         if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
@@ -203,7 +203,7 @@ export const LinkedInModal = ({
               <div className='d-flex flex-center '>
                 <div className='text-center'>
                   <>
-                    {!loading && response == '' ? (
+                    {!loading ? (
                       <>
                         <div className='w-100'>
                           <img
@@ -231,17 +231,7 @@ export const LinkedInModal = ({
                       </>
                     ) : (
                       <>
-                        {response != '' ? (
-                          <>
-                            <div className='my-5'>
-                              <span className='fw-bold font-size-20'>
-                                {formatMessage({id: 'Warning'})}
-                              </span>
-                            </div>
-                          </>
-                        ) : (
-                          <>
-                            <>
+                        <>
                               <span className='fw-bold'>
                                 {formatMessage({id: 'It can take few minutes'})}
                               </span>
@@ -254,15 +244,13 @@ export const LinkedInModal = ({
                                   })}
                                 </span>
                               </div>
-                            </>
-                          </>
-                        )}
+                        </>
                       </>
                     )}
                   </>
                 </div>
               </div>
-              {!loading && response == '' ? (
+              {!loading ? (
                 <div className='col-12 mt-10'>
                   <div className='font-size-14 mb-24px text-black '>
                     {formatMessage({
@@ -302,6 +290,9 @@ export const LinkedInModal = ({
                             })}
                             isStarRequired={true}
                           />
+                          <div className='mb-2'>
+                            <span style={{color:'red'}}>{response}</span>
+                          </div>
                           <div className='d-flex'>
                             <div className='me-3 col-12 mb-4'>
                               <BasicButton
@@ -324,17 +315,7 @@ export const LinkedInModal = ({
                 </div>
               ) : (
                 <>
-                  {response != '' ? (
                     <>
-                      <div>
-                        <div className='d-flex justify-content-center mt-5'>
-                          <span className='fw-bold font-size-16'>{response}</span>
-                        </div>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <>
                         <div>
                           <div className='d-flex justify-content-center'>
                             <img
@@ -345,8 +326,6 @@ export const LinkedInModal = ({
                           </div>
                         </div>
                       </>
-                    </>
-                  )}
                 </>
               )}
             </>
