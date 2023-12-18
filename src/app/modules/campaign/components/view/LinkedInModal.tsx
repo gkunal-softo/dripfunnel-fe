@@ -302,12 +302,12 @@ export const LinkedInModal = ({
                           />
                           <div className='d-flex'>
                             <div className='me-3 col-12 mb-4'>
-                              <GlobalButton
-                                buttonText={formatMessage({id: 'Sign In'})}
-                                buttonType={ButtonTypes.PRIMARY}
-                                onButtonClick={formik.handleSubmit}
-                                isDisable={!formik.isValid}
-                              />
+                              <button
+                                className='btn d-flex align-items-center justify-content-center custom-button-property w-100 linkedin-login'
+                                disabled={!formik.isValid}
+                              >
+                                <span>{formatMessage({id: 'Sign In'})}</span>
+                              </button>
                             </div>
                           </div>
                         </Form>
