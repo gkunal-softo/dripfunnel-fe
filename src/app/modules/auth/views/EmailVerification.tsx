@@ -15,6 +15,7 @@ export function EmailVerification() {
   const location = useLocation()
   const {email} = location.state || ''
   const [domain, setDomain] = useState<string>()
+  const [seconds, setSeconds] = useState(30)
 
   const initialValues = {
     email: '',
@@ -22,6 +23,7 @@ export function EmailVerification() {
 
   const handleResetVerification = async (values: any) => {
     try {
+      setSeconds(30)
       setLinkDisabled(true)
       const {
         data: {data, success, errors},
@@ -53,6 +55,29 @@ export function EmailVerification() {
       setDomain(email.split('@')[1])
     }
   }, [email])
+
+  const displayTime = () => {
+    const minutes = Math.floor(seconds / 60)
+    const remainingSeconds = seconds % 60
+
+    const formattedMinutes = String(minutes).padStart(2, '0')
+    const formattedSeconds = String(remainingSeconds).padStart(2, '0')
+
+    return `You can resend verification in ${formattedMinutes}:${formattedSeconds}`
+  }
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (seconds > 0) {
+        setSeconds((prevSeconds) => prevSeconds - 1)
+      } else {
+        clearInterval(interval)
+      }
+    }, 1000)
+
+    return () => clearInterval(interval)
+  }, [seconds])
+
   return (
     <>
       <Formik initialValues={initialValues} onSubmit={handleResetVerification}>
@@ -120,13 +145,17 @@ export function EmailVerification() {
                     </a>
                   )}
                 </div>
-                <div className='text-center fw-bold font-size-14 text-black mb-24px'>
-                  <GlobalButton
-                    buttonText={formatMessage({id: 'Resend verification link'})}
-                    buttonType={ButtonTypes.BUTTON_LINK}
-                    isDisable={isLinkDisabled}
-                    onButtonClick={formik.handleSubmit}
-                  />
+                <div className='text-center fw-bold font-size-14 text-blue mb-24px d-flex justify-content-center'>
+                  {isLinkDisabled ? (
+                    displayTime()
+                  ) : (
+                    <GlobalButton
+                      buttonText={formatMessage({id: 'Resend verification link'})}
+                      buttonType={ButtonTypes.BUTTON_LINK}
+                      isDisable={isLinkDisabled}
+                      onButtonClick={formik.handleSubmit}
+                    />
+                  )}
                 </div>
                 <div className='text-center fw-bold font-size-14 text-black'>
                   <Link to='/registration/' className='link-primary'>
