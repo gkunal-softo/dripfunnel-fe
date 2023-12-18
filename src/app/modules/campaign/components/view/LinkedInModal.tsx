@@ -232,18 +232,18 @@ export const LinkedInModal = ({
                     ) : (
                       <>
                         <>
-                              <span className='fw-bold'>
-                                {formatMessage({id: 'It can take few minutes'})}
-                              </span>
-                              <br />
-                              <div className='mb-5 font-size-14'>
-                                <span className='text-clre88'>
-                                  *
-                                  {formatMessage({
-                                    id: ` Please Don't close the browser or refresh the page`,
-                                  })}
-                                </span>
-                              </div>
+                          <span className='fw-bold'>
+                            {formatMessage({id: 'It can take few minutes'})}
+                          </span>
+                          <br />
+                          <div className='mb-5 font-size-14'>
+                            <span className='text-clre88'>
+                              *
+                              {formatMessage({
+                                id: ` Please Don't close the browser or refresh the page`,
+                              })}
+                            </span>
+                          </div>
                         </>
                       </>
                     )}
@@ -291,7 +291,7 @@ export const LinkedInModal = ({
                             isStarRequired={true}
                           />
                           <div className='mb-2'>
-                            <span style={{color:'red'}}>{response}</span>
+                            <span style={{color: 'red'}}>{response}</span>
                           </div>
                           <div className='d-flex'>
                             <div className='me-3 col-12 mb-4'>
@@ -315,17 +315,17 @@ export const LinkedInModal = ({
                 </div>
               ) : (
                 <>
-                    <>
-                        <div>
-                          <div className='d-flex justify-content-center'>
-                            <img
-                              src={toAbsoluteUrl('/media/avatars/internal.gif')}
-                              height='250px'
-                              width='225px'
-                            />
-                          </div>
-                        </div>
-                      </>
+                  <>
+                    <div>
+                      <div className='d-flex justify-content-center'>
+                        <img
+                          src={toAbsoluteUrl('/media/avatars/internal.gif')}
+                          height='250px'
+                          width='225px'
+                        />
+                      </div>
+                    </div>
+                  </>
                 </>
               )}
             </>
