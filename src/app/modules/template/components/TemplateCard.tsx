@@ -111,11 +111,9 @@ export function TemplateCard({
               >
                 {userId && teamId && timeDifference() && (
                   <div className='font-size-12 view-text d-flex'>
-                    <span>{formatMessage({id: 'Last edited: '})}</span>
+                    <span className='me-1'>{formatMessage({id: 'Last edited: '})}</span>
                     <div className='d-flex'>
-                      <div>
-                        {' ' + workflowUpdatedBy?.firstName + ' ' + workflowUpdatedBy?.lastName}{' '}
-                      </div>
+                      <div>{workflowUpdatedBy?.firstName}</div>
                       <OverlayTrigger
                         placement='top'
                         overlay={
@@ -166,9 +164,9 @@ export function TemplateCard({
                   {userId && teamId ? (
                     <>
                       <div className='d-flex flex-wrap'>
-                        <div>{formatMessage({id: 'Created by: '})}</div>
+                        <div className='me-1'>{formatMessage({id: 'Created by: '})}</div>
                         <div>
-                          {fullName}
+                          {userfirstName}
                           <OverlayTrigger
                             placement='top'
                             overlay={

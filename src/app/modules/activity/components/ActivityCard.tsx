@@ -33,7 +33,7 @@ export const ActivityCard = ({
         switch (activity?.type) {
           case RequestLimits.INMAIL:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -123,7 +123,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -132,7 +132,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.VIEW:
             return (
-              <div className=' w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -221,7 +221,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -230,7 +230,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.MESSAGE:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -321,7 +321,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -330,7 +330,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.ENDORSEMENT:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -421,7 +421,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -430,7 +430,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.LIKE:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -520,7 +520,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -529,7 +529,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.FOLLOW:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -620,7 +620,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -629,7 +629,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.REQUEST:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -720,7 +720,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -729,7 +729,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.SEND_AN_INVITE:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -820,7 +820,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -829,7 +829,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.EMAILREQUEST:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/email_request.svg')}
@@ -890,7 +890,7 @@ export const ActivityCard = ({
                         </p>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -899,7 +899,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.SEARCH:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/circle.svg')}
@@ -986,7 +986,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
