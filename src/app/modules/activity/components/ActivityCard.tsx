@@ -125,7 +125,6 @@ export const ActivityCard = ({
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
-                      {' ' + activity?.createdAt?.toString()}
                     </div>
                   </div>
                 </div>
