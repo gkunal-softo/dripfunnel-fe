@@ -113,7 +113,7 @@ const TablesWidget4: React.FC<Props> = ({className}) => {
                   <tr>
                     <td>
                       <div className='symbol symbol-50px'>
-                        <img src={toAbsoluteUrl('/media/avatars/300-5.jpg')} alt='' />
+                        <img src={toAbsoluteUrl('')} alt='' />
                       </div>
                     </td>
                     <td>

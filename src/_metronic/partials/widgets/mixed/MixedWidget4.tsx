@@ -89,15 +89,6 @@ const MixedWidget4: React.FC<Props> = ({className, color, image, title, date, pr
               href='#'
               className='symbol symbol-35px me-2'
               data-bs-toggle='tooltip'
-              title='Mark Larson'
-            >
-              <img src={toAbsoluteUrl('/media/avatars/300-5.jpg')} alt='' />
-            </a>
-
-            <a
-              href='#'
-              className='symbol symbol-35px me-2'
-              data-bs-toggle='tooltip'
               title='Sam Harris'
             ></a>
 
