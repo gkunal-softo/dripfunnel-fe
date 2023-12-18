@@ -26,13 +26,14 @@ export const ActivityCard = ({
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const {getTimeZoneValue} = useTimeZone()
+
   return (
     <>
       {(() => {
         switch (activity?.type) {
           case RequestLimits.INMAIL:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -70,13 +71,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to send an InMail'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='inmail'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='inmail'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -91,7 +102,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -112,8 +123,9 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {' ' + activity?.createdAt?.toString()}
                     </div>
                   </div>
                 </div>
@@ -121,7 +133,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.VIEW:
             return (
-              <div className=' w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -158,13 +170,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to viewed profile of'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='view'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='view'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -179,7 +201,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -200,7 +222,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -209,7 +231,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.MESSAGE:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -248,13 +270,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to sent a message to'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='sent message'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='sent message'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -269,7 +301,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -290,7 +322,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -299,7 +331,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.ENDORSEMENT:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -338,13 +370,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to endorse your profile by'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='endorse'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='endorse'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -359,7 +401,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -380,7 +422,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -389,7 +431,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.LIKE:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -427,13 +469,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to Liked a post of'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='like'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='like'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -448,7 +500,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -469,7 +521,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -478,7 +530,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.FOLLOW:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -517,13 +569,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to Follow'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='follow'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='follow'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -538,7 +600,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -559,7 +621,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -568,7 +630,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.REQUEST:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -607,13 +669,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to send request to'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='connect request'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='connection request'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -628,7 +700,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -649,7 +721,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -658,7 +730,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.SEND_AN_INVITE:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <div className='d-flex'>
                     <img
@@ -697,13 +769,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to send connection request'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='connection request'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='connection request'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -718,7 +800,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -739,7 +821,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -748,7 +830,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.EMAILREQUEST:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/email_request.svg')}
@@ -781,7 +863,9 @@ export const ActivityCard = ({
                             <span>
                               &nbsp;{formatMessage({id: 'in'})}&nbsp;
                               <span className='text-info'>
-                                <a href={`/campaigns`}>{activity?.campaign?.name}</a>
+                                <a href={`/campaigns/${activity?.campaign?.campaignId}`}>
+                                  {activity?.campaign?.name}
+                                </a>
                               </span>{' '}
                               &nbsp;{formatMessage({id: 'campaign'})}&nbsp;
                             </span>
@@ -807,7 +891,7 @@ export const ActivityCard = ({
                         </p>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>
@@ -816,7 +900,7 @@ export const ActivityCard = ({
             )
           case RequestLimits.SEARCH:
             return (
-              <div className='w-75 d-md-flex justify-content-md-center d-flex justify-content-start'>
+              <div className='d-flex justify-content-start'>
                 <div className='d-flex align-items-center me-2 position-relative'>
                   <img
                     src={toAbsoluteUrl('/media/icons/activity/circle.svg')}
@@ -851,13 +935,23 @@ export const ActivityCard = ({
                               : formatMessage({id: 'Failed to search for'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
-                              <img
-                                src={activity?.lead?.linkedInProfileImageUrl}
-                                alt='inmail'
-                                className='bg-white img-border'
-                                width={16}
-                                height={16}
-                              />{' '}
+                              {activity?.lead?.linkedInProfileImageUrl ? (
+                                <img
+                                  src={activity?.lead?.linkedInProfileImageUrl}
+                                  alt='search'
+                                  className='bg-white img-border'
+                                  width={16}
+                                  height={16}
+                                />
+                              ) : (
+                                <img
+                                  src={toAbsoluteUrl('/media/icons/activity/user.svg')}
+                                  alt='search'
+                                  className='bg-white img-border'
+                                  width={20}
+                                  height={20}
+                                />
+                              )}
                               &nbsp;
                               <a
                                 href={`${activity?.lead?.profileLinkedInURL}`}
@@ -872,7 +966,7 @@ export const ActivityCard = ({
                                 &nbsp;{formatMessage({id: 'in'})}&nbsp;
                                 <span className='text-blue font-size-14 font-weight-600'>
                                   <a
-                                    href={`/campaigns`}
+                                    href={`/campaigns/${activity?.campaign?.campaignId}`}
                                     className='text-blue font-size-14 font-weight-600'
                                   >
                                     {activity?.campaign?.name}
@@ -893,7 +987,7 @@ export const ActivityCard = ({
                         </div>
                       </div>
                     </div>
-                    <div className='font-size-10 font-weight-400 text-grey pt-2'>
+                    <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
                       {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
                     </div>
                   </div>

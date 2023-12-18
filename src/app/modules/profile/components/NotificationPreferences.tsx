@@ -5,10 +5,10 @@ import {EmailPreferencesInput} from '../core/_constants'
 import {EmailPreferencesInputType, EmailPreferencesOutputType} from '../core/_models'
 import {Dispatch, SetStateAction, useState} from 'react'
 import {createEmailPreferences, getEmailPreferences} from '../core/_requests'
-import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 
 export const NotificationPreferences = ({
   key,
@@ -130,16 +130,12 @@ export const NotificationPreferences = ({
           )
         )}
         <div className='d-flex justify-content-end button-margin pb-md-8 me-md-8 me-10'>
-          <BasicButton
+          <GlobalButton
             buttonText={formatMessage({id: 'Save Changes'})}
-            onClick={handleSumbit}
-            disabled={loading}
-            loading={loading}
-            height='40px'
-            border='1px solid #4776E6'
-            color='#4776E6'
-            textColor='white'
-            padding='12px 24px'
+            buttonType={ButtonTypes.PRIMARY}
+            onButtonClick={handleSumbit}
+            isLoading={loading}
+            isDisable={loading}
           />
         </div>
       </div>

@@ -4,10 +4,11 @@ import {Form, Formik} from 'formik'
 import {forgotPassword} from '../core/_requests'
 import TextInput from '../../widgets/components/Input/TextInput'
 import {useIntl} from 'react-intl'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {FormikProps} from '../core/_models'
 import {Link} from 'react-router-dom'
 import {CustomToast} from '../../widgets/components/UI/CustomToast'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 const initialValues = {
   email: '',
@@ -102,13 +103,12 @@ export function ForgotPassword() {
                 {formatMessage({id: 'Back to Login'})}
               </Link>
             </div>
-            <CustomButton
-              isSubmitting={formik.isSubmitting}
-              isValid={formik.isValid}
+            <GlobalButton
               buttonText={formatMessage({id: 'Submit'})}
-              loading={loading}
-              height={40}
-              marginButtom={'mb-0'}
+              buttonType={ButtonTypes.PRIMARY}
+              isLoading={loading}
+              isDisable={formik.isSubmitting || !formik.isValid}
+              onButtonClick={formik.handleSubmit}
             />
           </div>
           {/* end::Form group */}

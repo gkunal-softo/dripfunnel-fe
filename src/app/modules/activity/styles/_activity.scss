@@ -3,7 +3,6 @@
     margin: 0 !important;
   }
   .card {
-    width: 100%;
     min-height: 100%;
     .card-body {
       margin-bottom: 10px;
@@ -151,4 +150,8 @@
 }
 .img-border {
   border-radius: 50%;
+}
+.recent-activity {
+  min-width: 65% !important;
+  max-width: 90% !important;
 }

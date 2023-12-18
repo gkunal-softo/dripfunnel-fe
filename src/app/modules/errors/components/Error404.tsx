@@ -2,8 +2,9 @@ import {FC} from 'react'
 import {useNavigate} from 'react-router-dom'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useThemeMode} from '../../../../_metronic/partials'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 const Error404: FC = () => {
   const {mode} = useThemeMode()
@@ -25,15 +26,10 @@ const Error404: FC = () => {
         })}
       </div>
       <div className='mb-4 d-flex justify-content-center'>
-        <BasicButton
+        <GlobalButton
           buttonText={formatMessage({id: 'Go to Dashboard'})}
-          height='52px'
-          width='404px'
-          border='none'
-          color='#4776E6'
-          textColor='#FFFFFF'
-          padding='16px 142px'
-          onClick={() => {
+          buttonType={ButtonTypes.PRIMARY}
+          onButtonClick={() => {
             navigate('/')
           }}
         />
