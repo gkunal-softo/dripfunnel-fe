@@ -5,7 +5,6 @@ import {Link, useLocation} from 'react-router-dom'
 import {resendVerification} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useEffect, useState} from 'react'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../widgets/core/_constants'
 
@@ -88,35 +87,24 @@ export function EmailVerification() {
                     <a
                       href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}
                       target='_blank'
+                      className='btn d-flex align-items-center justify-content-center custom-button-property btn-with-img gap-2'
                     >
                       {' '}
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Open Gmail'})}
-                        height='40px'
-                        border='1px solid #145DA3'
-                        minWidth={75}
-                        img={'/media/logos/gmail.svg'}
-                        color='#FFFFFF'
-                        textColor='#145DA3'
-                        padding='16px'
-                      />
+                      <img src='/media/logos/gmail.svg' height='18px' />
+                      <span>{formatMessage({id: 'Open Gmail'})}</span>
                     </a>
                   )}
                   {(domain === 'outlook.com' ||
                     domain === 'live.com' ||
                     domain === 'hotmail.com') && (
-                    <a href={`https://outlook.live.com/mail/`} target='_blank'>
+                    <a
+                      href={`https://outlook.live.com/mail/`}
+                      target='_blank'
+                      className='btn d-flex align-items-center justify-content-center custom-button-property btn-with-img gap-2'
+                    >
                       {' '}
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Open Outlook'})}
-                        height='40px'
-                        border='1px solid var(--orange-color)'
-                        color='var(--orange-color)'
-                        textColor='white'
-                        minWidth={75}
-                        hoverColor='var(--orange-hover-color)'
-                        img={'/media/logos/outlook.svg'}
-                      />
+                      <img src='/media/logos/outlook.svg' height='18px' />
+                      <span>{formatMessage({id: 'Open Outlook'})}</span>
                     </a>
                   )}
                 </div>
