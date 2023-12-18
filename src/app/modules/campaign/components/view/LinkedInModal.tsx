@@ -1,6 +1,4 @@
 import {Modal} from 'react-bootstrap'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import React, {useEffect, useState} from 'react'
@@ -8,7 +6,6 @@ import {
   checkChallenge,
   connectLinkedin,
   getLinkedinMessage,
-  getPlans,
   postLinkedinMessage,
   putLinkedInOTP,
 } from '../../../onboarding/core/_requests'
@@ -17,8 +14,9 @@ import {toast} from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const LinkedInModal = ({
   openLinkedInModal,
@@ -305,16 +303,11 @@ export const LinkedInModal = ({
                           />
                           <div className='d-flex'>
                             <div className='me-3 col-12 mb-4'>
-                              <BasicButton
-                                height='40px'
-                                border='none'
-                                color='#006699'
-                                textColor='#FFFFFF'
-                                padding='12px 16px'
-                                width='100'
-                                onClick={formik.handleSubmit}
-                                disabled={!formik.isValid}
+                              <GlobalButton
                                 buttonText={formatMessage({id: 'Sign In'})}
+                                buttonType={ButtonTypes.PRIMARY}
+                                onButtonClick={formik.handleSubmit}
+                                isDisable={!formik.isValid}
                               />
                             </div>
                           </div>
@@ -467,29 +460,22 @@ export const LinkedInModal = ({
 
                               <div className='d-flex justify-content-end'>
                                 <div className='me-3'>
-                                  <BasicButton
-                                    height='40px'
-                                    border='none'
-                                    color='#F5F8FA'
-                                    textColor='#7E8299'
-                                    padding='12px 16px'
-                                    onClick={() => {
+                                  <GlobalButton
+                                    buttonText={formatMessage({id: 'Cancel'})}
+                                    buttonType={ButtonTypes.SECONDARY}
+                                    onButtonClick={() => {
                                       setOpenOtpModal(false)
                                       setLoading1(false)
                                     }}
-                                    buttonText='Cancel'
-                                    minWidth={56}
-                                    disabled={loading1}
+                                    isDisable={loading1}
                                   />
                                 </div>
-                                <CustomButton
-                                  isSubmitting={formik.isSubmitting}
-                                  isValid={formik.isValid}
+                                <GlobalButton
                                   buttonText={formatMessage({id: 'Enter'})}
-                                  loading={loading1}
-                                  height={40}
-                                  marginButtom={'m-0'}
-                                  isdisable={loading1}
+                                  buttonType={ButtonTypes.PRIMARY}
+                                  onButtonClick={formik.handleSubmit}
+                                  isDisable={formik.isSubmitting || !formik.isValid || loading1}
+                                  isLoading={loading1}
                                 />
                               </div>
                             </Form>

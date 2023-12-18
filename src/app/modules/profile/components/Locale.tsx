@@ -9,7 +9,6 @@ import {
   localeOptions,
   timeFormatOptions,
 } from '../core/_constants'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {createLocale, getLocale, getTimeZone} from '../core/_requests'
 import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
@@ -17,6 +16,8 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {getCompanyMetaIdType} from '../core/_models'
 import {getLocaleData} from '../../../../_metronic/partials/layout/core/_requests'
 import {TimeZoneCustomType, TimeZoneType} from '../core/_models'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 const localSchema = Yup.object().shape({
   locale: Yup.string(),
   timezone: Yup.string(),
@@ -250,16 +251,12 @@ export const Locale = ({
                     />
                   </div>
                   <div className='d-flex justify-content-end button-margin'>
-                    <CustomButton
-                      isSubmitting={formik.isSubmitting}
-                      isValid={formik.isValid}
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Save Changes'})}
-                      loading={loading}
-                      width={2}
-                      widthLoading={2}
-                      margin={'me-0'}
-                      height={40}
-                      marginButtom='mb-0'
+                      buttonType={ButtonTypes.PRIMARY}
+                      isLoading={loading}
+                      isDisable={formik.isSubmitting || !formik.isValid}
+                      onButtonClick={formik.handleSubmit}
                     />
                   </div>
                 </Form>
