@@ -154,13 +154,9 @@ export function Template() {
             onClick={(event, tab) => {
               setKey(tab)
               if (tab === 1) {
-                {
-                  getAllWorkflowsData(templateType.USER)
-                }
+                getAllWorkflowsData(templateType.USER)
               } else if (tab === 2) {
-                {
-                  getAllWorkflowsData(templateType.SYSTEM)
-                }
+                getAllWorkflowsData(templateType.SYSTEM)
               }
             }}
           >
