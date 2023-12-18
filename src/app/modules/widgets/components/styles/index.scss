@@ -147,6 +147,9 @@
   &:disabled {
     background-color: var(--orange-disable-color) !important;
   }
+  span {
+    line-height: 18px !important;
+  }
 }
 .secondary_button {
   border: 1px solid var(--orange-color);
@@ -158,6 +161,9 @@
   &:disabled {
     color: var(--orange-disable-color) !important;
   }
+  span {
+    line-height: 16px !important;
+  }
 }
 .button_link {
   border: 0px;
@@ -168,5 +174,8 @@
   }
   &:disabled {
     color: var(--blue-disable-color) !important;
+  }
+  span {
+    line-height: 18px !important;
   }
 }
