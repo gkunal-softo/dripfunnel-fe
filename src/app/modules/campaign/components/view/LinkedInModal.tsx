@@ -192,6 +192,7 @@ export const LinkedInModal = ({
       setResponse('')
     }, 5000)
   }
+
   return (
     <>
       <Modal show={openLinkedInModal} aria-labelledby='contained-modal-title-vcenter' centered>
