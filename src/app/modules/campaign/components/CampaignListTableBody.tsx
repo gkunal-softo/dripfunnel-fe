@@ -329,7 +329,7 @@ export const CampaignListTableBody = ({
                   width='16px'
                 />
               </div>
-              <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
                 {getDateValue(createdAtDate?.toString())
                   ? getDateValue(createdAtDate?.toString())
                   : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}

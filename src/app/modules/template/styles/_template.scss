@@ -311,7 +311,11 @@
 .template-col {
   flex-grow: 1;
 }
-
+.workflow-template-col {
+  min-width: 220px;
+  max-width: 260px;
+  flex-grow: 1;
+}
 .select-time-unit {
   height: 48px;
   width: 150px;
