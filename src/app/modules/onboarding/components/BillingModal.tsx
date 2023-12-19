@@ -465,7 +465,7 @@ export const BillingModal = ({
                           featureItem?.title === selected ? 'selected-card' : 'border border-2'
                         }`}
                       >
-                        <div className='card-body'>
+                        <div className='card-body card-on-zoom'>
                           <div className='card-title'>
                             <div className='d-flex flex-row justify-content-between'>
                               <div className={'price-header'}>{featureItem.title}</div>
@@ -550,7 +550,7 @@ export const BillingModal = ({
                                 checkUpgradeStatus(featureItem?.title)
                               }
                             }}
-                            className={`col-10 btn trial-btn text-center  ${
+                            className={`col-10 btn trial-btn text-center ${
                               featureItem?.title === selected ? 'selected-plan' : ''
                             }`}
                           >
