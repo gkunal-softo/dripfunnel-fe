@@ -365,8 +365,8 @@ export const ActivityCard = ({
                           <p className='fs-6 fw-semibold m-0 pt-3 ps-2'>
                             &nbsp;
                             {activity?.status === Status.SUCCESS
-                              ? formatMessage({id: 'Your profile has been endorsed by'})
-                              : formatMessage({id: 'Failed to endorse your profile by'})}
+                              ? formatMessage({id: 'You have endorsed the profile of'})
+                              : formatMessage({id: 'Failed to endorse the profile of'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
                               {activity?.lead?.linkedInProfileImageUrl ? (
