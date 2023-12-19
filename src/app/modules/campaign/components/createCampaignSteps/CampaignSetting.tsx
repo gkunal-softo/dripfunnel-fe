@@ -81,8 +81,8 @@ export const CampaignSettings = ({
         {(formik) => {
           if (campaignName) {
             formik.initialValues.name = campaignName
-            formik.initialValues.excludeOtherCampaign = excludeOtherCampaignLead ?? false
-            formik.initialValues.excludeTeamCampaign = excludeTeamCampaignLead ?? false
+            formik.initialValues.excludeOtherCampaign = excludeOtherCampaignLead ?? true
+            formik.initialValues.excludeTeamCampaign = excludeTeamCampaignLead ?? true
           }
           return (
             <Form>

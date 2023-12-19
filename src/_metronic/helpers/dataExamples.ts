@@ -90,13 +90,6 @@ const defaultUserInfos: Array<UserInfoModel> = [
     online: true,
   },
   {
-    name: 'Sean Bean',
-    avatar: 'avatars/300-5.jpg',
-    email: 'sean@dellito.com',
-    position: 'Web Developer',
-    online: false,
-  },
-  {
     name: 'Brian Cox',
     avatar: '',
     email: 'brian@exchange.com',
