@@ -277,3 +277,26 @@
 .address-billing-column {
   width: 270px;
 }
+.card-on-zoom {
+  padding: 24px !important;
+}
+@media only screen and (min--moz-device-pixel-ratio: 1.25),
+  only screen and (-o-min-device-pixel-ratio: 5/4),
+  only screen and (-webkit-min-device-pixel-ratio: 1.25),
+  only screen and (min-device-pixel-ratio: 1.25) {
+  .card-on-zoom {
+    padding: 12px !important;
+  }
+  .most-popular {
+    font-size: 11px;
+  }
+  .price {
+    font-size: 14px;
+  }
+  .price-text {
+    font-size: 20px;
+  }
+  .feature {
+    font-size: 12px;
+  }
+}
