@@ -37,11 +37,9 @@ const App = () => {
       const {
         data: {data, success},
       } = await getLocaleData()
-      console.log(data)
       if (success) {
         data.forEach((e: any) => {
           if (e.key === 'locale') {
-            console.log('locale')
             if (e.value === 'fr_FR') {
               if (status) {
                 setStatus(false)
@@ -120,7 +118,6 @@ const App = () => {
 
   useEffect(() => {
     if (userToken) {
-      console.log(' hiii')
       Locale()
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
