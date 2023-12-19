@@ -18,15 +18,44 @@ export const AnalyticsTabSection = ({
 }) => {
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
-
+  const [activeTab, setActiveTab] = useState('Audience')
+  useEffect(() => {
+    const tabsContainer = document.getElementsByClassName('setting-tabs-list')[0]
+    if (tabsContainer) {
+      const tabElements = tabsContainer.getElementsByClassName('rb-tabs-item')
+      const selectedTab = Array.from(tabElements).find(
+        (element) => element.textContent === activeTab
+      )
+      if (selectedTab) {
+        const rect = selectedTab.getBoundingClientRect()
+        tabsContainer.scrollTo({
+          left: rect.left - tabsContainer.getBoundingClientRect().left,
+          behavior: 'smooth',
+        })
+      }
+    }
+  }, [activeTab])
   return (
     <>
       <Tabs
         activeTab={1}
         className='font-size-13'
-        ulClassName='text-muted  dark-border setting-tabs'
-        activityClassName='bg-primary'
-        onClick={(event, tab) => setKey(tab)}
+        ulClassName='text-muted dark-border setting-tabs-list'
+        activityClassName='active-tab'
+        onClick={(event, tab) => {
+          setKey(tab)
+          if (tab === 1) {
+            setActiveTab('Audience')
+          } else if (tab === 2) {
+            setActiveTab('Workflow')
+          } else if (tab === 3) {
+            setActiveTab('Activity Logs')
+          } else if (tab === 4) {
+            setActiveTab('Working Hours')
+          } else if (tab === 5) {
+            setActiveTab('Settings')
+          }
+        }}
       >
         {
           <Tab title={formatMessage({id: 'Audience'})} className={`mr-3 mt-2`}>
@@ -47,10 +76,10 @@ export const AnalyticsTabSection = ({
           />
         </Tab>
 
-        <Tab title={formatMessage({id: 'Activity Logs'})} className='mr-3 mt-2'>
+        <Tab title={formatMessage({id: 'Activity Logs'})} className='mr-3 mt-2 text-nowrap'>
           <ActivityLogs />
         </Tab>
-        <Tab title={formatMessage({id: 'Working Hours'})} className='mr-3 mt-2'>
+        <Tab title={formatMessage({id: 'Working Hours'})} className='mr-3 mt-2 text-nowrap'>
           <UpdateTimePreferences
             campaignId={campaignData?.campaignId}
             workingHour={campaignData?.workingHour}

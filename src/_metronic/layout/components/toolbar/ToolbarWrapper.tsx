@@ -86,6 +86,7 @@ const ToolbarWrapper = () => {
   const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
   const [selectPlanModal, setSelectPlanModal] = useState<boolean>(false)
   const [transactionLoading, setTransactionLoading] = useState(false)
+  const [activeTab, setActiveTab] = useState('Profile')
   // api calling starts
   //Billing API Call
 
@@ -307,6 +308,26 @@ const ToolbarWrapper = () => {
     config.app?.toolbar?.layout,
     config.app?.pageTitle?.display
   )
+
+  const handleTabClick = (tab: any) => {
+    setActiveTab(tab)
+  }
+  useEffect(() => {
+    const tabsContainer = document.getElementsByClassName('setting-tabs-list')[0]
+    if (tabsContainer) {
+      const tabElements = tabsContainer.getElementsByClassName('rb-tabs-item')
+      const selectedTab = Array.from(tabElements).find(
+        (element) => element.textContent === activeTab
+      )
+      if (selectedTab) {
+        const rect = selectedTab.getBoundingClientRect()
+        tabsContainer.scrollTo({
+          left: rect.left - tabsContainer.getBoundingClientRect().left,
+          behavior: 'smooth',
+        })
+      }
+    }
+  }, [activeTab])
   return (
     <div id='kt_app_toolbar' className={clsx('app-toolbar')}>
       <div
@@ -338,24 +359,31 @@ const ToolbarWrapper = () => {
             <Tabs
               activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
               className='font-size-13 pt-4'
-              ulClassName='text-muted  dark-border setting-tabs'
-              activityClassName='bg-primary'
+              ulClassName='text-muted dark-border setting-tabs-list'
+              activityClassName='active-tab'
               onClick={(event, tab) => {
                 setKey(tab)
                 if (tab === 1) {
                   setRunUserDetailsApi(true)
+                  handleTabClick('Profile')
                 } else if (tab === 2) {
                   setRunCardDetailsApi(true)
+                  handleTabClick('Billing')
                 } else if (tab === 3) {
                   setTransactionDetails(true)
+                  handleTabClick('Transactions')
                 } else if (tab === 4 && currentUser?.metadata?.team === 'false') {
                   setSelectPlanModal(true)
+                  handleTabClick('Team')
                 } else if (tab === 4 && currentUser?.metadata?.team === 'true') {
                   setTeamTabData(true)
+                  handleTabClick('Team')
                 } else if (tab === 5) {
                   setRunTimezoneApi(true)
+                  handleTabClick('Locale')
                 } else if (tab === 6) {
                   setReferralTabData(true)
+                  handleTabClick('Referral')
                 }
               }}
             >
