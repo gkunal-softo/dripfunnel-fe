@@ -166,7 +166,7 @@ export function Template() {
           >
             <div ref={ref}>
               <div className='gap-3 mt-4'>
-                <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap w-100'>
+                <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
                   {workflowSystemData?.map((cardData: workflow) => (
                     <div
                       className='col template-col'
@@ -199,7 +199,7 @@ export function Template() {
             {workflowUserData.length !== 0 ? (
               <>
                 <div className='gap-3 mt-4'>
-                  <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap w-100'>
+                  <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
                     {workflowUserData?.map((cardData: workflow) => (
                       <div
                         className='col template-col'
