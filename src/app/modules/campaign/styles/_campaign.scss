@@ -622,3 +622,72 @@
     line-height: 18px !important;
   }
 }
+.campaign-first-col {
+  padding-left: 24px !important;
+  padding-top: 24px !important;
+  padding-bottom: 24px !important;
+}
+.campaign-cols {
+  padding: 24px 10px 24px 10px !important;
+}
+.campaign-last-col {
+  padding: 24px 16px 24px 6px !important;
+}
+@media only screen and (min--moz-device-pixel-ratio: 1.1),
+  only screen and (-o-min-device-pixel-ratio: 11/10),
+  only screen and (-webkit-min-device-pixel-ratio: 1.1),
+  only screen and (min-device-pixel-ratio: 1.1) {
+  .campaign-name {
+    font-size: 13px !important;
+  }
+  .linkedin-text {
+    font-size: 13px;
+  }
+  .campaign-img {
+    height: 50px;
+    width: 50px;
+  }
+  .campaign-icon-img {
+    height: 19px;
+    width: 19px;
+  }
+  .campaign-icon {
+    height: 13px;
+    width: 13px;
+  }
+  .profile-icon {
+    height: 17px;
+    width: 17px;
+  }
+  .new-font-14 {
+    font-size: 12px !important;
+  }
+  .new-font-12 {
+    font-size: 10px !important;
+  }
+  .campaigns-table tbody tr td:first-child {
+    min-width: 176px;
+  }
+  .campaign-first-col {
+    padding-left: 19px !important;
+    padding-top: 19px !important;
+    padding-bottom: 19px !important;
+  }
+  .campaign-cols {
+    padding: 19px 5px 19px 5px !important;
+  }
+  .campaign-last-col {
+    padding: 19px 12px 19px 4px !important;
+  }
+  .toggle-button {
+    width: 38px;
+    height: 23px;
+  }
+  .slider {
+    width: 16px;
+    height: 17px;
+  }
+  .toggle-button.active .slider {
+    transform: translateX(16px);
+  }
+}
