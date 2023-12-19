@@ -272,8 +272,16 @@ input[type='date']::-webkit-calendar-picker-indicator {
 .text-clre88 {
   color: var(--orange-color);
 }
-
+.active-tab {
+  background-color: var(--blue-color) !important;
+}
+.setting-tabs-list .active {
+  color: var(--blue-color) !important;
+}
 @media (max-width: 450px) {
+  .active-tab {
+    display: none;
+  }
   .setting-tabs-list {
     overflow-x: scroll;
     -ms-overflow-style: none;
@@ -283,7 +291,6 @@ input[type='date']::-webkit-calendar-picker-indicator {
   }
 
   .setting-tabs-list .active {
-    color: var(--blue-color) !important;
     border-bottom: 2px solid var(--blue-color);
     padding-bottom: 6px !important;
   }
