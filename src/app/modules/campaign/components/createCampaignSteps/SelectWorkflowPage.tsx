@@ -1,8 +1,6 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import '../../styles/_campaign.scss'
-import {WorkflowCards} from './WorkflowCards'
 import {createWorkFlow, getAllWorkflow} from '../../core/_requests'
-import {workflowAction} from '../../../template/core/models/_treeStructure'
 import {useIntl} from 'react-intl'
 import {useNavigate, useParams} from 'react-router-dom'
 import Tabs, {Tab} from 'react-best-tabs'
@@ -12,9 +10,10 @@ import {templateStatus, templateType} from '../../core/_constants'
 import {Spinner} from '../../../widgets/components/General/Spinner'
 import {PageHeading} from '../../../template/components/PageHeading'
 import {campaignDetailsBreadCrumbs} from '../../../profile/core/_constants'
-import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../../widgets/core/_constants'
+import {WorkflowList} from '../../../template/components/WorkflowList'
+import {workflow} from '../../../template/core/models/_workflowCard'
 export const SelectWorkflowPage = ({
   setSaveBtnWorkflow,
   saveBtnWorkflow,
@@ -28,17 +27,17 @@ export const SelectWorkflowPage = ({
   submitStep: any
   campaignName: string | undefined
 }) => {
-  const [systemTemplates, setSystemTemplates] = useState<workflowAction[]>([])
-  const [userTemplates, setUserTemplates] = useState<workflowAction[]>([])
+  const [systemTemplates, setSystemTemplates] = useState<workflow[]>([])
+  const [userTemplates, setUserTemplates] = useState<workflow[]>([])
   const {formatMessage} = useIntl()
   const navigate = useNavigate()
   const {campaignId} = useParams()
   const [key, setKey] = useState(1)
-  const [selectedCardId, setSelectedCardId] = useState<string>('')
+  const [selectedCardId, setSelectedCardId] = useState<number>(0)
   const [loader, setLoader] = useState<boolean>()
   const [dynamicWidth, setDynamicWidth] = useState<string>('252px')
   const ref = React.useRef<HTMLDivElement>(null)
-  const selectWorkFlow = (id: string) => {
+  const selectWorkFlow = (id: number) => {
     setSaveBtnWorkflow(false)
     setSelectedCardId(id)
   }
@@ -89,10 +88,9 @@ export const SelectWorkflowPage = ({
     try {
       if (campaignId) {
         const campaignIdAsNumber = parseInt(campaignId, 10)
-        const selectCard = parseInt(selectedCardId)
         const {
           data: {data: data, success, errors},
-        } = await createWorkFlow(campaignIdAsNumber, selectCard)
+        } = await createWorkFlow(campaignIdAsNumber, selectedCardId)
         if (success) {
           submitStep()
           toast.success(formatMessage({id: 'Workflow Selected successfully'}))
@@ -190,7 +188,7 @@ export const SelectWorkflowPage = ({
                           noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
                         />
                       ) : (
-                        userTemplates?.map((item: workflowAction) => (
+                        userTemplates?.map((item: workflow) => (
                           <div
                             className='col template-col'
                             key={item.workflowId}
@@ -200,15 +198,16 @@ export const SelectWorkflowPage = ({
                               className='btn p-0 m-0 w-100'
                               onClick={() => selectWorkFlow(item.workflowId)}
                             >
-                              <WorkflowCards
-                                name={item.name}
-                                user={item.user}
-                                thumbnailImg={toAbsoluteUrl(
-                                  '/media/illustrations/misc/workflowImg.svg'
-                                )}
+                              <WorkflowList
+                                btnText={item.name}
+                                creationDate={item.updatedAt ? item.updatedAt : ''}
+                                workflowId={item.workflowId}
+                                userfirstName={item?.user?.firstName}
+                                userId={item?.user?.userId}
+                                teamId={item?.teamId}
+                                workflowUpdatedBy={item.workflowUpdatedBy}
+                                selectPage={true}
                                 selectedCardId={selectedCardId}
-                                cardId={item.workflowId}
-                                saveOn={item.updatedAt ? item.updatedAt : ''}
                               />
                             </button>
                           </div>
@@ -231,7 +230,7 @@ export const SelectWorkflowPage = ({
                               })}
                             />
                           ) : (
-                            systemTemplates?.map((item: workflowAction) => (
+                            systemTemplates?.map((item: workflow) => (
                               <div
                                 className='col template-col'
                                 key={item.workflowId}
@@ -241,15 +240,16 @@ export const SelectWorkflowPage = ({
                                   className='btn p-0 m-0 w-100'
                                   onClick={() => selectWorkFlow(item.workflowId)}
                                 >
-                                  <WorkflowCards
-                                    name={item.name}
-                                    user={item.user}
-                                    thumbnailImg={toAbsoluteUrl(
-                                      '/media/illustrations/misc/workflowImg.svg'
-                                    )}
+                                  <WorkflowList
+                                    btnText={item.name}
+                                    creationDate={item.updatedAt ? item.updatedAt : ''}
+                                    workflowId={item.workflowId}
+                                    userfirstName={item?.user?.firstName}
+                                    userId={item?.user?.userId}
+                                    teamId={item?.teamId}
+                                    workflowUpdatedBy={item.workflowUpdatedBy}
+                                    selectPage={true}
                                     selectedCardId={selectedCardId}
-                                    cardId={item.workflowId}
-                                    saveOn={item.updatedAt ? item.updatedAt : ''}
                                   />
                                 </button>
                               </div>
@@ -294,7 +294,7 @@ export const SelectWorkflowPage = ({
                               })}
                             />
                           ) : (
-                            systemTemplates?.map((item: workflowAction) => (
+                            systemTemplates?.map((item: workflow) => (
                               <div
                                 className='col template-col'
                                 key={item.workflowId}
@@ -304,15 +304,16 @@ export const SelectWorkflowPage = ({
                                   className='btn p-0 m-0 w-100'
                                   onClick={() => selectWorkFlow(item.workflowId)}
                                 >
-                                  <WorkflowCards
-                                    name={item.name}
-                                    user={item.user}
-                                    thumbnailImg={toAbsoluteUrl(
-                                      '/media/illustrations/misc/workflowImg.svg'
-                                    )}
+                                  <WorkflowList
+                                    btnText={item.name}
+                                    creationDate={item.updatedAt ? item.updatedAt : ''}
+                                    workflowId={item.workflowId}
+                                    userfirstName={item?.user?.firstName}
+                                    userId={item?.user?.userId}
+                                    teamId={item?.teamId}
+                                    workflowUpdatedBy={item.workflowUpdatedBy}
+                                    selectPage={true}
                                     selectedCardId={selectedCardId}
-                                    cardId={item.workflowId}
-                                    saveOn={item.updatedAt ? item.updatedAt : ''}
                                   />
                                 </button>
                               </div>
@@ -341,7 +342,7 @@ export const SelectWorkflowPage = ({
                           noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
                         />
                       ) : (
-                        userTemplates?.map((item: workflowAction) => (
+                        userTemplates?.map((item: workflow) => (
                           <div
                             className='col template-col'
                             key={item.workflowId}
@@ -351,15 +352,16 @@ export const SelectWorkflowPage = ({
                               className='btn p-0 m-0 w-100'
                               onClick={() => selectWorkFlow(item.workflowId)}
                             >
-                              <WorkflowCards
-                                name={item.name}
-                                user={item.user}
-                                thumbnailImg={toAbsoluteUrl(
-                                  '/media/illustrations/misc/workflowImg.svg'
-                                )}
+                              <WorkflowList
+                                btnText={item.name}
+                                creationDate={item.updatedAt ? item.updatedAt : ''}
+                                workflowId={item.workflowId}
+                                userfirstName={item?.user?.firstName}
+                                userId={item?.user?.userId}
+                                teamId={item?.teamId}
+                                workflowUpdatedBy={item.workflowUpdatedBy}
+                                selectPage={true}
                                 selectedCardId={selectedCardId}
-                                cardId={item.workflowId}
-                                saveOn={item.updatedAt ? item.updatedAt : ''}
                               />
                             </button>
                           </div>

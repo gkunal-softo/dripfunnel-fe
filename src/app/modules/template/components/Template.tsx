@@ -1,9 +1,6 @@
 import React, {useState} from 'react'
 import {useIntl} from 'react-intl'
 import '../styles/_template.scss'
-import {TemplateCard} from './TemplateCard'
-import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {getAllWorkflows, addNewWorkflow} from '../core/_requests'
 import {useEffect} from 'react'
 import {toast} from 'react-toastify'
@@ -18,6 +15,7 @@ import NoDataPage from '../../widgets/components/NoDataPage'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../widgets/core/_constants'
+import {WorkflowList} from './WorkflowList'
 
 export function Template() {
   const {formatMessage} = useIntl()
@@ -173,22 +171,18 @@ export function Template() {
                             key={cardData?.workflowId}
                             style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                           >
-                            <TemplateCard
+                            <WorkflowList
                               btnText={cardData?.name}
-                              thumbnailImg={toAbsoluteUrl(
-                                '/media/illustrations/misc/workflowImg.svg'
-                              )}
                               lastEditedDate={cardData?.updatedAt}
                               creationDate={cardData?.createdAt}
                               workflowId={cardData?.workflowId}
                               userfirstName={cardData?.user?.firstName}
-                              userLastName={cardData?.user?.lastName}
                               userId={cardData?.user?.userId}
                               teamId={cardData?.teamId}
-                              firstStepId={cardData?.firstStepId}
                               getAllWorkflowsData={getAllWorkflowsData}
                               status={cardData?.status}
                               workflowUpdatedBy={cardData.workflowUpdatedBy}
+                              selectPage={false}
                             />
                           </div>
                         ))}
@@ -231,20 +225,16 @@ export function Template() {
                           key={cardData?.workflowId}
                           style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                         >
-                          <TemplateCard
+                          <WorkflowList
                             btnText={cardData?.name}
-                            thumbnailImg={toAbsoluteUrl(
-                              '/media/illustrations/misc/workflowImg.svg'
-                            )}
                             lastEditedDate={cardData?.updatedAt}
                             creationDate={cardData?.createdAt}
                             workflowId={cardData?.workflowId}
                             userfirstName={cardData?.user?.firstName}
-                            userLastName={cardData?.user?.lastName}
                             userId={cardData?.user?.userId}
                             teamId={cardData?.teamId}
-                            firstStepId={cardData?.firstStepId}
                             getAllWorkflowsData={getAllWorkflowsData}
+                            selectPage={false}
                           />
                         </div>
                       ))}
@@ -286,20 +276,16 @@ export function Template() {
                           key={cardData?.workflowId}
                           style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                         >
-                          <TemplateCard
+                          <WorkflowList
                             btnText={cardData?.name}
-                            thumbnailImg={toAbsoluteUrl(
-                              '/media/illustrations/misc/workflowImg.svg'
-                            )}
                             lastEditedDate={cardData?.updatedAt}
                             creationDate={cardData?.createdAt}
                             workflowId={cardData?.workflowId}
                             userfirstName={cardData?.user?.firstName}
-                            userLastName={cardData?.user?.lastName}
                             userId={cardData?.user?.userId}
                             teamId={cardData?.teamId}
-                            firstStepId={cardData?.firstStepId}
                             getAllWorkflowsData={getAllWorkflowsData}
+                            selectPage={false}
                           />
                         </div>
                       ))}
@@ -321,22 +307,18 @@ export function Template() {
                             key={cardData?.workflowId}
                             style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
                           >
-                            <TemplateCard
+                            <WorkflowList
                               btnText={cardData?.name}
-                              thumbnailImg={toAbsoluteUrl(
-                                '/media/illustrations/misc/workflowImg.svg'
-                              )}
                               lastEditedDate={cardData?.updatedAt}
                               creationDate={cardData?.createdAt}
                               workflowId={cardData?.workflowId}
                               userfirstName={cardData?.user?.firstName}
-                              userLastName={cardData?.user?.lastName}
                               userId={cardData?.user?.userId}
                               teamId={cardData?.teamId}
-                              firstStepId={cardData?.firstStepId}
                               getAllWorkflowsData={getAllWorkflowsData}
                               status={cardData?.status}
                               workflowUpdatedBy={cardData.workflowUpdatedBy}
+                              selectPage={false}
                             />
                           </div>
                         ))}
