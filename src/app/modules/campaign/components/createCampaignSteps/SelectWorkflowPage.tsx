@@ -109,6 +109,7 @@ export const SelectWorkflowPage = ({
 
   useEffect(() => {
     getSystemTemplates()
+    getUserTemplates()
     handleResize()
     window.addEventListener('resize', handleResize)
     return () => {
@@ -159,111 +160,219 @@ export const SelectWorkflowPage = ({
           ></PageHeading>
         </div>
         <div className=''>
-          <Tabs
-            activeTab={1}
-            className='font-size-14'
-            ulClassName='text-black dark-border setting-tabs'
-            activityClassName='active-primary initial-width'
-            onClick={(event, tab) => {
-              setKey(tab)
-              if (tab === 1) {
-                getSystemTemplates()
-              } else if (tab === 2) {
-                getUserTemplates()
-              }
-            }}
-          >
-            {
-              <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
+          {userTemplates?.length > 0 ? (
+            <Tabs
+              activeTab={1}
+              className='font-size-14'
+              ulClassName='text-black dark-border setting-tabs'
+              activityClassName='active-primary initial-width'
+              onClick={(event, tab) => {
+                setKey(tab)
+                if (tab === 1) {
+                  getUserTemplates()
+                } else if (tab === 2) {
+                  getSystemTemplates()
+                }
+              }}
+            >
+              <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
                 <div className='position-relative' ref={ref}>
                   <div className='gap-3 mt-4'>
-                    <div className='row overflow-hidden g-5 d-flex jsutify-content-start align-content-stretch flex-wrap'>
-                      {!loader ? (
-                        !systemTemplates.length ? (
-                          <NoDataPage
-                            noDataText={formatMessage({
-                              id: 'Oops!! The screen is currently empty.',
-                            })}
-                          />
-                        ) : (
-                          systemTemplates?.map((item: workflow) => (
-                            <div
-                              className='col template-col'
-                              key={item.workflowId}
-                              style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
-                            >
-                              <button
-                                className='btn p-0 m-0 w-100'
-                                onClick={() => selectWorkFlow(item?.workflowId)}
-                              >
-                                <WorkflowList
-                                  btnText={item.name}
-                                  creationDate={item.updatedAt ? item.updatedAt : ''}
-                                  workflowId={item.workflowId}
-                                  userfirstName={item?.user?.firstName}
-                                  userId={item?.user?.userId}
-                                  teamId={item?.teamId}
-                                  workflowUpdatedBy={item.workflowUpdatedBy}
-                                  selectPage={true}
-                                  selectedCardId={selectedCardId}
-                                />
-                              </button>
-                            </div>
-                          ))
-                        )
-                      ) : (
+                    <div className='row w-100 g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
+                      {loader ? (
                         <div className='spinner'>
                           <Spinner />
                         </div>
+                      ) : !userTemplates.length ? (
+                        <NoDataPage
+                          noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                        />
+                      ) : (
+                        userTemplates?.map((item: workflow) => (
+                          <div
+                            className='col template-col'
+                            key={item.workflowId}
+                            style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                          >
+                            <button
+                              className='btn p-0 m-0 w-100'
+                              onClick={() => selectWorkFlow(item.workflowId)}
+                            >
+                              <WorkflowList
+                                btnText={item.name}
+                                creationDate={item.updatedAt ? item.updatedAt : ''}
+                                workflowId={item.workflowId}
+                                userfirstName={item?.user?.firstName}
+                                userId={item?.user?.userId}
+                                teamId={item?.teamId}
+                                workflowUpdatedBy={item.workflowUpdatedBy}
+                                selectPage={true}
+                                selectedCardId={selectedCardId}
+                              />
+                            </button>
+                          </div>
+                        ))
                       )}
                     </div>
                   </div>
                 </div>
               </Tab>
-            }
-            <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
-              <div className='position-relative' ref={ref}>
-                <div className='gap-3 mt-4'>
-                  <div className='row overflow-hidden g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
-                    {loader ? (
-                      <div className='spinner'>
-                        <Spinner />
-                      </div>
-                    ) : !userTemplates.length ? (
-                      <NoDataPage
-                        noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
-                      />
-                    ) : (
-                      userTemplates?.map((item: workflow) => (
-                        <div
-                          className='col template-col'
-                          key={item.workflowId}
-                          style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
-                        >
-                          <button
-                            className='btn p-0 m-0 w-100'
-                            onClick={() => selectWorkFlow(item.workflowId)}
-                          >
-                            <WorkflowList
-                              btnText={item.name}
-                              creationDate={item.updatedAt ? item.updatedAt : ''}
-                              workflowId={item.workflowId}
-                              userfirstName={item?.user?.firstName}
-                              userId={item?.user?.userId}
-                              teamId={item?.teamId}
-                              workflowUpdatedBy={item.workflowUpdatedBy}
-                              selectPage={true}
-                              selectedCardId={selectedCardId}
+              {
+                <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
+                  <div className='position-relative' ref={ref}>
+                    <div className='gap-3 mt-4'>
+                      <div className='row w-100 g-5 d-flex jsutify-content-start align-content-stretch flex-wrap'>
+                        {!loader ? (
+                          !systemTemplates.length ? (
+                            <NoDataPage
+                              noDataText={formatMessage({
+                                id: 'Oops!! The screen is currently empty.',
+                              })}
                             />
-                          </button>
+                          ) : (
+                            systemTemplates?.map((item: workflow) => (
+                              <div
+                                className='col template-col'
+                                key={item.workflowId}
+                                style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                              >
+                                <button
+                                  className='btn p-0 m-0 w-100'
+                                  onClick={() => selectWorkFlow(item.workflowId)}
+                                >
+                                  <WorkflowList
+                                    btnText={item.name}
+                                    creationDate={item.updatedAt ? item.updatedAt : ''}
+                                    workflowId={item.workflowId}
+                                    userfirstName={item?.user?.firstName}
+                                    userId={item?.user?.userId}
+                                    teamId={item?.teamId}
+                                    workflowUpdatedBy={item.workflowUpdatedBy}
+                                    selectPage={true}
+                                    selectedCardId={selectedCardId}
+                                  />
+                                </button>
+                              </div>
+                            ))
+                          )
+                        ) : (
+                          <div className='spinner'>
+                            <Spinner />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </Tab>
+              }
+            </Tabs>
+          ) : (
+            <Tabs
+              activeTab={1}
+              className='font-size-14'
+              ulClassName='text-black dark-border setting-tabs'
+              activityClassName='active-primary initial-width'
+              onClick={(event, tab) => {
+                setKey(tab)
+                if (tab === 1) {
+                  getSystemTemplates()
+                } else if (tab === 2) {
+                  getUserTemplates()
+                }
+              }}
+            >
+              {
+                <Tab title={formatMessage({id: 'System Workflows'})} className={`mr-3`} key={key}>
+                  <div className='position-relative' ref={ref}>
+                    <div className='gap-3 mt-4'>
+                      <div className='row w-100 g-5 d-flex jsutify-content-start align-content-stretch flex-wrap'>
+                        {!loader ? (
+                          !systemTemplates.length ? (
+                            <NoDataPage
+                              noDataText={formatMessage({
+                                id: 'Oops!! The screen is currently empty.',
+                              })}
+                            />
+                          ) : (
+                            systemTemplates?.map((item: workflow) => (
+                              <div
+                                className='col template-col'
+                                key={item.workflowId}
+                                style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                              >
+                                <button
+                                  className='btn p-0 m-0 w-100'
+                                  onClick={() => selectWorkFlow(item.workflowId)}
+                                >
+                                  <WorkflowList
+                                    btnText={item.name}
+                                    creationDate={item.updatedAt ? item.updatedAt : ''}
+                                    workflowId={item.workflowId}
+                                    userfirstName={item?.user?.firstName}
+                                    userId={item?.user?.userId}
+                                    teamId={item?.teamId}
+                                    workflowUpdatedBy={item.workflowUpdatedBy}
+                                    selectPage={true}
+                                    selectedCardId={selectedCardId}
+                                  />
+                                </button>
+                              </div>
+                            ))
+                          )
+                        ) : (
+                          <div className='spinner'>
+                            <Spinner />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </Tab>
+              }
+              <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3`}>
+                <div className='position-relative' ref={ref}>
+                  <div className='gap-3 mt-4'>
+                    <div className='row w-100 g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
+                      {loader ? (
+                        <div className='spinner'>
+                          <Spinner />
                         </div>
-                      ))
-                    )}
+                      ) : !userTemplates.length ? (
+                        <NoDataPage
+                          noDataText={formatMessage({id: 'Oops!! The screen is currently empty.'})}
+                        />
+                      ) : (
+                        userTemplates?.map((item: workflow) => (
+                          <div
+                            className='col template-col'
+                            key={item.workflowId}
+                            style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                          >
+                            <button
+                              className='btn p-0 m-0 w-100'
+                              onClick={() => selectWorkFlow(item.workflowId)}
+                            >
+                              <WorkflowList
+                                btnText={item.name}
+                                creationDate={item.updatedAt ? item.updatedAt : ''}
+                                workflowId={item.workflowId}
+                                userfirstName={item?.user?.firstName}
+                                userId={item?.user?.userId}
+                                teamId={item?.teamId}
+                                workflowUpdatedBy={item.workflowUpdatedBy}
+                                selectPage={true}
+                                selectedCardId={selectedCardId}
+                              />
+                            </button>
+                          </div>
+                        ))
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Tab>
-          </Tabs>
+              </Tab>
+            </Tabs>
+          )}
 
           <div className='d-flex flex-stack pt-10'>
             <div className='d-flex gap-6 justify-content-end w-100'>

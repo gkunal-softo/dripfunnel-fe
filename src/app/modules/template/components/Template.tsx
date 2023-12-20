@@ -40,10 +40,8 @@ export function Template() {
       if (success) {
         if (type === templateType.USER) {
           setWorkflowUserData(data)
-          setWorkflowSystemData([])
         } else if (type === templateType.SYSTEM) {
           setWorkflowSystemData(data)
-          setWorkflowUserData([])
         }
       } else {
         errors.forEach((error: string) => {
@@ -84,6 +82,7 @@ export function Template() {
     }
   }
   useEffect(() => {
+    getAllWorkflowsData(templateType.USER)
     getAllWorkflowsData(templateType.SYSTEM)
     handleResize()
     window.addEventListener('resize', handleResize)
@@ -91,6 +90,7 @@ export function Template() {
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+  console.log(workflowUserData, 'workflowUserData')
   const ref = React.useRef<HTMLDivElement>(null)
   const calculateSystemWidth = () => {
     const containerWidth = ref.current
@@ -142,106 +142,213 @@ export function Template() {
           </div>
         </div>
       </div>
-      <Tabs
-        activeTab={1}
-        className='font-size-14 mt-5'
-        ulClassName='text-black dark-border setting-tabs'
-        activityClassName='active-primary'
-        onClick={(event, tab) => {
-          setKey(tab)
-          if (tab === 1) {
-            getAllWorkflowsData(templateType.SYSTEM)
-          } else if (tab === 2) {
-            getAllWorkflowsData(templateType.USER)
-          }
-        }}
-      >
-        {
-          <Tab
-            title={formatMessage({id: 'System Workflows'})}
-            className={`mr-3 fw-bolder`}
-            key={key}
+      {workflowUserData?.length > 0 ? (
+        <>
+          <Tabs
+            activeTab={1}
+            className='font-size-14 mt-5'
+            ulClassName='text-black dark-border setting-tabs'
+            activityClassName='active-primary'
+            onClick={(event, tab) => {
+              setKey(tab)
+              if (tab === 1) {
+                getAllWorkflowsData(templateType.USER)
+              } else if (tab === 2) {
+                getAllWorkflowsData(templateType.SYSTEM)
+              }
+            }}
           >
-            <div ref={ref}>
-              <div className='gap-3 mt-4'>
-                <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
-                  {workflowSystemData?.map((cardData: workflow) => (
-                    <div
-                      className='col template-col'
-                      key={cardData?.workflowId}
-                      style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
-                    >
-                      <WorkflowList
-                        btnText={cardData?.name}
-                        lastEditedDate={cardData?.updatedAt}
-                        creationDate={cardData?.createdAt}
-                        workflowId={cardData?.workflowId}
-                        userfirstName={cardData?.user?.firstName}
-                        userId={cardData?.user?.userId}
-                        teamId={cardData?.teamId}
-                        getAllWorkflowsData={getAllWorkflowsData}
-                        selectPage={false}
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Tab>
-        }
-        <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
-          <div className='position-relative' ref={ref}>
-            {workflowLoader && <Spinner background={true} />}
-            {workflowUserData.length !== 0 ? (
-              <>
-                <div className='gap-3 mt-4'>
-                  <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap'>
-                    {workflowUserData?.map((cardData: workflow) => (
-                      <div
-                        className='col template-col'
-                        key={cardData?.workflowId}
-                        style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
-                      >
-                        <WorkflowList
-                          btnText={cardData?.name}
-                          lastEditedDate={cardData?.updatedAt}
-                          creationDate={cardData?.createdAt}
-                          workflowId={cardData?.workflowId}
-                          userfirstName={cardData?.user?.firstName}
-                          userId={cardData?.user?.userId}
-                          teamId={cardData?.teamId}
-                          getAllWorkflowsData={getAllWorkflowsData}
-                          status={cardData?.status}
-                          workflowUpdatedBy={cardData.workflowUpdatedBy}
-                          selectPage={false}
-                        />
+            <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
+              <div className='position-relative' ref={ref}>
+                {workflowLoader && <Spinner background={true} />}
+                {workflowUserData.length !== 0 ? (
+                  <>
+                    <div className='gap-3 mt-4'>
+                      <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap w-100'>
+                        {workflowUserData?.map((cardData: workflow) => (
+                          <div
+                            className='col template-col'
+                            key={cardData?.workflowId}
+                            style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                          >
+                            <WorkflowList
+                              btnText={cardData?.name}
+                              lastEditedDate={cardData?.updatedAt}
+                              creationDate={cardData?.createdAt}
+                              workflowId={cardData?.workflowId}
+                              userfirstName={cardData?.user?.firstName}
+                              userId={cardData?.user?.userId}
+                              teamId={cardData?.teamId}
+                              getAllWorkflowsData={getAllWorkflowsData}
+                              status={cardData?.status}
+                              workflowUpdatedBy={cardData.workflowUpdatedBy}
+                              selectPage={false}
+                            />
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className='py-14 bg-white no-data-radius mt-4'>
+                    <NoDataPage
+                      noDataText={formatMessage({
+                        id: "You haven't created any workflows yet. Please click on Create Workflow to begin.",
+                      })}
+                    />
+                  </div>
+                )}
+              </div>
+              <AddNewWorkflowModal
+                openCreateWorkflowModal={openCreateWorkflowModal}
+                setOpenCreateWorkflowModal={setOpenCreateWorkflowModal}
+                workflowName={workflowName}
+                setWorkflowName={setWorkflowName}
+                handleAddNewWorkflow={handleAddNewWorkflow}
+                workflowNameErr={workflowNameErr}
+                setWorkflowNameErr={setWorkflowNameErr}
+                creatingWorkflow={creatingWorkflow}
+              />
+            </Tab>
+            {
+              <Tab
+                title={formatMessage({id: 'System Workflows'})}
+                className={`mr-3 fw-bolder`}
+                key={key}
+              >
+                <div ref={ref}>
+                  <div className='gap-3 mt-4'>
+                    <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap w-100'>
+                      {workflowSystemData?.map((cardData: workflow) => (
+                        <div
+                          className='col template-col'
+                          key={cardData?.workflowId}
+                          style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                        >
+                          <WorkflowList
+                            btnText={cardData?.name}
+                            lastEditedDate={cardData?.updatedAt}
+                            creationDate={cardData?.createdAt}
+                            workflowId={cardData?.workflowId}
+                            userfirstName={cardData?.user?.firstName}
+                            userId={cardData?.user?.userId}
+                            teamId={cardData?.teamId}
+                            getAllWorkflowsData={getAllWorkflowsData}
+                            selectPage={false}
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </>
-            ) : (
-              <div className='py-14 bg-white no-data-radius mt-4'>
-                <NoDataPage
-                  noDataText={formatMessage({
-                    id: "You haven't created any workflows yet. Please click on Create Workflow to begin.",
-                  })}
-                />
+              </Tab>
+            }
+          </Tabs>
+        </>
+      ) : (
+        <>
+          <Tabs
+            activeTab={1}
+            className='font-size-14 mt-5'
+            ulClassName='text-black dark-border setting-tabs'
+            activityClassName='active-primary'
+            onClick={(event, tab) => {
+              setKey(tab)
+              if (tab === 1) {
+                getAllWorkflowsData(templateType.SYSTEM)
+              } else if (tab === 2) {
+                getAllWorkflowsData(templateType.USER)
+              }
+            }}
+          >
+            {
+              <Tab
+                title={formatMessage({id: 'System Workflows'})}
+                className={`mr-3 fw-bolder`}
+                key={key}
+              >
+                <div ref={ref}>
+                  <div className='gap-3 mt-4'>
+                    <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap w-100'>
+                      {workflowSystemData?.map((cardData: workflow) => (
+                        <div
+                          className='col template-col'
+                          key={cardData?.workflowId}
+                          style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                        >
+                          <WorkflowList
+                            btnText={cardData?.name}
+                            lastEditedDate={cardData?.updatedAt}
+                            creationDate={cardData?.createdAt}
+                            workflowId={cardData?.workflowId}
+                            userfirstName={cardData?.user?.firstName}
+                            userId={cardData?.user?.userId}
+                            teamId={cardData?.teamId}
+                            getAllWorkflowsData={getAllWorkflowsData}
+                            selectPage={false}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Tab>
+            }
+            <Tab title={formatMessage({id: 'Custom Workflows'})} className={`mr-3 fw-bolder`}>
+              <div className='position-relative' ref={ref}>
+                {workflowLoader && <Spinner background={true} />}
+                {workflowUserData.length !== 0 ? (
+                  <>
+                    <div className='gap-3 mt-4'>
+                      <div className='row g-5 d-flex justify-content-start align-content-stretch flex-wrap w-100'>
+                        {workflowUserData?.map((cardData: workflow) => (
+                          <div
+                            className='col template-col'
+                            key={cardData?.workflowId}
+                            style={{maxWidth: dynamicWidth, minWidth: dynamicWidth}}
+                          >
+                            <WorkflowList
+                              btnText={cardData?.name}
+                              lastEditedDate={cardData?.updatedAt}
+                              creationDate={cardData?.createdAt}
+                              workflowId={cardData?.workflowId}
+                              userfirstName={cardData?.user?.firstName}
+                              userId={cardData?.user?.userId}
+                              teamId={cardData?.teamId}
+                              getAllWorkflowsData={getAllWorkflowsData}
+                              status={cardData?.status}
+                              workflowUpdatedBy={cardData.workflowUpdatedBy}
+                              selectPage={false}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className='py-14 bg-white no-data-radius mt-4'>
+                    <NoDataPage
+                      noDataText={formatMessage({
+                        id: "You haven't created any workflows yet. Please click on Create Workflow to begin.",
+                      })}
+                    />
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          <AddNewWorkflowModal
-            openCreateWorkflowModal={openCreateWorkflowModal}
-            setOpenCreateWorkflowModal={setOpenCreateWorkflowModal}
-            workflowName={workflowName}
-            setWorkflowName={setWorkflowName}
-            handleAddNewWorkflow={handleAddNewWorkflow}
-            workflowNameErr={workflowNameErr}
-            setWorkflowNameErr={setWorkflowNameErr}
-            creatingWorkflow={creatingWorkflow}
-          />
-        </Tab>
-      </Tabs>
+              <AddNewWorkflowModal
+                openCreateWorkflowModal={openCreateWorkflowModal}
+                setOpenCreateWorkflowModal={setOpenCreateWorkflowModal}
+                workflowName={workflowName}
+                setWorkflowName={setWorkflowName}
+                handleAddNewWorkflow={handleAddNewWorkflow}
+                workflowNameErr={workflowNameErr}
+                setWorkflowNameErr={setWorkflowNameErr}
+                creatingWorkflow={creatingWorkflow}
+              />
+            </Tab>
+          </Tabs>
+        </>
+      )}
     </>
   )
 }

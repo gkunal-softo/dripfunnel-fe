@@ -5,6 +5,7 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useDateFormat} from '../../../hooks/useDateFormat'
 import {DateTime} from 'luxon'
 import {useTimeZone} from '../../../hooks/useTimeZone'
+import {useEffect} from 'react'
 
 export const ActivityCard = ({
   activity,
@@ -26,6 +27,7 @@ export const ActivityCard = ({
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const {getTimeZoneValue} = useTimeZone()
+  const timeZone = localStorage.getItem('timeZone')
 
   return (
     <>
@@ -124,7 +126,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -222,7 +225,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -322,7 +326,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -365,8 +370,8 @@ export const ActivityCard = ({
                           <p className='fs-6 fw-semibold m-0 pt-3 ps-2'>
                             &nbsp;
                             {activity?.status === Status.SUCCESS
-                              ? formatMessage({id: 'Your profile has been endorsed by'})
-                              : formatMessage({id: 'Failed to endorse your profile by'})}
+                              ? formatMessage({id: 'You have endorsed the profile of'})
+                              : formatMessage({id: 'Failed to endorse the profile of'})}
                             &nbsp;
                             <span className='text-blue font-size-14 font-weight-600'>
                               {activity?.lead?.linkedInProfileImageUrl ? (
@@ -422,7 +427,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -521,7 +527,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -621,7 +628,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -721,7 +729,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -821,7 +830,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -891,7 +901,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
@@ -987,7 +998,8 @@ export const ActivityCard = ({
                       </div>
                     </div>
                     <div className='font-size-10 font-weight-400 text-grey pt-2 text-nowrap ms-1'>
-                      {activity?.createdAt && getTimeZoneValue(activity?.createdAt?.toString())}
+                      {activity?.createdAt &&
+                        getTimeZoneValue(activity?.createdAt?.toString(), timeZone)}
                     </div>
                   </div>
                 </div>
