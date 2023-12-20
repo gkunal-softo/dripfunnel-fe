@@ -24,7 +24,15 @@ export const VerifyRegistration = () => {
           navigate('/onboarding/')
         } else {
           errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
+            if (error === 'VERIFY_SIGNUP_AGAIN') {
+              toast.error(
+                formatMessage({
+                  id: 'Your invite has expired. Please resend the verification email.',
+                })
+              )
+            } else {
+              toast.error(formatMessage({id: error}))
+            }
           })
           await saveAuth(undefined)
           navigate('/')
