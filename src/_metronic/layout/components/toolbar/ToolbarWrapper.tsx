@@ -393,7 +393,6 @@ const ToolbarWrapper = () => {
               >
                 <div className='mt-4'>
                   <User
-                    key={key}
                     getApiLoading={getApiLoading}
                     setImgName={setImgName}
                     imgName={imgName}
@@ -417,7 +416,6 @@ const ToolbarWrapper = () => {
               >
                 <div className='mt-4'>
                   <Billing
-                    key={key}
                     billingData={billingData}
                     selected={selected}
                     onAccessBillingPortal={onAccessBillingPortal}
@@ -468,7 +466,6 @@ const ToolbarWrapper = () => {
                 {currentUser?.metadata?.team === 'true' && (
                   <div className='mt-4'>
                     <Team
-                      key={key}
                       userList={userList}
                       pendingUserList={pendingUsersList}
                       getUserList={getUsersList}

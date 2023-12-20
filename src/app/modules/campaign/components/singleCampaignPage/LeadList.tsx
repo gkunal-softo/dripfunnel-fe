@@ -153,7 +153,6 @@ export const LeadList = ({
                       />
                     </span>
                     <CampaignDropdown
-                      key={lead.leadListId}
                       isOpenCampaignOptions={openLeadsDeleteModal === lead.leadListId}
                       campaignId={+campaignId!}
                       leadListId={lead.leadListId}

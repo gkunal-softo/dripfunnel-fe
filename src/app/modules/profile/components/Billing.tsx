@@ -18,14 +18,12 @@ import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function Billing({
-  key,
   billingData,
   selected,
   onAccessBillingPortal,
   runCardDetailsApi,
   setRunCardDetailsApi,
 }: {
-  key: number
   billingData: any
   selected: string
   onAccessBillingPortal: any

@@ -24,7 +24,6 @@ import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function User({
-  key,
   setImgName,
   imgName,
   getApiLoading,
@@ -37,7 +36,6 @@ export function User({
   linkedinUrl,
   userUpdatedAt,
 }: {
-  key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
   imgName: string | undefined
   getApiLoading: boolean
