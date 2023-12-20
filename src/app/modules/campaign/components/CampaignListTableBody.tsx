@@ -247,6 +247,11 @@ export const CampaignListTableBody = ({
                 {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
               </div>
             </div>
+            <div className='mb-1'>
+              {!scrapeCompleted && status === campaignStatus.ACTIVE && (
+                <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
+              )}
+            </div>
             <div className='d-flex'>
               <div className='font-size-12 text-black new-font-12'>
                 {formatMessage({id: 'All leads'})}
@@ -258,11 +263,6 @@ export const CampaignListTableBody = ({
                   })}
                 />
               </div>
-            </div>
-            <div className='position-absolute mt-1'>
-              {!scrapeCompleted && status === campaignStatus.ACTIVE && (
-                <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
-              )}
             </div>
           </td>
           <td className='campaign-cols align-middle'>
@@ -329,7 +329,7 @@ export const CampaignListTableBody = ({
                   width='16px'
                 />
               </div>
-              <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
                 {getDateValue(createdAtDate?.toString())
                   ? getDateValue(createdAtDate?.toString())
                   : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
