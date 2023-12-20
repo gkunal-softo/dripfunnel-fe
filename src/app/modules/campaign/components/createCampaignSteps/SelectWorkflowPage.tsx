@@ -256,7 +256,6 @@ export const SelectWorkflowPage = ({
                           ) : (
                             systemTemplates?.map((item: workflow) => (
                               <div className='col workflow-template-col' key={item.workflowId}>
-                              
                                 <button
                                   className='btn p-0 m-0 w-100'
                                   onClick={() => selectWorkFlow(item.workflowId)}
