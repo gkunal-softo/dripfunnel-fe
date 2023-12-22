@@ -17,7 +17,6 @@ import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const Team = ({
-  key,
   userList,
   pendingUserList,
   getUserList,
@@ -26,7 +25,6 @@ export const Team = ({
   runCardDetailsApi,
   runUserDetailsApi,
 }: {
-  key: number
   userList: any
   pendingUserList: any
   getUserList: any

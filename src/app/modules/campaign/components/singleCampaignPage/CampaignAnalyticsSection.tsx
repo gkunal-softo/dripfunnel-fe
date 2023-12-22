@@ -121,7 +121,6 @@ export const CampaignAnalyticsSection = () => {
           {' '}
           <div className='table-responsive bar mb-4'>
             <AnalyticsRow
-              key='1'
               data={campaignData}
               progressPercent='25'
               details={campaignDetails}

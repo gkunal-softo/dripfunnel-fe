@@ -20,14 +20,12 @@ import {DateTime} from 'luxon'
 import {useTimeFormat} from '../../../../hooks/useTimeFormat'
 
 export const AnalyticsRow = ({
-  key,
   data,
   progressPercent,
   details,
   createdAtDate,
   getCampaignData,
 }: {
-  key: string
   data: CampaignObject | undefined
   progressPercent: string
   details: CampaignDetails | undefined
@@ -155,9 +153,9 @@ export const AnalyticsRow = ({
         </div>
         <div className='separator my-4'></div>
         <div className='title d-md-flex justify-content-md-between'>
-          <div className='table-responsive w-100 p-0' key={key}>
+          <div className='table-responsive w-100 p-0'>
             <table className='table table-hover campaigns-table mb-0'>
-              <tbody key={key}>
+              <tbody>
                 <tr className='campaign-row bg-white position-relative'>
                   <td className='campaign-first-col align-middle'>
                     <div className='d-flex justify-content-md-start'>

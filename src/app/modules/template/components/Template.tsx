@@ -90,7 +90,6 @@ export function Template() {
       window.removeEventListener('resize', handleResize)
     }
   }, [])
-  console.log(workflowUserData, 'workflowUserData')
   const ref = React.useRef<HTMLDivElement>(null)
   const calculateSystemWidth = () => {
     const containerWidth = ref.current

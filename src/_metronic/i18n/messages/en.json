@@ -1128,5 +1128,7 @@
   "All data related to user will be deleted permanently": "All data related to user will be deleted permanently",
   "In Progress": "In Progress",
   "Ok": "Ok",
-  "Your invite has expired. Please resend the verification email.": "Your invite has expired. Please resend the verification email."
+  "Your invite has expired. Please resend the verification email.": "Your invite has expired. Please resend the verification email.",
+  "Failed to send connection request": "Failed to send connection request",
+  "Connect LinkedIn Account": "Connect LinkedIn Account"
 }
