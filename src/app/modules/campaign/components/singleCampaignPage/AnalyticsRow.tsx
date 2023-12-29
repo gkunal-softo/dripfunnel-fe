@@ -252,7 +252,8 @@ export const AnalyticsRow = ({
                         />
                       </div>
                       <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
-                        {details?.replyRate}
+                        {/* {details?.replyRate} */}
+                        0.00%
                       </div>
                     </div>
                     <div className='d-flex'>
