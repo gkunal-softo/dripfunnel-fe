@@ -119,18 +119,15 @@ export const CampaignAnalyticsSection = () => {
       ) : (
         <>
           {' '}
-          <div className='table-responsive bar'>
-            <table className='table table-hover campaigns-table'>
-              <AnalyticsRow
-                key='1'
-                data={campaignData}
-                progressPercent='25'
-                details={campaignDetails}
-                createdAtDate='Sep 26, 2023'
-                getCampaignData={getCampaignData}
-              />
-              <AnalyticsDataCards details={campaignDetails} />
-            </table>
+          <div className='table-responsive bar mb-4'>
+            <AnalyticsRow
+              data={campaignData}
+              progressPercent='25'
+              details={campaignDetails}
+              createdAtDate='Sep 26, 2023'
+              getCampaignData={getCampaignData}
+            />
+            <AnalyticsDataCards details={campaignDetails} />
           </div>
           <div className='bg-white bar'>
             <AnalyticsTabSection campaignData={campaignData} getCampaignData={getCampaignData} />

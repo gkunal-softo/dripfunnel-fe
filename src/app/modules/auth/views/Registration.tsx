@@ -8,13 +8,14 @@ import SocialLoginButtons from '../components/SocialLoginButtons'
 import TextInput from '../../widgets/components/Input/TextInput'
 import {useIntl} from 'react-intl'
 import {CustomToast} from '../../widgets/components/UI/CustomToast'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import {useNavigate} from 'react-router-dom'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {toast} from 'react-toastify'
 import {useUtmValidator} from '../../../hooks/useUtmValidator'
 import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZone'
 import {provisionResources} from '../../onboarding/core/_requests'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function Registration() {
   const {utmValues, handleUtmEvents} = useUtmValidator()
@@ -261,15 +262,12 @@ export function Registration() {
                     {formatMessage({id: 'Sign In'})}
                   </Link>
                 </div>
-                <CustomButton
-                  isSubmitting={formik.isSubmitting}
-                  isValid={formik.isValid}
-                  isAcceptTerms={formik.values.acceptTerms}
+                <GlobalButton
                   buttonText={formatMessage({id: 'Sign Up'})}
-                  loading={loading}
-                  isAcceptTermsPresent={true}
-                  height={40}
-                  marginButtom={'m-0'}
+                  buttonType={ButtonTypes.PRIMARY}
+                  isLoading={loading}
+                  isDisable={formik.isSubmitting || !formik.isValid || !formik.values.acceptTerms}
+                  onButtonClick={formik.handleSubmit}
                 />
               </div>
               {/* end::Action */}

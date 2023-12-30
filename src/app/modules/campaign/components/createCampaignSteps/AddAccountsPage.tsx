@@ -1,19 +1,14 @@
-import React, {ChangeEvent, useEffect, useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import '../../styles/_campaign.scss'
 import {toast} from 'react-toastify'
 import {getUserList} from '../../../profile/core/_requests'
-import {Roles} from '../../../profile/core/_constants'
-import {DateTime} from 'luxon'
-import {useDateFormat} from '../../../../hooks/useDateFormat'
-import {useTimeZone} from '../../../../hooks/useTimeZone'
 import {userType} from '../../core/models/_userListType'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
 import {useParams} from 'react-router-dom'
-import {updateCampaignDetail, updateCampaignDetails} from '../../core/_requests'
-import {useAuth} from '../../../auth'
-import {values} from 'lodash'
+import {updateCampaignDetail} from '../../core/_requests'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const AddAccountsPage = ({
   submitStep,
@@ -186,15 +181,10 @@ export const AddAccountsPage = ({
           </div>
           <div className='d-flex flex-stack pt-5'>
             <div className='d-flex gap-6 justify-content-end w-100'>
-              <BasicButton
+              <GlobalButton
                 buttonText={formatMessage({id: 'Next'})}
-                onClick={() => updateCampaignData()}
-                height='40px'
-                border='1px solid var(--orange-color)'
-                color='var(--orange-color)'
-                textColor='white'
-                minWidth={75}
-                hoverColor='var(--orange-hover-color)'
+                buttonType={ButtonTypes.PRIMARY}
+                onButtonClick={() => updateCampaignData()}
               />
             </div>
           </div>

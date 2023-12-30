@@ -7,7 +7,7 @@ import {useIntl} from 'react-intl'
 
 export const VerifyRegistration = () => {
   const {registerToken} = useParams()
-  const {saveAuth, setUserToken, setNewTeam, userToken, logout} = useAuth()
+  const {saveAuth, setUserToken, setNewTeam, logout, auth} = useAuth()
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
 
@@ -24,7 +24,15 @@ export const VerifyRegistration = () => {
           navigate('/onboarding/')
         } else {
           errors.forEach((error: string) => {
-            toast.error(formatMessage({id: error}))
+            if (error === 'VERIFY_SIGNUP_AGAIN') {
+              toast.error(
+                formatMessage({
+                  id: 'Your invite has expired. Please resend the verification email.',
+                })
+              )
+            } else {
+              toast.error(formatMessage({id: error}))
+            }
           })
           await saveAuth(undefined)
           navigate('/')
@@ -34,7 +42,12 @@ export const VerifyRegistration = () => {
       }
     }
     if (registerToken) {
-      verifyRegistration(registerToken)
+      if (auth?.token) {
+        logout()
+        document.location.reload()
+      } else {
+        verifyRegistration(registerToken)
+      }
     } else {
       console.log('token is not rendering')
     }

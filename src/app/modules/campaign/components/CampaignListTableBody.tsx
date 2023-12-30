@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
 import {useNavigate} from 'react-router-dom'
-import {campaignStatus, subscriptionError} from '../core/_constants'
+import {campaignStatus, crawlStatus, subscriptionError} from '../core/_constants'
 import {updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
 import {toast} from 'react-toastify'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -159,8 +159,8 @@ export const CampaignListTableBody = ({
   }, [])
 
   useEffect(() => {
-    leadLists?.map(({isScrapeCompleted}) => {
-      if (!isScrapeCompleted) {
+    leadLists?.map(({status}) => {
+      if (status === crawlStatus.PENDING || status === crawlStatus.INPROGRESS) {
         setScrapeCompleted(false)
       }
     })
@@ -169,220 +169,242 @@ export const CampaignListTableBody = ({
   return (
     <>
       {windowSize.width > 450 ? (
-        <tbody key={key}>
-          <tr className='campaign-row bg-white position-relative'>
-            <td className='p-8'>
-              <div
-                className='d-flex justify-content-md-start cursor-pointer'
-                onClick={() => navigate(`${campaignId}`)}
-              >
-                <div className='mt-md-1'>
-                  <img
-                    className='me-3'
-                    src={toAbsoluteUrl('/media/campaign/campaign_icon.svg')}
-                    height='64px'
-                    width='64px'
-                  />
-                </div>
-                <div
-                  className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center 
-                   
-                  '
-                >
-                  {' '}
-                  <div>{name}</div>
-                  {user?.linkedin_name && (
-                    <div
-                      className='
-                    h-6px
-                   pb-6 pt-2 d-flex'
-                    >
-                      <img
-                        className='me-2'
-                        src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
-                        height='16px'
-                        width='16px'
-                      />
-                      <p className='font-size-14 font-weight-600 m-0 linkedin-text-hover'>
-                        <a href={user.linkedin_url} className='linkedin-text' target='_blank'>
-                          {user?.linkedin_name}
-                        </a>
-                      </p>
-                    </div>
-                  )}
-                </div>
+        <tr className='campaign-row bg-white position-relative p-8' key={key}>
+          <td className='campaign-first-col align-middle'>
+            <div
+              className='d-flex justify-content-md-start cursor-pointer'
+              onClick={() => navigate(`${campaignId}`)}
+            >
+              <div className='d-flex align-items-center'>
+                <img
+                  className='me-3 campaign-img'
+                  src={toAbsoluteUrl('/media/campaign/campaign_icon.svg')}
+                  height='64px'
+                  width='64px'
+                />
               </div>
-            </td>
-            <td className='pt-md-13'>
-              <div className='d-flex justify-content-md-start mb-0'>
-                <img className='mt-n4 me-2' src={toAbsoluteUrl('/media/campaign/filter.svg')} />
-                <p className='fw-bold table-body-dynamic-text text-black font-size-14 font-weight-600'>
-                  {leadlistCount}{' '}
-                  <span className='ms-2'>
-                    {' '}
-                    <ToolTipUI
-                      tooltipText={formatMessage({
-                        id: 'GLOBAL.TOOLTIP.CAMPAIGN.LEAD_LIST',
-                      })}
+              <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
+                {' '}
+                <div className='campaign-name'>{name}</div>
+                {user?.linkedin_name && (
+                  <div
+                    className='
+                     d-flex align-items-center justify-content-start'
+                  >
+                    <img
+                      className='me-2 campaign-icon'
+                      src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
+                      height='16px'
+                      width='16px'
                     />
-                  </span>
-                </p>
+                    <p className='font-size-14 font-weight-600 m-0 linkedin-text-hover'>
+                      <a href={user.linkedin_url} className='linkedin-text' target='_blank'>
+                        {user?.linkedin_name}
+                      </a>
+                    </p>
+                  </div>
+                )}
               </div>
-              <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Lists of leads'})}</p>
-            </td>
-            <td className='pt-md-13'>
-              <div className='d-flex justify-content-md-start'>
+            </div>
+          </td>
+          <td className='campaign-cols align-middle'>
+            <div className='d-flex justify-content-md-start mb-0'>
+              <div>
+                <img
+                  className='me-2 campaign-icon-img'
+                  src={toAbsoluteUrl('/media/campaign/filter.svg')}
+                />
+              </div>
+              <div className='fw-bold font-size-14 font-weight-600 new-font-14'>
+                {leadlistCount}{' '}
+              </div>
+            </div>
+            <div className='d-flex text-nowrap'>
+              <div className='font-size-12 text-black new-font-12'>
+                {formatMessage({id: 'Lists of leads'})}
+              </div>
+              <div className='mt-n1'>
+                <ToolTipUI
+                  tooltipText={formatMessage({
+                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.LEAD_LIST',
+                  })}
+                />
+              </div>
+            </div>
+          </td>
+          <td className='campaign-cols align-middle position-relative'>
+            <div className='d-flex justify-content-md-start'>
+              <div>
                 <img
                   className='me-1'
                   src={toAbsoluteUrl('/media/campaign/lead.svg')}
-                  height='20px '
+                  height='22px '
+                  width='22px'
+                />
+              </div>
+
+              <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14'>
+                {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
+              </div>
+            </div>
+            <div className='mb-1'>
+              {!scrapeCompleted && status === campaignStatus.ACTIVE && (
+                <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
+              )}
+            </div>
+            <div className='d-flex'>
+              <div className='font-size-12 text-black new-font-12'>
+                {formatMessage({id: 'All leads'})}
+              </div>
+              <div className='mt-n1'>
+                <ToolTipUI
+                  tooltipText={formatMessage({
+                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.ALL_LEADS',
+                  })}
+                />
+              </div>
+            </div>
+          </td>
+          <td className='campaign-cols align-middle'>
+            <div className='d-flex justify-content-start '>
+              <div>
+                <img
+                  className='me-2 campaign-icon'
+                  src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
+                  height='16px '
                   width='16px'
                 />
-                <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
-                  <span className=''>
-                    {' '}
-                    <ToolTipUI
-                      tooltipText={formatMessage({
-                        id: 'GLOBAL.TOOLTIP.CAMPAIGN.ALL_LEADS',
-                      })}
-                    />
-                  </span>
-                </p>
               </div>
-              <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'All leads'})}</p>
-              {!scrapeCompleted && <BarLoader color='#E88B5B' loading={true} width={65} />}
-            </td>
-            <td className='pt-md-13'>
-              <div className='d-flex justify-content-md-start'>
-                <img
-                  className='me-2'
-                  src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
-                  height='20px '
-                  width='20px'
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
+                {acceptanceRate}
+              </div>
+            </div>
+            <div className='d-flex justify-content-start'>
+              <div className='font-size-12 text-black text-nowrap new-font-12'>
+                {formatMessage({id: 'Acceptance rate'})}
+              </div>
+              <div className='mt-n1'>
+                <ToolTipUI
+                  tooltipText={formatMessage({
+                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACCEPTANCE_RATE',
+                  })}
                 />
-                <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {acceptanceRate}
-                  <span className='ps-2'>
-                    {' '}
-                    <ToolTipUI
-                      tooltipText={formatMessage({
-                        id: 'GLOBAL.TOOLTIP.CAMPAIGN.ACCEPTANCE_RATE',
-                      })}
-                    />
-                  </span>
-                </p>
               </div>
-              <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Acceptance rate'})}</p>
-            </td>
-            <td className='pt-md-13'>
-              <div className='d-flex justify-content-md-start'>
+            </div>
+          </td>
+          <td className='campaign-cols align-middle'>
+            <div className='d-flex'>
+              <div>
                 <img
-                  className='me-2'
+                  className='me-2 campaign-icon'
                   src={toAbsoluteUrl('/media/campaign/reply_rate.svg')}
-                  height='20px '
-                  width='20px'
+                  height='18px '
+                  width='18px'
                 />
-                <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {replyRate}
-                  <span className='ps-2'>
-                    {' '}
-                    <ToolTipUI
-                      tooltipText={formatMessage({
-                        id: 'GLOBAL.TOOLTIP.CAMPAIGN.REPLY_RATE',
-                      })}
-                    />
-                  </span>
-                </p>
               </div>
-              <p className='mt-n2 table-body-fix-text'>{formatMessage({id: 'Reply rate'})}</p>
-            </td>
-            <td className='pt-md-13 p-0'>
-              <div className='d-flex justify-content-md-start'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
+                {/* {replyRate} */}
+                0.00%
+              </div>
+            </div>
+            <div className='d-flex'>
+              <div className='text-black font-size-12 text-nowrap new-font-12'>
+                {formatMessage({id: 'Reply rate'})}
+              </div>
+              <div className='mt-n1'>
+                <ToolTipUI
+                  tooltipText={formatMessage({
+                    id: 'GLOBAL.TOOLTIP.CAMPAIGN.REPLY_RATE',
+                  })}
+                />
+              </div>
+            </div>
+          </td>
+          <td className='campaign-cols align-middle'>
+            <div className='d-flex justify-content-md-start'>
+              <div>
                 <img
-                  className='me-2'
+                  className='me-2 campaign-icon'
                   src={toAbsoluteUrl('/media/campaign/calendar.svg')}
-                  height='20px '
-                  width='20px'
+                  height='16px '
+                  width='16px'
                 />
-                <p className='fw-bold table-body-dynamic-text text-black text-black font-size-14 font-weight-600'>
-                  {getDateValue(createdAtDate?.toString())
-                    ? getDateValue(createdAtDate?.toString())
-                    : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
-                </p>
               </div>
-              <p className='mt-n2 table-body-fix-text'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
+                {getDateValue(createdAtDate?.toString())
+                  ? getDateValue(createdAtDate?.toString())
+                  : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
+              </div>
+            </div>
+            <div className='d-flex'>
+              <div className='font-size-12 text-black new-font-12'>
                 {formatMessage({id: 'Created At'})}
-                <span>
-                  {' '}
-                  <ToolTipUI
-                    tooltipText={
-                      (getDateValue(createdAtDate?.toString())
-                        ? getDateValue(createdAtDate?.toString())
-                        : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')) +
-                      ' ' +
-                      (getTimeValue(createdAtDate?.toString())
-                        ? getTimeValue(createdAtDate?.toString())
-                        : DateTime.fromISO(createdAtDate).toFormat('H:m:s'))
-                    }
-                  />
-                </span>
-              </p>
-            </td>
-            <td className='pt-md-13'>
-              <div className='d-flex flex-column'>
-                <div
-                  className={`toggle-button ${
-                    campaignStatusString === campaignStatus.ACTIVE
-                      ? 'active cursor-pointer'
-                      : 'not-active cursor-pointer'
-                  } 
-                ${campaignStatusString === campaignStatus.DRAFT ? 'show-tooltip' : 'cursor-pointer'}
-                mt-n2 position-relative`}
-                  onClick={() => toggle()}
-                  onMouseEnter={() => {
-                    if (campaignStatusString === campaignStatus.DRAFT) setShowTooltip(true)
-                  }}
-                  onMouseLeave={() => {
-                    if (campaignStatusString === campaignStatus.DRAFT) setShowTooltip(false)
-                  }}
-                >
-                  <div className='slider'></div>
-                  {showTooltip && (
-                    <div className='tooltip-toggle'>
-                      {formatMessage({
-                        id: 'The campaign is not complete, Please complete the campaign first to activate it.',
-                      })}
-                    </div>
-                  )}
-                </div>
-                <div className='mt-4'>
-                  <p className='me-5 mt-n2 table-body-fix-text active-text font-size-12 font-weight-400'>
-                    {campaignStatusString === campaignStatus.ACTIVE
-                      ? 'Active'
-                      : campaignStatusString === campaignStatus.INACTIVE
-                      ? 'Inactive'
-                      : 'Draft'}
-                  </p>
-                </div>
               </div>
-            </td>
-            <td className='pt-md-13 pe-8 cursor-pointer'>
-              <OutsideClickHandler onOutsideClick={() => setIsOpenCampaignOptions(false)}>
-                <div
-                  className=''
-                  onClick={() => {
-                    setIsOpenCampaignOptions(!isOpenCampaignOptions)
-                  }}
-                >
-                  {' '}
-                  <img
-                    src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
-                    height='15px'
-                    width='15px'
-                    className='mt-4'
-                  />
-                </div>
+              <div className='mt-n1'>
+                <ToolTipUI
+                  tooltipText={
+                    (getDateValue(createdAtDate?.toString())
+                      ? getDateValue(createdAtDate?.toString())
+                      : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')) +
+                    ' ' +
+                    (getTimeValue(createdAtDate?.toString())
+                      ? getTimeValue(createdAtDate?.toString())
+                      : DateTime.fromISO(createdAtDate).toFormat('H:m:s'))
+                  }
+                />
+              </div>
+            </div>
+          </td>
+          <td className='campaign-cols align-middle'>
+            <div className='d-flex flex-column'>
+              <div
+                className={`toggle-button ${
+                  campaignStatusString === campaignStatus.ACTIVE
+                    ? 'active cursor-pointer'
+                    : 'not-active cursor-pointer'
+                } 
+                ${campaignStatusString === campaignStatus.DRAFT ? 'show-tooltip' : 'cursor-pointer'}
+                mt-n3 position-relative`}
+                onClick={() => toggle()}
+                onMouseEnter={() => {
+                  if (campaignStatusString === campaignStatus.DRAFT) setShowTooltip(true)
+                }}
+                onMouseLeave={() => {
+                  if (campaignStatusString === campaignStatus.DRAFT) setShowTooltip(false)
+                }}
+              >
+                <div className='slider'></div>
+                {showTooltip && (
+                  <div className='tooltip-toggle'>
+                    {formatMessage({
+                      id: 'The campaign is not complete, Please complete the campaign first to activate it.',
+                    })}
+                  </div>
+                )}
+              </div>
+              <div className='ms-1 active-text font-size-12 font-weight-400 text-black new-font-12'>
+                {campaignStatusString === campaignStatus.ACTIVE
+                  ? 'Active'
+                  : campaignStatusString === campaignStatus.INACTIVE
+                  ? 'Inactive'
+                  : 'Draft'}
+              </div>
+            </div>
+          </td>
+          <td className='campaign-last-col align-middle cursor-pointer'>
+            <OutsideClickHandler onOutsideClick={() => setIsOpenCampaignOptions(false)}>
+              <div
+                onClick={() => {
+                  setIsOpenCampaignOptions(!isOpenCampaignOptions)
+                }}
+              >
+                <img
+                  src={toAbsoluteUrl('/media/icons/investor/threeDots.svg')}
+                  height='18px'
+                  width='18px'
+                />
+              </div>
+              <div className='position-relative'>
                 <CampaignDropdown
                   isOpenCampaignOptions={isOpenCampaignOptions}
                   campaignId={campaignId}
@@ -395,10 +417,10 @@ export const CampaignListTableBody = ({
                     id: 'Delete Campaign',
                   })}
                 />
-              </OutsideClickHandler>
-            </td>
-          </tr>
-        </tbody>
+              </div>
+            </OutsideClickHandler>
+          </td>
+        </tr>
       ) : (
         <div key={key} className='card p-6 mt-6'>
           <div className='d-flex justify-content-between align-items-start'>
@@ -417,13 +439,19 @@ export const CampaignListTableBody = ({
               <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
                 {' '}
                 <div>{name}</div>
-                {user && (
-                  <div
-                    className='
-                    h-6px
-                    complete rounded-pill px-4 pb-6 pt-2'
-                  >
-                    <p className='font-size-10 font-weight-500 m-0'>{user?.email}</p>
+                {user?.linkedin_name && (
+                  <div className='d-flex align-items-center'>
+                    <img
+                      className='me-2'
+                      src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
+                      height='16px'
+                      width='16px'
+                    />
+                    <p className='font-size-14 font-weight-600 m-0 linkedin-text-hover'>
+                      <a href={user.linkedin_url} className='linkedin-text' target='_blank'>
+                        {user?.linkedin_name}
+                      </a>
+                    </p>
                   </div>
                 )}
               </div>
@@ -477,19 +505,19 @@ export const CampaignListTableBody = ({
                       height='15px'
                       width='15px'
                     />
+                    <CampaignDropdown
+                      isOpenCampaignOptions={isOpenCampaignOptions}
+                      campaignId={campaignId}
+                      status={status}
+                      getCampaignsList={getCampaignsList}
+                      textMessage={formatMessage({
+                        id: 'Are you sure you want to delete this campaign?',
+                      })}
+                      headingMessage={formatMessage({
+                        id: 'Delete Campaign',
+                      })}
+                    />
                   </div>
-                  <CampaignDropdown
-                    isOpenCampaignOptions={isOpenCampaignOptions}
-                    campaignId={campaignId}
-                    status={status}
-                    getCampaignsList={getCampaignsList}
-                    textMessage={formatMessage({
-                      id: 'Are you sure you want to delete this campaign?',
-                    })}
-                    headingMessage={formatMessage({
-                      id: 'Delete Campaign',
-                    })}
-                  />
                 </OutsideClickHandler>
               </div>
             </div>
@@ -563,7 +591,8 @@ export const CampaignListTableBody = ({
                   width='16px'
                 />
                 <span className='fw-bold text-black font-size-12 font-weight-600'>
-                  {replyRate}%
+                  {/* {replyRate}% */}
+                  0.00%
                 </span>
               </div>
               <div className='text-black d-flex text-nowrap'>

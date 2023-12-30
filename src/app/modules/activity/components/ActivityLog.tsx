@@ -1,11 +1,10 @@
 import {useIntl} from 'react-intl'
 import '../styles/_activity.scss'
-import {PageTitle} from '../../../../../src/_metronic/layout/core/index'
 // @ts-ignore
 import {ActivityCard} from './ActivityCard'
 import {useEffect, useRef, useState} from 'react'
 import {getAllCampaign, getAllUsersOfTeam, getUserActivityLogs} from '../core/_requests'
-import {Activity} from '../core/models/Activity'
+import {Activity, ActivityByDate} from '../core/models/Activity'
 import {Spinner} from '../../widgets/components/General/Spinner'
 import NoDataPage from '../../widgets/components/NoDataPage'
 import {toast} from 'react-toastify'
@@ -13,6 +12,8 @@ import {Roles, profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
 import {useAuth} from '../../../../app/modules/auth'
 import {getUserList} from '../../profile/core/_requests'
+import {DateTime} from 'luxon'
+import {useDateFormat} from '../../../hooks/useDateFormat'
 
 export function ActivityLog() {
   const {formatMessage} = useIntl()
@@ -29,6 +30,9 @@ export function ActivityLog() {
   const [pageLength, setPageLength] = useState<number>(10)
   const [loader, setLoader] = useState<boolean>(true)
   const [cardLoader, setCardLoader] = useState<boolean>()
+  const {getDateValue} = useDateFormat()
+  const [activityByDate, setActivityByDate] = useState<ActivityByDate>({})
+
   useEffect(() => {
     if ((recentActivities.length < totalActivityCount || page === 1) && pageLength === 10) {
       const getActivityLogs = async () => {
@@ -170,10 +174,33 @@ export function ActivityLog() {
     setSelectedCampaignId(parseInt(e.target.value))
     setPage(1)
   }
+
+  const groupActivitiesByDate = (activities: Activity[]) => {
+    const groupedActivities: ActivityByDate = {}
+
+    activities.forEach((activity: Activity) => {
+      const createdAt =
+        getDateValue(activity?.createdAt?.toString()) ||
+        DateTime.fromISO(activity?.createdAt?.toString()).toLocaleString(DateTime.DATE_MED)
+
+      if (!groupedActivities[createdAt]) {
+        groupedActivities[createdAt] = []
+      }
+
+      groupedActivities[createdAt].push(activity)
+    })
+
+    return groupedActivities
+  }
+
+  useEffect(() => {
+    setActivityByDate(groupActivitiesByDate(recentActivities))
+  }, [recentActivities])
+
   return (
     <>
       <div>
-        <div className='card p-8'>
+        <div className='card p-md-8 p-4'>
           <PageHeading
             title={formatMessage({id: 'Activity Log'})}
             description={formatMessage({
@@ -231,9 +258,9 @@ export function ActivityLog() {
               </select>
             </div>
           </div>
-          <div className='card p-8 row'>
-            {loader && <Spinner />}
-            <div className='px-0'>
+          <div className='card row'>
+            {loader && <Spinner background={true} />}
+            <div className='p-8'>
               {!recentActivities.length ? (
                 <div className='py-3 no-data-radius color-white'>
                   <NoDataPage
@@ -244,14 +271,28 @@ export function ActivityLog() {
                 </div>
               ) : (
                 <div className='activity-log-container' ref={containerRef}>
-                  {recentActivities.map((activity: Activity, index: number) => (
-                    <ActivityCard
-                      activity={activity}
-                      index={index}
-                      length={recentActivities?.length}
-                      isCampaign={false}
-                      cardLoader={cardLoader}
-                    />
+                  {Object.keys(activityByDate).map((date: string, i: number) => (
+                    <>
+                      <div
+                        className={`pill-color w-125px rounded-pill d-flex justify-content-center my-2`}
+                      >
+                        <p className='font-size-10 font-weight-500 m-0 text-white py-2'>{date}</p>
+                      </div>
+                      <div className='ms-14'>
+                        {activityByDate[date].map((activity: Activity, index: number) => (
+                          <ActivityCard
+                            key={index}
+                            activity={activity}
+                            index={index}
+                            length={activityByDate[date].length}
+                            isCampaign={false}
+                            cardLoader={cardLoader}
+                            indexNumber={i}
+                            ObjectLength={Object.keys(activityByDate).length}
+                          />
+                        ))}
+                      </div>
+                    </>
                   ))}
                   {cardLoader && (
                     <div className='w-100 d-md-flex justify-content-md-center d-flex justify-content-start mh-50'>

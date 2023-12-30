@@ -116,6 +116,7 @@ const TreeStructure = ({
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [buttonClick, setButtonClick] = useState<boolean>(false)
+  const [inmailHasStepValue, setInmailHasStepValue] = useState<boolean>(false)
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -211,7 +212,9 @@ const TreeStructure = ({
         <div className={`node-end-add-temp d-flex justify-content-center`}>
           <div className='card-option-wrapper'>
             <button
-              className={`add-end-span-new cursor-pointer ${buttonClick ? 'orange-button' : ''}`}
+              className={`add-end-span-new cursor-pointer px-2 ${
+                buttonClick ? 'orange-button' : ''
+              }`}
               type='button'
               ref={setReferenceElement}
               onClick={handleDrawerOpen}
@@ -232,7 +235,7 @@ const TreeStructure = ({
                     alt='plus'
                     height='16px'
                     width='16px'
-                    className='mx-2'
+                    className='me-2'
                   />
                   {formatMessage({id: 'Add action'})}
                 </>
@@ -285,6 +288,12 @@ const TreeStructure = ({
   const binaryCounts = countBinaryChildrenForNode(node)
   const leftColumnWidth = `${binaryCounts.left * 250 + 15}px`
   const rightColumnWidth = `${binaryCounts.right * 250 + 15}px`
+  let nodePrimaryValueData
+  let isInMailMsgEmpty
+  if (node?.workflowAction?.workflowActionId === 'INMAIL') {
+    nodePrimaryValueData = JSON.parse(node?.primaryValue)
+    isInMailMsgEmpty = !nodePrimaryValueData?.message
+  }
   return (
     <>
       <div
@@ -324,7 +333,15 @@ const TreeStructure = ({
             ${
               !node?.primaryValue &&
               node?.workflowAction?.hasMessage &&
-              node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE'
+              node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE' &&
+              node?.workflowAction?.workflowActionId !== 'INMAIL'
+                ? 'highlight-empty-msg'
+                : ''
+            }
+            ${
+              isInMailMsgEmpty &&
+              node?.workflowAction?.hasMessage &&
+              node?.workflowAction?.workflowActionId === 'INMAIL'
                 ? 'highlight-empty-msg'
                 : ''
             }
@@ -339,7 +356,7 @@ const TreeStructure = ({
                   node?.workflowAction?.type !== actionType.WAIT
                 ) {
                   setOpenInputBoxModal(true)
-                  setWorkflowActionType(node?.workflowAction?.type)
+                  setWorkflowActionType(node?.workflowAction?.workflowActionId)
                   setWorkflowStep(node?.workflowStepId)
                   setPrimaryValue(node?.primaryValue)
                   setSecondaryValue(node?.secondaryValue)
@@ -592,6 +609,7 @@ const BinaryTree = ({
   actionLoader,
   parentStepIdDrawer,
   setParentStepIdDrawer,
+  workflowStatus,
   workflowActionType,
   setWorkflowActionType,
 }: {
@@ -627,6 +645,7 @@ const BinaryTree = ({
   actionLoader: number | null
   parentStepIdDrawer: number | null
   setParentStepIdDrawer: (value: number | null) => void
+  workflowStatus: string | undefined
   workflowActionType: string
   setWorkflowActionType: Dispatch<SetStateAction<string>>
 }) => {
@@ -637,14 +656,10 @@ const BinaryTree = ({
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
-  // const [primaryValue, setPrimaryValue] = useState<string>('')
-  // const [secondaryValue, setSecondaryValue] = useState<string>('')
-  // const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [msgErr, setMsgErr] = useState<boolean>(false)
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
   const [notAllowedActionIds, setNotAllowedActionIds] = useState<string[]>([])
-  const {workflowActionValue} = useAuth()
   const [secondaryMsgErr, setSecondaryMsgErr] = useState<boolean>(false)
 
   const handle = useFullScreenHandle()
@@ -728,14 +743,18 @@ const BinaryTree = ({
       setSecondaryMsgErr(true)
       return
     }
-
-    if (!primaryValue && workflowActionValue !== 'SEND_AN_INVITE') {
+    if (!primaryValue && workflowActionType === 'MESSAGE') {
       setMsgErr(true)
       return
-    }
-    if (!primaryValue && workflowActionValue === 'SEND_AN_INVITE') {
+    } else if (!primaryValue && workflowActionType === 'SEND_AN_INVITE') {
       setOpenInputBoxModal(false)
       return
+    } else if (workflowActionType === 'INMAIL') {
+      const primaryValueData = JSON.parse(primaryValue)
+      if (!primaryValueData.message) {
+        setMsgErr(true)
+        return
+      }
     }
 
     try {
@@ -845,6 +864,14 @@ const BinaryTree = ({
       }
     }
   }
+  const [formattedStatus, setFormattedStatus] = useState('')
+  useEffect(() => {
+    if (workflowStatus) {
+      const formattedStatus =
+        workflowStatus.charAt(0).toUpperCase() + workflowStatus.slice(1).toLowerCase()
+      setFormattedStatus(formattedStatus)
+    }
+  }, [workflowStatus])
   return (
     <div className='card p-8 add-step-container card-option-wrapper'>
       <div>
@@ -886,13 +913,24 @@ const BinaryTree = ({
               &minus;
             </button>
           </div>
-          <div className='screen-fit cursor-pointer' onClick={handleToggleFullScreen}>
-            <img
-              src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
-              alt='screenFit'
-              height='24px'
-              width='24px'
-            />
+          <div className='screen-fit d-flex'>
+            {workflowStatus && (
+              <div
+                className={`${
+                  workflowStatus === 'COMPLETE' ? 'complete' : 'incomplete'
+                } rounded-pill px-4 py-1 me-6`}
+              >
+                <div className='font-size-10 font-weight-500 m-0'>{formattedStatus}</div>
+              </div>
+            )}
+            <div className='cursor-pointer' onClick={handleToggleFullScreen}>
+              <img
+                src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
+                alt='screenFit'
+                height='24px'
+                width='24px'
+              />
+            </div>
           </div>
           <animated.div ref={ref} style={style} className='drag-action'>
             <div className='main-screen d-flex justify-content-center align-items-center'>
@@ -1242,6 +1280,7 @@ const TreeDiagram = ({
           actionLoader={actionLoader}
           parentStepIdDrawer={parentStepIdDrawer}
           setParentStepIdDrawer={setParentStepIdDrawer}
+          workflowStatus={singleWorkflowData?.status}
           workflowActionType={workflowActionType}
           setWorkflowActionType={setWorkflowActionType}
         />
@@ -1274,6 +1313,7 @@ const TreeDiagram = ({
           actionLoader={actionLoader}
           parentStepIdDrawer={parentStepIdDrawer}
           setParentStepIdDrawer={setParentStepIdDrawer}
+          workflowStatus={singleWorkflowData?.status}
           workflowActionType={workflowActionType}
           setWorkflowActionType={setWorkflowActionType}
         />
@@ -1309,13 +1349,21 @@ const TreeDiagram = ({
                   &minus;
                 </button>
               </div>
-              <div className='screen-fit cursor-pointer' onClick={handleToggleFullScreen}>
-                <img
-                  src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
-                  alt='screenFit'
-                  height='24px'
-                  width='24px'
-                />
+              <div className='screen-fit d-flex'>
+                <div className='incomplete rounded-pill px-4 py-1 me-6'>
+                  <div className='font-size-10 font-weight-500 m-0'>
+                    {formatMessage({id: 'Incomplete'})}
+                  </div>
+                </div>
+
+                <div className='cursor-pointer' onClick={handleToggleFullScreen}>
+                  <img
+                    src={toAbsoluteUrl('/media/icons/duotune/general/screenFit.svg')}
+                    alt='screenFit'
+                    height='24px'
+                    width='24px'
+                  />
+                </div>
               </div>
               <div className='add-action text-center'>
                 <div className='fw-bold my-2'>{formatMessage({id: 'Add new Actions'})}</div>

@@ -93,6 +93,18 @@ type AuthContextProps = {
   setProRatedLoading: Dispatch<SetStateAction<boolean>>
   workflowActionValue: string
   setworkflowActionValue: Dispatch<SetStateAction<string>>
+  isPlanDowngrade: boolean
+  setIsPlanDowngrade: Dispatch<SetStateAction<boolean>>
+  plans: any
+  setPlans: Dispatch<SetStateAction<any>>
+  taxBeforeCoupon: number | undefined
+  setTaxBeforeCoupon: Dispatch<SetStateAction<number | undefined>>
+  total: number | undefined
+  setTotal: Dispatch<SetStateAction<number | undefined>>
+  plansLoading: boolean
+  getPlansApiLoading: Dispatch<SetStateAction<boolean>>
+  plansCurrency: string | undefined
+  setPlansCurrency: Dispatch<SetStateAction<string | undefined>>
 }
 
 const initAuthContextPropsState = {
@@ -174,6 +186,18 @@ const initAuthContextPropsState = {
   setProRatedLoading: () => {},
   workflowActionValue: '',
   setworkflowActionValue: () => {},
+  isPlanDowngrade: false,
+  setIsPlanDowngrade: () => {},
+  plans: [],
+  setPlans: () => {},
+  taxBeforeCoupon: undefined,
+  setTaxBeforeCoupon: () => {},
+  total: undefined,
+  setTotal: () => {},
+  plansLoading: false,
+  getPlansApiLoading: () => {},
+  plansCurrency: undefined,
+  setPlansCurrency: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -221,6 +245,12 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [scheduleDowngradeData, setScheduleDowngradeData] = useState<any>()
   const [proRatedLoading, setProRatedLoading] = useState<boolean>(false)
   const [workflowActionValue, setworkflowActionValue] = useState<string>('')
+  const [isPlanDowngrade, setIsPlanDowngrade] = useState(false)
+  const [plans, setPlans] = useState<any>([])
+  const [taxBeforeCoupon, setTaxBeforeCoupon] = useState<number | undefined>()
+  const [total, setTotal] = useState<number | undefined>()
+  const [plansLoading, getPlansApiLoading] = useState<boolean>(false)
+  const [plansCurrency, setPlansCurrency] = useState<string | undefined>()
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -275,6 +305,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setScheduleDowngradeData(undefined)
     setProRatedLoading(false)
     setworkflowActionValue('')
+    setAuth(undefined)
   }
   return (
     <AuthContext.Provider
@@ -356,6 +387,18 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         setProRatedLoading,
         workflowActionValue,
         setworkflowActionValue,
+        isPlanDowngrade,
+        setIsPlanDowngrade,
+        plans,
+        setPlans,
+        taxBeforeCoupon,
+        setTaxBeforeCoupon,
+        total,
+        setTotal,
+        plansLoading,
+        getPlansApiLoading,
+        plansCurrency,
+        setPlansCurrency,
       }}
     >
       {children}

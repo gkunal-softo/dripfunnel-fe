@@ -6,26 +6,24 @@ import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
 import {useIntl} from 'react-intl'
 import {SelectInput} from '../../widgets/components/Input/SelectInput'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
-import {profileData, updateProfileInfo} from '../core/_requests'
-import {FileUpload} from '../../widgets/components/FileUpload'
+import {profileData, updateProfileInfo, deleteUserPermanently} from '../core/_requests'
 import {userInitialValues} from '../core/_constants'
 import {useAuth} from '../../auth'
 import {ChangePasswordModal} from '../../auth/components/ChangePasswordModal'
 import {forgotPassword} from '../../auth/core/_requests'
-import {DisplayImage} from '../../widgets/components/General/DisplayImage'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {LinkedInModal} from '../../campaign/components/view/LinkedInModal'
 import {checkLinkedIn} from '../../campaign/core/_requests'
-import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {DisconnectModal} from '../../campaign/components/view/DisconnectModal'
 import {ReverseCounterModal} from '../../campaign/components/ReverseCounterModal'
 import {ConfirmChangePasswordModal} from '../../auth/components/ConfirmChangePasswordModal'
+import {DeleteUserConfirmationModal} from './DeleteUserConfirmationModal'
+import {useNavigate} from 'react-router-dom'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function User({
-  key,
   setImgName,
   imgName,
   getApiLoading,
@@ -38,7 +36,6 @@ export function User({
   linkedinUrl,
   userUpdatedAt,
 }: {
-  key: number
   setImgName: Dispatch<SetStateAction<string | undefined>>
   imgName: string | undefined
   getApiLoading: boolean
@@ -53,10 +50,11 @@ export function User({
 }) {
   const {formatMessage} = useIntl()
   const [modelStatus, setModelStatus] = useState<boolean>(false)
-  const {currentUser, setCurrentUser} = useAuth()
+  const {currentUser, setCurrentUser, logout} = useAuth()
   const [showModal, setShowModal] = useState(false)
   const [loading, setLoading] = useState(false)
   const [changePasswordLoading, setChangePasswordLoading] = useState(false)
+  const [deleteUserLoading, setDeleteUserLoading] = useState(false)
   const [, setHasErrors] = useState<boolean | undefined>()
   const [openLinkedInModal, setOpenLinkedInModal] = useState<boolean>(false)
   const [openLinkedIn, setOpenLinkedIn] = useState<boolean>(true)
@@ -65,9 +63,11 @@ export function User({
   const [buttonLoadingCounter, setButtonLoadingCounter] = useState<boolean>(false)
   const [functionCallBool, setFunctionCallBool] = useState<boolean>(false)
   const [confirmModalShow, setConfirmModalShow] = useState(false)
+  const [deleteUserModalShow, setDeleteUserModalShow] = useState(false)
   const specificGMTTime = new Date(userUpdatedAt)
   specificGMTTime.setSeconds(specificGMTTime.getSeconds() + 300)
   const currentGMTTime = new Date()
+  const navigate = useNavigate()
   const timeDifferenceInMilliseconds: number = specificGMTTime.getTime() - currentGMTTime.getTime()
   const timeDifferenceInSeconds: number = Math.floor(timeDifferenceInMilliseconds / 1000)
   const openSuitableModal = () => {
@@ -77,7 +77,6 @@ export function User({
       checkButton()
     }
   }
-
   const userSchema = Yup.object().shape({
     firstName: Yup.string()
       .min(3, formatMessage({id: 'Minimum 3 characters'}))
@@ -164,6 +163,24 @@ export function User({
       } finally {
         setChangePasswordLoading(false)
       }
+    }
+  }
+  const deleteUser = async () => {
+    try {
+      setDeleteUserLoading(true)
+      const {
+        data: {success},
+      } = await deleteUserPermanently()
+      if (success) {
+        setConfirmModalShow(false)
+        logout()
+        navigate('/login')
+        setDeleteUserLoading(false)
+      }
+    } catch (error) {
+      console.log(error)
+    } finally {
+      setDeleteUserLoading(false)
     }
   }
 
@@ -306,17 +323,12 @@ export function User({
                       {openLinkedIn ? (
                         <div className='d-flex mt-3 text-black'>
                           <div className='d-flex flex-row justify-content-end w-100 me-5'>
-                            <BasicButton
-                              height='40px'
-                              border='none'
-                              color='#e88b5b'
-                              textColor='white'
-                              padding='12px 18px'
-                              onClick={() => {
+                            <GlobalButton
+                              buttonText={formatMessage({id: 'Connect LinkedIn Account'})}
+                              buttonType={ButtonTypes.PRIMARY}
+                              onButtonClick={() => {
                                 serverProvisioned ? checkButton() : openSuitableModal()
                               }}
-                              buttonText='Connect LinkedIn Account'
-                              minWidth={56}
                             />
                           </div>
                         </div>
@@ -339,44 +351,41 @@ export function User({
                               <div className='me-4'>{linkedinEmail}</div>
                             </div>
                             <div className='d-flex justify-content-end col-4'>
-                              <BasicButton
-                                height='40px'
-                                border='1px solid var(--orange-color)'
-                                color='#fff'
-                                textColor='var(--orange-color)'
-                                padding='12px 16px'
-                                buttonText='Disconnect'
-                                minWidth={56}
-                                customClass='me-4'
-                                onClick={() => setOpenDisconnectModal(true)}
+                              <GlobalButton
+                                buttonText={formatMessage({id: 'Disconnect'})}
+                                buttonType={ButtonTypes.SECONDARY}
+                                onButtonClick={() => setOpenDisconnectModal(true)}
                               />
                             </div>
                           </div>
                         </div>
                       )}
                     </div>
-                    <div className='d-md-flex justify-content-end align-items-end button-margin'>
-                      <div className='d-grid me-3 mt-5 pt-2'>
-                        <BasicButton
-                          buttonText={formatMessage({id: 'Change password'})}
-                          onClick={() => setConfirmModalShow(true)}
-                          disabled={changePasswordLoading}
-                          height='40px'
-                          border='1px solid #4776E6'
-                          color='white'
-                          textColor='#4776E6'
-                          padding='12px 24px'
+                    {process.env.REACT_APP_DEV_ENV === 'dev' && (
+                      <div>
+                        <GlobalButton
+                          buttonText={formatMessage({id: 'Delete User'})}
+                          buttonType={ButtonTypes.SECONDARY}
+                          onButtonClick={() => setDeleteUserModalShow(true)}
+                          isDisable={deleteUserLoading}
                         />
                       </div>
-                      <CustomButton
-                        isSubmitting={formik.isSubmitting}
-                        isValid={formik.isValid}
+                    )}
+                    <div className='d-md-flex justify-content-end align-items-end button-margin'>
+                      <div className='d-grid me-md-3 mt-5 pt-2 mb-4 mb-md-0'>
+                        <GlobalButton
+                          buttonText={formatMessage({id: 'Change password'})}
+                          buttonType={ButtonTypes.SECONDARY}
+                          onButtonClick={() => setConfirmModalShow(true)}
+                          isDisable={changePasswordLoading}
+                        />
+                      </div>
+                      <GlobalButton
                         buttonText={formatMessage({id: 'Save Changes'})}
-                        loading={loading}
-                        width={2}
-                        widthLoading={2}
-                        height={40}
-                        marginButtom='mb-0'
+                        buttonType={ButtonTypes.PRIMARY}
+                        isLoading={loading}
+                        isDisable={formik.isSubmitting || !formik.isValid}
+                        onButtonClick={formik.handleSubmit}
                       />
                     </div>
                   </Form>
@@ -390,6 +399,13 @@ export function User({
           setConfirmModalShow={setConfirmModalShow}
           getForgotedPassword={getForgotedPassword}
           changePasswordLoading={changePasswordLoading}
+        />
+
+        <DeleteUserConfirmationModal
+          confirmModalShow={deleteUserModalShow}
+          setDeleteUserModalShow={setDeleteUserModalShow}
+          deleteUser={deleteUser}
+          deleteUserLoading={deleteUserLoading}
         />
 
         <ChangePasswordModal

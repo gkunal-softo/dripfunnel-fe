@@ -36,7 +36,7 @@ const LeadFilter = ({
 }) => {
   const [leadFilter, setLeadFilter] = useState(false)
   const {formatMessage} = useIntl()
-  const {currentUser, teamLength, setTeamLength} = useAuth()
+  const {currentUser, teamLength} = useAuth()
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
   }
@@ -58,21 +58,6 @@ const LeadFilter = ({
     return () => {
       window.removeEventListener('resize', handleResize)
     }
-  }, [])
-
-  const getTeamUsers = async () => {
-    try {
-      const {
-        data: {success, data, errors},
-      } = await getUserList()
-      setTeamLength(data.length)
-    } catch (err) {
-      console.log(err)
-    }
-  }
-
-  useEffect(() => {
-    getTeamUsers()
   }, [])
 
   return (
@@ -148,7 +133,7 @@ const LeadFilter = ({
               </Dropdown.Menu>
             </Dropdown>
           </div> */}
-              <div className='w-25  '>
+              <div className='w-140px'>
                 <select
                   className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
                   onChange={(e) => handleLeadListChange(parseInt(e.target.value))}
@@ -163,7 +148,7 @@ const LeadFilter = ({
                 </select>
               </div>
 
-              <div className='w-25  '>
+              <div className='w-140px'>
                 <select
                   className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
                   onChange={(e) => handleChangeCampaign(parseInt(e.target.value))}
@@ -227,7 +212,7 @@ const LeadFilter = ({
                   />
                   <input
                     type='text'
-                    className='bg-body form-control form-control-flush ps-10 height-36px rounded font-weight-400 text-clrA1'
+                    className='bg-body form-control form-control-flush ps-10 height-36px rounded font-weight-400 text-clrA1 border border-secondary'
                     name='search'
                     placeholder={formatMessage({id: 'Search...'})}
                     data-kt-search-element='input'

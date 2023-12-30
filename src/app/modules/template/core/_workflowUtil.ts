@@ -38,24 +38,52 @@ function allowedWorkflowActions(
   action_set: Set<string>
 ): boolean[] {
   const NOT_ALLOWED_FIRSTSTEP = new Set(actionFlowData?.NOT_ALLOWED_FIRSTSTEP || [])
-
   return workflowActionIds.map((workflowActionId) => {
     if (!workflowStepId) {
       return !NOT_ALLOWED_FIRSTSTEP.has(workflowActionId)
-    }
+    } else {
+      const desiredWorkflowAction = actionFlowData?.workflowActionFlow?.find(
+        (workflowAction: particularActionFlow) =>
+          workflowAction.workflowActionId === workflowActionId
+      )
+      if (desiredWorkflowAction?.OnlyAllowedAction) {
+        if (action_set.has(desiredWorkflowAction?.OnlyAllowedAction)) {
+          for (const action of action_set) {
+            if (desiredWorkflowAction?.NotAllowedActions.includes(action)) {
+              return false
+            } else {
+              return true
+            }
+          }
+          return true
+        } else {
+          return false
+        }
+      } else if (desiredWorkflowAction?.canBeAllowedActions) {
+        let allowed = false
+        for (const action of action_set) {
+          if (desiredWorkflowAction.canBeAllowedActions.includes(action)) {
+            allowed = true
+            break
+          }
+        }
+        if (allowed) {
+          return true
+        }
+      }
+      let notAllowed = false
+      for (const action of action_set) {
+        if (desiredWorkflowAction?.NotAllowedActions.includes(action)) {
+          notAllowed = true
+          break
+        }
+      }
+      if (notAllowed) {
+        return false
+      }
 
-    const desiredWorkflowAction = actionFlowData?.workflowActionFlow?.find(
-      (workflowAction: particularActionFlow) => workflowAction.workflowActionId === workflowActionId
-    )
-    if (desiredWorkflowAction?.OnlyAllowedAction) {
-      return action_set.has(desiredWorkflowAction?.OnlyAllowedAction)
-    } else if (desiredWorkflowAction?.canBeAllowedActions) {
-      return desiredWorkflowAction.canBeAllowedActions.some((action) => action_set.has(action))
-    } else if (desiredWorkflowAction?.NotAllowedActions) {
-      return !desiredWorkflowAction.NotAllowedActions.some((action) => action_set.has(action))
+      return true
     }
-
-    return true
   })
 }
 

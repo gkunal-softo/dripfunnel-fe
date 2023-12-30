@@ -1,10 +1,11 @@
-import {Elements, PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js'
+import {AddressElement, PaymentElement, useElements, useStripe} from '@stripe/react-stripe-js'
 import React, {useState} from 'react'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
 import {Modal} from 'react-bootstrap'
 import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const PaymentCheckoutElement = ({
   paymentClientSecret,
@@ -21,7 +22,7 @@ export const PaymentCheckoutElement = ({
   const elements = useElements()
   const [loading, setLoading] = useState(false)
   const {formatMessage} = useIntl()
-  const {setPaymentModal} = useAuth()
+  const {setPaymentModal, currencyCode} = useAuth()
 
   const proceedToCardPayment = async () => {
     setLoading(true)
@@ -35,6 +36,7 @@ export const PaymentCheckoutElement = ({
         return
       }
       setRunCardDetailsApi(true)
+
       const {error} = await stripe.confirmPayment({
         elements,
         clientSecret: paymentClientSecret,
@@ -61,21 +63,17 @@ export const PaymentCheckoutElement = ({
   return (
     <>
       <PaymentElement />
-      <Modal.Footer>
+      {currencyCode === 'USD' && <AddressElement options={{mode: 'billing'}} />}
+      <Modal.Footer className='px-0 border-top-0'>
         <div>
-          <BasicButton
+          <GlobalButton
             buttonText={formatMessage({id: 'Proceed to pay'})}
-            height='44px'
-            color='#4776E6'
-            textColor='white'
-            padding='12px 12px'
-            disabled={!stripe || !elements}
-            onClick={() => {
+            buttonType={ButtonTypes.PRIMARY}
+            onButtonClick={() => {
               proceedToCardPayment()
             }}
-            btnColor='btn_bg_color'
-            loading={loading}
-            minWidth={90}
+            isLoading={loading}
+            isDisable={!stripe || !elements}
           />
         </div>
       </Modal.Footer>

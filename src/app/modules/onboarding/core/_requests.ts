@@ -20,10 +20,19 @@ const GET_IP_ADDRESS = `https://api.ipify.org/`
 
 //get all plans
 
-export const getPlans = (ip: string, currencyCode?: string) => {
+const controller = new AbortController()
+
+export const getPlans = (ip?: string, currencyCode?: string) => {
   return axios.get(
-    `${GET_PLAN_URL}${currencyCode ? `?currency_code=${currencyCode}` : `?clientIp=${ip}`}`,
+    `${GET_PLAN_URL}${
+      currencyCode
+        ? `?currency_code=${currencyCode}`
+        : ip
+        ? `?clientIp=${ip}`
+        : '?currency_code=INR'
+    }`,
     {
+      signal: controller.signal,
       validateStatus() {
         return true
       },
@@ -105,8 +114,8 @@ export const changeCard = (paymentToken: string) => {
   })
 }
 
-export const confirmCardChange = () => {
-  return axios.get(`${API_URL}/billing/confirm-card-change`, {
+export const confirmCardChange = (setupIntentId: string) => {
+  return axios.get(`${API_URL}/billing/confirm-card-change/${setupIntentId}`, {
     validateStatus() {
       return true
     },
@@ -190,12 +199,17 @@ export const provisionResources = () => {
   })
 }
 
-export const proceedToProRated = (priceId: string, currencyId: string) => {
-  return axios.get(`${PRO_RATED_PRICE}?priceId=${priceId}&&currencyId=${currencyId}`, {
-    validateStatus() {
-      return true
-    },
-  })
+export const proceedToProRated = (priceId: string, currencyId: string, couponCode?: string) => {
+  return axios.get(
+    `${PRO_RATED_PRICE}?priceId=${priceId}&currencyId=${currencyId}${
+      couponCode ? `&promoCode=${couponCode}` : ''
+    }`,
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
 
 export const updateCard = (

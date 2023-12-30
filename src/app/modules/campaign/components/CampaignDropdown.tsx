@@ -15,7 +15,6 @@ export const CampaignDropdown = ({
   textMessage,
   headingMessage,
   leadListCount,
-  key,
   setOpenLeadsDeleteModal,
 }: {
   isOpenCampaignOptions: boolean
@@ -26,7 +25,6 @@ export const CampaignDropdown = ({
   textMessage: string
   headingMessage: string
   leadListCount?: number
-  key?: number
   setOpenLeadsDeleteModal?: any
 }) => {
   const {formatMessage} = useIntl()
@@ -108,7 +106,6 @@ export const CampaignDropdown = ({
           className={`menu menu-sub menu-sub-dropdown data-room-option-dropdown show top-1 ${
             leadListId ? 'leadList-dropdown' : 'campaign-dropdown'
           }`}
-          key={key}
         >
           <div className='option-padding' onClick={() => setOpenDeleteCampaignModal(true)}>
             <p className='mb-0 text-dark'>{formatMessage({id: 'Delete'})}</p>
