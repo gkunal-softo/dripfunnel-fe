@@ -32,6 +32,7 @@ import {DeleteConfirmationModal} from '../../widgets/components/DeleteConfirmati
 import {getEnableDisableList} from '../core/_workflowUtil'
 import {useAuth} from '../../auth'
 import _debounce from 'lodash/debounce'
+import {Spinner} from '../../widgets/components/General/Spinner'
 const TreeStructure = ({
   node,
   workflowId,
@@ -1069,6 +1070,7 @@ const TreeDiagram = ({
   const [actionLoader, setActionLoader] = useState<number | null>(0)
   const [parentStepIdDrawer, setParentStepIdDrawer] = useState<number | null>(0)
   const [campaignWorkflowSteps, setCampaignWorkflowSteps] = useState<workflowSteps>()
+  const [isWorkflowDataLoading, setIsWorkflowDataLoading] = useState<boolean>(false)
   useEffect(() => {
     if (workflowSteps) {
       setCampaignWorkflowSteps(workflowSteps)
@@ -1094,6 +1096,7 @@ const TreeDiagram = ({
   const workflowId = parts[parts.length - 1]
   const getSingleWorkflowData = async (workflowId: number) => {
     try {
+      setIsWorkflowDataLoading(true)
       const {
         data: {data, success, errors},
       } = await getSingleWorkflow(workflowId)
@@ -1103,13 +1106,16 @@ const TreeDiagram = ({
         } else {
           setSingleWorkflowData(data)
         }
+        setIsWorkflowDataLoading(false)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
         })
+        setIsWorkflowDataLoading(false)
       }
     } catch (err) {
       console.log(err)
+      setIsWorkflowDataLoading(false)
     }
   }
 
@@ -1252,7 +1258,11 @@ const TreeDiagram = ({
 
   return (
     <>
-      {singleWorkflowData?.workflowSteps && workflowActionFlow ? (
+      {isWorkflowDataLoading ? (
+        <div className='d-flex justify-content-center'>
+          <Spinner />
+        </div>
+      ) : singleWorkflowData?.workflowSteps && workflowActionFlow ? (
         <BinaryTree
           tree={singleWorkflowData?.workflowSteps}
           workflowId={parseInt(workflowId)}
