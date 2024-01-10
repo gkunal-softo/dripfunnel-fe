@@ -104,7 +104,7 @@ export function EmailVerification() {
                   fieldType={'text'}
                   placeholder={formatMessage({id: 'Enter Email'})}
                   label={formatMessage({id: 'Email'})}
-                  toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LOGIN.EMAIL'})}
+                  isTooltipNotRequired={true}
                   isStarRequired={true}
                 />
                 <div className='d-flex justify-content-center my-8'>
