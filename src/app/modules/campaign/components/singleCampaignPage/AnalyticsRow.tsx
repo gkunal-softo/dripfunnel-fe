@@ -339,8 +339,8 @@ export const AnalyticsRow = ({
                         <img
                           className='cursor-pointer'
                           src={toAbsoluteUrl('/media/campaign/trash.svg')}
-                          height='32px '
-                          width='32px'
+                          height='29px '
+                          width='29px'
                         />
                       </div>
                       <DeleteConfirmationModal

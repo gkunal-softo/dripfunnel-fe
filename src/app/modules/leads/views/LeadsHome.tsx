@@ -89,6 +89,10 @@ const LeadsHome = () => {
   }
 
   useEffect(() => {
+    handleGetLeads()
+  }, [])
+
+  useEffect(() => {
     didMount.current = false
     setCurrentPage(1)
     clearTimeout(debounceTimeout)
