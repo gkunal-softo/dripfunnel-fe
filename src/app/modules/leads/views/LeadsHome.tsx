@@ -89,25 +89,33 @@ const LeadsHome = () => {
   }
 
   useEffect(() => {
-    handleGetLeads()
-  }, [])
+    if (didMount.current) {
+      handleGetLeads()
+    } else {
+      didMount.current = true
+    }
+  }, [currentPage, campaignId, leadListId, userId])
 
   useEffect(() => {
-    didMount.current = false
-    setCurrentPage(1)
-    clearTimeout(debounceTimeout)
-    debounceTimeout = setTimeout(() => {
-      handleGetLeads()
-    }, 2000)
+    if (didMount.current) {
+      setCurrentPage(1)
+      clearTimeout(debounceTimeout)
+      debounceTimeout = setTimeout(() => {
+        handleGetLeads()
+      }, 2000)
+    } else {
+      didMount.current = true
+    }
     return () => {
       clearTimeout(debounceTimeout)
     }
   }, [searchLead])
 
   useEffect(() => {
-    if (didMount.current) handleGetLeads()
-    else didMount.current = true
-  }, [currentPage, campaignId, leadListId, userId])
+    if (!didMount.current) {
+      handleGetLeads()
+    }
+  }, [])
 
   return (
     <>
