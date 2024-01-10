@@ -93,7 +93,7 @@ export const CampaignListTableHead = ({
         </div>
       ) : (
         <div>
-          {campaignsData.map((item: campaignObject) => (
+          {campaignList.map((item: campaignObject) => (
             <>
               <CampaignListTableBody
                 key={item.campaignId}
@@ -102,8 +102,8 @@ export const CampaignListTableHead = ({
                 progressPercent={'40'}
                 listOfLeads={'1'}
                 allLeads={'55'}
-                acceptanceRate={'67'}
-                replyRate={'100'}
+                acceptanceRate={item.acceptanceRate}
+                replyRate={item.replyRate}
                 createdAtDate={item.createdAt}
                 status={item.status}
                 getCampaignsList={getCampaignsList}
