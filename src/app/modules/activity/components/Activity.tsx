@@ -32,6 +32,7 @@ export function Activity() {
   const [isShieldOn, setIsShieldOn] = useState(false)
   const [userList, setUserList] = useState<[]>()
   const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
+  const [showTooltip, setShowTooltip] = useState(false)
   const rangeArr = [
     {rangeId: 5, range: 5},
     {rangeId: 10, range: 10},
@@ -326,7 +327,21 @@ export function Activity() {
                       id='custom-switch'
                       checked={isShieldOn}
                       onChange={handleToggle}
+                      className={`${
+                        currentUser?.metadata?.profileShield === 'true'
+                          ? 'shield-toggle-btn-change'
+                          : 'shield-toggle-btn-off'
+                      }`}
+                      onMouseOver={() => setShowTooltip(true)}
+                      onMouseLeave={() => setShowTooltip(false)}
                     />
+                    {showTooltip && (
+                      <div className='shield-tooltip-toggle'>
+                        {formatMessage({
+                          id: 'Please upgrade your plan to be able to enjoy the benefits of this feature',
+                        })}
+                      </div>
+                    )}
                   </div>
                   <div>
                     <p>
