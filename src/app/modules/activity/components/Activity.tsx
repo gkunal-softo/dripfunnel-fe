@@ -29,7 +29,7 @@ export function Activity() {
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
-  const [isShieldOn, setIsShieldOn] = useState(Boolean(currentUser?.metadata?.profileShield))
+  const [isShieldOn, setIsShieldOn] = useState(false)
   const [userList, setUserList] = useState<[]>()
   const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
   const rangeArr = [
@@ -82,6 +82,7 @@ export function Activity() {
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
+        setIsShieldOn(activityShieldEnabled)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -102,20 +103,23 @@ export function Activity() {
       setInitialRange(activityControl.range)
     }
   }, [activityControl, userActivityControl])
-
   const handleToggle = async () => {
-    if (isShieldOn) {
-      setIsShieldOn(false)
-      const body: Record<string, number | boolean> = {}
-      body['userActivityLimitId'] = userActivityLimitId
-      body['activityShieldEnabled'] = false
-      updateUserLimit(body)
-    } else {
-      setIsShieldOn(true)
-      const body: Record<string, number | boolean> = {}
-      body['userActivityLimitId'] = userActivityLimitId
-      body['activityShieldEnabled'] = true
-      updateUserLimit(body)
+    if (currentUser?.metadata?.profileShield === 'true') {
+      if (isShieldOn) {
+        setIsShieldOn(false)
+        const body: Record<string, number | boolean> = {}
+        body['userActivityLimitId'] = userActivityLimitId
+        body['activityShieldEnabled'] = false
+        updateUserLimit(body)
+      } else {
+        setIsShieldOn(true)
+        const body: Record<string, number | boolean> = {}
+        body['userActivityLimitId'] = userActivityLimitId
+        body['activityShieldEnabled'] = true
+        updateUserLimit(body)
+      }
+    } else if (currentUser?.metadata?.profileShield === 'false') {
+      return
     }
   }
 
