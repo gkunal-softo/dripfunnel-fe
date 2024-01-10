@@ -27,35 +27,25 @@
 }
 .spinner-wrapper {
   position: absolute;
-  width: 1220px;
+  width: 100% !important;
   height: 100% !important;
   backdrop-filter: blur(1px);
   z-index: 9999;
 
   .spinner-border {
-    position: relative;
-    top: 30%;
-    left: 47%;
-
-    @media only screen and (max-width: 496px) and (min-width: 300px) {
-      left: 15%;
-    }
-    @media only screen and (max-width: 767px) and (min-width: 500px) {
-      left: 22%;
-    }
-    @media only screen and (max-width: 860px) and (min-width: 600px) {
-      left: 30%;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    @media only screen and (max-width: 860px) and (min-width: 300px) {
+      left: 45%;
     }
   }
   .d-center {
-    top: 30%;
-    left: 62%;
+    top: 50%;
+    left: 50%;
     @media only screen and (max-width: 500px) {
-      left: 16%;
+      left: 50%;
     }
-  }
-  @media only screen and (min-width: 1600px) {
-    left: 72%;
   }
 }
 
@@ -130,6 +120,7 @@
 .terms {
   height: 18px;
   width: 18px;
+  min-width: 18px;
   border-color: var(--orange-color) !important;
 }
 .terms:checked {
@@ -138,4 +129,8 @@
 
 .activity-spinner {
   width: 100% !important;
+}
+.background-white {
+  background-color: var(--plain-white) !important;
+  border-radius: 0.625rem;
 }

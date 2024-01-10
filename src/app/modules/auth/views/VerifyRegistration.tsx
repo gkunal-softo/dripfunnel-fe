@@ -7,7 +7,7 @@ import {useIntl} from 'react-intl'
 
 export const VerifyRegistration = () => {
   const {registerToken} = useParams()
-  const {saveAuth, setUserToken, setNewTeam, userToken, logout} = useAuth()
+  const {saveAuth, setUserToken, setNewTeam, logout, auth} = useAuth()
   const navigate = useNavigate()
   const {formatMessage} = useIntl()
 
@@ -34,7 +34,12 @@ export const VerifyRegistration = () => {
       }
     }
     if (registerToken) {
-      verifyRegistration(registerToken)
+      if (auth?.token) {
+        logout()
+        document.location.reload()
+      } else {
+        verifyRegistration(registerToken)
+      }
     } else {
       console.log('token is not rendering')
     }

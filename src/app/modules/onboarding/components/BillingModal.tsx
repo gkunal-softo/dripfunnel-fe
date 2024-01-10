@@ -16,6 +16,7 @@ import {PlanCycle} from '../core/_constants'
 import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from './BillingSummaryModal'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {useGetPlans} from '../../../hooks/useGetPlans'
 
 export const BillingModal = ({
   modalShow,
@@ -30,10 +31,10 @@ export const BillingModal = ({
   getBillingDetails?: () => Promise<void>
   onAccessBillingPortal?: () => Promise<void>
 }) => {
+  const {getAllPlans} = useGetPlans()
   const [loading, setLoading] = useState(false)
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
-  const [plans, setPlans] = useState<any>([])
   const [amount, setAmount] = useState(0)
   const [selectedCurrencyCode, setSelectedCurrencyCode] = useState('inr')
   const [productName, setProductName] = useState('Professional')
@@ -45,6 +46,7 @@ export const BillingModal = ({
   const [isNotAllowedDownGraded, setIsNotAllowedDowngraded] = useState<boolean>(false)
   const [currentPriceId, setCurrentPriceId] = useState<string>('')
   const [isContinueClicked, setIsContinueClicked] = useState<boolean>(false)
+  const [isProceedButtonClicked, setIsProceedButtonClicked] = useState<boolean>(false)
 
   const {
     setBillingData,
@@ -68,21 +70,34 @@ export const BillingModal = ({
     setProRatedData,
     setInvalidCoupon,
     setCouponCode,
+    couponCode,
     setUserToken,
     currencyCode,
     setCurrencyCode,
     selectedCurrency,
     setSelectedCurrency,
     saveAuth,
-    proRatedLoading,
     setProRatedLoading,
+    setTaxBeforeCoupon,
+    setTotal,
+    plans,
+    plansCurrency,
   } = useAuth()
 
   useEffect(() => {
-    if (showBillingModal) {
+    if (plans && !billingData) {
+      setCurrencyCode(plans[0]?.currency_code)
+    } else if (plans && billingData && !isProceedButtonClicked && !showBillingModal) {
+      setCurrencyCode(billingData?.currency?.toUpperCase())
+    }
+  }, [showBillingModal, plans])
+
+  useEffect(() => {
+    if (showBillingModal && selectedPlan && selectedPlan.length) {
       setIsContinueClicked(false)
       setActive(selectedPlan[0]?.period_unit)
       setSelected(selectedPlan[0]?.title)
+      setIsProceedButtonClicked(false)
     }
   }, [showBillingModal])
 
@@ -97,7 +112,6 @@ export const BillingModal = ({
   }, [active])
 
   const handleCurrencyChange = (event: any) => {
-    setSelectedCurrency(event.target.value)
     setCurrencyCode(event.target.value)
   }
 
@@ -233,32 +247,16 @@ export const BillingModal = ({
     }
   }
 
-  const getAllPlans = async () => {
-    try {
-      const response = await fetch(`https://api.ipify.org/`)
-      const ip: any = await response.text()
-      const {
-        data: {data, success, errors},
-      } = await getPlans(ip, currencyCode)
-      if (success) {
-        if (billingData) {
-          setCurrencyCode(billingData.currency.toUpperCase())
-          setSelectedCurrency(data[0].currency_code.toUpperCase())
-        } else {
-          setCurrencyCode(data[0].currency_code)
-          setSelectedCurrency(data[0].currency_code)
-        }
-
-        setPlans(data)
-      }
-    } catch (err) {
-      console.log(err)
+  useEffect(() => {
+    if (billingData) {
+      setCurrencyCode(billingData.currency.toUpperCase())
+      setSelectedCurrency(billingData.currency.toUpperCase())
     }
-  }
+  }, [billingData])
 
   useEffect(() => {
     getAllPlans()
-  }, [currencyCode])
+  }, [billingData, currencyCode, selectedCurrency])
 
   useEffect(() => {
     if (showBillingModal) {
@@ -294,9 +292,11 @@ export const BillingModal = ({
     try {
       const {
         data: {data, success, errors},
-      } = await proceedToProRated(priceId, currencyId === 'inr' ? 'IN' : 'US')
+      } = await proceedToProRated(priceId, currencyId === 'inr' ? 'IN' : 'US', couponCode)
       if (success) {
         setProRatedData(data)
+        setTaxBeforeCoupon(+(data.prorationTax / 100).toFixed(2))
+        setTotal(+(data.prorationTotal / 100).toFixed(2))
       } else {
         setProRatedLoading(false)
       }
@@ -372,6 +372,7 @@ export const BillingModal = ({
             setIsNotAllowedDowngraded(false)
             setActive(billingData?.planCycle)
             setSelected(billingData?.productName)
+
             if (!isContinueClicked && location.pathname.includes('/onboarding')) {
               setActive(selectedPlan[0]?.period_unit)
               setSelected(selectedPlan[0]?.title)
@@ -444,7 +445,7 @@ export const BillingModal = ({
                   <select
                     id=''
                     className='form-select currency-width border border-secondary text-black'
-                    value={selectedCurrency}
+                    value={currencyCode}
                     onChange={handleCurrencyChange}
                   >
                     <option value='INR'>{formatMessage({id: 'INR'})}</option>
@@ -479,10 +480,10 @@ export const BillingModal = ({
                             </div>
                             <div className='price'>
                               <span className={`align-top price-text me-2`}>
-                                {currencyCode === 'INR' ? '₹' : '$'}
+                                {plansCurrency === 'INR' ? '₹' : '$'}
                               </span>
                               <span className='price-text'>
-                                {currencyCode === 'INR' ? (
+                                {plansCurrency === 'INR' ? (
                                   <span className={`price-text`}>
                                     {featureItem.period_unit === PlanCycle.YEARLY ? (
                                       <span className='price-text'>
@@ -700,6 +701,7 @@ export const BillingModal = ({
                     setShowBillingSummary(true)
                     setInvalidCoupon('')
                     setCouponCode('')
+                    setIsProceedButtonClicked(true)
                   } else {
                     setPropeties()
                     setShowBillingModal(false)

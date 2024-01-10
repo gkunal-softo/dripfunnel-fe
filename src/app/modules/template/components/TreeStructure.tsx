@@ -116,6 +116,7 @@ const TreeStructure = ({
   const [popperElement, setPopperElement] = useState<any>(null)
   const [arrowElement, setArrowElement] = useState<any>(null)
   const [buttonClick, setButtonClick] = useState<boolean>(false)
+  const [inmailHasStepValue, setInmailHasStepValue] = useState<boolean>(false)
   const {styles, attributes} = usePopper(referenceElement, popperElement, {
     placement: 'right',
     modifiers: [
@@ -285,6 +286,12 @@ const TreeStructure = ({
   const binaryCounts = countBinaryChildrenForNode(node)
   const leftColumnWidth = `${binaryCounts.left * 250 + 15}px`
   const rightColumnWidth = `${binaryCounts.right * 250 + 15}px`
+  let nodePrimaryValueData
+  let isInMailMsgEmpty
+  if (node?.workflowAction?.workflowActionId === 'INMAIL') {
+    nodePrimaryValueData = JSON.parse(node?.primaryValue)
+    isInMailMsgEmpty = !nodePrimaryValueData?.message
+  }
   return (
     <>
       <div
@@ -324,7 +331,15 @@ const TreeStructure = ({
             ${
               !node?.primaryValue &&
               node?.workflowAction?.hasMessage &&
-              node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE'
+              node?.workflowAction?.workflowActionId !== 'SEND_AN_INVITE' &&
+              node?.workflowAction?.workflowActionId !== 'INMAIL'
+                ? 'highlight-empty-msg'
+                : ''
+            }
+            ${
+              isInMailMsgEmpty &&
+              node?.workflowAction?.hasMessage &&
+              node?.workflowAction?.workflowActionId === 'INMAIL'
                 ? 'highlight-empty-msg'
                 : ''
             }
@@ -339,7 +354,7 @@ const TreeStructure = ({
                   node?.workflowAction?.type !== actionType.WAIT
                 ) {
                   setOpenInputBoxModal(true)
-                  setWorkflowActionType(node?.workflowAction?.type)
+                  setWorkflowActionType(node?.workflowAction?.workflowActionId)
                   setWorkflowStep(node?.workflowStepId)
                   setPrimaryValue(node?.primaryValue)
                   setSecondaryValue(node?.secondaryValue)
@@ -639,14 +654,10 @@ const BinaryTree = ({
   const [openTimeModal, setOpenTimeModal] = useState<boolean>(false)
   const [delayTimeLoader, setdelayTimeLoader] = useState<boolean>(false)
   const [saveMessageLoading, setSaveMessageLoading] = useState<boolean>(false)
-  // const [primaryValue, setPrimaryValue] = useState<string>('')
-  // const [secondaryValue, setSecondaryValue] = useState<string>('')
-  // const [workflowStep, setWorkflowStep] = useState<number | null>(0)
   const [msgErr, setMsgErr] = useState<boolean>(false)
   const [showDeleteStepModal, setShowDeleteStepModal] = useState<boolean>(false)
   const [deletingStep, setDeletingStep] = useState<boolean>(false)
   const [notAllowedActionIds, setNotAllowedActionIds] = useState<string[]>([])
-  const {workflowActionValue} = useAuth()
   const [secondaryMsgErr, setSecondaryMsgErr] = useState<boolean>(false)
 
   const handle = useFullScreenHandle()
@@ -730,14 +741,18 @@ const BinaryTree = ({
       setSecondaryMsgErr(true)
       return
     }
-
-    if (!primaryValue && workflowActionValue !== 'SEND_AN_INVITE') {
+    if (!primaryValue && workflowActionType === 'MESSAGE') {
       setMsgErr(true)
       return
-    }
-    if (!primaryValue && workflowActionValue === 'SEND_AN_INVITE') {
+    } else if (!primaryValue && workflowActionType === 'SEND_AN_INVITE') {
       setOpenInputBoxModal(false)
       return
+    } else if (workflowActionType === 'INMAIL') {
+      const primaryValueData = JSON.parse(primaryValue)
+      if (!primaryValueData.message) {
+        setMsgErr(true)
+        return
+      }
     }
 
     try {

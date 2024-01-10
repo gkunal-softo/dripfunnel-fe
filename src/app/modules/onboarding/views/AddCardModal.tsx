@@ -1,4 +1,10 @@
-import {useStripe, useElements, Elements, CardElement} from '@stripe/react-stripe-js'
+import {
+  useStripe,
+  useElements,
+  Elements,
+  CardElement,
+  AddressElement,
+} from '@stripe/react-stripe-js'
 import {Stripe, loadStripe} from '@stripe/stripe-js'
 import {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
@@ -43,6 +49,7 @@ export const AddCardModal = ({
     couponCode,
     setUpdateCardDetails,
     saveAuth,
+    currencyCode,
   } = useAuth()
 
   const [loading, setLoading] = useState<boolean>(false)
@@ -107,6 +114,42 @@ export const AddCardModal = ({
     }
   }
 
+  const handleAddressChange = async () => {
+    setLoading(true)
+    try {
+      const apiParams: [string, ...(string | undefined)[]] = [
+        'address',
+        undefined,
+        cardAddress.name,
+        cardAddress.address?.line1,
+        cardAddress.address?.line2 || '',
+        cardAddress.address?.city,
+        cardAddress.address?.country,
+        cardAddress.address?.state,
+        cardAddress.address?.postal_code,
+      ]
+      const {
+        data: {success, errors},
+      } = await updateCard(...apiParams)
+      if (success) {
+        toast.success(formatMessage({id: 'Card Address is updated successsfully'}))
+        setLoading(false)
+        setPaymentModal(false)
+        setUpdateCardDetails(true)
+      } else {
+        setLoading(false)
+        setPaymentModal(false)
+        errors.forEach((error: string) => {
+          toast.error(formatMessage({id: error}))
+        })
+      }
+    } catch (err) {
+      setLoading(false)
+      setPaymentModal(false)
+      console.log(err)
+    }
+  }
+
   const handleUpdate = async (token: string) => {
     try {
       const {
@@ -114,7 +157,6 @@ export const AddCardModal = ({
       } = await changeCard(token)
       if (success) {
         const result = await stripe.confirmCardSetup(data)
-        console.log(result)
 
         if (result.setupIntent?.status === 'succeeded') {
           const {
@@ -185,8 +227,6 @@ export const AddCardModal = ({
       setPaymentModal(false)
       toast.error(error.message)
     } else {
-      console.log(token)
-
       handleUpdate(token.id)
     }
   }
@@ -201,7 +241,7 @@ export const AddCardModal = ({
       backdrop='static'
       keyboard={false}
     >
-      <Modal.Header closeButton>
+      <Modal.Header closeButton className='border-bottom-0'>
         <div className=' d-flex fw-bold'>
           {cardDigits.length > 0 ? (
             billingClick === 'card' ? (
@@ -209,8 +249,10 @@ export const AddCardModal = ({
             ) : (
               <h2 className='font-size-16'>{formatMessage({id: 'Your Card Details'})}</h2>
             )
-          ) : (
+          ) : paymentClientSecret ? (
             <h2 className='font-size-16'>{formatMessage({id: 'Payment details'})}</h2>
+          ) : (
+            ''
           )}
         </div>
       </Modal.Header>
@@ -240,14 +282,15 @@ export const AddCardModal = ({
                       }}
                     />
                   </div>
+
                   <Modal.Footer>
                     <BasicButton
-                      buttonText={formatMessage({id: 'Update'})}
+                      buttonText={formatMessage({id: 'Update Card'})}
                       height='44px'
                       color='#4776E6'
                       textColor='white'
                       padding='12px 12px'
-                      disabled={!isCardFilled}
+                      disabled={!isCardFilled || !stripe || !elements}
                       onClick={() => {
                         handleUpdateCard()
                       }}
@@ -257,6 +300,32 @@ export const AddCardModal = ({
                     />
                   </Modal.Footer>
                 </div>
+              ) : billingClick === 'address' ? (
+                <>
+                  <AddressElement
+                    options={{mode: 'billing'}}
+                    onChange={(event) => {
+                      setIsCardAddressFilled(event.complete)
+                      setCardAddress(event.value)
+                    }}
+                  />
+                  <Modal.Footer>
+                    <BasicButton
+                      buttonText={formatMessage({id: 'Update Address'})}
+                      height='44px'
+                      color='#4776E6'
+                      textColor='white'
+                      padding='12px 12px'
+                      disabled={!isCardAddressFilled}
+                      onClick={() => {
+                        handleAddressChange()
+                      }}
+                      btnColor='btn_bg_color'
+                      loading={loading}
+                      minWidth={90}
+                    />
+                  </Modal.Footer>
+                </>
               ) : (
                 <>
                   <CardDetails />

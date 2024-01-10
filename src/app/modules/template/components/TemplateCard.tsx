@@ -100,7 +100,7 @@ export function TemplateCard({
 
   return (
     <>
-      <div className='col px-2 template-col'>
+      <div>
         <div className='Template-Card-Wrapper'>
           <div className='card'>
             <div className='image-border p-5'>
@@ -110,33 +110,37 @@ export function TemplateCard({
                 }`}
               >
                 {userId && teamId && timeDifference() && (
-                  <div className='font-size-12 view-text'>
+                  <div className='font-size-12 view-text d-flex'>
                     <span>{formatMessage({id: 'Last edited: '})}</span>
-                    {workflowUpdatedBy?.firstName + ' ' + workflowUpdatedBy?.lastName}{' '}
-                    <OverlayTrigger
-                      placement='top'
-                      overlay={
-                        <Tooltip>
-                          <span className='text-nowrap view-text'>
-                            {(getDateValue(lastEditedDate?.toString())
-                              ? getDateValue(lastEditedDate?.toString())
-                              : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')) +
-                              ' ' +
-                              (getTimeValue(lastEditedDate?.toString())
-                                ? getTimeValue(lastEditedDate?.toString())
-                                : DateTime.fromISO(lastEditedDate).toFormat('H:m:s'))}
-                          </span>
-                        </Tooltip>
-                      }
-                    >
-                      <img
-                        className='cursor-pointer'
-                        src={toAbsoluteUrl('/media/illustrations/misc/clock.svg')}
-                        alt='clock'
-                        height='18px'
-                        width='18px'
-                      />
-                    </OverlayTrigger>
+                    <div className='d-flex'>
+                      <div>
+                        {' ' + workflowUpdatedBy?.firstName + ' ' + workflowUpdatedBy?.lastName}{' '}
+                      </div>
+                      <OverlayTrigger
+                        placement='top'
+                        overlay={
+                          <Tooltip>
+                            <span className='text-nowrap view-text'>
+                              {(getDateValue(lastEditedDate?.toString())
+                                ? getDateValue(lastEditedDate?.toString())
+                                : DateTime.fromISO(lastEditedDate).toFormat('dd MMM, yyyy')) +
+                                ' ' +
+                                (getTimeValue(lastEditedDate?.toString())
+                                  ? getTimeValue(lastEditedDate?.toString())
+                                  : DateTime.fromISO(lastEditedDate).toFormat('H:m:s'))}
+                            </span>
+                          </Tooltip>
+                        }
+                      >
+                        <img
+                          className='cursor-pointer'
+                          src={toAbsoluteUrl('/media/illustrations/misc/clock.svg')}
+                          alt='clock'
+                          height='18px'
+                          width='18px'
+                        />
+                      </OverlayTrigger>
+                    </div>
                   </div>
                 )}
                 <div onClick={() => setOpenDeleteModal(true)}>
@@ -161,32 +165,36 @@ export function TemplateCard({
                 <div className='font-size-12 text-black font-weight-400'>
                   {userId && teamId ? (
                     <>
-                      {formatMessage({id: 'Created by: '})}
-                      <span>{fullName}</span>
-                      <OverlayTrigger
-                        placement='top'
-                        overlay={
-                          <Tooltip>
-                            <span className='text-nowrap view-text'>
-                              {(getDateValue(creationDate?.toString())
-                                ? getDateValue(creationDate?.toString())
-                                : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')) +
-                                ' ' +
-                                (getTimeValue(creationDate?.toString())
-                                  ? getTimeValue(creationDate?.toString())
-                                  : DateTime.fromISO(creationDate).toFormat('H:m:s'))}
-                            </span>
-                          </Tooltip>
-                        }
-                      >
-                        <img
-                          className=' cursor-pointer'
-                          src={toAbsoluteUrl('/media/illustrations/misc/clock.svg')}
-                          alt='clock'
-                          height='18px'
-                          width='18px'
-                        />
-                      </OverlayTrigger>
+                      <div className='d-flex flex-wrap'>
+                        <div>{formatMessage({id: 'Created by: '})}</div>
+                        <div>
+                          {fullName}
+                          <OverlayTrigger
+                            placement='top'
+                            overlay={
+                              <Tooltip>
+                                <span className='text-nowrap view-text'>
+                                  {(getDateValue(creationDate?.toString())
+                                    ? getDateValue(creationDate?.toString())
+                                    : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')) +
+                                    ' ' +
+                                    (getTimeValue(creationDate?.toString())
+                                      ? getTimeValue(creationDate?.toString())
+                                      : DateTime.fromISO(creationDate).toFormat('H:m:s'))}
+                                </span>
+                              </Tooltip>
+                            }
+                          >
+                            <img
+                              className=' cursor-pointer'
+                              src={toAbsoluteUrl('/media/illustrations/misc/clock.svg')}
+                              alt='clock'
+                              height='18px'
+                              width='18px'
+                            />
+                          </OverlayTrigger>
+                        </div>
+                      </div>
                     </>
                   ) : (
                     <>
