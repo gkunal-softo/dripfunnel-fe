@@ -332,8 +332,16 @@ export function Activity() {
                           ? 'shield-toggle-btn-change'
                           : 'shield-toggle-btn-off'
                       }`}
-                      onMouseOver={() => setShowTooltip(true)}
-                      onMouseLeave={() => setShowTooltip(false)}
+                      onMouseOver={() => {
+                        if (currentUser?.metadata?.profileShield === 'false') {
+                          setShowTooltip(true)
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (currentUser?.metadata?.profileShield === 'false') {
+                          setShowTooltip(false)
+                        }
+                      }}
                     />
                     {showTooltip && (
                       <div className='shield-tooltip-toggle'>
