@@ -282,6 +282,13 @@ export const Inbox = () => {
     },
   ]
 
+  const userInfo = {
+    id: 1,
+    location: 'India',
+    email: 'mikejones@gmail.com',
+    phoneNumber: '8012983476',
+  }
+
   const statusOptions = [
     {id: 1, status: 'Interested'},
     {id: 2, status: 'Uninterested'},
@@ -563,9 +570,7 @@ export const Inbox = () => {
                       <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
                         {formatMessage({id: 'Location:'})}
                       </p>
-                      <p className='font-size-14 font-weight-400 text-black'>
-                        {formatMessage({id: 'India'})}
-                      </p>
+                      <p className='font-size-14 font-weight-400 text-black'>{userInfo.location}</p>
                     </div>
                     <div>
                       <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
@@ -610,7 +615,7 @@ export const Inbox = () => {
                             {formatMessage({id: 'Email:'})}
                           </p>
                           <p className='font-size-14 font-weight-400 text-black'>
-                            {formatMessage({id: 'mikejones@gmail.com'})}
+                            {userInfo.email}
                           </p>
                         </div>
                         <div>
@@ -618,7 +623,7 @@ export const Inbox = () => {
                             {formatMessage({id: 'Phone number:'})}
                           </p>
                           <p className='font-size-14 font-weight-400 text-black'>
-                            {formatMessage({id: '8012983476'})}
+                            {userInfo.phoneNumber}
                           </p>
                         </div>
                       </div>

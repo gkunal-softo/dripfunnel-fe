@@ -2,9 +2,9 @@ import {Form, Formik} from 'formik'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import TextInput from '../../widgets/components/Input/TextInput'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import TextArea from '../../widgets/components/Input/TextArea'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const AddNotesModal = ({
   openAddNotesModal,
@@ -39,32 +39,26 @@ export const AddNotesModal = ({
                     <TextArea
                       fieldName={'notes'}
                       formik={formik}
-                      placeholder={'Type your notes here...'}
+                      placeholder={formatMessage({id: 'Type your notes here...'})}
                       margin={'m-0 mt-2'}
                     />
                   </div>
                 </Modal.Body>
                 <Modal.Footer className='pt-0 border-top-0'>
                   <div className='w-100 d-flex justify-content-end gap-3'>
-                    <BasicButton
-                      height='40px'
-                      border='1px solid var(--orange-color)'
-                      color='#fff'
-                      textColor='var(--orange-color)'
-                      padding='12px 16px'
-                      onClick={() => {
+                    <GlobalButton
+                      buttonText={formatMessage({id: 'Cancel'})}
+                      buttonType={ButtonTypes.SECONDARY}
+                      onButtonClick={() => {
                         setOpenAddNotesModal(false)
                       }}
-                      buttonText='Cancel'
-                      minWidth={56}
                     />
-                    <CustomButton
-                      isSubmitting={formik.isSubmitting}
-                      isValid={formik.isValid}
+
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Save'})}
-                      //   loading={campaignModalLoader}
-                      height={40}
-                      marginButtom={'mb-0'}
+                      buttonType={ButtonTypes.PRIMARY}
+                      onButtonClick={() => {}}
+                      isDisable={formik.isSubmitting || !formik.isValid}
                     />
                   </div>
                 </Modal.Footer>
