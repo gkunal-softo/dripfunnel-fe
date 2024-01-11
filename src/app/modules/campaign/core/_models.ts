@@ -39,6 +39,7 @@ export type leadListObject = {
   userId: number
   teamId: number
   campaignId: number
+  status: 'PENDING' | 'INPROGRESS' | 'COMPLETED'
 }
 
 export type CampaignObject = {

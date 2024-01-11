@@ -3,8 +3,9 @@ import {useNavigate} from 'react-router-dom'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/error.scss'
 import {useThemeMode} from '../../../../_metronic/partials'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useIntl} from 'react-intl'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 const Error500: FC = () => {
   const {mode} = useThemeMode()
@@ -25,15 +26,10 @@ const Error500: FC = () => {
         hosting the website or application you are trying to access.
       </div>
       <div className='mb-4'>
-        <BasicButton
-          buttonText={formatMessage({id: ' Go to Dashboard'})}
-          height='52px'
-          width='404px'
-          border='none'
-          color='#4776E6'
-          textColor='#FFFFFF'
-          padding='16px 142px'
-          onClick={() => {
+        <GlobalButton
+          buttonText={formatMessage({id: 'Go to Dashboard'})}
+          buttonType={ButtonTypes.PRIMARY}
+          onButtonClick={() => {
             navigate('/dashboard')
           }}
         />

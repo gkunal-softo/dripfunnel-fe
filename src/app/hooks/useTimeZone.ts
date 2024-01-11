@@ -5,8 +5,13 @@ export const useTimeZone = () => {
     if (timeZone) {
       const time_format = localStorage.getItem('timeFormat')
       if (timeZone) {
+        const hours = Math.floor(timeZone)
+        const minutes = (timeZone - hours) * 60
+        const formattedTimezone = `UTC${hours >= 0 ? '+' : '-'}${Math.abs(hours)
+          .toString()
+          .padStart(2, '0')}:${Math.abs(minutes).toString().padStart(2, '0')}`
         const dateTime = DateTime.fromISO(date)
-          .setZone(timeZone)
+          .setZone(formattedTimezone)
           .toISO({includeOffset: false, suppressMilliseconds: true})
         if (time_format) {
           const converted_time = DateTime.fromISO(dateTime!).toFormat(time_format)

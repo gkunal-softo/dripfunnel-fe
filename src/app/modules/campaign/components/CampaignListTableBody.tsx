@@ -3,7 +3,7 @@ import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import '../styles/_campaign.scss'
 import {useNavigate} from 'react-router-dom'
-import {campaignStatus, subscriptionError} from '../core/_constants'
+import {campaignStatus, crawlStatus, subscriptionError} from '../core/_constants'
 import {updateStatusActiveToInactive, updateStatusInactiveToActive} from '../core/_requests'
 import {toast} from 'react-toastify'
 import OutsideClickHandler from 'react-outside-click-handler'
@@ -159,8 +159,8 @@ export const CampaignListTableBody = ({
   }, [])
 
   useEffect(() => {
-    leadLists?.map(({isScrapeCompleted}) => {
-      if (!isScrapeCompleted) {
+    leadLists?.map(({status}) => {
+      if (status === crawlStatus.PENDING || status === crawlStatus.INPROGRESS) {
         setScrapeCompleted(false)
       }
     })
@@ -170,14 +170,14 @@ export const CampaignListTableBody = ({
     <>
       {windowSize.width > 450 ? (
         <tr className='campaign-row bg-white position-relative p-8' key={key}>
-          <td className='ps-8 py-8 align-middle'>
+          <td className='campaign-first-col align-middle'>
             <div
               className='d-flex justify-content-md-start cursor-pointer'
               onClick={() => navigate(`${campaignId}`)}
             >
               <div className='d-flex align-items-center'>
                 <img
-                  className='me-3'
+                  className='me-3 campaign-img'
                   src={toAbsoluteUrl('/media/campaign/campaign_icon.svg')}
                   height='64px'
                   width='64px'
@@ -185,15 +185,14 @@ export const CampaignListTableBody = ({
               </div>
               <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
                 {' '}
-                <div>{name}</div>
+                <div className='campaign-name'>{name}</div>
                 {user?.linkedin_name && (
                   <div
                     className='
-                    h-6px
-                   pb-6 pt-2 d-flex'
+                     d-flex align-items-center justify-content-start'
                   >
                     <img
-                      className='me-2'
+                      className='me-2 campaign-icon'
                       src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
                       height='16px'
                       width='16px'
@@ -208,15 +207,22 @@ export const CampaignListTableBody = ({
               </div>
             </div>
           </td>
-          <td className='py-8 align-middle'>
+          <td className='campaign-cols align-middle'>
             <div className='d-flex justify-content-md-start mb-0'>
               <div>
-                <img className='me-2' src={toAbsoluteUrl('/media/campaign/filter.svg')} />
+                <img
+                  className='me-2 campaign-icon-img'
+                  src={toAbsoluteUrl('/media/campaign/filter.svg')}
+                />
               </div>
-              <div className='fw-bold font-size-14 font-weight-600'>{leadlistCount} </div>
+              <div className='fw-bold font-size-14 font-weight-600 new-font-14'>
+                {leadlistCount}{' '}
+              </div>
             </div>
             <div className='d-flex text-nowrap'>
-              <div className='font-size-12 text-black'>{formatMessage({id: 'Lists of leads'})}</div>
+              <div className='font-size-12 text-black new-font-12'>
+                {formatMessage({id: 'Lists of leads'})}
+              </div>
               <div className='mt-n1'>
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -226,7 +232,7 @@ export const CampaignListTableBody = ({
               </div>
             </div>
           </td>
-          <td className='py-8 align-middle position-relative'>
+          <td className='campaign-cols align-middle position-relative'>
             <div className='d-flex justify-content-md-start'>
               <div>
                 <img
@@ -237,12 +243,19 @@ export const CampaignListTableBody = ({
                 />
               </div>
 
-              <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14'>
                 {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
               </div>
             </div>
+            <div className='mb-1'>
+              {!scrapeCompleted && status === campaignStatus.ACTIVE && (
+                <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
+              )}
+            </div>
             <div className='d-flex'>
-              <div className='font-size-12 text-black'>{formatMessage({id: 'All leads'})}</div>
+              <div className='font-size-12 text-black new-font-12'>
+                {formatMessage({id: 'All leads'})}
+              </div>
               <div className='mt-n1'>
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -251,28 +264,23 @@ export const CampaignListTableBody = ({
                 />
               </div>
             </div>
-            <div className='position-absolute mt-1'>
-              {!scrapeCompleted && status === campaignStatus.ACTIVE && (
-                <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
-              )}
-            </div>
           </td>
-          <td className='py-8 align-middle'>
+          <td className='campaign-cols align-middle'>
             <div className='d-flex justify-content-start '>
               <div>
                 <img
-                  className='me-2'
+                  className='me-2 campaign-icon'
                   src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
                   height='16px '
                   width='16px'
                 />
               </div>
-              <div className='fw-bold text-black font-size-14 font-weight-600'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
                 {acceptanceRate}
               </div>
             </div>
             <div className='d-flex justify-content-start'>
-              <div className='font-size-12 text-black text-nowrap'>
+              <div className='font-size-12 text-black text-nowrap new-font-12'>
                 {formatMessage({id: 'Acceptance rate'})}
               </div>
               <div className='mt-n1'>
@@ -284,20 +292,23 @@ export const CampaignListTableBody = ({
               </div>
             </div>
           </td>
-          <td className='py-8 align-middle'>
+          <td className='campaign-cols align-middle'>
             <div className='d-flex'>
               <div>
                 <img
-                  className='me-2'
+                  className='me-2 campaign-icon'
                   src={toAbsoluteUrl('/media/campaign/reply_rate.svg')}
                   height='18px '
                   width='18px'
                 />
               </div>
-              <div className='fw-bold text-black font-size-14 font-weight-600'>{replyRate}</div>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
+                {/* {replyRate} */}
+                0.00%
+              </div>
             </div>
             <div className='d-flex'>
-              <div className='text-black font-size-12 text-nowrap'>
+              <div className='text-black font-size-12 text-nowrap new-font-12'>
                 {formatMessage({id: 'Reply rate'})}
               </div>
               <div className='mt-n1'>
@@ -309,24 +320,26 @@ export const CampaignListTableBody = ({
               </div>
             </div>
           </td>
-          <td className='py-8 align-middle'>
+          <td className='campaign-cols align-middle'>
             <div className='d-flex justify-content-md-start'>
               <div>
                 <img
-                  className='me-2'
+                  className='me-2 campaign-icon'
                   src={toAbsoluteUrl('/media/campaign/calendar.svg')}
                   height='16px '
                   width='16px'
                 />
               </div>
-              <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
                 {getDateValue(createdAtDate?.toString())
                   ? getDateValue(createdAtDate?.toString())
                   : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
               </div>
             </div>
             <div className='d-flex'>
-              <div className='font-size-12 text-black'>{formatMessage({id: 'Created At'})}</div>
+              <div className='font-size-12 text-black new-font-12'>
+                {formatMessage({id: 'Created At'})}
+              </div>
               <div className='mt-n1'>
                 <ToolTipUI
                   tooltipText={
@@ -342,7 +355,7 @@ export const CampaignListTableBody = ({
               </div>
             </div>
           </td>
-          <td className='py-8 align-middle'>
+          <td className='campaign-cols align-middle'>
             <div className='d-flex flex-column'>
               <div
                 className={`toggle-button ${
@@ -369,7 +382,7 @@ export const CampaignListTableBody = ({
                   </div>
                 )}
               </div>
-              <div className='ms-1 active-text font-size-12 font-weight-400 text-black'>
+              <div className='ms-1 active-text font-size-12 font-weight-400 text-black new-font-12'>
                 {campaignStatusString === campaignStatus.ACTIVE
                   ? 'Active'
                   : campaignStatusString === campaignStatus.INACTIVE
@@ -378,7 +391,7 @@ export const CampaignListTableBody = ({
               </div>
             </div>
           </td>
-          <td className='py-8 pe-6 ps-2 align-middle cursor-pointer'>
+          <td className='campaign-last-col align-middle cursor-pointer'>
             <OutsideClickHandler onOutsideClick={() => setIsOpenCampaignOptions(false)}>
               <div
                 onClick={() => {
@@ -492,19 +505,19 @@ export const CampaignListTableBody = ({
                       height='15px'
                       width='15px'
                     />
+                    <CampaignDropdown
+                      isOpenCampaignOptions={isOpenCampaignOptions}
+                      campaignId={campaignId}
+                      status={status}
+                      getCampaignsList={getCampaignsList}
+                      textMessage={formatMessage({
+                        id: 'Are you sure you want to delete this campaign?',
+                      })}
+                      headingMessage={formatMessage({
+                        id: 'Delete Campaign',
+                      })}
+                    />
                   </div>
-                  <CampaignDropdown
-                    isOpenCampaignOptions={isOpenCampaignOptions}
-                    campaignId={campaignId}
-                    status={status}
-                    getCampaignsList={getCampaignsList}
-                    textMessage={formatMessage({
-                      id: 'Are you sure you want to delete this campaign?',
-                    })}
-                    headingMessage={formatMessage({
-                      id: 'Delete Campaign',
-                    })}
-                  />
                 </OutsideClickHandler>
               </div>
             </div>
@@ -578,7 +591,8 @@ export const CampaignListTableBody = ({
                   width='16px'
                 />
                 <span className='fw-bold text-black font-size-12 font-weight-600'>
-                  {replyRate}%
+                  {/* {replyRate}% */}
+                  0.00%
                 </span>
               </div>
               <div className='text-black d-flex text-nowrap'>

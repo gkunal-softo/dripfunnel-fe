@@ -3,28 +3,21 @@ import '../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import {CampaignListTableHead} from './CampaignListTableHead'
 import {NewCampaignModal} from './view/NewCampaignModal'
-import {
-  getAllCampaigns,
-  createCampaigns,
-  checkLinkedIn,
-  getCampaignAnalytics,
-} from '../core/_requests'
+import {getAllCampaigns, checkLinkedIn, getCampaignAnalytics} from '../core/_requests'
 import {toast} from 'react-toastify'
-import {useLocation, useNavigate} from 'react-router-dom'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {LinkedInModal} from './view/LinkedInModal'
 import {campaignObject, newCampaignObject} from '../core/_models'
 import {useAuth} from '../../auth'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {PageHeading} from '../../template/components/PageHeading'
 import {profileBreadCrumbs} from '../../profile/core/_constants'
 import NoDataPage from '../../widgets/components/NoDataPage'
-import {getUser, profileData} from '../../profile/core/_requests'
+import {profileData} from '../../profile/core/_requests'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {ReverseCounterModal} from './ReverseCounterModal'
-import {getUserById} from '../../apps/user-management/users-list/core/_requests'
 import {GeneralInfoModal} from './GeneralInfoModal'
 import {Spinner} from '../../widgets/components/General/Spinner'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const AllCampaignList = () => {
   const {formatMessage} = useIntl()
@@ -225,14 +218,10 @@ export const AllCampaignList = () => {
               ></PageHeading>
               <div className='d-flex align-items-md-end flex-md-column'>
                 <div className='d-flex'>
-                  <BasicButton
+                  <GlobalButton
                     buttonText={formatMessage({id: 'Create Campaign'})}
-                    onClick={() => openSuitableModal()}
-                    height='40px'
-                    color='var(--orange-color)'
-                    hoverColor='var(--orange-hover-color)'
-                    textColor='#fff'
-                    padding='12px 16px'
+                    buttonType={ButtonTypes.PRIMARY}
+                    onButtonClick={() => openSuitableModal()}
                   />
                 </div>
                 {(campaignsData.length !== 0 || checkedValue) && (
@@ -281,7 +270,7 @@ export const AllCampaignList = () => {
         </>
       ) : (
         <>
-          <div className='card p-md-8 mb-5 p-4'>
+          <div className='card p-md-8 mb-6 p-4'>
             <div className='campaign-heading-mobile'>
               <PageHeading
                 title={formatMessage({id: 'Campaign'})}
@@ -293,14 +282,10 @@ export const AllCampaignList = () => {
                 breadcrumbTitle={formatMessage({id: 'Campaign'})}
               ></PageHeading>
               <div className='campaign-button-mobile'>
-                <BasicButton
-                  buttonText={formatMessage({id: 'Create campaign'})}
-                  onClick={() => openSuitableModal()}
-                  height='40px'
-                  color='var(--orange-color)'
-                  hoverColor='var(--orange-hover-color)'
-                  textColor='#fff'
-                  padding='12px 16px'
+                <GlobalButton
+                  buttonText={formatMessage({id: 'Create Campaign'})}
+                  buttonType={ButtonTypes.PRIMARY}
+                  onButtonClick={() => openSuitableModal()}
                 />
               </div>
               <div className='active-only-mobile d-flex justify-content-end align-items-center text-black gap-3'>

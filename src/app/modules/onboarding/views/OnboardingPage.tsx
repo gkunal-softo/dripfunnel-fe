@@ -1,21 +1,21 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
-import {getIpAddress, getPlans, provisionResources} from '../../onboarding/core/_requests'
+import {provisionResources} from '../../onboarding/core/_requests'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {updateBillingAccess} from '../../profile/core/_requests'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {getLocation} from '../../auth/core/_requests'
 import {Link} from 'react-router-dom'
 import logo from '../../../../_metronic/assets/images/svg/drip-funnel.svg'
 import '../styles/onboarding.scss'
 import {AiOutlineInfoCircle} from 'react-icons/ai'
 import {OverlayTrigger, Tooltip} from 'react-bootstrap'
 import {useGetPlans} from '../../../hooks/useGetPlans'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
@@ -214,18 +214,14 @@ export const OnboardingPage = () => {
                     </div>
                     <div className='d-flex flex-row justify-content-end mt-7'>
                       <div>
-                        <BasicButton
+                        <GlobalButton
                           buttonText={formatMessage({id: 'Continue'})}
-                          onClick={() => continueConnect()}
-                          minWidth={89}
-                          height='40px'
-                          color='var(--orange-color)'
-                          hoverColor='var(--orange-hover-color)'
-                          textColor='#FFFFFF'
-                          padding='12px 10px'
-                          disabled={false}
-                          loading={loading}
-                          border='1px solid #F5F8FA'
+                          buttonType={ButtonTypes.PRIMARY}
+                          onButtonClick={() => {
+                            continueConnect()
+                          }}
+                          isLoading={loading}
+                          isDisable={false}
                         />
                       </div>
                     </div>
@@ -286,16 +282,13 @@ export const OnboardingPage = () => {
                       </div>
                       <div className='d-flex flex-row justify-content-end'>
                         <div className='mt-7'>
-                          <BasicButton
+                          <GlobalButton
                             buttonText={formatMessage({id: 'Continue'})}
-                            onClick={() => continueConnect()}
-                            minWidth={89}
-                            height='40px'
-                            color='var(--orange-color)'
-                            hoverColor='var(--orange-hover-color)'
-                            textColor='#fff'
-                            padding='12px 10px'
-                            disabled={false}
+                            buttonType={ButtonTypes.PRIMARY}
+                            onButtonClick={() => {
+                              continueConnect()
+                            }}
+                            isDisable={false}
                           />
                         </div>
                       </div>

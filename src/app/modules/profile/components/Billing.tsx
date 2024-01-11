@@ -1,37 +1,29 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-import {Dispatch, SetStateAction, useEffect, useRef, useState} from 'react'
+import {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useAuth} from '../../auth'
-import {CardElement, useStripe, useElements} from '@stripe/react-stripe-js'
+import {useStripe, useElements} from '@stripe/react-stripe-js'
 import {AddCardModal} from '../../onboarding/views/AddCardModal'
-import {useNavigate} from 'react-router'
-import {Link, useSearchParams} from 'react-router-dom'
+import {Link} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {cancelSubscription} from '../core/_requests'
 import useGetBillingData from '../../../hooks/useGetBillingData'
-import {
-  cardDetails,
-  postProceedToPayment,
-  postProceedToPaymentCard,
-} from '../../onboarding/core/_requests'
+import {cardDetails} from '../../onboarding/core/_requests'
 import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from '../../onboarding/components/BillingSummaryModal'
 import {PlanCycle} from '../../onboarding/core/_constants'
-import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {CancelConfirmationModal} from './CancelConfirmationModal'
 import {CardDetails} from './CardDetails'
-import {Stripe} from '@stripe/stripe-js/types/stripe-js'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function Billing({
-  key,
   billingData,
   selected,
   onAccessBillingPortal,
   runCardDetailsApi,
   setRunCardDetailsApi,
 }: {
-  key: number
   billingData: any
   selected: string
   onAccessBillingPortal: any
@@ -301,7 +293,7 @@ export function Billing({
                   )}
                 </div>
                 <div className='d-flex mt-5 gap-3'>
-                  <BasicButton
+                  <GlobalButton
                     buttonText={
                       billingData?.status === Status.CANCELED ||
                       billingData?.status === Status.EXPIRED ||
@@ -313,11 +305,8 @@ export function Billing({
                         ? formatMessage({id: 'Activate Subscription'})
                         : formatMessage({id: 'Update Subscription'})
                     }
-                    height='44px'
-                    color='#4776E6'
-                    textColor='white'
-                    padding='12px 24px'
-                    onClick={() => {
+                    buttonType={ButtonTypes.PRIMARY}
+                    onButtonClick={() => {
                       setCurrencyCode(billingData?.currency.toUpperCase())
                       setProRatedData(undefined)
                       setShowBillingModal(true)
@@ -325,7 +314,6 @@ export function Billing({
                         setPercentOff(null)
                       }
                     }}
-                    btnColor='btn_bg_color'
                   />
                   {!(
                     billingData?.status === Status.CANCELED ||
@@ -334,7 +322,7 @@ export function Billing({
                     billingData?.status === Status.PASTDUE
                   ) && (
                     <>
-                      <BasicButton
+                      <GlobalButton
                         buttonText={
                           billingData?.status === Status.ACTIVE && billingData?.cancel_at_period_end
                             ? formatMessage({id: 'Restore Subscription'})
@@ -343,13 +331,9 @@ export function Billing({
                             ? formatMessage({id: 'Cancel Subscription'})
                             : ''
                         }
-                        height='44px'
-                        color='#4776E6'
-                        textColor='white'
-                        padding='12px 24px'
-                        onClick={() => setShowCancelModal(true)}
-                        btnColor='btn_bg_color'
-                        loading={loading}
+                        buttonType={ButtonTypes.PRIMARY}
+                        onButtonClick={() => setShowCancelModal(true)}
+                        isLoading={loading}
                       />
                     </>
                   )}

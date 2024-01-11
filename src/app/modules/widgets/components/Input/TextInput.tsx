@@ -76,7 +76,7 @@ const TextInput = ({
           <label
             className={`${
               isCheckbox ? 'form-check form-check-inline' : 'form-label'
-            }   font-size-14 text-dark text-capitalize ms-3 ms-md-0 mb-8px ${
+            }   font-size-14 text-dark text-capitalize ms-0 mb-8px ${
               isBeside && isTooltipNotRequired
                 ? 'd-md-flex align-items-md-center  fw-normal mb-0 col-md-12'
                 : 'd-md-flex flex-md-row align-items-md-center fw-bold text-dark'

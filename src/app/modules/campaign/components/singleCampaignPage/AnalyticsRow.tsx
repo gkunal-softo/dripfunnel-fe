@@ -20,14 +20,12 @@ import {DateTime} from 'luxon'
 import {useTimeFormat} from '../../../../hooks/useTimeFormat'
 
 export const AnalyticsRow = ({
-  key,
   data,
   progressPercent,
   details,
   createdAtDate,
   getCampaignData,
 }: {
-  key: string
   data: CampaignObject | undefined
   progressPercent: string
   details: CampaignDetails | undefined
@@ -155,15 +153,15 @@ export const AnalyticsRow = ({
         </div>
         <div className='separator my-4'></div>
         <div className='title d-md-flex justify-content-md-between'>
-          <div className='table-responsive w-100 p-0' key={key}>
+          <div className='table-responsive w-100 p-0'>
             <table className='table table-hover campaigns-table mb-0'>
-              <tbody key={key}>
+              <tbody>
                 <tr className='campaign-row bg-white position-relative'>
-                  <td className='py-8 px-2 ps-8 align-middle'>
+                  <td className='campaign-first-col align-middle'>
                     <div className='d-flex justify-content-md-start'>
                       <div className='mt-md-1'>
                         <img
-                          className='me-3'
+                          className='me-3 campaign-img'
                           src={toAbsoluteUrl('/media/campaign/campaign_icon.svg')}
                           height='64px'
                           width='64px'
@@ -171,13 +169,9 @@ export const AnalyticsRow = ({
                       </div>
                       <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
                         {' '}
-                        <div>{data?.name}</div>
+                        <div className='campaign-name'>{data?.name}</div>
                         {data?.user?.linkedin_name && (
-                          <div
-                            className='
-                    h-6px
-                   pb-6 pt-2 d-flex'
-                          >
+                          <div className='d-flex align-items-center justify-content-start'>
                             <img
                               className='me-2'
                               src={toAbsoluteUrl('/media/icons/investor/linkedin.svg')}
@@ -198,17 +192,17 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className='py-8 px-2 align-middle'>
+                  <td className='campaign-cols align-middle'>
                     <div className='d-flex justify-content-md-start mb-0'>
                       <div>
                         <img className='me-2' src={toAbsoluteUrl('/media/campaign/filter.svg')} />
                       </div>
-                      <div className='fw-bold font-size-14 font-weight-600'>
+                      <div className='fw-bold font-size-14 font-weight-600 new-font-14'>
                         {details?.leadListsCount}
                       </div>
                     </div>
                     <div className='d-flex text-nowrap'>
-                      <div className='font-size-12 table-body-fix-text'>
+                      <div className='font-size-12 table-body-fix-text new-font-12'>
                         {formatMessage({id: 'Lists of leads'})}
                       </div>
                       <div className='mt-n1'>
@@ -220,7 +214,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className='py-8 px-2 align-middle'>
+                  <td className='campaign-cols align-middle'>
                     <div className='d-flex justify-content-start '>
                       <div>
                         <img
@@ -230,12 +224,12 @@ export const AnalyticsRow = ({
                           width='16px'
                         />
                       </div>
-                      <div className='fw-bold text-black font-size-14 font-weight-600'>
+                      <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
                         {details?.acceptanceRate}
                       </div>
                     </div>
                     <div className='d-flex justify-content-start'>
-                      <div className='font-size-12 table-body-fix-text text-nowrap'>
+                      <div className='font-size-12 table-body-fix-text text-nowrap new-font-12'>
                         {formatMessage({id: 'Acceptance rate'})}
                       </div>
                       <div className='mt-n1'>
@@ -247,7 +241,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className='py-8 px-2 align-middle'>
+                  <td className='campaign-cols align-middle'>
                     <div className='d-flex'>
                       <div>
                         <img
@@ -257,12 +251,13 @@ export const AnalyticsRow = ({
                           width='18px'
                         />
                       </div>
-                      <div className='fw-bold text-black font-size-14 font-weight-600'>
-                        {details?.replyRate}
+                      <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
+                        {/* {details?.replyRate} */}
+                        0.00%
                       </div>
                     </div>
                     <div className='d-flex'>
-                      <div className='table-body-fix-text font-size-12 text-nowrap'>
+                      <div className='table-body-fix-text font-size-12 text-nowrap new-font-12'>
                         {formatMessage({id: 'Reply rate'})}
                       </div>
                       <div className='mt-n1'>
@@ -274,7 +269,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className='py-8 px-2 align-middle'>
+                  <td className='campaign-cols align-middle'>
                     <div className='d-flex justify-content-md-start'>
                       <div>
                         <img
@@ -284,7 +279,7 @@ export const AnalyticsRow = ({
                           width='16px'
                         />
                       </div>
-                      <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap'>
+                      <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14'>
                         {getDateValue(data?.createdAt?.toString())
                           ? getDateValue(data?.createdAt?.toString())
                           : data?.createdAt &&
@@ -292,7 +287,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                     <div className='d-flex'>
-                      <div className='font-size-12 table-body-fix-text'>
+                      <div className='font-size-12 table-body-fix-text new-font-12'>
                         {formatMessage({id: 'Created At'})}
                       </div>
                       <div className='mt-n1'>
@@ -312,7 +307,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className='py-8 px-2 align-middle'>
+                  <td className='campaign-cols align-middle'>
                     <div className='d-flex flex-column justify-content-center align-items-center mt-n2'>
                       <div
                         className={`toggle-button ${
@@ -333,7 +328,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                   </td>
-                  <td className='py-8 px-2 pe-6 align-middle'>
+                  <td className='campaign-last-col align-middle'>
                     <div
                       className='d-flex justify-content-center mt-n3'
                       onClick={() => {
@@ -344,8 +339,8 @@ export const AnalyticsRow = ({
                         <img
                           className='cursor-pointer'
                           src={toAbsoluteUrl('/media/campaign/trash.svg')}
-                          height='32px '
-                          width='32px'
+                          height='29px '
+                          width='29px'
                         />
                       </div>
                       <DeleteConfirmationModal

@@ -77,6 +77,22 @@ export const CreateCampaignFlowPage = () => {
     }
   }, [])
 
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth)
+
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowWidth(window.innerWidth)
+    }
+
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  const shouldApplyMsN8 = windowWidth >= 767
+
   return (
     <>
       <div
@@ -88,11 +104,13 @@ export const CreateCampaignFlowPage = () => {
           <div className='d-flex flex-row w-100 px-4 mt-1 justify-content-between'>
             <div className='stepper-item current' data-kt-stepper-element='nav'>
               <div className='stepper-wrapper d-flex flex-md-row flex-column'>
-                <div className='stepper-icon w-40px h-40px ms-md-0 ms-n8'>
+                <div
+                  className={`stepper-icon w-40px h-40px ms-md-0 ${shouldApplyMsN8 ? 'ms-n8' : ''}`}
+                >
                   <i className='stepper-check fas fa-check'></i>
                   <span className='stepper-number'>{formatMessage({id: '1'})}</span>
                 </div>
-                <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2 text-align-start'>
+                <div className='stepper-label text-left'>
                   <h3 className='stepper-title font-size-13 text-nowrap'>
                     {formatMessage({id: 'Step 1'})}
                   </h3>
@@ -108,12 +126,12 @@ export const CreateCampaignFlowPage = () => {
               <div className='stepper-line'></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
-              <div className='stepper-wrapper d-flex flex-md-row flex-column'>
-                <div className='stepper-icon w-40px h-40px ms-md-0 ms-n5'>
+              <div className='stepper-wrapper me-4 d-flex flex-md-row flex-column align-items-md-center align-items-start'>
+                <div className='stepper-icon me-md-3 me-0 w-40px h-40px'>
                   <i className='stepper-check fas fa-check'></i>
                   <span className='stepper-number'>{formatMessage({id: '2'})}</span>
                 </div>
-                <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
+                <div className='stepper-label text-left'>
                   <h3 className='font-size-13 stepper-title'>{formatMessage({id: 'Step 2'})}</h3>
                   <div className='stepper-desc fw-semibold font-size-12'>
                     {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
@@ -126,12 +144,12 @@ export const CreateCampaignFlowPage = () => {
               <div className='stepper-line'></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
-              <div className='stepper-wrapper d-flex flex-md-row flex-column'>
-                <div className='stepper-icon w-40px h-40px ms-md-0 ms-n5'>
+              <div className='stepper-wrapper me-4 d-flex flex-md-row flex-column align-items-md-center align-items-start'>
+                <div className='stepper-icon me-md-3 me-0 w-40px h-40px'>
                   <i className='stepper-check fas fa-check'></i>
                   <span className='stepper-number'>{formatMessage({id: '3'})}</span>
                 </div>
-                <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
+                <div className='stepper-label text-left'>
                   <h3 className='font-size-13 stepper-title'>{formatMessage({id: 'Step 3'})}</h3>
                   <div className='stepper-desc fw-semibold font-size-12'>
                     {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
@@ -144,12 +162,12 @@ export const CreateCampaignFlowPage = () => {
               <div className='stepper-line '></div>
             </div>
             <div className='stepper-item' data-kt-stepper-element='nav'>
-              <div className='stepper-wrapper d-flex flex-md-row flex-column'>
-                <div className='stepper-icon w-40px h-40px ms-md-0 ms-n5'>
+              <div className='stepper-wrapper d-flex flex-md-row flex-column align-items-md-center align-items-start'>
+                <div className='stepper-icon me-md-3 me-0 w-40px h-40px'>
                   <i className='stepper-check fas fa-check'></i>
                   <span className='stepper-number'>{formatMessage({id: '4'})}</span>
                 </div>
-                <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
+                <div className='stepper-label text-left'>
                   <h3 className='font-size-13 stepper-title'>{formatMessage({id: 'Step 4'})}</h3>
                   <div className='stepper-desc fw-semibold font-size-12'>
                     {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
@@ -166,12 +184,12 @@ export const CreateCampaignFlowPage = () => {
               {(currentUser?.role === Roles.ADMIN || currentUser?.role === Roles.OWNER) &&
                 teamLength > 1 && (
                   <div>
-                    <div className='stepper-wrapper d-flex flex-md-row flex-column'>
-                      <div className='stepper-icon w-40px h-40px ms-md-0 ms-n5'>
+                    <div className='stepper-wrapper d-flex flex-md-row flex-column align-items-md-center align-items-start'>
+                      <div className='stepper-icon me-md-3 me-0 w-40px h-40px'>
                         <i className='stepper-check fas fa-check'></i>
                         <span className='stepper-number'>{formatMessage({id: '5'})}</span>
                       </div>
-                      <div className='stepper-label mt-md-0 mt-2 ms-md-n3 ms-2'>
+                      <div className='stepper-label text-left'>
                         <h3 className='font-size-13 stepper-title'>
                           {formatMessage({id: 'Step 5'})}
                         </h3>
