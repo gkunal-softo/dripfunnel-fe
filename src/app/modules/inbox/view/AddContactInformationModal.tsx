@@ -44,6 +44,7 @@ export const AddContactInformationModal = ({
                       fieldName={'email'}
                       formik={formik}
                       placeholder={formatMessage({id: 'Email address'})}
+                      isTooltipNotRequired={true}
                     />
                     <TextInput
                       fieldType={'text'}
@@ -51,6 +52,7 @@ export const AddContactInformationModal = ({
                       fieldName={'phoneNumber'}
                       formik={formik}
                       placeholder={formatMessage({id: 'Phone number'})}
+                      isTooltipNotRequired={true}
                     />
                   </div>
                 </Modal.Body>
