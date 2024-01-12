@@ -554,6 +554,11 @@ export const CampaignListTableBody = ({
                   {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
                 </span>
               </div>
+              <div className='mb-1'>
+                {!scrapeCompleted && status === campaignStatus.ACTIVE && (
+                  <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
+                )}
+              </div>
               <div className='text-black d-flex text-nowrap'>
                 {formatMessage({id: 'All leads'})}
                 <ToolTipUI

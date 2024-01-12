@@ -9,6 +9,7 @@ import {useCSVReader, formatFileSize} from 'react-papaparse'
 import {toast} from 'react-toastify'
 import {fetchLeadCountFromUrl} from '../../core/_requests'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {Link} from 'react-router-dom'
 export const CampaignModalTab = ({
   formik,
   setKey,
@@ -139,7 +140,7 @@ export const CampaignModalTab = ({
           </Tab>
           <Tab
             title={formatMessage({id: 'Paste profile URLs'})}
-            className={`mr-3 mt-2 fw-bolder text-black d-none`}
+            className={`mr-3 mt-2 fw-bolder text-black`}
           >
             <div className='mt-4'>
               <div>
@@ -159,7 +160,7 @@ export const CampaignModalTab = ({
               </div>
             </div>
           </Tab>
-          {/* <Tab
+          <Tab
             title={formatMessage({id: 'Upload CSV file'})}
             className='mr-3 mt-2 fw-bolder text-black'
           >
@@ -223,10 +224,7 @@ export const CampaignModalTab = ({
                             </div>
                           </>
                         ) : (
-                          <div
-                            className='upload-text'
-                            style={{cursor: 'pointer'}}
-                          >
+                          <div className='upload-text' style={{cursor: 'pointer'}}>
                             'Drop CSV file here or click to upload'
                           </div>
                         )}
@@ -236,7 +234,7 @@ export const CampaignModalTab = ({
                 </CSVReader>
               </div>
             </div>
-          </Tab> */}
+          </Tab>
         </Tabs>
       </>
     </>

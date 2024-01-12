@@ -111,6 +111,7 @@ export const CampaignListTableHead = ({
                 totalLeadsCount={item.totalLeadsCount}
                 checkedValue={checkedValue}
                 user={item.user}
+                leadLists={item.leadLists}
                 totalExpectedLeads={item.totalExpectedLeads}
               />
             </>
