@@ -488,6 +488,24 @@ const ToolbarWrapper = () => {
                   />
                 </div>
               </Tab>
+
+              <Tab
+                title={formatMessage({id: 'Referral'})}
+                className='mr-3 mt-2 fw-bolder text-black'
+              >
+                <div className='mt-4'>
+                  <Referral
+                    key={key}
+                    paypalId={paypalId}
+                    referral={referral}
+                    totalEarning={totalEarning}
+                    totalReferred={totalReferred}
+                    setPaypalId={setPaypalId}
+                    totalPaidUsers={totalPaidUsers}
+                    totalTrialUsers={totalTrialUsers}
+                  />
+                </div>
+              </Tab>
             </Tabs>
           </>
         )}
