@@ -1,6 +1,4 @@
 import {Modal} from 'react-bootstrap'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
-import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import '../../styles/_campaign.scss'
 import {useIntl} from 'react-intl'
 import React, {useEffect, useState} from 'react'
@@ -8,7 +6,6 @@ import {
   checkChallenge,
   connectLinkedin,
   getLinkedinMessage,
-  getPlans,
   postLinkedinMessage,
   putLinkedInOTP,
 } from '../../../onboarding/core/_requests'
@@ -17,8 +14,9 @@ import {toast} from 'react-toastify'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {Form, Formik} from 'formik'
 import * as Yup from 'yup'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
 
 export const LinkedInModal = ({
   openLinkedInModal,
@@ -64,6 +62,7 @@ export const LinkedInModal = ({
   const linkedinConnect = async (values: any) => {
     try {
       setEmail(values.linkedinEmail), setPassword(values.linkedinPassword)
+      setResponse('')
       setLoading(true)
       const {
         data: {data, success, errors},
@@ -142,11 +141,10 @@ export const LinkedInModal = ({
           setOpenLinkedInModal(false)
         }
         if (data.linkedInError === 'Invalid Username or Password') {
-          await postLinkedinMessage(data.linkedInError)
           setLoading(false)
           setApiCall(false)
           setResponse(data.linkedInError)
-          await responseCount()
+          await postLinkedinMessage(data.linkedInError)
         }
         if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
@@ -194,6 +192,7 @@ export const LinkedInModal = ({
       setResponse('')
     }, 5000)
   }
+
   return (
     <>
       <Modal show={openLinkedInModal} aria-labelledby='contained-modal-title-vcenter' centered>
@@ -203,7 +202,7 @@ export const LinkedInModal = ({
               <div className='d-flex flex-center '>
                 <div className='text-center'>
                   <>
-                    {!loading && response == '' ? (
+                    {!loading ? (
                       <>
                         <div className='w-100'>
                           <img
@@ -231,38 +230,26 @@ export const LinkedInModal = ({
                       </>
                     ) : (
                       <>
-                        {response != '' ? (
-                          <>
-                            <div className='my-5'>
-                              <span className='fw-bold font-size-20'>
-                                {formatMessage({id: 'Warning'})}
-                              </span>
-                            </div>
-                          </>
-                        ) : (
-                          <>
-                            <>
-                              <span className='fw-bold'>
-                                {formatMessage({id: 'It can take few minutes'})}
-                              </span>
-                              <br />
-                              <div className='mb-5 font-size-14'>
-                                <span className='text-clre88'>
-                                  *
-                                  {formatMessage({
-                                    id: ` Please Don't close the browser or refresh the page`,
-                                  })}
-                                </span>
-                              </div>
-                            </>
-                          </>
-                        )}
+                        <>
+                          <span className='fw-bold'>
+                            {formatMessage({id: 'It can take few minutes'})}
+                          </span>
+                          <br />
+                          <div className='mb-5 font-size-14'>
+                            <span className='text-clre88'>
+                              *
+                              {formatMessage({
+                                id: ` Please Don't close the browser or refresh the page`,
+                              })}
+                            </span>
+                          </div>
+                        </>
                       </>
                     )}
                   </>
                 </div>
               </div>
-              {!loading && response == '' ? (
+              {!loading ? (
                 <div className='col-12 mt-10'>
                   <div className='font-size-14 mb-24px text-dark text-white '>
                     {formatMessage({
@@ -302,19 +289,17 @@ export const LinkedInModal = ({
                             })}
                             isStarRequired={true}
                           />
+                          <div className='mb-2'>
+                            <span style={{color: 'red'}}>{response}</span>
+                          </div>
                           <div className='d-flex'>
                             <div className='me-3 col-12 mb-4'>
-                              <BasicButton
-                                height='40px'
-                                border='none'
-                                color='#006699'
-                                textColor='#FFFFFF'
-                                padding='12px 16px'
-                                width='100'
-                                onClick={formik.handleSubmit}
+                              <button
+                                className='btn d-flex align-items-center justify-content-center custom-button-property w-100 linkedin-login'
                                 disabled={!formik.isValid}
-                                buttonText={formatMessage({id: 'Sign In'})}
-                              />
+                              >
+                                <span>{formatMessage({id: 'Sign In'})}</span>
+                              </button>
                             </div>
                           </div>
                         </Form>
@@ -324,29 +309,17 @@ export const LinkedInModal = ({
                 </div>
               ) : (
                 <>
-                  {response != '' ? (
-                    <>
-                      <div>
-                        <div className='d-flex justify-content-center mt-5'>
-                          <span className='fw-bold font-size-16'>{response}</span>
-                        </div>
+                  <>
+                    <div>
+                      <div className='d-flex justify-content-center'>
+                        <img
+                          src={toAbsoluteUrl('/media/avatars/internal.gif')}
+                          height='250px'
+                          width='225px'
+                        />
                       </div>
-                    </>
-                  ) : (
-                    <>
-                      <>
-                        <div>
-                          <div className='d-flex justify-content-center'>
-                            <img
-                              src={toAbsoluteUrl('/media/avatars/internal.gif')}
-                              height='250px'
-                              width='225px'
-                            />
-                          </div>
-                        </div>
-                      </>
-                    </>
-                  )}
+                    </div>
+                  </>
                 </>
               )}
             </>
@@ -466,29 +439,22 @@ export const LinkedInModal = ({
 
                               <div className='d-flex justify-content-end'>
                                 <div className='me-3'>
-                                  <BasicButton
-                                    height='40px'
-                                    border='none'
-                                    color='#F5F8FA'
-                                    textColor='#7E8299'
-                                    padding='12px 16px'
-                                    onClick={() => {
+                                  <GlobalButton
+                                    buttonText={formatMessage({id: 'Cancel'})}
+                                    buttonType={ButtonTypes.SECONDARY}
+                                    onButtonClick={() => {
                                       setOpenOtpModal(false)
                                       setLoading1(false)
                                     }}
-                                    buttonText='Cancel'
-                                    minWidth={56}
-                                    disabled={loading1}
+                                    isDisable={loading1}
                                   />
                                 </div>
-                                <CustomButton
-                                  isSubmitting={formik.isSubmitting}
-                                  isValid={formik.isValid}
+                                <GlobalButton
                                   buttonText={formatMessage({id: 'Enter'})}
-                                  loading={loading1}
-                                  height={40}
-                                  marginButtom={'m-0'}
-                                  isdisable={loading1}
+                                  buttonType={ButtonTypes.PRIMARY}
+                                  onButtonClick={formik.handleSubmit}
+                                  isDisable={formik.isSubmitting || !formik.isValid || loading1}
+                                  isLoading={loading1}
                                 />
                               </div>
                             </Form>

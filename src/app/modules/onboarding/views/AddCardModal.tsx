@@ -1,19 +1,10 @@
-import {
-  useStripe,
-  useElements,
-  Elements,
-  CardElement,
-  AddressElement,
-} from '@stripe/react-stripe-js'
-import {Stripe, loadStripe} from '@stripe/stripe-js'
-import {Dispatch, SetStateAction, useEffect, useState} from 'react'
+import {useElements, Elements, CardElement, AddressElement} from '@stripe/react-stripe-js'
+import {useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {toast} from 'react-toastify'
 import {Status} from '../../../core/_constants'
-import useGetBillingData from '../../../hooks/useGetBillingData'
 import {useAuth} from '../../auth'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {
   changeCard,
   confirmCardChange,
@@ -23,6 +14,8 @@ import {
 } from '../core/_requests'
 import {PaymentCheckoutElement} from '../components/PaymentCheckoutElement'
 import {CardDetails} from '../../profile/components/CardDetails'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const AddCardModal = ({
   getCardDetails,
@@ -156,12 +149,12 @@ export const AddCardModal = ({
         data: {success, errors, data},
       } = await changeCard(token)
       if (success) {
-        const result = await stripe.confirmCardSetup(data)
+        const result = await stripe.confirmCardSetup(data.setupIntentClientSecret)
 
         if (result.setupIntent?.status === 'succeeded') {
           const {
             data: {data: confirmMessage, success},
-          } = await confirmCardChange()
+          } = await confirmCardChange(data.setupIntentId)
           if (success) {
             setUpdateCardDetails(true)
             toast.success(confirmMessage)
@@ -241,7 +234,7 @@ export const AddCardModal = ({
       backdrop='static'
       keyboard={false}
     >
-      <Modal.Header closeButton>
+      <Modal.Header closeButton className='border-bottom-0'>
         <div className=' d-flex fw-bold'>
           {cardDigits.length > 0 ? (
             billingClick === 'card' ? (
@@ -251,8 +244,10 @@ export const AddCardModal = ({
                 {formatMessage({id: 'Your Card Details'})}
               </h2>
             )
+          ) : paymentClientSecret ? (
+            <h2 className='font-size-16'>{formatMessage({id: 'Payment details'})}</h2>
           ) : (
-            <h2 className='font-size-16 text-white'>{formatMessage({id: 'Payment details'})}</h2>
+            ''
           )}
         </div>
       </Modal.Header>
@@ -284,19 +279,14 @@ export const AddCardModal = ({
                   </div>
 
                   <Modal.Footer>
-                    <BasicButton
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Update Card'})}
-                      height='44px'
-                      color='#4776E6'
-                      textColor='white'
-                      padding='12px 12px'
-                      disabled={!isCardFilled || !stripe || !elements}
-                      onClick={() => {
+                      buttonType={ButtonTypes.PRIMARY}
+                      onButtonClick={() => {
                         handleUpdateCard()
                       }}
-                      btnColor='btn_bg_color'
-                      loading={loading}
-                      minWidth={90}
+                      isDisable={!isCardFilled || !stripe || !elements}
+                      isLoading={loading}
                     />
                   </Modal.Footer>
                 </div>
@@ -310,19 +300,14 @@ export const AddCardModal = ({
                     }}
                   />
                   <Modal.Footer>
-                    <BasicButton
+                    <GlobalButton
                       buttonText={formatMessage({id: 'Update Address'})}
-                      height='44px'
-                      color='#4776E6'
-                      textColor='white'
-                      padding='12px 12px'
-                      disabled={!isCardAddressFilled}
-                      onClick={() => {
+                      buttonType={ButtonTypes.PRIMARY}
+                      onButtonClick={() => {
                         handleAddressChange()
                       }}
-                      btnColor='btn_bg_color'
-                      loading={loading}
-                      minWidth={90}
+                      isDisable={!isCardAddressFilled}
+                      isLoading={loading}
                     />
                   </Modal.Footer>
                 </>
@@ -331,22 +316,17 @@ export const AddCardModal = ({
                   <CardDetails />
                   <Modal.Footer>
                     <div>
-                      <BasicButton
+                      <GlobalButton
                         buttonText={formatMessage({id: 'Pay Now'})}
-                        height='44px'
-                        color='#4776E6'
-                        textColor='white'
-                        padding='12px 12px'
-                        onClick={() => {
+                        buttonType={ButtonTypes.PRIMARY}
+                        onButtonClick={() => {
                           if (billingData?.status === Status.ACTIVE) {
                             proceedToCardPayment(selected, billingData?.currency)
                           } else if (cardDigits && billingData?.status === Status.CANCELED) {
                             proceedToCardRePayment(selected, billingData?.currency)
                           }
                         }}
-                        btnColor='btn_bg_color'
-                        loading={loading}
-                        minWidth={90}
+                        isLoading={loading}
                       />
                     </div>
                   </Modal.Footer>

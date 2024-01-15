@@ -61,37 +61,39 @@ export const CampaignListTableHead = ({
   return (
     <>
       {windowSize.width > 450 ? (
-        <div className='table-responsive'>
-          <table className='table table-hover campaigns-table'>
-            {campaignList.map((item: campaignObject) => (
-              <>
-                <CampaignListTableBody
-                  key={item.campaignId}
-                  name={item.name}
-                  campaignId={item.campaignId}
-                  progressPercent={'40'}
-                  listOfLeads={'1'}
-                  allLeads={'55'}
-                  acceptanceRate={item.acceptanceRate}
-                  replyRate={item.replyRate}
-                  createdAtDate={item.createdAt}
-                  status={item.status}
-                  getCampaignsList={getCampaignsList}
-                  leadlistCount={item.leadlistCount}
-                  totalLeadsCount={item.totalLeadsCount}
-                  checkedValue={checkedValue}
-                  user={item.user}
-                  leadLists={item.leadLists}
-                  totalExpectedLeads={item.totalExpectedLeads}
-                />
-                <div className='mt-5'></div>
-              </>
-            ))}
+        <div className='table-responsive spinner'>
+          <table className='table campaigns-table'>
+            <tbody>
+              {campaignList.map((item: campaignObject) => (
+                <>
+                  <CampaignListTableBody
+                    key={item.campaignId}
+                    name={item.name}
+                    campaignId={item.campaignId}
+                    progressPercent={'40'}
+                    listOfLeads={'1'}
+                    allLeads={'55'}
+                    acceptanceRate={item.acceptanceRate}
+                    replyRate={item.replyRate}
+                    createdAtDate={item.createdAt}
+                    status={item.status}
+                    getCampaignsList={getCampaignsList}
+                    leadlistCount={item.leadlistCount}
+                    totalLeadsCount={item.totalLeadsCount}
+                    checkedValue={checkedValue}
+                    user={item.user}
+                    leadLists={item.leadLists}
+                    totalExpectedLeads={item.totalExpectedLeads}
+                  />
+                  <div className='mt-5'></div>
+                </>
+              ))}
+            </tbody>
           </table>
         </div>
       ) : (
         <div>
-          {campaignsData.map((item: campaignObject) => (
+          {campaignList.map((item: campaignObject) => (
             <>
               <CampaignListTableBody
                 key={item.campaignId}
@@ -100,8 +102,8 @@ export const CampaignListTableHead = ({
                 progressPercent={'40'}
                 listOfLeads={'1'}
                 allLeads={'55'}
-                acceptanceRate={'67'}
-                replyRate={'100'}
+                acceptanceRate={item.acceptanceRate}
+                replyRate={item.replyRate}
                 createdAtDate={item.createdAt}
                 status={item.status}
                 getCampaignsList={getCampaignsList}
@@ -109,6 +111,7 @@ export const CampaignListTableHead = ({
                 totalLeadsCount={item.totalLeadsCount}
                 checkedValue={checkedValue}
                 user={item.user}
+                leadLists={item.leadLists}
                 totalExpectedLeads={item.totalExpectedLeads}
               />
             </>

@@ -5,7 +5,8 @@ import {Link, useLocation} from 'react-router-dom'
 import {resendVerification} from '../core/_requests'
 import {toast} from 'react-toastify'
 import {useEffect, useState} from 'react'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export function EmailVerification() {
   const {formatMessage} = useIntl()
@@ -13,6 +14,7 @@ export function EmailVerification() {
   const location = useLocation()
   const {email} = location.state || ''
   const [domain, setDomain] = useState<string>()
+  const [seconds, setSeconds] = useState(30)
 
   const initialValues = {
     email: '',
@@ -20,6 +22,7 @@ export function EmailVerification() {
 
   const handleResetVerification = async (values: any) => {
     try {
+      setSeconds(30)
       setLinkDisabled(true)
       const {
         data: {data, success, errors},
@@ -52,6 +55,28 @@ export function EmailVerification() {
     }
   }, [email])
 
+  const displayTime = () => {
+    const minutes = Math.floor(seconds / 60)
+    const remainingSeconds = seconds % 60
+
+    const formattedMinutes = String(minutes).padStart(2, '0')
+    const formattedSeconds = String(remainingSeconds).padStart(2, '0')
+
+    return `You can resend verification in ${formattedMinutes}:${formattedSeconds}`
+  }
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (seconds > 0) {
+        setSeconds((prevSeconds) => prevSeconds - 1)
+      } else {
+        clearInterval(interval)
+      }
+    }, 1000)
+
+    return () => clearInterval(interval)
+  }, [seconds])
+
   return (
     <>
       <Formik initialValues={initialValues} onSubmit={handleResetVerification}>
@@ -79,7 +104,7 @@ export function EmailVerification() {
                   fieldType={'text'}
                   placeholder={formatMessage({id: 'Enter Email'})}
                   label={formatMessage({id: 'Email'})}
-                  toolTipText={formatMessage({id: 'GLOBAL.TOOLTIP.LOGIN.EMAIL'})}
+                  isTooltipNotRequired={true}
                   isStarRequired={true}
                 />
                 <div className='d-flex justify-content-center my-8'>
@@ -87,46 +112,38 @@ export function EmailVerification() {
                     <a
                       href={`https://mail.google.com/mail/u/0/#search/from%3A%40dripfunnel.com`}
                       target='_blank'
+                      className='btn d-flex align-items-center justify-content-center custom-button-property btn-with-img gap-2'
                     >
                       {' '}
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Open Gmail'})}
-                        height='40px'
-                        border='1px solid #145DA3'
-                        minWidth={75}
-                        img={'/media/logos/gmail.svg'}
-                        color='#FFFFFF'
-                        textColor='#145DA3'
-                        padding='16px'
-                      />
+                      <img src='/media/logos/gmail.svg' height='18px' />
+                      <span>{formatMessage({id: 'Open Gmail'})}</span>
                     </a>
                   )}
                   {(domain === 'outlook.com' ||
                     domain === 'live.com' ||
                     domain === 'hotmail.com') && (
-                    <a href={`https://outlook.live.com/mail/`} target='_blank'>
+                    <a
+                      href={`https://outlook.live.com/mail/`}
+                      target='_blank'
+                      className='btn d-flex align-items-center justify-content-center custom-button-property btn-with-img gap-2'
+                    >
                       {' '}
-                      <BasicButton
-                        buttonText={formatMessage({id: 'Open Outlook'})}
-                        height='40px'
-                        border='1px solid var(--orange-color)'
-                        color='var(--orange-color)'
-                        textColor='white'
-                        minWidth={75}
-                        hoverColor='var(--orange-hover-color)'
-                        img={'/media/logos/outlook.svg'}
-                      />
+                      <img src='/media/logos/outlook.svg' height='18px' />
+                      <span>{formatMessage({id: 'Open Outlook'})}</span>
                     </a>
                   )}
                 </div>
-                <div className='text-center fw-bold font-size-14 text-black mb-24px'>
-                  <Link
-                    to=''
-                    className={`${isLinkDisabled ? 'disabled link-grey' : 'link-primary'}`}
-                    onClick={() => !isLinkDisabled && formik.handleSubmit()}
-                  >
-                    {formatMessage({id: 'Resend verification link'})}
-                  </Link>
+                <div className='text-center fw-bold font-size-14 text-blue mb-24px d-flex justify-content-center'>
+                  {isLinkDisabled ? (
+                    displayTime()
+                  ) : (
+                    <GlobalButton
+                      buttonText={formatMessage({id: 'Resend verification link'})}
+                      buttonType={ButtonTypes.BUTTON_LINK}
+                      isDisable={isLinkDisabled}
+                      onButtonClick={formik.handleSubmit}
+                    />
+                  )}
                 </div>
                 <div className='text-center fw-bold font-size-14 text-black'>
                   <Link to='/registration/' className='link-primary'>

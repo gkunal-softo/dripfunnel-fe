@@ -86,6 +86,7 @@ const ToolbarWrapper = () => {
   const [userUpdatedAt, setuserUpdatedAt] = useState<string>('')
   const [selectPlanModal, setSelectPlanModal] = useState<boolean>(false)
   const [transactionLoading, setTransactionLoading] = useState(false)
+  const [activeTab, setActiveTab] = useState('Profile')
   // api calling starts
   //Billing API Call
 
@@ -307,6 +308,26 @@ const ToolbarWrapper = () => {
     config.app?.toolbar?.layout,
     config.app?.pageTitle?.display
   )
+
+  const handleTabClick = (tab: any) => {
+    setActiveTab(tab)
+  }
+  useEffect(() => {
+    const tabsContainer = document.getElementsByClassName('setting-tabs-list')[0]
+    if (tabsContainer) {
+      const tabElements = tabsContainer.getElementsByClassName('rb-tabs-item')
+      const selectedTab = Array.from(tabElements).find(
+        (element) => element.textContent === activeTab
+      )
+      if (selectedTab) {
+        const rect = selectedTab.getBoundingClientRect()
+        tabsContainer.scrollTo({
+          left: rect.left - tabsContainer.getBoundingClientRect().left,
+          behavior: 'smooth',
+        })
+      }
+    }
+  }, [activeTab])
   return (
     <div id='kt_app_toolbar' className={clsx('app-toolbar')}>
       <div
@@ -324,7 +345,7 @@ const ToolbarWrapper = () => {
       >
         {location.pathname.includes('settings') && (
           <>
-            <div className='card p-8 w-100'>
+            <div className='card p-md-8 w-100 p-4'>
               <PageHeading
                 title={formatMessage({id: 'Settings'})}
                 description={formatMessage({
@@ -338,24 +359,31 @@ const ToolbarWrapper = () => {
             <Tabs
               activeTab={parseInt(`${tabKey ? tabKey : 1}`)}
               className='font-size-13 pt-4'
-              ulClassName='text-muted  dark-border setting-tabs'
-              activityClassName='bg-primary'
+              ulClassName='text-muted dark-border setting-tabs-list'
+              activityClassName='active-tab'
               onClick={(event, tab) => {
                 setKey(tab)
                 if (tab === 1) {
                   setRunUserDetailsApi(true)
+                  handleTabClick('Profile')
                 } else if (tab === 2) {
                   setRunCardDetailsApi(true)
+                  handleTabClick('Billing')
                 } else if (tab === 3) {
                   setTransactionDetails(true)
-                } else if (tab === 4 && (selected === 'Starter' || selected === 'Professional')) {
+                  handleTabClick('Transactions')
+                } else if (tab === 4 && currentUser?.metadata?.team === 'false') {
                   setSelectPlanModal(true)
-                } else if (tab === 4) {
+                  handleTabClick('Team')
+                } else if (tab === 4 && currentUser?.metadata?.team === 'true') {
                   setTeamTabData(true)
+                  handleTabClick('Team')
                 } else if (tab === 5) {
                   setRunTimezoneApi(true)
+                  handleTabClick('Locale')
                 } else if (tab === 6) {
                   setReferralTabData(true)
+                  handleTabClick('Referral')
                 }
               }}
             >
@@ -365,7 +393,6 @@ const ToolbarWrapper = () => {
               >
                 <div className='mt-4'>
                   <User
-                    key={key}
                     getApiLoading={getApiLoading}
                     setImgName={setImgName}
                     imgName={imgName}
@@ -389,7 +416,6 @@ const ToolbarWrapper = () => {
               >
                 <div className='mt-4'>
                   <Billing
-                    key={key}
                     billingData={billingData}
                     selected={selected}
                     onAccessBillingPortal={onAccessBillingPortal}
@@ -424,10 +450,7 @@ const ToolbarWrapper = () => {
                           alt='lock icon'
                           width={15}
                           className={`me-2  ${
-                            billingData?.productName === 'Starter' ||
-                            billingData?.productName === 'Professional'
-                              ? 'd-block'
-                              : 'd-none'
+                            currentUser?.metadata?.team === 'true' ? 'd-none' : 'd-block'
                           }`}
                           height={15}
                         />
@@ -440,16 +463,16 @@ const ToolbarWrapper = () => {
                   currentUser?.role === 'member' ? 'd-none' : 'd-block'
                 }`}
               >
-                {(billingData?.productName !== 'Starter' ||
-                  billingData?.productName === 'Professional') && (
+                {currentUser?.metadata?.team === 'true' && (
                   <div className='mt-4'>
                     <Team
-                      key={key}
                       userList={userList}
                       pendingUserList={pendingUsersList}
                       getUserList={getUsersList}
                       getPendingUsers={getPendingUserList}
                       billingData={billingData}
+                      runCardDetailsApi={runCardDetailsApi}
+                      runUserDetailsApi={runUserDetailsApi}
                     />
                   </div>
                 )}
@@ -468,6 +491,24 @@ const ToolbarWrapper = () => {
                   />
                 </div>
               </Tab>
+
+              <Tab
+                title={formatMessage({id: 'Referral'})}
+                className='mr-3 mt-2 fw-bolder text-black text-white'
+              >
+                <div className='mt-4'>
+                  <Referral
+                    key={key}
+                    paypalId={paypalId}
+                    referral={referral}
+                    totalEarning={totalEarning}
+                    totalReferred={totalReferred}
+                    setPaypalId={setPaypalId}
+                    totalPaidUsers={totalPaidUsers}
+                    totalTrialUsers={totalTrialUsers}
+                  />
+                </div>
+              </Tab>
             </Tabs>
           </>
         )}
@@ -480,6 +521,9 @@ const ToolbarWrapper = () => {
         setPriceId={setPriceId}
         runCardDetailsApi={runCardDetailsApi}
         runUserDetailsApi={runUserDetailsApi}
+        modalText={formatMessage({
+          id: 'Your current plan (Starter) does not support the Team feature. Please upgrade your subscription to access this.',
+        })}
       ></SelectPlanModal>
     </div>
   )

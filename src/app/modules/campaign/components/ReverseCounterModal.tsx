@@ -1,9 +1,10 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {toast} from 'react-toastify'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {ButtonTypes} from '../../widgets/core/_constants'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 export const ReverseCounterModal = ({
   showCounterModal,
   setShowCounterModal,
@@ -98,7 +99,6 @@ export const ReverseCounterModal = ({
       </div>
     )
   }
-
   return (
     <Modal
       show={showCounterModal}
@@ -110,7 +110,7 @@ export const ReverseCounterModal = ({
         <h3>{formatMessage({id: 'Account setup underway'})}</h3>
       </Modal.Header>
       <Modal.Body className='pb-0'>
-        {timeGap < waitTimeVar && timeGap > 0 && !functionCallBool && (
+        {time < waitTimeVar && time > 0 && !functionCallBool && (
           <>
             <h5 className='fw-normal fw-400 font-size-14'>
               {formatMessage({
@@ -136,7 +136,7 @@ export const ReverseCounterModal = ({
             </div>
           </>
         )}
-        {(timeGap >= waitTimeVar || timeGap <= 0) && !functionCallBool && (
+        {(time >= waitTimeVar || time <= 0) && !functionCallBool && (
           <div>
             <div className='d-flex justify-content-center mb-2'>
               <img
@@ -156,20 +156,15 @@ export const ReverseCounterModal = ({
       </Modal.Body>
       <Modal.Footer
         className={`border-top-0 z-index-1 ${
-          timeGap < waitTimeVar && timeGap > 0 && !functionCallBool ? 'mt-n20' : ''
+          time < waitTimeVar && time > 0 && !functionCallBool ? 'mt-n20' : ''
         }`}
       >
-        <BasicButton
-          height='40px'
-          border='1px solid var(--orange-color)'
-          color='#fff'
-          textColor='var(--orange-color)'
-          padding='12px 16px'
-          onClick={() => {
+        <GlobalButton
+          buttonText={formatMessage({id: 'Ok'})}
+          buttonType={ButtonTypes.PRIMARY}
+          onButtonClick={() => {
             resetTimer()
           }}
-          buttonText='Ok'
-          minWidth={56}
         />
       </Modal.Footer>
     </Modal>

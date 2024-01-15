@@ -48,6 +48,13 @@ function allowedWorkflowActions(
       )
       if (desiredWorkflowAction?.OnlyAllowedAction) {
         if (action_set.has(desiredWorkflowAction?.OnlyAllowedAction)) {
+          for (const action of action_set) {
+            if (desiredWorkflowAction?.NotAllowedActions.includes(action)) {
+              return false
+            } else {
+              return true
+            }
+          }
           return true
         } else {
           return false

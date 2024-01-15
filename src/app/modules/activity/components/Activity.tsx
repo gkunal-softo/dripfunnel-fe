@@ -29,9 +29,10 @@ export function Activity() {
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
-  const [isShieldOn, setIsShieldOn] = useState(Boolean(currentUser?.metadata?.profileShield))
+  const [isShieldOn, setIsShieldOn] = useState(false)
   const [userList, setUserList] = useState<[]>()
   const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
+  const [showTooltip, setShowTooltip] = useState(false)
   const rangeArr = [
     {rangeId: 5, range: 5},
     {rangeId: 10, range: 10},
@@ -82,6 +83,7 @@ export function Activity() {
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
+        setIsShieldOn(activityShieldEnabled)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -102,20 +104,23 @@ export function Activity() {
       setInitialRange(activityControl.range)
     }
   }, [activityControl, userActivityControl])
-
   const handleToggle = async () => {
-    if (isShieldOn) {
-      setIsShieldOn(false)
-      const body: Record<string, number | boolean> = {}
-      body['userActivityLimitId'] = userActivityLimitId
-      body['activityShieldEnabled'] = false
-      updateUserLimit(body)
-    } else {
-      setIsShieldOn(true)
-      const body: Record<string, number | boolean> = {}
-      body['userActivityLimitId'] = userActivityLimitId
-      body['activityShieldEnabled'] = true
-      updateUserLimit(body)
+    if (currentUser?.metadata?.profileShield === 'true') {
+      if (isShieldOn) {
+        setIsShieldOn(false)
+        const body: Record<string, number | boolean> = {}
+        body['userActivityLimitId'] = userActivityLimitId
+        body['activityShieldEnabled'] = false
+        updateUserLimit(body)
+      } else {
+        setIsShieldOn(true)
+        const body: Record<string, number | boolean> = {}
+        body['userActivityLimitId'] = userActivityLimitId
+        body['activityShieldEnabled'] = true
+        updateUserLimit(body)
+      }
+    } else if (currentUser?.metadata?.profileShield === 'false') {
+      return
     }
   }
 
@@ -166,7 +171,7 @@ export function Activity() {
 
   return (
     <>
-      <div className='card p-8'>
+      <div className='card p-md-8 p-4'>
         <PageHeading
           title={formatMessage({id: 'Activity Control'})}
           description={formatMessage({
@@ -322,7 +327,29 @@ export function Activity() {
                       id='custom-switch'
                       checked={isShieldOn}
                       onChange={handleToggle}
+                      className={`${
+                        currentUser?.metadata?.profileShield === 'true'
+                          ? 'shield-toggle-btn-change'
+                          : 'shield-toggle-btn-off'
+                      }`}
+                      onMouseOver={() => {
+                        if (currentUser?.metadata?.profileShield === 'false') {
+                          setShowTooltip(true)
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (currentUser?.metadata?.profileShield === 'false') {
+                          setShowTooltip(false)
+                        }
+                      }}
                     />
+                    {showTooltip && (
+                      <div className='shield-tooltip-toggle'>
+                        {formatMessage({
+                          id: 'Please upgrade your plan to be able to enjoy the benefits of this feature',
+                        })}
+                      </div>
+                    )}
                   </div>
                   <div>
                     <p>

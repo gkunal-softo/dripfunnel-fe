@@ -1,9 +1,10 @@
-import {Form, Modal} from 'react-bootstrap'
+import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useEffect} from 'react'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {useAuth} from '../../auth'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const SelectPlanModal = ({
   selectPlanModal,
@@ -13,6 +14,7 @@ export const SelectPlanModal = ({
   setPriceId,
   runCardDetailsApi,
   runUserDetailsApi,
+  modalText,
 }: {
   selectPlanModal: boolean
   setSelectPlanModal: React.Dispatch<React.SetStateAction<boolean>>
@@ -21,6 +23,7 @@ export const SelectPlanModal = ({
   setPriceId: React.Dispatch<React.SetStateAction<string>>
   runCardDetailsApi: boolean
   runUserDetailsApi: boolean
+  modalText: string
 }) => {
   const {formatMessage} = useIntl()
   const {getBillingDetailsAPI} = useGetBillingData()
@@ -50,21 +53,13 @@ export const SelectPlanModal = ({
             <h2>{formatMessage({id: 'Upgrade plan'})}</h2>
           </Modal.Header>
           <Modal.Body>
-            <div>
-              {formatMessage({
-                id: 'Your current plan (Starter) does not support the Team feature. Please upgrade your subscription to access this.',
-              })}
-            </div>
+            <div>{modalText}</div>
           </Modal.Body>
           <Modal.Footer>
-            <BasicButton
+            <GlobalButton
               buttonText={formatMessage({id: 'Update Subscription'})}
-              border='none'
-              color='#F5F8FA'
-              textColor='#5E6278'
-              minWidth={90}
-              height='40px'
-              onClick={() => {
+              buttonType={ButtonTypes.PRIMARY}
+              onButtonClick={() => {
                 setSelectPlanModal(!selectPlanModal)
                 setShowBillingModal(true)
               }}

@@ -34,7 +34,7 @@ const PageHeading = ({
   return (
     <div className='p-0 text-black'>
       {title && (
-        <div className='font-size-20 fw-bold mt-1 mt-sm-0 text-white text-dark'>
+        <div className='font-size-20 fw-bold mt-3 text-white text-dark'>
           {title}
           {tooltipText ? (
             <span className='ms-1'>
@@ -51,7 +51,7 @@ const PageHeading = ({
             ''
           )}
           {!showDescription && description && (
-            <div className='font-size-14 fw-normal mt-4 mt-sm-0'>{description}</div>
+            <div className='font-size-14 fw-normal'>{description}</div>
           )}
         </div>
       )}
@@ -81,7 +81,7 @@ const PageHeading = ({
         ))}
         {campaignName ? (
           <>
-            <li className='breadcrumb-item  text-dark'>{campaignName}</li>
+            <li className='breadcrumb-item text-muted'>{campaignName}</li>
             <span className='h-1px bullet me-2'></span>
           </>
         ) : (

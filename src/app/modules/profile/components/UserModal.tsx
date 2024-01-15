@@ -3,16 +3,14 @@ import React, {Dispatch, SetStateAction, useState} from 'react'
 import {Form, Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import TextInput from '../../widgets/components/Input/TextInput'
-import {CustomButton} from '../../widgets/components/UI/CustomButton'
 import * as Yup from 'yup'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {addUser, editUser} from '../core/_requests'
-import {Roles, designationOptions} from '../core/_constants'
+import {Roles} from '../core/_constants'
 import {toast} from 'react-toastify'
-import {useAuth} from '../../auth'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
-import {SelectInput} from '../../widgets/components/Input/SelectInput'
+import {ButtonTypes} from '../../widgets/core/_constants'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 
 const initialValues = {
   firstname: '',
@@ -238,27 +236,18 @@ const UserModal = ({
                   </Modal.Body>
                   <Modal.Footer>
                     <div className='d-flex flex-wrap gap-3'>
-                      <BasicButton
+                      <GlobalButton
                         buttonText={formatMessage({id: 'Discard'})}
-                        border='none'
-                        color='#F5F8FA'
-                        textColor='#5E6278'
-                        minWidth={90}
-                        height='40px'
-                        onClick={() => formik.resetForm()}
+                        buttonType={ButtonTypes.SECONDARY}
+                        onButtonClick={() => formik.resetForm()}
                       />
 
-                      <CustomButton
-                        isSubmitting={formik.isSubmitting}
-                        isValid={formik.isValid}
+                      <GlobalButton
                         buttonText={buttonText}
-                        loading={loading}
-                        height={40}
-                        widthLoading={1}
-                        width={1}
-                        margin={'me-0'}
-                        onSubmit={formik.handleSubmit}
-                        marginButtom='0'
+                        buttonType={ButtonTypes.PRIMARY}
+                        isLoading={loading}
+                        isDisable={formik.isSubmitting || !formik.isValid}
+                        onButtonClick={formik.handleSubmit}
                       />
                     </div>
                   </Modal.Footer>

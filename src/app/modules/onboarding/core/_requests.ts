@@ -114,8 +114,8 @@ export const changeCard = (paymentToken: string) => {
   })
 }
 
-export const confirmCardChange = () => {
-  return axios.get(`${API_URL}/billing/confirm-card-change`, {
+export const confirmCardChange = (setupIntentId: string) => {
+  return axios.get(`${API_URL}/billing/confirm-card-change/${setupIntentId}`, {
     validateStatus() {
       return true
     },

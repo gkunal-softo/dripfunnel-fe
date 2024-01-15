@@ -4,12 +4,11 @@ import {useTimeUnit} from '../../../../hooks/useTimeUnit'
 import TextInput from '../../../widgets/components/Input/TextInput'
 import {Form, Formik} from 'formik'
 import {useNavigate, useParams} from 'react-router-dom'
-import {useState} from 'react'
 import {updateCampaignDetails} from '../../core/_requests'
 import {toast} from 'react-toastify'
-import {CustomButton} from '../../../widgets/components/UI/CustomButton'
 import {workingHour} from '../../core/_models'
-import {BasicButton} from '../../../widgets/components/UI/BasicButton'
+import {ButtonTypes} from '../../../widgets/core/_constants'
+import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 
 export const CampaignSettings = ({
   campaignName,
@@ -41,7 +40,6 @@ export const CampaignSettings = ({
   const {getTimeUnit} = useTimeUnit()
   const {campaignId} = useParams()
   const navigate = useNavigate()
-
   const updateCampaignData = async (values: any) => {
     try {
       if (campaignId) {
@@ -73,8 +71,8 @@ export const CampaignSettings = ({
 
   const initialValues = {
     name: '' || campaignName,
-    excludeOtherCampaign: false,
-    excludeTeamCampaign: false,
+    excludeOtherCampaign: true,
+    excludeTeamCampaign: true,
   }
 
   return (
@@ -90,11 +88,11 @@ export const CampaignSettings = ({
             <Form>
               <div className='row p-8 m-0 setting-page campaigns-setting-table mb-8 pb-0'>
                 <div className='col-md-6'>
-                  <table className=''>
-                    <tbody>
-                      <tr>
-                        <td className=''>{formatMessage({id: 'Campaign name'})}</td>
-                        <td className=''>-</td>
+                  <table>
+                    <tbody className='align-top'>
+                      <tr className={`${isCampaignDetails ? 'align-middle' : ''}`}>
+                        <td>{formatMessage({id: 'Campaign name'})}</td>
+                        <td>-</td>
                         <td>
                           {!isCampaignDetails ? (
                             campaignName
@@ -149,7 +147,7 @@ export const CampaignSettings = ({
                 </div>
                 <div className='col-md-6'>
                   <div className='mt-0 fs-6 flex-row mb-md-4 mb-8 '>
-                    <div className='ms-8'>
+                    <div className='ms-md-8'>
                       <div className=' fw-bold mb-1'>
                         {formatMessage({id: 'Do not add a lead to the campaign if:'})}
                       </div>
@@ -183,32 +181,30 @@ export const CampaignSettings = ({
                   </div>
                 </div>
               </div>
-              <div className='d-md-flex justify-content-end button-margin pb-10'>
+              <div className='d-md-flex justify-content-end button-margin'>
                 <div className='d-flex gap-6 justify-content-end w-100'>
                   {!isCampaignDetails && (
                     <>
-                      <BasicButton
+                      <GlobalButton
                         buttonText={formatMessage({id: 'Back'})}
-                        onClick={prevStep}
-                        height='40px'
-                        border='1px solid #ff8f55'
-                        color='white'
-                        textColor='#ff8f55'
-                        padding='12px 24px'
-                        minWidth={52}
+                        buttonType={ButtonTypes.SECONDARY}
+                        onButtonClick={prevStep}
                       />
                     </>
                   )}
-                  <CustomButton
-                    isSubmitting={formik.isSubmitting}
+                  <GlobalButton
                     buttonText={
                       !isCampaignDetails
                         ? formatMessage({id: 'Save & Launch'})
                         : formatMessage({id: 'Save'})
                     }
-                    height={40}
-                    isValid={formik.isValid}
-                    isdisable={isCampaignDetails ? !formik.dirty : false}
+                    buttonType={ButtonTypes.PRIMARY}
+                    onButtonClick={formik.handleSubmit}
+                    isDisable={
+                      formik.isSubmitting ||
+                      !formik.isValid ||
+                      (isCampaignDetails ? !formik.dirty : false)
+                    }
                   />
                 </div>
               </div>

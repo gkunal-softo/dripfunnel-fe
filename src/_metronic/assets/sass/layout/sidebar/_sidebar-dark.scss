@@ -4,11 +4,24 @@
 
 [data-kt-app-layout='dark-sidebar'] {
   .bg-white {
-    background-color: #323248 !important;
+    background-color: #1e1e2d !important;
   }
   .text-white {
     color: #ffffff !important;
   }
+
+  .textInputCheckboxLabel {
+    color: #ffffff !important;
+  }
+
+  .campaigns-table tbody .table-body-fix-text {
+    color: #ffffff !important;
+  }
+
+  .text-muted {
+    color: #ffffff !important;
+  }
+
   .text-black-color {
     color: #000000 !important;
   }
@@ -89,9 +102,9 @@
       }
     }
   }
-  .dark-border {
-    border-color: #272b2e !important;
-  }
+  // .dark-border {
+  //   border-color: #272b2e !important;
+  // }
 
   .text-color-dark-mode {
     color: #383940 !important;

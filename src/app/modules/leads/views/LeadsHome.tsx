@@ -44,6 +44,7 @@ const LeadsHome = () => {
   const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
+  const {setTeamLength} = useAuth()
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
@@ -74,7 +75,10 @@ const LeadsHome = () => {
         if (flag) setLeadList((prev) => [...prev, ...leadListData.data])
       }
       if (usersListData && usersListData.success) {
-        if (flag) setUsersData((prev) => [...prev, ...usersListData.data])
+        if (flag) {
+          setTeamLength(usersListData.data.length)
+          setUsersData((prev) => [...prev, ...usersListData.data])
+        }
       }
       setGetLeadsLoader(false)
       setFlag(false)
@@ -85,25 +89,37 @@ const LeadsHome = () => {
   }
 
   useEffect(() => {
-    didMount.current = false
-    setCurrentPage(1)
-    clearTimeout(debounceTimeout)
-    debounceTimeout = setTimeout(() => {
+    if (didMount.current) {
       handleGetLeads()
-    }, 2000)
+    } else {
+      didMount.current = true
+    }
+  }, [currentPage, campaignId, leadListId, userId])
+
+  useEffect(() => {
+    if (didMount.current) {
+      setCurrentPage(1)
+      clearTimeout(debounceTimeout)
+      debounceTimeout = setTimeout(() => {
+        handleGetLeads()
+      }, 2000)
+    } else {
+      didMount.current = true
+    }
     return () => {
       clearTimeout(debounceTimeout)
     }
   }, [searchLead])
 
   useEffect(() => {
-    if (didMount.current) handleGetLeads()
-    else didMount.current = true
-  }, [currentPage, campaignId, leadListId, userId])
+    if (!didMount.current) {
+      handleGetLeads()
+    }
+  }, [])
 
   return (
     <>
-      <div className='card p-8 mb-4'>
+      <div className='card p-md-8 mb-4 p-4'>
         <PageHeading
           title={formatMessage({id: 'Leads'})}
           description={formatMessage({

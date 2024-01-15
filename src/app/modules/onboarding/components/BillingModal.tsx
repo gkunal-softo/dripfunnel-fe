@@ -2,20 +2,20 @@ import {Dispatch, SetStateAction, useEffect, useRef, useState} from 'react'
 import {Modal} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {updateBillingAccess} from '../../profile/core/_requests'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {ToolTipUI} from '../../widgets/components/UI/ToolTipUI'
 import {toast} from 'react-toastify'
 import {useAuth} from '../../auth'
 import {Toaster} from '../../widgets/components/General/Toaster'
 import {useLocation} from 'react-router-dom'
 import '../styles/onboarding.scss'
-import {getPlans, proceedToProRated} from '../core/_requests'
-import {getLocation} from '../../auth/core/_requests'
-import {FaCheck} from 'react-icons/fa'
+import {proceedToProRated} from '../core/_requests'
 import {PlanCycle} from '../core/_constants'
 import {Status} from '../../../core/_constants'
 import {BillingSummaryModal} from './BillingSummaryModal'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
+import {useGetPlans} from '../../../hooks/useGetPlans'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const BillingModal = ({
   modalShow,
@@ -30,6 +30,7 @@ export const BillingModal = ({
   getBillingDetails?: () => Promise<void>
   onAccessBillingPortal?: () => Promise<void>
 }) => {
+  const {getAllPlans} = useGetPlans()
   const [loading, setLoading] = useState(false)
   const [featureList, setFeatureList] = useState<any>([])
   const [selectedCard, setSelectedCard] = useState<string>('')
@@ -44,6 +45,7 @@ export const BillingModal = ({
   const [isNotAllowedDownGraded, setIsNotAllowedDowngraded] = useState<boolean>(false)
   const [currentPriceId, setCurrentPriceId] = useState<string>('')
   const [isContinueClicked, setIsContinueClicked] = useState<boolean>(false)
+  const [isProceedButtonClicked, setIsProceedButtonClicked] = useState<boolean>(false)
 
   const {
     setBillingData,
@@ -78,24 +80,23 @@ export const BillingModal = ({
     setTaxBeforeCoupon,
     setTotal,
     plans,
-    setPlans,
+    plansCurrency,
   } = useAuth()
 
   useEffect(() => {
-    if (showBillingModal) {
-      if (plans && !billingData) {
-        setCurrencyCode(plans[0]?.currency_code)
-      } else if (plans && billingData) {
-        setCurrencyCode(billingData?.currency?.toUpperCase())
-      }
+    if (plans && !billingData) {
+      setCurrencyCode(plans[0]?.currency_code)
+    } else if (plans && billingData && !isProceedButtonClicked && !showBillingModal) {
+      setCurrencyCode(billingData?.currency?.toUpperCase())
     }
-  }, [showBillingModal])
+  }, [showBillingModal, plans])
 
   useEffect(() => {
     if (showBillingModal && selectedPlan && selectedPlan.length) {
       setIsContinueClicked(false)
       setActive(selectedPlan[0]?.period_unit)
       setSelected(selectedPlan[0]?.title)
+      setIsProceedButtonClicked(false)
     }
   }, [showBillingModal])
 
@@ -110,7 +111,6 @@ export const BillingModal = ({
   }, [active])
 
   const handleCurrencyChange = (event: any) => {
-    setSelectedCurrency(event.target.value)
     setCurrencyCode(event.target.value)
   }
 
@@ -253,38 +253,9 @@ export const BillingModal = ({
     }
   }, [billingData])
 
-  const getAllPlans = async () => {
-    try {
-      const response = await fetch(`https://api.ipify.org/`)
-      const ip: any = await response.text()
-      const {
-        data: {data, success, errors},
-      } = await getPlans(ip, currencyCode)
-      if (success) {
-        if (!billingData) {
-          setCurrencyCode(data[0].currency_code)
-          setSelectedCurrency(data[0].currency_code)
-        }
-        setPlans(data)
-      }
-    } catch (err) {
-      const {
-        data: {data, success, errors},
-      } = await getPlans(undefined, currencyCode)
-      if (success) {
-        if (!billingData) {
-          setCurrencyCode(data[0].currency_code)
-          setSelectedCurrency(data[0].currency_code)
-        }
-        setPlans(data)
-      }
-      console.log(err)
-    }
-  }
-
   useEffect(() => {
     getAllPlans()
-  }, [currencyCode])
+  }, [billingData, currencyCode, selectedCurrency])
 
   useEffect(() => {
     if (showBillingModal) {
@@ -400,6 +371,7 @@ export const BillingModal = ({
             setIsNotAllowedDowngraded(false)
             setActive(billingData?.planCycle)
             setSelected(billingData?.productName)
+
             if (!isContinueClicked && location.pathname.includes('/onboarding')) {
               setActive(selectedPlan[0]?.period_unit)
               setSelected(selectedPlan[0]?.title)
@@ -471,8 +443,8 @@ export const BillingModal = ({
                 <div className='text-right font-size-14 ms-8'>
                   <select
                     id=''
-                    className='form-select currency-width border border-secondary text-dark text-white'
-                    value={selectedCurrency}
+                    className='form-select currency-width border border-secondary text-black text-white'
+                    value={currencyCode}
                     onChange={handleCurrencyChange}
                   >
                     <option value='INR'>{formatMessage({id: 'INR'})}</option>
@@ -493,7 +465,7 @@ export const BillingModal = ({
                           featureItem?.title === selected ? 'selected-card' : 'border border-2'
                         }`}
                       >
-                        <div className='card-body text-white'>
+                        <div className='card-body card-on-zoom'>
                           <div className='card-title'>
                             <div className='d-flex flex-row justify-content-between'>
                               <div className={'price-header'}>{featureItem.title}</div>
@@ -507,10 +479,10 @@ export const BillingModal = ({
                             </div>
                             <div className='price'>
                               <span className={`align-top price-text me-2`}>
-                                {currencyCode === 'INR' ? '₹' : '$'}
+                                {plansCurrency === 'INR' ? '₹' : '$'}
                               </span>
                               <span className='price-text'>
-                                {currencyCode === 'INR' ? (
+                                {plansCurrency === 'INR' ? (
                                   <span className={`price-text`}>
                                     {featureItem.period_unit === PlanCycle.YEARLY ? (
                                       <span className='price-text'>
@@ -578,7 +550,7 @@ export const BillingModal = ({
                                 checkUpgradeStatus(featureItem?.title)
                               }
                             }}
-                            className={`col-10 btn trial-btn text-center  ${
+                            className={`col-10 btn trial-btn text-center ${
                               featureItem?.title === selected ? 'selected-plan' : ''
                             }`}
                           >
@@ -663,9 +635,10 @@ export const BillingModal = ({
           </Modal.Body>
           <Modal.Footer>
             <div className='w-100 d-flex justify-content-md-end justify-content-around gap-6'>
-              <BasicButton
+              <GlobalButton
                 buttonText={formatMessage({id: 'Cancel'})}
-                onClick={() => {
+                buttonType={ButtonTypes.SECONDARY}
+                onButtonClick={() => {
                   setIsUpgradedPlan(false)
                   setIsUpgradedCycle(false)
                   setPlanUpgradRun(false)
@@ -681,26 +654,9 @@ export const BillingModal = ({
                     setSelected(selectedPlan[0]?.title)
                   }
                 }}
-                border='none'
-                color='#F5F8FA'
-                textColor='#5E6278'
-                height='40'
-                padding='12px 22px'
-                minWidth={91}
               />
 
-              <BasicButton
-                disabled={
-                  clicked === null ||
-                  isNotAllowedDownGraded ||
-                  (priceId === currentPriceId &&
-                    !(
-                      billingData?.status === Status.TRIAL ||
-                      billingData?.status === Status.CANCELED ||
-                      billingData?.status === Status.INCOMPLETE_EXPIRED
-                    ) &&
-                    location.pathname.includes('/settings'))
-                }
+              <GlobalButton
                 buttonText={
                   location.pathname.includes('/settings') ||
                   billingData?.status === Status.CANCELED ||
@@ -708,14 +664,8 @@ export const BillingModal = ({
                     ? formatMessage({id: 'Proceed'})
                     : formatMessage({id: 'Continue'})
                 }
-                border='none'
-                color='var(--orange-color)'
-                hoverColor='var(--orange-hover-color)'
-                textColor='#FFFFFF'
-                height='40'
-                padding='12px 24px'
-                minWidth={137}
-                onClick={() => {
+                buttonType={ButtonTypes.PRIMARY}
+                onButtonClick={() => {
                   if (
                     location.pathname.includes('/settings') ||
                     location.pathname.includes('/campaigns')
@@ -730,13 +680,25 @@ export const BillingModal = ({
                     setShowBillingSummary(true)
                     setInvalidCoupon('')
                     setCouponCode('')
+                    setIsProceedButtonClicked(true)
                   } else {
                     setPropeties()
                     setShowBillingModal(false)
                     setIsContinueClicked(true)
                   }
                 }}
-                loading={loading}
+                isLoading={loading}
+                isDisable={
+                  clicked === null ||
+                  isNotAllowedDownGraded ||
+                  (priceId === currentPriceId &&
+                    !(
+                      billingData?.status === Status.TRIAL ||
+                      billingData?.status === Status.CANCELED ||
+                      billingData?.status === Status.INCOMPLETE_EXPIRED
+                    ) &&
+                    location.pathname.includes('/settings'))
+                }
               />
             </div>
           </Modal.Footer>

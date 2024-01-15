@@ -9,7 +9,7 @@ export const ToolTipUI = ({tooltipText}: {tooltipText?: string}) => {
         placement='bottom'
         overlay={
           <Tooltip id='tooltip'>
-            <p> {tooltipText}</p>
+            <p className='mb-0'> {tooltipText}</p>
           </Tooltip>
         }
       >

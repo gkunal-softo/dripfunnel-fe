@@ -1,6 +1,6 @@
 .Template-Card-Wrapper {
   box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
+  border-radius: 0.625rem;
 
   .template-card-body {
     padding: 12px 12px 12px 16px;
@@ -160,6 +160,12 @@
   color: var(--plain-black);
 }
 
+@media (max-width: 400px) {
+  .add-step-container {
+    padding-bottom: 36px !important;
+  }
+}
+
 .add-step-content {
   height: 100vh;
   display: flex;
@@ -303,12 +309,13 @@
 }
 
 .template-col {
-  min-width: 256px;
-  max-width: 280px;
-  min-height: 290px;
   flex-grow: 1;
 }
-
+.workflow-template-col {
+  min-width: 220px;
+  max-width: 260px;
+  flex-grow: 1;
+}
 .select-time-unit {
   height: 48px;
   width: 150px;
@@ -493,6 +500,18 @@
 .instructionLine {
   bottom: 4px;
 }
+@media (max-width: 400px) {
+  .instructionLine {
+    bottom: -2px;
+  }
+}
+
+@media (max-width: 400px) {
+  .pb-25px {
+    padding-bottom: 25px !important;
+  }
+}
+
 .workflow-edit-mobile {
   display: flex;
   justify-content: flex-end;
@@ -533,13 +552,16 @@
     right: 2rem;
   }
   .template-col {
-    min-width: 171px;
-    max-width: 208px;
+    min-width: 163px !important;
+    max-width: 200px !important;
   }
   .workflow-edit-mobile {
     display: block;
   }
   .incomplete {
+    width: 75px;
+  }
+  .complete {
     width: 75px;
   }
   .view-text {
@@ -570,9 +592,21 @@
     display: none;
   }
 }
+@media (max-width: 425px) {
+  .incomplete {
+    width: 80px;
+  }
+  .complete {
+    width: 80px;
+  }
+}
 .highlight-empty-msg {
   color: var(--orange-color);
 }
 .accordion-highlight {
   border: 2px solid var(--blue-color);
+}
+.saved-text-select {
+  font-size: 1.075rem !important;
+  line-height: 1.2 !important;
 }

@@ -1,25 +1,27 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
-import {BasicButton} from '../../widgets/components/UI/BasicButton'
 import {useNavigate} from 'react-router'
 import {useAuth} from '../../auth'
-import {getIpAddress, getPlans, provisionResources} from '../../onboarding/core/_requests'
+import {provisionResources} from '../../onboarding/core/_requests'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
 import {updateBillingAccess} from '../../profile/core/_requests'
 import {toast} from 'react-toastify'
 import {Spinner} from '../../widgets/components/General/Spinner'
-import {getLocation} from '../../auth/core/_requests'
 import {Link} from 'react-router-dom'
 import logo from '../../../../_metronic/assets/images/svg/drip-funnel.svg'
 import '../styles/onboarding.scss'
 import {AiOutlineInfoCircle} from 'react-icons/ai'
 import {OverlayTrigger, Tooltip} from 'react-bootstrap'
+import {useGetPlans} from '../../../hooks/useGetPlans'
+import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
+import {ButtonTypes} from '../../widgets/core/_constants'
 
 export const OnboardingPage = () => {
   const {formatMessage} = useIntl()
   const {getBillingDetailsAPI} = useGetBillingData()
-  const [getApiLoading, setApiLoading] = useState(true)
+  const {getAllPlans} = useGetPlans()
+
   const {
     setShowBillingModal,
     setBillingData,
@@ -35,12 +37,13 @@ export const OnboardingPage = () => {
     setSelectedCurrency,
     plans,
     setPlans,
+    plansLoading,
   } = useAuth()
 
   useEffect(() => {
     if (billingData) {
-      setCurrencyCode(billingData.currency.toUpperCase())
-      setSelectedCurrency(billingData.currency.toUpperCase())
+      setCurrencyCode(billingData?.currency.toUpperCase())
+      setSelectedCurrency(billingData?.currency.toUpperCase())
     }
   }, [billingData])
 
@@ -87,50 +90,6 @@ export const OnboardingPage = () => {
     }
   }
 
-  const getAllPlans = async () => {
-    setApiLoading(true)
-    try {
-      const response = await fetch(`https://api.ipify.org/`)
-      const ip: any = await response.text()
-      const {
-        data: {data, success, errors},
-      } = await getPlans(ip, currencyCode)
-
-      if (success) {
-        const defaultPlan = data.filter((plan: any) => {
-          if (plan.currency_code === 'INR') {
-            return plan?.default === 'true'
-          } else if (plan.currency_code === 'USD') {
-            return plan?.default === 'true'
-          }
-        })
-        setPlans(data)
-        setApiLoading(false)
-        setSelectedPlan(defaultPlan)
-      }
-    } catch (err) {
-      const {
-        data: {data, success, errors},
-      } = await getPlans(undefined, currencyCode)
-      if (success) {
-        setCurrencyCode(data[0]?.currency_code)
-        const defaultPlan = data.filter((plan: any) => {
-          if (plan.currency_code === 'INR') {
-            return plan?.default === 'true'
-          } else if (plan.currency_code === 'USD') {
-            return plan?.default === 'true'
-          }
-        })
-        setPlans(data)
-        setSelectedPlan(defaultPlan)
-      }
-      console.log(err)
-      setApiLoading(false)
-    } finally {
-      setApiLoading(false)
-    }
-  }
-
   const continueConnect = async () => {
     try {
       await onUpgradePlan(selectedPlan[0]?.title, selectedPlan[0]?.price_id)
@@ -138,6 +97,7 @@ export const OnboardingPage = () => {
       console.log(err)
     }
   }
+
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
   useEffect(() => {
     const handleResize = () => {
@@ -155,7 +115,7 @@ export const OnboardingPage = () => {
 
   return (
     <>
-      {getApiLoading ? (
+      {plansLoading ? (
         <Spinner placement={true} />
       ) : (
         <>
@@ -256,18 +216,14 @@ export const OnboardingPage = () => {
                     </div>
                     <div className='d-flex flex-row justify-content-end mt-7'>
                       <div>
-                        <BasicButton
+                        <GlobalButton
                           buttonText={formatMessage({id: 'Continue'})}
-                          onClick={() => continueConnect()}
-                          minWidth={89}
-                          height='40px'
-                          color='var(--orange-color)'
-                          hoverColor='var(--orange-hover-color)'
-                          textColor='#FFFFFF'
-                          padding='12px 10px'
-                          disabled={false}
-                          loading={loading}
-                          border='1px solid #F5F8FA'
+                          buttonType={ButtonTypes.PRIMARY}
+                          onButtonClick={() => {
+                            continueConnect()
+                          }}
+                          isLoading={loading}
+                          isDisable={false}
                         />
                       </div>
                     </div>
@@ -330,16 +286,13 @@ export const OnboardingPage = () => {
                       </div>
                       <div className='d-flex flex-row justify-content-end'>
                         <div className='mt-7'>
-                          <BasicButton
+                          <GlobalButton
                             buttonText={formatMessage({id: 'Continue'})}
-                            onClick={() => continueConnect()}
-                            minWidth={89}
-                            height='40px'
-                            color='var(--orange-color)'
-                            hoverColor='var(--orange-hover-color)'
-                            textColor='#fff'
-                            padding='12px 10px'
-                            disabled={false}
+                            buttonType={ButtonTypes.PRIMARY}
+                            onButtonClick={() => {
+                              continueConnect()
+                            }}
+                            isDisable={false}
                           />
                         </div>
                       </div>
