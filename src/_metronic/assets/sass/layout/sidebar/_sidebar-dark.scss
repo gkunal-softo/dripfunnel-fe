@@ -7,49 +7,15 @@
     background-color: #1e1e2d !important;
   }
   .text-white {
-    color: #ffffff !important;
-  }
-
-  .textInputCheckboxLabel {
-    color: #ffffff !important;
+    color: var(--plain-white);
   }
 
   .campaigns-table tbody .table-body-fix-text {
-    color: #ffffff !important;
+    color: var(--plain-white) !important;
   }
 
   .text-muted {
-    color: #ffffff !important;
-  }
-
-  .text-black-color {
-    color: #000000 !important;
-  }
-
-  .time-period {
-    font-size: 14px;
-    font-weight: 600;
-    color: #ffffff;
-    width: 132px;
-    text-align: center;
-    align-items: center;
-  }
-
-  .feature {
-    font-size: 14px;
-    font-weight: 500;
-    color: #ffffff;
-  }
-
-  .price {
-    color: #ffffff;
-    font-size: 16px;
-  }
-
-  .price-header {
-    font-size: 16px;
-    font-weight: 700;
-    color: #ffffff;
+    color: var(--plain-white) !important;
   }
 
   .dark_bg_white {
@@ -57,6 +23,9 @@
   }
   .btn-bg-white {
     background-color: #1e1e2d !important;
+  }
+  .login-input {
+    background-color: #181c32 !important;
   }
 
   .edit-container {

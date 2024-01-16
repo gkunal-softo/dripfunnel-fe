@@ -397,7 +397,7 @@ export const BillingModal = ({
                   <div
                     className={`${
                       active === PlanCycle.MONTHLY ? 'active-button' : 'inactive-button'
-                    } d-flex justify-content-center time-period`}
+                    } d-flex justify-content-center time-period text-black text-white`}
                     onClick={() => {
                       setActive(PlanCycle.MONTHLY)
                       if (billingData?.status == Status.ACTIVE) {
@@ -410,7 +410,7 @@ export const BillingModal = ({
                   <div
                     className={`${
                       active === PlanCycle.QUARTERLY ? 'active-button' : 'inactive-button'
-                    } d-flex justify-content-center time-period`}
+                    } d-flex justify-content-center time-period text-black text-white`}
                     onClick={() => {
                       setActive(PlanCycle.QUARTERLY)
                       if (billingData?.status == Status.ACTIVE) {
@@ -468,7 +468,9 @@ export const BillingModal = ({
                         <div className='card-body card-on-zoom'>
                           <div className='card-title'>
                             <div className='d-flex flex-row justify-content-between'>
-                              <div className={'price-header'}>{featureItem.title}</div>
+                              <div className={'price-header text-black text-white'}>
+                                {featureItem.title}
+                              </div>
                               {featureItem.title === 'Professional' ? (
                                 <div className={`ps-2 pt-1 most-popular badge rounded-pill`}>
                                   {formatMessage({id: 'Most Popular'})}
@@ -477,7 +479,7 @@ export const BillingModal = ({
                                 ''
                               )}
                             </div>
-                            <div className='price'>
+                            <div className='price text-black text-white'>
                               <span className={`align-top price-text me-2`}>
                                 {plansCurrency === 'INR' ? '₹' : '$'}
                               </span>
@@ -530,7 +532,7 @@ export const BillingModal = ({
                             </div>
                           </div>
                           <div className='card-list'>
-                            <ul className='feature mt-1'>
+                            <ul className='feature mt-1 text-black text-white'>
                               {featureItem?.features?.map((feature: any, featureIndex: number) => (
                                 <li key={featureIndex} className={`my-2`}>
                                   {feature.title}

@@ -9,17 +9,17 @@
     }
   }
   .text-black {
-    color: var(--kt-text-dark) !important;
+    color: var(--plain-black) !important;
   }
   .text-white-color {
-    color: #ffffff !important;
+    color: var(--plain-white) !important;
+  }
+
+  .textInputCheckboxLabel {
+    color: var(--gray-color);
   }
   .credit-button {
-    font-weight: 500;
-    font-size: 10px;
     color: #2b3451 !important;
-    font-style: italic;
-    line-height: 15px;
   }
 
   .edit-container {

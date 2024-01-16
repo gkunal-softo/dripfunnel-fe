@@ -22,9 +22,9 @@ const Navbar = () => {
 
       <div className={clsx('app-navbar-item', itemClass)}>
         <p className='m-1 fw-bold'>
-          <span className='font-size-14 text-black-color'>Hi, </span>
+          <span className='font-size-14 text-black'>Hi, </span>
 
-          <span className='font-size-14 text-black-color'>{currentUser?.firstName}</span>
+          <span className='font-size-14 text-black'>{currentUser?.firstName}</span>
         </p>
       </div>
       <div className={clsx('app-navbar-item', itemClass)}>
