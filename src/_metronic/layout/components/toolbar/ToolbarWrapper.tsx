@@ -214,8 +214,8 @@ const ToolbarWrapper = () => {
       if (success) {
         setTotalEarning(data.totalEarnings)
         setTotalReferred(data.totalReferred)
-        setTotalPaidUsers(data.user_trail_referred)
-        setTotalTrialUsers(data.user_subscribed_referred)
+        setTotalPaidUsers(data.user_subscribed_referred)
+        setTotalTrialUsers(data.user_trail_referred)
         setReferralTabData(false)
       } else {
         errors?.forEach((error: string) => {
