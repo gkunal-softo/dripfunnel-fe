@@ -315,7 +315,7 @@ export function User({
                           {formatMessage({id: 'LinkedIn credentials'})}
                         </h3>
                       </div>
-                      <div className='font-size-14 text-muted fw-semibold my-3 text-black-color'>
+                      <div className='font-size-14 text-muted fw-semibold my-3 text-black-color '>
                         {formatMessage({
                           id: 'Your LinkedIn credentials are fully encrypted and required to perform automated actions in a background. We do not have direct access and control over your LinkedIn account.',
                         })}
