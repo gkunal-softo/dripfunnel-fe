@@ -26,7 +26,7 @@ export const ConfirmChangePasswordModal = ({
       <Modal.Header closeButton className='border-bottom-0'>
         <h2 className='text-theme-color'>{formatMessage({id: 'Forgot your password?'})}</h2>
       </Modal.Header>
-      <Modal.Body className='py-1 font-size-14 text-dark text-white'>
+      <Modal.Body className='py-1 font-size-14 text-theme-color'>
         <p>{formatMessage({id: "We'll email you a link to reset your password."})}</p>
       </Modal.Body>
       <Modal.Footer className='pt-0 border-top-0'>

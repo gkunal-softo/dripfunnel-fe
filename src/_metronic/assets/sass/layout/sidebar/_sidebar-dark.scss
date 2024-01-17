@@ -4,7 +4,17 @@
 
 [data-kt-app-layout='dark-sidebar'] {
   .bg-white {
-    background-color: #1e1e2d !important;
+    background-color: var(--blue-header-bg-color) !important;
+  }
+  .background-white {
+    background-color: var(--blue-header-background-color) !important;
+  }
+  .linkedin {
+    background-color: var(--blue-header-dark-shade-bg-color) !important ;
+  }
+
+  .header_bg_color {
+    background-color: var(--blue-header-bg-color) !important;
   }
 
   .text-theme-color {
