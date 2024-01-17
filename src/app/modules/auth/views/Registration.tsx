@@ -16,6 +16,7 @@ import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZ
 import {provisionResources} from '../../onboarding/core/_requests'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../widgets/core/_constants'
+import {setReferralCode} from '../core/AuthHelpers'
 
 export function Registration() {
   const {utmValues, handleUtmEvents} = useUtmValidator()
@@ -149,6 +150,23 @@ export function Registration() {
     }
   }
 
+  useEffect(() => {
+    const extractCodeFromURL = () => {
+      const urlParams = new URLSearchParams(window.location.search)
+      const code = urlParams.get('r')
+      return code
+    }
+
+    const saveCodeToLocalStorage = (code: string) => {
+      setReferralCode(code)
+    }
+
+    const code = extractCodeFromURL()
+
+    if (code) {
+      saveCodeToLocalStorage(code)
+    }
+  }, [])
   return (
     <>
       {' '}

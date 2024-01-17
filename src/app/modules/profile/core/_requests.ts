@@ -290,17 +290,20 @@ export const getTransactionData = () => {
 export const updateBillingAccess = (
   planName: string | undefined,
   priceId: string | null,
-  currencyId: string
+  currencyId: string,
+  referralCode?: string
 ) => {
-  return axios.put(
-    `${BILLING_DATA}`,
-    {planName, priceId, currencyId},
-    {
-      validateStatus() {
-        return true
-      },
-    }
-  )
+  const requestData = {
+    planName,
+    priceId,
+    currencyId,
+    ...(referralCode ? {referralCode} : {}),
+  }
+  return axios.put(`${BILLING_DATA}`, requestData, {
+    validateStatus() {
+      return true
+    },
+  })
 }
 export const getPendingUsers = () => {
   return axios.get(`${PENDING_USERS}`, {

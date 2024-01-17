@@ -93,4 +93,43 @@ export function setupAxios(axios: any) {
 //     console.error('AUTH LOCAL STORAGE PARSE ERROR', error)
 //   }
 // }
-export {getAuth, setAuth, removeAuth, AUTH_LOCAL_STORAGE_KEY}
+const REFERRAL_CODE_KEY = 'referralCode'
+const getReferralCode = (): string | undefined => {
+  const lsValue: string | null = localStorage.getItem(REFERRAL_CODE_KEY)
+
+  if (!lsValue) {
+    return
+  }
+
+  try {
+    const refCode: string = JSON.parse(lsValue) as string
+    if (refCode) {
+      return refCode
+    }
+  } catch (error) {
+    console.error('REFERRAL CODE LOCAL STORAGE PARSE ERROR', error)
+  }
+}
+
+const setReferralCode = (code: string) => {
+  if (!localStorage) {
+    return
+  }
+
+  try {
+    const lsValue = JSON.stringify(code)
+
+    localStorage.setItem(REFERRAL_CODE_KEY, lsValue)
+  } catch (error) {
+    console.error('REFERRAL CODE LOCAL STORAGE PARSE ERROR', error)
+  }
+}
+export {
+  getAuth,
+  setAuth,
+  removeAuth,
+  AUTH_LOCAL_STORAGE_KEY,
+  getReferralCode,
+  setReferralCode,
+  REFERRAL_CODE_KEY,
+}
