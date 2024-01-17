@@ -53,9 +53,9 @@ export const DisconnectModal = ({
         centered
       >
         <Modal.Header closeButton className='border-bottom-0'>
-          <h2 className='text-black'>{formatMessage({id: 'Disconnect'})}</h2>
+          <h2 className='text-theme-color'>{formatMessage({id: 'Disconnect'})}</h2>
         </Modal.Header>
-        <Modal.Body className='py-1 font-size-14 text-black'>
+        <Modal.Body className='py-1 font-size-14 text-theme-color'>
           <p>
             {formatMessage({
               id: 'CAUTION! Disconnecting your LinkedIn account is a destructive action. It will halt all your running campaigns, and you will need to re-connect your LinkedIn account to resume. Are you sure you wish to proceed?',

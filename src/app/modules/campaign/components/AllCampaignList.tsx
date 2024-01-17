@@ -233,7 +233,7 @@ export const AllCampaignList = () => {
                       checked={checkedValue}
                       onChange={(e) => handleToggleResponseClick(e)}
                     />
-                    <label className='fw-semibold py-1 text-black text-white'>
+                    <label className='fw-semibold py-1 text-black text-theme-color'>
                       {formatMessage({id: 'Active only'})}
                     </label>
 
@@ -300,7 +300,9 @@ export const AllCampaignList = () => {
                       checked={checkedValue}
                       onChange={(e) => handleToggleResponseClick(e)}
                     />
-                    <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
+                    <label className='fw-semibold py-1 text-theme-color'>
+                      {formatMessage({id: 'Active only'})}
+                    </label>
 
                     <div className='mb-1'>
                       <ToolTipUI

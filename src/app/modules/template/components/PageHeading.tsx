@@ -32,9 +32,9 @@ const PageHeading = ({
   const {formatMessage} = useIntl()
 
   return (
-    <div className='p-0 text-black'>
+    <div className='p-0 text-theme-color'>
       {title && (
-        <div className='font-size-20 fw-bold mt-3 text-white text-dark'>
+        <div className='font-size-20 fw-bold mt-3 '>
           {title}
           {tooltipText ? (
             <span className='ms-1'>
@@ -71,7 +71,7 @@ const PageHeading = ({
             key={`${item.path}${index}`}
           >
             {!item.isSeparator ? (
-              <Link className='text-muted  text-white' to={item.path}>
+              <Link className='text-muted' to={item.path}>
                 {item.title}
               </Link>
             ) : (
@@ -88,9 +88,7 @@ const PageHeading = ({
           ''
         )}
         {breadcrumbTitle !== 'undefined' ? (
-          <li
-            className={`breadcrumb-item text-dark text-white${campaignName ? 'fw-semibold' : ''}`}
-          >
+          <li className={`breadcrumb-item text-theme-color${campaignName ? 'fw-semibold' : ''}`}>
             {breadcrumbTitle}
           </li>
         ) : (

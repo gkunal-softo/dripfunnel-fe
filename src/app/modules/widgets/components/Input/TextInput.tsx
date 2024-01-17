@@ -171,7 +171,7 @@ const TextInput = ({
             />
           )}
           {isCheckbox && (
-            <span className='ms-3 font-size-14 text-black text-white'>
+            <span className='ms-3 font-size-14 text-theme-color'>
               {isImage && <img src={isImageValue} className='pe-3' alt='' />}
               {customText}
               {diffColorText && customText && (

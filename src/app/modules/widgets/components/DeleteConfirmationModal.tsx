@@ -41,9 +41,9 @@ export const DeleteConfirmationModal = ({
           container={ref.current}
         >
           <Modal.Header closeButton className='border-bottom-0 pb-3'>
-            <h2 className='text-black'>{formatMessage({id: headingMessage})}</h2>
+            <h2 className='text-black text-theme-color'>{formatMessage({id: headingMessage})}</h2>
           </Modal.Header>
-          <Modal.Body className='py-1 font-size-14 text-dark text-white'>
+          <Modal.Body className='py-1 font-size-14 text-theme-color'>
             <p>
               {formatMessage({
                 id: description,

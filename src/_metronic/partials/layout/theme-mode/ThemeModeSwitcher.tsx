@@ -44,7 +44,9 @@ const ThemeModeSwitcher = ({
             <span className='fs-7 rounded bg-light px-3 py-2 position-absolute translate-middle-y top-50 end-0'>
               {calculatedMode === 'dark' && (
                 <>
-                  <span className='fs-7 text-gray-500 pe-4'>{formatMessage({id: 'Dark'})}</span>
+                  <span className='fs-7 text-gray-500 text-theme-color pe-4'>
+                    {formatMessage({id: 'Dark'})}
+                  </span>
                   <KTSVG
                     path='/media/icons/duotune/general/gen061.svg'
                     className={clsx('theme-light-hide', toggleBtnIconClass)}

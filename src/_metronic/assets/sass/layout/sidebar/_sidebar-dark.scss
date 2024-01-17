@@ -6,8 +6,9 @@
   .bg-white {
     background-color: #1e1e2d !important;
   }
-  .text-white {
-    color: var(--plain-white);
+
+  .text-theme-color {
+    color: var(--plain-white) !important;
   }
 
   .campaigns-table tbody .table-body-fix-text {
@@ -20,6 +21,17 @@
 
   .text-black-color {
     color: var(--plain-black) !important;
+  }
+
+  .menu-gray-600 .menu-item .menu-link {
+    color: var(--plain-white) !important;
+  }
+  .menu-gray-600 .menu-item .menu-link .menu-title {
+    color: var(--plain-white) !important;
+  }
+
+  .menu-title-gray-700 .menu-item .menu-link .menu-title {
+    color: var(--plain-white) !important;
   }
 
   .dark_bg_white {

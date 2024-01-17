@@ -397,7 +397,7 @@ export const BillingModal = ({
                   <div
                     className={`${
                       active === PlanCycle.MONTHLY ? 'active-button' : 'inactive-button'
-                    } d-flex justify-content-center time-period text-black text-white`}
+                    } d-flex justify-content-center time-period text-theme-color`}
                     onClick={() => {
                       setActive(PlanCycle.MONTHLY)
                       if (billingData?.status == Status.ACTIVE) {
@@ -410,7 +410,7 @@ export const BillingModal = ({
                   <div
                     className={`${
                       active === PlanCycle.QUARTERLY ? 'active-button' : 'inactive-button'
-                    } d-flex justify-content-center time-period text-black text-white`}
+                    } d-flex justify-content-center time-period text-theme-color`}
                     onClick={() => {
                       setActive(PlanCycle.QUARTERLY)
                       if (billingData?.status == Status.ACTIVE) {
@@ -440,10 +440,10 @@ export const BillingModal = ({
                     </div>
                   </div>
                 </div>
-                <div className='text-right font-size-14 ms-8'>
+                <div className='text-right font-size-14 ms-8 '>
                   <select
                     id=''
-                    className='form-select currency-width border border-secondary text-black text-white'
+                    className='form-select currency-width border border-secondary text-theme-color'
                     value={currencyCode}
                     onChange={handleCurrencyChange}
                   >
@@ -459,7 +459,7 @@ export const BillingModal = ({
               <div className='row mx-4 d-flex justify-content-center ' id='onboarding'>
                 {featureList.length > 0 &&
                   featureList.map((featureItem: any, index: number) => (
-                    <div key={index} className={'col-4 text-white'}>
+                    <div key={index} className={'col-4 '}>
                       <div
                         className={`card ${
                           featureItem?.title === selected ? 'selected-card' : 'border border-2'
@@ -468,7 +468,7 @@ export const BillingModal = ({
                         <div className='card-body card-on-zoom'>
                           <div className='card-title'>
                             <div className='d-flex flex-row justify-content-between'>
-                              <div className={'price-header text-black text-white'}>
+                              <div className={'price-header text-theme-color'}>
                                 {featureItem.title}
                               </div>
                               {featureItem.title === 'Professional' ? (
@@ -479,7 +479,7 @@ export const BillingModal = ({
                                 ''
                               )}
                             </div>
-                            <div className='price text-black text-white'>
+                            <div className='price text-theme-color'>
                               <span className={`align-top price-text me-2`}>
                                 {plansCurrency === 'INR' ? '₹' : '$'}
                               </span>
@@ -532,7 +532,7 @@ export const BillingModal = ({
                             </div>
                           </div>
                           <div className='card-list'>
-                            <ul className='feature mt-1 text-black text-white'>
+                            <ul className='feature mt-1 text-theme-color'>
                               {featureItem?.features?.map((feature: any, featureIndex: number) => (
                                 <li key={featureIndex} className={`my-2`}>
                                   {feature.title}

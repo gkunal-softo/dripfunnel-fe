@@ -389,7 +389,7 @@ const ToolbarWrapper = () => {
             >
               <Tab
                 title={formatMessage({id: 'Profile'})}
-                className='mr-3 mt-2 fw-bolder text-dark text-white'
+                className='mr-3 mt-2 fw-bolder text-theme-color'
               >
                 <div className='mt-4'>
                   <User
@@ -410,7 +410,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Billing'})}
-                className={`mr-3 mt-2  fw-bolder text-dark text-white ${
+                className={`mr-3 mt-2  fw-bolder text-theme-color ${
                   currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'
                 }`}
               >
@@ -427,7 +427,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Transactions'})}
-                className={`mr-3 mt-2 fw-bolder text-dark text-white ${
+                className={`mr-3 mt-2 fw-bolder text-theme-color ${
                   currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'
                 }`}
               >
@@ -443,7 +443,7 @@ const ToolbarWrapper = () => {
               <Tab
                 title={
                   (
-                    <div className='d-flex flex-row text-dark text-white'>
+                    <div className='d-flex flex-row text-theme-color'>
                       <div>
                         <img
                           src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
@@ -480,7 +480,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Locale'})}
-                className='mr-3 mt-2 fw-bolder text-dark text-white'
+                className='mr-3 mt-2 fw-bolder text-theme-color'
               >
                 <div className='mt-4'>
                   <Locale
@@ -494,7 +494,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Referral'})}
-                className='mr-3 mt-2 fw-bolder text-black text-white'
+                className='mr-3 mt-2 fw-bolder text-theme-color'
               >
                 <div className='mt-4'>
                   <Referral
