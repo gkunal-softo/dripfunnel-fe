@@ -383,16 +383,18 @@ export const BillingModal = ({
           keyboard={false}
         >
           <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
-            <div className='fw-bold d-flex flex-row justify-content-between align-items-center w-100'>
-              <h2 className='font-size-16 text-black'>
-                {formatMessage({id: 'Upgrade your plan'})}
-              </h2>{' '}
-              <ToolTipUI
-                tooltipText={formatMessage({
-                  id: 'Upgrade your plan to unlock premium features and elevate your experience with enhanced benefits.',
-                })}
-              />
-              <div className='d-flex mx-auto align-items-center'>
+            <div className='fw-bold d-flex flex-column flex-md-row justify-content-between align-items-center w-100'>
+              <div className='d-flex flex-row'>
+                <h2 className='font-size-16 text-black mb-3 mb-md-0'>
+                  {formatMessage({id: 'Upgrade your plan'})}
+                </h2>{' '}
+                <ToolTipUI
+                  tooltipText={formatMessage({
+                    id: 'Upgrade your plan to unlock premium features and elevate your experience with enhanced benefits.',
+                  })}
+                />
+              </div>
+              <div className='d-flex flex-column flex-md-row mx-auto align-items-center'>
                 <div className='d-flex main-block '>
                   <div
                     className={`${
@@ -440,7 +442,7 @@ export const BillingModal = ({
                     </div>
                   </div>
                 </div>
-                <div className='text-right font-size-14 ms-8'>
+                <div className='text-right font-size-14 ms-8 mt-3 mt-md-0'>
                   <select
                     id=''
                     className='form-select currency-width border border-secondary text-black'
@@ -459,7 +461,7 @@ export const BillingModal = ({
               <div className='row mx-4 d-flex justify-content-center' id='onboarding'>
                 {featureList.length > 0 &&
                   featureList.map((featureItem: any, index: number) => (
-                    <div key={index} className={'col-4'}>
+                    <div key={index} className={'col-md-4 col-12 mb-3 mb-md-0'}>
                       <div
                         className={`card ${
                           featureItem?.title === selected ? 'selected-card' : 'border border-2'
