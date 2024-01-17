@@ -107,8 +107,8 @@ export const LinkedInModal = ({
         data: {data, success, errors},
       } = await checkChallenge()
       if (success) {
-        setOpenOtpModal(data.data)
         if (data.data) {
+          setOpenOtpModal(true)
           setOtpString(data.message)
           await postLinkedinMessage(data.linkedInError)
           setRequest(false)
@@ -155,10 +155,12 @@ export const LinkedInModal = ({
           setResponse(data.linkedInError)
           await responseCount()
         }
-        if (data.linkedInError.includes('allow it request')) {
-          // await postLinkedinMessage(data.linkedInError)
+        if (data.linkedInError.includes('allow it request') && data.linkedInOtp == null) {
           setOpenOtpModal(true)
           setRequest(true)
+        } else {
+          setOpenOtpModal(false)
+          setRequest(false)
         }
       }
     } catch (err) {
