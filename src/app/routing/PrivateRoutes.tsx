@@ -15,7 +15,6 @@ import LeadsRoutes from '../modules/leads/LeadsRoutes'
 import CampaignRoutes from '../modules/campaign/CampaignRoutes'
 import TemplateRoutes from '../modules/template/TemplateRoutes'
 import {LoadingPage} from '../modules/onboarding/components/LoadingPage'
-import {Inbox} from '../modules/inbox/components/inbox'
 import InboxRoutes from '../modules/inbox/InboxRoutes'
 
 const PrivateRoutes = () => {
