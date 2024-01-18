@@ -385,7 +385,7 @@ export const BillingModal = ({
           <Modal.Header closeButton className='border-bottom-0 px-8 py-4'>
             <div className='fw-bold d-flex flex-column flex-md-row justify-content-between align-items-center w-100'>
               <div className='d-flex flex-row'>
-                <h2 className='font-size-16 text-theme-color mb-3 mb-md-0'>
+                <h2 className='font-size-16 text-color mb-3 mb-md-0'>
                   {formatMessage({id: 'Upgrade your plan'})}
                 </h2>{' '}
                 <ToolTipUI
@@ -399,7 +399,7 @@ export const BillingModal = ({
                   <div
                     className={`${
                       active === PlanCycle.MONTHLY ? 'active-button' : 'inactive-button'
-                    } d-flex justify-content-center time-period text-theme-color`}
+                    } d-flex justify-content-center time-period text-color`}
                     onClick={() => {
                       setActive(PlanCycle.MONTHLY)
                       if (billingData?.status == Status.ACTIVE) {
@@ -412,7 +412,7 @@ export const BillingModal = ({
                   <div
                     className={`${
                       active === PlanCycle.QUARTERLY ? 'active-button' : 'inactive-button'
-                    } d-flex justify-content-center time-period text-theme-color`}
+                    } d-flex justify-content-center time-period text-color`}
                     onClick={() => {
                       setActive(PlanCycle.QUARTERLY)
                       if (billingData?.status == Status.ACTIVE) {
@@ -445,7 +445,7 @@ export const BillingModal = ({
                 <div className='text-right font-size-14 ms-8 mt-3 mt-md-0'>
                   <select
                     id=''
-                    className='form-select currency-width border border-secondary text-theme-color'
+                    className='form-select currency-width border border-secondary text-color'
                     value={currencyCode}
                     onChange={handleCurrencyChange}
                   >
@@ -470,9 +470,7 @@ export const BillingModal = ({
                         <div className='card-body card-on-zoom'>
                           <div className='card-title'>
                             <div className='d-flex flex-row justify-content-between'>
-                              <div className={'price-header text-theme-color'}>
-                                {featureItem.title}
-                              </div>
+                              <div className={'price-header text-color'}>{featureItem.title}</div>
                               {featureItem.title === 'Professional' ? (
                                 <div className={`ps-2 pt-1 most-popular badge rounded-pill`}>
                                   {formatMessage({id: 'Most Popular'})}
@@ -481,7 +479,7 @@ export const BillingModal = ({
                                 ''
                               )}
                             </div>
-                            <div className='price text-theme-color'>
+                            <div className='price text-color'>
                               <span className={`align-top price-text me-2`}>
                                 {plansCurrency === 'INR' ? '₹' : '$'}
                               </span>
@@ -534,7 +532,7 @@ export const BillingModal = ({
                             </div>
                           </div>
                           <div className='card-list'>
-                            <ul className='feature mt-1 text-theme-color'>
+                            <ul className='feature mt-1 text-color'>
                               {featureItem?.features?.map((feature: any, featureIndex: number) => (
                                 <li key={featureIndex} className={`my-2`}>
                                   {feature.title}

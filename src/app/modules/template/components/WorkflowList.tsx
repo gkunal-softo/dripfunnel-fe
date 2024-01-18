@@ -217,10 +217,8 @@ export const WorkflowList = ({
                       </>
                     ) : (
                       <>
-                        <span className='text-theme-color'>
-                          {formatMessage({id: 'Saved on: '})}{' '}
-                        </span>
-                        <span className='text-theme-color'>
+                        <span className='text-color'>{formatMessage({id: 'Saved on: '})} </span>
+                        <span className='text-color'>
                           {getDateValue(creationDate?.toString())
                             ? getDateValue(creationDate?.toString())
                             : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}

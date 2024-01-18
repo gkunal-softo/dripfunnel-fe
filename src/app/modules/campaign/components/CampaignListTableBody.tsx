@@ -185,7 +185,7 @@ export const CampaignListTableBody = ({
               </div>
               <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
                 {' '}
-                <div className='campaign-name text-theme-color'>{name}</div>
+                <div className='campaign-name text-color'>{name}</div>
                 {user?.linkedin_name && (
                   <div
                     className='
@@ -220,7 +220,7 @@ export const CampaignListTableBody = ({
               </div>
             </div>
             <div className='d-flex text-nowrap'>
-              <div className='font-size-12 text-black new-font-12 text-theme-color'>
+              <div className='font-size-12 text-black new-font-12 text-color'>
                 {formatMessage({id: 'Lists of leads'})}
               </div>
               <div className='mt-n1'>
@@ -243,7 +243,7 @@ export const CampaignListTableBody = ({
                 />
               </div>
 
-              <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14 text-theme-color'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14 text-color'>
                 {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
               </div>
             </div>
@@ -253,7 +253,7 @@ export const CampaignListTableBody = ({
               )}
             </div>
             <div className='d-flex'>
-              <div className='font-size-12 text-black new-font-12 text-theme-color'>
+              <div className='font-size-12 text-black new-font-12 text-color'>
                 {formatMessage({id: 'All leads'})}
               </div>
               <div className='mt-n1'>
@@ -275,12 +275,12 @@ export const CampaignListTableBody = ({
                   width='16px'
                 />
               </div>
-              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-theme-color'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-color'>
                 {acceptanceRate}
               </div>
             </div>
             <div className='d-flex justify-content-start'>
-              <div className='font-size-12 text-black text-nowrap new-font-12 text-theme-color'>
+              <div className='font-size-12 text-black text-nowrap new-font-12 text-color'>
                 {formatMessage({id: 'Acceptance rate'})}
               </div>
               <div className='mt-n1'>
@@ -302,13 +302,13 @@ export const CampaignListTableBody = ({
                   width='18px'
                 />
               </div>
-              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-theme-color'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-color'>
                 {/* {replyRate} */}
                 0.00%
               </div>
             </div>
             <div className='d-flex'>
-              <div className='text-black font-size-12 text-nowrap new-font-12 text-theme-color'>
+              <div className='text-black font-size-12 text-nowrap new-font-12 text-color'>
                 {formatMessage({id: 'Reply rate'})}
               </div>
               <div className='mt-n1'>
@@ -330,14 +330,14 @@ export const CampaignListTableBody = ({
                   width='16px'
                 />
               </div>
-              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-theme-color'>
+              <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-color'>
                 {getDateValue(createdAtDate?.toString())
                   ? getDateValue(createdAtDate?.toString())
                   : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}{' '}
               </div>
             </div>
             <div className='d-flex'>
-              <div className='font-size-12 text-black new-font-12 text-theme-color'>
+              <div className='font-size-12 text-black new-font-12 text-color'>
                 {formatMessage({id: 'Created At'})}
               </div>
               <div className='mt-n1'>
@@ -382,7 +382,7 @@ export const CampaignListTableBody = ({
                   </div>
                 )}
               </div>
-              <div className='ms-1 active-text font-size-12 font-weight-400 text-black new-font-12 text-theme-color'>
+              <div className='ms-1 active-text font-size-12 font-weight-400 text-black new-font-12 text-color'>
                 {campaignStatusString === campaignStatus.ACTIVE
                   ? 'Active'
                   : campaignStatusString === campaignStatus.INACTIVE
@@ -436,7 +436,7 @@ export const CampaignListTableBody = ({
                   width='48px'
                 />
               </div>
-              <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center text-theme-color'>
+              <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center text-color'>
                 {' '}
                 <div>{name}</div>
                 {user?.linkedin_name && (
@@ -530,11 +530,11 @@ export const CampaignListTableBody = ({
                   src={toAbsoluteUrl('/media/campaign/filter.svg')}
                   width='16px'
                 />
-                <span className='fw-bold text-black font-size-12 font-weight-600 text-theme-color'>
+                <span className='fw-bold text-black font-size-12 font-weight-600 text-color'>
                   {leadlistCount}
                 </span>
               </div>
-              <div className='text-black d-flex text-nowrap text-theme-color'>
+              <div className='text-black d-flex text-nowrap text-color'>
                 {formatMessage({id: 'Lists of leads'})}
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -550,7 +550,7 @@ export const CampaignListTableBody = ({
                   src={toAbsoluteUrl('/media/campaign/lead.svg')}
                   width='16px'
                 />
-                <span className='fw-bold text-black font-size-12 font-weight-600 text-theme-color'>
+                <span className='fw-bold text-black font-size-12 font-weight-600 text-color'>
                   {totalLeadsCount} / {totalExpectedLeads} {formatMessage({id: 'Leads'})}
                 </span>
               </div>
@@ -559,7 +559,7 @@ export const CampaignListTableBody = ({
                   <BarLoader color={`var(--orange-color)`} loading={true} width={65} />
                 )}
               </div>
-              <div className='text-black d-flex text-nowrap text-theme-color'>
+              <div className='text-black d-flex text-nowrap text-color'>
                 {formatMessage({id: 'All leads'})}
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -575,11 +575,11 @@ export const CampaignListTableBody = ({
                   src={toAbsoluteUrl('/media/campaign/acceptance_rate.svg')}
                   width='12px'
                 />
-                <span className='fw-bold text-black font-size-12 font-weight-600 text-theme-color'>
+                <span className='fw-bold text-black font-size-12 font-weight-600 text-color'>
                   {acceptanceRate}
                 </span>
               </div>
-              <div className='text-black d-flex text-nowrap text-theme-color'>
+              <div className='text-black d-flex text-nowrap text-color'>
                 {formatMessage({id: 'Acceptance rate'})}
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -595,12 +595,12 @@ export const CampaignListTableBody = ({
                   src={toAbsoluteUrl('/media/campaign/reply_rate.svg')}
                   width='16px'
                 />
-                <span className='fw-bold text-black font-size-12 font-weight-600 text-theme-color'>
+                <span className='fw-bold text-black font-size-12 font-weight-600 text-color'>
                   {/* {replyRate}% */}
                   0.00%
                 </span>
               </div>
-              <div className='text-black d-flex text-nowrap text-theme-color'>
+              <div className='text-black d-flex text-nowrap text-color'>
                 {formatMessage({id: 'Reply rate'})}
                 <ToolTipUI
                   tooltipText={formatMessage({
@@ -616,13 +616,13 @@ export const CampaignListTableBody = ({
                   src={toAbsoluteUrl('/media/campaign/calendar.svg')}
                   width='12px'
                 />
-                <span className='fw-bold text-black font-size-12 font-weight-600 text-nowrap text-theme-color'>
+                <span className='fw-bold text-black font-size-12 font-weight-600 text-nowrap text-color'>
                   {getDateValue(createdAtDate?.toString())
                     ? getDateValue(createdAtDate?.toString())
                     : DateTime.fromISO(createdAtDate).toFormat('dd MMM, yyyy')}
                 </span>
               </div>
-              <div className='text-black d-flex text-nowrap text-theme-color'>
+              <div className='text-black d-flex text-nowrap text-color'>
                 {formatMessage({id: 'Created At'})}
                 <ToolTipUI
                   tooltipText={

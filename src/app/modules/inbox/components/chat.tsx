@@ -412,7 +412,7 @@ export const Chat = () => {
                       <p className='font-size-14 font-weight-400 m-0 text-grey-color text-white'>
                         {formatMessage({id: 'Location:'})}
                       </p>
-                      <p className='font-size-14 font-weight-400 text-black'>
+                      <p className='font-size-14 font-weight-400 text-color'>
                         {formatMessage({id: 'India'})}
                       </p>
                     </div>

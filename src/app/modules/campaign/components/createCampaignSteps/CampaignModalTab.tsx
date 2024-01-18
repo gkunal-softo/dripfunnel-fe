@@ -74,7 +74,7 @@ export const CampaignModalTab = ({
         >
           <Tab
             title={formatMessage({id: 'Linkedin Search URL'})}
-            className={`mr-3 mt-2 fw-bolder text-theme-color`}
+            className={`mr-3 mt-2 fw-bolder text-color`}
           >
             <div>
               <div className='mt-4'>
@@ -140,7 +140,7 @@ export const CampaignModalTab = ({
           </Tab>
           <Tab
             title={formatMessage({id: 'Paste profile URLs'})}
-            className={`mr-3 mt-2 fw-bolder text-theme-color`}
+            className={`mr-3 mt-2 fw-bolder text-color`}
           >
             <div className='mt-4'>
               <div>
@@ -162,7 +162,7 @@ export const CampaignModalTab = ({
           </Tab>
           <Tab
             title={formatMessage({id: 'Upload CSV file'})}
-            className='mr-3 mt-2 fw-bolder text-theme-color'
+            className='mr-3 mt-2 fw-bolder text-color'
           >
             <div className='mt-4'>
               <div className='mb-4'>

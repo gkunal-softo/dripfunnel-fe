@@ -32,7 +32,7 @@ export const AddContactInformationModal = ({
             return (
               <Form>
                 <Modal.Header closeButton className='border-bottom-0 pb-0'>
-                  <div className='font-size-16 font-weight-600 text-theme-color'>
+                  <div className='font-size-16 font-weight-600 text-color'>
                     {formatMessage({id: 'Contact information'})}
                   </div>
                 </Modal.Header>

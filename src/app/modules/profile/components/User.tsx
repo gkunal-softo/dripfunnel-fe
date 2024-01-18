@@ -346,7 +346,7 @@ export function User({
                                   {linkedinName}
                                 </a>
                               </div>
-                              <div className='me-4 text-theme-color'>{linkedinEmail}</div>
+                              <div className='me-4 text-color'>{linkedinEmail}</div>
                             </div>
                             <div className='d-flex justify-content-end col-4'>
                               <GlobalButton

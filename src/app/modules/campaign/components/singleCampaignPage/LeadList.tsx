@@ -121,7 +121,7 @@ export const LeadList = ({
                             height='20px'
                             width='20px'
                           />
-                          <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline text-theme-color'>
+                          <span className='fw-bold font-size-14 font-weight-600 text-decoration-underline text-color'>
                             {formatMessage({id: 'LinkedIn'})}
                           </span>
                         </div>
@@ -276,7 +276,7 @@ export const LeadList = ({
                                 height='20px'
                                 width='20px'
                               />
-                              <span className='fw-bold font-size-12 font-weight-600 text-decoration-underline text-theme-color'>
+                              <span className='fw-bold font-size-12 font-weight-600 text-decoration-underline text-color'>
                                 {formatMessage({id: 'LinkedIn'})}
                               </span>
                             </div>

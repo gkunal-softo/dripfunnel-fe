@@ -32,7 +32,7 @@ const PageHeading = ({
   const {formatMessage} = useIntl()
 
   return (
-    <div className='p-0 text-theme-color'>
+    <div className='p-0 text-color'>
       {title && (
         <div className='font-size-20 fw-bold mt-3 '>
           {title}
@@ -88,7 +88,7 @@ const PageHeading = ({
           ''
         )}
         {breadcrumbTitle !== 'undefined' ? (
-          <li className={`breadcrumb-item text-theme-color${campaignName ? 'fw-semibold' : ''}`}>
+          <li className={`breadcrumb-item text-color${campaignName ? 'fw-semibold' : ''}`}>
             {breadcrumbTitle}
           </li>
         ) : (

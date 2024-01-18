@@ -137,15 +137,15 @@ export const OnboardingPage = () => {
                         <div className='d-flex justify-content-start'>
                           <img src={plant} className='plant mb-1' alt='plant' />
                           <div className='d-flex flex-column mb-2'>
-                            <span className='font-size-20 fw-bold m-0 mb-2 text-white text-dark'>
+                            <span className='font-size-20 fw-bold m-0 mb-2 text-color'>
                               {selectedPlan[0]?.title}
                               {active && (
-                                <span className='mx-2 font-size-16 text-white text-dark'>
+                                <span className='mx-2 font-size-16 text-color'>
                                   ({active.charAt(0).toUpperCase() + active.slice(1) + 'ly'})
                                 </span>
                               )}
                             </span>
-                            <span className='font-size-18 fw-semibold fst-italic text-white text-dark'>
+                            <span className='font-size-18 fw-semibold fst-italic text-color'>
                               {formatMessage({
                                 id: `${selectedPlan[0]?.trial_period} ${selectedPlan[0]?.trial_period_unit} Free trial`,
                               })}
@@ -169,7 +169,7 @@ export const OnboardingPage = () => {
                         </div>
                         <div className='mt-6 pe-8'>
                           {selectedPlan[0]?.features?.map((feature: any, index: number) => (
-                            <li className='plan-list text-white text-dark' key={index}>
+                            <li className='plan-list text-color' key={index}>
                               {feature.title === 'Daily Activity Limit (Full)' ||
                               feature.title === 'Daily Activity Limit (Limited)' ? (
                                 <OverlayTrigger
