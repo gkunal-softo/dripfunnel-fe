@@ -51,10 +51,12 @@ export const AddLeadsModal = ({
 
   const handleProfileUrls = async (formik: any) => {
     const inputText = formik.values.profileURLs
-    const parts: string[] = inputText
+    const parts = inputText
       .split(/(https:\/\/www\.linkedin\.com\/in\/)/)
       .filter((item: string) => item.trim() !== '')
+
     const newFilteredUrls = []
+
     for (let i = 0; i < parts.length; i++) {
       if (parts[i].startsWith('https://www.linkedin.com/in/')) {
         if (i + 1 < parts.length) {
@@ -64,11 +66,13 @@ export const AddLeadsModal = ({
             /[a-zA-Z]/.test(checkProfile[0]) &&
             checkProfile[0].charAt(0) !== '-'
           ) {
-            const firstString = checkProfile[0]
-            if (firstString[firstString.length - 1] === '-') {
-              checkProfile[0] = firstString.slice(0, -1)
+            const profileObject = {
+              profileUrl: parts[i] + checkProfile[0] + '/',
+              firstName: null,
+              lastName: null,
             }
-            newFilteredUrls.push(parts[i] + checkProfile[0])
+
+            newFilteredUrls.push(profileObject)
             i++
           }
         }
@@ -196,7 +200,15 @@ export const AddLeadsModal = ({
 
   const uploadCsvValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
-    csvFile: Yup.string().required('CSV File is required'),
+    csvFile: Yup.array()
+      .of(
+        Yup.object().shape({
+          profileUrl: Yup.string().trim().required('Profile URL is required'),
+          firstName: Yup.string().trim().nullable(),
+          lastName: Yup.string().trim().nullable(),
+        })
+      )
+      .required('CSV File is required'),
   })
 
   const [key, setKey] = useState<number>(1)

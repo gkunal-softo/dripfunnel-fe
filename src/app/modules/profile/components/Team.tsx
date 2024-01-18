@@ -409,9 +409,7 @@ export const Team = ({
                       {pendingUserList.map((user: any, index: number) => (
                         <>
                           <tr key={user.userId}>
-                            <td className='pt-4'>
-                              {user.name} {showUserId}
-                            </td>
+                            <td className='pt-4'>{user.name}</td>
                             <td className=' min-w-175px'>{RolesName[user.role]}</td>
                             <td>
                               {user.email} {user.userId}

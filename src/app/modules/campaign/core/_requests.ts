@@ -72,14 +72,11 @@ export const CreateLeadList = (
     },
   })
 }
-export const AddLeads = (
-  name: string,
-  profileURLs: string[] | CsvDataType[],
-  campaignId: number
-) => {
+
+export const AddLeads = (name: string, profileURLs: CsvDataType[], campaignId: number) => {
   const payload = {
     name: name,
-    profileLinkedInURLs: profileURLs,
+    profileLinkedInURLsData: profileURLs,
     campaignId: campaignId,
   }
   return axios.post(`${ADD_LEADS}`, payload, {

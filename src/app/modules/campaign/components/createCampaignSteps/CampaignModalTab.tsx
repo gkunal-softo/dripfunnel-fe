@@ -193,8 +193,8 @@ export const CampaignModalTab = ({
                       }
                       formattedData.push(obj)
                     }
-                    const csvData = JSON.stringify(formattedData)
-                    formik.setFieldValue('csvFile', csvData)
+
+                    formik.setFieldValue('csvFile', formattedData)
                   }}
                   onDragOver={(event: DragEvent) => {
                     event.preventDefault()
