@@ -150,7 +150,7 @@ export const ReverseCounterModal = ({
                 id: 'Please reach out to our customer support using the link given below',
               })}
             </p>
-            <a href='#'>{formatMessage({id: 'Contact Us'})}</a>
+            <a href='mailto:support@dripfunnel.com'>{formatMessage({id: 'Contact Us'})}</a>
           </div>
         )}
       </Modal.Body>
