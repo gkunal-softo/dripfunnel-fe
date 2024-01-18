@@ -2,7 +2,12 @@ import React, {useState} from 'react'
 import {Modal, Dropdown} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {updateTransferOwnership, getUser, deleteUser, deletePendingInvite} from '../core/_requests'
+import {
+  updateTransferOwnership,
+  getUser,
+  deletePendingInvite,
+  deleteTeamMember,
+} from '../core/_requests'
 import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
 import UserModal from './UserModal'
@@ -81,9 +86,9 @@ export const Team = ({
       setDeleteLoading(true)
       const {
         data: {success, errors},
-      } = await deleteUser(showUserId)
+      } = await deleteTeamMember(showUserId)
       if (success) {
-        toast.success(formatMessage({id: 'User Deleted'}))
+        toast.success(formatMessage({id: 'Team Member Deleted'}))
         getUserList()
       } else {
         errors.forEach((error: string) => {
