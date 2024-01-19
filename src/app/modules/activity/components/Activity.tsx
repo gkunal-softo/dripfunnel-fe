@@ -169,6 +169,12 @@ export function Activity() {
     }
   }, [selectedTeamMember])
 
+  const order = ['views', 'message', 'follows', 'likes', 'endorsements', 'request', 'inMail']
+  const sortedArray = userActivityControl.sort((a, b) => {
+    const orderA = order.indexOf(a[0])
+    const orderB = order.indexOf(b[0])
+    return orderA - orderB
+  })
   return (
     <>
       <div className='card p-md-8 p-4'>
@@ -263,8 +269,8 @@ export function Activity() {
                 <div className='table table-responsive h-100 pt-8'>
                   <Table className='w-100'>
                     <tbody>
-                      {userActivityControl &&
-                        userActivityControl.map(
+                      {sortedArray &&
+                        sortedArray.map(
                           (
                             [activityKey, activityValue]: [
                               activityKey: string,
