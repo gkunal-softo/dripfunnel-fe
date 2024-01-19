@@ -26,6 +26,7 @@ const TIME_ZONE_URL = `${API_URL}/timezones`
 const TRANSACTION_URL = `${API_URL}/billing/transactions`
 const CANCEL_SUBSCRIPTION = `${API_URL}/subscription/cancel`
 const DELETE_USER_PERMANENTLY = `${API_URL}/user/delete`
+const DELETE_TEAM_MEMBER = `${API_URL}/remove-user`
 
 export const profileData = () => {
   return axios.get(`${GET_PROFILE_DATA}`, {
@@ -227,8 +228,8 @@ export const addUser = (data: any) => {
   })
 }
 
-export const deleteUser = (userId: number) => {
-  return axios.delete(`${USERS_DATA}/users/${userId}`, {
+export const deleteTeamMember = (userId: number) => {
+  return axios.delete(`${DELETE_TEAM_MEMBER}/${userId}`, {
     validateStatus() {
       return true
     },
