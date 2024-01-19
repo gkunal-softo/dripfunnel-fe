@@ -53,7 +53,7 @@ export const AddWaitTimeModal = ({
       if (success) {
         setOpenTimeModal(false)
         setdelayTimeLoader(false)
-        toast.success(formatMessage({id: 'Message saved successfully'}))
+        toast.success(formatMessage({id: 'Time gap updated successfully'}))
         getSingleWorkflowData(workflowId)
       } else {
         setOpenTimeModal(false)
