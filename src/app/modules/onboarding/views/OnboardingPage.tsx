@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {useIntl} from 'react-intl'
 import {useNavigate} from 'react-router'
-import {getReferralCode, useAuth} from '../../auth'
+import {useAuth} from '../../auth'
 import {provisionResources} from '../../onboarding/core/_requests'
 import plant from '../../../../_metronic/assets/images/svg/onboarding/plant.svg'
 import useGetBillingData from '../../../hooks/useGetBillingData'
@@ -55,16 +55,10 @@ export const OnboardingPage = () => {
   }
 
   const onUpgradePlan = async (selected: string, price_id: string) => {
-    let referralCode = (await getReferralCode()) ?? undefined
     try {
       setLoading(true)
       const [updateBillingResponse] = await Promise.all([
-        updateBillingAccess(
-          selected,
-          price_id,
-          currencyCode === 'INR' ? 'IN' : 'USD',
-          referralCode
-        ),
+        updateBillingAccess(selected, price_id, currencyCode === 'INR' ? 'IN' : 'USD'),
         provisionResources(),
       ])
       const {
