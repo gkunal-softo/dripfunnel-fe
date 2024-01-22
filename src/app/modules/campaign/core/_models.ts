@@ -115,3 +115,9 @@ export type Analytics = {
   acceptanceRate: string
   replyRate: string
 }
+
+export type CsvDataType = {
+  profileUrl: string
+  firstName: string | null
+  lastName: string | null
+}

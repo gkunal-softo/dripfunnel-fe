@@ -1,5 +1,6 @@
 import axios from 'axios'
 import {serialize} from '../../../core/_util'
+import {CsvDataType} from './_models'
 
 const API_URL = process.env.REACT_APP_BASE_API_URL
 export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
@@ -71,10 +72,11 @@ export const CreateLeadList = (
     },
   })
 }
-export const AddLeads = (name: string, profileURLs: string[], campaignId: number) => {
+
+export const AddLeads = (name: string, profileURLs: CsvDataType[], campaignId: number) => {
   const payload = {
     name: name,
-    profileLinkedInURLs: profileURLs,
+    profileLinkedInURLsData: profileURLs,
     campaignId: campaignId,
   }
   return axios.post(`${ADD_LEADS}`, payload, {

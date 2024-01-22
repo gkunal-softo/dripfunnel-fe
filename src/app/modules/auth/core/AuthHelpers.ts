@@ -93,4 +93,5 @@ export function setupAxios(axios: any) {
 //     console.error('AUTH LOCAL STORAGE PARSE ERROR', error)
 //   }
 // }
+
 export {getAuth, setAuth, removeAuth, AUTH_LOCAL_STORAGE_KEY}

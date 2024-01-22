@@ -182,8 +182,19 @@ export const CampaignModalTab = ({
               <div>
                 <CSVReader
                   onUploadAccepted={(results: any) => {
-                    const csvData = JSON.stringify(results.data.flat())
-                    formik.setFieldValue('csvFile', csvData)
+                    const header = results.data[0]
+                    const formattedData = []
+
+                    for (let i = 1; i < results.data.length; i++) {
+                      const obj: {[key: string]: string | null} = {}
+                      for (let j = 0; j < header.length; j++) {
+                        const value = results.data[i][j] === '' ? null : results.data[i][j]
+                        obj[header[j]] = value
+                      }
+                      formattedData.push(obj)
+                    }
+
+                    formik.setFieldValue('csvFile', formattedData)
                   }}
                   onDragOver={(event: DragEvent) => {
                     event.preventDefault()

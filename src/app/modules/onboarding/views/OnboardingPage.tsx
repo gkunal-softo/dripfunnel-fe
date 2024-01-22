@@ -53,6 +53,7 @@ export const OnboardingPage = () => {
     linkedinEmail: '',
     linkedinPassword: '',
   }
+
   const onUpgradePlan = async (selected: string, price_id: string) => {
     try {
       setLoading(true)
