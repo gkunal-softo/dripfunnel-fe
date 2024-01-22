@@ -279,6 +279,8 @@ export const CustomiseInputBoxesModal = ({
                   <VariablesMoreOption
                     isOpenVariables={isOpenVariables}
                     appendVariableToPrimaryMsg={appendVariableToPrimaryMsg}
+                    primaryCharacterCount={primaryCharacterCount}
+                    getCharacterLimit={getCharacterLimit}
                   />
                 </OutsideClickHandler>
               </div>

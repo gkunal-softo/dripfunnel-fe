@@ -228,7 +228,7 @@ export const AllCampaignList = () => {
                   <div className='d-flex align-items-end gap-3 rounded-1 h-40px font-size-12 rounded-start-0 me-5 pe-1'>
                     <input
                       id='activeOnlyCheckbox'
-                      className='form-check-input custom-checkbox'
+                      className='form-check-input custom-checkbox cursor-pointer'
                       type='checkbox'
                       checked={checkedValue}
                       onChange={(e) => handleToggleResponseClick(e)}
