@@ -50,6 +50,7 @@ export const SelectTimePreferences = ({
           submitStep={submitStep}
           setIsApiCalled={setIsApiCalled}
           campaignName={campaignName}
+          enableSaveBtn={true}
         />
       </div>
     </>

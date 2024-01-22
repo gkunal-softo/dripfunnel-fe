@@ -56,6 +56,7 @@ export const UpdateTimePreferences = ({
           isCampaignDetails={true}
           workingHourId={workingHour?.workingHourId}
           getCampaignData={getCampaignData}
+          enableSaveBtn={false}
         />
       </div>
     </>
