@@ -206,7 +206,7 @@ export const AllCampaignList = () => {
       {windowSize.width > 450 ? (
         <>
           <div className='bg-white bar mb-5'>
-            <div className='title d-md-flex justify-content-md-between p-8'>
+            <div className='title d-md-flex justify-content-md-between p-8 text-color'>
               <PageHeading
                 title={formatMessage({id: 'Campaign'})}
                 description={formatMessage({
@@ -233,7 +233,9 @@ export const AllCampaignList = () => {
                       checked={checkedValue}
                       onChange={(e) => handleToggleResponseClick(e)}
                     />
-                    <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
+                    <label className='fw-semibold py-1 text-black text-color'>
+                      {formatMessage({id: 'Active only'})}
+                    </label>
 
                     <div className='mb-1'>
                       <ToolTipUI
@@ -298,7 +300,9 @@ export const AllCampaignList = () => {
                       checked={checkedValue}
                       onChange={(e) => handleToggleResponseClick(e)}
                     />
-                    <label className='fw-semibold py-1'>{formatMessage({id: 'Active only'})}</label>
+                    <label className='fw-semibold py-1 text-color'>
+                      {formatMessage({id: 'Active only'})}
+                    </label>
 
                     <div className='mb-1'>
                       <ToolTipUI

@@ -19,6 +19,7 @@ export const AnalyticsTabSection = ({
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
   const [activeTab, setActiveTab] = useState('Audience')
+
   useEffect(() => {
     const tabsContainer = document.getElementsByClassName('setting-tabs-list')[0]
     if (tabsContainer) {
@@ -35,6 +36,7 @@ export const AnalyticsTabSection = ({
       }
     }
   }, [activeTab])
+
   return (
     <>
       <Tabs

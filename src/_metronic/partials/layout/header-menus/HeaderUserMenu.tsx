@@ -46,11 +46,11 @@ const HeaderUserMenu: FC = () => {
         </div>
       </div>
 
-      {/* <div className={clsx('app-navbar-item', itemClass)}>
+      <div className={clsx('app-navbar-item', itemClass)}>
         <ThemeModeSwitcher toggleBtnClass={clsx('btn-active-light-primary btn-custom')} />
       </div>
 
-      <Languages /> */}
+      {/* <Languages /> */}
 
       <div className='menu-item px-5 my-1'>
         <Link to='/settings' className='menu-link px-5'>

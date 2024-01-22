@@ -62,7 +62,7 @@ export const CampaignListTableHead = ({
     <>
       {windowSize.width > 450 ? (
         <div className='table-responsive spinner'>
-          <table className='table table-hover campaigns-table'>
+          <table className='table campaigns-table'>
             <tbody>
               {campaignList.map((item: campaignObject) => (
                 <>

@@ -194,7 +194,7 @@ export const CustomiseInputBoxesModal = ({
           container={ref.current}
         >
           <Modal.Header closeButton className='border-bottom-0 py-4 mx-2'>
-            <div className='font-size-16 fw-bold'>
+            <div className='font-size-16 fw-bold text-white'>
               {workflowActionType === 'MESSAGE'
                 ? formatMessage({id: 'Input your Linkedin message'})
                 : workflowActionType === 'SEND_AN_INVITE'

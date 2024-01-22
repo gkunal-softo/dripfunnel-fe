@@ -254,7 +254,7 @@ export const BillingSummaryModal = ({
                       <div className='fw-bold font-size-20 p-2 text-clre88'>
                         {formatMessage({id: 'Upgrading'})}
                       </div>
-                      <div className='p-2 font-size-14 info-card-description'>
+                      <div className='p-2 font-size-14 info-card-description text-black-color'>
                         {formatMessage({
                           id: 'You are upgrading the plan. You will be charged immediately the amount based on the pro-rated charges. The plan will start immediately.',
                         })}
@@ -265,7 +265,7 @@ export const BillingSummaryModal = ({
                       <div className='fw-bold font-size-20 p-2 text-clre88'>
                         {formatMessage({id: 'Downgrading'})}
                       </div>
-                      <div className='px-2 font-size-14 info-card-description'>
+                      <div className='px-2 font-size-14 info-card-description text-black'>
                         {formatMessage({
                           id: `The existing subscription  ${billingData?.productName} - ${
                             billingData?.planCycle + 'ly'

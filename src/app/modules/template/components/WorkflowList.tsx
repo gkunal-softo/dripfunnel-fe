@@ -183,8 +183,10 @@ export const WorkflowList = ({
                     userId && teamId ? (
                       <>
                         <div className='d-flex flex-wrap'>
-                          <div className='me-1'>{formatMessage({id: 'Created by: '})}</div>
-                          <div>
+                          <div className='me-1 text-theme-color'>
+                            {formatMessage({id: 'Created by: '})}
+                          </div>
+                          <div className='text-theme-color'>
                             {userfirstName}
                             <OverlayTrigger
                               placement='top'
@@ -215,8 +217,8 @@ export const WorkflowList = ({
                       </>
                     ) : (
                       <>
-                        {formatMessage({id: 'Saved on: '})}{' '}
-                        <span>
+                        <span className='text-color'>{formatMessage({id: 'Saved on: '})} </span>
+                        <span className='text-color'>
                           {getDateValue(creationDate?.toString())
                             ? getDateValue(creationDate?.toString())
                             : DateTime.fromISO(creationDate).toFormat('dd MMM, yyyy')}

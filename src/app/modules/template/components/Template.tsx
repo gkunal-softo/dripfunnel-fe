@@ -146,7 +146,7 @@ export function Template() {
           <Tabs
             activeTab={1}
             className='font-size-14 mt-5'
-            ulClassName='text-black dark-border setting-tabs'
+            ulClassName='text-color dark-border setting-tabs'
             activityClassName='active-primary'
             onClick={(event, tab) => {
               setKey(tab)
@@ -249,7 +249,7 @@ export function Template() {
           <Tabs
             activeTab={1}
             className='font-size-14 mt-5'
-            ulClassName='text-black dark-border setting-tabs'
+            ulClassName='text-color dark-border setting-tabs'
             activityClassName='active-primary'
             onClick={(event, tab) => {
               setKey(tab)
