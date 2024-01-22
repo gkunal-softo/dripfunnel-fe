@@ -409,7 +409,7 @@ export const Chat = () => {
                   </div>
                   <div className='px-4'>
                     <div>
-                      <p className='font-size-14 font-weight-400 m-0 text-grey-color text-white'>
+                      <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
                         {formatMessage({id: 'Location:'})}
                       </p>
                       <p className='font-size-14 font-weight-400 text-color'>
@@ -417,7 +417,7 @@ export const Chat = () => {
                       </p>
                     </div>
                     <div>
-                      <p className='font-size-14 font-weight-400 m-0 text-grey-color text-white'>
+                      <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
                         {formatMessage({id: 'Status:'})}
                       </p>
                       <select
