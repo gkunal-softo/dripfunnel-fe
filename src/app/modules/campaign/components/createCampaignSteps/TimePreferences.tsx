@@ -317,7 +317,7 @@ export const TimePreferences = ({
                         <div className=' mb-6'>
                           <div className='col-lg-8'>
                             <div className='row'>
-                              <div className='col-lg-6 fv-row d-flex gap-2'>
+                              <div className='col-lg-6 fv-row d-flex gap-2 text-white'>
                                 <TextInput
                                   fieldName={'weekend'}
                                   formik={formik}

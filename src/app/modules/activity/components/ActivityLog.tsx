@@ -262,7 +262,7 @@ export function ActivityLog() {
             {loader && <Spinner background={true} />}
             <div className='p-8'>
               {!recentActivities.length ? (
-                <div className='py-3 no-data-radius color-white'>
+                <div className='no-data-radius color-white'>
                   <NoDataPage
                     noDataText={formatMessage({
                       id: 'There are no activities performed by the platform so far. Please start by creating campaigns to perform automated activity.',

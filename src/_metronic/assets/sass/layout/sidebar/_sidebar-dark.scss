@@ -4,7 +4,44 @@
 
 [data-kt-app-layout='dark-sidebar'] {
   .bg-white {
-    background-color: #323248 !important;
+    background-color: var(--blue-header-bg-color) !important;
+  }
+  .background-white {
+    background-color: var(--blue-header-background-color) !important;
+  }
+  .linkedin {
+    background-color: var(--blue-header-dark-shade-bg-color) !important ;
+  }
+
+  .header_bg_color {
+    background-color: var(--blue-header-bg-color) !important;
+  }
+
+  .text-color {
+    color: var(--plain-white) !important;
+  }
+
+  .campaigns-table tbody .table-body-fix-text {
+    color: var(--plain-white) !important;
+  }
+
+  .text-muted {
+    color: var(--plain-white) !important;
+  }
+
+  .text-black-color {
+    color: var(--plain-black) !important;
+  }
+
+  .menu-gray-600 .menu-item .menu-link {
+    color: var(--plain-white) !important;
+  }
+  .menu-gray-600 .menu-item .menu-link .menu-title {
+    color: var(--plain-white) !important;
+  }
+
+  .menu-title-gray-700 .menu-item .menu-link .menu-title {
+    color: var(--plain-white) !important;
   }
 
   .dark_bg_white {
@@ -12,6 +49,9 @@
   }
   .btn-bg-white {
     background-color: #1e1e2d !important;
+  }
+  .login-input {
+    background-color: #181c32 !important;
   }
 
   .edit-container {
@@ -57,9 +97,9 @@
       }
     }
   }
-  .dark-border {
-    border-color: #272b2e !important;
-  }
+  // .dark-border {
+  //   border-color: #272b2e !important;
+  // }
 
   .text-color-dark-mode {
     color: #383940 !important;
@@ -69,7 +109,7 @@
   .form-select,
   textarea {
     background-color: #181c32;
-    color: #fff !important;
+    // color: #fff !important;
   }
 
   .form-label,

@@ -385,7 +385,7 @@ export const Inbox = () => {
 
                     <div className='d-flex my-5 mx-10'>
                       <img src={toAbsoluteUrl('/media/logos/profile.svg')} alt='like' />
-                      <h1 className='font-size-16 font-weight-600 text-black mt-4 ps-2'>
+                      <h1 className='font-size-16 font-weight-600 text-black mt-4 ps-2 text-color'>
                         {formatMessage({id: 'Mike Jones'})}
                       </h1>
                     </div>
@@ -402,7 +402,7 @@ export const Inbox = () => {
                               height='16px'
                               width='16px'
                             />{' '}
-                            <h1 className='font-size-12 font-weight-400 text-black ps-2'>
+                            <h1 className='font-size-12 font-weight-400 text-black ps-2 text-color'>
                               {formatMessage({id: 'Mike Jones'})}
                             </h1>
                           </div>
@@ -416,7 +416,7 @@ export const Inbox = () => {
                               />{' '}
                             </div>
                             <div className='d-flex flex-column'>
-                              <h1 className='font-size-14 font-weight-600 text-black ps-2'>
+                              <h1 className='font-size-14 font-weight-600 text-black ps-2 text-color'>
                                 {formatMessage({id: 'Mike Jones'})}
                               </h1>
                               <p className='font-size-14 font-weight-400 ps-2'>
@@ -555,12 +555,12 @@ export const Inbox = () => {
                         height='16px'
                         width='16px'
                       />{' '}
-                      <h1 className='font-size-18 font-weight-600 text-black ps-2'>
+                      <h1 className='font-size-18 font-weight-600 text-black ps-2 text-color'>
                         {formatMessage({id: 'Mike Jones'})}
                       </h1>
                     </div>
                     <div>
-                      <p className='font-size-14 font-weight-400 text-black ps-2 text-center'>
+                      <p className='font-size-14 font-weight-400 text-black ps-2 text-center text-color'>
                         {formatMessage({id: 'Content creator, Marketing Strategy'})}
                       </p>
                     </div>
@@ -570,7 +570,7 @@ export const Inbox = () => {
                       <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
                         {formatMessage({id: 'Location:'})}
                       </p>
-                      <p className='font-size-14 font-weight-400 text-black'>{userInfo.location}</p>
+                      <p className='font-size-14 font-weight-400 text-color'>{userInfo.location}</p>
                     </div>
                     <div>
                       <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
@@ -579,7 +579,7 @@ export const Inbox = () => {
                       <select
                         name=''
                         id=''
-                        className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-14 cursor-pointer py-2 status-dropdown text-black'
+                        className='form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-14 cursor-pointer py-2 status-dropdown text-color'
                       >
                         {statusOptions.map(({id, status}: any) => (
                           <option value={id} key={status}>
@@ -592,14 +592,14 @@ export const Inbox = () => {
                       <p className='font-size-14 font-weight-400 m-0 text-grey-color'>
                         {formatMessage({id: 'Active campaign:'})}
                       </p>
-                      <p className='font-size-14 font-weight-400 text-black'>
+                      <p className='font-size-14 font-weight-400 text-color'>
                         {formatMessage({id: 'Lead Gen: India L2, 1-10'})}
                       </p>
                     </div>
                     <div>
                       <div className='input-background p-5 rounded'>
                         <div className='d-flex justify-content-between'>
-                          <p className='font-size-14 font-weight-600 text-black'>
+                          <p className='font-size-14 font-weight-600 text-black '>
                             {formatMessage({id: 'Contact information'})}
                           </p>
                           <img

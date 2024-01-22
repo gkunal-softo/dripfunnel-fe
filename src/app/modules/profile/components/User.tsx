@@ -311,9 +311,7 @@ export function User({
                           alt='img_icon'
                           className='rounded-1'
                         />
-                        <h3 className='ms-3 text-black'>
-                          {formatMessage({id: 'LinkedIn credentials'})}
-                        </h3>
+                        <h3 className='ms-3'>{formatMessage({id: 'LinkedIn credentials'})}</h3>
                       </div>
                       <div className='font-size-14 text-muted fw-semibold my-3'>
                         {formatMessage({
@@ -348,7 +346,7 @@ export function User({
                                   {linkedinName}
                                 </a>
                               </div>
-                              <div className='me-4'>{linkedinEmail}</div>
+                              <div className='me-4 text-color'>{linkedinEmail}</div>
                             </div>
                             <div className='d-flex justify-content-end col-4'>
                               <GlobalButton

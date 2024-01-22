@@ -132,7 +132,7 @@ export const SelectWorkflowPage = ({
             <Tabs
               activeTab={1}
               className='font-size-14'
-              ulClassName='text-black dark-border setting-tabs'
+              ulClassName='text-black  dark-border setting-tabs'
               activityClassName='active-primary initial-width'
               onClick={(event, tab) => {
                 setKey(tab)
@@ -229,8 +229,8 @@ export const SelectWorkflowPage = ({
           ) : (
             <Tabs
               activeTab={1}
-              className='font-size-14'
-              ulClassName='text-black dark-border setting-tabs'
+              className='font-size-14 text-white'
+              ulClassName='dark-border setting-tabs'
               activityClassName='active-primary initial-width'
               onClick={(event, tab) => {
                 setKey(tab)

@@ -1,5 +1,4 @@
 import React, {useEffect, useState} from 'react'
-
 import {useIntl} from 'react-intl'
 import {Dropdown} from 'react-bootstrap'
 import '../styles/leads.scss'
