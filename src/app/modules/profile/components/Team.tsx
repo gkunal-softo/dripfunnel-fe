@@ -189,7 +189,11 @@ export const Team = ({
                       parseInt(currentUser?.metadata?.members, 10) !== 1 &&
                       userList.length >= parseInt(currentUser?.metadata?.members, 10)
                     ) {
-                      toast.error(formatMessage({id: 'Please reach out to our customer support'}))
+                      toast.error(
+                        formatMessage({
+                          id: 'You need to add new team member then please reach out to our customer support.',
+                        })
+                      )
                     } else if (
                       currentUser?.metadata?.members &&
                       parseInt(currentUser?.metadata?.members, 10) == 1
