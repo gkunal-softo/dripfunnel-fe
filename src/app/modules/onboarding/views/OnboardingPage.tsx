@@ -116,7 +116,7 @@ export const OnboardingPage = () => {
 
   return (
     <>
-      {plansLoading ? (
+      {plansLoading && Array.isArray(selectedPlan) && selectedPlan.length === 0 ? (
         <Spinner placement={true} />
       ) : (
         <>
