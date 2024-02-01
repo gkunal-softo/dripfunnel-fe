@@ -34,6 +34,7 @@ export const TimePreferences = ({
   setIsApiCalled,
   campaignName,
   getCampaignData,
+  enableSaveBtn,
 }: {
   timezoneId: number | undefined
   setTimezonId: React.Dispatch<React.SetStateAction<number | undefined>>
@@ -50,6 +51,7 @@ export const TimePreferences = ({
   setIsApiCalled?: React.Dispatch<React.SetStateAction<boolean>> | undefined
   campaignName?: string | undefined
   getCampaignData?: () => void
+  enableSaveBtn: boolean
 }) => {
   const {formatMessage} = useIntl()
   const [timeZoneOptions, setTimezoneOptions] = useState<[]>([])
@@ -351,7 +353,11 @@ export const TimePreferences = ({
                           }
                           buttonType={ButtonTypes.PRIMARY}
                           onButtonClick={formik.handleSubmit}
-                          isDisable={formik.isSubmitting || !formik.isValid || !formik.dirty}
+                          isDisable={
+                            formik.isSubmitting ||
+                            !formik.isValid ||
+                            (enableSaveBtn ? false : !formik.dirty)
+                          }
                         />
                       </div>
                     </div>

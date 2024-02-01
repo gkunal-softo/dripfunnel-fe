@@ -82,7 +82,7 @@ const AddEndNodeDrawer = ({
             <Offcanvas.Title className='text-black'>
               {' '}
               <div className='d-flex justify-content-start align-items-center'>
-                <div className='font-size-16 fw-bold text-white'>
+                <div className='font-size-16 fw-bold text-color'>
                   {formatMessage({id: 'Add Actions'})}
                 </div>
                 <ToolTipUI
@@ -91,7 +91,7 @@ const AddEndNodeDrawer = ({
                   })}
                 />
               </div>
-              <div className='font-size-13 fw-normal text-white'>
+              <div className='font-size-13 fw-normal text-color'>
                 {formatMessage({id: 'You can choose any action which are active.'})}
               </div>
             </Offcanvas.Title>
@@ -233,7 +233,7 @@ const AddEndNodeDrawer = ({
               )}
             </div>
             <div className='d-flex justify-content-start ps-6 py-2'>
-              <div className='font-size-15 text-black text-white fw-bold'>
+              <div className='font-size-15 text-black text-color fw-bold'>
                 {formatMessage({id: 'Conditions:'})}
               </div>
             </div>
