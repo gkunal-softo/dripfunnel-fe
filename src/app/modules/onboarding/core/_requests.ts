@@ -1,17 +1,18 @@
 import axios from 'axios'
 import {BILLING_DATA} from '../../profile/core/_requests'
 const API_URL = process.env.REACT_APP_BASE_API_URL
-const LINKEDIN_CONNECT = `${API_URL}/onboarding/linkedin`
+
+const LINKEDIN_CONNECT = `${API_URL}/auth/onboarding/linkedin`
 
 export const GET_FILE_URL = `${API_URL}/file`
-const GET_PLAN_URL = `${API_URL}/plans`
+const GET_PLAN_URL = `${API_URL}/billing/plans`
 const GET_CHECK_CHALLENGE = `${API_URL}/user/check-challenge`
 const PUT_LINKEDIN_OTP = `${API_URL}/user/setOtp`
 const GET_LINKEDIN_MESSAGE = `${API_URL}/user/get/linkedin-message`
 const POST_LINKEDIN_MESSAGE = `${API_URL}/user/post/linkedin-message`
 const PROCEED_TO_PAYMENT = `${API_URL}/billing/payment`
 const GET_CARD_DETAILS = `${API_URL}/billing/card`
-const PROVISION_RESOURCES = `${API_URL}/onboarding/provision`
+const PROVISION_RESOURCES = `${API_URL}/auth/onboarding/provision`
 const PRO_RATED_PRICE = `${API_URL}/billing/proration`
 const UPDATE_CARD_DETAILS = `${API_URL}/billing/update-card`
 const COUPON_DISCOUNT = `${API_URL}/billing/coupon`

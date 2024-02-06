@@ -2,7 +2,7 @@ import axios from 'axios'
 
 export const API_URL = process.env.REACT_APP_BASE_API_URL
 const GET_NOTIFICATIONS = `${API_URL}/notifications`
-const GET_LOCALE = `${API_URL}/user-meta`
+const GET_LOCALE = `${API_URL}/userMeta`
 export const getNotifications = () => {
   return axios.get(`${GET_NOTIFICATIONS}`, {
     validateStatus() {

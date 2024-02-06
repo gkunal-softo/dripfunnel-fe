@@ -4,7 +4,7 @@ import {serialize} from '../../../core/_util'
 
 const API_URL = process.env.REACT_APP_BASE_API_URL
 
-const ACTIVITY_LOG = `${API_URL}/user-activity`
+const ACTIVITY_LOG = `${API_URL}/activity`
 
 export const getUserActivityLogs = (page: number, campaignId?: number, userId?: number) => {
   const object = {
