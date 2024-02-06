@@ -24,7 +24,7 @@ export const getUserActivity = (userId?: number) => {
   const object = {
     userId,
   }
-  return axios.get(`${API_URL}/activity-limit?${serialize(object)}`, {
+  return axios.get(`${ACTIVITY_LOG}/activity-limit?${serialize(object)}`, {
     validateStatus(status) {
       return true
     },
@@ -39,7 +39,7 @@ export const updateUserActivity = (
     userId: selectedTeamMember,
   }
   return axios.put(
-    `${API_URL}/edit-activity-limit?${serialize(object)}`,
+    `${ACTIVITY_LOG}/edit-activity-limit?${serialize(object)}`,
     {...body},
     {
       validateStatus(status) {
