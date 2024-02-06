@@ -3,10 +3,10 @@ const API_URL = process.env.REACT_APP_BASE_API_URL
 import {serialize} from '../../../core/_util'
 
 export const GET_LEADS_URL = `${API_URL}/leads`
-export const DELETE_LEAD_URL = `${API_URL}/lead`
+export const DELETE_LEAD_URL = `${API_URL}/leads`
 export const EXPORT_LEAD_URL = `${API_URL}/leads/export`
 export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
-export const GET_LEAD_LIST_URL = `${API_URL}/lead-list`
+export const GET_LEAD_LIST_URL = `${API_URL}/leads/lead-list`
 
 export const getAllCampaigns = () => {
   return axios.get(`${GET_CAMPAIGNS_URL}`, {
