@@ -137,7 +137,7 @@ const LeadsHome = () => {
   useEffect(() => {
     if (didMount.current) {
       setCurrentPage(1)
-      console.log('Effect 2', campaignId) ////////
+      
 
       clearTimeout(debounceTimeout)
       debounceTimeout = setTimeout(() => {
