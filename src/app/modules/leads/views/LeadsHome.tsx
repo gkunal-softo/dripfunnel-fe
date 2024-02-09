@@ -18,6 +18,9 @@ const LeadsHome = () => {
   const [currentPage, setCurrentPage] = useState(1)
   const [campaignId, setCampaignId] = useState(0)
   const [leadsCount, setLeadsCount] = useState(0)
+
+  const [statusFilter, setStatusFilter] = useState<string | undefined>('')
+
   const [campaignsData, setCampaignsData] = useState<campaignObject[]>([
     {
       campaignId: 0,
@@ -44,12 +47,30 @@ const LeadsHome = () => {
   const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
-  const {setTeamLength} = useAuth()
+  const {
+    setTeamLength,
+    campaign_Id,
+    setCampaign_Id,
+    status_filter,
+    setStatus_filter,
+    isNavigate,
+    setIsNavigate,
+  } = useAuth()
+
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
+      const statusFilterData = campaign_Id !== 0 ? statusFilter : undefined
       const promises = [
-        getLeads({currentPage, size, searchLead, campaignId, leadListId, userId}),
+        getLeads({
+          currentPage,
+          size,
+          searchLead,
+          campaignId,
+          leadListId,
+          userId,
+          statusFilter: statusFilterData,
+        }),
         getAllCampaigns(),
         getLeadList(),
       ]
@@ -60,6 +81,7 @@ const LeadsHome = () => {
         await Promise.all(promises)
 
       const leadsData = leadsResponse.data
+
       const campaignsData = campaignsResponse.data
       const leadListData = leadListResponse.data
       const usersListData = usersResponse ? usersResponse.data : undefined
@@ -68,11 +90,12 @@ const LeadsHome = () => {
         setLeadsCount(leadsData.data.totalLeadsCount)
         setLeadData(leadsData.data.leads)
       }
+
       if (campaignsData.success) {
-        if (flag) setCampaignsData((prev) => [...prev, ...campaignsData.data])
+        if (flag) setCampaignsData([{name: 'All Campaign', campaignId: 0}, ...campaignsData.data])
       }
       if (leadListData.success) {
-        if (flag) setLeadList((prev) => [...prev, ...leadListData.data])
+        if (flag) setLeadList([{name: 'All Lead List', leadListId: 0}, ...leadListData.data])
       }
       if (usersListData && usersListData.success) {
         if (flag) {
@@ -89,18 +112,36 @@ const LeadsHome = () => {
   }
 
   useEffect(() => {
+    if (!didMount.current) {
+      handleGetLeads()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (isNavigate) {
+      setCampaignId(campaign_Id), setStatusFilter(status_filter)
+      setIsNavigate(false), setCampaignsData(campaignsData.slice(0, 1))
+      setLeadList(leadList.slice(0, 1))
+      setFlag(false)
+    } else {
+      setCampaign_Id(campaignId), setStatus_filter(statusFilter)
+      setIsNavigate(false), setFlag(false)
+    }
     if (didMount.current) {
       handleGetLeads()
     } else {
       didMount.current = true
     }
-  }, [currentPage, campaignId, leadListId, userId])
+  }, [currentPage, campaignId, leadListId, userId, statusFilter])
 
   useEffect(() => {
     if (didMount.current) {
       setCurrentPage(1)
+      console.log('Effect 2', campaignId) ////////
+
       clearTimeout(debounceTimeout)
       debounceTimeout = setTimeout(() => {
+        setFlag(false)
         handleGetLeads()
       }, 2000)
     } else {
@@ -110,12 +151,6 @@ const LeadsHome = () => {
       clearTimeout(debounceTimeout)
     }
   }, [searchLead])
-
-  useEffect(() => {
-    if (!didMount.current) {
-      handleGetLeads()
-    }
-  }, [])
 
   return (
     <>
@@ -142,6 +177,8 @@ const LeadsHome = () => {
         usersData={usersData}
         userId={userId}
         setUserId={setUserId}
+        statusFilter={statusFilter}
+        setStatusFilter={setStatusFilter}
       />
       <LeadTable
         currentPage={currentPage}

@@ -97,7 +97,7 @@ export function Activity() {
 
   useEffect(() => {
     getActivity()
-  }, [])
+  }, [isShieldOn])
   useEffect(() => {
     if (activityControl && userActivityControl) {
       setSliderValues(userActivityControl)

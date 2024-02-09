@@ -23,6 +23,7 @@ export const getLeads = ({
   campaignId,
   leadListId,
   userId,
+  statusFilter,
 }: {
   currentPage: number
   size: number
@@ -30,6 +31,7 @@ export const getLeads = ({
   campaignId: number
   leadListId: number
   userId?: number
+  statusFilter: string | undefined
 }) => {
   const object = {
     page: currentPage,
@@ -38,6 +40,7 @@ export const getLeads = ({
     campaignId: campaignId,
     leadListId: leadListId,
     userId: userId,
+    statusFilter: statusFilter,
   }
   return axios.get(`${GET_LEADS_URL}?${serialize(object)}`, {
     validateStatus() {

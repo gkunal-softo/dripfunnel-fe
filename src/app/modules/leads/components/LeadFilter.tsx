@@ -21,6 +21,8 @@ const LeadFilter = ({
   usersData,
   userId,
   setUserId,
+  statusFilter,
+  setStatusFilter,
 }: {
   searchLead: string
   setSearchLead: React.Dispatch<React.SetStateAction<string>>
@@ -33,15 +35,31 @@ const LeadFilter = ({
   usersData: userObject[]
   userId: number
   setUserId: React.Dispatch<React.SetStateAction<number>>
+  statusFilter: string | undefined
+  setStatusFilter: React.Dispatch<React.SetStateAction<string | undefined>>
 }) => {
   const [leadFilter, setLeadFilter] = useState(false)
   const {formatMessage} = useIntl()
-  const {currentUser, teamLength} = useAuth()
+  const {currentUser, teamLength, campaign_Id} = useAuth()
+  const [statusLock, setStatusLock] = useState(true)
+
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
+    if (value === 0) {
+      setStatusFilter(undefined)
+      setStatusLock(true)
+    } else {
+      setStatusLock(false)
+    }
   }
   const handleLeadListChange = (value: number) => {
     setLeadListId(value)
+    if (value !== 0) {
+      setStatusFilter(undefined)
+      setStatusLock(true)
+    } else {
+      setStatusLock(false)
+    }
   }
   const handleChangeUser = (value: number) => {
     setUserId(value)
@@ -49,6 +67,8 @@ const LeadFilter = ({
   const handleFilter = () => {}
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
   useEffect(() => {
+    setStatusLock(campaign_Id === 0 ? true : false)
+
     const handleResize = () => {
       setWindowSize({width: window.innerWidth})
     }
@@ -133,6 +153,21 @@ const LeadFilter = ({
               </Dropdown.Menu>
             </Dropdown>
           </div> */}
+              <div className='w-140px'>
+                <select
+                  className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  value={statusFilter}
+                  disabled={statusLock}
+                >
+                  <option value='allLeads'>allLeads</option>
+                  <option value='awaiting'>awaiting</option>
+                  <option value='failed'>failed</option>
+                  <option value='paused'>paused</option>
+                  <option value='completed'>completed</option>
+                  <option value='inProgress'>inProgress</option>
+                </select>
+              </div>
               <div className='w-140px'>
                 <select
                   className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
