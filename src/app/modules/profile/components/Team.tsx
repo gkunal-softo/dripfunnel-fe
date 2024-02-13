@@ -164,7 +164,7 @@ export const Team = ({
   }
 
   return (
-    <div className='card row'>
+    <div className='card'>
       <div className='card-body'>
         <div className='row d-flex'>
           <div className='col-md-6 col-12'>
@@ -247,7 +247,7 @@ export const Team = ({
         </div>
         <div className='row'>
           <div className='col-12'>
-            <div className='table table-responsive custom-table mt-4'>
+            <div className='table table-responsive mb-0 custom-table mt-4'>
               <table className='w-100'>
                 <thead>
                   <tr className='custom-thead font-size-12 font-weight-400'>
@@ -399,7 +399,7 @@ export const Team = ({
             </div>
             <div className='row'>
               <div className='col-12'>
-                <div className='table table-responsive custom-table mt-4'>
+                <div className='table table-responsive mb-0 custom-table mt-4'>
                   <table className='w-100'>
                     <thead>
                       <tr className='custom-thead font-size-12 font-weight-400'>
@@ -418,12 +418,12 @@ export const Team = ({
                       {pendingUserList.map((user: any, index: number) => (
                         <>
                           <tr key={user.userId}>
-                            <td className='pt-4'>{user.name}</td>
-                            <td className=' min-w-175px'>{RolesName[user.role]}</td>
-                            <td>
+                            <td className='min-w-175px'>{user.name}</td>
+                            <td className='min-w-175px'>{RolesName[user.role]}</td>
+                            <td className='min-w-175px'>
                               {user.email} {user.userId}
                             </td>
-                            <td>
+                            <td className='min-w-175px'>
                               {(getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
                                 : DateTime.fromISO(user.updatedAt).toFormat('dd MMM, yyyy')) +

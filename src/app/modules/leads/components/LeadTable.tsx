@@ -167,7 +167,7 @@ const LeadTable = ({
                                 </div>
                                 <div className='d-flex justify-content-start flex-column'>
                                   <a
-                                    href={item?.profileLinkedInURL}
+                                    href={item?.navigationUrl}
                                     target='_blank'
                                     className='text-dark fw-bold text-hover-primary fs-6'
                                   >
@@ -300,7 +300,7 @@ const LeadTable = ({
                               />
                               <div className='mt-2 ms-1'>
                                 <a
-                                  href={item?.profileLinkedInURL}
+                                  href={item?.navigationUrl}
                                   target='_blank'
                                   className='text-dark fw-bold text-hover-primary fs-6'
                                 >
