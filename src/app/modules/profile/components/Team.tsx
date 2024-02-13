@@ -247,7 +247,7 @@ export const Team = ({
         </div>
         <div className='row'>
           <div className='col-12'>
-            <div className='table mb-0 custom-table mt-4'>
+            <div className='table table-responsive mb-0 custom-table mt-4'>
               <table className='w-100'>
                 <thead>
                   <tr className='custom-thead font-size-12 font-weight-400'>
@@ -399,7 +399,7 @@ export const Team = ({
             </div>
             <div className='row'>
               <div className='col-12'>
-                <div className='table mb-0 custom-table mt-4'>
+                <div className='table table-responsive mb-0 custom-table mt-4'>
                   <table className='w-100'>
                     <thead>
                       <tr className='custom-thead font-size-12 font-weight-400'>
@@ -454,7 +454,9 @@ export const Team = ({
                                 </div>
                                 {showKebabMenu && user.inviteId === showUserId && (
                                   <div
-                                    className={`card h-120px shadow rounded team-kebab-menu cursor-pointer`}
+                                    className={`card h-120px shadow rounded ${
+                                      index === 0 ? 'team-kebab-menu' : 'kebab-menu-dropdown'
+                                    } cursor-pointer`}
                                   >
                                     <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                       <div
