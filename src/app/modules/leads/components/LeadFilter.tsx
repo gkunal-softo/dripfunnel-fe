@@ -87,7 +87,6 @@ const LeadFilter = ({
   const handleFilter = () => {}
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
   useEffect(() => {
-    console.log('LLLL', campaign_Id)
     setStatusLock(campaign_Id === 0 ? true : false)
 
     const handleResize = () => {
