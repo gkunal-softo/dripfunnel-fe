@@ -50,7 +50,7 @@ export const PaymentCheckoutElement = ({
         setPaymentModal(false)
         return
       }
-      toast.success('Payment Successfully')
+      toast.success(formatMessage({id: 'Payment successfully completed'}))
       setPaymentModal(false)
       getBillingDetails()
       getCardDetails()
