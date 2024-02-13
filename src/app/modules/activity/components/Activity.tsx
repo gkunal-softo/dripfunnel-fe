@@ -153,11 +153,11 @@ export function Activity() {
   }
 
   useEffect(() => {
-    getUsersList()
+    if (currentUser?.role !== Roles.MEMBER) getUsersList()
   }, [])
 
   useEffect(() => {
-    getTeamUsers()
+    if (currentUser?.role !== Roles.MEMBER) getTeamUsers()
   }, [])
 
   useEffect(() => {
