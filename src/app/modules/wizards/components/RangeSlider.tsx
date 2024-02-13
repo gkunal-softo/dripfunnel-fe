@@ -15,6 +15,7 @@ export function RangeSlider({
   selectedTeamMember,
   currentUser,
   teamLength,
+  isShieldOn,
 }: {
   initialValue: number[]
   difference: number
@@ -27,6 +28,7 @@ export function RangeSlider({
   selectedTeamMember: number | undefined
   currentUser: any
   teamLength: number
+  isShieldOn?: boolean
 }) {
   const [value, setValue] = useState<number[]>([10, 15])
   const [initialApiCall, setInitialApiCall] = useState<boolean>(false)
@@ -113,6 +115,7 @@ export function RangeSlider({
         value={value}
         onAfterChange={handleSliderChange}
         minDistance={difference}
+        disabled={isShieldOn}
       />
 
       <div className='custom-slider-bar'>
