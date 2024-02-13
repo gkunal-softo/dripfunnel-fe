@@ -88,7 +88,7 @@
   "GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT.Paused": "Shows the pause leads from all the lead list combined.",
   "GLOBAL.TOOLTIP.CAMPAIGN.CARD_SELECT.Failed": "Shows the fail leads from all the lead list combined.",
   "GLOBAL.TOOLTIP.USER.ADMIN": "The admin holds full access to the platform, managing campaigns and leads, including those of other users, except for billing and transactions.",
-  "GLOBAL.TOOLTIP.USER.MEMBER": "The members can only manage his campaigns and leads.",
+  "GLOBAL.TOOLTIP.USER.MEMBER": "The members can only manage their own campaigns and leads.",
   "GLOBAL.TOOLTIP.USER.ASSIGN_ROLE": "You can assign any role according to your needs.",
   "GLOBAL.TOOLTIP.ACTIVITY_LIMITS": "Control how much activity you want to be performed each day on your LinkedIn account.",
   "Submit": "Submit",
