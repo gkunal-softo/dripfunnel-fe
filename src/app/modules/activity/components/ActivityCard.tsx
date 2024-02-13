@@ -92,7 +92,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
@@ -191,7 +191,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
@@ -292,7 +292,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
@@ -393,7 +393,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
@@ -493,7 +493,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
@@ -594,7 +594,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
@@ -695,7 +695,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
@@ -796,7 +796,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
@@ -864,7 +864,7 @@ export const ActivityCard = ({
                         <p className='fs-6 fw-semibold m-0 pt-3'>
                           &nbsp;{formatMessage({id: 'Email request sent to'})}&nbsp;
                           <span className='text-info'>
-                            <a href={`${activity?.lead?.profileLinkedInURL}`} target='blank'>
+                            <a href={`${activity?.lead?.navigationUrl}`} target='blank'>
                               {activity?.lead?.firstName}
                             </a>
                           </span>{' '}
@@ -964,7 +964,7 @@ export const ActivityCard = ({
                               )}
                               &nbsp;
                               <a
-                                href={`${activity?.lead?.profileLinkedInURL}`}
+                                href={`${activity?.lead?.navigationUrl}`}
                                 target='blank'
                                 className='text-blue font-size-14 font-weight-600'
                               >
