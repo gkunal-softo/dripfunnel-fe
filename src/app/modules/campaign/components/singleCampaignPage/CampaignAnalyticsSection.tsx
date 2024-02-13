@@ -127,7 +127,7 @@ export const CampaignAnalyticsSection = () => {
               createdAtDate='Sep 26, 2023'
               getCampaignData={getCampaignData}
             />
-            <AnalyticsDataCards details={campaignDetails} />
+            <AnalyticsDataCards details={campaignDetails} campaignId={campaignId} />
           </div>
           <div className='bg-white bar'>
             <AnalyticsTabSection campaignData={campaignData} getCampaignData={getCampaignData} />

@@ -97,7 +97,7 @@ export function Activity() {
 
   useEffect(() => {
     getActivity()
-  }, [])
+  }, [isShieldOn])
   useEffect(() => {
     if (activityControl && userActivityControl) {
       setSliderValues(userActivityControl)
@@ -253,6 +253,7 @@ export function Activity() {
                       className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 range-dropdown'
                       onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
                       value={range}
+                      disabled={isShieldOn}
                     >
                       {rangeArr &&
                         rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
@@ -302,6 +303,7 @@ export function Activity() {
                                   selectedTeamMember={selectedTeamMember}
                                   currentUser={currentUser}
                                   teamLength={teamLength}
+                                  isShieldOn={isShieldOn}
                                 />
                               </td>
                               <td>{activityValue.full}</td>
