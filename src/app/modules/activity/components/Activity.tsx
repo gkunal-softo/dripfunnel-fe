@@ -35,7 +35,7 @@ export function Activity() {
   const [showTooltip, setShowTooltip] = useState(false)
   const rangeArr = [
     {rangeId: 5, range: 5},
-    {rangeId: 10, range: 10},
+    // {rangeId: 10, range: 10},
   ]
 
   const handleOnChangeRange = (rangeValue: number) => {
@@ -268,7 +268,14 @@ export function Activity() {
               <div className='position-relative'>
                 {loader && <Spinner />}
                 <div className='table table-responsive h-100 pt-8'>
-                  <Table className='w-100'>
+                  <div className='position-absolute top-0 start-0'>
+                    {isShieldOn && (
+                      <span className='badge bg-primary'>
+                        Activity limits cannot be modified as profile shield is on
+                      </span>
+                    )}
+                  </div>
+                  <Table className={`w-100`}>
                     <tbody>
                       {sortedArray &&
                         sortedArray.map(
