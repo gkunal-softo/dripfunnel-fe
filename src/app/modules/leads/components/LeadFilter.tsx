@@ -9,6 +9,10 @@ import {campaignObject, userObject} from '../../campaign/core/_models'
 import {Roles} from '../../profile/core/_constants'
 import {useAuth} from '../../../../app/modules/auth'
 import {getUserList} from '../../profile/core/_requests'
+import {useLocation, useNavigate} from 'react-router-dom'
+import queryString from 'query-string'
+import {} from 'react-router-dom'
+
 const LeadFilter = ({
   searchLead,
   setSearchLead,
@@ -23,6 +27,10 @@ const LeadFilter = ({
   setUserId,
   statusFilter,
   setStatusFilter,
+  params_campaignId,
+  setParams_campaignId,
+  params_status,
+  setParams_status,
 }: {
   searchLead: string
   setSearchLead: React.Dispatch<React.SetStateAction<string>>
@@ -37,14 +45,25 @@ const LeadFilter = ({
   setUserId: React.Dispatch<React.SetStateAction<number>>
   statusFilter: string | undefined
   setStatusFilter: React.Dispatch<React.SetStateAction<string | undefined>>
+  params_campaignId: number
+  setParams_campaignId: React.Dispatch<React.SetStateAction<number>>
+  params_status: string | undefined
+  setParams_status: React.Dispatch<React.SetStateAction<string | undefined>>
 }) => {
+  const location = useLocation()
+  const queryParams = queryString.parse(location.search)
+  const campaign_Id = Array.isArray(queryParams.campaignId)
+    ? parseInt(queryParams.campaignId[0] || '0')
+    : parseInt(queryParams.campaignId || '0')
+
   const [leadFilter, setLeadFilter] = useState(false)
   const {formatMessage} = useIntl()
-  const {currentUser, teamLength, campaign_Id} = useAuth()
+  const {currentUser, teamLength} = useAuth()
   const [statusLock, setStatusLock] = useState(true)
-
+  const navigate = useNavigate()
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
+
     if (value === 0) {
       setStatusFilter(undefined)
       setStatusLock(true)
@@ -54,6 +73,7 @@ const LeadFilter = ({
   }
   const handleLeadListChange = (value: number) => {
     setLeadListId(value)
+
     if (value !== 0) {
       setStatusFilter(undefined)
       setStatusLock(true)
@@ -67,6 +87,7 @@ const LeadFilter = ({
   const handleFilter = () => {}
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
   useEffect(() => {
+    console.log('LLLL', campaign_Id)
     setStatusLock(campaign_Id === 0 ? true : false)
 
     const handleResize = () => {
@@ -77,6 +98,12 @@ const LeadFilter = ({
 
     return () => {
       window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (campaign_Id) {
+      setStatusLock(false)
     }
   }, [])
 
@@ -156,7 +183,16 @@ const LeadFilter = ({
               <div className='w-140px'>
                 <select
                   className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
-                  onChange={(e) => setStatusFilter(e.target.value)}
+                  onChange={(e) => {
+                    setStatusFilter(e.target.value)
+                    setParams_status(e.target.value)
+                    const queryParams = queryString.parse(location.search)
+                    queryParams.campaignId = campaignId.toString()
+                    queryParams.status = e.target.value
+                    const newQueryString = queryString.stringify(queryParams)
+                    const newUrl = `${location.pathname}?${newQueryString}`
+                    window.history.pushState({}, '', newUrl)
+                  }}
                   value={statusFilter}
                   disabled={statusLock}
                 >
@@ -171,7 +207,16 @@ const LeadFilter = ({
               <div className='w-140px'>
                 <select
                   className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
-                  onChange={(e) => handleLeadListChange(parseInt(e.target.value))}
+                  onChange={(e) => {
+                    handleLeadListChange(parseInt(e.target.value))
+
+                    const queryParams = queryString.parse(location.search)
+
+                    const newQueryString = queryString.stringify(queryParams)
+
+                    const newUrl = `${location.pathname}`
+                    window.history.pushState({}, '', newUrl)
+                  }}
                   value={leadListId}
                 >
                   {leadList &&
@@ -186,7 +231,20 @@ const LeadFilter = ({
               <div className='w-140px'>
                 <select
                   className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer px-3 py-1'
-                  onChange={(e) => handleChangeCampaign(parseInt(e.target.value))}
+                  onChange={(e) => {
+                    handleChangeCampaign(parseInt(e.target.value))
+                    setParams_campaignId(+e.target.value)
+                    const queryParams = queryString.parse(location.search)
+                    queryParams.campaignId = e.target.value
+                    if (statusFilter) {
+                      queryParams.status = statusFilter!
+                    }
+
+                    const newQueryString = queryString.stringify(queryParams)
+
+                    const newUrl = `${location.pathname}?${newQueryString}`
+                    window.history.pushState({}, '', newUrl)
+                  }}
                   value={campaignId}
                 >
                   {campaignsData &&

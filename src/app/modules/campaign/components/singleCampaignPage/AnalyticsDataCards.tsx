@@ -1,10 +1,8 @@
-import React, {useEffect} from 'react'
 import '../../styles/_campaign.scss'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {ToolTipUI} from '../../../widgets/components/UI/ToolTipUI'
 import {useIntl} from 'react-intl'
 import {CampaignDetails} from '../../core/_models'
-import {useAuth} from '../../../auth'
 
 import {useNavigate} from 'react-router-dom'
 
@@ -15,8 +13,6 @@ export const AnalyticsDataCards = ({
   details: CampaignDetails | undefined
   campaignId: string | undefined
 }) => {
-  const {setCampaign_Id, setStatus_filter, setIsNavigate} = useAuth()
-
   const navigate = useNavigate()
   let campaignValue: number
   const cardDetails = [
@@ -66,13 +62,7 @@ export const AnalyticsDataCards = ({
   ]
 
   const handleCardClick = (campaignValue: number, status: string) => {
-    setCampaign_Id(campaignValue)
-
-    setStatus_filter(status)
-
-    setIsNavigate(true)
-
-    navigate('/leads')
+    navigate(`/leads?campaignId=${campaignValue}&status=${status}`)
   }
   if (campaignId) {
     campaignValue = parseInt(campaignId, 10)

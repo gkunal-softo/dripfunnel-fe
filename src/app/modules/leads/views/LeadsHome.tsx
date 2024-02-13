@@ -8,7 +8,11 @@ import {campaignObject, userObject} from '../../campaign/core/_models'
 import {Roles, profileBreadCrumbs} from '../../profile/core/_constants'
 import {PageHeading} from '../../template/components/PageHeading'
 import {getUserList} from '../../profile/core/_requests'
-import {useAuth} from '../../../../app/modules/auth'
+
+import {useLocation} from 'react-router-dom'
+import queryString from 'query-string'
+import {query} from 'express'
+import {useAuth} from '../../auth'
 const LeadsHome = () => {
   const {formatMessage} = useIntl()
   const {currentUser} = useAuth()
@@ -17,6 +21,7 @@ const LeadsHome = () => {
   const [searchLead, setSearchLead] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [campaignId, setCampaignId] = useState(0)
+
   const [leadsCount, setLeadsCount] = useState(0)
 
   const [statusFilter, setStatusFilter] = useState<string | undefined>('')
@@ -47,20 +52,25 @@ const LeadsHome = () => {
   const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
-  const {
-    setTeamLength,
-    campaign_Id,
-    setCampaign_Id,
-    status_filter,
-    setStatus_filter,
-    isNavigate,
-    setIsNavigate,
-  } = useAuth()
+  const {setTeamLength} = useAuth()
+
+  const location = useLocation()
+
+  let queryParams = queryString.parse(location.search)
+  const [params_campaignId, setParams_campaignId] = useState(
+    Array.isArray(queryParams.campaignId)
+      ? parseInt(queryParams.campaignId[0] || '0')
+      : parseInt(queryParams.campaignId || '0')
+  )
+  const [params_status, setParams_status] = useState<string | undefined>(
+    typeof queryParams.status === 'string' ? queryParams.status : undefined
+  )
 
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
-      const statusFilterData = campaign_Id !== 0 ? statusFilter : undefined
+      const statusFilterData = campaignId !== 0 ? statusFilter : undefined
+
       const promises = [
         getLeads({
           currentPage,
@@ -118,26 +128,8 @@ const LeadsHome = () => {
   }, [])
 
   useEffect(() => {
-    if (isNavigate) {
-      setCampaignId(campaign_Id), setStatusFilter(status_filter)
-      setIsNavigate(false), setCampaignsData(campaignsData.slice(0, 1))
-      setLeadList(leadList.slice(0, 1))
-      setFlag(false)
-    } else {
-      setCampaign_Id(campaignId), setStatus_filter(statusFilter)
-      setIsNavigate(false), setFlag(false)
-    }
-    if (didMount.current) {
-      handleGetLeads()
-    } else {
-      didMount.current = true
-    }
-  }, [currentPage, campaignId, leadListId, userId, statusFilter])
-
-  useEffect(() => {
     if (didMount.current) {
       setCurrentPage(1)
-      
 
       clearTimeout(debounceTimeout)
       debounceTimeout = setTimeout(() => {
@@ -152,6 +144,20 @@ const LeadsHome = () => {
     }
   }, [searchLead])
 
+  useEffect(() => {
+    if (params_campaignId && params_status) {
+      setCampaignId(+params_campaignId)
+      setStatusFilter(params_status)
+    } else {
+      setCampaignId(campaignId), setStatusFilter(statusFilter)
+    }
+
+    if (didMount.current) {
+      handleGetLeads()
+    } else {
+      didMount.current = true
+    }
+  }, [currentPage, campaignId, leadListId, userId, statusFilter])
   return (
     <>
       <div className='card p-md-8 mb-4 p-4'>
@@ -179,6 +185,10 @@ const LeadsHome = () => {
         setUserId={setUserId}
         statusFilter={statusFilter}
         setStatusFilter={setStatusFilter}
+        params_campaignId={params_campaignId}
+        setParams_campaignId={setParams_campaignId}
+        params_status={params_status}
+        setParams_status={setParams_status}
       />
       <LeadTable
         currentPage={currentPage}

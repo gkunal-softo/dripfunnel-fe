@@ -105,12 +105,6 @@ type AuthContextProps = {
   getPlansApiLoading: Dispatch<SetStateAction<boolean>>
   plansCurrency: string | undefined
   setPlansCurrency: Dispatch<SetStateAction<string | undefined>>
-  campaign_Id: number
-  setCampaign_Id: Dispatch<SetStateAction<number>>
-  status_filter: string | undefined
-  setStatus_filter: Dispatch<SetStateAction<string | undefined>>
-  isNavigate: boolean
-  setIsNavigate: Dispatch<SetStateAction<boolean>>
 }
 
 const initAuthContextPropsState = {
@@ -204,12 +198,6 @@ const initAuthContextPropsState = {
   getPlansApiLoading: () => {},
   plansCurrency: undefined,
   setPlansCurrency: () => {},
-  campaign_Id: 0,
-  setCampaign_Id: () => {},
-  status_filter: '',
-  setStatus_filter: () => {},
-  isNavigate: false,
-  setIsNavigate: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -263,9 +251,6 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [total, setTotal] = useState<number | undefined>()
   const [plansLoading, getPlansApiLoading] = useState<boolean>(false)
   const [plansCurrency, setPlansCurrency] = useState<string | undefined>()
-  const [campaign_Id, setCampaign_Id] = useState<number>(0)
-  const [status_filter, setStatus_filter] = useState<string | undefined>()
-  const [isNavigate, setIsNavigate] = useState<boolean>(false)
 
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
@@ -328,9 +313,6 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setTotal(undefined)
     getPlansApiLoading(false)
     setPlansCurrency(undefined)
-    setCampaign_Id(0)
-    setStatus_filter('')
-    setIsNavigate(false)
   }
   return (
     <AuthContext.Provider
@@ -424,12 +406,6 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         getPlansApiLoading,
         plansCurrency,
         setPlansCurrency,
-        campaign_Id,
-        setCampaign_Id,
-        status_filter,
-        setStatus_filter,
-        isNavigate,
-        setIsNavigate,
       }}
     >
       {children}
