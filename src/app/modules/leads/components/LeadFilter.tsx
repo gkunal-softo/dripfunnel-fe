@@ -52,7 +52,7 @@ const LeadFilter = ({
 }) => {
   const location = useLocation()
   const queryParams = queryString.parse(location.search)
-  const campaign_Id = Array.isArray(queryParams.campaignId)
+  const campaign_id = Array.isArray(queryParams.campaignId)
     ? parseInt(queryParams.campaignId[0] || '0')
     : parseInt(queryParams.campaignId || '0')
 
@@ -87,7 +87,7 @@ const LeadFilter = ({
   const handleFilter = () => {}
   const [windowSize, setWindowSize] = useState({width: window.innerWidth})
   useEffect(() => {
-    setStatusLock(campaign_Id === 0 ? true : false)
+    setStatusLock(campaign_id === 0 ? true : false)
 
     const handleResize = () => {
       setWindowSize({width: window.innerWidth})
@@ -101,10 +101,8 @@ const LeadFilter = ({
   }, [])
 
   useEffect(() => {
-    if (campaign_Id) {
-      setStatusLock(false)
-    }
-  }, [])
+    setStatusLock(false)
+  }, [campaign_id])
 
   return (
     <>
