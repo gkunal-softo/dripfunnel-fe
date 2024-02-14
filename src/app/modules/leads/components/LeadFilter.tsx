@@ -63,9 +63,9 @@ const LeadFilter = ({
   const navigate = useNavigate()
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
-
     if (value === 0) {
-      setStatusFilter(undefined)
+      setStatusFilter('allLeads')
+      setParams_status('allLeads')
       setStatusLock(true)
     } else {
       setStatusLock(false)
@@ -75,9 +75,10 @@ const LeadFilter = ({
     setLeadListId(value)
 
     if (value !== 0) {
-      setStatusFilter(undefined)
+      setStatusFilter('allLeads')
+      setParams_status('allLeads')
       setStatusLock(true)
-    } else {
+    } else if (campaignId !== 0) {
       setStatusLock(false)
     }
   }
@@ -101,7 +102,8 @@ const LeadFilter = ({
   }, [])
 
   useEffect(() => {
-    setStatusLock(false)
+    if (campaign_id) setStatusLock(false)
+    else setStatusLock(true)
   }, [campaign_id])
 
   return (
@@ -193,12 +195,12 @@ const LeadFilter = ({
                   value={statusFilter}
                   disabled={statusLock}
                 >
-                  <option value='allLeads'>allLeads</option>
-                  <option value='awaiting'>awaiting</option>
-                  <option value='failed'>failed</option>
-                  <option value='paused'>paused</option>
-                  <option value='completed'>completed</option>
-                  <option value='inProgress'>inProgress</option>
+                  <option value='allLeads'>All Leads</option>
+                  <option value='awaiting'>Awaiting</option>
+                  <option value='failed'>Failed</option>
+                  <option value='paused'>Paused</option>
+                  <option value='completed'>Completed</option>
+                  <option value='inProgress'>In Progress</option>
                 </select>
               </div>
               <div className='w-140px'>
@@ -233,12 +235,12 @@ const LeadFilter = ({
                     setParams_campaignId(+e.target.value)
                     const queryParams = queryString.parse(location.search)
                     queryParams.campaignId = e.target.value
-                    if (statusFilter) {
-                      queryParams.status = statusFilter!
+                    if (parseInt(e.target.value) === 0) {
+                      delete queryParams.status
+                    } else {
+                      queryParams.status = params_status!
                     }
-
                     const newQueryString = queryString.stringify(queryParams)
-
                     const newUrl = `${location.pathname}?${newQueryString}`
                     window.history.pushState({}, '', newUrl)
                   }}

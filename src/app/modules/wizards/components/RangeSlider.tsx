@@ -123,7 +123,7 @@ export function RangeSlider({
           className='custom-slider-fill'
           style={{
             width: `${((value[1] - value[0]) / (fullLimit - 0)) * 100}%`,
-            left: `${((value[0] - 1) / (fullLimit - 0)) * 100}%`,
+            left: `${Math.max(0, ((value[0] - 1) / (fullLimit - 0)) * 100)}%`,
           }}
         ></div>
         <div
