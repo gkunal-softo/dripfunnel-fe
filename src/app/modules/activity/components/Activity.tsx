@@ -271,7 +271,8 @@ export function Activity() {
                   <div className='position-absolute top-0 start-0'>
                     {isShieldOn && (
                       <span className='badge bg-primary'>
-                        Activity limits cannot be modified as profile shield is on
+                        You cannot manually edit your activity limits since you have enabled the
+                        Profile Shield.
                       </span>
                     )}
                   </div>
