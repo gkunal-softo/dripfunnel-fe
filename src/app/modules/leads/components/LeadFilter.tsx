@@ -193,12 +193,12 @@ const LeadFilter = ({
                   value={statusFilter}
                   disabled={statusLock}
                 >
-                  <option value='allLeads'>allLeads</option>
-                  <option value='awaiting'>awaiting</option>
-                  <option value='failed'>failed</option>
-                  <option value='paused'>paused</option>
-                  <option value='completed'>completed</option>
-                  <option value='inProgress'>inProgress</option>
+                  <option value='allLeads'>All Leads</option>
+                  <option value='awaiting'>Awaiting</option>
+                  <option value='failed'>Failed</option>
+                  <option value='paused'>Paused</option>
+                  <option value='completed'>Completed</option>
+                  <option value='inProgress'>In Progress</option>
                 </select>
               </div>
               <div className='w-140px'>
