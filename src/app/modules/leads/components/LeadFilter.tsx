@@ -63,9 +63,9 @@ const LeadFilter = ({
   const navigate = useNavigate()
   const handleChangeCampaign = (value: number) => {
     setCampaignId(value)
-
     if (value === 0) {
-      setStatusFilter(undefined)
+      setStatusFilter('allLeads')
+      setParams_status('allLeads')
       setStatusLock(true)
     } else {
       setStatusLock(false)
@@ -75,9 +75,10 @@ const LeadFilter = ({
     setLeadListId(value)
 
     if (value !== 0) {
-      setStatusFilter(undefined)
+      setStatusFilter('allLeads')
+      setParams_status('allLeads')
       setStatusLock(true)
-    } else {
+    } else if (campaignId !== 0) {
       setStatusLock(false)
     }
   }
@@ -101,7 +102,8 @@ const LeadFilter = ({
   }, [])
 
   useEffect(() => {
-    setStatusLock(false)
+    if (campaign_id) setStatusLock(false)
+    else setStatusLock(true)
   }, [campaign_id])
 
   return (
@@ -233,12 +235,12 @@ const LeadFilter = ({
                     setParams_campaignId(+e.target.value)
                     const queryParams = queryString.parse(location.search)
                     queryParams.campaignId = e.target.value
-                    if (statusFilter) {
-                      queryParams.status = statusFilter!
+                    if (parseInt(e.target.value) === 0) {
+                      delete queryParams.status
+                    } else {
+                      queryParams.status = params_status!
                     }
-
                     const newQueryString = queryString.stringify(queryParams)
-
                     const newUrl = `${location.pathname}?${newQueryString}`
                     window.history.pushState({}, '', newUrl)
                   }}
