@@ -139,7 +139,7 @@ export function ActivityLog() {
 
   useEffect(() => {
     getAllCampaignList()
-    if (currentUser?.role !== Roles.MEMBER) {
+    if (currentUser && currentUser.role !== Roles.MEMBER) {
       getAllUsers()
     }
   }, [])
