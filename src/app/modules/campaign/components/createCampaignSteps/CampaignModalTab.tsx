@@ -183,7 +183,7 @@ export const CampaignModalTab = ({
               <div>
                 <CSVReader
                   onUploadAccepted={(results: any) => {
-                    const header = results.data[0]
+                    const header = ['profileUrl', 'firstName', 'lastName']
                     const formattedData = []
 
                     for (let i = 1; i < results.data.length; i++) {
