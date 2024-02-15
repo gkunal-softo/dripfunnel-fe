@@ -54,7 +54,8 @@ export const CampaignModalTab = ({
       !!formik.values.linkedInURL &&
       !formik.errors.linkedInURL &&
       campaignId &&
-      formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/')
+      (formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/') ||
+        formik.values.linkedInURL.startsWith('https://www.linkedin.com/sales/search/people'))
     ) {
       fetchLeadCount(formik.values.linkedInURL, campaignId)
     }
