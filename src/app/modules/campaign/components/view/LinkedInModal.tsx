@@ -244,7 +244,7 @@ export const LinkedInModal = ({
                             <span className='text-clre88'>
                               *
                               {formatMessage({
-                                id: ` Please Don't close the browser or refresh the page`,
+                                id: ` Please don't close the browser or refresh the page`,
                               })}
                             </span>
                           </div>
@@ -380,7 +380,7 @@ export const LinkedInModal = ({
                                 <span className='text-clre88'>
                                   *
                                   {formatMessage({
-                                    id: ` Please Don't close the browser or refresh the page`,
+                                    id: ` Please don't close the browser or refresh the page`,
                                   })}
                                 </span>
                               </div>
