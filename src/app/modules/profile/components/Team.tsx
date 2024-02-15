@@ -191,7 +191,7 @@ export const Team = ({
                     ) {
                       toast.error(
                         formatMessage({
-                          id: 'You need to add new team member then please reach out to our customer support.',
+                          id: 'You have reached the max limit of users in your team. If you wish to add more, please contact us.',
                         })
                       )
                     } else if (
