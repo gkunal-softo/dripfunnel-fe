@@ -76,7 +76,7 @@ const LeadTable = ({
       } = await deleteLead({leadDeleteID})
       if (success) {
         setDeleteLoading(false)
-        toast.success(formatMessage({id: 'lead deleted Successfully'}))
+        toast.success(formatMessage({id: 'Lead deleted successfully'}))
         setDeleteShowModal(false)
         handleGetLeads()
       } else {
