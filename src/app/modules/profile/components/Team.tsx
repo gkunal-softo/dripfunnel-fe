@@ -339,7 +339,7 @@ export const Team = ({
                                     <div className='card w-100px h-120px shadow rounded kebab-menu-dropdown cursor-pointer ms-auto'>
                                       <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                         <div
-                                          className='m-0'
+                                          className='m-0 text-nowrap'
                                           onClick={() => {
                                             setEditUserModal(!editUserModal)
                                             setShowKebabMenu(true)
