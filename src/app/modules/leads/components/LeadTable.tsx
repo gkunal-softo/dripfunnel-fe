@@ -11,7 +11,9 @@ import {Spinner} from '../../widgets/components/General/Spinner'
 import {toast} from 'react-toastify'
 import {CustomPagination} from '../../widgets/components/General/CustomPagination'
 import {LeadDataObject} from '../core/model/lead'
-
+import {useDateFormat} from '../../../hooks/useDateFormat'
+import {useTimeFormat} from '../../../hooks/useTimeFormat'
+import {DateTime} from 'luxon'
 const LeadTable = ({
   currentPage,
   setCurrentPage,
@@ -40,6 +42,8 @@ const LeadTable = ({
   const [showGeneralModal, setGeneralShowModal] = useState(false)
   const [generalLoading, setGeneralLoading] = useState(false)
   const {formatMessage} = useIntl()
+  const {getDateValue} = useDateFormat()
+  const {getTimeValue} = useTimeFormat()
   const onExportLeads = async () => {
     try {
       setGeneralLoading(true)
@@ -141,9 +145,9 @@ const LeadTable = ({
                   <thead>
                     <tr className='fw-bold text-muted'>
                       <th className=''>{formatMessage({id: 'Name'})}</th>
+                      <th className=''>{formatMessage({id: 'Location'})}</th>
                       <th className=''>{formatMessage({id: 'Company'})}</th>
-                      {/* <th className='min-w-120px'>{formatMessage({id: 'Email'})}</th> */}
-                      <th className=''>{formatMessage({id: 'Last Activity'})}</th>
+                      <th className='text-nowrap'>{formatMessage({id: 'Last Activity'})}</th>
                       <th className=''> {formatMessage({id: 'Action'})}</th>
                     </tr>
                   </thead>
@@ -152,7 +156,7 @@ const LeadTable = ({
                       leadData.map((item: LeadDataObject) => {
                         return (
                           <tr key={item.leadId}>
-                            <td>
+                            <td className='maxWidth250'>
                               <div className='d-flex align-items-center'>
                                 <div className='symbol symbol-45px me-5'>
                                   <img
@@ -173,39 +177,49 @@ const LeadTable = ({
                                   >
                                     {item?.firstName} {item?.lastName}
                                   </a>
-                                  <span className='text-muted fw-semibold text-muted d-block fs-7'>
-                                    {item?.location}
+                                  <span className='text-muted fw-semibold d-block fs-7'>
+                                    {item?.headLine}
                                   </span>
                                 </div>
                               </div>
                             </td>
                             <td>
-                              <span className='text-dark fw-bold text-hover-primary d-block fs-6'>
+                              <span className='text-dark fw-bold d-block fs-6'>{item?.city}</span>
+                              <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
+                                {item?.country && item?.country.length > 25
+                                  ? `${item.country.substring(0, 25)}...`
+                                  : item?.country}
+                              </span>
+                            </td>
+                            <td>
+                              <span className='text-dark fw-bold d-block fs-6'>
                                 {item?.currentCompany}
                               </span>
                               <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
-                                {item?.currentTitle && item?.currentTitle.length > 25
-                                  ? `${item.currentTitle.substring(0, 25)}...`
-                                  : item?.currentTitle}
+                                {item?.position && item?.position.length > 25
+                                  ? `${item.position.substring(0, 25)}...`
+                                  : item?.position}
                               </span>
                             </td>
-                            {/* <td className=''>
-                                <div className='d-flex flex-column w-100 me-2'>
-                                  <div className='d-flex flex-stack mb-2'>
-                                    <span className='text-muted me-2 fs-7 fw-semibold'>
-                                      {item?.email}
-                                    </span>
-                                  </div>
-                                </div>
-                              </td> */}
                             <td>
-                              <div className='d-flex  flex-shrink-0'>
-                                <div className='d-flex flex-stack mb-2'>
-                                  <span className='text-muted me-2 fs-7 fw-semibold'>
-                                    {item?.status}
-                                  </span>
-                                </div>
-                              </div>
+                              <span className='text-dark fw-bold d-block fs-6'>
+                                {item.userActivities[0]
+                                  ? getDateValue(item.userActivities[0]?.createdAt?.toString())
+                                    ? getDateValue(item.userActivities[0]?.createdAt?.toString())
+                                    : DateTime.fromISO(
+                                        item.userActivities[0]?.createdAt?.toString()
+                                      ).toLocaleString(DateTime.DATE_MED)
+                                  : ''}
+                              </span>
+                              <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
+                                {item.userActivities[0]
+                                  ? getTimeValue(item.userActivities[0]?.createdAt?.toString())
+                                    ? getTimeValue(item.userActivities[0]?.createdAt?.toString())
+                                    : DateTime.fromISO(item.userActivities[0]?.createdAt).toFormat(
+                                        'H:m:s'
+                                      )
+                                  : ''}
+                              </span>
                             </td>
                             <td>
                               <div className='dropdown-container'>
@@ -308,26 +322,24 @@ const LeadTable = ({
                                 </a>
                               </div>
                             </div>
-                            <div className='me-2'>
+                            <div className='me-2 d-flex flex-column justify-content-end align-items-end'>
                               <span className='text-muted fw-semibold text-muted d-block fs-7'>
                                 Location
                               </span>
-                              <span className='text-dark fw-bold text-hover-primary fs-7'>
-                                {item?.location}
-                              </span>
+                              <span className='text-dark fw-bold fs-7'>{item?.city}</span>
                             </div>
                           </div>
                           <div className='d-flex flex-row justify-content-between mt-4 ms-3 mb-3'>
                             <div>
                               <span>
-                                <a href='#' className='text-dark fw-bold text-hover-primary fs-7'>
+                                <a href='#' className='text-dark fw-bold fs-7'>
                                   {item?.currentCompany}
                                 </a>
                               </span>
                               <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
-                                {item?.currentTitle && item?.currentTitle.length > 25
-                                  ? `${item.currentTitle.substring(0, 25)}...`
-                                  : item?.currentTitle}
+                                {item?.position && item?.position.length > 25
+                                  ? `${item.position.substring(0, 25)}...`
+                                  : item?.position}
                               </span>
                             </div>
                             <div className='dropdown-container me-5'>
