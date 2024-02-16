@@ -48,12 +48,12 @@ export const VariablesMoreOption = ({
           <div
             className='option-padding'
             onClick={() => {
-              if (primaryCharacterCount + ' %%mutual_connection%%'.length <= getCharacterLimit) {
-                appendVariableToPrimaryMsg(' %%mutual_connection%% ')
+              if (primaryCharacterCount + ' %%country%%'.length <= getCharacterLimit) {
+                appendVariableToPrimaryMsg(' %%country%% ')
               }
             }}
           >
-            <p className='mb-0 text-dark'>{formatMessage({id: 'Mutual Connection'})}</p>
+            <p className='mb-0 text-dark'>{formatMessage({id: 'Country'})}</p>
           </div>
           <div className='separator border-gray-200'></div>
           <div className='option-padding'>
