@@ -86,7 +86,7 @@ export const AnalyticsDataCards = ({
                 <p className='fw-bold fs-4 me-4'>{data?.dataNumber}</p>
               </div>
               <div className='d-flex'>
-                <div className='textInputCheckboxLabel font-size-14 font-weight-500 text-nowrap'>
+                <div className='text-grey-color text-decoration-underline cursor-pointer font-size-14 font-weight-500 text-nowrap'>
                   {data.smallHeading}
                 </div>
                 <div>
