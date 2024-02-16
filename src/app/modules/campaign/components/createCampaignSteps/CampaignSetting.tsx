@@ -163,7 +163,7 @@ export const CampaignSettings = ({
                             customText={formatMessage({
                               id: 'Same leads found in other campaigns',
                             })}
-                            diffColorText={formatMessage({id: '(recommended)'})}
+                            diffColorText={formatMessage({id: ' (recommended)'})}
                             placeholder=''
                             fieldType={'checkbox'}
                             isCheckbox={true}
@@ -176,7 +176,7 @@ export const CampaignSettings = ({
                         customText={formatMessage({
                           id: 'Same leads found in campaigns of your team members',
                         })}
-                        diffColorText={formatMessage({id: '(recommended)'})}
+                        diffColorText={formatMessage({id: ' (recommended)'})}
                         placeholder=''
                         fieldType={'checkbox'}
                         isCheckbox={true}
