@@ -246,7 +246,7 @@ export function ActivityLog() {
               <select
                 name=''
                 id=''
-                className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer py-1'
                 value={selectedCampaignId}
                 onChange={(e) => handleCampaignList(e)}
               >

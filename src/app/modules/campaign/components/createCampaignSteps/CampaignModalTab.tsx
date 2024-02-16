@@ -54,7 +54,8 @@ export const CampaignModalTab = ({
       !!formik.values.linkedInURL &&
       !formik.errors.linkedInURL &&
       campaignId &&
-      formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/')
+      (formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/') ||
+        formik.values.linkedInURL.startsWith('https://www.linkedin.com/sales/search/people'))
     ) {
       fetchLeadCount(formik.values.linkedInURL, campaignId)
     }
@@ -182,7 +183,7 @@ export const CampaignModalTab = ({
               <div>
                 <CSVReader
                   onUploadAccepted={(results: any) => {
-                    const header = results.data[0]
+                    const header = ['profileUrl', 'firstName', 'lastName']
                     const formattedData = []
 
                     for (let i = 1; i < results.data.length; i++) {
