@@ -56,6 +56,7 @@ export type CampaignObject = {
   status: string
   createdAt: string
   user: userObject
+  totalExpectedLeads: number
 }
 
 export type workingHour = {

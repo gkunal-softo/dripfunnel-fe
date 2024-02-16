@@ -22,6 +22,7 @@ export const CampaignSettings = ({
   prevStep,
   submitStep,
   leadsCount,
+  totalExpectedLeads,
 }: {
   campaignName: string | undefined
   totalLeadsCount: number | undefined
@@ -35,6 +36,7 @@ export const CampaignSettings = ({
   prevStep?: any
   submitStep?: any
   leadsCount: number | undefined
+  totalExpectedLeads: number | undefined
 }) => {
   const {formatMessage} = useIntl()
   const {getTimeUnit} = useTimeUnit()
@@ -117,7 +119,9 @@ export const CampaignSettings = ({
                       <tr>
                         <td>{formatMessage({id: 'All leads'})}</td>
                         <td>-</td>
-                        <td>{leadsCount}</td>
+                        <td>
+                          {leadsCount} / {totalExpectedLeads}
+                        </td>
                       </tr>
                       <tr>
                         <td>{formatMessage({id: 'Workflow'})}</td>
