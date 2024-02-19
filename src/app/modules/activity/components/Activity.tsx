@@ -35,7 +35,7 @@ export function Activity() {
   const [showTooltip, setShowTooltip] = useState(false)
   const rangeArr = [
     {rangeId: 5, range: 5},
-    // {rangeId: 10, range: 10},
+    //{rangeId: 10, range: 10},
   ]
 
   const handleOnChangeRange = (rangeValue: number) => {
@@ -97,7 +97,7 @@ export function Activity() {
 
   useEffect(() => {
     getActivity()
-  }, [isShieldOn])
+  }, [])
   useEffect(() => {
     if (activityControl && userActivityControl) {
       setSliderValues(userActivityControl)
