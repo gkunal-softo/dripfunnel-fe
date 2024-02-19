@@ -29,6 +29,7 @@ export const Team = ({
   billingData,
   runCardDetailsApi,
   runUserDetailsApi,
+  setRunUserDetailsApi,
 }: {
   userList: any
   pendingUserList: any
@@ -37,6 +38,7 @@ export const Team = ({
   billingData: any
   runCardDetailsApi?: boolean
   runUserDetailsApi?: boolean
+  setRunUserDetailsApi?: any
 }) => {
   const {formatMessage} = useIntl()
   const [showKebabMenu, setShowKebabMenu] = useState(false)
@@ -71,6 +73,11 @@ export const Team = ({
         setUserToken(data.token)
         getUserList()
         toast.success(formatMessage({id: 'Transfer Ownership updated'}))
+        setTimeout(() => {
+          const tabsContainer = document.getElementsByClassName('setting-tabs-list')[0]
+          tabsContainer.querySelector('li')?.click()
+        }, 50)
+        setRunUserDetailsApi(true)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))

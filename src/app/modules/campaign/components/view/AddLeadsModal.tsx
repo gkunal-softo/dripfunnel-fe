@@ -51,33 +51,14 @@ export const AddLeadsModal = ({
 
   const handleProfileUrls = async (formik: any) => {
     const inputText = formik.values.profileURLs
-    const parts = inputText
-      .split(/(https:\/\/www\.linkedin\.com\/in\/)/)
-      .filter((item: string) => item.trim() !== '')
-
-    const newFilteredUrls = []
-
-    for (let i = 0; i < parts.length; i++) {
-      if (parts[i].startsWith('https://www.linkedin.com/in/')) {
-        if (i + 1 < parts.length) {
-          const checkProfile = parts[i + 1].split(/[^a-zA-Z0-9-]+/)
-          if (
-            checkProfile.length > 0 &&
-            /[a-zA-Z]/.test(checkProfile[0]) &&
-            checkProfile[0].charAt(0) !== '-'
-          ) {
-            const profileObject = {
-              profileUrl: parts[i] + checkProfile[0] + '/',
-              firstName: null,
-              lastName: null,
-            }
-
-            newFilteredUrls.push(profileObject)
-            i++
-          }
-        }
-      }
-    }
+    const parts = inputText.split(/[\n, ]+/)
+    const newFilteredUrls = parts
+      .filter((item: string) => item.startsWith('https://www.linkedin.com/in/'))
+      .map((profileUrl: string) => ({
+        profileUrl: profileUrl,
+        firstName: null,
+        lastName: null,
+      }))
     try {
       setLoading(true)
       if (campaignId) {
@@ -191,10 +172,7 @@ export const AddLeadsModal = ({
   const profileUrlsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
     profileURLs: Yup.string()
-      .matches(
-        /^https:\/\/www\.linkedin\.com\/in\/[a-zA-Z0-9][\s\S]*$/,
-        'Please enter valid url format'
-      )
+      .matches(/^https:\/\/www\.linkedin\.com\/in\/.*/, 'Please enter valid url format')
       .required('LinkedIn Profile URL is required'),
   })
 
