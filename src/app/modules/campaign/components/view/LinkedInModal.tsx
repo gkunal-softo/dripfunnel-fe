@@ -408,10 +408,12 @@ export const LinkedInModal = ({
                     </div>
                     <div className='d-flex justify-content-center'>
                       <span
-                        className='fw-bold text-decoration-underline font-size-14'
+                        className='fw-bold text-decoration-underline font-size-14 cursor-pointer'
                         style={{color: '#00519F'}}
                         onClick={() => {
                           OtpValues(1)
+                          setOpenOtpModal(false)
+                          setRequest(false)
                         }}
                       >
                         {formatMessage({id: 'Verify with SMS'})}
