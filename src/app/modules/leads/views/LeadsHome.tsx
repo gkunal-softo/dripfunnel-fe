@@ -122,12 +122,6 @@ const LeadsHome = () => {
   }
 
   useEffect(() => {
-    if (!didMount.current) {
-      handleGetLeads()
-    }
-  }, [])
-
-  useEffect(() => {
     if (didMount.current) {
       setCurrentPage(1)
 
