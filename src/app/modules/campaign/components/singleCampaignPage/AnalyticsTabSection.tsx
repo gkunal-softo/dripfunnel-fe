@@ -19,6 +19,7 @@ export const AnalyticsTabSection = ({
   const {formatMessage} = useIntl()
   const [key, setKey] = useState(1)
   const [activeTab, setActiveTab] = useState('Audience')
+
   useEffect(() => {
     const tabsContainer = document.getElementsByClassName('setting-tabs-list')[0]
     if (tabsContainer) {
@@ -35,6 +36,7 @@ export const AnalyticsTabSection = ({
       }
     }
   }, [activeTab])
+
   return (
     <>
       <Tabs
@@ -96,6 +98,7 @@ export const AnalyticsTabSection = ({
             workingHour={campaignData?.workingHour}
             workflowName={campaignData?.workflow.name}
             leadsCount={campaignData?.totalLeadsCount}
+            totalExpectedLeads={campaignData?.totalExpectedLeads}
           />
         </Tab>
       </Tabs>

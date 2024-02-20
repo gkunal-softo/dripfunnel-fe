@@ -20,7 +20,7 @@ export const CampaignAnalyticsSection = () => {
   const navigate = useNavigate()
   const {setStepperIndex, currentUser, teamLength, setTeamLength} = useAuth()
   const {campaignId} = useParams()
-  const [loader, setLoader] = useState<boolean>(false)
+  const [loader, setLoader] = useState<boolean>(true)
   const {formatMessage} = useIntl()
 
   const getCampaignData = async () => {
@@ -69,6 +69,7 @@ export const CampaignAnalyticsSection = () => {
       } else {
         toast.error(formatMessage({id: 'Campaign id not found'}))
       }
+      setLoader(false)
     } catch (error: any) {
       setLoader(false)
       console.log(error)
@@ -115,7 +116,9 @@ export const CampaignAnalyticsSection = () => {
   return (
     <>
       {loader ? (
-        <Spinner />
+        <div className='position-relative h-100vh'>
+          <Spinner background={true} />
+        </div>
       ) : (
         <>
           {' '}
@@ -127,7 +130,7 @@ export const CampaignAnalyticsSection = () => {
               createdAtDate='Sep 26, 2023'
               getCampaignData={getCampaignData}
             />
-            <AnalyticsDataCards details={campaignDetails} />
+            <AnalyticsDataCards details={campaignDetails} campaignId={campaignId} />
           </div>
           <div className='bg-white bar'>
             <AnalyticsTabSection campaignData={campaignData} getCampaignData={getCampaignData} />

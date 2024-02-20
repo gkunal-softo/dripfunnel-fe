@@ -214,8 +214,8 @@ const ToolbarWrapper = () => {
       if (success) {
         setTotalEarning(data.totalEarnings)
         setTotalReferred(data.totalReferred)
-        setTotalPaidUsers(data.user_trail_referred)
-        setTotalTrialUsers(data.user_subscribed_referred)
+        setTotalPaidUsers(data.user_subscribed_referred)
+        setTotalTrialUsers(data.user_trail_referred)
         setReferralTabData(false)
       } else {
         errors?.forEach((error: string) => {
@@ -389,7 +389,7 @@ const ToolbarWrapper = () => {
             >
               <Tab
                 title={formatMessage({id: 'Profile'})}
-                className='mr-3 mt-2 fw-bolder text-black'
+                className='mr-3 mt-2 fw-bolder text-color'
               >
                 <div className='mt-4'>
                   <User
@@ -410,7 +410,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Billing'})}
-                className={`mr-3 mt-2  fw-bolder text-black ${
+                className={`mr-3 mt-2  fw-bolder text-color ${
                   currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'
                 }`}
               >
@@ -427,7 +427,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Transactions'})}
-                className={`mr-3 mt-2 fw-bolder text-black ${
+                className={`mr-3 mt-2 fw-bolder text-color ${
                   currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'
                 }`}
               >
@@ -443,14 +443,18 @@ const ToolbarWrapper = () => {
               <Tab
                 title={
                   (
-                    <div className='d-flex flex-row'>
+                    <div
+                      className={`d-flex flex-row ${
+                        currentUser?.metadata?.team === 'true' ? '' : 'text-color'
+                      }`}
+                    >
                       <div>
                         <img
                           src={toAbsoluteUrl('/media/icons/investor/darkLock.svg')}
                           alt='lock icon'
                           width={15}
                           className={`me-2  ${
-                            currentUser?.metadata?.team === 'true' ? 'd-none' : 'd-block'
+                            currentUser?.metadata?.team === 'true' ? 'd-none' : ''
                           }`}
                           height={15}
                         />
@@ -459,8 +463,8 @@ const ToolbarWrapper = () => {
                     </div>
                   ) as any
                 }
-                className={`mr-3 mt-2 fw-bolder text-black ${
-                  currentUser?.role === 'member' ? 'd-none' : 'd-block'
+                className={`mr-3 mt-2 fw-bolder text-color ${
+                  currentUser?.role === 'member' ? 'd-none' : ''
                 }`}
               >
                 {currentUser?.metadata?.team === 'true' && (
@@ -473,18 +477,37 @@ const ToolbarWrapper = () => {
                       billingData={billingData}
                       runCardDetailsApi={runCardDetailsApi}
                       runUserDetailsApi={runUserDetailsApi}
+                      setRunUserDetailsApi={setRunUserDetailsApi}
                     />
                   </div>
                 )}
               </Tab>
 
-              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2 fw-bolder text-black'>
+              <Tab title={formatMessage({id: 'Locale'})} className='mr-3 mt-2 fw-bolder text-color'>
                 <div className='mt-4'>
                   <Locale
                     key={key}
                     getLocaleApiLoading={getLocaleApiLoading}
                     setRunTimezoneApi={setRunTimezoneApi}
                     runTimezoneApi={runTimezoneApi}
+                  />
+                </div>
+              </Tab>
+
+              <Tab
+                title={formatMessage({id: 'Referral'})}
+                className='mr-3 mt-2 fw-bolder text-color'
+              >
+                <div className='mt-4'>
+                  <Referral
+                    key={key}
+                    paypalId={paypalId}
+                    referral={referral}
+                    totalEarning={totalEarning}
+                    totalReferred={totalReferred}
+                    setPaypalId={setPaypalId}
+                    totalPaidUsers={totalPaidUsers}
+                    totalTrialUsers={totalTrialUsers}
                   />
                 </div>
               </Tab>

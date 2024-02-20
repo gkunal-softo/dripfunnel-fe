@@ -154,7 +154,7 @@ export const AnalyticsRow = ({
         <div className='separator my-4'></div>
         <div className='title d-md-flex justify-content-md-between'>
           <div className='table-responsive w-100 p-0'>
-            <table className='table table-hover campaigns-table mb-0'>
+            <table className='table  campaigns-table mb-0'>
               <tbody>
                 <tr className='campaign-row bg-white position-relative'>
                   <td className='campaign-first-col align-middle'>
@@ -169,7 +169,7 @@ export const AnalyticsRow = ({
                       </div>
                       <div className='text-black font-size-16 font-weight-600 d-flex flex-column justify-content-center'>
                         {' '}
-                        <div className='campaign-name'>{data?.name}</div>
+                        <div className='campaign-name text-color'>{data?.name}</div>
                         {data?.user?.linkedin_name && (
                           <div className='d-flex align-items-center justify-content-start'>
                             <img
@@ -202,7 +202,7 @@ export const AnalyticsRow = ({
                       </div>
                     </div>
                     <div className='d-flex text-nowrap'>
-                      <div className='font-size-12 table-body-fix-text new-font-12'>
+                      <div className='font-size-12 text-color table-body-fix-text new-font-12'>
                         {formatMessage({id: 'Lists of leads'})}
                       </div>
                       <div className='mt-n1'>
@@ -224,7 +224,7 @@ export const AnalyticsRow = ({
                           width='16px'
                         />
                       </div>
-                      <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
+                      <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-color'>
                         {details?.acceptanceRate}
                       </div>
                     </div>
@@ -251,9 +251,8 @@ export const AnalyticsRow = ({
                           width='18px'
                         />
                       </div>
-                      <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14'>
-                        {/* {details?.replyRate} */}
-                        0.00%
+                      <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-color'>
+                        {details?.replyRate}
                       </div>
                     </div>
                     <div className='d-flex'>
@@ -279,7 +278,7 @@ export const AnalyticsRow = ({
                           width='16px'
                         />
                       </div>
-                      <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14'>
+                      <div className='fw-bold text-black font-size-14 font-weight-600 text-nowrap new-font-14 text-color'>
                         {getDateValue(data?.createdAt?.toString())
                           ? getDateValue(data?.createdAt?.toString())
                           : data?.createdAt &&
@@ -339,8 +338,8 @@ export const AnalyticsRow = ({
                         <img
                           className='cursor-pointer'
                           src={toAbsoluteUrl('/media/campaign/trash.svg')}
-                          height='32px '
-                          width='32px'
+                          height='29px '
+                          width='29px'
                         />
                       </div>
                       <DeleteConfirmationModal

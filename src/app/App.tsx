@@ -120,7 +120,7 @@ const App = () => {
     if (userToken) {
       Locale()
     }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [userToken]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const updateToken = async () => {

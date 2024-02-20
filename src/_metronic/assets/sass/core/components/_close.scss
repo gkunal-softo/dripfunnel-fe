@@ -11,3 +11,10 @@
     color: var(--kt-btn-close-color);
   }
 }
+
+@media (max-width: 550px) {
+  .btn-close {
+    position: relative;
+    top: -57px;
+  }
+}

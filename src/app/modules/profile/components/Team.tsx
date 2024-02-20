@@ -2,7 +2,12 @@ import React, {useState} from 'react'
 import {Modal, Dropdown} from 'react-bootstrap'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
-import {updateTransferOwnership, getUser, deleteUser, deletePendingInvite} from '../core/_requests'
+import {
+  updateTransferOwnership,
+  getUser,
+  deletePendingInvite,
+  deleteTeamMember,
+} from '../core/_requests'
 import {useAuth} from '../../auth'
 import {toast} from 'react-toastify'
 import UserModal from './UserModal'
@@ -24,6 +29,7 @@ export const Team = ({
   billingData,
   runCardDetailsApi,
   runUserDetailsApi,
+  setRunUserDetailsApi,
 }: {
   userList: any
   pendingUserList: any
@@ -32,6 +38,7 @@ export const Team = ({
   billingData: any
   runCardDetailsApi?: boolean
   runUserDetailsApi?: boolean
+  setRunUserDetailsApi?: any
 }) => {
   const {formatMessage} = useIntl()
   const [showKebabMenu, setShowKebabMenu] = useState(false)
@@ -66,6 +73,11 @@ export const Team = ({
         setUserToken(data.token)
         getUserList()
         toast.success(formatMessage({id: 'Transfer Ownership updated'}))
+        setTimeout(() => {
+          const tabsContainer = document.getElementsByClassName('setting-tabs-list')[0]
+          tabsContainer.querySelector('li')?.click()
+        }, 50)
+        setRunUserDetailsApi(true)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -81,9 +93,9 @@ export const Team = ({
       setDeleteLoading(true)
       const {
         data: {success, errors},
-      } = await deleteUser(showUserId)
+      } = await deleteTeamMember(showUserId)
       if (success) {
-        toast.success(formatMessage({id: 'User Deleted'}))
+        toast.success(formatMessage({id: 'Team Member Deleted'}))
         getUserList()
       } else {
         errors.forEach((error: string) => {
@@ -159,7 +171,7 @@ export const Team = ({
   }
 
   return (
-    <div className='card row'>
+    <div className='card'>
       <div className='card-body'>
         <div className='row d-flex'>
           <div className='col-md-6 col-12'>
@@ -184,7 +196,11 @@ export const Team = ({
                       parseInt(currentUser?.metadata?.members, 10) !== 1 &&
                       userList.length >= parseInt(currentUser?.metadata?.members, 10)
                     ) {
-                      toast.error(formatMessage({id: 'Please reach out to our customer support'}))
+                      toast.error(
+                        formatMessage({
+                          id: 'You have reached the max limit of users in your team. If you wish to add more, please contact us.',
+                        })
+                      )
                     } else if (
                       currentUser?.metadata?.members &&
                       parseInt(currentUser?.metadata?.members, 10) == 1
@@ -238,7 +254,7 @@ export const Team = ({
         </div>
         <div className='row'>
           <div className='col-12'>
-            <div className='table table-responsive custom-table mt-4'>
+            <div className='table table-responsive mb-0 custom-table mt-4'>
               <table className='w-100'>
                 <thead>
                   <tr className='custom-thead font-size-12 font-weight-400'>
@@ -330,7 +346,7 @@ export const Team = ({
                                     <div className='card w-100px h-120px shadow rounded kebab-menu-dropdown cursor-pointer ms-auto'>
                                       <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                         <div
-                                          className='m-0'
+                                          className='m-0 text-nowrap'
                                           onClick={() => {
                                             setEditUserModal(!editUserModal)
                                             setShowKebabMenu(true)
@@ -390,7 +406,7 @@ export const Team = ({
             </div>
             <div className='row'>
               <div className='col-12'>
-                <div className='table table-responsive custom-table mt-4'>
+                <div className='table table-responsive mb-0 custom-table mt-4'>
                   <table className='w-100'>
                     <thead>
                       <tr className='custom-thead font-size-12 font-weight-400'>
@@ -409,14 +425,12 @@ export const Team = ({
                       {pendingUserList.map((user: any, index: number) => (
                         <>
                           <tr key={user.userId}>
-                            <td className='pt-4'>
-                              {user.name} {showUserId}
-                            </td>
-                            <td className=' min-w-175px'>{RolesName[user.role]}</td>
-                            <td>
+                            <td className='min-w-175px'>{user.name}</td>
+                            <td className='min-w-175px'>{RolesName[user.role]}</td>
+                            <td className='min-w-175px'>
                               {user.email} {user.userId}
                             </td>
-                            <td>
+                            <td className='min-w-175px'>
                               {(getDateValue(user.updatedAt?.toString())
                                 ? getDateValue(user.updatedAt?.toString())
                                 : DateTime.fromISO(user.updatedAt).toFormat('dd MMM, yyyy')) +

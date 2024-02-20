@@ -20,17 +20,22 @@ body {
   font-weight: 400;
 }
 
-.splash-screen span {
+.splash-screen h2 {
   color: #5e6278;
   transition: none !important;
   text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
+  margin: 10px 0 10px 0;
 }
-
 .splash-screen img {
-  margin-left: calc(100vw - 100%);
-  margin-bottom: 30px;
+  margin-bottom: 10px;
   height: 30px !important;
+}
+.splash-screen div {
+  padding-top: 5px;
+  transition: none !important;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
 }
 
 [data-theme='dark'] .splash-screen {

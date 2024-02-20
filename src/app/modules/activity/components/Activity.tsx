@@ -29,12 +29,13 @@ export function Activity() {
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
-  const [isShieldOn, setIsShieldOn] = useState(Boolean(currentUser?.metadata?.profileShield))
+  const [isShieldOn, setIsShieldOn] = useState(false)
   const [userList, setUserList] = useState<[]>()
   const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
+  const [showTooltip, setShowTooltip] = useState(false)
   const rangeArr = [
     {rangeId: 5, range: 5},
-    {rangeId: 10, range: 10},
+    //{rangeId: 10, range: 10},
   ]
 
   const handleOnChangeRange = (rangeValue: number) => {
@@ -82,6 +83,7 @@ export function Activity() {
         setActivityControl(data)
         setUserActivityControl(Object.entries(restData))
         setUserActivityLimitId(userActivityLimitId)
+        setIsShieldOn(activityShieldEnabled)
       } else {
         errors.forEach((error: string) => {
           toast.error(formatMessage({id: error}))
@@ -102,20 +104,23 @@ export function Activity() {
       setInitialRange(activityControl.range)
     }
   }, [activityControl, userActivityControl])
-
   const handleToggle = async () => {
-    if (isShieldOn) {
-      setIsShieldOn(false)
-      const body: Record<string, number | boolean> = {}
-      body['userActivityLimitId'] = userActivityLimitId
-      body['activityShieldEnabled'] = false
-      updateUserLimit(body)
-    } else {
-      setIsShieldOn(true)
-      const body: Record<string, number | boolean> = {}
-      body['userActivityLimitId'] = userActivityLimitId
-      body['activityShieldEnabled'] = true
-      updateUserLimit(body)
+    if (currentUser?.metadata?.profileShield === 'true') {
+      if (isShieldOn) {
+        setIsShieldOn(false)
+        const body: Record<string, number | boolean> = {}
+        body['userActivityLimitId'] = userActivityLimitId
+        body['activityShieldEnabled'] = false
+        updateUserLimit(body)
+      } else {
+        setIsShieldOn(true)
+        const body: Record<string, number | boolean> = {}
+        body['userActivityLimitId'] = userActivityLimitId
+        body['activityShieldEnabled'] = true
+        updateUserLimit(body)
+      }
+    } else if (currentUser?.metadata?.profileShield === 'false') {
+      return
     }
   }
 
@@ -148,11 +153,11 @@ export function Activity() {
   }
 
   useEffect(() => {
-    getUsersList()
+    if (currentUser?.role !== Roles.MEMBER) getUsersList()
   }, [])
 
   useEffect(() => {
-    getTeamUsers()
+    if (currentUser?.role !== Roles.MEMBER) getTeamUsers()
   }, [])
 
   useEffect(() => {
@@ -164,6 +169,12 @@ export function Activity() {
     }
   }, [selectedTeamMember])
 
+  const order = ['views', 'message', 'follows', 'likes', 'endorsements', 'request', 'inMail']
+  const sortedArray = userActivityControl.sort((a, b) => {
+    const orderA = order.indexOf(a[0])
+    const orderB = order.indexOf(b[0])
+    return orderA - orderB
+  })
   return (
     <>
       <div className='card p-md-8 p-4'>
@@ -242,6 +253,7 @@ export function Activity() {
                       className=' form-select mb-3 height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2 range-dropdown'
                       onChange={(e) => handleOnChangeRange(parseInt(e.target.value))}
                       value={range}
+                      disabled={isShieldOn}
                     >
                       {rangeArr &&
                         rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
@@ -256,10 +268,18 @@ export function Activity() {
               <div className='position-relative'>
                 {loader && <Spinner />}
                 <div className='table table-responsive h-100 pt-8'>
-                  <Table className='w-100'>
+                  <div className='position-absolute top-0 start-0'>
+                    {isShieldOn && (
+                      <span className='badge bg-primary'>
+                        You cannot manually edit your activity limits since you have enabled the
+                        Profile Shield.
+                      </span>
+                    )}
+                  </div>
+                  <Table className={`w-100`}>
                     <tbody>
-                      {userActivityControl &&
-                        userActivityControl.map(
+                      {sortedArray &&
+                        sortedArray.map(
                           (
                             [activityKey, activityValue]: [
                               activityKey: string,
@@ -291,6 +311,7 @@ export function Activity() {
                                   selectedTeamMember={selectedTeamMember}
                                   currentUser={currentUser}
                                   teamLength={teamLength}
+                                  isShieldOn={isShieldOn}
                                 />
                               </td>
                               <td>{activityValue.full}</td>
@@ -322,7 +343,29 @@ export function Activity() {
                       id='custom-switch'
                       checked={isShieldOn}
                       onChange={handleToggle}
+                      className={`${
+                        currentUser?.metadata?.profileShield === 'true'
+                          ? 'shield-toggle-btn-change'
+                          : 'shield-toggle-btn-off'
+                      }`}
+                      onMouseOver={() => {
+                        if (currentUser?.metadata?.profileShield === 'false') {
+                          setShowTooltip(true)
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (currentUser?.metadata?.profileShield === 'false') {
+                          setShowTooltip(false)
+                        }
+                      }}
                     />
+                    {showTooltip && (
+                      <div className='shield-tooltip-toggle'>
+                        {formatMessage({
+                          id: 'Please upgrade your plan to be able to enjoy the benefits of this feature',
+                        })}
+                      </div>
+                    )}
                   </div>
                   <div>
                     <p>

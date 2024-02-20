@@ -24,9 +24,9 @@ export const DeleteUserConfirmationModal = ({
       centered
     >
       <Modal.Header closeButton className='border-bottom-0'>
-        <h2 className='text-black'>{formatMessage({id: 'Delete User'})}</h2>
+        <h2 className='text-color'>{formatMessage({id: 'Delete User'})}</h2>
       </Modal.Header>
-      <Modal.Body className='py-1 font-size-14 text-black'>
+      <Modal.Body className='py-1 font-size-14 text-color'>
         <p>{formatMessage({id: 'All data related to user will be deleted permanently'})}</p>
       </Modal.Body>
       <Modal.Footer className='pt-0 border-top-0'>

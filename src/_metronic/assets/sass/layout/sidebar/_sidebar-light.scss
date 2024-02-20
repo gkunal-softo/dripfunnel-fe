@@ -8,6 +8,21 @@
       color: black;
     }
   }
+
+  .text-color {
+    color: var(--plain-black) !important;
+  }
+  .text-white-color {
+    color: var(--plain-white) !important;
+  }
+
+  .textInputCheckboxLabel {
+    color: var(--gray-color) !important;
+  }
+  .credit-button {
+    color: var(blue-dark-mode-bg-color) !important;
+  }
+
   .edit-container {
     background-color: #f5f8fa;
     height: 42px !important;

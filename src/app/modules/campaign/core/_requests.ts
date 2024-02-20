@@ -1,5 +1,6 @@
 import axios from 'axios'
 import {serialize} from '../../../core/_util'
+import {CsvDataType} from './_models'
 
 const API_URL = process.env.REACT_APP_BASE_API_URL
 export const GET_CAMPAIGNS_URL = `${API_URL}/campaign`
@@ -13,9 +14,10 @@ export const ACTIVE_TO_INACTIVE_CAMPAIGN = `${API_URL}/campaign/status/active-to
 export const INACTIVE_TO_ACTIVE_CAMPAIGN = `${API_URL}/campaign/status/inactive-to-active`
 export const DELETE_CAMPAIGN = `${API_URL}/campaign`
 export const CHECK_LINKEDIN = `${API_URL}/campaign/check-linkedIn-creds`
-export const DISCONNECT_LINKEDIN = `${API_URL}/linkedin/disconnect`
+export const DISCONNECT_LINKEDIN = `${API_URL}/auth/linkedin/disconnect`
 export const LEADS_COUNT = `${API_URL}/leads/count`
 export const CAMPAIGN_DETAILS = `${API_URL}/campaign/details`
+
 export const getAllCampaigns = (status?: string) => {
   const object = {
     status,
@@ -71,10 +73,11 @@ export const CreateLeadList = (
     },
   })
 }
-export const AddLeads = (name: string, profileURLs: string[], campaignId: number) => {
+
+export const AddLeads = (name: string, profileURLs: CsvDataType[], campaignId: number) => {
   const payload = {
     name: name,
-    profileLinkedInURLs: profileURLs,
+    profileLinkedInURLsData: profileURLs,
     campaignId: campaignId,
   }
   return axios.post(`${ADD_LEADS}`, payload, {

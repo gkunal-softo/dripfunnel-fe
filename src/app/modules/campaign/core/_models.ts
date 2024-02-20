@@ -56,6 +56,7 @@ export type CampaignObject = {
   status: string
   createdAt: string
   user: userObject
+  totalExpectedLeads: number
 }
 
 export type workingHour = {
@@ -114,4 +115,10 @@ export type Analytics = {
   campaignId: number
   acceptanceRate: string
   replyRate: string
+}
+
+export type CsvDataType = {
+  profileUrl: string
+  firstName: string | null
+  lastName: string | null
 }

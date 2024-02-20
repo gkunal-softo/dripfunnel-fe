@@ -51,29 +51,14 @@ export const AddLeadsModal = ({
 
   const handleProfileUrls = async (formik: any) => {
     const inputText = formik.values.profileURLs
-    const parts: string[] = inputText
-      .split(/(https:\/\/www\.linkedin\.com\/in\/)/)
-      .filter((item: string) => item.trim() !== '')
-    const newFilteredUrls = []
-    for (let i = 0; i < parts.length; i++) {
-      if (parts[i].startsWith('https://www.linkedin.com/in/')) {
-        if (i + 1 < parts.length) {
-          const checkProfile = parts[i + 1].split(/[^a-zA-Z0-9-]+/)
-          if (
-            checkProfile.length > 0 &&
-            /[a-zA-Z]/.test(checkProfile[0]) &&
-            checkProfile[0].charAt(0) !== '-'
-          ) {
-            const firstString = checkProfile[0]
-            if (firstString[firstString.length - 1] === '-') {
-              checkProfile[0] = firstString.slice(0, -1)
-            }
-            newFilteredUrls.push(parts[i] + checkProfile[0])
-            i++
-          }
-        }
-      }
-    }
+    const parts = inputText.split(/[\n, ]+/)
+    const newFilteredUrls = parts
+      .filter((item: string) => item.startsWith('https://www.linkedin.com/in/'))
+      .map((profileUrl: string) => ({
+        profileUrl: profileUrl,
+        firstName: null,
+        lastName: null,
+      }))
     try {
       setLoading(true)
       if (campaignId) {
@@ -142,14 +127,13 @@ export const AddLeadsModal = ({
   }
 
   const handleUploadCsv = async (formik: any) => {
-    const newFilteredUrls = JSON.parse(formik.values.csvFile).filter((item: string) => item !== '')
     try {
       setLoading(true)
       if (campaignId) {
         const campaignValue = parseInt(campaignId, 10)
         const {
           data: {success, errors, data},
-        } = await AddLeads(formik.values.name, newFilteredUrls, campaignValue)
+        } = await AddLeads(formik.values.name, formik.values.csvFile, campaignValue)
         if (success) {
           setLoading(false)
           getAllLeadList()
@@ -188,16 +172,21 @@ export const AddLeadsModal = ({
   const profileUrlsValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
     profileURLs: Yup.string()
-      .matches(
-        /^https:\/\/www\.linkedin\.com\/in\/[a-zA-Z0-9][\s\S]*$/,
-        'Please enter valid url format'
-      )
+      .matches(/^https:\/\/www\.linkedin\.com\/in\/.*/, 'Please enter valid url format')
       .required('LinkedIn Profile URL is required'),
   })
 
   const uploadCsvValidationSchema = Yup.object().shape({
     name: Yup.string().trim().required('Name is required'),
-    csvFile: Yup.string().required('CSV File is required'),
+    csvFile: Yup.array()
+      .of(
+        Yup.object().shape({
+          profileUrl: Yup.string().trim().required('Profile URL is required'),
+          firstName: Yup.string().trim().nullable(),
+          lastName: Yup.string().trim().nullable(),
+        })
+      )
+      .required('CSV File is required'),
   })
 
   const [key, setKey] = useState<number>(1)

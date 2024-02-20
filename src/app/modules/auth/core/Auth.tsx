@@ -293,6 +293,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setExpiryDateYear('')
     setCardBillingDetails(undefined)
     setCardBrand('')
+    setActive(PlanCycle.MONTHLY)
     setBillingClick('')
     setUpdateCardDetails(false)
     setProRatedData(undefined)
@@ -305,7 +306,13 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setScheduleDowngradeData(undefined)
     setProRatedLoading(false)
     setworkflowActionValue('')
+    setIsPlanDowngrade(false)
     setAuth(undefined)
+    setPlans([])
+    setTaxBeforeCoupon(undefined)
+    setTotal(undefined)
+    getPlansApiLoading(false)
+    setPlansCurrency(undefined)
   }
   return (
     <AuthContext.Provider

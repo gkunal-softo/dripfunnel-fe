@@ -107,8 +107,8 @@ export const LinkedInModal = ({
         data: {data, success, errors},
       } = await checkChallenge()
       if (success) {
-        setOpenOtpModal(data.data)
         if (data.data) {
+          setOpenOtpModal(true)
           setOtpString(data.message)
           await postLinkedinMessage(data.linkedInError)
           setRequest(false)
@@ -155,10 +155,15 @@ export const LinkedInModal = ({
           setResponse(data.linkedInError)
           await responseCount()
         }
-        if (data.linkedInError.includes('allow it request')) {
-          // await postLinkedinMessage(data.linkedInError)
+        if (
+          data.linkedInError === 'Please, Check your phone and allow it request' &&
+          data.linkedInOtp == null
+        ) {
           setOpenOtpModal(true)
           setRequest(true)
+        } else {
+          setOpenOtpModal(false)
+          setRequest(false)
         }
       }
     } catch (err) {
@@ -239,7 +244,7 @@ export const LinkedInModal = ({
                             <span className='text-clre88'>
                               *
                               {formatMessage({
-                                id: ` Please Don't close the browser or refresh the page`,
+                                id: ` Please don't close the browser or refresh the page`,
                               })}
                             </span>
                           </div>
@@ -251,7 +256,7 @@ export const LinkedInModal = ({
               </div>
               {!loading ? (
                 <div className='col-12 mt-10'>
-                  <div className='font-size-14 mb-24px text-black '>
+                  <div className='font-size-14 mb-24px text-color '>
                     {formatMessage({
                       id: 'We require access to your LinkedIn to run campaigns from your account. Rest assured, our access is secure, encrypted, and you retain the option to disconnect at any time.',
                     })}
@@ -375,7 +380,7 @@ export const LinkedInModal = ({
                                 <span className='text-clre88'>
                                   *
                                   {formatMessage({
-                                    id: ` Please Don't close the browser or refresh the page`,
+                                    id: ` Please don't close the browser or refresh the page`,
                                   })}
                                 </span>
                               </div>

@@ -238,9 +238,11 @@ export const AddCardModal = ({
         <div className=' d-flex fw-bold'>
           {cardDigits.length > 0 ? (
             billingClick === 'card' ? (
-              <h2 className='font-size-16'>{formatMessage({id: 'Enter new card'})}</h2>
+              <h2 className='font-size-16 text-white'>{formatMessage({id: 'Enter new card'})}</h2>
             ) : (
-              <h2 className='font-size-16'>{formatMessage({id: 'Your Card Details'})}</h2>
+              <h2 className='font-size-16 text-white'>
+                {formatMessage({id: 'Your Card Details'})}
+              </h2>
             )
           ) : paymentClientSecret ? (
             <h2 className='font-size-16'>{formatMessage({id: 'Payment details'})}</h2>

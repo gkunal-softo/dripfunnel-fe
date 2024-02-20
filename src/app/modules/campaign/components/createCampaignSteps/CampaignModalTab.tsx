@@ -9,6 +9,7 @@ import {useCSVReader, formatFileSize} from 'react-papaparse'
 import {toast} from 'react-toastify'
 import {fetchLeadCountFromUrl} from '../../core/_requests'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
+import {Link} from 'react-router-dom'
 export const CampaignModalTab = ({
   formik,
   setKey,
@@ -53,7 +54,8 @@ export const CampaignModalTab = ({
       !!formik.values.linkedInURL &&
       !formik.errors.linkedInURL &&
       campaignId &&
-      formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/')
+      (formik.values.linkedInURL.startsWith('https://www.linkedin.com/search/results/people/') ||
+        formik.values.linkedInURL.startsWith('https://www.linkedin.com/sales/search/people'))
     ) {
       fetchLeadCount(formik.values.linkedInURL, campaignId)
     }
@@ -73,7 +75,7 @@ export const CampaignModalTab = ({
         >
           <Tab
             title={formatMessage({id: 'Linkedin Search URL'})}
-            className={`mr-3 mt-2 fw-bolder text-black`}
+            className={`mr-3 mt-2 fw-bolder text-color`}
           >
             <div>
               <div className='mt-4'>
@@ -139,7 +141,7 @@ export const CampaignModalTab = ({
           </Tab>
           <Tab
             title={formatMessage({id: 'Paste profile URLs'})}
-            className={`mr-3 mt-2 fw-bolder text-black d-none`}
+            className={`mr-3 mt-2 fw-bolder text-color`}
           >
             <div className='mt-4'>
               <div>
@@ -159,9 +161,9 @@ export const CampaignModalTab = ({
               </div>
             </div>
           </Tab>
-          {/* <Tab
+          <Tab
             title={formatMessage({id: 'Upload CSV file'})}
-            className='mr-3 mt-2 fw-bolder text-black'
+            className='mr-3 mt-2 fw-bolder text-color'
           >
             <div className='mt-4'>
               <div className='mb-4'>
@@ -181,8 +183,19 @@ export const CampaignModalTab = ({
               <div>
                 <CSVReader
                   onUploadAccepted={(results: any) => {
-                    const csvData = JSON.stringify(results.data.flat())
-                    formik.setFieldValue('csvFile', csvData)
+                    const header = ['profileUrl', 'firstName', 'lastName']
+                    const formattedData = []
+
+                    for (let i = 1; i < results.data.length; i++) {
+                      const obj: {[key: string]: string | null} = {}
+                      for (let j = 0; j < header.length; j++) {
+                        const value = results.data[i][j] === '' ? null : results.data[i][j]
+                        obj[header[j]] = value
+                      }
+                      formattedData.push(obj)
+                    }
+
+                    formik.setFieldValue('csvFile', formattedData)
                   }}
                   onDragOver={(event: DragEvent) => {
                     event.preventDefault()
@@ -223,10 +236,7 @@ export const CampaignModalTab = ({
                             </div>
                           </>
                         ) : (
-                          <div
-                            className='upload-text'
-                            style={{cursor: 'pointer'}}
-                          >
+                          <div className='upload-text' style={{cursor: 'pointer'}}>
                             'Drop CSV file here or click to upload'
                           </div>
                         )}
@@ -236,7 +246,7 @@ export const CampaignModalTab = ({
                 </CSVReader>
               </div>
             </div>
-          </Tab> */}
+          </Tab>
         </Tabs>
       </>
     </>

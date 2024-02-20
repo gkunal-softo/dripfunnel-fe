@@ -139,7 +139,7 @@ export function ActivityLog() {
 
   useEffect(() => {
     getAllCampaignList()
-    if (currentUser?.role !== Roles.MEMBER) {
+    if (currentUser && currentUser.role !== Roles.MEMBER) {
       getAllUsers()
     }
   }, [])
@@ -246,7 +246,7 @@ export function ActivityLog() {
               <select
                 name=''
                 id=''
-                className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer pb-2'
+                className=' form-select height-36px d-flex align-items-center font-weight-400 font-size-12 cursor-pointer py-1'
                 value={selectedCampaignId}
                 onChange={(e) => handleCampaignList(e)}
               >
@@ -262,7 +262,7 @@ export function ActivityLog() {
             {loader && <Spinner background={true} />}
             <div className='p-8'>
               {!recentActivities.length ? (
-                <div className='py-3 no-data-radius color-white'>
+                <div className='no-data-radius color-white'>
                   <NoDataPage
                     noDataText={formatMessage({
                       id: 'There are no activities performed by the platform so far. Please start by creating campaigns to perform automated activity.',
