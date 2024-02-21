@@ -17,8 +17,8 @@ import * as Yup from 'yup'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../../widgets/core/_constants'
-import {getUser, profileData, updateProfileInfo} from '../../../profile/core/_requests'
-import {getUsers} from '../../../apps/user-management/users-list/core/_requests'
+import {profileData, updateProfileInfo} from '../../../profile/core/_requests'
+
 
 export const LinkedInModal = ({
   openLinkedInModal,
