@@ -44,7 +44,7 @@ export const LinkedInModal = ({
   const [otpString, setOtpString] = useState<string>('')
   const [request, setRequest] = useState(false)
   const [response, setResponse] = useState<string>('')
-  const [isPhoneModal, setIsPhoneModal] = useState(true)
+  const [isPhoneModal, setIsPhoneModal] = useState(false)
   const [contact, setContact] = useState<string>('')
   let intervalId: any
   const initialValues = {
@@ -144,7 +144,6 @@ export const LinkedInModal = ({
           if (checkButton) {
             checkButton()
           }
-          setOpenLinkedInModal(false)
         }
         if (data.linkedInError === 'Invalid Username or Password') {
           setLoading(false)
