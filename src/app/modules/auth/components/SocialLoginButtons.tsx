@@ -37,7 +37,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         locale: 'en_US',
         dateFormat: 'MMM DD, YYYY',
         timeFormat: 'hh:mm:ss a',
-        timeZone: locationData?.timeZone || 5.5,
+        timeZone: locationData?.timeZone || 75,
         countryId: locationData?.countryId || 103,
       })
 
