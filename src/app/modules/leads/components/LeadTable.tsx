@@ -175,7 +175,13 @@ const LeadTable = ({
                                     target='_blank'
                                     className='text-dark fw-bold text-hover-primary fs-6'
                                   >
-                                    {item?.firstName} {item?.lastName}
+                                    {item?.firstName || item?.lastName ? (
+                                      <>
+                                        {item?.firstName} {item?.lastName}
+                                      </>
+                                    ) : (
+                                      <>{item?.navigationUrl}</>
+                                    )}
                                   </a>
                                   <span className='text-muted fw-semibold d-block fs-7'>
                                     {item?.headLine}
