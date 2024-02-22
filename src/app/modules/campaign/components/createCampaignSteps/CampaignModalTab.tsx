@@ -189,7 +189,14 @@ export const CampaignModalTab = ({
                     for (let i = 1; i < results.data.length; i++) {
                       const obj: {[key: string]: string | null} = {}
                       for (let j = 0; j < header.length; j++) {
-                        const value = results.data[i][j] === '' ? null : results.data[i][j]
+                        let value = results.data[i][j] === '' ? null : results.data[i][j]
+                        if (j == 0 && value.includes('linkedin.com/sales')) {
+                          value = value.replace('/sales/lead/', '/in/')
+                          let index = value.indexOf(',NAME_SEARCH')
+                          if (index !== -1) {
+                            value = value.substring(0, index)
+                          }
+                        }
                         obj[header[j]] = value
                       }
                       formattedData.push(obj)

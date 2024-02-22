@@ -411,7 +411,7 @@ const ToolbarWrapper = () => {
               <Tab
                 title={formatMessage({id: 'Billing'})}
                 className={`mr-3 mt-2  fw-bolder text-color ${
-                  currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'
+                  currentUser?.role === Roles.OWNER ? '' : 'd-none'
                 }`}
               >
                 <div className='mt-4'>
@@ -428,7 +428,7 @@ const ToolbarWrapper = () => {
               <Tab
                 title={formatMessage({id: 'Transactions'})}
                 className={`mr-3 mt-2 fw-bolder text-color ${
-                  currentUser?.role === Roles.OWNER ? 'd-block' : 'd-none'
+                  currentUser?.role === Roles.OWNER ? '' : 'd-none'
                 }`}
               >
                 <div className='mt-4'>
@@ -496,7 +496,7 @@ const ToolbarWrapper = () => {
 
               <Tab
                 title={formatMessage({id: 'Referral'})}
-                className='mr-3 mt-2 fw-bolder text-color'
+                className='mr-3 mt-2 fw-bolder text-color d-none'
               >
                 <div className='mt-4'>
                   <Referral
