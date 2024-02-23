@@ -37,14 +37,16 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
         locale: 'en_US',
         dateFormat: 'MMM DD, YYYY',
         timeFormat: 'hh:mm:ss a',
-        timeZone: locationData?.timeZone || 75,
+        timeZone: locationData?.timeZone || 5.5,
         countryId: locationData?.countryId || 103,
       })
 
       if (success) {
+        console.log(locationData?.timeZone)
         setLoading(false)
         await saveAuth(googleData)
         setUserToken(googleData.token)
+        console.log(googleData.token)
         if (!googleData.chargebeePlanPresent) {
           setNewTeam(false)
         }
