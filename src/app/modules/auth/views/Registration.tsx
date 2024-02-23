@@ -88,7 +88,7 @@ export function Registration() {
         'en_US',
         'MMM DD, YYYY',
         'hh:mm:ss a',
-        locationData?.timeZone || 75,
+        locationData?.timeZone || 5.5,
         locationData?.countryId! || 103
       )
 
@@ -130,7 +130,7 @@ export function Registration() {
         'en_US',
         'MMM DD, YYYY',
         'hh:mm:ss a',
-        locationData?.timeZone || 75,
+        locationData?.timeZone || 5.5,
         locationData?.countryId! || 103
       )
       if (success) {

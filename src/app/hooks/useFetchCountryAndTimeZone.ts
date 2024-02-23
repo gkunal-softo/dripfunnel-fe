@@ -1,6 +1,6 @@
 import {getLocation} from '../modules/auth/core/_requests'
-import {CountryModel, TimeZoneType} from '../modules/profile/core/_models'
-import {getCountry, getTimeZone} from '../modules/profile/core/_requests'
+import {CountryModel} from '../modules/profile/core/_models'
+import {getCountry} from '../modules/profile/core/_requests'
 
 export const useFetchCountryAndTimeZone = () => {
   const fetchCountryAndTimeZone = async () => {
@@ -12,19 +12,13 @@ export const useFetchCountryAndTimeZone = () => {
         {
           data: {data: countries},
         },
-        {
-          data: {data: timezones},
-        },
-      ] = await Promise.all([getLocation(), getCountry(), getTimeZone()])
+      ] = await Promise.all([getLocation(), getCountry()])
 
       const country = countries.find(
         (country: CountryModel) => country.country_code === locationDetails.countryCode
       )
-      const timezoneId =
-        timezones.find((timezone: TimeZoneType) => timezone.gmtDiff === locationDetails.offset)
-          ?.timezoneId || null
       if (country) {
-        return {countryId: country.countryId, timeZone: timezoneId}
+        return {countryId: country.countryId, timeZone: locationDetails.offset}
       }
     } catch (err) {
       console.error(err)
