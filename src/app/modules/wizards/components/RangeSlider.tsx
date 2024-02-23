@@ -22,8 +22,8 @@ export function RangeSlider({
   perDayLimit: number
   currentSlider: [string, Limit]
   userActivityLimitId: number
-  initialRange: number | undefined
-  setInitialRange: React.Dispatch<React.SetStateAction<number | undefined>>
+  initialRange: number
+  setInitialRange: React.Dispatch<React.SetStateAction<number>>
   fullLimit: number
   selectedTeamMember: number | undefined
   currentUser: any
@@ -44,15 +44,19 @@ export function RangeSlider({
       setValue([...newValue])
     }
   }
+  useEffect(() => {
+    setValue(initialValue)
+  }, [initialValue])
 
   useEffect(() => {
     if (currentSlider && initialApiCall) {
       const body: Record<string, number | Limit> = {}
       body['userActivityLimitId'] = userActivityLimitId
       body[currentSlider[0]] = value[1]
+      currentSlider[1].userLimit = value[1]
       updateUserLimit(body)
     }
-  }, [value, initialApiCall])
+  }, [value[1], initialApiCall])
 
   const updateUserLimit = async (body: Record<string, number | Limit>) => {
     try {
@@ -60,42 +64,46 @@ export function RangeSlider({
         data: {success},
       } = await updateUserActivity(body, selectedTeamMember)
       if (success) {
-        getUserActivity(selectedTeamMember)
+        setInitialApiCall(false)
       }
     } catch (error) {
       console.log(error)
     }
   }
-
+  const handleApiCall = (
+    value: number[],
+    userActivityLimitId: number,
+    currentSlider: [string, Limit]
+  ) => {
+    const body: Record<string, number | Limit> = {}
+    body['userActivityLimitId'] = userActivityLimitId
+    body[currentSlider[0]] = value[1]
+    currentSlider[1].userLimit = value[1]
+    updateUserLimit(body)
+  }
   useEffect(() => {
     const handleDifferenceChange = () => {
       if (
         value[0] + difference <= perDayLimit &&
         value[1] <= perDayLimit &&
         initialRange &&
-        +initialRange !== difference
+        +initialRange !== difference &&
+        value[1] <= difference
       ) {
-        setInitialApiCall(true)
         setInitialRange(difference)
-        setValue((prevValue: number[]) => {
-          const newValue = [...prevValue]
-          if (newValue[1] - difference < 1) {
-            newValue[0] = 1
-            newValue[1] = 1 + difference
-            return newValue
-          }
+        let newValue = [...value]
+        if (newValue[1] - difference < 1) {
+          newValue[0] = 1
+          newValue[1] = 1 + difference
+        } else {
           newValue[0] = newValue[1] - difference
-          return newValue
-        })
+        }
+        setValue(newValue)
+        handleApiCall(newValue, userActivityLimitId, currentSlider)
       }
     }
-
     handleDifferenceChange()
-  }, [difference, perDayLimit])
-
-  useEffect(() => {
-    setValue(initialValue)
-  }, [initialValue])
+  }, [difference])
 
   return (
     <>
@@ -122,7 +130,11 @@ export function RangeSlider({
         <div
           className='custom-slider-fill'
           style={{
-            width: `${((value[1] - value[0]) / (fullLimit - 0)) * 100}%`,
+            width: `${
+              value[0] < 0
+                ? ((value[1] - 1) / (fullLimit - 0)) * 100
+                : ((value[1] - value[0]) / (fullLimit - 0)) * 100
+            }%`,
             left: `${Math.max(0, (value[0] / (fullLimit - 0)) * 100)}%`,
           }}
         ></div>
