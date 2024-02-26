@@ -24,8 +24,8 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
 
   const googleLogin = useGoogleLogin({
     onSuccess: async (response) => {
-      const locationData = await fetchCountryAndTimeZone()
       setLoading(true)
+      const locationData = await fetchCountryAndTimeZone()
 
       const {
         data: {data: googleData, errors, success},
