@@ -19,7 +19,6 @@ import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../../widgets/core/_constants'
 import {profileData, updateProfileInfo} from '../../../profile/core/_requests'
 
-
 export const LinkedInModal = ({
   openLinkedInModal,
   setOpenLinkedInModal,

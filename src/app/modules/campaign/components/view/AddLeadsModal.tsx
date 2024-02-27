@@ -181,7 +181,10 @@ export const AddLeadsModal = ({
     csvFile: Yup.array()
       .of(
         Yup.object().shape({
-          profileUrl: Yup.string().trim().required('Profile URL is required'),
+          profileUrl: Yup.string()
+            .trim()
+            .matches(/^https:\/\/www\.linkedin\.com\/in\/.*/, 'Invalid Profile URL format')
+            .required('Profile URL is required'),
           firstName: Yup.string().trim().nullable(),
           lastName: Yup.string().trim().nullable(),
         })
