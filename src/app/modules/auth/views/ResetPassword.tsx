@@ -14,6 +14,7 @@ import {useNavigate} from 'react-router-dom'
 import {toast} from 'react-toastify'
 import {GlobalButton} from '../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../widgets/core/_constants'
+import {useAuth} from '../core/Auth'
 
 const initialValues = {
   password: '',
@@ -26,6 +27,7 @@ export function ResetPassword() {
   const [errorsArray, setErrorsArray] = useState<string[]>()
   const [resetPasswordError, setResetPasswordError] = useState<boolean | undefined>()
   const navigate = useNavigate()
+  const {logout} = useAuth()
   let {pathname} = useLocation()
   const token = pathname.split('/')[2]
   const resetPasswordSchema = Yup.object().shape({
@@ -52,6 +54,7 @@ export function ResetPassword() {
       if (success) {
         toast.success(formatMessage({id: 'Password changed successfully'}))
         setLoading(false)
+        logout()
         navigate('/login')
       } else if (errors) {
         setErrorsArray(errors)
