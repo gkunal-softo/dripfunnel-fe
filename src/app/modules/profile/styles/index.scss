@@ -216,6 +216,21 @@
 .team-kebab-menu {
   position: absolute !important;
   left: -4rem;
-  top: -4rem;
+  top: -3rem;
   z-index: 999;
+
+  .dropdown-items {
+    &:hover {
+      background-color: #e1e7ed;
+    }
+  }
+}
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.menu-active {
+  background-color: #4776e6 !important;
 }

@@ -27,6 +27,8 @@ export const GlobalButton = ({
             ? 'primary_button'
             : buttonType === ButtonTypes.SECONDARY
             ? 'secondary_button'
+            : buttonType === ButtonTypes.TERITARY
+            ? 'teritary_button'
             : 'button_link'
         } d-flex align-items-center justify-content-center custom-button-property`}
       >
