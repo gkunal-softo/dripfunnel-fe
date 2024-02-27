@@ -24,8 +24,8 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
 
   const googleLogin = useGoogleLogin({
     onSuccess: async (response) => {
-      const locationData = await fetchCountryAndTimeZone()
       setLoading(true)
+      const locationData = await fetchCountryAndTimeZone()
 
       const {
         data: {data: googleData, errors, success},
@@ -67,6 +67,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
           type='button'
           onClick={() => googleLogin()}
           className='btn btn-flex btn-light-primary flex-center text-nowrap py-3 px-5 w-100 h-48px border border-primary'
+          disabled={loading}
         >
           <img
             alt='Logo'
