@@ -5,7 +5,12 @@ export type Lead = {
   navigationUrl: string
   linkedInProfileImageUrl: string
 }
-
+export type UserActivitiesObject = {
+  type: string
+  status: string
+  description: string
+  createdAt: string
+}
 export type LeadDataObject = {
   leadId: number
   firstName: string
@@ -13,11 +18,15 @@ export type LeadDataObject = {
   email: string
   location: string
   status: string
-  currentTitle: string
+  position: string
   currentCompany: string
   updatedAt: string
   linkedInProfileImageUrl: string
   navigationUrl: string
+  headLine: string
+  city: string
+  country: string
+  userActivities: UserActivitiesObject[]
 }
 export type LeadListObject = {
   leadListId: number
@@ -30,4 +39,5 @@ export type LeadObject = {
   teamId: number
   name: number
   userId: number
+  expectedLeads: number
 }

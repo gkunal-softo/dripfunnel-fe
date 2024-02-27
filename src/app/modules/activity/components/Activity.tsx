@@ -25,18 +25,21 @@ export function Activity() {
   const [userActivityLimitId, setUserActivityLimitId] = useState<number>(0)
   const [sliderValues, setSliderValues] = useState<[string, Limit][]>([])
   const [isDragged, setDragged] = useState<boolean>(false)
-  const [initialRange, setInitialRange] = useState<undefined | number>()
+  const [initialRange, setInitialRange] = useState<number>(0)
   const [userActivityControl, setUserActivityControl] = useState<[string, Limit][]>([])
   const {activityMessage} = ActivityTypeMessage()
   const [loader, setLoader] = useState<boolean>(false)
   const [isShieldOn, setIsShieldOn] = useState(false)
   const [userList, setUserList] = useState<[]>()
-  const [selectedTeamMember, setSelectedTeamMember] = useState<number>()
+  const [selectedTeamMember, setSelectedTeamMember] = useState<number | undefined>(
+    currentUser?.userId || undefined
+  )
   const [showTooltip, setShowTooltip] = useState(false)
   const rangeArr = [
     {rangeId: 5, range: 5},
-    // {rangeId: 10, range: 10},
+    {rangeId: 10, range: 10},
   ]
+  const order = ['views', 'message', 'follows', 'likes', 'endorsements', 'request', 'inMail']
 
   const handleOnChangeRange = (rangeValue: number) => {
     setRange(rangeValue)
@@ -80,8 +83,14 @@ export function Activity() {
         setLoader(false)
         const {range, userActivityLimitId, activityShieldEnabled, ...restData} = data
         setRange(+range)
-        setActivityControl(data)
-        setUserActivityControl(Object.entries(restData))
+        setSliderValues(
+          (Object.entries(restData) as [string, Limit][]).sort((a, b) => {
+            const orderA = order.indexOf(a[0])
+            const orderB = order.indexOf(b[0])
+            return orderA - orderB
+          })
+        )
+        setInitialRange(range)
         setUserActivityLimitId(userActivityLimitId)
         setIsShieldOn(activityShieldEnabled)
       } else {
@@ -97,13 +106,8 @@ export function Activity() {
 
   useEffect(() => {
     getActivity()
-  }, [isShieldOn])
-  useEffect(() => {
-    if (activityControl && userActivityControl) {
-      setSliderValues(userActivityControl)
-      setInitialRange(activityControl.range)
-    }
-  }, [activityControl, userActivityControl])
+  }, [])
+
   const handleToggle = async () => {
     if (currentUser?.metadata?.profileShield === 'true') {
       if (isShieldOn) {
@@ -114,9 +118,10 @@ export function Activity() {
         updateUserLimit(body)
       } else {
         setIsShieldOn(true)
-        const body: Record<string, number | boolean> = {}
+        const body: Record<string, number | boolean | string> = {}
         body['userActivityLimitId'] = userActivityLimitId
         body['activityShieldEnabled'] = true
+        body['range'] = '5'
         updateUserLimit(body)
       }
     } else if (currentUser?.metadata?.profileShield === 'false') {
@@ -153,11 +158,10 @@ export function Activity() {
   }
 
   useEffect(() => {
-    if (currentUser?.role !== Roles.MEMBER) getUsersList()
-  }, [])
-
-  useEffect(() => {
-    if (currentUser?.role !== Roles.MEMBER) getTeamUsers()
+    if (currentUser?.role !== Roles.MEMBER) {
+      getUsersList()
+      getTeamUsers()
+    }
   }, [])
 
   useEffect(() => {
@@ -168,13 +172,6 @@ export function Activity() {
       getActivity()
     }
   }, [selectedTeamMember])
-
-  const order = ['views', 'message', 'follows', 'likes', 'endorsements', 'request', 'inMail']
-  const sortedArray = userActivityControl.sort((a, b) => {
-    const orderA = order.indexOf(a[0])
-    const orderB = order.indexOf(b[0])
-    return orderA - orderB
-  })
   return (
     <>
       <div className='card p-md-8 p-4'>
@@ -256,11 +253,13 @@ export function Activity() {
                       disabled={isShieldOn}
                     >
                       {rangeArr &&
-                        rangeArr?.map(({rangeId, range}: {rangeId: number; range: number}) => (
-                          <option value={rangeId} key={rangeId}>
-                            {range}
-                          </option>
-                        ))}
+                        rangeArr
+                          .filter(({rangeId}) => !isShieldOn || rangeId !== 10)
+                          .map(({rangeId, range}: {rangeId: number; range: number}) => (
+                            <option value={rangeId} key={rangeId}>
+                              {range}
+                            </option>
+                          ))}
                     </select>
                   </div>
                 </div>
@@ -271,15 +270,16 @@ export function Activity() {
                   <div className='position-absolute top-0 start-0'>
                     {isShieldOn && (
                       <span className='badge bg-primary'>
-                        You cannot manually edit your activity limits since you have enabled the
-                        Profile Shield.
+                        {formatMessage({
+                          id: 'You cannot manually edit your activity limits since you have enabled the Profile Shield.',
+                        })}
                       </span>
                     )}
                   </div>
                   <Table className={`w-100`}>
                     <tbody>
-                      {sortedArray &&
-                        sortedArray.map(
+                      {sliderValues &&
+                        sliderValues.map(
                           (
                             [activityKey, activityValue]: [
                               activityKey: string,

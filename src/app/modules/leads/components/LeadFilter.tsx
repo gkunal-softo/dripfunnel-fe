@@ -129,6 +129,9 @@ const LeadFilter = ({
                     placeholder={formatMessage({id: 'Search...'})}
                     data-kt-search-element='input'
                     onChange={(e) => setSearchLead(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') e.preventDefault()
+                    }}
                   />
                 </form>
               </div>

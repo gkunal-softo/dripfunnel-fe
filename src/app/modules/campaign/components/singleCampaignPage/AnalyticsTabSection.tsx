@@ -98,6 +98,7 @@ export const AnalyticsTabSection = ({
             workingHour={campaignData?.workingHour}
             workflowName={campaignData?.workflow.name}
             leadsCount={campaignData?.totalLeadsCount}
+            totalExpectedLeads={campaignData?.totalExpectedLeads}
           />
         </Tab>
       </Tabs>
