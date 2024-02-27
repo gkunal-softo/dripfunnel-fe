@@ -303,7 +303,7 @@ export const CampaignListTableBody = ({
                 />
               </div>
               <div className='fw-bold text-black font-size-14 font-weight-600 new-font-14 text-color'>
-                {replyRate || '0.00'}%
+                {replyRate || '0.00'}
               </div>
             </div>
             <div className='d-flex'>
@@ -595,7 +595,7 @@ export const CampaignListTableBody = ({
                   width='16px'
                 />
                 <span className='fw-bold text-black font-size-12 font-weight-600 text-color'>
-                  {replyRate || '0.00'}%
+                  {replyRate || '0.00'}
                 </span>
               </div>
               <div className='text-black d-flex text-nowrap text-color'>
