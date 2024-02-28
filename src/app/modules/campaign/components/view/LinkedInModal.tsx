@@ -45,6 +45,7 @@ export const LinkedInModal = ({
   const [response, setResponse] = useState<string>('')
   const [isPhoneModal, setIsPhoneModal] = useState(false)
   const [contact, setContact] = useState<string>('')
+  const [anotherButton, setAnotherButton] = useState(false)
   let intervalId: any
   const initialValues = {
     linkedinEmail: '' || email,
@@ -74,6 +75,7 @@ export const LinkedInModal = ({
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
+        setAnotherButton(true)
         setApiCall(true)
       } else {
         setLoading(false)
@@ -350,6 +352,19 @@ export const LinkedInModal = ({
                           />
                         </div>
                       </div>
+                      {anotherButton && (
+                        <div className='d-flex justify-content-center'>
+                          <GlobalButton
+                            buttonText={formatMessage({id: 'Try Another Account'})}
+                            buttonType={ButtonTypes.SECONDARY}
+                            onButtonClick={() => {
+                              setLoading(false)
+                              setApiCall(false)
+                              setAnotherButton(false)
+                            }}
+                          />
+                        </div>
+                      )}
                     </>
                   </>
                 )}
