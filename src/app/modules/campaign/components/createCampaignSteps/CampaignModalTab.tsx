@@ -198,11 +198,10 @@ export const CampaignModalTab = ({
                             value = value.substring(0, index)
                           }
                         }
-                        obj[header[j]] = value
+                        if (value) obj[header[j]] = value
                       }
                       formattedData.push(obj)
                     }
-
                     formik.setFieldValue('csvFile', formattedData)
                   }}
                   onDragOver={(event: DragEvent) => {
@@ -259,8 +258,12 @@ export const CampaignModalTab = ({
                     const errors = form.errors.csvFile || []
                     let firstError = null
                     for (let i = 0; i < errors.length; i++) {
+                      if (typeof errors[i] === 'string') {
+                        firstError = errors
+                        break
+                      }
                       if (errors[i]) {
-                        firstError = errors[i].profileUrl
+                        firstError = errors[i].firstName || errors[i].profileUrl
                         break
                       }
                     }
