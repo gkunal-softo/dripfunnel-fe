@@ -488,7 +488,7 @@ export const Team = ({
                                   >
                                     <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                       <div
-                                        className={`m-0 ${loading && `disabled`}`}
+                                        className={`m-0 ${loading && `disabled-team`}`}
                                         onClick={() => {
                                           if (!loading) handleResendInvite({email: user.email})
                                         }}
@@ -500,7 +500,7 @@ export const Team = ({
                                     </div>
                                     <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                       <div
-                                        className={`m-0 ${loading && `disabled`}`}
+                                        className={`m-0 ${loading && `disabled-team`}`}
                                         role='button'
                                         onClick={() => {
                                           if (!loading) {
