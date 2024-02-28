@@ -4,6 +4,17 @@ import {useAuth} from '../../../auth'
 const useAxiosResponse = (axios: any) => {
   const {setShowBillingModal, logout} = useAuth()
 
+  const pathNames=[
+    '/campaigns',
+    '/workflow',
+    '/leads',
+    '/inbox',
+    '/activity-log',
+    '/activity-control',
+    '/settings'
+  ]
+
+
   useEffect(() => {
     axios.interceptors.response.use(
       (response: any) => {
@@ -28,7 +39,8 @@ const useAxiosResponse = (axios: any) => {
           }
           if (
             response.data.errors.includes('jwt expired') ||
-            response.data.errors.includes('jwt malformed')
+            response.data.errors.includes('jwt malformed')||
+            (response.data.errors.includes('Unauthorized') && pathNames.includes(window.location.pathname))
           ) {
             window.location.href = '/'
             logout()
