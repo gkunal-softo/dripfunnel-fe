@@ -434,7 +434,7 @@ export const BillingSummaryModal = ({
             <div className='d-flex flex-row'>
               <div className='d-flex flex-column'>
                 <input
-                  className='form-check-input-coupon'
+                  className='form-check-input-coupon login-input'
                   value={couponCode}
                   disabled={disabled}
                   onChange={(e) => {
