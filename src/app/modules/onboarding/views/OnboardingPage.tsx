@@ -179,21 +179,19 @@ export const OnboardingPage = () => {
                                     <Tooltip id={`tooltip-${index}`} className='primary-tooltip'>
                                       Daily sending limits:
                                       <br />
-                                      Connection requests: 75
+                                      Connection requests: 25 (or 50 for premium users)
                                       <br />
-                                      Connection by emails: 100
+                                      Messages: 50 (or 100 for premium users)
                                       <br />
-                                      Messages: 100 (or 150 for premium users)
+                                      InMails: 10 (or 25 for premium users)
                                       <br />
-                                      InMails: 25
+                                      Profile Views: 150 (or 250 for premium users)
                                       <br />
-                                      Profile Views: 200 (or 400 for premium users)
+                                      Skill endorsements: 40 (or 75 for premium users)
                                       <br />
-                                      Skill endorsements: 50 (or 100 for premium users)
+                                      Likes: 40 (or 75 for premium users)
                                       <br />
-                                      Likes: 50 (or 100 for premium users)
-                                      <br />
-                                      Profile follows: 50 (or 100 for premium users)
+                                      Profile follows: 40 (or 75 for premium users)
                                     </Tooltip>
                                   }
                                 >

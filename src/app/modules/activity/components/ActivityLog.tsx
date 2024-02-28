@@ -142,7 +142,7 @@ export function ActivityLog() {
     if (currentUser && currentUser.role !== Roles.MEMBER) {
       getAllUsers()
     }
-  }, [])
+  }, [currentUser])
 
   const getTeamUsers = async () => {
     try {

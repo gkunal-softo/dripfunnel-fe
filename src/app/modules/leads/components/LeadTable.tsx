@@ -44,6 +44,21 @@ const LeadTable = ({
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const {getTimeValue} = useTimeFormat()
+  const activityTypeMap: {[key: string]: string} = {
+    END: 'Workflow End',
+    ENDORSE_SKILLS: 'Endorse Skills',
+    FOLLOW: 'Followed',
+    IF_CONNECTED: 'If Connected',
+    IF_OPEN_PROFILE: 'If Open Profile',
+    IF_PREMIUM: 'If Premium',
+    IF_VIEWED_MESSAGE: 'If Message Viewed',
+    INMAIL: 'Inmail Sent',
+    LIKE_A_POST: 'Liked Post',
+    MESSAGE: 'Message Sent',
+    SEND_AN_INVITE: 'Invite Sent',
+    VIEW_PROFILE: 'Profile Viewed',
+    WITHDRAW_INVITE: 'Invite Withdrawn',
+  }
   const onExportLeads = async () => {
     try {
       setGeneralLoading(true)
@@ -107,6 +122,10 @@ const LeadTable = ({
     const pages = leadsCount ? Math.ceil(leadsCount / 10) : 1
     setTotalPages(pages)
   }, [leadsCount])
+
+  const getActivityTypeString = (type: string) => {
+    return activityTypeMap[type] || type
+  }
   return (
     <>
       {windowSize.width > 450 ? (
@@ -175,7 +194,13 @@ const LeadTable = ({
                                     target='_blank'
                                     className='text-dark fw-bold text-hover-primary fs-6'
                                   >
-                                    {item?.firstName} {item?.lastName}
+                                    {item?.firstName || item?.lastName ? (
+                                      <>
+                                        {item?.firstName} {item?.lastName}
+                                      </>
+                                    ) : (
+                                      <>{item?.navigationUrl}</>
+                                    )}
                                   </a>
                                   <span className='text-muted fw-semibold d-block fs-7'>
                                     {item?.headLine}
@@ -203,21 +228,15 @@ const LeadTable = ({
                             </td>
                             <td>
                               <span className='text-dark fw-bold d-block fs-6'>
+                                {getActivityTypeString(item.userActivities[0]?.type)}
+                              </span>
+                              <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
                                 {item.userActivities[0]
                                   ? getDateValue(item.userActivities[0]?.createdAt?.toString())
                                     ? getDateValue(item.userActivities[0]?.createdAt?.toString())
                                     : DateTime.fromISO(
                                         item.userActivities[0]?.createdAt?.toString()
                                       ).toLocaleString(DateTime.DATE_MED)
-                                  : ''}
-                              </span>
-                              <span className='text-muted fw-semibold text-muted d-block fs-7 maxWidth200'>
-                                {item.userActivities[0]
-                                  ? getTimeValue(item.userActivities[0]?.createdAt?.toString())
-                                    ? getTimeValue(item.userActivities[0]?.createdAt?.toString())
-                                    : DateTime.fromISO(item.userActivities[0]?.createdAt).toFormat(
-                                        'H:m:s'
-                                      )
                                   : ''}
                               </span>
                             </td>

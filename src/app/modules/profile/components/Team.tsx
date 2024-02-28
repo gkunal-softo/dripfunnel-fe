@@ -1,5 +1,6 @@
 import React, {useState} from 'react'
 import {Modal, Dropdown} from 'react-bootstrap'
+import {Spinner} from '../../widgets/components/General/Spinner'
 import {useIntl} from 'react-intl'
 import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {
@@ -42,6 +43,8 @@ export const Team = ({
 }) => {
   const {formatMessage} = useIntl()
   const [showKebabMenu, setShowKebabMenu] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [isTransferOwnershipLoading, setIsTransferOwnershipLoading] = useState(false)
   const [modalShow, setModalShow] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [showDeleteModal, setDeleteShowModal] = useState(false)
@@ -65,6 +68,7 @@ export const Team = ({
 
   const UpdateTransferOwnership = async () => {
     try {
+      setIsTransferOwnershipLoading(true)
       const {
         data: {data, success, errors},
       } = await updateTransferOwnership(userId)
@@ -85,6 +89,9 @@ export const Team = ({
       }
     } catch (err) {
       console.log(err)
+    } finally {
+      setIsTransferOwnershipLoading(false)
+      setShowModal(!showModal)
     }
   }
 
@@ -154,6 +161,7 @@ export const Team = ({
   }
 
   const handleResendInvite = async (values: any) => {
+    setLoading(true)
     try {
       const {
         data: {data, success, errors},
@@ -165,8 +173,12 @@ export const Team = ({
           toast.error(formatMessage({id: error}))
         })
       }
+      setShowKebabMenu(false)
     } catch (err) {
       console.log(err)
+      setShowKebabMenu(false)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -424,7 +436,12 @@ export const Team = ({
                     <tbody className='font-size-13 font-weight-400'>
                       {pendingUserList.map((user: any, index: number) => (
                         <>
-                          <tr key={user.userId}>
+                          <tr
+                            key={user.userId}
+                            onMouseLeave={() => {
+                              setShowKebabMenu(false)
+                            }}
+                          >
                             <td className='min-w-175px'>{user.name}</td>
                             <td className='min-w-175px'>{RolesName[user.role]}</td>
                             <td className='min-w-175px'>
@@ -449,15 +466,19 @@ export const Team = ({
                           {formatMessage({id: 'Delete'})}
                         </td> */}
                             <td className='text-center p-0 min-w-175px'>
-                              <div className='w-100 d-flex justify-content-center position-relative'>
+                              <div
+                                className={`w-100 d-flex justify-content-center position-relative `}
+                              >
                                 <div id='remove-investor'>
-                                  <Dropdown.Toggle
-                                    className='bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark'
-                                    onClick={() => {
-                                      setShowKebabMenu(!showKebabMenu)
+                                  <div
+                                    className={`${
+                                      showKebabMenu && 'btn btn-primary'
+                                    } bi bi-three-dots-vertical  me-1 p-1 px-3 py-2 bg-light text-dark `}
+                                    onMouseEnter={() => {
+                                      setShowKebabMenu(true)
                                       setShowUserId(user.inviteId)
                                     }}
-                                  ></Dropdown.Toggle>
+                                  ></div>
                                 </div>
                                 {showKebabMenu && user.inviteId === showUserId && (
                                   <div
@@ -467,23 +488,28 @@ export const Team = ({
                                   >
                                     <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                       <div
-                                        className='m-0'
+                                        className={`m-0 ${loading && `disabled-team`}`}
                                         onClick={() => {
-                                          handleResendInvite({email: user.email})
+                                          if (!loading) handleResendInvite({email: user.email})
                                         }}
                                       >
+                                        {loading && <Spinner isInlineLoader />}{' '}
                                         {formatMessage({id: 'Resend invitation'})}
                                         {showKebabMenu} {user.userId}
                                       </div>
                                     </div>
                                     <div className='border-bottom border-gray-300 border-bottom-2 px-4 py-3 dropdown-items'>
                                       <div
-                                        className='m-0'
+                                        className={`m-0 ${loading && `disabled-team`}`}
+                                        role='button'
                                         onClick={() => {
-                                          setShowPendingInvites(true)
-                                          setSelectedInviteId(user.inviteId)
+                                          if (!loading) {
+                                            setShowPendingInvites(true)
+                                            setSelectedInviteId(user.inviteId)
+                                          }
                                         }}
                                       >
+                                        {loading && <Spinner isInlineLoader />}{' '}
                                         {formatMessage({id: 'Revoke invitation'})}
                                       </div>
                                     </div>
@@ -529,7 +555,7 @@ export const Team = ({
                 </tr>
               </thead>
               <tbody>
-                {userList.map((user: any) =>
+                {userList.map((user: any, index: number) =>
                   user.role === Roles.OWNER ? (
                     ''
                   ) : (
@@ -540,20 +566,28 @@ export const Team = ({
                             className='form-check-input radio-button'
                             type='radio'
                             name='inlineRadioOptions'
-                            id='inlineRadio1'
+                            id={`inlineRadio${index + 1}`}
                             value='option1'
                             onClick={() => {
                               setUserId(user.userId)
                               setTransferOwnershipRadio(true)
                             }}
                           />
-                          <p className='ms-2'>
+                          <label
+                            className='ms-2 cursor-pointer'
+                            htmlFor={`inlineRadio${index + 1}`}
+                          >
                             {user.firstName} {user.lastName}
-                          </p>
+                          </label>
                         </div>
                       </td>
                       <td className='p-0 m-0'>
-                        <div className='pt-4 m-0'>{user.email}</div>
+                        <label
+                          className='pt-4 m-0 cursor-pointer'
+                          htmlFor={`inlineRadio${index + 1}`}
+                        >
+                          {user.email}
+                        </label>
                       </td>
                     </tr>
                   )
@@ -614,16 +648,15 @@ export const Team = ({
             >
               Cancel
             </button>
-            <button
-              type='button'
-              className='btn btn-primary'
-              onClick={() => {
+            <GlobalButton
+              buttonText={formatMessage({id: 'Confirm & Transfer'})}
+              buttonType={ButtonTypes.TERITARY}
+              onButtonClick={() => {
                 UpdateTransferOwnership()
-                setShowModal(!showModal)
               }}
-            >
-              Confirm & Transfer
-            </button>
+              isLoading={isTransferOwnershipLoading}
+              isDisable={isTransferOwnershipLoading}
+            />
           </Modal.Footer>
         </Modal>
       </div>
