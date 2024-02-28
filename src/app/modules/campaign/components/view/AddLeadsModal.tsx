@@ -181,12 +181,23 @@ export const AddLeadsModal = ({
     csvFile: Yup.array()
       .of(
         Yup.object().shape({
-          profileUrl: Yup.string().trim().required('Profile URL is required'),
-          firstName: Yup.string().trim().nullable(),
+          profileUrl: Yup.string()
+            .trim()
+            .matches(/^https:\/\/www\.linkedin\.com\/in\/.*/, 'Invalid Profile URL format')
+            .required('Profile URL is required'),
+          firstName: Yup.string()
+            .trim()
+            .nullable()
+            .matches(/^\S*$/, 'First name cannot contain spaces'),
           lastName: Yup.string().trim().nullable(),
         })
       )
-      .required('CSV File is required'),
+      .required('CSV File is required')
+      .test('is-not-empty', 'CSV File cannot be empty', function (value) {
+        return value && value.length > 0
+          ? true
+          : this.createError({message: 'CSV File cannot be empty'})
+      }),
   })
 
   const [key, setKey] = useState<number>(1)

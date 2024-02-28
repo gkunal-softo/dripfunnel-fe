@@ -10,6 +10,7 @@ import {toast} from 'react-toastify'
 import {fetchLeadCountFromUrl} from '../../core/_requests'
 import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {Link} from 'react-router-dom'
+import {Field} from 'formik'
 export const CampaignModalTab = ({
   formik,
   setKey,
@@ -190,18 +191,17 @@ export const CampaignModalTab = ({
                       const obj: {[key: string]: string | null} = {}
                       for (let j = 0; j < header.length; j++) {
                         let value = results.data[i][j] === '' ? null : results.data[i][j]
-                        if (j == 0 && value.includes('linkedin.com/sales')) {
+                        if (j == 0 && value !== null && value.includes('linkedin.com/sales/lead')) {
                           value = value.replace('/sales/lead/', '/in/')
                           let index = value.indexOf(',NAME_SEARCH')
                           if (index !== -1) {
                             value = value.substring(0, index)
                           }
                         }
-                        obj[header[j]] = value
+                        if (value) obj[header[j]] = value
                       }
                       formattedData.push(obj)
                     }
-
                     formik.setFieldValue('csvFile', formattedData)
                   }}
                   onDragOver={(event: DragEvent) => {
@@ -251,6 +251,25 @@ export const CampaignModalTab = ({
                     </>
                   )}
                 </CSVReader>
+              </div>
+              <div className='text-danger mt-1'>
+                <Field name='csvFile'>
+                  {({field, form}: any) => {
+                    const errors = form.errors.csvFile || []
+                    let firstError = null
+                    for (let i = 0; i < errors.length; i++) {
+                      if (typeof errors[i] === 'string') {
+                        firstError = errors
+                        break
+                      }
+                      if (errors[i]) {
+                        firstError = errors[i].firstName || errors[i].profileUrl
+                        break
+                      }
+                    }
+                    return <>{firstError && <div>{firstError}</div>}</>
+                  }}
+                </Field>
               </div>
             </div>
           </Tab>
