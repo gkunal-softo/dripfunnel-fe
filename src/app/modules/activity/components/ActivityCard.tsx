@@ -27,7 +27,7 @@ export const ActivityCard = ({
   const {formatMessage} = useIntl()
   const {getDateValue} = useDateFormat()
   const {getTimeZoneValue} = useTimeZone()
-  const timeZone = localStorage.getItem('timeZone')
+  const timeZone = localStorage.getItem('iana_title')
 
   return (
     <>

@@ -107,6 +107,8 @@ const App = () => {
             localStorage.setItem('timeFormat', e.value)
           } else if (e.key === 'timezone') {
             localStorage.setItem('timeZone', e.value)
+          } else if (e.key === 'iana_title') {
+            localStorage.setItem('iana_title', e.value)
           }
         })
       }
