@@ -108,7 +108,7 @@ export function RangeSlider({
   return (
     <>
       <ReactSlider
-        className='horizontal-slider'
+        className={`horizontal-slider ${isShieldOn ? 'pe-none' : ''}`}
         trackClassName='example-track'
         ariaLabel={['Lower thumb', 'Upper thumb']}
         ariaValuetext={(state) => `Thumb value ${state.valueNow}`}
@@ -126,7 +126,7 @@ export function RangeSlider({
         disabled={isShieldOn}
       />
 
-      <div className='custom-slider-bar'>
+      <div className={`custom-slider-bar ${isShieldOn ? 'opacity-75' : ''}`}>
         <div
           className='custom-slider-fill'
           style={{
