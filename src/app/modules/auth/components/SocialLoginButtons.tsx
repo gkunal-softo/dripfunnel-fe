@@ -3,7 +3,7 @@ import {toAbsoluteUrl} from '../../../../_metronic/helpers'
 import {useLinkedIn} from 'react-linkedin-login-oauth2'
 import {useGoogleLogin} from '@react-oauth/google'
 import axios from 'axios'
-import {useNavigate} from 'react-router-dom'
+import {useLocation, useNavigate} from 'react-router-dom'
 import {useAuth} from '../core/Auth'
 import {useIntl} from 'react-intl'
 import {useUtmValidator} from '../../../hooks/useUtmValidator'
@@ -11,6 +11,7 @@ import {useFetchCountryAndTimeZone} from '../../../hooks/useFetchCountryAndTimeZ
 
 const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: string}) => {
   const {handleUtmEvents, utmValues} = useUtmValidator()
+  const {state} = useLocation()
   const navigate = useNavigate()
   const {saveAuth, setUserToken, setNewTeam} = useAuth()
   const {formatMessage} = useIntl()
@@ -32,6 +33,7 @@ const SocialLoginButtons = ({localStorageReferral}: {localStorageReferral?: stri
       } = await axios.post(`${process.env.REACT_APP_BASE_API_URL}/auth/social-signin`, {
         type: 'GOOGLE',
         token: response.access_token,
+        inviteToken: state?.inviteToken || undefined,
         referral: localStorageReferral,
         ...utmValues,
         locale: 'en_US',

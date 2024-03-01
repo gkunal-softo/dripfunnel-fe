@@ -11,7 +11,7 @@ export const useTimeZone = () => {
           .toString()
           .padStart(2, '0')}:${Math.abs(minutes).toString().padStart(2, '0')}`
         const dateTime = DateTime.fromISO(date)
-          .setZone(formattedTimezone)
+          .setZone(timeZone)
           .toISO({includeOffset: false, suppressMilliseconds: true})
         if (time_format) {
           const converted_time = DateTime.fromISO(dateTime!).toFormat(time_format)
@@ -28,7 +28,7 @@ export const useTimeZone = () => {
         }
       }
     } else {
-      const time_zone = localStorage.getItem('timeZone')
+      const time_zone = localStorage.getItem('iana_title')
       const time_format = localStorage.getItem('timeFormat')
       if (time_zone) {
         const dateTime = DateTime.fromISO(date)
