@@ -38,7 +38,7 @@ export const LinkedInModal = ({
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [apiCall, setApiCall] = useState(false)
-  const [anotherButtonLoading, setAnotherButtonLoading] = useState(false)
+  const [cancelOnboardingBtnLoading, setAcancelOnboardingBtnLoading] = useState(false)
   const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
@@ -90,7 +90,7 @@ export const LinkedInModal = ({
       setLoading(false)
       console.log(err)
     } finally {
-      setAnotherButtonLoading(false)
+      setAcancelOnboardingBtnLoading(false)
     }
   }
   const OtpSchema = Yup.object().shape({
@@ -180,7 +180,7 @@ export const LinkedInModal = ({
   }
 
   const handleTryAnotherButton = async () => {
-    setAnotherButtonLoading(true)
+    setAcancelOnboardingBtnLoading(true)
     try {
       const {
         data: {data},
@@ -188,12 +188,12 @@ export const LinkedInModal = ({
 
       if (data) {
         toast.success(formatMessage({id: 'Onboarding Cancelled Successfully'}))
-        setAnotherButtonLoading(false)
+        setAcancelOnboardingBtnLoading(false)
       }
     } catch (err) {
     } finally {
       setLoading(false)
-      setAnotherButtonLoading(false)
+      setAcancelOnboardingBtnLoading(false)
       setApiCall(false)
       setAnotherButton(false)
     }
@@ -379,8 +379,8 @@ export const LinkedInModal = ({
                           <GlobalButton
                             buttonText={formatMessage({id: 'Try Another Account'})}
                             buttonType={ButtonTypes.SECONDARY}
-                            isLoading={anotherButtonLoading}
-                            isDisable={anotherButtonLoading}
+                            isLoading={cancelOnboardingBtnLoading}
+                            isDisable={cancelOnboardingBtnLoading}
                             onButtonClick={handleTryAnotherButton}
                           />
                         </div>
