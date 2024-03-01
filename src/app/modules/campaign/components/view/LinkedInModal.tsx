@@ -38,7 +38,7 @@ export const LinkedInModal = ({
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [apiCall, setApiCall] = useState(false)
-  const [cancelOnboardingBtnLoading, setAcancelOnboardingBtnLoading] = useState(false)
+  const [cancelOnboardingBtnLoading, setCancelOnboardingBtnLoading] = useState(false)
   const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
@@ -90,7 +90,7 @@ export const LinkedInModal = ({
       setLoading(false)
       console.log(err)
     } finally {
-      setAcancelOnboardingBtnLoading(false)
+      setCancelOnboardingBtnLoading(false)
     }
   }
   const OtpSchema = Yup.object().shape({
@@ -180,7 +180,7 @@ export const LinkedInModal = ({
   }
 
   const handleTryAnotherButton = async () => {
-    setAcancelOnboardingBtnLoading(true)
+    setCancelOnboardingBtnLoading(true)
     try {
       const {
         data: {data},
@@ -188,12 +188,12 @@ export const LinkedInModal = ({
 
       if (data) {
         toast.success(formatMessage({id: 'Onboarding Cancelled Successfully'}))
-        setAcancelOnboardingBtnLoading(false)
+        setCancelOnboardingBtnLoading(false)
       }
     } catch (err) {
     } finally {
       setLoading(false)
-      setAcancelOnboardingBtnLoading(false)
+      setCancelOnboardingBtnLoading(false)
       setApiCall(false)
       setAnotherButton(false)
     }
