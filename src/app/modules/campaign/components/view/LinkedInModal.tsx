@@ -161,10 +161,7 @@ export const LinkedInModal = ({
           setResponse(data.linkedInError)
           await responseCount()
         }
-        if (
-          data.linkedInError === 'Please, Check your phone and allow it request' &&
-          data.linkedInOtp == null
-        ) {
+        if (data.linkedInError.includes('authenticator app') && data.linkedInOtp == null) {
           setOpenOtpModal(true)
           setRequest(true)
         } else {
