@@ -18,6 +18,7 @@ import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../../widgets/core/_constants'
 import {profileData, updateProfileInfo} from '../../../profile/core/_requests'
+import {cancelLinkedInOnboarding} from '../../core/_requests'
 
 export const LinkedInModal = ({
   openLinkedInModal,
@@ -37,6 +38,7 @@ export const LinkedInModal = ({
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [apiCall, setApiCall] = useState(false)
+  const [anotherButtonLoading, setAnotherButtonLoading] = useState(false)
   const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
@@ -71,11 +73,12 @@ export const LinkedInModal = ({
       setEmail(values.linkedinEmail), setPassword(values.linkedinPassword)
       setResponse('')
       setLoading(true)
+      setAnotherButton(true)
+
       const {
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
-        setAnotherButton(true)
         setApiCall(true)
       } else {
         setLoading(false)
@@ -86,6 +89,8 @@ export const LinkedInModal = ({
     } catch (err) {
       setLoading(false)
       console.log(err)
+    } finally {
+      setAnotherButtonLoading(false)
     }
   }
   const OtpSchema = Yup.object().shape({
@@ -171,6 +176,26 @@ export const LinkedInModal = ({
       }
     } catch (err) {
       console.log(err)
+    }
+  }
+
+  const handleTryAnotherButton = async () => {
+    setAnotherButtonLoading(true)
+    try {
+      const {
+        data: {data},
+      } = await cancelLinkedInOnboarding()
+
+      if (data) {
+        toast.success(formatMessage({id: 'Onboarding Cancelled Successfully'}))
+        setAnotherButtonLoading(false)
+      }
+    } catch (err) {
+    } finally {
+      setLoading(false)
+      setAnotherButtonLoading(false)
+      setApiCall(false)
+      setAnotherButton(false)
     }
   }
 
@@ -354,11 +379,9 @@ export const LinkedInModal = ({
                           <GlobalButton
                             buttonText={formatMessage({id: 'Try Another Account'})}
                             buttonType={ButtonTypes.SECONDARY}
-                            onButtonClick={() => {
-                              setLoading(false)
-                              setApiCall(false)
-                              setAnotherButton(false)
-                            }}
+                            isLoading={anotherButtonLoading}
+                            isDisable={anotherButtonLoading}
+                            onButtonClick={handleTryAnotherButton}
                           />
                         </div>
                       )}
