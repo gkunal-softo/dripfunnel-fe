@@ -39,7 +39,6 @@ export const LinkedInModal = ({
   const [loading1, setLoading1] = useState(false)
   const [apiCall, setApiCall] = useState(false)
   const [cancelOnboardingBtnLoading, setCancelOnboardingBtnLoading] = useState(false)
-  const navigate = useNavigate()
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   const [otpString, setOtpString] = useState<string>('')
@@ -101,7 +100,10 @@ export const LinkedInModal = ({
   })
   const OtpValues = async (values: any) => {
     try {
-      if (values != 1) setLoading1(true)
+      if (values != 1) {
+        setLoading1(true)
+        setAnotherButton(true)
+      }
       const {
         data: {data, success, errors},
       } = await putLinkedInOTP(values.otp || values)
