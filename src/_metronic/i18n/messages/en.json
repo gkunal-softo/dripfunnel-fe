@@ -811,7 +811,7 @@
   "GLOBAL.TOOLTIP.CAMPAIGNS.TIME": "The campaign will exclusively operate for leads within the designated time frame of the specified time zone.",
   "GLOBAL.TOOLTIP.CAMPAIGNS.SETTING": "The settings page provides a summary of all the options you've chosen in the preceding steps, and it offers the capability to exclude leads in order to prevent multiple campaigns from running for the same individuals.",
   "GLOBAL.TOOLTIP.ADD_LEADS.NAME": "You can give the name of the lead list according to the filters you used on LinkedIn to identify.",
-  "GLOBAL.TOOLTIP.ADD_LEADS.SEARCH_URL": "You can filter profiles in the search page of Linkedin Basic, Sales Navigator and Recruiter Lite",
+  "GLOBAL.TOOLTIP.ADD_LEADS.SEARCH_URL": "You can filter profiles in the search page of Linkedin Basic, Sales Navigator and Recruiter Lite. If using Sales Navigator, please ensure you generate the URL using the same LinkedIn account you have connected with your DripFunnel profile.",
   "GLOBAL.TOOLTIP.ADD_LEADS.PASTE_PROFILE_URL": "Insert the individual Linkedin profile URLs into this field, User can add multiple LinkedIn profile URLs with space between two URLs",
   "GLOBAL.TOOLTIP.ADD_LEADS.UPLOAD_CSV_FILE": "Please upload csv file",
   "You can customize the profile, billing, transaction, and many more options here.": "You can customize the profile, billing, transaction, and many more options here.",
