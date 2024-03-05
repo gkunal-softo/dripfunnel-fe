@@ -141,16 +141,22 @@ export const LinkedInModal = ({
         data: {data, success, errors},
       } = await getLinkedinMessage()
       if (success) {
-        console.log(data.linkedInError, 'data.linkedInError')
-
         if (data.linkedInError == 'Success') {
           await postLinkedinMessage(data.linkedInError)
           toast.success(
             formatMessage({
-              id: 'LinkedIn Connected Successfully.Please contact details to complete the process',
+              id: 'LinkedIn account connected successfully.',
             })
           )
-          setIsPhoneModal(true)
+          const {
+            data: {success, data: profile, errors},
+          } = await profileData()
+          if (profile.contact == null) {
+            setIsPhoneModal(true)
+          } else {
+            setOpenLinkedIn(false)
+            setOpenLinkedInModal(false)
+          }
           setLoading1(false)
           setLoading(false)
           setApiCall(false)
@@ -614,7 +620,7 @@ export const LinkedInModal = ({
                     return (
                       <Form>
                         <TextInput
-                          fieldType={'number'}
+                          fieldType={'text'}
                           fieldName={'contact'}
                           formik={formik}
                           placeholder={formatMessage({id: 'Contact Number'})}
