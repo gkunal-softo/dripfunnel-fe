@@ -166,6 +166,7 @@ export const AddLeadsModal = ({
         /^(https:\/\/www\.linkedin\.com\/search\/results\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/lists\/people\/(.*)?|https:\/\/www\.linkedin\.com\/sales\/search\/people\?(.*)?)$/,
         'Please enter valid url format'
       )
+      .max(8000, 'LinkedIn URL must be under 8000 characters')
       .required('LinkedIn URL is required'),
   })
 
