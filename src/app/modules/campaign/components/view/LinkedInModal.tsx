@@ -47,6 +47,7 @@ export const LinkedInModal = ({
   const [isPhoneModal, setIsPhoneModal] = useState(false)
   const [contact, setContact] = useState<string>('')
   const [anotherButton, setAnotherButton] = useState(false)
+  const [isContactButtonLoading, setIsContactButtonLoading] = useState(false)
   let intervalId: any
   const initialValues = {
     linkedinEmail: '' || email,
@@ -142,7 +143,20 @@ export const LinkedInModal = ({
       if (success) {
         if (data.linkedInError == 'Success') {
           await postLinkedinMessage(data.linkedInError)
-          setIsPhoneModal(true)
+          toast.success(
+            formatMessage({
+              id: 'LinkedIn account connected successfully.',
+            })
+          )
+          const {
+            data: {success, data: profile, errors},
+          } = await profileData()
+          if (profile.contact == null) {
+            setIsPhoneModal(true)
+          } else {
+            setOpenLinkedIn(false)
+            setOpenLinkedInModal(false)
+          }
           setLoading1(false)
           setLoading(false)
           setApiCall(false)
@@ -235,18 +249,26 @@ export const LinkedInModal = ({
   })
 
   const updateDetails = async (value: any) => {
-    let {
-      data: {success, data, errors},
-    } = await profileData()
-    if (success) {
-      data.contact = value.contact
+    setIsContactButtonLoading(true)
+    try {
       let {
-        data: {success, errors},
-      } = await updateProfileInfo({...data})
+        data: {success, data, errors},
+      } = await profileData()
       if (success) {
-        setOpenLinkedIn(false)
-        setOpenLinkedInModal(false)
+        data.contact = value.contact
+        let {
+          data: {success, errors},
+        } = await updateProfileInfo({...data})
+        if (success) {
+          toast.success(formatMessage({id: 'Contact updated successfully'}))
+          setIsContactButtonLoading(false)
+          setOpenLinkedIn(false)
+          setOpenLinkedInModal(false)
+        }
       }
+    } catch (error) {
+      toast.error(formatMessage({id: 'Something went wrong'}))
+      setIsContactButtonLoading(false)
     }
   }
   return (
@@ -598,7 +620,7 @@ export const LinkedInModal = ({
                     return (
                       <Form>
                         <TextInput
-                          fieldType={'number'}
+                          fieldType={'text'}
                           fieldName={'contact'}
                           formik={formik}
                           placeholder={formatMessage({id: 'Contact Number'})}
@@ -612,12 +634,19 @@ export const LinkedInModal = ({
                           <div className='me-3 col-12 mb-4'>
                             <button
                               className='btn d-flex align-items-center justify-content-center custom-button-property w-100 linkedin-login'
-                              disabled={!formik.isValid}
+                              disabled={!formik.isValid || formik.isSubmitting}
                             >
-                              <span>
-                                {formatMessage({id: 'Save'})}
-                                {formik.isValid}
-                              </span>
+                              {isContactButtonLoading ? (
+                                <span className={`indicator-label font-size-13 p-0 opacity-50`}>
+                                  {formatMessage({id: 'Please wait...'})}
+                                  <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                                </span>
+                              ) : (
+                                <span>
+                                  {formatMessage({id: 'Save'})}
+                                  {formik.isValid}
+                                </span>
+                              )}
                             </button>
                           </div>
                         </div>

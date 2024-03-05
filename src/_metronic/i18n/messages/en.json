@@ -290,9 +290,7 @@
   "Delete User": "Delete User",
   "Update plan": "Update plan",
   "Please note that the delete user is a permanent action and cannot be undone. As a result,you will no longer have the user. Are you certain you wish to proceed with this": "Please note that the delete user is a permanent action and cannot be undone. As a result, you will no longer have the user. Are you certain you wish to proceed with this",
-
   "------------ Old ---------": "--------------- Old -----------------",
-
   "GLOBAL.TOOLTIP.ADD_BOARD_ADVISORS_MODAL.JOINING_DATE": "GLOBAL.TOOLTIP.ADD_BOARD_ADVISORS_MODAL.JOINING_DATE",
   "GLOBAL.TOOLTIP.ADD_BASIC_DETAILS_MODAL.FOUNDING_DATE": "GLOBAL.TOOLTIP.ADD_BASIC_DETAILS_MODAL.FOUNDING_DATE",
   "GLOBAL.TOOLTIP.ADD_BASIC_DETAILS_MODAL.FOUNDERS": "GLOBAL.TOOLTIP.ADD_BASIC_DETAILS_MODAL.FOUNDERS",
@@ -1137,5 +1135,6 @@
   "Time gap updated successfully": "Time gap updated successfully",
   "You have reached the max limit of users in your team. If you wish to add more, please contact us.": "You have reached the max limit of users in your team. If you wish to add more, please contact us.",
   "Thank you for connecting your LinkedIn account. Please add your contact number to increase your profile completeness.": "Thank you for connecting your LinkedIn account. Please add your contact number to increase your profile completeness.",
-  "Try Another Account": "Try Another Account"
+  "Try Another Account": "Try Another Account",
+  "LinkedIn account connected successfully.": "LinkedIn account connected successfully."
 }
