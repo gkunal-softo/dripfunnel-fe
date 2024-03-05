@@ -49,7 +49,7 @@ export const LinkedInModal = ({
   const [anotherButton, setAnotherButton] = useState(false)
   const [isContactButtonLoading, setIsContactButtonLoading] = useState(false)
   let intervalId: any
-  const initialValues = {
+  let initialValues = {
     linkedinEmail: '' || email,
     linkedinPassword: '' || password,
   }
@@ -185,9 +185,15 @@ export const LinkedInModal = ({
         if (data.linkedInError.includes('authenticator app') && data.linkedInOtp == null) {
           setOpenOtpModal(true)
           setRequest(true)
-        } else {
+        } else if (data.linkedInError.includes('authenticator app') && data.linkedInOtp !== null) {
           setOpenOtpModal(false)
           setRequest(false)
+        } else {
+          setOpenOtpModal(true)
+          setRequest(false)
+          setLoading1(false)
+          setLoading(false)
+          setResponse('')
         }
       }
     } catch (err) {
@@ -205,6 +211,8 @@ export const LinkedInModal = ({
       if (data) {
         toast.success(formatMessage({id: 'Onboarding Cancelled Successfully'}))
         setCancelOnboardingBtnLoading(false)
+        setEmail('')
+        setPassword('')
       }
     } catch (err) {
     } finally {
