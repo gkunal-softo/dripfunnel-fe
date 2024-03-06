@@ -179,7 +179,7 @@ export const LinkedInModal = ({
           setPassword('')
           setResponse(data.linkedInError)
           await responseCount()
-        } else if (data.linkedInError.includes('In app verification is failed.Please try again')) {
+        } else if (data.linkedInError.includes('In app verification is failed. Please try again')) {
           setLoading(false)
           setEmail('')
           setApiCall(false)
