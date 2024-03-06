@@ -18,6 +18,7 @@ import {toAbsoluteUrl} from '../../../../../_metronic/helpers'
 import {GlobalButton} from '../../../widgets/components/UI/GlobalButton'
 import {ButtonTypes} from '../../../widgets/core/_constants'
 import {profileData, updateProfileInfo} from '../../../profile/core/_requests'
+import {cancelLinkedInOnboarding} from '../../core/_requests'
 
 export const LinkedInModal = ({
   openLinkedInModal,
@@ -37,7 +38,7 @@ export const LinkedInModal = ({
   const [loading, setLoading] = useState(false)
   const [loading1, setLoading1] = useState(false)
   const [apiCall, setApiCall] = useState(false)
-  const navigate = useNavigate()
+  const [cancelOnboardingBtnLoading, setCancelOnboardingBtnLoading] = useState(false)
   const [email, setEmail] = useState<string>('')
   const [password, setPassword] = useState<string>('')
   const [otpString, setOtpString] = useState<string>('')
@@ -46,8 +47,9 @@ export const LinkedInModal = ({
   const [isPhoneModal, setIsPhoneModal] = useState(false)
   const [contact, setContact] = useState<string>('')
   const [anotherButton, setAnotherButton] = useState(false)
+  const [isContactButtonLoading, setIsContactButtonLoading] = useState(false)
   let intervalId: any
-  const initialValues = {
+  let initialValues = {
     linkedinEmail: '' || email,
     linkedinPassword: '' || password,
   }
@@ -71,11 +73,12 @@ export const LinkedInModal = ({
       setEmail(values.linkedinEmail), setPassword(values.linkedinPassword)
       setResponse('')
       setLoading(true)
+      setAnotherButton(true)
+
       const {
         data: {data, success, errors},
       } = await connectLinkedin(values.linkedinEmail, values.linkedinPassword)
       if (success) {
-        setAnotherButton(true)
         setApiCall(true)
       } else {
         setLoading(false)
@@ -86,6 +89,8 @@ export const LinkedInModal = ({
     } catch (err) {
       setLoading(false)
       console.log(err)
+    } finally {
+      setCancelOnboardingBtnLoading(false)
     }
   }
   const OtpSchema = Yup.object().shape({
@@ -96,7 +101,10 @@ export const LinkedInModal = ({
   })
   const OtpValues = async (values: any) => {
     try {
-      if (values != 1) setLoading1(true)
+      if (values != 1) {
+        setLoading1(true)
+        setAnotherButton(true)
+      }
       const {
         data: {data, success, errors},
       } = await putLinkedInOTP(values.otp || values)
@@ -135,7 +143,20 @@ export const LinkedInModal = ({
       if (success) {
         if (data.linkedInError == 'Success') {
           await postLinkedinMessage(data.linkedInError)
-          setIsPhoneModal(true)
+          toast.success(
+            formatMessage({
+              id: 'LinkedIn account connected successfully.',
+            })
+          )
+          const {
+            data: {success, data: profile, errors},
+          } = await profileData()
+          if (profile.contact == null) {
+            setIsPhoneModal(true)
+          } else {
+            setOpenLinkedIn(false)
+            setOpenLinkedInModal(false)
+          }
           setLoading1(false)
           setLoading(false)
           setApiCall(false)
@@ -164,13 +185,41 @@ export const LinkedInModal = ({
         if (data.linkedInError.includes('authenticator app') && data.linkedInOtp == null) {
           setOpenOtpModal(true)
           setRequest(true)
-        } else {
+        } else if (data.linkedInError.includes('authenticator app') && data.linkedInOtp !== null) {
           setOpenOtpModal(false)
           setRequest(false)
+        } else {
+          setOpenOtpModal(true)
+          setRequest(false)
+          setLoading1(false)
+          setLoading(false)
+          setResponse('')
         }
       }
     } catch (err) {
       console.log(err)
+    }
+  }
+
+  const handleTryAnotherButton = async () => {
+    setCancelOnboardingBtnLoading(true)
+    try {
+      const {
+        data: {data},
+      } = await cancelLinkedInOnboarding()
+
+      if (data) {
+        toast.success(formatMessage({id: 'Onboarding Cancelled Successfully'}))
+        setCancelOnboardingBtnLoading(false)
+        setEmail('')
+        setPassword('')
+      }
+    } catch (err) {
+    } finally {
+      setLoading(false)
+      setCancelOnboardingBtnLoading(false)
+      setApiCall(false)
+      setAnotherButton(false)
     }
   }
 
@@ -208,18 +257,26 @@ export const LinkedInModal = ({
   })
 
   const updateDetails = async (value: any) => {
-    let {
-      data: {success, data, errors},
-    } = await profileData()
-    if (success) {
-      data.contact = value.contact
+    setIsContactButtonLoading(true)
+    try {
       let {
-        data: {success, errors},
-      } = await updateProfileInfo({...data})
+        data: {success, data, errors},
+      } = await profileData()
       if (success) {
-        setOpenLinkedIn(false)
-        setOpenLinkedInModal(false)
+        data.contact = value.contact
+        let {
+          data: {success, errors},
+        } = await updateProfileInfo({...data})
+        if (success) {
+          toast.success(formatMessage({id: 'Contact updated successfully'}))
+          setIsContactButtonLoading(false)
+          setOpenLinkedIn(false)
+          setOpenLinkedInModal(false)
+        }
       }
+    } catch (error) {
+      toast.error(formatMessage({id: 'Something went wrong'}))
+      setIsContactButtonLoading(false)
     }
   }
   return (
@@ -354,11 +411,9 @@ export const LinkedInModal = ({
                           <GlobalButton
                             buttonText={formatMessage({id: 'Try Another Account'})}
                             buttonType={ButtonTypes.SECONDARY}
-                            onButtonClick={() => {
-                              setLoading(false)
-                              setApiCall(false)
-                              setAnotherButton(false)
-                            }}
+                            isLoading={cancelOnboardingBtnLoading}
+                            isDisable={cancelOnboardingBtnLoading}
+                            onButtonClick={handleTryAnotherButton}
                           />
                         </div>
                       )}
@@ -573,7 +628,7 @@ export const LinkedInModal = ({
                     return (
                       <Form>
                         <TextInput
-                          fieldType={'number'}
+                          fieldType={'text'}
                           fieldName={'contact'}
                           formik={formik}
                           placeholder={formatMessage({id: 'Contact Number'})}
@@ -587,12 +642,19 @@ export const LinkedInModal = ({
                           <div className='me-3 col-12 mb-4'>
                             <button
                               className='btn d-flex align-items-center justify-content-center custom-button-property w-100 linkedin-login'
-                              disabled={!formik.isValid}
+                              disabled={!formik.isValid || formik.isSubmitting}
                             >
-                              <span>
-                                {formatMessage({id: 'Save'})}
-                                {formik.isValid}
-                              </span>
+                              {isContactButtonLoading ? (
+                                <span className={`indicator-label font-size-13 p-0 opacity-50`}>
+                                  {formatMessage({id: 'Please wait...'})}
+                                  <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                                </span>
+                              ) : (
+                                <span>
+                                  {formatMessage({id: 'Save'})}
+                                  {formik.isValid}
+                                </span>
+                              )}
                             </button>
                           </div>
                         </div>

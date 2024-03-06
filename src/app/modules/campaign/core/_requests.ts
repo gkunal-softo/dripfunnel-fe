@@ -15,6 +15,8 @@ export const INACTIVE_TO_ACTIVE_CAMPAIGN = `${API_URL}/campaign/status/inactive-
 export const DELETE_CAMPAIGN = `${API_URL}/campaign`
 export const CHECK_LINKEDIN = `${API_URL}/campaign/check-linkedIn-creds`
 export const DISCONNECT_LINKEDIN = `${API_URL}/auth/linkedin/disconnect`
+export const CANCEL_ONBOARDING = `${API_URL}/auth/onboarding/cancel`
+
 export const LEADS_COUNT = `${API_URL}/leads/count`
 export const CAMPAIGN_DETAILS = `${API_URL}/campaign/details`
 
@@ -298,4 +300,16 @@ export const fetchCampaignDetails = (campaignId: number) => {
       return true
     },
   })
+}
+
+export const cancelLinkedInOnboarding = () => {
+  return axios.post(
+    `${CANCEL_ONBOARDING}`,
+    {},
+    {
+      validateStatus() {
+        return true
+      },
+    }
+  )
 }
