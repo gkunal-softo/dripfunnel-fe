@@ -166,14 +166,12 @@ export const LinkedInModal = ({
           if (checkButton) {
             checkButton()
           }
-        }
-        if (data.linkedInError === 'Invalid Username or Password') {
+        } else if (data.linkedInError === 'Invalid Username or Password') {
           setLoading(false)
           setApiCall(false)
           setResponse(data.linkedInError)
           await postLinkedinMessage(data.linkedInError)
-        }
-        if (data.linkedInError.includes('We could not connect you')) {
+        } else if (data.linkedInError.includes('We could not connect you')) {
           await postLinkedinMessage(data.linkedInError)
           setLoading(false)
           setEmail('')
@@ -181,8 +179,16 @@ export const LinkedInModal = ({
           setPassword('')
           setResponse(data.linkedInError)
           await responseCount()
-        }
-        if (data.linkedInError.includes('authenticator app') && data.linkedInOtp == null) {
+        } else if (data.linkedInError.includes('In app verification is failed. Please try again')) {
+          setLoading(false)
+          setEmail('')
+          setApiCall(false)
+          setPassword('')
+          setResponse(data.linkedInError)
+          setOpenOtpModal(false)
+          await postLinkedinMessage(data.linkedInError)
+          await responseCount()
+        } else if (data.linkedInError.includes('authenticator app') && data.linkedInOtp == null) {
           setOpenOtpModal(true)
           setRequest(true)
         } else if (data.linkedInError.includes('authenticator app') && data.linkedInOtp !== null) {
@@ -407,15 +413,18 @@ export const LinkedInModal = ({
                         </div>
                       </div>
                       {anotherButton && (
-                        <div className='d-flex justify-content-center'>
-                          <GlobalButton
-                            buttonText={formatMessage({id: 'Try Another Account'})}
-                            buttonType={ButtonTypes.SECONDARY}
-                            isLoading={cancelOnboardingBtnLoading}
-                            isDisable={cancelOnboardingBtnLoading}
-                            onButtonClick={handleTryAnotherButton}
-                          />
-                        </div>
+                        <>
+                          <div className='mb-3 text-center'>Trouble signing in?</div>
+                          <div className='d-flex justify-content-center'>
+                            <GlobalButton
+                              buttonText={formatMessage({id: 'Try Another Account'})}
+                              buttonType={ButtonTypes.SECONDARY}
+                              isLoading={cancelOnboardingBtnLoading}
+                              isDisable={cancelOnboardingBtnLoading}
+                              onButtonClick={handleTryAnotherButton}
+                            />
+                          </div>
+                        </>
                       )}
                     </>
                   </>
