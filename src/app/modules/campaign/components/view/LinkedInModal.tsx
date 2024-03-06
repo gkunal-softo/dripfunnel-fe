@@ -413,15 +413,18 @@ export const LinkedInModal = ({
                         </div>
                       </div>
                       {anotherButton && (
-                        <div className='d-flex justify-content-center'>
-                          <GlobalButton
-                            buttonText={formatMessage({id: 'Try Another Account'})}
-                            buttonType={ButtonTypes.SECONDARY}
-                            isLoading={cancelOnboardingBtnLoading}
-                            isDisable={cancelOnboardingBtnLoading}
-                            onButtonClick={handleTryAnotherButton}
-                          />
-                        </div>
+                        <>
+                          <div className='mb-3 text-center'>Trouble signing in?</div>
+                          <div className='d-flex justify-content-center'>
+                            <GlobalButton
+                              buttonText={formatMessage({id: 'Try Another Account'})}
+                              buttonType={ButtonTypes.SECONDARY}
+                              isLoading={cancelOnboardingBtnLoading}
+                              isDisable={cancelOnboardingBtnLoading}
+                              onButtonClick={handleTryAnotherButton}
+                            />
+                          </div>
+                        </>
                       )}
                     </>
                   </>
