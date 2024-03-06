@@ -105,6 +105,8 @@ type AuthContextProps = {
   getPlansApiLoading: Dispatch<SetStateAction<boolean>>
   plansCurrency: string | undefined
   setPlansCurrency: Dispatch<SetStateAction<string | undefined>>
+  analyticsClick: boolean
+  setAnalyticsClick: Dispatch<SetStateAction<boolean>>
 }
 
 const initAuthContextPropsState = {
@@ -198,6 +200,8 @@ const initAuthContextPropsState = {
   getPlansApiLoading: () => {},
   plansCurrency: undefined,
   setPlansCurrency: () => {},
+  analyticsClick: false,
+  setAnalyticsClick: () => {},
 }
 
 const AuthContext = createContext<AuthContextProps>(initAuthContextPropsState)
@@ -251,7 +255,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
   const [total, setTotal] = useState<number | undefined>()
   const [plansLoading, getPlansApiLoading] = useState<boolean>(false)
   const [plansCurrency, setPlansCurrency] = useState<string | undefined>()
-
+  const [analyticsClick, setAnalyticsClick] = useState<boolean>(false)
   const saveAuth = async (auth: AuthModel | undefined) => {
     setAuth(auth)
     if (auth) {
@@ -313,6 +317,7 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
     setTotal(undefined)
     getPlansApiLoading(false)
     setPlansCurrency(undefined)
+    setAnalyticsClick(false)
   }
   return (
     <AuthContext.Provider
@@ -406,6 +411,8 @@ const AuthProvider: FC<WithChildren> = ({children}) => {
         getPlansApiLoading,
         plansCurrency,
         setPlansCurrency,
+        analyticsClick,
+        setAnalyticsClick,
       }}
     >
       {children}

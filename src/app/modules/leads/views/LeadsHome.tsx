@@ -52,7 +52,7 @@ const LeadsHome = () => {
   const [flag, setFlag] = useState<boolean>(true)
   const size = 10
   const didMount = useRef(false)
-  const {setTeamLength} = useAuth()
+  const {setTeamLength, analyticsClick, setAnalyticsClick} = useAuth()
 
   const location = useLocation()
 
@@ -69,14 +69,21 @@ const LeadsHome = () => {
   const handleGetLeads = async () => {
     try {
       setGetLeadsLoader(true)
-      const statusFilterData = campaignId !== 0 ? statusFilter : undefined
-
+      let campaignIdData = campaignId
+      let statusFilterData = campaignId !== 0 ? statusFilter : undefined
+      if (analyticsClick) {
+        campaignIdData = Array.isArray(queryParams.campaignId)
+          ? parseInt(queryParams.campaignId[0] || '0')
+          : parseInt(queryParams.campaignId || '0')
+        statusFilterData = typeof queryParams.status === 'string' ? queryParams.status : undefined
+        setAnalyticsClick(false)
+      }
       const promises = [
         getLeads({
           currentPage,
           size,
           searchLead,
-          campaignId,
+          campaignId: campaignIdData,
           leadListId,
           userId,
           statusFilter: statusFilterData,
