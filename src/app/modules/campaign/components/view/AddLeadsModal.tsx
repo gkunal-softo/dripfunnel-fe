@@ -55,7 +55,9 @@ export const AddLeadsModal = ({
     const newFilteredUrls = parts
       .filter((item: string) => item.startsWith('https://www.linkedin.com/in/'))
       .map((profileUrl: string) => ({
-        profileUrl: profileUrl,
+        profileUrl: profileUrl.includes('?miniProfile')
+          ? profileUrl.substring(0, profileUrl.indexOf('?miniProfile'))
+          : profileUrl,
         firstName: null,
         lastName: null,
       }))
