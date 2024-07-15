@@ -6,7 +6,6 @@ const LINKEDIN_CONNECT = `${API_URL}/auth/onboarding/linkedin`
 
 export const GET_FILE_URL = `${API_URL}/file`
 const GET_PLAN_URL = `${API_URL}/billing/plans`
-const GET_CHECK_CHALLENGE = `${API_URL}/user/check-challenge`
 const PUT_LINKEDIN_OTP = `${API_URL}/user/setOtp`
 const GET_LINKEDIN_MESSAGE = `${API_URL}/user/get/linkedin-message`
 const POST_LINKEDIN_MESSAGE = `${API_URL}/user/post/linkedin-message`
@@ -59,14 +58,6 @@ export const connectLinkedin = (linkedInEmail: string, linkedInPassword: string)
     linkedInPassword,
   }
   return axios.put(LINKEDIN_CONNECT, payload, {
-    validateStatus() {
-      return true
-    },
-  })
-}
-
-export const checkChallenge = () => {
-  return axios.get(GET_CHECK_CHALLENGE, {
     validateStatus() {
       return true
     },

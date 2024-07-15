@@ -38,7 +38,12 @@ export const CampaignModalTab = ({
       } = await fetchLeadCountFromUrl(url, campaignId)
 
       if (success) {
-        setAvailableLeads(data.numberOfResults)
+        if (url.includes('https://www.linkedin.com/search/results/people')) {
+          setAvailableLeads(data.numberOfResults)
+        } else {
+          if (data.numberOfResults >= 250) setAvailableLeads(250)
+          else setAvailableLeads(data.numberOfResults)
+        }
       } else {
         toast.error(formatMessage({id: 'Could not validate search URL'}))
       }
@@ -122,7 +127,15 @@ export const CampaignModalTab = ({
                     <span className='fw-bold'>{formatMessage({id: 'Available Leads:'})}&nbsp;</span>
                     <span className='fw-semibold'>
                       {' '}
-                      {availableLeads >= 1000 ? '1000+' : availableLeads}
+                      {formik.values.linkedInURL.startsWith(
+                        'https://www.linkedin.com/search/results/people'
+                      )
+                        ? availableLeads >= 1000
+                          ? '1000+'
+                          : availableLeads
+                        : availableLeads >= 250
+                        ? '250+'
+                        : availableLeads}
                     </span>
                     <TextInput
                       fieldType={'number'}
@@ -197,6 +210,9 @@ export const CampaignModalTab = ({
                           if (index !== -1) {
                             value = value.substring(0, index)
                           }
+                        }
+                        if (j == 0 && value.includes('?miniProfile')) {
+                          value = value.substring(0, value.indexOf('?miniProfile'))
                         }
                         if (value) obj[header[j]] = value
                       }

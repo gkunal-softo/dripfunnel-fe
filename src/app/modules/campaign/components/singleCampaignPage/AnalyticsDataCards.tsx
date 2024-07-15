@@ -5,6 +5,7 @@ import {useIntl} from 'react-intl'
 import {CampaignDetails} from '../../core/_models'
 
 import {useNavigate} from 'react-router-dom'
+import {useAuth} from '../../../auth'
 
 export const AnalyticsDataCards = ({
   details,
@@ -14,6 +15,7 @@ export const AnalyticsDataCards = ({
   campaignId: string | undefined
 }) => {
   const navigate = useNavigate()
+  const {setAnalyticsClick} = useAuth()
   let campaignValue: number
   const cardDetails = [
     {
@@ -62,6 +64,7 @@ export const AnalyticsDataCards = ({
   ]
 
   const handleCardClick = (campaignValue: number, status: string) => {
+    setAnalyticsClick(true)
     navigate(`/leads?campaignId=${campaignValue}&status=${status}`)
   }
   if (campaignId) {
